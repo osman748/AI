@@ -11,6 +11,7 @@ Nova Knowledge Commons is a developing academic learning and research platform. 
 - Learning resources: https://novase1.wordpress.com/resources/
 - Research standards: https://novase1.wordpress.com/research-standards/
 - Year 3 systems mapping: https://novase1.wordpress.com/year-3-systems/
+- Year 2–7 resource catalogue: https://novase1.wordpress.com/resources/
 
 ## Repository structure
 - `curricula/year-1/semester-1/` — Year 1, Days 1–10 instructional material and curriculum expansions.
@@ -21,9 +22,9 @@ Nova Knowledge Commons is a developing academic learning and research platform. 
 
 ## Current content status
 - WordPress has 20 published Year 1 instructional day pages, covering the two blocks in the supplied outline.
-- The seven-year CS map is published as a high-level outline; Years 2 and 4–7 have not yet been expanded into full day-by-day courses.
-- Year 3 has a preserved syllabus page and partial resource mapping. Networking, Wireshark, information retrieval, neural ranking, Go/Raft and cloud VM resources still require topic-specific verification.
-- The open-resource catalogue records access and licensing caveats. A resource being free to view does not automatically grant permission to republish it.
+- The seven-year CS map and individual Year 2–7 overview pages are published with evidence-checked resource starting points; these years are not yet complete day-by-day courses.
+- Year 3 has its supplied syllabus plus expanded mappings for C sockets, TCP/IP, Wireshark, information retrieval, Go concurrency and Raft. Neural IR, Packet Tracer access and cloud VM layouts remain explicit gaps.
+- The resource catalogue now covers Years 1–7, records access/licensing caveats, and links to the full 59-source Years 2–7 gap-filling report in `research/year-2-to-7-gap-filling-oer-report-2026-11-28.md`. A resource being free to view does not automatically grant permission to republish it.
 
 ## Research and content integrity
 1. Preserve the supplied curriculum as the source of truth.
