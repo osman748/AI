@@ -1,27 +1,40 @@
-# nova-se
+# Nova Knowledge Commons (nova-se)
 
-**nova-se** is a free, university-focused learning and research platform. It begins with Computer Science and is designed to organize curriculum-aligned learning paths, carefully reviewed open educational resources (OER), practical exercises, and assessments.
+**Open Learning, Research & Discovery Across Disciplines.**
 
-## Project aims
+Nova Knowledge Commons is a developing academic learning and research platform. Computer Science is the first structured pathway; the project is intended to support multiple university disciplines rather than one course or department.
 
-- Map learning resources to a structured Computer Science curriculum.
-- Prioritize legitimate, genuinely free, high-quality learning materials.
-- Provide guided day-by-day instruction with explanations, examples, exercises, and assessments.
-- Clearly label access conditions, licensing, prerequisites, and resource quality.
-- Keep curriculum source wording intact and distinguish source-derived content from later research or editorial additions.
+## Current public learning site
+- Website: https://novase1.wordpress.com/
+- Curriculum map: https://novase1.wordpress.com/curriculum/
+- Year 1 pathway: https://novase1.wordpress.com/year-1-programming-logic/
+- Learning resources: https://novase1.wordpress.com/resources/
+- Research standards: https://novase1.wordpress.com/research-standards/
+- Year 3 systems mapping: https://novase1.wordpress.com/year-3-systems/
 
-## Initial scope
+## Repository structure
+- `curricula/year-1/semester-1/` — Year 1, Days 1–10 instructional material and curriculum expansions.
+- `curricula/year-1/semester-2/` — Year 1, Days 11–20 data structures and hardware synthesis.
+- `curricula/` — seven-year CS outline and status tracking.
+- `research/` — evidence records, resource mappings and verification notes.
+- `platform/` — future application architecture and implementation documentation.
 
-The initial curriculum spans seven years, from programming and mathematical foundations through systems, software engineering, AI/ML, cybersecurity, cloud engineering, specialization, and capstone research. The year-by-year outline is in [docs/curriculum-map.md](docs/curriculum-map.md).
+## Current content status
+- WordPress has 20 published Year 1 instructional day pages, covering the two blocks in the supplied outline.
+- The seven-year CS map is published as a high-level outline; Years 2 and 4–7 have not yet been expanded into full day-by-day courses.
+- Year 3 has a preserved syllabus page and partial resource mapping. Networking, Wireshark, information retrieval, neural ranking, Go/Raft and cloud VM resources still require topic-specific verification.
+- The open-resource catalogue records access and licensing caveats. A resource being free to view does not automatically grant permission to republish it.
 
-## Research and resource standards
+## Research and content integrity
+1. Preserve the supplied curriculum as the source of truth.
+2. Clearly label editorial expansions and external resource mappings.
+3. Verify primary URLs, actual syllabus coverage, prerequisites, access and license before recommending.
+4. Never invent authors, editions, course runs or review claims.
+5. Do not recommend pirated copies or paywall bypasses.
+6. Mark incomplete evidence as unverified.
 
-See [docs/research-standards.md](docs/research-standards.md) and the initial [Computer Science OER catalogue](resources/computer-science-oer-catalogue.md).
+## Disclaimer
+Nova Knowledge Commons is an educational and research aid, not medical diagnostics, legal counsel or professional engineering safety certification. AI-generated explanations may contain errors; verify important claims against primary sources and course requirements.
 
-## Important scope disclaimer
-
-nova-se is an academic Computer Science curriculum and learning-resource project. It is not medical diagnostics, legal counsel, or professional engineering safety certification. AI-generated explanations and recommendations may contain mistakes; learners should verify important claims against primary sources and course materials.
-
-## Current status
-
-This repository is the project documentation foundation. The curriculum and catalogue are being expanded and verified in stages. A resource is not considered fully vetted merely because it appears in a preliminary list.
+## Project status
+This repository is a public curriculum/research workspace, not yet the complete platform application. A full multi-disciplinary catalogue, learner accounts, assessments, search and interactive features remain future implementation work.
