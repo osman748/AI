@@ -23,4 +23,6 @@ Review general resources at least annually; fast-changing AI/ML, cloud and cyber
 - Years 2–7 gap-filling report, run 01a2247c-cac5-7b73-8713-04bdc374ef5d: https://agent.tinyfish.ai/research/01a2247c-cac5-7b73-8713-04bdc374ef5d
 - Full 59-source Markdown report committed in this repository: `year-2-to-7-gap-filling-oer-report-2026-11-28.md`.
 
+- Prioritized unresolved items and paid-access warnings: [gap register](gap-register.md).
+
 These reports are research inputs, not substitutes for a per-resource review immediately before publication.
