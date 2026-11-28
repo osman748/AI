@@ -64,3 +64,18 @@ Use precise labels:
 - General resources: at least annual review.
 - AI/ML, cloud, and cybersecurity: at least six-monthly review.
 - Broken links, changed licenses, or major course changes: review immediately when reported.
+
+
+## Additional exclusion and access controls
+
+- Do not classify Internet Archive Controlled Digital Lending as open access; include only public-domain or rights-holder openly licensed works hosted there.
+- JSTOR is not generally free; include only individually verified open-access items.
+- Coursera/edX audit access can restrict assessments or time; verify each current course's exact model.
+- NPTEL learning videos/materials may be free while optional proctored certification is paid. Verify the current run and fees on official NPTEL/SWAYAM pages.
+- For every resource record free-to-read access separately from reuse license. A no-derivatives license does not permit adapting course text.
+
+## November 2026 research records
+
+- Initial undergraduate CS OER report: https://agent.tinyfish.ai/research/01a2241d-6309-7d2a-9d69-13db0fe364f0
+- NPTEL OS/architecture follow-up: https://agent.tinyfish.ai/research/01a22441-5bcd-7c5f-9c03-45e423b27ac7
+- Years 2–7 gap-filling report (59 primary sources): https://agent.tinyfish.ai/research/01a2247c-cac5-7b73-8713-04bdc374ef5d
