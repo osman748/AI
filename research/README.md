@@ -20,5 +20,7 @@ Review general resources at least annually; fast-changing AI/ML, cloud and cyber
 ## Initial research
 - Undergraduate CS resource catalogue, run 01a2241d-6309-7d2a-9d69-13db0fe364f0: https://agent.tinyfish.ai/research/01a2241d-6309-7d2a-9d69-13db0fe364f0
 - NPTEL OS and computer architecture follow-up, run 01a22441-5bcd-7c5f-9c03-45e423b27ac7: https://agent.tinyfish.ai/research/01a22441-5bcd-7c5f-9c03-45e423b27ac7
+- Years 2–7 gap-filling report, run 01a2247c-cac5-7b73-8713-04bdc374ef5d: https://agent.tinyfish.ai/research/01a2247c-cac5-7b73-8713-04bdc374ef5d
+- Full 59-source Markdown report committed in this repository: `year-2-to-7-gap-filling-oer-report-2026-11-28.md`.
 
 These reports are research inputs, not substitutes for a per-resource review immediately before publication.
