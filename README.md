@@ -24,7 +24,8 @@ Nova Knowledge Commons is a developing academic learning and research platform. 
 - `docs/` — canonical curriculum map and research standards.
 - `research/` — evidence records, resource mappings and verification notes.
 - `platform/app/` — React/Vite Nova learner interface.
-- `platform/api/` — Express/TypeScript API, PostgreSQL/Prisma schema, migrations, seed data and Docker Compose deployment.
+- `platform/api/` — Express/TypeScript API, PostgreSQL/Prisma schema, migrations, seed data, Docker Compose and deployment guide.
+- `render.yaml` — optional Render + Neon pilot deployment blueprint.
 - `.github/workflows/nova-platform-ci.yml` — frontend/backend build and Prisma validation checks.
 
 ## Current content status
@@ -53,12 +54,13 @@ Implemented foundations:
 - Role-controlled instructor endpoints for course, lesson and assignment creation.
 - Persistent course enrolment, lesson completion, assignment submission and grading records.
 - Persistent research notes and a server-side search proxy for Crossref and Semantic Scholar.
+- Instructor-authored multiple-choice quizzes, automatic scoring, attempt limits and instructor result views.
 - PostgreSQL/Prisma schema and initial migration, seed data for the seven CS year shells, Docker Compose setup and GitHub Actions build checks.
 
 The frontend now connects to account, enrolment, lesson-progress and research-note APIs when the backend is running. The instructor preview selector is only a demo interface; backend instructor operations require a server-assigned instructor/admin role.
 
 This is a deployable development foundation, not a finished production LMS. Production deployment still requires a PostgreSQL instance, application hosting, strong secrets, HTTPS, backups, operational monitoring and end-to-end verification. Quiz engine, password recovery/email verification, MFA, secure file storage, certificates, full admin UI and broader automated tests remain outstanding. The starter course records are not substitutes for the full published workbooks.
 
-See `platform/app/README.md` and `platform/api/README.md` for setup instructions and the exact implemented scope.
+See `platform/app/README.md`, `platform/api/README.md` and `platform/api/DEPLOYMENT.md` for setup, deployment and the exact implemented scope. The root `render.yaml` defines a free Render + Neon pilot; it is intentionally not approved for real student data because the free tiers lack reliable uptime and full backups.
 ## Project status
 The WordPress public curriculum and research portal remains active. The independent application now has a React frontend, authenticated API foundation, PostgreSQL schema/migration and container deployment configuration. Production hosting, full LMS functionality and end-to-end operational testing remain in progress.
