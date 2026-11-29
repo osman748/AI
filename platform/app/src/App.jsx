@@ -63,7 +63,7 @@ function App(){
  const goCourse=id=>{setSelected(id);setActiveLesson(0);setPage('course');setQuizResult('');};
  const toggleDone=async(id,i)=>{const wasDone=!!done[id+'-'+i];setDone(prev=>({...prev,[id+'-'+i]:!wasDone}));const token=localStorage.getItem('nova_token');if(token){const slug=courseSlugs[id];try{const r=await fetch(apiBase+'/api/courses/'+slug+'/lessons/'+(i+1)+'/complete',{method:wasDone?'DELETE':'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error();}catch{setDone(prev=>({...prev,[id+'-'+i]:wasDone}));setNotice('Could not sync lesson completion. Check your enrolment and connection.');}}};
  const enrollCourse=async id=>{const token=localStorage.getItem('nova_token');if(token){try{const r=await fetch(apiBase+'/api/courses/'+courseSlugs[id]+'/enroll',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error();}catch{setNotice('Could not save enrolment to your account. Please sign in and try again.');return;}}setEnrolled(p=>p.includes(id)?p:[...p,id]);};
- const nav=[['overview','Overview','⌂'],['catalogue','Course catalogue','▦'],['my-learning','My learning','◷'],['resources','Resource library','▤'],['research','Research centre','⌕'],['assessments','Assessments','✓'],['account','Account','♙'],...(role==='instructor'?[['manage','Course management','⚙']]:[])];
+ const nav=[['overview','Overview','⌂'],['catalogue','Course catalogue','▦'],['my-learning','My learning','◷'],['resources','Resource library','▤'],['research','Research centre','⌕'],['assessments','Assessments','✓'],['account','Account','♙'],...(role==='instructor'?[['manage','Course management','⚙']]:[]),...(account?.role==='ADMIN'?[['admin','Admin console','◆']]:[])];
  return <div className="app-shell">
   <aside className="sidebar"><a className="brand" href="#" onClick={e=>{e.preventDefault();setPage('overview')}}><span className="brand-mark">N</span><span><b>nova</b><small>KNOWLEDGE COMMONS</small></span></a>
    <div className="workspace-label">WORKSPACE</div><nav>{nav.map(([id,label,icon])=><button key={id} className={'nav-item '+(page===id?'active':'')} onClick={()=>setPage(id)}><span>{icon}</span>{label}</button>)}</nav>
@@ -84,6 +84,7 @@ function App(){
    {page==='account'&&<><PageIntro eyebrow="YOUR NOVA IDENTITY" title={account?'Your account':'Access Nova'} text={account?'Your account is connected to Nova.':'Create a learner account or sign in to sync research notes and use account-based learning services.'}/>{account?<section className="panel account-panel"><div className="eyebrow">SIGNED IN</div><h2>{account.name}</h2><p>{account.email}</p><p className="muted">Role: {account.role}</p><button className="secondary" onClick={signOut}>Sign out</button></section>:<section className="panel account-panel"><div className="auth-tabs"><button className={authMode==='login'?'active':''} onClick={()=>{setAuthMode('login');setAuthError('')}}>Sign in</button><button className={authMode==='register'?'active':''} onClick={()=>{setAuthMode('register');setAuthError('')}}>Create account</button></div>{authMode==='register'&&<label>Full name<input value={authForm.name} onChange={e=>setAuthForm(p=>({...p,name:e.target.value}))} placeholder="Your name"/></label>}<label>Email address<input type="email" value={authForm.email} onChange={e=>setAuthForm(p=>({...p,email:e.target.value}))} placeholder="you@example.com"/></label><label>Password<input type="password" value={authForm.password} onChange={e=>setAuthForm(p=>({...p,password:e.target.value}))} placeholder={authMode==='register'?'At least 12 characters':'Your password'}/></label>{authError&&<div className="api-error">{authError}</div>}<button className="primary" onClick={submitAuth} disabled={authBusy||!authForm.email||!authForm.password||(authMode==='register'&&(!authForm.name||authForm.password.length<12))}>{authBusy?'Please wait…':authMode==='register'?'Create learner account':'Sign in'}</button><p className="api-footnote">New registrations receive the learner role. Instructor and administrator permissions must be granted by a Nova administrator; they cannot be selected during registration.</p></section>}</>}
    {page==='research'&&<><PageIntro eyebrow="EVIDENCE AND INQUIRY" title="Research centre" text="Search scholarly records, inspect citation networks and build evidence-based literature notes."/><div className="research-banner"><div className="research-symbol">⌕</div><div><h2>Free scholarly discovery</h2><p>Nova searches Crossref and Semantic Scholar directly. Crossref supplies publisher-deposited DOI metadata; Semantic Scholar adds abstracts, citation counts and open-access links where available. These sources do not automatically determine whether a citation supports or contradicts a claim.</p><span className="api-source-label">Live sources: Crossref REST API · Semantic Scholar Academic Graph API</span></div></div><ResearchSearch/></>}
    {page==='assessments'&&<AssessmentCentre account={account} courses={courses} />}
+   {page==='admin'&&account?.role==='ADMIN'&&<AdminConsole apiBase={apiBase}/>}
    {page==='manage'&&role==='instructor'&&<><PageIntro eyebrow="INSTRUCTOR WORKSPACE" title="Course management" text="Review the programme structure and add resource links. This is an administrative demo, not a secure multi-user console."/><div className="panel" style={{marginBottom:18}}><div className="eyebrow">COURSE AUTHORING</div><h2>Build and publish learning content</h2><p className="muted">Create lessons, quizzes and assignments for existing Nova programmes. Publishing makes the item visible to enrolled learners.</p><CourseAuthoring courses={courses}/></div><div className="stat-grid"><Stat label="Programmes" value={courses.length} icon="▦"/><Stat label="Learner enrolments" value={enrolled.length} icon="♙"/><Stat label="Resource records" value={resources.length} icon="▤"/><Stat label="Lessons in demo" value={totalLessons} icon="✓"/></div><div className="panel add-resource"><div className="eyebrow">RESOURCE MANAGEMENT</div><h2>Add a resource link</h2><input value={resourceTitle} onChange={e=>setResourceTitle(e.target.value)} placeholder="Resource title"/><input value={resourceUrl} onChange={e=>setResourceUrl(e.target.value)} placeholder="https://…"/><button className="primary" onClick={()=>{if(resourceTitle.trim()&&/^https?:\/\//.test(resourceUrl)){setResources(p=>[...p,{id:Date.now(),title:resourceTitle,kind:'Added resource',course:'General',url:resourceUrl,access:'Check access',note:'Added in the local demo workspace.'}]);setResourceTitle('');setResourceUrl('');setNotice('Resource added to this browser demo.')}}}>Add resource</button></div><div className="panel"><div className="panel-title">Programme structure <span>7-year pathway</span></div>{courses.map(c=><div className="admin-course" key={c.id}><b>{c.year} — {c.title}</b><span>{c.lessons.length} sample lessons · {c.topics.length} topic groups</span></div>)}</div></>}
    <footer className="footer">Nova Knowledge Commons · Open learning, research and discovery across disciplines.<br/><span>Academic learning aid only. Not a professional qualification or professional advice. Verify important claims against primary sources.</span></footer>
   </div></main></div>
@@ -245,3 +246,44 @@ function AssessmentCentre({account,courses}){
 }
 
 export default App;
+function AdminConsole({apiBase}){
+ const [users,setUsers]=useState([]);
+ const [events,setEvents]=useState([]);
+ const [query,setQuery]=useState('');
+ const [busy,setBusy]=useState(false);
+ const [message,setMessage]=useState('');
+ const token=localStorage.getItem('nova_token');
+ const load=async()=>{
+  setBusy(true);setMessage('');
+  try{
+   const headers={Authorization:'Bearer '+token};
+   const [u,e]=await Promise.all([fetch(apiBase+'/api/admin/users?limit=100&q='+encodeURIComponent(query),{headers}),fetch(apiBase+'/api/admin/audit-events?limit=50',{headers})]);
+   const uj=await u.json();const ej=await e.json();
+   if(!u.ok)throw Error(uj.error||'Could not load users.');
+   if(!e.ok)throw Error(ej.error||'Could not load audit events.');
+   setUsers(uj.users||[]);setEvents(ej.events||[]);
+  }catch(error){setMessage(error.message||'Administrator data could not be loaded.');}
+  finally{setBusy(false);}
+ };
+ useEffect(()=>{load();},[]);
+ const changeRole=async(userId,role)=>{
+  setBusy(true);setMessage('');
+  try{
+   const r=await fetch(apiBase+'/api/admin/users/'+userId+'/role',{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({role})});
+   const j=await r.json();if(!r.ok)throw Error(j.error||'Role update failed.');
+   setMessage('Account role updated.');await load();
+  }catch(error){setMessage(error.message||'Role update failed.');setBusy(false);}
+ };
+ return <div className="admin-console">
+  <div className="page-intro"><div className="eyebrow">RESTRICTED ADMINISTRATION</div><h1>Admin console</h1><p>Manage account roles and review recent platform audit events. Access is enforced by the API, not the demo role switch.</p></div>
+  {message&&<div className="feedback" role="status">{message}</div>}
+  <section className="panel"><div className="panel-title">User accounts <span>{users.length} shown</span></div><div className="search-row"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search by name or email"/><button className="secondary" onClick={load} disabled={busy}>Search / refresh</button></div>
+   {users.map(user=><div className="admin-course" key={user.id}><div><b>{user.name}</b><span>{user.email} · Joined {new Date(user.createdAt).toLocaleDateString()}</span></div><select aria-label={'Role for '+user.email} value={user.role} onChange={e=>changeRole(user.id,e.target.value)} disabled={busy}><option value="LEARNER">Learner</option><option value="INSTRUCTOR">Instructor</option><option value="ADMIN">Administrator</option></select></div>)}
+   {!users.length&&!busy&&<p className="muted">No accounts match this search.</p>}
+  </section>
+  <section className="panel" style={{marginTop:18}}><div className="panel-title">Recent audit events <span>{events.length} shown</span></div>
+   {events.map(event=><div className="admin-course" key={event.id}><div><b>{event.action} · {event.entity}</b><span>{event.actor?.name||'System'} · {new Date(event.createdAt).toLocaleString()}</span></div><small>{event.entityId||''}</small></div>)}
+   {!events.length&&!busy&&<p className="muted">No audit events recorded yet.</p>}
+  </section>
+ </div>;
+}
