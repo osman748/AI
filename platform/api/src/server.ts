@@ -36,6 +36,10 @@ async function audit(req: AuthRequest, action: string, entity: string, entityId?
 }
 
 app.get("/api/health", (_req, res) => res.json({ status: "ok", service: "nova-api" }));
+app.get("/api/health/ready", asyncRoute(async (_req, res) => {
+  await prisma.$queryRaw`SELECT 1`;
+  return res.json({ status: "ready", database: "connected" });
+}));
 
 const researchLimiter = rateLimit({ windowMs: 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false });
 app.get("/api/research/search", researchLimiter, asyncRoute(async (req, res) => {
