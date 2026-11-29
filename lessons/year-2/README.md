@@ -946,37 +946,220 @@ Submit code, invariant checker, diagrams and step-by-step traces for the four in
 - Princeton Algorithms, balanced search trees: https://algs4.cs.princeton.edu/33balanced/ — free educational material.
 - Linux kernel documentation, red-black trees: https://docs.kernel.org/core-api/rbtree.html — free implementation-oriented documentation; Linux uses its own API and conventions.
 
-## Day 10: Algorithmic bounds in production
+## Day 10: Algorithmic bounds in production systems
 
-**Lesson focus**  
-Compare tree, hash-map and sorted-array operations; discuss amortized cost, cache locality and workload effects.
+**Study time:** 100–130 minutes  
+**Prerequisites:** Asymptotic analysis, BSTs, AVL/red-black trees, lists, dictionaries and sets.  
+**Tools:** JDK 17+, Python 3.11+ or both; benchmark harness; spreadsheet or plotting tool.
 
-**Practical session**  
-Benchmark search/insert workloads across structures; control input size and repeat runs.
+### Learning outcomes
+1. Compare arrays, hash maps and balanced search trees by operation and workload.
+2. Explain amortised analysis and distinguish it from average-case analysis.
+3. Identify cache locality, allocation and constant-factor effects.
+4. Design a reproducible benchmark that avoids common measurement errors.
+5. Select a data structure based on explicit workload requirements rather than a universal ranking.
 
-**Exercise / evidence**  
-Deliverable: benchmark note with caveats, not unsupported universal claims.
+### 1. Big-O is not a complete engineering decision
+Asymptotic complexity describes growth under a model. It does not include every constant factor, memory layout, cache miss, allocation, garbage collection, branch prediction, synchronisation or I/O cost. For small inputs, a linear scan over a contiguous array may outperform a theoretically faster tree because memory access is sequential and predictable.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+A hash map often offers expected average O(1) lookup, but collisions and resizing affect behaviour. A balanced search tree offers O(log n) worst-case search and ordered traversal. A sorted array offers O(log n) binary search but insertion can require O(n) shifting. The correct choice depends on operations, ordering requirements, key type, data size and concurrency.
 
-## Day 11: C toolchain and memory model
+### 2. Amortised versus average-case analysis
+Amortised analysis bounds the total cost of a sequence of operations, even if individual operations are occasionally expensive. A dynamic array append is amortised O(1): most appends are cheap, but a resize may copy O(n) elements. This is not the same as saying each append has an average-case random input distribution. Amortised guarantees apply to every valid operation sequence under the stated model.
 
-**Lesson focus**  
-Introduce preprocessing, compilation, assembly, linking, stack/heap/static storage and object lifetime. Distinguish C abstract machine from OS implementation.
+### 3. Worked comparison
+Suppose a service stores 100,000 integer keys and must:
+- test membership frequently;
+- return keys in sorted order occasionally;
+- insert and delete keys regularly.
 
-**Practical session**  
-Compile a multi-file C program with warnings and inspect symbols using nm/objdump if installed.
+A hash set provides expected fast membership but requires sorting to produce ordered output. A balanced tree provides O(log n) membership/update and keeps keys ordered. A sorted array provides O(log n) membership but incurs O(n) insertion/deletion. The best choice depends on the ratio of reads, writes and ordered range queries. If ordered range scans are common, the tree may justify its overhead; if writes are rare, a sorted array can be attractive.
 
-**Exercise / evidence**  
-Exercise: identify storage duration and lifetime for declarations.
+### 4. Benchmark design
+A useful benchmark specifies:
+- exact runtime and hardware;
+- dataset size and key distribution;
+- operation mix and query hit/miss ratio;
+- warm-up and compilation effects;
+- number of repetitions and summary statistic;
+- memory usage and garbage-collection observations;
+- random seed and data-generation method.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+Do not benchmark one run and report it as a universal fact. Avoid including dataset construction in one timing and excluding it in another. Use the same logical workload and validate the resulting structures before measuring.
+
+### 5. Guided experiment
+Implement three structures for integer keys: sorted array/list, hash set/map and balanced tree (built-in library implementations are acceptable if you identify them). Benchmark:
+1. membership hits;
+2. membership misses;
+3. insertions;
+4. deletions;
+5. ordered iteration or range queries.
+
+Run small, medium and large data sizes. Record median and spread across repetitions. If using Java, use JMH rather than hand-written timing loops for serious microbenchmarks; if using Python, use `timeit` or a suitable benchmark harness and state its limitations.
+
+### 6. Interpret cache locality
+A contiguous array stores elements near each other in memory, which can improve spatial locality. A pointer-heavy tree may visit nodes in different memory locations, causing cache misses. Hash tables also use memory indirection and may have spare capacity. These effects depend on implementation and workload; do not infer a performance winner from data-structure theory alone.
+
+### 7. Independent practice
+Recommend a data structure for three scenarios:
+- read-heavy membership with no ordering;
+- frequent range queries and ordered updates;
+- small dataset with rare writes and frequent full scans.
+
+For each, justify the choice using asymptotic bounds, memory footprint, ordering needs and benchmark evidence. State a scenario in which your recommendation would change.
+
+### 8. Knowledge check
+1. Is amortised O(1) the same as average-case O(1)?  
+   **Answer:** No. Amortised analysis bounds a sequence of operations; average-case analysis depends on a probability distribution over inputs.
+2. Why can a linear scan beat a tree for small data?  
+   **Answer:** Contiguous memory and low constant overhead can outweigh asymptotic advantages at small n.
+3. Which structure naturally maintains sorted order?  
+   **Answer:** A balanced search tree, or a sorted array maintained with insertion costs.
+4. Why must benchmarks use identical workloads?  
+   **Answer:** Otherwise they compare different work rather than data-structure performance.
+5. Does one benchmark prove universal superiority?  
+   **Answer:** No. It is evidence for one environment and workload.
+
+### 9. Mastery evidence
+Submit source code, benchmark harness, raw results, environment details, plots, operation mix and a recommendation memo that explains trade-offs and uncertainty. Include at least one case where the asymptotically superior structure loses in your measurements.
+
+### 10. References
+- Open Data Structures: https://opendatastructures.org/ — free online textbook; array, hash table and tree analyses.
+- Java Microbenchmark Harness (JMH): https://github.com/openjdk/jmh — open-source benchmark harness; inspect current licence and usage documentation.
+- Python `timeit`: https://docs.python.org/3/library/timeit.html — free official documentation.
+- *Systems Performance* by Brendan Gregg — standard performance engineering reference; typically paid, library access may be available.
+- *The Art of Computer Systems Performance Analysis* by Raj Jain — standard textbook; typically paid, library access may be available.
+
+## Day 11: C toolchain, compilation and the abstract machine
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** Basic C syntax, command-line use, binary/hexadecimal notation and functions.  
+**Tools:** GCC or Clang, shell, `nm`, `objdump`, `readelf` and a debugger where available.
+
+### Learning outcomes
+1. Trace a C source file through preprocessing, compilation, assembly and linking.
+2. Distinguish declarations, definitions, translation units and external symbols.
+3. Explain storage duration and object lifetime for automatic, static and allocated objects.
+4. Compile a multi-file program with strict warnings and inspect its symbols.
+5. Distinguish C language guarantees from a particular operating system's executable format and ABI.
+
+### 1. The toolchain pipeline
+A typical native C build can be understood in stages:
+1. **Preprocessing:** expands macros and includes headers, producing a translation unit.
+2. **Compilation:** translates the translation unit into assembly or an intermediate representation.
+3. **Assembly:** converts assembly into an object file containing machine code and symbol/relocation information.
+4. **Linking:** combines object files and libraries, resolves external symbols and produces an executable or library.
+
+Modern compilers may combine or optimise stages internally, but the model helps diagnose errors. A syntax/type error usually appears during compilation; an unresolved external symbol usually appears during linking.
+
+### 2. Worked multi-file program
+Create `main.c`:
+```c
+#include <stdio.h>
+#include "maths.h"
+
+int main(void) {
+    printf("%d\n", square(7));
+    return 0;
+}
+```
+
+Create `maths.h`:
+```c
+#ifndef NOVA_MATHS_H
+#define NOVA_MATHS_H
+int square(int value);
+#endif
+```
+
+Create `maths.c`:
+```c
+#include "maths.h"
+int square(int value) {
+    return value * value;
+}
+```
+
+Build:
+```sh
+cc -std=c17 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -O0 -c main.c
+cc -std=c17 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -O0 -c maths.c
+cc main.o maths.o -o nova_math
+./nova_math
+```
+Expected output is 49. The header declares the function so the compiler can type-check the call; the definition in maths.c supplies the implementation. The linker resolves the reference to `square`.
+
+### 3. Inspect symbols and executable structure
+Run:
+```sh
+nm main.o
+nm maths.o
+readelf -s maths.o
+objdump -d maths.o
+```
+Find the undefined reference to `square` in main.o and its definition in maths.o. Exact symbol formatting and object-file details depend on the platform and toolchain. Record compiler version, target architecture and object format.
+
+### 4. Storage duration and lifetime
+C distinguishes storage durations:
+- **Automatic:** local objects in ordinary block scope without static storage duration; lifetime is associated with entering/exiting the block.
+- **Static:** objects with program-long lifetime, including file-scope objects and block-scope objects declared `static`.
+- **Allocated:** objects obtained through allocation functions such as `malloc`; their lifetime is controlled by allocation and deallocation.
+- **Thread:** objects declared with thread-local storage duration where supported by the C standard and implementation.
+
+Do not equate storage duration with a universal physical region called stack or heap. Those are common implementation models, not the complete language definition. A compiler may optimise objects away if observable behaviour is preserved.
+
+### 5. Worked lifetime trace
+```c
+int global_count = 4;
+
+int *make_value(void) {
+    static int retained = 9;
+    int automatic = 12;
+    (void)automatic;
+    return &retained;
+}
+```
+The returned pointer refers to a static-duration object that remains alive after the function returns. Returning the address of `automatic` would produce a pointer whose target's lifetime has ended; using it would be undefined behaviour. A function must not return a pointer to a local automatic object.
+
+### 6. Guided lab
+1. Compile the multi-file program with warnings enabled.
+2. Remove `maths.c` from the link command and observe the linker error.
+3. Change the declaration in the header so it no longer matches the definition; inspect the compiler diagnostics.
+4. Add a file-scope static function and inspect how its symbol visibility differs.
+5. Use `readelf` and `objdump` to inspect object metadata and disassembly.
+6. Record which observations are language semantics and which are ELF/toolchain details.
+
+### 7. Independent practice
+Create a three-file C program with a public header, one implementation file and one caller. Include:
+- a public function;
+- a file-local helper declared `static`;
+- a static-duration counter;
+- a local automatic variable;
+- a dynamically allocated object with explicit cleanup.
+
+Build with both GCC and Clang if available. Compare warnings and symbol tables, explain differences, and do not assume the output is identical across compilers.
+
+### 8. Knowledge check
+1. What is the purpose of a header declaration?  
+   **Answer:** It communicates the function or object interface to other translation units for type checking.
+2. Which stage resolves external symbols between object files?  
+   **Answer:** Linking.
+3. Does every local variable physically live on a machine stack?  
+   **Answer:** No. Storage duration and lifetime are language concepts; physical placement is implementation-dependent and optimisation may eliminate storage.
+4. Why is returning the address of an automatic local object unsafe?  
+   **Answer:** Its lifetime ends when the function returns; dereferencing the dangling pointer has undefined behaviour.
+5. What does file-scope `static` commonly do to a function or object name?  
+   **Answer:** It gives internal linkage, limiting the name's visibility to that translation unit.
+
+### 9. Mastery evidence
+Submit all source files, build commands, successful output, a deliberate linker-failure example, symbol/disassembly excerpts and a storage-duration table. Include GCC/Clang version information if both are tested.
+
+### 10. References
+- ISO C draft N1570, translation units, linkage and storage duration: https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf — publicly available committee draft; the final ISO standard may be paid.
+- GCC manual, overall options and compilation stages: https://gcc.gnu.org/onlinedocs/gcc/ — free official documentation.
+- Clang command guide: https://clang.llvm.org/docs/CommandGuide/clang.html — free official documentation.
+- GNU Binutils documentation: https://sourceware.org/binutils/docs/ — free official tool documentation.
+- Linux man-pages, `elf(5)`: https://man7.org/linux/man-pages/man5/elf.5.html — free manual page; ELF-specific.
 
 ## Day 12: Pointers and address semantics
 
