@@ -25,7 +25,7 @@ const courseIdsBySlug=Object.fromEntries(Object.entries(courseSlugs).map(([id,sl
 function App(){
  const [page,setPage]=useState('overview');
  const [role,setRole]=useState('learner');
- const [courses]=useState(initialCourses);
+ const [courses,setCourses]=useState(initialCourses);
  const [selected,setSelected]=useState('y1');
  const [done,setDone]=useState(()=>readStore('nova_done',{}));
  const [enrolled,setEnrolled]=useState(()=>readStore('nova_enrolled',['y1','y2','y3']));
@@ -46,13 +46,14 @@ function App(){
  const [authError,setAuthError]=useState('');
  const [authBusy,setAuthBusy]=useState(false);
  const [resetToken,setResetToken]=useState(()=>new URLSearchParams(window.location.search).get('resetToken')||'');
+ useEffect(()=>{fetch(apiBase+'/api/courses').then(async response=>{if(!response.ok)return null;return response.json();}).then(data=>{if(!data?.courses)return;setCourses(current=>{const existing=new Map(current.map(course=>[course.slug||courseSlugs[course.id],course]));const remote=data.courses.map(row=>{const slug=row.slug;const prior=existing.get(slug);const lessonRows=(row.lessons||[]).map(lesson=>[lesson.title,lesson.summary]);return prior?{...prior,title:row.title,desc:row.description,slug,lessons:lessonRows.length?lessonRows:prior.lessons}:{id:courseIdsBySlug[slug]||slug,slug,year:'Year '+row.year,title:row.title,tag:'Programme',desc:row.description,topics:[],lessons:lessonRows};});return remote.sort((a,b)=>Number(String(a.year).replace(/\\D/g,''))-Number(String(b.year).replace(/\\D/g,''));});}).catch(()=>{});},[]);
  useEffect(()=>{if(resetToken){setAuthMode('reset');setPage('account');}},[]);
  const [learnerDashboard,setLearnerDashboard]=useState({courseProgress:[],submissions:[],quizAttempts:[]});
  useEffect(()=>localStorage.setItem('nova_done',JSON.stringify(done)),[done]);
  useEffect(()=>localStorage.setItem('nova_enrolled',JSON.stringify(enrolled)),[enrolled]);
  useEffect(()=>localStorage.setItem('nova_resources',JSON.stringify(resources)),[resources]);
  useEffect(()=>localStorage.setItem('nova_assignment',JSON.stringify(assignment)),[assignment]);
- const syncLearnerData=async token=>{try{const headers={Authorization:'Bearer '+token};const [enrolRes,progressRes,dashboardRes]=await Promise.all([fetch(apiBase+'/api/me/courses',{headers}),fetch(apiBase+'/api/me/progress',{headers}),fetch(apiBase+'/api/me/dashboard',{headers})]);if(enrolRes.ok){const j=await enrolRes.json();setEnrolled((j.enrollments||[]).map(x=>courseIdsBySlug[x.course.slug]).filter(Boolean));}if(progressRes.ok){const j=await progressRes.json();const next={};(j.progress||[]).forEach(x=>{const id=courseIdsBySlug[x.lesson.course.slug];if(id&&x.completed)next[id+'-'+(x.lesson.position-1)]=true;});setDone(next);}if(dashboardRes.ok)setLearnerDashboard(await dashboardRes.json());}catch{}};
+ const syncLearnerData=async token=>{try{const headers={Authorization:'Bearer '+token};const [enrolRes,progressRes,dashboardRes]=await Promise.all([fetch(apiBase+'/api/me/courses',{headers}),fetch(apiBase+'/api/me/progress',{headers}),fetch(apiBase+'/api/me/dashboard',{headers})]);if(enrolRes.ok){const j=await enrolRes.json();setEnrolled((j.enrollments||[]).map(x=>courseIdsBySlug[x.course.slug]||x.course.slug));}if(progressRes.ok){const j=await progressRes.json();const next={};(j.progress||[]).forEach(x=>{const id=courseIdsBySlug[x.lesson.course.slug]||x.lesson.course.slug;if(id&&x.completed)next[id+'-'+(x.lesson.position-1)]=true;});setDone(next);}if(dashboardRes.ok)setLearnerDashboard(await dashboardRes.json());}catch{}};
  useEffect(()=>{const token=localStorage.getItem('nova_token');if(!token)return;fetch(apiBase+'/api/auth/me',{headers:{Authorization:'Bearer '+token}}).then(async r=>{if(!r.ok)throw Error('Session expired');const j=await r.json();setAccount(j.user);setRole(j.user.role==='INSTRUCTOR'||j.user.role==='ADMIN'?'instructor':'learner');localStorage.setItem('nova_user',JSON.stringify(j.user));await syncLearnerData(token);}).catch(()=>{localStorage.removeItem('nova_token');localStorage.removeItem('nova_user');setAccount(null);});},[]);
  const submitAuth=async()=>{setAuthBusy(true);setAuthError('');try{
   let path='/api/auth/login',body=authForm;
@@ -74,8 +75,8 @@ function App(){
  const filtered=useMemo(()=>courses.filter(c=>(c.title+' '+c.year+' '+c.desc+' '+c.topics.join(' ')).toLowerCase().includes(query.toLowerCase())),[courses,query]);
  const courseDone=course.lessons.filter((_,i)=>done[course.id+'-'+i]).length;
  const goCourse=id=>{setSelected(id);setActiveLesson(0);setPage('course');setQuizResult('');};
- const toggleDone=async(id,i)=>{const wasDone=!!done[id+'-'+i];setDone(prev=>({...prev,[id+'-'+i]:!wasDone}));const token=localStorage.getItem('nova_token');if(token){const slug=courseSlugs[id];try{const r=await fetch(apiBase+'/api/courses/'+slug+'/lessons/'+(i+1)+'/complete',{method:wasDone?'DELETE':'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error();}catch{setDone(prev=>({...prev,[id+'-'+i]:wasDone}));setNotice('Could not sync lesson completion. Check your enrolment and connection.');}}};
- const enrollCourse=async id=>{const token=localStorage.getItem('nova_token');if(token){try{const r=await fetch(apiBase+'/api/courses/'+courseSlugs[id]+'/enroll',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error();}catch{setNotice('Could not save enrolment to your account. Please sign in and try again.');return;}}setEnrolled(p=>p.includes(id)?p:[...p,id]);};
+ const toggleDone=async(id,i)=>{const wasDone=!!done[id+'-'+i];setDone(prev=>({...prev,[id+'-'+i]:!wasDone}));const token=localStorage.getItem('nova_token');if(token){const slug=courseSlugs[id]||courses.find(c=>c.id===id)?.slug;try{const r=await fetch(apiBase+'/api/courses/'+slug+'/lessons/'+(i+1)+'/complete',{method:wasDone?'DELETE':'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error();}catch{setDone(prev=>({...prev,[id+'-'+i]:wasDone}));setNotice('Could not sync lesson completion. Check your enrolment and connection.');}}};
+ const enrollCourse=async id=>{const token=localStorage.getItem('nova_token');if(token){const slug=courseSlugs[id]||courses.find(c=>c.id===id)?.slug;if(!slug){setNotice('Programme identifier is unavailable.');return;}try{const r=await fetch(apiBase+'/api/courses/'+slug+'/enroll',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error();}catch{setNotice('Could not save enrolment to your account. Please sign in and try again.');return;}}setEnrolled(p=>p.includes(id)?p:[...p,id]);};
  const nav=[['overview','Overview','⌂'],['catalogue','Course catalogue','▦'],['my-learning','My learning','◷'],['resources','Resource library','▤'],['research','Research centre','⌕'],['assessments','Assessments','✓'],['account','Account','♙'],...(role==='instructor'?[['manage','Course management','⚙']]:[]),...(account?.role==='ADMIN'?[['admin','Admin console','◆']]:[])];
  return <div className="app-shell">
   <aside className="sidebar"><a className="brand" href="#" onClick={e=>{e.preventDefault();setPage('overview')}}><span className="brand-mark">N</span><span><b>nova</b><small>KNOWLEDGE COMMONS</small></span></a>
@@ -206,9 +207,10 @@ function AssessmentCentre({account,courses}){
     setSubmissions(j.submissions||[]);
    }else{
     const details=await Promise.all(courses.map(async c=>{
+     const slug=c.slug||courseSlugs[c.id];
      const [courseRes,quizRes]=await Promise.all([
-      fetch(api+'/api/courses/'+({y1:'year-1-programming-foundations',y2:'year-2-programming-data-structures',y3:'year-3-operating-systems-networks',y4:'year-4-computation-language-engineering',y5:'year-5-application-cloud-engineering',y6:'year-6-advanced-systems-ai-security',y7:'year-7-specialisation-research'}[c.id]),{headers}),
-      fetch(api+'/api/courses/'+({y1:'year-1-programming-foundations',y2:'year-2-programming-data-structures',y3:'year-3-operating-systems-networks',y4:'year-4-computation-language-engineering',y5:'year-5-application-cloud-engineering',y6:'year-6-advanced-systems-ai-security',y7:'year-7-specialisation-research'}[c.id])+'/quizzes',{headers})
+      fetch(api+'/api/courses/'+slug,{headers}),
+      fetch(api+'/api/courses/'+slug+'/quizzes',{headers})
      ]);
      const cj=courseRes.ok?await courseRes.json():{course:null};
      const qj=quizRes.ok?await quizRes.json():{quizzes:[]};
