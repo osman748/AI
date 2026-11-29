@@ -397,16 +397,113 @@ Submit the protected counter, producer-consumer queue, bank-transfer implementat
 - C11 draft N1570, §5.1.2.4 (multi-threaded executions and data races): https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf — publicly available committee draft; not the final paid ISO publication.
 - *Operating Systems: Three Easy Pieces*, concurrency chapters: https://pages.cs.wisc.edu/~remzi/OSTEP/ — free online textbook.
 
-## Day 5: Deadlocks and Banker's Algorithm
+## Day 5: Deadlocks, resource allocation and safe states
 
-**Lesson**  
-Explain Coffman conditions, allocation graphs, safe states and the safety algorithm.
+**Study time:** 100–130 minutes  
+**Prerequisites:** Processes, threads, mutexes, critical sections and basic matrix arithmetic.  
+**Tools:** Paper or spreadsheet, Python 3.11+ or Java, and a local test environment.
 
-**Practical**  
-Work through Available/Allocation/Need matrices.
+### Learning outcomes
+1. State the four Coffman conditions for deadlock.
+2. Distinguish deadlock, starvation and livelock.
+3. Model resource allocation with allocation, request and available vectors.
+4. Apply the Banker's safety algorithm to determine whether a state is safe.
+5. Explain why a safe state is not the same as a deadlock-free future under arbitrary requests.
 
-**Evidence / check**  
-Find a safe sequence or explain why none exists.
+### 1. What is deadlock?
+A deadlock is a state in which a set of processes or threads are permanently blocked because each is waiting for a resource or event that another blocked member of the set must provide. A classic example is two threads that each hold one mutex and wait for the other.
+
+The four Coffman conditions are:
+1. **Mutual exclusion:** at least one resource is non-shareable.
+2. **Hold and wait:** a process holds resources while requesting more.
+3. **No preemption:** resources cannot be forcibly taken away under the model.
+4. **Circular wait:** a cycle exists in the resource-wait relationship.
+
+All four are necessary for the classical deadlock model. Breaking any one can prevent that class of deadlock, though practical systems have additional complexities.
+
+### 2. Deadlock versus starvation and livelock
+- **Deadlock:** participants cannot make progress because of a circular dependency.
+- **Starvation:** a participant is repeatedly denied resources or CPU time while other work proceeds.
+- **Livelock:** participants remain active and change state but fail to make useful progress, such as repeatedly backing off in synchrony.
+
+A system can be deadlock-free and still suffer starvation. Fairness policy and progress guarantees matter separately from deadlock prevention.
+
+### 3. Resource-allocation graph
+Represent processes as circles and resource types as boxes. An allocation edge from a resource to a process means an instance is held; a request edge from a process to a resource means it is waiting. For a single instance of each resource type, a cycle implies deadlock. With multiple instances, a cycle alone is not sufficient to prove deadlock.
+
+Draw a two-thread/two-mutex cycle: T1 holds A and requests B; T2 holds B and requests A. Identify the cycle and propose a consistent global lock order as a prevention strategy.
+
+### 4. Banker's algorithm: data model
+The Banker's algorithm assumes each process declares a maximum resource claim. For m resource types and n processes:
+- **Available[m]:** currently unallocated instances.
+- **Allocation[n][m]:** resources currently assigned.
+- **Max[n][m]:** maximum claim.
+- **Need[n][m] = Max − Allocation:** additional resources each process may still request.
+
+The algorithm checks whether there is an order in which all processes could finish using currently available resources plus resources released by earlier completed processes. This is a safety test under the declared maximum-claim model.
+
+### 5. Worked safety calculation
+Consider three resource types A, B, C and five processes. Let:
+
+```text
+Available = [3, 3, 2]
+
+Allocation       Max             Need
+P0 [0,1,0]       [7,5,3]         [7,4,3]
+P1 [2,0,0]       [3,2,2]         [1,2,2]
+P2 [3,0,2]       [9,0,2]         [6,0,0]
+P3 [2,1,1]       [2,2,2]         [0,1,1]
+P4 [0,0,2]       [4,3,3]         [4,3,1]
+```
+
+Start Work = [3,3,2]. P1's Need [1,2,2] is component-wise ≤ Work, so P1 can finish; add its Allocation [2,0,0], producing Work [5,3,2]. P3 can then finish because [0,1,1] ≤ [5,3,2]; release [2,1,1] to obtain [7,4,3]. P4 can finish, producing [7,4,5]. P0 can finish, producing [7,5,5]. Finally P2 can finish. One safe sequence is P1, P3, P4, P0, P2.
+
+The sequence is not necessarily unique. The condition is component-wise comparison, not a sum of resources.
+
+### 6. Guided algorithm
+Implement the safety check:
+1. Set Work = Available.
+2. Mark every process Finish = false.
+3. Find an unfinished process i with Need[i] ≤ Work.
+4. If found, set Work = Work + Allocation[i], mark it finished and append i to the sequence.
+5. Repeat until no further process can be selected.
+6. The state is safe if every process can be marked finished.
+
+Use a loop invariant: Work equals Available plus the allocations released by processes already placed in the safe sequence. This helps detect incorrect updates.
+
+### 7. Guided lab
+1. Implement the sample matrix and print each Work vector after a process completes.
+2. Verify the safe sequence manually.
+3. Change Available to [1, 0, 0] and run the algorithm again. Explain the result.
+4. Add input validation: dimensions must agree, values must be non-negative and Need must not contain negative entries.
+5. Generate small random matrices and compare the implementation with a brute-force permutation checker for small process counts.
+6. Explain why the algorithm requires maximum claims and why real systems may not know future requests.
+
+### 8. Independent practice
+Model a resource system with four processes and two resource types. Create one safe state and one unsafe state. Submit both matrices, the safety trace, and a short explanation. Then model two mutexes in code and demonstrate how a global lock order prevents the circular-wait condition. Use timeouts in any deadlock demonstration and run it only in a disposable local process.
+
+### 9. Knowledge check
+1. What are the four Coffman conditions?  
+   **Answer:** Mutual exclusion, hold-and-wait, no preemption and circular wait.
+2. Is a cycle in every resource-allocation graph sufficient to prove deadlock?  
+   **Answer:** Only in the single-instance-per-resource model; with multiple instances a cycle alone is not sufficient.
+3. What is the Need matrix?  
+   **Answer:** Max minus Allocation, component-wise.
+4. What does a safe sequence demonstrate?  
+   **Answer:** There is an order in which each process can obtain its remaining declared need, finish and release its allocation.
+5. Does an unsafe state mean the system is already deadlocked?  
+   **Answer:** No. It means the safety algorithm cannot guarantee completion for all processes under the declared claims; the system may still proceed.
+6. How does global lock ordering prevent a two-lock circular wait?  
+   **Answer:** Every thread acquires locks in the same order, so the dependency cycle cannot form.
+
+### 10. Mastery evidence
+Submit a correct implementation, matrix validation, trace for the sample safe state, a second safe and unsafe example, brute-force cross-check for small inputs, and a lock-order demonstration. Explain the model assumptions and its limitations.
+
+### 11. References
+- *Operating Systems: Three Easy Pieces*, concurrency and deadlock chapters: https://pages.cs.wisc.edu/~remzi/OSTEP/ — free online textbook.
+- Silberschatz, Galvin and Gagne, *Operating System Concepts*, deadlocks chapter — standard textbook; typically paid, library access may be available.
+- Linux man-pages, `pthread_mutex_lock(3)`: https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3.html — free manual page.
+- University of California Berkeley, operating systems lecture materials: https://cs162.org/ — free course materials; use the deadlock/resource-allocation topics.
 
 ## Day 6: POSIX socket lifecycle
 
