@@ -338,6 +338,47 @@ app.post("/api/instructor/submissions/:submissionId/grade", authenticate, allowR
   return res.json({ submission });
 }));
 
+app.get("/api/me/certificates", authenticate, asyncRoute(async (req, res) => {
+  const certificates = await prisma.certificate.findMany({
+    where: { userId: req.user!.id },
+    include: { course: { select: { title: true, year: true, slug: true } } },
+    orderBy: { issuedAt: "desc" }
+  });
+  return res.json({ certificates });
+}));
+
+app.post("/api/courses/:courseId/certificate", authenticate, asyncRoute(async (req, res) => {
+  const course = await prisma.course.findFirst({
+    where: { OR: [{ id: req.params.courseId }, { slug: req.params.courseId }], published: true },
+    include: { lessons: { where: { published: true }, select: { id: true } } }
+  });
+  if (!course) return res.status(404).json({ error: "Course not found." });
+  if (!course.lessons.length) return res.status(409).json({ error: "This programme has no published lessons to certify." });
+  const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: req.user!.id, courseId: course.id } } });
+  if (!enrollment && req.user!.role === "LEARNER") return res.status(403).json({ error: "Course enrolment required." });
+  const completed = await prisma.lessonProgress.count({
+    where: { userId: req.user!.id, completed: true, lessonId: { in: course.lessons.map(lesson => lesson.id) } }
+  });
+  if (completed !== course.lessons.length) return res.status(409).json({ error: "Complete every published lesson before requesting a certificate.", completedLessons: completed, totalLessons: course.lessons.length });
+  const certificate = await prisma.certificate.upsert({
+    where: { userId_courseId: { userId: req.user!.id, courseId: course.id } },
+    create: { userId: req.user!.id, courseId: course.id, certificateNumber: "NOVA-" + randomUUID().toUpperCase() },
+    update: {},
+    include: { course: { select: { title: true, year: true } }, user: { select: { name: true } } }
+  });
+  await audit(req, "CERTIFICATE_ISSUED", "Certificate", certificate.id);
+  return res.status(201).json({ certificate });
+}));
+
+app.get("/api/certificates/:certificateNumber/verify", asyncRoute(async (req, res) => {
+  const certificate = await prisma.certificate.findUnique({
+    where: { certificateNumber: req.params.certificateNumber },
+    include: { course: { select: { title: true, year: true } }, user: { select: { name: true } } }
+  });
+  if (!certificate) return res.status(404).json({ valid: false, error: "Certificate not found." });
+  return res.json({ valid: true, certificate: { certificateNumber: certificate.certificateNumber, learnerName: certificate.user.name, courseTitle: certificate.course.title, year: certificate.course.year, issuedAt: certificate.issuedAt } });
+}));
+
 const allowedFileTypes = ["application/pdf", "text/plain", "text/csv", "image/jpeg", "image/png", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"] as const;
 app.post("/api/files", authenticate, asyncRoute(async (req, res) => {
   const parsed = z.object({
