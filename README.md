@@ -23,7 +23,9 @@ Nova Knowledge Commons is a developing academic learning and research platform. 
 - `curricula/year-2/` through `curricula/year-7/` — source-aligned year scopes, day/quarter blocks and development status.
 - `docs/` — canonical curriculum map and research standards.
 - `research/` — evidence records, resource mappings and verification notes.
-- `platform/` — future application architecture and implementation documentation.
+- `platform/app/` — React/Vite Nova learner interface.
+- `platform/api/` — Express/TypeScript API, PostgreSQL/Prisma schema, migrations, seed data and Docker Compose deployment.
+- `.github/workflows/nova-platform-ci.yml` — frontend/backend build and Prisma validation checks.
 
 ## Current content status
 - WordPress has 20 published Year 1 instructional day pages, covering the two blocks in the supplied outline.
@@ -42,10 +44,21 @@ Nova Knowledge Commons is a developing academic learning and research platform. 
 ## Disclaimer
 Nova Knowledge Commons is an educational and research aid, not medical diagnostics, legal counsel or professional engineering safety certification. AI-generated explanations may contain errors; verify important claims against primary sources and course requirements.
 
-## Learning platform application
-An initial React/Vite MVP now lives in `platform/app/`. It includes a seven-year CS course catalogue, learner/instructor demo views, course enrolment, lesson navigation, browser-local progress, sample knowledge checks, a learning journal draft, a curated resource library and a research centre with a Scite external link. See `platform/app/README.md` for setup instructions and limitations.
+## Independent Nova learning platform
 
-The current MVP is a frontend prototype. It does not yet include production authentication, server-side persistence, secure file uploads, shared learner records, grading workflows, certificate verification or a direct Scite API integration.
+The independent React/Vite application is in `platform/app/`; the Express/TypeScript backend and PostgreSQL schema are in `platform/api/`.
 
+Implemented foundations:
+- Learner registration and sign-in with bcrypt password hashing and JWT-protected API routes.
+- Role-controlled instructor endpoints for course, lesson and assignment creation.
+- Persistent course enrolment, lesson completion, assignment submission and grading records.
+- Persistent research notes and a server-side search proxy for Crossref and Semantic Scholar.
+- PostgreSQL/Prisma schema and initial migration, seed data for the seven CS year shells, Docker Compose setup and GitHub Actions build checks.
+
+The frontend now connects to account, enrolment, lesson-progress and research-note APIs when the backend is running. The instructor preview selector is only a demo interface; backend instructor operations require a server-assigned instructor/admin role.
+
+This is a deployable development foundation, not a finished production LMS. Production deployment still requires a PostgreSQL instance, application hosting, strong secrets, HTTPS, backups, operational monitoring and end-to-end verification. Quiz engine, password recovery/email verification, MFA, secure file storage, certificates, full admin UI and broader automated tests remain outstanding. The starter course records are not substitutes for the full published workbooks.
+
+See `platform/app/README.md` and `platform/api/README.md` for setup instructions and the exact implemented scope.
 ## Project status
-The WordPress public curriculum and research portal remains active. The independent learning application has begun as an MVP in this repository; backend, security, persistent storage, testing and production deployment remain future milestones.
+The WordPress public curriculum and research portal remains active. The independent application now has a React frontend, authenticated API foundation, PostgreSQL schema/migration and container deployment configuration. Production hosting, full LMS functionality and end-to-end operational testing remain in progress.
