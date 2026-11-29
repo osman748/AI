@@ -29,11 +29,25 @@ jobs:
 
   backend:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: nova
+          POSTGRES_USER: nova
+          POSTGRES_PASSWORD: nova_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U nova -d nova"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     defaults:
       run:
         working-directory: platform/api
     env:
-      DATABASE_URL: postgresql://nova:nova_test_password@localhost:5432/nova
+      DATABASE_URL: postgresql://nova:nova_test_password@localhost:5432/nova?schema=public
       JWT_SECRET: ci-only-not-a-production-secret-123456789
     steps:
       - uses: actions/checkout@v4
@@ -43,4 +57,6 @@ jobs:
       - run: npm install
       - run: npx prisma validate
       - run: npm run db:generate
+      - run: npm run db:migrate
+      - run: npm run db:seed
       - run: npm run build
