@@ -1340,22 +1340,168 @@ Submit a versioned IaC repository, module interface, validated plan, state-prote
 - OpenTofu documentation: https://opentofu.org/docs/ — free open-source project documentation.
 - OWASP Secrets Management Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html — free security guidance.
 
-## Day 19: Kafka event streams
+## Day 19: Kafka event streams, partitions and delivery semantics
 
-**Lesson:** Topics, partitions, consumer groups, offsets, delivery semantics and idempotency.
+**Study time:** 110–140 minutes  
+**Prerequisites:** Distributed systems basics, APIs, databases, asynchronous processing and idempotency.  
+**Tools:** Local Kafka-compatible broker such as Apache Kafka in a disposable Compose environment, client library and test harness.
 
-**Practical and evidence:** Model an event-driven order pipeline and test duplicate handling.
+### Learning outcomes
+1. Explain topics, partitions, brokers, producers and consumers.
+2. Explain how partition keys affect ordering and parallelism.
+3. Distinguish consumer groups, offsets and committed progress.
+4. Compare at-most-once, at-least-once and effectively-once processing claims.
+5. Design idempotent consumers and handle retries, poison messages and schema evolution.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 1. Event-stream model
+A producer writes records to a topic. A topic is divided into partitions, and records within one partition are ordered by offset. A partition is replicated across brokers according to the cluster configuration. A consumer group distributes partition assignments among its members; within one group, a partition is normally consumed by one member at a time.
 
-## Day 20: GitOps integration capstone
+Ordering is generally guaranteed within a partition, not globally across all partitions. A partition key influences which partition receives a record. Choosing a key is therefore a correctness and scalability decision.
 
-**Lesson:** Versioned manifests, CI checks, deployment promotion, rollback and operational documentation.
+### 2. Offsets and consumer progress
+A consumer tracks offsets to record progress. Committing an offset before processing can lose work if the consumer crashes after commit but before the side effect. Committing after processing can lead to duplicate processing if the side effect succeeds but the commit fails. This is why consumers need idempotent processing and a deliberate offset strategy.
 
-**Practical and evidence:** Submit a working local stack, API docs, tests, threat model and deployment runbook.
+### 3. Worked example: enrolment event pipeline
+A Course API publishes CourseEnrolled with event ID, learner ID, course ID, occurred-at time and schema version. A notification consumer sends a welcome message; an analytics consumer updates aggregate counts. The event key may be course ID or learner ID depending on the ordering requirement. If learner-specific events must be ordered, learner ID may be a better partition key.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+The event must not contain unnecessary sensitive student information. Consumers should validate schema version and treat events as untrusted input.
 
+### 4. Delivery semantics
+- At-most-once: a message may be lost, but is not redelivered after the chosen commit point.
+- At-least-once: messages are retried until acknowledged, so duplicates are possible.
+- Exactly-once claims are scoped and depend on broker transactions, producer idempotence and how external side effects are integrated.
+
+A Kafka transaction does not automatically make a database write or email delivery exactly once. Use an outbox pattern or idempotent consumer design for external side effects.
+
+### 5. Guided lab
+1. Start a local broker in a disposable development environment.
+2. Create a topic with multiple partitions.
+3. Produce course-enrolment events with keys.
+4. Run a consumer group with two members and observe partition assignment.
+5. Commit offsets before and after processing in separate experiments.
+6. Simulate consumer restart and duplicate delivery.
+7. Add an idempotency store keyed by event ID.
+8. Test malformed/poison events and a retry/dead-letter policy.
+9. Observe ordering within a partition and explain why cross-partition ordering is not guaranteed.
+
+### 6. Independent practice
+Build an outbox-backed event publisher for assignment submission. Persist the business change and outbox record in one database transaction, then publish asynchronously. Make the consumer idempotent and record processed event IDs. Test process crashes between publish and acknowledgement, duplicate delivery, schema evolution and retry exhaustion.
+
+### 7. Knowledge check
+1. Where is ordering guaranteed in a partitioned topic?  
+   **Answer:** Within a single partition.
+2. What is a consumer group?  
+   **Answer:** A set of consumers cooperating to divide topic partitions.
+3. Why can at-least-once delivery create duplicates?  
+   **Answer:** A consumer may process a record successfully but fail before committing its offset.
+4. Does Kafka exactly-once automatically cover email or database side effects?  
+   **Answer:** No. External side effects need additional transactional/idempotency design.
+5. Why choose a partition key carefully?  
+   **Answer:** It affects ordering, partition distribution and consumer parallelism.
+
+### 8. Mastery evidence
+Submit topic/partition design, producer and consumer code, offset/commit strategy, idempotency tests, failure-injection results and an outbox design. Explain exactly which guarantees your implementation provides and which it does not.
+
+### 9. References
+- Apache Kafka documentation: https://kafka.apache.org/documentation/ — free official documentation.
+- Kafka design documentation: https://kafka.apache.org/documentation/#design — free official technical overview.
+- Confluent event-driven architecture patterns: https://developer.confluent.io/patterns/ — free educational materials; vendor-specific guidance.
+- Debezium outbox event router: https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html — free official documentation.
+
+## Day 20: GitOps integration capstone and operational defense
+
+**Study time:** 2–4 study sessions plus a 15–20 minute defense  
+**Prerequisites:** REST/API design, authentication, testing, containers, Kubernetes, IaC and event-stream fundamentals.  
+**Tools:** Git, local container runtime, local Kubernetes cluster if available, CI runner and documentation editor. No paid cloud deployment is required.
+
+### Learning outcomes
+1. Integrate API, persistence, tests, containers and deployment configuration.
+2. Define a Git-based deployment promotion and rollback process.
+3. Demonstrate secure configuration and secret handling.
+4. Produce operational runbooks, health checks and observability evidence.
+5. Defend architecture and reliability decisions with reproducible evidence.
+
+### 1. Capstone brief
+Build a small learning-platform service that supports course catalogue reads, learner enrolment, assignment submission and one asynchronous event flow. The project should demonstrate a coherent system rather than a collection of unrelated technology demos.
+
+### 2. Required architecture
+Include:
+- HTTP API with a versioned contract;
+- authentication and object-level authorization;
+- relational persistence with transaction boundaries;
+- cache only where justified by a measured or documented need;
+- container image and local orchestration;
+- CI pipeline for lint, tests, build and security checks;
+- version-controlled deployment manifests or IaC;
+- one asynchronous event workflow with idempotent consumer;
+- structured logs, metrics and health/readiness checks.
+
+A technology is not mandatory merely because it appears in the list. If a component is unnecessary, justify its exclusion.
+
+### 3. GitOps workflow
+A GitOps workflow treats version-controlled desired state as the source for deployment. A typical process:
+1. developer opens a pull request;
+2. CI runs tests, static checks and image build;
+3. reviewed changes are merged;
+4. a versioned image and deployment manifest are promoted;
+5. an environment reconciles actual state toward the approved desired state;
+6. rollout health is observed;
+7. rollback reverts to a known-good revision.
+
+Separate development, staging and production configuration. Do not store secrets in Git manifests; use an appropriate secret-management integration.
+
+### 4. Reliability and security evidence
+Demonstrate:
+- liveness and readiness checks;
+- resource requests/limits where Kubernetes is used;
+- graceful shutdown and database migration policy;
+- backup and restore test for persistent data;
+- authorization tests for private records;
+- rate limiting and safe error handling;
+- event duplicate handling;
+- observability for one failed request;
+- rollback or recovery procedure.
+
+### 5. Guided build
+1. Define the service contract and architecture diagram.
+2. Implement core API and database schema.
+3. Add authentication and authorization tests.
+4. Containerize the application and local database.
+5. Add CI with unit, integration and end-to-end tests.
+6. Add deployment manifests and secret-handling documentation.
+7. Add event producer/consumer and idempotency.
+8. Add health endpoints, structured logs and metrics.
+9. Simulate one failed deployment or dependency outage.
+10. Demonstrate rollback and document the evidence.
+
+### 6. Assessment rubric
+| Criterion | Weight | Evidence |
+|---|---:|---|
+| API and domain correctness | 20% | Contract, invariants and tests |
+| Security and data integrity | 20% | AuthZ, validation, transactions and secret handling |
+| Build/deployment automation | 20% | CI, container build, GitOps flow and rollback |
+| Reliability and observability | 20% | Health checks, fault tests, logs/metrics and runbooks |
+| Technical explanation and reproducibility | 20% | Documentation, setup, oral defense and limitations |
+
+A polished demo cannot compensate for insecure access control, missing data integrity or a non-reproducible build.
+
+### 7. Oral defense
+Present the architecture, demonstrate one learner workflow, show the CI pipeline and explain one failure-recovery scenario. Be prepared to answer:
+- Why did you choose these service boundaries?
+- How do you prevent duplicate enrolment and event processing?
+- What happens if the database or broker is unavailable?
+- How are secrets and private student records protected?
+- How can another engineer reproduce and roll back the deployment?
+
+### 8. Mastery evidence
+Submit source repository, versioned API contract, database migrations, tests, container configuration, CI pipeline, deployment manifests, event design, runbooks, threat model, cost assumptions and oral-defense notes. Include exact reproduction steps and known limitations.
+
+### 9. References
+- OpenGitOps principles: https://opengitops.dev/ — open principles and guidance.
+- Argo CD documentation: https://argo-cd.readthedocs.io/ — free official documentation.
+- Flux documentation: https://fluxcd.io/flux/ — free official documentation.
+- Kubernetes documentation: https://kubernetes.io/docs/ — free official documentation.
+- OWASP Application Security Verification Standard: https://owasp.org/www-project-application-security-verification-standard/ — free security standard.
 
 ## Final assessment
 Submit source, tests, architecture/API diagrams, setup instructions, security notes, cost assumptions and an oral defense. Never deploy paid cloud resources without explicit budget approval.
