@@ -20,7 +20,7 @@ Nova is an independent, multi-disciplinary learning and research platform. Compu
 
 ## Free research-source integration
 - **Crossref REST API:** public metadata search; no sign-up required. It provides DOI and publisher-deposited bibliographic metadata, and some records include abstracts and citation counts.
-- **Semantic Scholar Academic Graph API:** public paper search with abstracts, author metadata, citation counts and open-access PDF links where available. API availability and rate limits apply; an API key may be required for higher-volume use.
+- **Semantic Scholar Academic Graph API:** public paper search with abstracts, author metadata, citation counts and open-access PDF links where available. API availability and rate limits apply. Anonymous requests can be throttled; the research screen accepts an optional API key in the request header. Keep keys private and do not use this browser-only key field on shared devices.
 - Neither service should be treated as a Scite-equivalent citation-context classifier. A citation count does not show whether a paper supports or contradicts another paper. Nova therefore requires a researcher to read the relevant passage and record the reason for their classification.
 - Search requests are made from the browser to the providers. If a provider changes CORS policy, rate limits or API terms, a server-side proxy may be needed.
 - Research notes are saved in browser local storage only; they are not shared across devices or accounts.
