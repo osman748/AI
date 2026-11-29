@@ -39,7 +39,7 @@ for (const course of curriculum) {
     for (const line of lines) {
       if (heading.test(line)) {
         flush();
-        current = { title: line.replace(/^#{2,3}\s+/, "").trim(), lines: [line] };
+        current = { title: (course.year === 7 ? path.basename(file) + ": " : "") + line.replace(/^#{2,3}\s+/, "").trim(), lines: [line] };
       } else if (current) current.lines.push(line);
     }
     flush();
