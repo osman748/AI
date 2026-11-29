@@ -1,0 +1,22 @@
+# Secrets and environment configuration
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Node and build output
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.vite/
+coverage/
+*.log
+npm-debug.log*
+
+# Local database / uploaded development files
+*.sqlite
+*.db
+uploads/
