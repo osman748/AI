@@ -505,16 +505,158 @@ Submit a correct implementation, matrix validation, trace for the sample safe st
 - Linux man-pages, `pthread_mutex_lock(3)`: https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3.html — free manual page.
 - University of California Berkeley, operating systems lecture materials: https://cs162.org/ — free course materials; use the deadlock/resource-allocation topics.
 
-## Day 6: POSIX socket lifecycle
+## Day 6: POSIX socket lifecycle and client-server communication
 
-**Lesson**  
-Explain stream/datagram sockets, bind/listen/accept/connect and TCP byte-stream semantics.
+**Study time:** 110–140 minutes  
+**Prerequisites:** C functions, file descriptors, system calls, TCP/IP basics and error handling.  
+**Tools:** Linux VM or WSL, C compiler, shell, `ss`, `nc` and optional `strace`.
 
-**Practical**  
-Build or trace a TCP echo client/server.
+### Learning outcomes
+1. Explain a socket as an OS-managed communication endpoint.
+2. Trace the lifecycle of a TCP server socket and client socket.
+3. Distinguish listening sockets from connected sockets.
+4. Implement a small TCP echo server and client with robust I/O loops.
+5. Explain why TCP provides a byte stream rather than message boundaries.
 
-**Evidence / check**  
-Draw the client-server call sequence.
+### 1. What is a socket?
+A socket is an abstraction used by an application to communicate through a transport protocol. On POSIX systems, a socket is represented by a file descriptor, allowing many familiar descriptor operations to be used. A TCP socket identifies a communication endpoint using address family, IP address and port; a connected TCP connection is identified by the pair of endpoint addresses and ports.
+
+A socket is not a packet, and a TCP connection is not a sequence of application messages. TCP provides a reliable, ordered byte stream. If an application writes 100 bytes, the receiver may read them in chunks of different sizes. Applications must define framing.
+
+### 2. Server lifecycle
+A typical TCP server performs:
+1. `socket()`: create an endpoint.
+2. `setsockopt()`: configure options such as address reuse where appropriate.
+3. `bind()`: associate a local address and port.
+4. `listen()`: mark the socket as passive and establish a connection queue.
+5. `accept()`: obtain a new connected socket for one client.
+6. `recv()/read()` and `send()/write()`: exchange stream bytes.
+7. `close()`: release the connected descriptor; close the listening descriptor during shutdown.
+
+The listening socket remains available for additional clients. The connected socket returned by `accept` is a separate descriptor.
+
+### 3. Client lifecycle
+A TCP client normally:
+1. creates a socket;
+2. resolves or receives the server address;
+3. calls `connect()`;
+4. sends and receives application bytes;
+5. closes the descriptor.
+
+The TCP handshake is handled by the transport stack. The application should not attempt to implement the TCP handshake itself when using the normal socket API.
+
+### 4. Worked example: minimal echo server
+```c
+#include <arpa/inet.h>
+#include <errno.h>
+#include <netinet/in.h>
+#include <stdio.h>
+#include <string.h>
+#include <sys/socket.h>
+#include <unistd.h>
+
+int main(void) {
+    int listener = socket(AF_INET, SOCK_STREAM, 0);
+    if (listener < 0) { perror("socket"); return 1; }
+
+    int reuse = 1;
+    if (setsockopt(listener, SOL_SOCKET, SO_REUSEADDR, &reuse, sizeof(reuse)) < 0) {
+        perror("setsockopt"); close(listener); return 1;
+    }
+
+    struct sockaddr_in address = {0};
+    address.sin_family = AF_INET;
+    address.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    address.sin_port = htons(5050);
+
+    if (bind(listener, (struct sockaddr *)&address, sizeof(address)) < 0) {
+        perror("bind"); close(listener); return 1;
+    }
+    if (listen(listener, 8) < 0) {
+        perror("listen"); close(listener); return 1;
+    }
+
+    int client = accept(listener, NULL, NULL);
+    if (client < 0) {
+        perror("accept"); close(listener); return 1;
+    }
+
+    char buffer[1024];
+    ssize_t n;
+    while ((n = read(client, buffer, sizeof(buffer))) > 0) {
+        ssize_t sent = 0;
+        while (sent < n) {
+            ssize_t k = write(client, buffer + sent, (size_t)(n - sent));
+            if (k < 0) {
+                if (errno == EINTR) continue;
+                perror("write"); close(client); close(listener); return 1;
+            }
+            if (k == 0) break;
+            sent += k;
+        }
+    }
+    if (n < 0) perror("read");
+    close(client);
+    close(listener);
+    return n < 0 ? 1 : 0;
+}
+```
+
+This example binds only to loopback, so it is reachable only from the same host. It accepts one client and then exits. A production server needs a deliberate concurrency model, graceful shutdown, timeouts, robust partial I/O handling and resource limits.
+
+### 5. Framing: the stream has no message boundaries
+Suppose a client writes "HELLO" and then "WORLD". The server may receive "HELLOWORLD" in one read, or "HE" then "LLOWO" then "RLD", or other segmentations. TCP preserves byte order, not the boundaries of application writes.
+
+Common framing strategies include:
+- fixed-size records;
+- delimiter-terminated messages with escaping rules;
+- length-prefixed messages;
+- self-describing encodings with an explicit streaming parser.
+
+For a length-prefixed protocol, define byte order, maximum permitted length, malformed-input handling and whether the length includes the header. Never allocate an unbounded buffer based on an unauthenticated length field.
+
+### 6. Guided lab
+1. Compile the server and run it in a terminal.
+2. In a second terminal, connect using `nc 127.0.0.1 5050` and send multiple lines.
+3. Observe the listener with `ss -ltn` and the established connection with `ss -tn`.
+4. Use `strace -e trace=network,read,write,close` to inspect the system-call lifecycle.
+5. Modify the client to send a payload larger than the server's buffer; verify that the server loops over reads.
+6. Modify the echo loop to handle partial writes and `EINTR`.
+7. Run only on loopback. Do not expose an unauthenticated test server to a public network.
+
+### 7. Independent practice
+Implement a client that sends a length-prefixed UTF-8 message to the server. The server must:
+- read the complete fixed-size header;
+- decode the declared length in network byte order;
+- reject lengths above a documented maximum;
+- read exactly that many bytes or detect EOF;
+- return a length-prefixed response;
+- handle partial reads/writes and interrupted system calls.
+
+Test fragmented header delivery, fragmented payload delivery, empty messages, maximum length, oversized length, early client disconnect and malformed UTF-8. Include a timeout or clear shutdown path.
+
+### 8. Knowledge check
+1. What is the difference between the listening socket and the socket returned by `accept`?  
+   **Answer:** The listener accepts future connections; the accepted descriptor represents one connected client session.
+2. Does TCP preserve the boundaries of application `write` calls?  
+   **Answer:** No. TCP is a byte stream; the application must implement message framing.
+3. Why must a server loop around `read` and `write`?  
+   **Answer:** Reads may return fewer bytes than requested, writes may be partial, and calls may be interrupted.
+4. Why bind the teaching server to loopback?  
+   **Answer:** It limits access to the local host and reduces accidental exposure.
+5. What is the purpose of `listen`?  
+   **Answer:** It marks the socket as passive and configures a queue for incoming connection requests.
+
+### 9. Mastery evidence
+Submit source code, reproducible compile/run commands, `ss` and `strace` observations, a written lifecycle diagram, protocol framing specification and tests for fragmentation, partial I/O, oversized input and disconnects.
+
+### 10. References
+- Linux man-pages, `socket(2)`: https://man7.org/linux/man-pages/man2/socket.2.html — free manual page.
+- Linux man-pages, `bind(2)`: https://man7.org/linux/man-pages/man2/bind.2.html — free manual page.
+- Linux man-pages, `listen(2)`: https://man7.org/linux/man-pages/man2/listen.2.html — free manual page.
+- Linux man-pages, `accept(2)`: https://man7.org/linux/man-pages/man2/accept.2.html — free manual page.
+- Beej's Guide to Network Programming: https://beej.us/guide/bgnet/ — free online guide; review its licence before redistribution.
+- RFC 9293, Transmission Control Protocol: https://www.rfc-editor.org/rfc/rfc9293 — free IETF standard.
 
 ## Day 7: TCP reliability
 
