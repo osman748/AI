@@ -14,7 +14,7 @@ const courses = [
   { year: 4, slug: "year-4-computation-language-engineering", files: ["lessons/year-4/README.md"], mode: "day" },
   { year: 5, slug: "year-5-application-cloud-engineering", files: ["lessons/year-5/README.md"], mode: "day" },
   { year: 6, slug: "year-6-advanced-systems-ai-security", files: ["lessons/year-6/README.md"], mode: "section" },
-  { year: 7, slug: "year-7-specialisation-research", files: ["lessons/year-7/track-a.md","lessons/year-7/track-b.md","lessons/year-7/track-c1.md","lessons/year-7/track-c2.md","lessons/year-7/track-c3.md"], mode: "section" }
+  { year: 7, slug: "year-7-specialisation-research", files: ["lessons/year-7/track-a.md","lessons/year-7/track-b.md","lessons/year-7/track-c1.md","lessons/year-7/track-c2.md","lessons/year-7/track-c3.md"], mode: "day" }
 ];
 
 function extractSections(markdown, mode, prefix = "") {
