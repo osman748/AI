@@ -97,6 +97,38 @@ app.get("/api/courses/:courseId", asyncRoute(async (req, res) => {
   return res.json({ course });
 }));
 
+app.post("/api/instructor/courses", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({ slug: z.string().trim().min(3).max(100).regex(/^[a-z0-9-]+$/), year: z.number().int().min(1).max(7), title: z.string().trim().min(3).max(180), description: z.string().trim().min(10).max(3000), published: z.boolean().default(false) }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Invalid course details.", details: parsed.error.flatten() });
+  const course = await prisma.course.create({ data: parsed.data });
+  await audit(req, "COURSE_CREATED", "Course", course.id);
+  return res.status(201).json({ course });
+}));
+
+app.patch("/api/instructor/courses/:courseId", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({ title: z.string().trim().min(3).max(180).optional(), description: z.string().trim().min(10).max(3000).optional(), published: z.boolean().optional() }).refine(v => Object.keys(v).length > 0).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Provide at least one valid course field." });
+  const course = await prisma.course.update({ where: { id: req.params.courseId }, data: parsed.data });
+  await audit(req, "COURSE_UPDATED", "Course", course.id, parsed.data as Prisma.InputJsonValue);
+  return res.json({ course });
+}));
+
+app.post("/api/instructor/courses/:courseId/lessons", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({ title: z.string().trim().min(3).max(180), summary: z.string().trim().min(5).max(1000), body: z.string().max(50000).default(""), position: z.number().int().min(1), published: z.boolean().default(false) }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Invalid lesson details.", details: parsed.error.flatten() });
+  const lesson = await prisma.lesson.create({ data: { ...parsed.data, courseId: req.params.courseId } });
+  await audit(req, "LESSON_CREATED", "Lesson", lesson.id);
+  return res.status(201).json({ lesson });
+}));
+
+app.post("/api/instructor/courses/:courseId/assignments", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({ title: z.string().trim().min(3).max(180), instructions: z.string().trim().min(10).max(20000), maxPoints: z.number().int().min(1).max(10000).default(100), dueAt: z.string().datetime().optional(), published: z.boolean().default(false) }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Invalid assignment details.", details: parsed.error.flatten() });
+  const assignment = await prisma.assignment.create({ data: { ...parsed.data, dueAt: parsed.data.dueAt ? new Date(parsed.data.dueAt) : null, courseId: req.params.courseId } });
+  await audit(req, "ASSIGNMENT_CREATED", "Assignment", assignment.id);
+  return res.status(201).json({ assignment });
+}));
+
 app.post("/api/courses/:courseId/enroll", authenticate, asyncRoute(async (req, res) => {
   const course = await prisma.course.findFirst({ where: { id: req.params.courseId, published: true } });
   if (!course) return res.status(404).json({ error: "Course not found." });
