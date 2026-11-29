@@ -1,0 +1,32 @@
+# Nova API
+
+Express + TypeScript API, PostgreSQL and Prisma. This is the first persistent backend slice for Nova's independent learning platform.
+
+## Local setup
+1. Install Node.js 22+ and Docker.
+2. Copy `.env.example` to `.env`; set a unique random `JWT_SECRET` of at least 32 characters.
+3. Start PostgreSQL: `docker compose up -d db`.
+4. Install and prepare: `npm install && npm run db:generate && npm run db:dev -- --name initial`.
+5. Seed the seven curriculum course shells: `npm run db:seed`.
+6. Run the API: `npm run dev`. Health check: `GET http://localhost:4000/api/health`.
+
+For a one-command container deployment, set `POSTGRES_PASSWORD`, `JWT_SECRET` and `FRONTEND_ORIGIN`, then run `docker compose up --build -d`. The API container applies committed Prisma migrations at startup. Create and commit a migration before first deployment; do not use `prisma db push` for production.
+
+## Implemented API
+- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
+- `GET /api/courses`, `GET /api/courses/:courseId`, `POST /api/courses/:courseId/enroll`
+- `GET /api/me/courses`, `GET /api/lessons/:lessonId`, `POST /api/lessons/:lessonId/complete`
+- `POST /api/assignments/:assignmentId/submissions`, `GET /api/me/submissions`
+- `GET /api/instructor/submissions`, `POST /api/instructor/submissions/:submissionId/grade`
+- `GET /api/research-notes`, `POST /api/research-notes`, `DELETE /api/research-notes/:noteId`
+
+## Security baseline
+- Passwords are hashed with bcrypt (12 rounds); registration cannot self-assign instructor/admin roles.
+- JWT-protected routes and role checks protect learner/instructor operations.
+- Helmet, CORS allow-list, JSON body size cap, authentication rate limiting and Zod input validation are enabled.
+- Audit events record enrolment, lesson completion, submission, grading and research-note changes.
+- No user file upload or public assignment attachment endpoint is enabled yet. Do not store learner uploads on an ephemeral application filesystem.
+- Set a strong unique JWT secret, enforce HTTPS at the hosting edge, use managed database backups, restrict database network access, rotate credentials and configure log retention before production use.
+
+## Current scope limitations
+This is an initial backend foundation, not a finished production LMS. Instructor course/lesson authoring, quiz engine, email verification, password reset, refresh-token rotation, MFA, file storage, payment/certificates, admin UI, comprehensive tests and frontend API wiring remain to be implemented. The seed creates course shells and short starter lesson descriptions only; it does not replace the full published curriculum workbooks.
