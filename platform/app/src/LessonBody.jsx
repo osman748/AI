@@ -20,6 +20,7 @@ export default function LessonBody({ content = '' }) {
   let code = [];
   let inCode = false;
   let codeLanguage = '';
+  let tableRows = [];
 
   const flushParagraph = () => {
     if (paragraph.length) {
@@ -35,6 +36,15 @@ export default function LessonBody({ content = '' }) {
       listType = null;
     }
   };
+  const flushTable = () => {
+    if (!tableRows.length) return;
+    const cells = row => row.trim().replace(/^\\|/, '').replace(/\\|$/, '').split('|').map(cell => cell.trim());
+    const rows = tableRows.filter(row => !/^\\|?\\s*:?-{3,}/.test(row));
+    const parsed = rows.map(cells);
+    const headers = parsed[0] || [];
+    blocks.push(<div className="lesson-table-wrap" key={blocks.length}><table className="lesson-table"><thead><tr>{headers.map((cell, i) => <th key={i}>{inline(cell)}</th>)}</tr></thead><tbody>{parsed.slice(1).map((row, ri) => <tr key={ri}>{headers.map((_, ci) => <td key={ci}>{inline(row[ci] || '')}</td>)}</tr>)}</tbody></table></div>);
+    tableRows = [];
+  };
   const flushCode = () => {
     blocks.push(<pre className="lesson-code" key={blocks.length}><code data-language={codeLanguage}>{code.join('\n')}</code></pre>);
     code = [];
@@ -45,14 +55,16 @@ export default function LessonBody({ content = '' }) {
     const trimmed = line.trim();
     if (trimmed.startsWith('```')) {
       if (inCode) { flushCode(); inCode = false; }
-      else { flushParagraph(); flushList(); inCode = true; codeLanguage = trimmed.slice(3).trim(); }
+      else { flushParagraph(); flushList(); flushTable(); inCode = true; codeLanguage = trimmed.slice(3).trim(); }
       continue;
     }
     if (inCode) { code.push(line); continue; }
+    if (trimmed.startsWith('|')) { flushParagraph(); flushList(); tableRows.push(trimmed); continue; }
+    if (tableRows.length) flushTable();
     if (!trimmed) { flushParagraph(); flushList(); continue; }
     const heading = trimmed.match(/^(#{1,4})\s+(.+)$/);
     if (heading) {
-      flushParagraph(); flushList();
+      flushParagraph(); flushList(); flushTable();
       const level = Math.min(4, heading[1].length + 1);
       const Tag = `h${level}`;
       blocks.push(<Tag key={blocks.length}>{inline(heading[2])}</Tag>);
