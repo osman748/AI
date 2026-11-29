@@ -119,9 +119,12 @@ app.patch("/api/instructor/courses/:courseId", authenticate, allowRoles("INSTRUC
 }));
 
 app.post("/api/instructor/courses/:courseId/lessons", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
-  const parsed = z.object({ title: z.string().trim().min(3).max(180), summary: z.string().trim().min(5).max(1000), body: z.string().max(50000).default(""), position: z.number().int().min(1), published: z.boolean().default(false) }).safeParse(req.body);
+  const parsed = z.object({ title: z.string().trim().min(3).max(180), summary: z.string().trim().min(5).max(1000), body: z.string().max(50000).default(""), position: z.number().int().min(1).optional(), published: z.boolean().default(false) }).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Invalid lesson details.", details: parsed.error.flatten() });
-  const lesson = await prisma.lesson.create({ data: { ...parsed.data, courseId: req.params.courseId } });
+  const course = await prisma.course.findUnique({ where: { id: req.params.courseId } });
+  if (!course) return res.status(404).json({ error: "Course not found." });
+  const latest = await prisma.lesson.aggregate({ where: { courseId: course.id }, _max: { position: true } });
+  const lesson = await prisma.lesson.create({ data: { ...parsed.data, position: parsed.data.position ?? ((latest._max.position ?? 0) + 1), courseId: req.params.courseId } });
   await audit(req, "LESSON_CREATED", "Lesson", lesson.id);
   return res.status(201).json({ lesson });
 }));
