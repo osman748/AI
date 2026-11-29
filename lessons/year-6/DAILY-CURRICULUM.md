@@ -7,183 +7,255 @@
 ### Module 1 — Day 1: RAII and deterministic lifetime
 
 **Learning outcomes**
-- Explain the central ideas in raii and deterministic lifetime and relate them to c++ ownership and atomics.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+- Distinguish automatic, dynamic and static storage duration from object lifetime.
+- Explain constructors, destructors, stack unwinding and RAII.
+- Use a scope-bound owner to guarantee resource release on both normal and exceptional exits.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: RAII and deterministic lifetime. Connect the result to the module's wider engineering objective: Explain stack/heap lifetime, constructors, destructors and RAII; trace resource release on normal and exceptional exits.
+**Lesson: the resource-lifetime problem**
+A resource is something that must be acquired and later released: heap memory, a file descriptor, a mutex lock or a network handle. A leak occurs when release is skipped; a double-free occurs when two paths both believe they own the same resource. Manual cleanup is fragile because every return and error branch must remember to release the resource.
+
+C++ uses object lifetime to make cleanup deterministic. When an object leaves scope, its destructor runs. Resource Acquisition Is Initialization (RAII) binds resource ownership to an object's lifetime: acquire in a constructor or factory, release in the destructor. Stack unwinding also destroys already-constructed local objects when an exception propagates.
+
+**Worked example**
+```cpp
+#include <fstream>
+#include <stdexcept>
+#include <string>
+
+std::string first_line(const std::string& path) {
+    std::ifstream file(path);       // acquires file resource
+    if (!file) throw std::runtime_error("cannot open file");
+    std::string line;
+    std::getline(file, line);
+    return line;                    // file destructor closes it
+}
+```
+The file closes whether the function returns normally or throws after opening it. The object owns the stream resource; callers do not need a separate close call. This is the core RAII guarantee.
 
 **Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+1. Compile with C++20 and enable warnings (for example, `-Wall -Wextra -Wpedantic`).
+2. Add a small scope-logging class whose constructor prints “acquire” and destructor prints “release”.
+3. Test normal scope exit, an early return and an exception thrown after construction.
+4. Draw the order in which two local objects are destroyed; destruction is reverse construction order.
+5. Use AddressSanitizer/LeakSanitizer where available, while noting that tools complement rather than replace ownership reasoning.
 
 **Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Implement a small `ScopedTimer` that records a start time in its constructor and reports elapsed time in its destructor. Make it non-copyable if copying would cause duplicate reports. Test nested scopes and exception unwinding.
 
 **Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+1. Why does RAII work during exception unwinding?
+2. What is the difference between storage duration and object lifetime?
+3. Why should a destructor generally not throw?
+4. Which object should own a file handle shared by several functions?
 
 **Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Submit source, compiler command, output for all three exit paths, and a diagram showing construction/destruction order. Explain one limitation of your design and include a reproducible README.
 
 **Suggested open resources**
-C++ reference documentation; cppreference memory model and smart-pointer sections; GoogleTest documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+The C++ Core Guidelines sections on resource management; cppreference entries for object lifetime, constructors/destructors and `std::ifstream`. Verify current access and redistribution terms before reusing material.
 
 ---
-
 ### Module 1 — Day 2: Unique and shared ownership
 
 **Learning outcomes**
-- Explain the central ideas in unique and shared ownership and relate them to c++ ownership and atomics.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+- Select `std::unique_ptr` or `std::shared_ptr` based on an explicit ownership model.
+- Explain move transfer, reference counting, weak references and ownership cycles.
+- Identify when a non-owning reference is safer and clearer than shared ownership.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Unique and shared ownership. Connect the result to the module's wider engineering objective: Compare unique_ptr and shared_ptr; model ownership transfer and reference-counting costs; identify cycles and weak_ptr use.
+**Lesson: ownership is a design decision**
+Ownership answers: who is responsible for the resource's lifetime? Prefer one clear owner. `std::unique_ptr<T>` expresses exclusive ownership; it cannot be copied, but can be moved. A move transfers responsibility and leaves the source empty. `std::shared_ptr<T>` expresses shared lifetime using a control block and reference count. Copies share ownership; destruction of the final owning pointer destroys the object. The control block and atomic reference-count operations have costs, so shared ownership should not be the default.
+
+A `std::weak_ptr<T>` observes an object managed by shared pointers without extending its lifetime. Call `lock()` to obtain a temporary shared owner; it may fail if the object has already been destroyed. This breaks cycles such as parent-child graphs where both sides otherwise own each other.
+
+**Worked example**
+```cpp
+#include <memory>
+#include <iostream>
+
+struct Document { explicit Document(int n) : id(n) {} int id; };
+
+int main() {
+    auto owner = std::make_unique<Document>(7);
+    auto recipient = std::move(owner);
+    std::cout << (owner == nullptr) << "\\n"; // 1: ownership moved
+    std::cout << recipient->id << "\\n";       // 7
+}
+```
+There is exactly one owner after the move. If two independent components truly need to keep an object alive, use `shared_ptr`; if one component merely needs temporary access, pass a reference or pointer with a documented lifetime instead.
 
 **Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+1. Draw an ownership graph for a document editor: editor owns documents; a search operation only borrows one.
+2. Implement the graph with `unique_ptr` and pass `Document&` to read-only functions.
+3. Change the design so two sessions legitimately share a cache entry; justify `shared_ptr`.
+4. Create a parent/child shared-pointer cycle, observe why destruction does not occur, then replace one edge with `weak_ptr`.
+5. Check moved-from pointers before dereferencing; never assume a moved-from `unique_ptr` still owns the object.
 
 **Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Implement a small tree with exclusive child ownership. Add a non-owning parent observer and document its lifetime invariant. Compare it with a shared-ownership design in a one-page decision note.
 
 **Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+1. What does moving a `unique_ptr` transfer?
+2. Why can shared-pointer cycles leak?
+3. Does `weak_ptr` keep an object alive?
+4. When is a reference preferable to another smart pointer?
 
 **Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Submit the ownership diagram, code, tests for moved-from and expired weak pointers, and a short trade-off analysis covering clarity, lifetime and overhead.
 
 **Suggested open resources**
-C++ reference documentation; cppreference memory model and smart-pointer sections; GoogleTest documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+cppreference: `unique_ptr`, `shared_ptr`, `weak_ptr`; C++ Core Guidelines ownership rules. Check the current standard/library version used by your compiler.
 
 ---
-
 ### Module 1 — Day 3: Templates, constexpr and concepts
 
 **Learning outcomes**
-- Explain the central ideas in templates, constexpr and concepts and relate them to c++ ownership and atomics.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+- Explain how function and class templates support generic programming.
+- Distinguish compile-time evaluation from runtime execution.
+- Constrain template interfaces with concepts and interpret useful compiler diagnostics.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Templates, constexpr and concepts. Connect the result to the module's wider engineering objective: Use templates, constexpr/consteval and concepts to express compile-time constraints; distinguish compile-time from runtime work.
+**Lesson: reusable algorithms with checked requirements**
+A template is a parameterized program pattern. The compiler instantiates it for concrete types or values. Templates allow one algorithm to work with multiple types without runtime type checks. A concept names a compile-time requirement that a type must satisfy. Constraints make interfaces clearer and move errors closer to the point of use.
+
+`constexpr` permits an expression or function to be evaluated at compile time when its inputs and operations allow it; it can also be called at runtime. `consteval` requires immediate compile-time evaluation. Neither keyword means “all calls are automatically faster”; use them to express semantics and enable compile-time validation.
+
+**Worked example**
+```cpp
+#include <concepts>
+#include <iostream>
+
+template <std::integral T>
+constexpr T square(T value) {
+    return value * value;
+}
+
+int main() {
+    constexpr int answer = square(6); // compile-time result: 36
+    std::cout << answer << '\\n';
+    std::cout << square(2L) << '\\n'; // valid for another integral type
+}
+```
+The concept `std::integral` restricts the template argument. Calling `square(2.5)` fails constraint checking rather than silently accepting a floating-point type. Be aware that integer multiplication can overflow; compile-time evaluation does not remove that domain issue.
 
 **Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+1. Compile the example with a C++20 compiler.
+2. Add a deliberately invalid call and read the diagnostic: identify the failed constraint.
+3. Write a generic `clamp_value` or `sum_range` function constrained by the operations it needs.
+4. Add `static_assert` checks for known compile-time cases.
+5. Compare a template overload with a runtime-polymorphic interface; record the trade-off in compile-time complexity, code size and flexibility.
 
 **Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Create a `FixedBuffer<T, N>` type whose capacity is a non-type template parameter. Validate `N > 0` at compile time and test integer and string element types. Explain which checks happen at compile time and which still happen at runtime.
 
 **Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+1. What does template instantiation produce?
+2. How does a concept improve a template interface?
+3. Can a constexpr function execute at runtime?
+4. Why does compile-time evaluation not guarantee arithmetic safety?
 
 **Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Submit code, compiler version, one successful and one intentionally failing compilation, static assertions, and a short explanation of the type requirements.
 
 **Suggested open resources**
-C++ reference documentation; cppreference memory model and smart-pointer sections; GoogleTest documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+cppreference: templates, constraints/concepts, constexpr and static_assert; C++20 compiler documentation. Verify feature support in the compiler you use.
 
 ---
-
 ### Module 1 — Day 4: Memory ordering and acquire-release
 
 **Learning outcomes**
-- Explain the central ideas in memory ordering and acquire-release and relate them to c++ ownership and atomics.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+- Define data race, atomic operation, synchronizes-with and happens-before.
+- Explain why atomicity alone does not automatically publish unrelated data.
+- Use release/acquire ordering to publish data safely and identify when relaxed ordering is sufficient.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Memory ordering and acquire-release. Connect the result to the module's wider engineering objective: Explain data races, atomic operations and happens-before; compare relaxed, acquire and release ordering without assuming stronger ordering is always needed.
+**Lesson: ordering is about visibility**
+A data race occurs when conflicting accesses to the same memory location happen concurrently, at least one access is a write, and the accesses are not properly ordered or atomic. In C++, a data race causes undefined behaviour. An atomic variable prevents a race on that atomic object, but it does not automatically make every other variable safe.
+
+Memory ordering specifies constraints on how operations become visible between threads. A release store can publish preceding writes; an acquire load that reads from that release (or its release sequence) establishes a synchronizes-with relationship. This creates a happens-before path for the published data. Relaxed operations guarantee atomicity and a per-object modification order, but do not establish this publication relationship.
+
+**Worked example**
+```cpp
+#include <atomic>
+#include <thread>
+#include <iostream>
+
+int payload = 0;
+std::atomic<bool> ready{false};
+
+int main() {
+    std::thread producer([] {
+        payload = 42;
+        ready.store(true, std::memory_order_release);
+    });
+    std::thread consumer([] {
+        while (!ready.load(std::memory_order_acquire)) { }
+        std::cout << payload << '\\n'; // sees the published write
+    });
+    producer.join();
+    consumer.join();
+}
+```
+The release/acquire pair orders the non-atomic write to `payload` before the consumer reads it, provided the acquire load observes the release store. Replacing both operations with relaxed ordering removes that synchronization and makes the non-atomic concurrent access unsafe.
 
 **Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+1. Compile with thread support and run repeatedly; do not treat a successful run as proof of correctness.
+2. Draw the two threads as timelines and mark the release/acquire edge.
+3. Explain why making only `ready` atomic is not enough if the consumer reads `payload` without synchronization.
+4. Use ThreadSanitizer on an intentionally broken variant where practical.
+5. Compare a mutex-protected publication design with the atomic flag; prefer the simpler design unless measurements justify the complexity.
 
 **Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Implement a one-time configuration publisher. Write the configuration fully before setting an atomic ready flag with release semantics; readers must acquire before reading. Document initialization assumptions and shutdown behavior.
 
 **Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+1. What does release publish?
+2. What must the acquire load observe to synchronize with the release?
+3. What does relaxed ordering still guarantee?
+4. Why is “it worked on my machine” not evidence that a memory-ordering design is correct?
 
 **Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Submit the timeline diagram, code, compiler command, test/sanitizer output if available, and a written happens-before argument. Never infer correctness solely from stress-test success.
 
 **Suggested open resources**
-C++ reference documentation; cppreference memory model and smart-pointer sections; GoogleTest documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+cppreference: atomic memory order and C++ multithreading; C++ Core Guidelines concurrency rules. Use the C++ standard/compiler documentation for precise guarantees.
 
 ---
-
 ### Module 1 — Day 5: Concurrent ring-buffer implementation
 
 **Learning outcomes**
-- Explain the central ideas in concurrent ring-buffer implementation and relate them to c++ ownership and atomics.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+- Specify a bounded ring buffer's capacity, full/empty semantics and concurrency contract.
+- Implement and test a correct single-threaded ring buffer before adding concurrency.
+- Explain why lock-free algorithms require proven invariants and memory-order reasoning.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Concurrent ring-buffer implementation. Connect the result to the module's wider engineering objective: Design and test a bounded ring buffer; use CMake, GoogleTest, sanitizers and stress tests; treat lock-free performance as a hypothesis.
+**Lesson: bounded queues**
+A ring buffer stores elements in a fixed-size array and wraps indices around at the end. For capacity (N), an index can advance with `(index + 1) % N`. A queue is empty when read and write positions are equal in a common design. If one slot is deliberately left unused, it is full when advancing the write index would equal the read index; usable capacity is then (N-1). Another design stores an explicit count or sequence numbers to use all slots.
+
+Concurrency changes the problem. Multiple producers or consumers can race while updating indices and slots. “Make the indices atomic” is not a complete correctness proof: slot ownership, publication, wraparound and memory ordering all matter. Begin with a mutex-protected implementation; only pursue lock-free design after defining and proving its invariants.
+
+**Worked example: wraparound**
+For an array of capacity 4 with one slot reserved, usable capacity is 3. Starting with read=0 and write=0, enqueue A, B, C gives write positions 1, 2, 3. The next enqueue is rejected because advancing write from 3 wraps to 0, which equals read. Dequeue A advances read to 1; enqueue D writes at index 3 and wraps write to 0. This example should be traced in a table before coding.
 
 **Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+1. Implement `try_push` and `try_pop` for a single-threaded fixed-capacity buffer.
+2. Test empty pop, full push, FIFO order, wraparound, repeated cycles and capacity 1.
+3. Add a mutex and run producer/consumer threads; verify every produced sequence number is consumed exactly once.
+4. Stress-test with randomized yields and compare counts/checksums, while recognizing tests cannot prove absence of all races.
+5. Run AddressSanitizer and ThreadSanitizer where supported. Record compiler, flags and platform.
 
 **Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Write a short design specification for an SPSC (single-producer, single-consumer) lock-free version. State which thread owns each index, when a slot becomes readable/writable, and the release/acquire edges required for publishing an element and freeing a slot. Do not claim lock-free correctness until the invariants are reviewed and tested against a reference implementation.
 
 **Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+1. Why does the reserved-slot design have capacity (N-1)?
+2. What invariant prevents reading an unwritten slot?
+3. Why are atomic indices alone insufficient?
+4. What is the difference between thread-safe and lock-free?
 
 **Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Submit the sequential and mutex versions, test suite, wraparound trace, throughput measurements only if actually measured, and a one-page SPSC correctness argument. Include known limitations.
 
 **Suggested open resources**
-C++ reference documentation; cppreference memory model and smart-pointer sections; GoogleTest documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+C++ Core Guidelines concurrency guidance; cppreference atomics and containers; GoogleTest and sanitizer documentation. Treat performance claims as hypotheses until measured on a stated platform.
 
 ---
-
 ## Module 2: Rust ownership and async runtime
 
 ### Module 2 — Day 1: Move semantics and borrowing
