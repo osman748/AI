@@ -7,179 +7,1159 @@ Explain JVM execution and object behavior; analyze tree complexity; implement ba
 
 ## Day 1: JVM execution model
 
-**Lesson focus**  
-Trace source code through compilation, class loading, bytecode verification and execution. Distinguish JDK, JRE and JVM; inspect bytecode with javap.
+**Study time:** 90–120 minutes  
+**Prerequisites:** Basic Java syntax, variables, methods and the command line.  
+**Tools:** JDK 17 or later, terminal, text editor, and `javap` (included with the JDK). No paid service is required.
 
-**Practical session**  
-Compile a small Java program and inspect its bytecode. Explain why bytecode is not the same as machine code.
+### Learning outcomes
+By the end of this lesson, you should be able to:
+1. Distinguish the JDK, JVM and Java class-file format.
+2. Trace source code through compilation, class loading, verification, linking and execution.
+3. Explain what bytecode instructions represent and why bytecode is not native machine code.
+4. Use `javac` and `javap -c -v` to inspect a compiled class.
+5. Explain, at a high level, how interpretation and just-in-time compilation can both contribute to execution.
 
-**Exercise / evidence**  
-Deliverable: annotated execution trace.
+### 1. The problem the JVM solves
+A compiled native program is commonly built for a particular instruction-set architecture and operating-system ABI. A Java compiler instead translates Java source into a platform-neutral class-file format. A compatible Java Virtual Machine implementation on the target platform loads and executes that bytecode. This is a major portability mechanism, but it does not mean every Java program behaves identically on every machine: native libraries, file paths, encodings, available resources and JVM versions can still matter.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+Keep three terms separate:
+- **JDK (Java Development Kit):** development tools and a runtime environment, including tools such as `javac` and `javap`.
+- **JVM (Java Virtual Machine):** the abstract machine and runtime implementation that loads and executes class files.
+- **JRE (Java Runtime Environment):** the runtime components needed to run Java applications. Modern distributions package and name runtime components differently; do not assume every vendor provides a separately downloadable JRE.
+
+### 2. The execution pipeline
+A useful mental model is:
+
+1. **Source:** a developer writes `.java` files.
+2. **Compilation:** `javac` checks Java language rules and emits `.class` files.
+3. **Loading:** a class loader locates class definitions and creates runtime representations.
+4. **Verification and linking:** the JVM checks class-file structure and bytecode safety constraints, resolves symbolic references as required, and prepares class state.
+5. **Initialization:** static initialization runs when the class is actively initialized.
+6. **Execution:** the JVM executes bytecode. Implementations may interpret instructions, compile hot code to native machine code, or use other optimizations.
+
+These are conceptual stages, not a promise that every implementation performs every internal operation in one simple linear pass. Class loading and resolution can be lazy, and JIT compilation is an implementation strategy rather than a Java language guarantee.
+
+### 3. Worked example: compile, run, inspect
+Create `ExecutionTrace.java`:
+
+```java
+public class ExecutionTrace {
+    static int twice(int value) {
+        return value * 2;
+    }
+
+    public static void main(String[] args) {
+        int input = 21;
+        int result = twice(input);
+        System.out.println("Result: " + result);
+    }
+}
+```
+
+Compile and run:
+
+```sh
+javac ExecutionTrace.java
+java ExecutionTrace
+```
+
+Expected output:
+
+```text
+Result: 42
+```
+
+Inspect the bytecode:
+
+```sh
+javap -c -v ExecutionTrace
+```
+
+Find the `main` method and the call to `twice`. You should see instructions that load constants or local variables, invoke a method, store a result and call `println`. The exact offsets, constant-pool indexes and instruction sequence can differ between compiler versions. Explain the operation each instruction performs rather than memorising numeric offsets.
+
+### 4. Understand the method call
+When `main` calls `twice(21)`, the JVM's abstract execution model creates a frame for the invoked method. Its local-variable area receives the argument value; the method computes the product and returns an integer. The caller then continues with the returned value. The frame model helps reason about method calls, but do not equate it too literally with a guaranteed physical memory layout in a particular JVM.
+
+### 5. Guided investigation
+Work through these prompts in order:
+1. Run `java -version` and `javac -version`. Record vendor and version.
+2. Compile the example. List the files created and explain why the `.class` file is not a native executable for one CPU.
+3. Run `javap -c ExecutionTrace`. Locate the invocation of `twice`.
+4. Change the input to 30. Predict the output before running the program.
+5. Add a second method that returns the square of its input. Inspect the new method's bytecode.
+6. Compile with `javac -g` and compare debug information with a build made without `-g`. Explain what debug metadata is for.
+
+**Hint:** Start by identifying the method boundaries in the disassembly. Then trace values from the caller's local variables into the callee and back through the return instruction.
+
+### 6. Independent practice
+Create a class with:
+- a method that converts Celsius to Fahrenheit;
+- a method that computes a rectangle's area;
+- a `main` method that calls both methods with at least two test inputs.
+
+Submit the source, exact compile/run commands, expected and actual output, and a short annotated `javap -c` excerpt. Include one test that would fail if you accidentally used addition instead of multiplication for area.
+
+### 7. Knowledge check
+1. Which tool normally translates Java source into class files?  
+   **Answer:** `javac`. The JVM executes the resulting class-file bytecode.
+2. Is bytecode the same as native CPU machine code?  
+   **Answer:** No. Bytecode is defined by the JVM class-file instruction set; a JVM implementation interprets it or compiles it for the host as appropriate.
+3. Does the Java language specification require a particular JIT compiler?  
+   **Answer:** No. JIT compilation is a common JVM implementation technique, not a required Java-language feature.
+4. Why can a Java program still have platform-dependent behaviour?  
+   **Answer:** It may depend on native libraries, OS interfaces, file systems, encodings, hardware resources or implementation details beyond the portable language and class-file contract.
+
+**Common misconception:** “Write once, run anywhere” means no environment differences exist. The accurate claim is narrower: compatible JVMs provide a common execution contract for class files, while external dependencies and platform assumptions still need testing.
+
+### 8. Mastery evidence
+A satisfactory submission contains a reproducible build, correct output for at least three inputs, a bytecode trace that identifies the method invocation and return, and a paragraph distinguishing the JDK, JVM and class-file format. A successful run alone is not enough; the explanation and trace are part of the evidence.
+
+### 9. References
+- Oracle, *The Java Virtual Machine Specification*, Java SE 17, Chapter 2 (The Structure of the JVM) and Chapter 5 (Loading, Linking, and Initializing): https://docs.oracle.com/javase/specs/jvms/se17/html/ — free to read; specification text, not a step-by-step tutorial.
+- Oracle, *The Java Language Specification*, Java SE 17, Chapter 12 (Execution): https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html — free to read.
+- OpenJDK, `javap` tool documentation: https://docs.oracle.com/en/java/javase/17/docs/specs/man/javap.html — free to read; command reference.
+- Dev.java learning material: https://dev.java/learn/ — free learning material; use the relevant language and runtime sections.
+
 
 ## Day 2: Stack frames and method calls
 
-**Lesson focus**  
-Model local variables, operand stack, frame creation/return and recursion. Explain stack overflow without claiming every JVM uses identical physical layouts.
+**Study time:** 90–120 minutes  
+**Prerequisites:** Day 1's source-to-bytecode pipeline, Java methods, parameters, return values and basic recursion.  
+**Tools:** JDK 17+, terminal, editor and `javap`.
 
-**Practical session**  
-Trace nested calls and recursion; estimate frame growth conceptually.
+### Learning outcomes
+You will be able to:
+1. Explain a method invocation using the JVM frame model.
+2. Distinguish a method's local variables, operand stack and runtime constant-pool references at a conceptual level.
+3. Trace nested calls and recursive calls without confusing caller and callee state.
+4. Identify a base case and recursive case and predict recursion depth.
+5. Diagnose a `StackOverflowError` and distinguish it from heap exhaustion.
 
-**Exercise / evidence**  
-Exercise: draw frame snapshots for a recursive factorial.
+### 1. Why a frame model matters
+A method call needs a place to keep the method's current execution state. The JVM specification models this with a *frame* associated with each method invocation. A frame contains a local-variable array, an operand stack and a reference to the run-time constant pool of the current class. A frame is created when a method is invoked and discarded when that invocation completes normally or abruptly.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+Do not confuse the abstract JVM frame with a fixed-size physical stack record. The JVM specification defines observable execution semantics; a particular runtime may optimise, inline or otherwise represent calls internally.
+
+### 2. Local variables and operand stack
+For an instance method, local variable slot 0 conventionally holds `this`; parameter values occupy subsequent local-variable slots according to JVM rules. A static method has no `this` parameter. The operand stack is used by bytecode instructions to hold intermediate values while an expression is evaluated.
+
+Consider:
+
+```java
+static int combine(int a, int b) {
+    int total = a + b;
+    return total * 2;
+}
+```
+
+At a conceptual level, the method receives two integer parameters, loads them, adds them, stores the sum in a local variable, loads that value, multiplies it by two and returns the result. Use `javap -c -v` to inspect the concrete instruction sequence produced by your compiler. The exact bytecode offsets and constant-pool indexes are not the concept to memorise.
+
+### 3. Worked example: nested calls
+Create:
+
+```java
+public class FrameTrace {
+    static int addOne(int value) {
+        return value + 1;
+    }
+
+    static int twice(int value) {
+        return value * 2;
+    }
+
+    static int calculate(int input) {
+        int first = addOne(input);
+        int second = twice(first);
+        return second;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(calculate(4));
+    }
+}
+```
+
+The expected output is `10`. Trace the calls in this order:
+1. `main` invokes `calculate(4)`.
+2. `calculate` invokes `addOne(4)`, which returns 5.
+3. `calculate` stores 5 in `first` and invokes `twice(5)`.
+4. `twice` returns 10.
+5. `calculate` returns 10 to `main`, which prints it.
+
+Draw a table with columns **active method**, **argument**, **local result**, and **next action**. Add a row each time execution enters or leaves a method. This prevents a common error: treating a callee's local variable as though it overwrites the caller's local variable with the same name.
+
+### 4. Worked example: recursion and base cases
+A recursive method must make progress toward a base case:
+
+```java
+static long factorial(int n) {
+    if (n < 0) {
+        throw new IllegalArgumentException("n must be non-negative");
+    }
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+```
+
+For `factorial(4)`, the calls descend as 4 → 3 → 2 → 1. The base case returns 1. Results then unwind: 2 × 1 = 2; 3 × 2 = 6; 4 × 6 = 24. The call depth is proportional to n for this implementation. Large n can exhaust available call-stack resources even when the mathematical result would fit in a different representation. Here, `long` also overflows for sufficiently large factorials; stack capacity and numeric range are separate limits.
+
+### 5. Guided lab
+1. Compile both examples and run them.
+2. Use `javap -c -v FrameTrace` and identify the invocation instructions.
+3. Add a third nested method call. Update your call trace before executing.
+4. Change `factorial(4)` to `factorial(6)`; predict the result and verify it.
+5. Add a print statement before and after the recursive call. Explain why the output appears in two phases: descent and unwinding.
+6. Deliberately remove the base case in a separate test method. Run it only with a small input and observe the resulting error. Restore the base case immediately.
+
+**Safety note:** Do not run an unbounded recursive method on a shared or production process. Use a disposable local process and a small input.
+
+### 6. Independent practice
+Implement:
+- a recursive sum from 1 through n;
+- an iterative version of the same computation;
+- a method that calculates the maximum recursion depth reached for a controlled input.
+
+For each, test n = 0, 1, 5 and a larger value appropriate for your environment. State the time complexity, auxiliary space complexity and the input constraints. Do not claim that recursion is always slower or always clearer; justify the choice for this problem.
+
+### 7. Knowledge check
+1. What three major components are represented in a JVM frame?  
+   **Answer:** Local-variable array, operand stack and a reference to the current class's run-time constant pool.
+2. Does a recursive call overwrite the caller's local variables?  
+   **Answer:** No. Each active invocation has its own frame and local execution state.
+3. Why does a recursive method need a base case?  
+   **Answer:** It defines a terminating condition; without progress toward it, calls may continue until resources are exhausted.
+4. Is `StackOverflowError` the same as integer overflow?  
+   **Answer:** No. Stack overflow concerns call-stack capacity; integer overflow concerns a numeric type's representable range.
+5. Does the JVM specification require a specific physical stack-frame byte layout?  
+   **Answer:** No. It specifies the abstract frame semantics, while implementations may optimise representation.
+
+### 8. Mastery evidence
+Submit the source code, outputs, a call-frame trace for the nested example, a recursion descent/unwind trace, and a comparison of recursive and iterative solutions. Your explanation must identify the base case, progress measure, time complexity and auxiliary-space implications.
+
+### 9. References
+- Oracle, *Java Virtual Machine Specification*, Java SE 17, §2.6 (Frames): https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-2.html#jvms-2.6 — free specification text.
+- Oracle, *Java Virtual Machine Specification*, §2.5.2 (Java Virtual Machine Stacks): https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-2.html#jvms-2.5.2 — free specification text.
+- Oracle, *Java Language Specification*, §15.12 (Method Invocation Expressions): https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.12 — free specification text.
+- Dev.java, *Methods*: https://dev.java/learn/classes-objects/methods/ — free learning material; pair it with the JVM specification for runtime semantics.
+
 
 ## Day 3: Heap objects and references
 
-**Lesson focus**  
-Distinguish object identity, references, fields, arrays and allocation. Explain reachability and why reference variables do not contain whole objects.
+**Study time:** 90–120 minutes  
+**Prerequisites:** Java variables, classes, fields, constructors, method calls and the JVM frame model.  
+**Tools:** JDK 17+, editor, terminal and (optionally) Java Object Layout or a heap visualizer.
 
-**Practical session**  
-Create object graphs and mutate shared references in Java.
+### Learning outcomes
+1. Distinguish a reference variable from the object it may refer to.
+2. Explain object identity, aliasing, field mutation and `null`.
+3. Draw a heap object graph for a small Java program.
+4. Predict how two references to the same object observe a mutation.
+5. Explain reachability and why garbage collection is not a substitute for resource management.
 
-**Exercise / evidence**  
-Lab: predict output for aliasing and null references.
+### 1. Variables, references and objects
+A Java variable of a class type holds a reference value, not the complete object. An object has identity and state. A reference can identify an object, or it can be `null`. Two different variables can hold references to the same object; this is called aliasing. Changing the object's mutable state through one alias is visible when the object is later read through another alias.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+The Java language specification describes reference values and object creation; the JVM specification describes runtime structures. Avoid overclaiming that a reference is always a raw memory address. The language does not require a particular object layout or pointer representation.
+
+### 2. Worked example: aliasing
+```java
+class Counter {
+    int value;
+}
+
+public class Aliasing {
+    public static void main(String[] args) {
+        Counter first = new Counter();
+        first.value = 3;
+
+        Counter second = first;
+        second.value = 9;
+
+        System.out.println(first.value);
+        System.out.println(first == second);
+    }
+}
+```
+
+Expected output:
+```text
+9
+true
+```
+
+Reasoning:
+1. `new Counter()` creates one object and returns a reference to it.
+2. `first` stores that reference.
+3. Assigning `first` to `second` copies the reference value; it does not clone the object.
+4. Both variables now refer to the same object.
+5. The mutation through `second` changes the one object's `value` field, so reading through `first` produces 9.
+6. For reference operands, `==` tests whether the references identify the same object, not whether two distinct objects have equal field values.
+
+### 3. Distinguish identity from equality
+Consider two separate `Counter` instances whose `value` fields are both 9. They may contain equivalent state while still being different objects. The `==` operator tests reference identity. A class may implement `equals` to define logical equality, but the default `Object.equals` behaviour is identity-based. When overriding `equals`, also implement `hashCode` consistently.
+
+### 4. Worked example: null and defensive checks
+```java
+static int readValue(Counter counter) {
+    if (counter == null) {
+        throw new IllegalArgumentException("counter is required");
+    }
+    return counter.value;
+}
+```
+
+The check makes the method's precondition explicit. Without it, dereferencing a null reference causes a `NullPointerException`. A null check does not make every input valid: the object may still contain an out-of-range value or violate a business invariant. Validate the actual contract, not merely the reference.
+
+### 5. Heap graph exercise
+Draw boxes for objects and arrows for references. For the aliasing program, draw two variable labels pointing to one Counter object. Then change the program to create a second object and assign its field the same value. Draw the two-object graph and predict:
+- the result of `first == second`;
+- the result of comparing their field values;
+- what changes when one field is mutated.
+
+Use a table of **statement**, **reference bindings**, **object state** and **predicted output**. This is a more reliable method than guessing based on variable names.
+
+### 6. Guided lab
+1. Create two `Student` objects with the same name and identifier.
+2. Compare them with `==`; then implement a considered `equals` method and compare again.
+3. Add both objects to a `HashSet`. If equality is value-based, implement `hashCode` consistently and test membership.
+4. Create a third reference that points to the first object, mutate through the third reference and observe through the first.
+5. Assign one reference to `null`. Explain why the other alias still keeps the object reachable.
+6. Remove every strong reference to a test object and explain why garbage collection timing is not deterministic and should not be used as a correctness signal.
+
+### 7. Independent practice
+Implement a small mutable `ShoppingCart` class. Demonstrate:
+- two references aliasing the same cart;
+- two independent carts with equal item contents;
+- a safe method that rejects a null item;
+- a value-based equality decision, or a reason the cart should retain identity semantics.
+
+Include unit tests for aliasing, independent state, null handling and equality/hash-code consistency.
+
+### 8. Knowledge check
+1. Does assigning one object reference variable to another copy the object?  
+   **Answer:** No. It copies the reference value; both variables can refer to the same object.
+2. What does `==` test for two class-type references?  
+   **Answer:** Whether they refer to the same object, or are both null.
+3. Can two different objects be logically equal?  
+   **Answer:** Yes, if their class defines equality that way; identity and logical equality are distinct.
+4. If one alias is set to null, does that automatically make the object collectible?  
+   **Answer:** No. Other reachable references may still identify the object.
+5. Does garbage collection guarantee immediate cleanup of an external file or socket?  
+   **Answer:** No. Use explicit resource management such as try-with-resources for closeable resources.
+
+### 9. Mastery evidence
+Submit a heap graph for each program state, a trace table, the program and tests, and a short explanation distinguishing reference assignment, identity, logical equality and reachability. Include the JDK version and reproducible commands.
+
+### 10. References
+- Oracle, *Java Language Specification*, §4.3 (Reference Types and Values): https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html#jls-4.3 — free specification text.
+- Oracle, *Java Language Specification*, §15.21.3 (Reference Equality Operators): https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.21.3 — free specification text.
+- Oracle, *Java Language Specification*, §12.6 (Execution of Finalizers): https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html#jls-12.6 — historical finalization semantics; do not use finalizers for resource management.
+- Dev.java, *Objects and Classes*: https://dev.java/learn/classes-objects/ — free learning material.
 
 ## Day 4: Object layout and instance overhead
 
-**Lesson focus**  
-Explore headers, alignment, padding and compressed references as JVM implementation details, not Java language guarantees. Introduce JOL for measurement.
+**Study time:** 90–120 minutes  
+**Prerequisites:** Java classes, fields, references, object identity and the distinction between language guarantees and runtime implementation details.  
+**Tools:** JDK 17+, Maven or Gradle, Java Object Layout (JOL) if available. A written layout model is an acceptable alternative when external downloads are unavailable.
 
-**Practical session**  
-Inspect object layouts with Java Object Layout (JOL) where available; compare fields and padding.
+### Learning outcomes
+1. Explain why object layout is partly implementation-dependent.
+2. Distinguish object headers, instance fields, alignment and padding.
+3. Explain the purpose of compressed ordinary object pointers without treating them as universal.
+4. Use a measurement tool to compare object layouts on a recorded JVM.
+5. Separate measured results from assumptions and portable Java guarantees.
 
-**Exercise / evidence**  
-Deliverable: layout report with JVM/version recorded.
+### 1. Why layout matters
+A Java object is not merely the fields listed in its source declaration. A JVM implementation needs runtime metadata and an object representation. A typical HotSpot object may include a mark word, a class pointer, instance fields and alignment padding. Arrays also carry length information. Exact details depend on JVM implementation, architecture, configuration, object type and runtime version.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+The Java language does not promise a fixed header size, field order, reference width or object size. Treat any diagram or byte count as a measurement of a particular runtime configuration, not as a universal property of Java.
+
+### 2. Header, fields and alignment
+A conceptual instance layout may contain:
+- **Object header:** runtime metadata used for identity-related state, locking/GC information and class metadata association.
+- **Instance fields:** primitive values and reference fields declared by the class and inherited classes.
+- **Padding:** unused bytes added to satisfy alignment constraints or object-size rules.
+
+A field's declared type alone is not enough to infer the final offset. The VM may reorder fields, compress references or use different alignment rules. Never hard-code observed offsets into application logic.
+
+### 3. Worked example: compare two classes
+```java
+class CompactRecord {
+    int count;
+    boolean active;
+}
+
+class ReferenceRecord {
+    Object first;
+    Object second;
+    long sequence;
+}
+```
+
+Before measuring, make a hypothesis:
+- Which class has more declared payload bytes?
+- How might reference width affect `ReferenceRecord`?
+- Could padding make the final object size larger than the sum of field widths?
+
+Do not assume the answer from source order. The runtime's actual layout is the evidence.
+
+### 4. Guided measurement with JOL
+Add JOL to a local Maven or Gradle project using the current official JOL documentation. Then inspect:
+
+```java
+import org.openjdk.jol.info.ClassLayout;
+
+public class LayoutStudy {
+    public static void main(String[] args) {
+        System.out.println(ClassLayout.parseClass(CompactRecord.class).toPrintable());
+        System.out.println(ClassLayout.parseClass(ReferenceRecord.class).toPrintable());
+    }
+}
+```
+
+Run with the same JDK and JVM flags for each measurement. Record:
+1. JDK vendor and exact version;
+2. JVM implementation and architecture;
+3. command-line flags affecting object pointers or alignment;
+4. JOL version;
+5. output and date.
+
+If JOL cannot be installed, document the expected conceptual components and state clearly that no runtime measurement was performed.
+
+### 5. Interpret the result
+For each class, identify the header region, fields, padding and total instance size reported by the tool. Explain why two adjacent fields may not appear in source declaration order. If compressed references are enabled, describe how a narrower encoded reference can reduce footprint under a particular heap configuration; do not claim that every Java reference is always 4 bytes.
+
+### 6. Independent practice
+Design three class variants:
+- a primitive-only record;
+- a record with several object references;
+- a record with mixed primitive and reference fields.
+
+Measure each under one documented configuration. Then, if your environment permits, change one JVM option that affects object layout and compare. Do not change multiple variables at once. Explain whether the difference is material for a real workload; a small object-size difference does not automatically justify redesign.
+
+### 7. Knowledge check
+1. Does the Java language specify a universal object-header size?  
+   **Answer:** No. Object layout is an implementation detail.
+2. What is padding used for?  
+   **Answer:** To satisfy alignment or layout constraints; it can increase the allocated size beyond the sum of field widths.
+3. Does source field order guarantee physical field order?  
+   **Answer:** No.
+4. What must accompany a trustworthy object-size measurement?  
+   **Answer:** JVM vendor/version, architecture, relevant flags, tool version and reproducible method.
+5. Is a smaller object always a faster application?  
+   **Answer:** No. Performance depends on allocation rate, access patterns, cache behaviour, GC, workload and other factors.
+
+### 8. Mastery evidence
+Submit the three class definitions, raw layout output or an explicitly labelled conceptual alternative, configuration record, annotated diagrams and a one-page interpretation. Separate facts guaranteed by Java specifications from observations specific to your measured JVM.
+
+### 9. References
+- OpenJDK JOL project and documentation: https://github.com/openjdk/jol — open-source project; inspect the current license and build instructions before redistribution.
+- Oracle, *Java Virtual Machine Specification*, §2.7 (Representation of Objects): https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-2.html#jvms-2.7 — free specification text; describes the abstract runtime model, not one vendor's concrete object layout.
+- OpenJDK HotSpot documentation: https://openjdk.org/groups/hotspot/ — free technical material; implementation-specific.
+- Java Object Layout examples: https://github.com/openjdk/jol/tree/master/jol-samples — source examples; verify version compatibility before running.
 
 ## Day 5: Virtual dispatch and V-tables
 
-**Lesson focus**  
-Explain overriding, dynamic dispatch, interfaces and conceptual method tables; clarify V-tables are implementation models, not mandated JVM structures.
+**Study time:** 90–120 minutes  
+**Prerequisites:** Java classes, inheritance, interfaces, method overloading and overriding.  
+**Tools:** JDK 17+, terminal and editor.
 
-**Practical session**  
-Implement inheritance and interface dispatch; compare overload resolution with override dispatch.
+### Learning outcomes
+1. Distinguish compile-time overload resolution from runtime method dispatch.
+2. Explain overriding, dynamic dispatch and interface-based polymorphism.
+3. Trace which implementation is selected from a variable's declared type and an object's runtime class.
+4. Explain why a V-table is a useful implementation model but not a Java language requirement.
+5. Design a small polymorphic API using composition or interfaces where appropriate.
 
-**Exercise / evidence**  
-Assessment: trace a polymorphic call and justify selected method.
+### 1. Two different decisions
+Java makes more than one method-selection decision:
+- **Overloading** chooses among methods with the same name but different parameter lists using compile-time types and overload-resolution rules.
+- **Overriding** allows a subclass to provide an implementation of an inherited instance method. For a virtual invocation, the runtime object class determines which overriding implementation is selected.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+A variable's declared type controls which members are available to the compiler. The runtime object's class controls the overriding implementation used for a virtual method invocation. These are related but different questions.
 
-## Day 6: Asymptotic analysis foundations
+### 2. Worked example: overriding
+```java
+class Notification {
+    String send() { return "generic"; }
+}
 
-**Lesson focus**  
-Define input size, O, Ω and Θ; distinguish upper/lower/tight bounds and worst/average/best cases.
+class EmailNotification extends Notification {
+    @Override
+    String send() { return "email"; }
+}
 
-**Practical session**  
-Count operations in loops and nested loops; plot growth with a small table.
+class SmsNotification extends Notification {
+    @Override
+    String send() { return "sms"; }
+}
 
-**Exercise / evidence**  
-Exercise: classify six code fragments and state assumptions.
+public class DispatchTrace {
+    static void deliver(Notification item) {
+        System.out.println(item.send());
+    }
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+    public static void main(String[] args) {
+        Notification first = new EmailNotification();
+        Notification second = new SmsNotification();
+        deliver(first);
+        deliver(second);
+    }
+}
+```
 
-## Day 7: Balanced search-tree invariants
+Expected output:
+```text
+email
+sms
+```
 
-**Lesson focus**  
-Review BST ordering, height, balance factor and why skewed trees degrade to linear height.
+The parameter type in `deliver` is `Notification`, so the compiler verifies that `send()` is a valid method. At runtime, the first object is an `EmailNotification` and the second is an `SmsNotification`, so their overriding methods execute.
 
-**Practical session**  
-Implement BST insertion/search and measure height for sorted versus shuffled input.
+### 3. Worked example: overloading is different
+```java
+static String describe(Notification item) { return "notification"; }
+static String describe(EmailNotification item) { return "email"; }
 
-**Exercise / evidence**  
-Deliverable: tests demonstrating skewed-tree degeneration.
+Notification value = new EmailNotification();
+System.out.println(describe(value));
+```
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+The call selects `describe(Notification)` because overload resolution uses the compile-time type of `value`. This does not contradict runtime overriding: overload selection and virtual dispatch are separate stages.
 
-## Day 8: AVL rotations
+### 4. V-table as a mental model
+Many object-oriented runtimes use dispatch tables or related metadata to locate method implementations efficiently. A V-table is a useful conceptual model: a class has a table of method targets, and a virtual call uses the runtime class's dispatch information. However, the Java language specification does not require every JVM to implement dispatch with a literal C++-style V-table. JIT compilers may inline calls, devirtualize calls when safe, or use other implementation strategies.
 
-**Lesson focus**  
-Explain balance factors and LL, RR, LR and RL rotations; preserve BST ordering during rotations.
+Use the model to reason about behaviour, not to assert a particular memory layout.
 
-**Practical session**  
-Implement AVL insertion and rebalance after each insertion.
+### 5. Guided lab
+1. Compile and run `DispatchTrace`.
+2. Add a third subclass and override `send`.
+3. Add an overloaded `describe` method for the base class and one subclass.
+4. Predict each output before running. For every call, write down the declared type, runtime class, compile-time overload selected and runtime override executed.
+5. Use `javap -c -v` to locate invocation instructions. Explain the role of the invocation form at a high level; do not infer a universal physical dispatch table from one disassembly.
+6. Add an interface `Deliverable` and implement it in two unrelated classes. Refactor the client to depend on the interface.
 
-**Exercise / evidence**  
-Lab: rotation traces and unit tests for invariants.
+### 6. Independent practice
+Build a payment-notification example with at least three implementations. Include:
+- one interface or abstract base contract;
+- at least one overridden method;
+- one overloaded helper;
+- a client method that depends on the abstraction;
+- tests that prove each runtime implementation behaves as expected.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+Then compare inheritance with composition. State when a shared interface is useful and when a large inheritance hierarchy would make the design harder to maintain.
 
-## Day 9: Red-black trees
+### 7. Knowledge check
+1. Which type determines overload resolution?  
+   **Answer:** The compile-time types of the expressions and the language's overload-resolution rules.
+2. Which class determines the overriding implementation for a virtual call?  
+   **Answer:** The runtime class of the receiver object.
+3. Does a V-table have to exist as a literal table in every JVM?  
+   **Answer:** No. It is a conceptual implementation model.
+4. Can a variable declared as a base type refer to a subclass instance?  
+   **Answer:** Yes, subject to the type system; this is a common use of polymorphism.
+5. Does method overriding change which overload the compiler selected?  
+   **Answer:** No. Overload resolution and runtime overriding are distinct decisions.
 
-**Lesson focus**  
-State root/red-parent/black-height invariants and how recoloring/rotations maintain logarithmic height.
+### 8. Mastery evidence
+Submit the runnable source, tests, a call-selection table for at least six calls and a short explanation separating declared type, runtime class, overload resolution and overriding. Include one design trade-off between inheritance and composition.
 
-**Practical session**  
-Insert sequences into a red-black tree using a visual trace or implementation; validate invariants.
+### 9. References
+- Oracle, *Java Language Specification*, §8.4.8 (Overriding): https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.4.8 — free specification text.
+- Oracle, *Java Language Specification*, §15.12 (Method Invocation Expressions): https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.12 — free specification text.
+- Oracle, *Java Virtual Machine Specification*, §6.5 (`invokevirtual`, `invokeinterface`): https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-6.html — free specification text; bytecode instruction reference.
+- Dev.java, *Inheritance and Polymorphism*: https://dev.java/learn/inheritance/ — free learning material.
 
-**Exercise / evidence**  
-Assessment: explain one recoloring case and one rotation case.
+## Day 6: Asymptotic analysis and algorithmic growth
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+**Study time:** 100–130 minutes  
+**Prerequisites:** Basic Java or pseudocode, loops, functions, arrays and elementary algebra.  
+**Tools:** JDK 17+ or Python 3, spreadsheet or plotting tool (optional).
 
-## Day 10: Algorithmic bounds in production
+### Learning outcomes
+1. Define input size and identify the dominant operation in an algorithm.
+2. Distinguish O, Ω and Θ notation as asymptotic upper, lower and tight bounds.
+3. Compare worst-case, average-case and best-case analysis.
+4. Derive bounds for constant, linear, logarithmic, quadratic and n log n growth.
+5. Validate a theoretical prediction with measurements while explaining why measurements do not prove asymptotic complexity.
 
-**Lesson focus**  
-Compare tree, hash-map and sorted-array operations; discuss amortized cost, cache locality and workload effects.
+### 1. Why asymptotic analysis?
+Two programs may both solve the same problem but behave very differently as the input grows. Timing one small input is not enough to understand scalability: machine load, runtime warm-up, caching, compiler optimisations and implementation details all affect observed time.
 
-**Practical session**  
-Benchmark search/insert workloads across structures; control input size and repeat runs.
+Asymptotic analysis studies how resource use grows as input size n increases. It deliberately ignores constant factors and lower-order terms when describing long-run growth. It helps compare algorithmic strategies, but it does not replace profiling or careful engineering.
 
-**Exercise / evidence**  
-Deliverable: benchmark note with caveats, not unsupported universal claims.
+### 2. Choose a meaningful input-size variable
+For an array algorithm, n may be the number of elements. For a graph, the relevant parameters may be both vertices V and edges E. For a string algorithm, n may be the number of characters. State the input model before deriving a bound. A statement such as O(n) is incomplete if the reader cannot tell what n represents.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+### 3. O, Ω and Θ
+- **O(g(n))**: an asymptotic upper bound; beyond some input size, the function is bounded above by a constant multiple of g(n).
+- **Ω(g(n))**: an asymptotic lower bound.
+- **Θ(g(n))**: a tight asymptotic bound, meaning both an O and Ω bound of the same order hold.
 
-## Day 11: C toolchain and memory model
+These symbols describe mathematical bounds. They are not synonyms for worst case, average case and best case. You can analyse the worst-case running time using Θ, or the average-case using O, depending on the function being bounded.
 
-**Lesson focus**  
-Introduce preprocessing, compilation, assembly, linking, stack/heap/static storage and object lifetime. Distinguish C abstract machine from OS implementation.
+### 4. Worked example: one loop
+```java
+static long sum(int[] values) {
+    long total = 0;
+    for (int i = 0; i < values.length; i++) {
+        total += values[i];
+    }
+    return total;
+}
+```
 
-**Practical session**  
-Compile a multi-file C program with warnings and inspect symbols using nm/objdump if installed.
+If n is the array length, the loop body executes n times. Assuming constant-time array access and addition under the chosen machine model, the running time is Θ(n). The extra space used by the algorithm is Θ(1), excluding the input array.
 
-**Exercise / evidence**  
-Exercise: identify storage duration and lifetime for declarations.
+Do not claim the total time is literally n nanoseconds. Big-Theta describes growth, not a wall-clock duration.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+### 5. Worked example: nested loops and triangular work
+```java
+static long countPairs(int n) {
+    long count = 0;
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            count++;
+        }
+    }
+    return count;
+}
+```
+
+For i = 0, the inner loop runs n−1 times; for i = 1, n−2 times; and so on. The total is:
+[
+(n-1)+(n-2)+cdots+1 = \frac{n(n-1)}{2}
+]
+The dominant term is n²/2, so the growth is Θ(n²). This derivation is more reliable than merely seeing two loops and asserting that every nested loop is quadratic; inner-loop bounds can depend on the outer index or input values.
+
+### 6. Growth-rate comparison
+For sufficiently large n, constant growth scales better than logarithmic, linear, n log n, quadratic, cubic and exponential growth. But a theoretically superior algorithm can lose on small inputs because of constants, allocation, cache locality or setup costs. State the range and workload before recommending an implementation.
+
+### 7. Guided analysis
+For each fragment below:
+1. Define n.
+2. Count the dominant operation.
+3. Express the count as a sum if necessary.
+4. Simplify to O, Ω and Θ where possible.
+5. State auxiliary space.
+
+Investigate:
+- a loop that halves n each iteration;
+- two independent loops each running n times;
+- nested loops where the inner bound is i;
+- merge sort's recurrence T(n)=2T(n/2)+Θ(n).
+
+**Hint:** A loop that repeatedly halves its remaining input performs approximately log₂(n) iterations. A pair of independent linear loops is still linear, not quadratic.
+
+### 8. Measurement lab
+Implement linear search, binary search (on sorted data) and merge sort. For each, record input size, repetitions, warm-up strategy, median time and environment. Use multiple input sizes and plot runtime against n or n log₂ n. Explain why a timing chart can support but cannot establish a proof of asymptotic complexity. Ensure the binary-search precondition (sorted input) is satisfied.
+
+### 9. Independent practice
+Analyse six algorithms of your own choosing, including:
+- one O(1) operation;
+- one O(log n) search;
+- one O(n) traversal;
+- one O(n log n) divide-and-conquer algorithm;
+- one O(n²) algorithm;
+- one algorithm with input-dependent best and worst cases.
+
+For each, submit pseudocode, a derivation, assumptions, auxiliary-space analysis and at least one edge case.
+
+### 10. Knowledge check
+1. Does O(n) mean the algorithm takes n seconds?  
+   **Answer:** No. It describes an asymptotic upper bound on growth, not a time unit.
+2. Are O, Ω and Θ synonyms for worst, best and average case?  
+   **Answer:** No. They describe upper, lower and tight bounds; each can be applied to a selected case function.
+3. What is the sum 1+2+...+(n−1)?  
+   **Answer:** n(n−1)/2, which is Θ(n²).
+4. Why is binary search O(log n) only under a precondition?  
+   **Answer:** The input must be ordered according to the search key and support efficient indexed access for the usual array analysis.
+5. Do benchmark results prove an algorithm's asymptotic bound?  
+   **Answer:** No. They are empirical evidence under a particular environment; proof comes from reasoning about the algorithm and input model.
+
+### 11. Mastery evidence
+Submit derivations for all six growth classes, a table distinguishing O/Ω/Θ from case analysis, source code and measurements, plots, environment details and a short critique of benchmark limitations.
+
+### 12. References
+- MIT OpenCourseWare, 6.006 Introduction to Algorithms, lecture notes and assignments: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ — free course materials; check individual resource licences before redistribution.
+- Open Data Structures, analysis and searching chapters: https://opendatastructures.org/ — free online textbook; verify the licence on the book site.
+- *OpenDSA* algorithm analysis modules: https://opendsa-server.cs.vt.edu/ — free interactive materials; access and reuse terms vary by module.
+- *Introduction to Algorithms* (CLRS), chapter on growth of functions — standard textbook; typically paid, library access may be available.
+
+## Day 7: Binary-search-tree invariants and degeneration
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** Day 6 asymptotic analysis, Java classes, recursion and comparator-based ordering.  
+**Tools:** JDK 17+, editor, terminal and a unit-test framework.
+
+### Learning outcomes
+1. State the binary-search-tree ordering invariant precisely.
+2. Implement search and insertion while preserving the invariant.
+3. Relate tree height to search and insertion cost.
+4. Demonstrate why sorted insertion can produce a degenerate tree.
+5. Test structural properties rather than relying only on example outputs.
+
+### 1. The ordering invariant
+For a binary search tree (BST), each node stores a key and has at most two children. Under a strict ordering policy, every key in the left subtree is less than the node's key, and every key in the right subtree is greater. A duplicate-key policy must be explicit: reject duplicates, count multiplicity or consistently place equal keys on one side. Mixing policies breaks reasoning and can break tests.
+
+The invariant applies to entire subtrees, not only immediate children. A node in a left subtree must be less than every ancestor key that bounds that subtree.
+
+### 2. Search
+At each node:
+- if the target compares equal, return the node;
+- if the target is smaller, continue left;
+- if larger, continue right.
+
+Each comparison eliminates one subtree. The number of comparisons is proportional to the number of visited levels, so search is O(h), where h is tree height. A balanced tree has h = Θ(log n); a chain has h = Θ(n).
+
+### 3. Worked example: a balanced insertion order
+Insert keys 8, 4, 12, 2, 6, 10, 14. The resulting tree has 8 at the root, 4 and 12 at the next level, and the remaining keys as leaves. Search for 10 compares 8, then 12, then 10. Search for 5 compares 8, 4, 6 and then reaches a missing child. Draw the tree and write the comparison sequence before running code.
+
+### 4. Worked example: sorted insertion
+Insert 2, 4, 6, 8, 10 into an initially empty unbalanced BST. Each new key is greater than every previous key, so it becomes the right child of the last node. The result is a chain. Searching for 10 requires visiting every node; height is Θ(n), and building this particular tree by repeated insertion performs Θ(n²) comparisons in total.
+
+The BST invariant is still correct. The problem is performance: ordering alone does not guarantee balance.
+
+### 5. Guided implementation
+Implement a generic or integer BST with:
+- a node type;
+- iterative or recursive search;
+- insertion with a clearly documented duplicate policy;
+- an in-order traversal;
+- a height calculation;
+- a structural invariant checker used by tests.
+
+Use a comparator rather than assuming every key can be compared with arithmetic operators. Define height consistently (for example, empty tree height −1 and leaf height 0) and use that convention in all tests.
+
+### 6. Guided testing
+Test:
+1. empty tree;
+2. one-node tree;
+3. ascending and descending insertion sequences;
+4. a balanced insertion sequence;
+5. duplicate keys according to your stated policy;
+6. search for present and absent values;
+7. in-order traversal produces sorted keys.
+
+Add property-style tests: after every insertion, recursively verify that all keys in each subtree obey inherited lower and upper bounds. Checking only parent-child order is insufficient.
+
+### 7. Independent practice
+Generate 1,000 distinct keys in ascending order, descending order and shuffled order using a recorded random seed. Insert them into three BSTs. Record height, total comparisons during construction and average search comparisons over a fixed query set. Explain the effect of input order. Do not label a random tree guaranteed balanced; random insertion can still produce uneven shapes.
+
+### 8. Knowledge check
+1. What does BST ordering require?  
+   **Answer:** Every key in a left subtree is less than its node key and every key in a right subtree is greater, under the chosen duplicate policy.
+2. What determines the asymptotic cost of BST search?  
+   **Answer:** Tree height h; search is O(h).
+3. Is an ordinary BST guaranteed to have logarithmic height?  
+   **Answer:** No. Sorted or adversarial insertion can create a chain with linear height.
+4. Why is checking only each node's immediate children insufficient?  
+   **Answer:** A deeper descendant may violate an ancestor's ordering constraint.
+5. What should tests verify beyond returned values?  
+   **Answer:** The structural invariant, traversal order, duplicate policy and height behaviour.
+
+### 9. Mastery evidence
+Submit source code, unit tests, an invariant-checking function, diagrams for balanced and degenerate trees, comparison counts for three input orders and a written explanation of O(h) versus O(log n) and O(n).
+
+### 10. References
+- Open Data Structures, Chapter 6: Binary Trees and Binary Search Trees: https://opendatastructures.org/ods-java/6_Binary_Trees.html — free online textbook.
+- MIT OCW 6.006, binary search trees and data structures materials: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ — free course materials.
+- Princeton Algorithms, BSTs: https://algs4.cs.princeton.edu/32bst/ — free educational materials; check reuse terms.
+- OpenDSA, Binary Search Trees: https://opendsa-server.cs.vt.edu/ — free interactive materials.
+
+## Day 8: AVL trees and rotation proofs
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** BST invariants, recursion, tree height and asymptotic analysis.  
+**Tools:** JDK 17+, editor, terminal and unit-test framework.
+
+### Learning outcomes
+1. Define AVL balance factor and the height invariant.
+2. Recognise LL, RR, LR and RL imbalance patterns.
+3. Perform single and double rotations while preserving in-order key order.
+4. Implement insertion rebalancing and validate every node's balance.
+5. Explain why AVL search, insertion and deletion remain logarithmic in tree size.
+
+### 1. Why AVL trees?
+An ordinary BST can become a chain when keys arrive in sorted order. An AVL tree is a self-balancing BST: for every node, the heights of its left and right subtrees differ by at most one. This local invariant constrains the global height to O(log n), keeping search, insertion and deletion efficient.
+
+Define height consistently. In this lesson use height(empty) = −1 and height(leaf) = 0. Define balance factor:
+[
+BF(v)=height(v.left)-height(v.right)
+]
+A node is balanced when BF is −1, 0 or +1.
+
+### 2. Rotations preserve ordering
+A rotation changes parent-child relationships without changing the in-order key sequence. This is the crucial reason it preserves the BST ordering invariant.
+
+**Right rotation (LL case):** Let y be the unbalanced node and x = y.left. Move x.right to become y.left, then make y the right child of x. The in-order sequence remains unchanged.
+
+**Left rotation (RR case):** Symmetrically, let x = y.right. Move x.left to become x.right, then make x the left child of y.
+
+**LR case:** First left-rotate the left child, then right-rotate the unbalanced node.
+
+**RL case:** First right-rotate the right child, then left-rotate the unbalanced node.
+
+### 3. Worked traces
+Use a fresh tree for each case:
+- LL: insert 30, 20, 10. The root becomes 20 after a right rotation.
+- RR: insert 10, 20, 30. The root becomes 20 after a left rotation.
+- LR: insert 30, 10, 20. Rotate left at 10, then right at 30.
+- RL: insert 10, 30, 20. Rotate right at 30, then left at 10.
+
+For each trace, draw the tree before and after, calculate the balance factor of affected nodes, and verify the sorted in-order sequence is unchanged. Do not memorise only the four names: derive which child subtree is too tall and which direction moves the middle key to the root.
+
+### 4. Height updates
+When a rotation changes child pointers, update the height of the node moved down before updating the node moved up. Otherwise later balance factors use stale values. A common implementation defect is to compute the new root's height before its child has been recalculated.
+
+### 5. Guided implementation
+Implement:
+- `height(node)`;
+- `balanceFactor(node)`;
+- `rotateLeft(node)`;
+- `rotateRight(node)`;
+- `rebalance(node)`;
+- recursive insertion.
+
+After inserting into a subtree, update its height, calculate its balance factor and select the appropriate single or double rotation. Return the new subtree root to the caller. Ensure the tree's public root is replaced with the returned root.
+
+### 6. Guided validation
+Build a recursive validator that returns:
+- whether every key respects inherited lower/upper bounds;
+- computed subtree height;
+- whether every node has |BF| ≤ 1;
+- node count.
+
+Run it after every insertion in test builds. Test all four rotation patterns, duplicate-key policy, ascending sequences, descending sequences, alternating low/high sequences, and random sequences with fixed seeds. Compare the AVL in-order traversal with a sorted reference collection.
+
+### 7. Independent practice
+Insert at least 10,000 ordered keys into your AVL implementation. Record maximum height and compare it with an ordinary BST built from the same sequence. Add deletion only after insertion and rotation tests are stable; deletion may require rebalancing at multiple ancestors, so it deserves separate test coverage.
+
+### 8. Knowledge check
+1. What is the AVL balance-factor condition?  
+   **Answer:** For every node, the left and right subtree heights differ by at most one; with our convention BF is −1, 0 or +1.
+2. Which rotation repairs a left-left insertion imbalance?  
+   **Answer:** A single right rotation.
+3. Which operations form an LR repair?  
+   **Answer:** Left rotation at the left child, then right rotation at the unbalanced node.
+4. Why do rotations preserve BST order?  
+   **Answer:** They rearrange links while preserving the relative in-order sequence of keys.
+5. Why must heights be updated in a particular order?  
+   **Answer:** The moved-down node's new height is needed to calculate the moved-up node's correct height and balance factor.
+
+### 9. Mastery evidence
+Submit implementation, diagrams for all four rotations, a proof sketch that each rotation preserves in-order ordering, tests that validate every node after each insertion, and a comparison against an unbalanced BST on ordered input.
+
+### 10. References
+- Open Data Structures, balanced binary search trees: https://opendatastructures.org/ — free online textbook; use the AVL/balanced-tree sections.
+- Cornell CS 2110, AVL trees lecture material: https://www.cs.cornell.edu/courses/cs2110/ — free course materials; locate the AVL lecture for the current offering.
+- University of San Francisco Data Structure Visualizations: https://www.cs.usfca.edu/~galles/visualization/AVLtree.html — free interactive visualisation; useful for checking rotation traces, not a substitute for implementation.
+- MIT OCW 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ — free course materials on data structures and algorithm analysis.
+
+## Day 9: Red-black trees and colour invariants
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** BST ordering, tree rotations, recursion and AVL balance concepts.  
+**Tools:** JDK 17+, editor, terminal and unit-test framework.
+
+### Learning outcomes
+1. State the five conventional red-black tree properties.
+2. Explain how colour and black-height constraints limit tree height.
+3. Trace insertion repair using recolouring and rotations.
+4. Explain why red-black trees permit a looser balance than AVL trees.
+5. Validate structural invariants with automated tests.
+
+### 1. Red-black properties
+A red-black tree is a BST whose nodes carry a colour. A common formulation uses:
+1. Every node is red or black.
+2. The root is black.
+3. Every NIL (sentinel leaf) is black.
+4. A red node has black children; no red node has a red child.
+5. Every path from a node to descendant NIL leaves contains the same number of black nodes (black-height).
+
+Implementations differ in representation: some use explicit sentinel NIL nodes; others use null references with conceptual black leaves. State which model your implementation uses and apply the invariants consistently.
+
+### 2. Why the constraints imply logarithmic height
+The equal-black-height property prevents one root-to-leaf path from accumulating arbitrarily more black nodes than another. The red-parent rule prevents adjacent red nodes, so between black nodes there can be at most one red node. These constraints imply the tree height is O(log n), although red-black trees are not as tightly height-balanced as AVL trees.
+
+This is a structural guarantee, not a promise that every path has exactly the same number of nodes.
+
+### 3. Worked insertion reasoning
+Consider inserting a red node using ordinary BST insertion. The new node is red so it does not immediately increase black-height on any path. If its parent is black, the red-parent property is preserved. If its parent is red, a violation occurs and repair depends on the uncle:
+- **Red uncle:** recolour parent and uncle black, grandparent red, then continue upward.
+- **Black uncle, inner configuration:** rotate at the parent to convert to an outer configuration.
+- **Black uncle, outer configuration:** rotate at the grandparent and recolour parent/grandparent.
+
+Finally ensure the root is black. Work through the cases with diagrams; do not skip the uncle's colour because it determines the repair.
+
+### 4. Worked trace
+Start with an empty tree and insert 10, 20, 30. The initial BST insertion creates a right-leaning red chain. This produces a red-parent violation. The repair rotates left at 10 and recolours so that 20 becomes the black root with 10 and 30 as red children. Draw NIL leaves and verify black-height on all paths.
+
+Then insert 15 and 25. Identify parent and uncle for each insertion, determine whether recolouring or rotation is required, and check the five properties after each step.
+
+### 5. Guided implementation
+Implement an insertion-only red-black tree before attempting deletion. Include:
+- node colour;
+- BST insertion;
+- parent pointers or an explicitly documented alternative;
+- uncle and grandparent helpers;
+- left and right rotations;
+- insertion fix-up;
+- root-black enforcement;
+- invariant validator.
+
+Do not mix algorithms from different red-black variants. A bottom-up CLRS-style parent-pointer implementation and a left-leaning red-black implementation have different repair rules; choose one source and follow it consistently.
+
+### 6. Guided validation
+Your validator must check BST ordering, root colour, NIL convention, no red-red edge and equal black-height. Generate ascending, descending, alternating and seeded-random insertion sequences. Run validation after every insertion, not only at the end. Compare in-order output to a sorted reference set and test duplicates according to your policy.
+
+### 7. Independent practice
+Implement a visual tree printer that shows key and colour. Capture a trace for at least:
+- red-uncle recolouring;
+- inner rotation followed by outer rotation;
+- outer rotation;
+- a sequence that causes repair to propagate upward.
+
+Compare the height and rotation/recolour counts of your red-black and AVL implementations on the same deterministic datasets. Explain why one may be preferable for a workload with frequent updates and another for lookup-heavy workloads, without asserting a universal winner.
+
+### 8. Knowledge check
+1. Can a red node have a red child?  
+   **Answer:** No; that would violate the red-parent property.
+2. What does equal black-height require?  
+   **Answer:** Every path from a node to a descendant NIL leaf contains the same number of black nodes.
+3. What happens when a newly inserted red node has a black parent?  
+   **Answer:** The red-parent property remains valid; no insertion repair is needed at that point.
+4. Why does a red uncle lead to recolouring?  
+   **Answer:** Recolouring moves the possible violation upward while preserving the local black-height relationships.
+5. Must red-black trees and AVL trees have identical heights?  
+   **Answer:** No. Both guarantee logarithmic height but enforce different balance constraints.
+
+### 9. Mastery evidence
+Submit code, invariant checker, diagrams and step-by-step traces for the four insertion repair patterns, tests over ordered and random input, and a comparison with AVL trees. Your validator must fail when you deliberately inject each of the five invariant violations.
+
+### 10. References
+- CLRS, *Introduction to Algorithms*, red-black trees chapter — standard textbook; typically paid, library access may be available.
+- Open Data Structures, balanced search trees: https://opendatastructures.org/ — free online textbook; compare the presented balanced-tree variant carefully.
+- Princeton Algorithms, balanced search trees: https://algs4.cs.princeton.edu/33balanced/ — free educational material.
+- Linux kernel documentation, red-black trees: https://docs.kernel.org/core-api/rbtree.html — free implementation-oriented documentation; Linux uses its own API and conventions.
+
+## Day 10: Algorithmic bounds in production systems
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** Asymptotic analysis, BSTs, AVL/red-black trees, lists, dictionaries and sets.  
+**Tools:** JDK 17+, Python 3.11+ or both; benchmark harness; spreadsheet or plotting tool.
+
+### Learning outcomes
+1. Compare arrays, hash maps and balanced search trees by operation and workload.
+2. Explain amortised analysis and distinguish it from average-case analysis.
+3. Identify cache locality, allocation and constant-factor effects.
+4. Design a reproducible benchmark that avoids common measurement errors.
+5. Select a data structure based on explicit workload requirements rather than a universal ranking.
+
+### 1. Big-O is not a complete engineering decision
+Asymptotic complexity describes growth under a model. It does not include every constant factor, memory layout, cache miss, allocation, garbage collection, branch prediction, synchronisation or I/O cost. For small inputs, a linear scan over a contiguous array may outperform a theoretically faster tree because memory access is sequential and predictable.
+
+A hash map often offers expected average O(1) lookup, but collisions and resizing affect behaviour. A balanced search tree offers O(log n) worst-case search and ordered traversal. A sorted array offers O(log n) binary search but insertion can require O(n) shifting. The correct choice depends on operations, ordering requirements, key type, data size and concurrency.
+
+### 2. Amortised versus average-case analysis
+Amortised analysis bounds the total cost of a sequence of operations, even if individual operations are occasionally expensive. A dynamic array append is amortised O(1): most appends are cheap, but a resize may copy O(n) elements. This is not the same as saying each append has an average-case random input distribution. Amortised guarantees apply to every valid operation sequence under the stated model.
+
+### 3. Worked comparison
+Suppose a service stores 100,000 integer keys and must:
+- test membership frequently;
+- return keys in sorted order occasionally;
+- insert and delete keys regularly.
+
+A hash set provides expected fast membership but requires sorting to produce ordered output. A balanced tree provides O(log n) membership/update and keeps keys ordered. A sorted array provides O(log n) membership but incurs O(n) insertion/deletion. The best choice depends on the ratio of reads, writes and ordered range queries. If ordered range scans are common, the tree may justify its overhead; if writes are rare, a sorted array can be attractive.
+
+### 4. Benchmark design
+A useful benchmark specifies:
+- exact runtime and hardware;
+- dataset size and key distribution;
+- operation mix and query hit/miss ratio;
+- warm-up and compilation effects;
+- number of repetitions and summary statistic;
+- memory usage and garbage-collection observations;
+- random seed and data-generation method.
+
+Do not benchmark one run and report it as a universal fact. Avoid including dataset construction in one timing and excluding it in another. Use the same logical workload and validate the resulting structures before measuring.
+
+### 5. Guided experiment
+Implement three structures for integer keys: sorted array/list, hash set/map and balanced tree (built-in library implementations are acceptable if you identify them). Benchmark:
+1. membership hits;
+2. membership misses;
+3. insertions;
+4. deletions;
+5. ordered iteration or range queries.
+
+Run small, medium and large data sizes. Record median and spread across repetitions. If using Java, use JMH rather than hand-written timing loops for serious microbenchmarks; if using Python, use `timeit` or a suitable benchmark harness and state its limitations.
+
+### 6. Interpret cache locality
+A contiguous array stores elements near each other in memory, which can improve spatial locality. A pointer-heavy tree may visit nodes in different memory locations, causing cache misses. Hash tables also use memory indirection and may have spare capacity. These effects depend on implementation and workload; do not infer a performance winner from data-structure theory alone.
+
+### 7. Independent practice
+Recommend a data structure for three scenarios:
+- read-heavy membership with no ordering;
+- frequent range queries and ordered updates;
+- small dataset with rare writes and frequent full scans.
+
+For each, justify the choice using asymptotic bounds, memory footprint, ordering needs and benchmark evidence. State a scenario in which your recommendation would change.
+
+### 8. Knowledge check
+1. Is amortised O(1) the same as average-case O(1)?  
+   **Answer:** No. Amortised analysis bounds a sequence of operations; average-case analysis depends on a probability distribution over inputs.
+2. Why can a linear scan beat a tree for small data?  
+   **Answer:** Contiguous memory and low constant overhead can outweigh asymptotic advantages at small n.
+3. Which structure naturally maintains sorted order?  
+   **Answer:** A balanced search tree, or a sorted array maintained with insertion costs.
+4. Why must benchmarks use identical workloads?  
+   **Answer:** Otherwise they compare different work rather than data-structure performance.
+5. Does one benchmark prove universal superiority?  
+   **Answer:** No. It is evidence for one environment and workload.
+
+### 9. Mastery evidence
+Submit source code, benchmark harness, raw results, environment details, plots, operation mix and a recommendation memo that explains trade-offs and uncertainty. Include at least one case where the asymptotically superior structure loses in your measurements.
+
+### 10. References
+- Open Data Structures: https://opendatastructures.org/ — free online textbook; array, hash table and tree analyses.
+- Java Microbenchmark Harness (JMH): https://github.com/openjdk/jmh — open-source benchmark harness; inspect current licence and usage documentation.
+- Python `timeit`: https://docs.python.org/3/library/timeit.html — free official documentation.
+- *Systems Performance* by Brendan Gregg — standard performance engineering reference; typically paid, library access may be available.
+- *The Art of Computer Systems Performance Analysis* by Raj Jain — standard textbook; typically paid, library access may be available.
+
+## Day 11: C toolchain, compilation and the abstract machine
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** Basic C syntax, command-line use, binary/hexadecimal notation and functions.  
+**Tools:** GCC or Clang, shell, `nm`, `objdump`, `readelf` and a debugger where available.
+
+### Learning outcomes
+1. Trace a C source file through preprocessing, compilation, assembly and linking.
+2. Distinguish declarations, definitions, translation units and external symbols.
+3. Explain storage duration and object lifetime for automatic, static and allocated objects.
+4. Compile a multi-file program with strict warnings and inspect its symbols.
+5. Distinguish C language guarantees from a particular operating system's executable format and ABI.
+
+### 1. The toolchain pipeline
+A typical native C build can be understood in stages:
+1. **Preprocessing:** expands macros and includes headers, producing a translation unit.
+2. **Compilation:** translates the translation unit into assembly or an intermediate representation.
+3. **Assembly:** converts assembly into an object file containing machine code and symbol/relocation information.
+4. **Linking:** combines object files and libraries, resolves external symbols and produces an executable or library.
+
+Modern compilers may combine or optimise stages internally, but the model helps diagnose errors. A syntax/type error usually appears during compilation; an unresolved external symbol usually appears during linking.
+
+### 2. Worked multi-file program
+Create `main.c`:
+```c
+#include <stdio.h>
+#include "maths.h"
+
+int main(void) {
+    printf("%d\n", square(7));
+    return 0;
+}
+```
+
+Create `maths.h`:
+```c
+#ifndef NOVA_MATHS_H
+#define NOVA_MATHS_H
+int square(int value);
+#endif
+```
+
+Create `maths.c`:
+```c
+#include "maths.h"
+int square(int value) {
+    return value * value;
+}
+```
+
+Build:
+```sh
+cc -std=c17 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -O0 -c main.c
+cc -std=c17 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -O0 -c maths.c
+cc main.o maths.o -o nova_math
+./nova_math
+```
+Expected output is 49. The header declares the function so the compiler can type-check the call; the definition in maths.c supplies the implementation. The linker resolves the reference to `square`.
+
+### 3. Inspect symbols and executable structure
+Run:
+```sh
+nm main.o
+nm maths.o
+readelf -s maths.o
+objdump -d maths.o
+```
+Find the undefined reference to `square` in main.o and its definition in maths.o. Exact symbol formatting and object-file details depend on the platform and toolchain. Record compiler version, target architecture and object format.
+
+### 4. Storage duration and lifetime
+C distinguishes storage durations:
+- **Automatic:** local objects in ordinary block scope without static storage duration; lifetime is associated with entering/exiting the block.
+- **Static:** objects with program-long lifetime, including file-scope objects and block-scope objects declared `static`.
+- **Allocated:** objects obtained through allocation functions such as `malloc`; their lifetime is controlled by allocation and deallocation.
+- **Thread:** objects declared with thread-local storage duration where supported by the C standard and implementation.
+
+Do not equate storage duration with a universal physical region called stack or heap. Those are common implementation models, not the complete language definition. A compiler may optimise objects away if observable behaviour is preserved.
+
+### 5. Worked lifetime trace
+```c
+int global_count = 4;
+
+int *make_value(void) {
+    static int retained = 9;
+    int automatic = 12;
+    (void)automatic;
+    return &retained;
+}
+```
+The returned pointer refers to a static-duration object that remains alive after the function returns. Returning the address of `automatic` would produce a pointer whose target's lifetime has ended; using it would be undefined behaviour. A function must not return a pointer to a local automatic object.
+
+### 6. Guided lab
+1. Compile the multi-file program with warnings enabled.
+2. Remove `maths.c` from the link command and observe the linker error.
+3. Change the declaration in the header so it no longer matches the definition; inspect the compiler diagnostics.
+4. Add a file-scope static function and inspect how its symbol visibility differs.
+5. Use `readelf` and `objdump` to inspect object metadata and disassembly.
+6. Record which observations are language semantics and which are ELF/toolchain details.
+
+### 7. Independent practice
+Create a three-file C program with a public header, one implementation file and one caller. Include:
+- a public function;
+- a file-local helper declared `static`;
+- a static-duration counter;
+- a local automatic variable;
+- a dynamically allocated object with explicit cleanup.
+
+Build with both GCC and Clang if available. Compare warnings and symbol tables, explain differences, and do not assume the output is identical across compilers.
+
+### 8. Knowledge check
+1. What is the purpose of a header declaration?  
+   **Answer:** It communicates the function or object interface to other translation units for type checking.
+2. Which stage resolves external symbols between object files?  
+   **Answer:** Linking.
+3. Does every local variable physically live on a machine stack?  
+   **Answer:** No. Storage duration and lifetime are language concepts; physical placement is implementation-dependent and optimisation may eliminate storage.
+4. Why is returning the address of an automatic local object unsafe?  
+   **Answer:** Its lifetime ends when the function returns; dereferencing the dangling pointer has undefined behaviour.
+5. What does file-scope `static` commonly do to a function or object name?  
+   **Answer:** It gives internal linkage, limiting the name's visibility to that translation unit.
+
+### 9. Mastery evidence
+Submit all source files, build commands, successful output, a deliberate linker-failure example, symbol/disassembly excerpts and a storage-duration table. Include GCC/Clang version information if both are tested.
+
+### 10. References
+- ISO C draft N1570, translation units, linkage and storage duration: https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf — publicly available committee draft; the final ISO standard may be paid.
+- GCC manual, overall options and compilation stages: https://gcc.gnu.org/onlinedocs/gcc/ — free official documentation.
+- Clang command guide: https://clang.llvm.org/docs/CommandGuide/clang.html — free official documentation.
+- GNU Binutils documentation: https://sourceware.org/binutils/docs/ — free official tool documentation.
+- Linux man-pages, `elf(5)`: https://man7.org/linux/man-pages/man5/elf.5.html — free manual page; ELF-specific.
 
 ## Day 12: Pointers and address semantics
 

@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-const STARTER = 'length = 8\\nwidth = 5\\narea = length * width\\nprint(f"Area: {area}")';
-const EXPECTED = 'Area: 40';
+const STARTER = `def rectangle_area(length, width):
+    return length * width
+
+print(f"Area: {rectangle_area(8, 5)}")`;
 
 function makeWorker() {
   const source = `
@@ -16,7 +18,12 @@ function makeWorker() {
         await pyodide.runPythonAsync("import sys, io\\n_nova_out = io.StringIO()\\nsys.stdout = _nova_out\\nsys.stderr = _nova_out");
         await pyodide.runPythonAsync(data.code);
         const output = await pyodide.runPythonAsync("_nova_out.getvalue()");
-        self.postMessage({ ok: true, output });
+        const passed = await pyodide.runPythonAsync(\`
+_nova_fn = globals().get("rectangle_area")
+_nova_cases = [((8, 5), 40), ((0, 7), 0), ((3, 7), 21), ((-2, 4), -8)]
+callable(_nova_fn) and all(_nova_fn(args[0], args[1]) == expected for args, expected in _nova_cases)
+\`);
+        self.postMessage({ ok: true, output, passed: Boolean(passed) });
       } catch (error) {
         self.postMessage({ ok: false, error: String(error) });
       }
@@ -59,10 +66,17 @@ export default function PythonLab({ onPass = () => {}, onEdit = () => {} }) {
       setRunning(false);
       if (data.ok) {
         setOutput(data.output || '(No output)');
-        if (data.output.trim() === EXPECTED) { setStatus('Test passed: the rectangle area is 40 square units.'); onPass(); } else { setStatus('Execution finished. Compare the output with the expected result: Area: 40.'); onEdit(); }
+        if (data.passed) {
+          setStatus('All four function tests passed, including zero and negative dimensions. Your function meets this lab’s test contract.');
+          onPass();
+        } else {
+          setStatus('Your program ran, but the rectangle_area function did not pass all four tests. Check the function name, return value and multiplication logic.');
+          onEdit();
+        }
       } else {
         setOutput(data.error);
         setStatus('Python reported an error. Read the traceback, identify the line, and try again.');
+        onEdit();
       }
       worker.terminate();
     };
@@ -72,18 +86,19 @@ export default function PythonLab({ onPass = () => {}, onEdit = () => {} }) {
       setStatus('The browser could not start the Python runtime. Check your connection and retry.');
       setOutput(error.message || 'Worker error');
       worker.terminate();
+      onEdit();
     };
     worker.postMessage({ code });
   };
 
   return <section className="python-lab" aria-label="Python coding lab">
-    <div className="python-lab-heading"><div><span className="eyebrow">PRACTICAL LAB · PYTHON</span><h3>Run and test your first program</h3></div><span className="lab-runtime">Browser-based Python</span></div>
-    <p>Change the rectangle dimensions, run the program, and inspect the result. Then deliberately change <code>area</code> to <code>length + width</code> and observe why the output becomes incorrect.</p>
+    <div className="python-lab-heading"><div><span className="eyebrow">PRACTICAL LAB · PYTHON</span><h3>Implement and test a rectangle-area function</h3></div><span className="lab-runtime">Browser-based Python</span></div>
+    <p>Write a function named <code>rectangle_area(length, width)</code> that returns the product of its arguments. The lab runs your code locally in a WebAssembly Python runtime, then checks four inputs, including zero and negative values. Printing a hard-coded answer is not sufficient: the function itself must pass the tests.</p>
     <label className="lab-editor-label" htmlFor="nova-python-editor">Python editor</label>
-    <textarea id="nova-python-editor" spellCheck="false" value={code} onChange={e => {setCode(e.target.value);onEdit();}} rows={9} />
-    <div className="lab-actions"><button className="primary" onClick={run} disabled={running}>{running ? 'Running…' : 'Run Python'}</button><button className="secondary" onClick={() => {setCode(STARTER);setOutput('');setStatus('Starter program restored.');onEdit();}} disabled={running}>Reset example</button></div>
+    <textarea id="nova-python-editor" spellCheck="false" value={code} onChange={e => {setCode(e.target.value);onEdit();}} rows={10} />
+    <div className="lab-actions"><button className="primary" onClick={run} disabled={running}>{running ? 'Running…' : 'Run code and tests'}</button><button className="secondary" onClick={() => {setCode(STARTER);setOutput('');setStatus('Starter function restored.');onEdit();}} disabled={running}>Reset example</button></div>
     <div className="lab-output"><b>Program output</b><pre>{output || 'Output will appear here after you run the program.'}</pre></div>
     <p className="lab-status" role="status">{status}</p>
-    <details><summary>Expected result and reasoning</summary><p>With length 8 and width 5, the rectangle area is length × width = 8 × 5 = 40 square units. The program should print <code>Area: 40</code>. This checks both arithmetic and formatted output.</p></details>
+    <details><summary>Test contract and reasoning</summary><p>The lab checks rectangle_area(8, 5) = 40, rectangle_area(0, 7) = 0, rectangle_area(3, 7) = 21 and rectangle_area(-2, 4) = -8. The last case checks that the function implements multiplication rather than a memorised output. In a real application, you would decide whether negative dimensions are invalid and enforce that domain contract separately.</p></details>
   </section>;
 }

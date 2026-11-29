@@ -2,37 +2,352 @@
 
 **20-day guided sequence.** This is an instructional expansion aligned with the supplied curriculum scope. It does not replace the source PDF or imply every cloud/tool feature is free.
 
-## Day 1: Mathematical foundations of computation
+## Day 1: Mathematical foundations of computation — sets, strings and formal languages
 
-**Lesson:** Sets, relations, functions, alphabets, strings and languages.
+**Study time:** 100–130 minutes  
+**Prerequisites:** Discrete mathematics, functions, relations, proof by induction and basic programming.  
+**Tools:** Paper, a text editor and a small Python script for finite examples.
 
-**Practical and evidence:** Prove simple set/language identities and classify strings.
+### Learning outcomes
+1. Define an alphabet, string, empty string, language and concatenation.
+2. Use set operations to describe languages.
+3. Distinguish a finite string from an infinite language.
+4. Define a language using set-builder notation, examples and a grammar.
+5. Prove simple language identities and construct counterexamples when an identity is false.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 1. From symbols to languages
+An **alphabet** Σ is a finite, non-empty set of symbols. For example, Σ = {0,1}. A **string** over Σ is a finite sequence of symbols from Σ. The empty string, written ε, contains no symbols and has length zero. The set of all finite strings over Σ is written Σ*; it includes ε. The set of non-empty strings is Σ+.
 
-## Day 2: DFA 5-tuples
+A **formal language** over Σ is any subset of Σ*. A language may be finite or infinite. For example, L = {0, 01, 11} is finite, while the language of all binary strings ending in 01 is infinite.
 
-**Lesson:** Define states, alphabet, transition function, start state and accepting states.
+### 2. Operations on languages
+For languages A and B:
+- Union A ∪ B contains strings in A or B (or both).
+- Intersection A ∩ B contains strings in both.
+- Difference A \ B contains strings in A but not B.
+- Concatenation AB = {xy | x ∈ A and y ∈ B}.
+- Kleene star A* contains ε and every finite concatenation of zero or more strings from A.
+- Positive closure A+ contains one or more concatenated strings from A.
 
-**Practical and evidence:** Design a DFA for binary strings ending in 01.
+Concatenation is generally not commutative: AB need not equal BA. It is associative. The empty language ∅ is an identity for union, while {ε} is an identity for concatenation. Be careful: ∅ and {ε} are different languages.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 3. Worked example: concatenation
+Let A = {0, 1} and B = {01, 10}. Then:
+AB = {001, 010, 101, 110}.
+BA = {010, 100, 011, 101}.
+These sets are not equal, so concatenation is not commutative. The string 010 appears in both, but the other elements differ.
 
-## Day 3: DFA design and minimization
+### 4. Worked example: a language by property
+Let L be all binary strings containing an even number of 1 symbols. Examples include ε, 0, 00, 11, 1010 and 1100. Non-examples include 1, 01 and 111. The property is about the count of 1s, not the numeric value of the binary string.
 
-**Lesson:** State equivalence and distinguishing suffixes; minimize a small DFA.
+Define the count function ones(w) as the number of occurrences of symbol 1 in w. Then:
+L = {w ∈ {0,1}* | ones(w) is even}.
+This is a precise language definition. It includes ε because zero is even.
 
-**Practical and evidence:** Minimize a supplied automaton and justify merged states.
+### 5. Prove an identity carefully
+For any languages A, B and C, concatenation distributes over union:
+A(B ∪ C) = AB ∪ AC.
+To prove the left-to-right inclusion, take any string z in A(B ∪ C). Then z = xy for some x ∈ A and y ∈ B ∪ C. Since y is in B or C, z is in AB or AC. For the reverse inclusion, a string in AB has the form xy with x ∈ A and y ∈ B; because B ⊆ B ∪ C, it is in A(B ∪ C). The same argument applies to AC. Thus both inclusions hold.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 6. Guided exercises
+1. Let Σ = {a,b}. List all strings of length at most 2.
+2. Let A = {a, ab} and B = {b, ba}. Compute AB and BA.
+3. Give a language containing ε but not the empty language.
+4. Write a set-builder definition for strings over {0,1} with exactly two 1s.
+5. Decide whether A(B ∪ C) = AB ∪ AC is true and prove it.
+6. Find a counterexample showing AB = BA is not true for all languages.
 
-## Day 4: NFA and epsilon transitions
+**Hint:** To disprove a universal equality, one counterexample is sufficient. To prove equality, show both set inclusions.
 
-**Lesson:** NFA acceptance, epsilon closure and subset construction.
+### 7. Independent practice
+Define four languages over {0,1}: strings beginning with 1, strings ending with 0, strings with exactly one 1, and strings with an even number of 0s. For each, give five members and three non-members, then combine the languages using union, intersection and concatenation. Write a short script that enumerates strings up to length 5 and checks your predicates. Explain why finite enumeration is evidence for examples, not a proof about all strings.
 
-**Practical and evidence:** Convert an NFA to an equivalent DFA.
+### 8. Knowledge check
+1. Is ε the same as ∅?  
+   **Answer:** No. ε is a string; {ε} is a language containing one string; ∅ contains no strings.
+2. Does Σ* contain ε?  
+   **Answer:** Yes, for any alphabet Σ.
+3. Is language concatenation commutative?  
+   **Answer:** Not in general.
+4. What is needed to prove two languages are equal?  
+   **Answer:** Show each is a subset of the other, or provide an equivalent rigorous argument.
+5. Does checking all strings up to length 5 prove a statement about Σ*?  
+   **Answer:** No. It checks only a finite subset of an infinite language.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 9. Mastery evidence
+Submit formal definitions for four languages, membership/non-membership examples, concatenation calculations, one proof by double inclusion, one counterexample, and the enumeration script with a statement of its limitations.
+
+### 10. References
+- Sipser, *Introduction to the Theory of Computation*, introductory chapters — standard textbook; typically paid, library access may be available.
+- MIT OpenCourseWare 18.404J Theory of Computation: https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/ — free course materials; check individual licence notices.
+- OpenDSA, finite automata and formal languages: https://opendsa-server.cs.vt.edu/ — free interactive materials; check module-specific reuse terms.
+- Stanford Encyclopedia/lecture notes are useful supplements, but use a formal textbook or course specification for definitions and proofs.
+
+## Day 2: Deterministic finite automata — formal definition and design
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** Day 1 alphabets, strings, languages, sets and functions.  
+**Tools:** Paper, state-diagram editor or graph paper, optional automata simulator.
+
+### Learning outcomes
+1. Define a DFA as a five-tuple (Q, Σ, δ, q₀, F).
+2. Explain the roles of states, alphabet, transition function, start state and accepting states.
+3. Compute the extended transition function for a string.
+4. Design a DFA for a language with a finite amount of memory.
+5. Prove that a DFA accepts exactly the intended language using a state invariant.
+
+### 1. The five-tuple
+A deterministic finite automaton is a tuple:
+- Q: a finite set of states;
+- Σ: a finite input alphabet;
+- δ: a transition function Q × Σ → Q;
+- q₀ ∈ Q: the start state;
+- F ⊆ Q: the accepting states.
+
+Deterministic means that from each state, for each input symbol, exactly one next state is defined. A complete DFA has a transition for every state-symbol pair. If a design omits a transition, add a sink/rejecting state to make the transition function total.
+
+### 2. How a DFA processes a string
+The machine starts at q₀ and consumes the input one symbol at a time, applying δ. The extended transition function δ* is defined recursively:
+- δ*(q, ε) = q;
+- δ*(q, xa) = δ(δ*(q, x), a), where a is the final symbol.
+
+A string w is accepted exactly when δ*(q₀, w) ∈ F. Acceptance is determined after the entire input is consumed; reaching an accepting state partway through does not mean the whole string is accepted if later symbols lead to a rejecting state.
+
+### 3. Worked design: binary strings ending in 01
+We want to accept strings over Σ = {0,1} whose final two symbols are 01.
+
+Use three states:
+- q0: no useful suffix has been matched;
+- q1: the most recent symbol is 0;
+- q2: the most recent two symbols are 01; accepting.
+
+Transition table:
+
+| State | Input 0 | Input 1 |
+|---|---|---|
+| q0 | q1 | q0 |
+| q1 | q1 | q2 |
+| q2 | q1 | q0 |
+
+Start state q0; accepting set F = {q2}. The table tracks the longest suffix of the input that is also a prefix of the target pattern 01.
+
+Trace input 1101:
+- q0 --1--> q0
+- q0 --1--> q0
+- q0 --0--> q1
+- q1 --1--> q2
+The final state is accepting, so 1101 is accepted.
+
+Trace input 010:
+- q0 --0--> q1
+- q1 --1--> q2
+- q2 --0--> q1
+The final state is q1, so 010 is rejected. The machine does not accept merely because it visited q2 before the input ended.
+
+### 4. State meaning is an invariant
+A correct design gives each state a precise meaning. For the ending-01 DFA:
+- q0 means the processed prefix does not end in 0 or 01;
+- q1 means it ends in 0 but not 01;
+- q2 means it ends in 01.
+
+Prove by induction on the length of the processed prefix that the current state has the stated suffix meaning. The base case is ε at q0. For the inductive step, consider appending 0 or 1 and check the transition table. At the end, q2 is reached exactly when the full input ends in 01.
+
+### 5. Guided construction
+Design DFAs for:
+1. strings over {0,1} ending in 0;
+2. strings containing at least one 1;
+3. strings with an even number of 1s;
+4. strings containing substring 11.
+
+For each, define the meaning of every state before drawing transitions. Then complete the transition table for every symbol. Use a sink state when needed.
+
+### 6. Independent practice
+Construct a DFA for binary strings whose numeric interpretation is divisible by 3. Hint: track the remainder modulo 3 as bits are read from left to right. If the current remainder is r and the next bit is b, the new remainder is (2r+b) mod 3. Define three states for remainders 0, 1 and 2, with remainder 0 accepting. Prove the invariant and test strings 0, 11, 110, 1001 and ε according to the chosen convention for leading zeros and the empty string.
+
+### 7. Knowledge check
+1. What does the transition function δ map?  
+   **Answer:** A state and an input symbol to exactly one next state.
+2. When is a string accepted?  
+   **Answer:** After the entire input is consumed, if the resulting state is in F.
+3. Why add a sink state?  
+   **Answer:** To define a transition for every state-symbol pair in a complete DFA.
+4. What is a state invariant?  
+   **Answer:** A precise property describing what the state represents after processing a prefix.
+5. Can a DFA have multiple possible next states for one state-symbol pair?  
+   **Answer:** No. That would be nondeterministic, not deterministic.
+
+### 8. Mastery evidence
+Submit the five-tuple, full transition table, state diagram, traces for accepted and rejected strings, state-invariant proof, and a test suite that enumerates strings up to a stated length. Clearly distinguish finite testing from the proof.
+
+### 9. References
+- MIT OpenCourseWare 18.404J Theory of Computation: https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/ — free course materials.
+- Sipser, *Introduction to the Theory of Computation*, Chapter 1 — standard textbook; typically paid, library access may be available.
+- JFLAP: https://www.jflap.org/ — free automata construction and simulation tool; inspect current licence and platform requirements.
+- OpenDSA finite automata modules: https://opendsa-server.cs.vt.edu/ — free interactive materials; check module-specific terms.
+
+## Day 3: DFA equivalence, distinguishability and minimization
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** DFA five-tuples, transition tables, language acceptance and state invariants.  
+**Tools:** JFLAP or paper, and a small automata simulator if available.
+
+### Learning outcomes
+1. Explain when two DFA states are equivalent.
+2. Use distinguishing suffixes to show that states are not equivalent.
+3. Partition states into accepting and non-accepting classes as the starting point for minimization.
+4. Refine partitions until no further split is required.
+5. Construct a minimal DFA equivalent to a supplied DFA and justify minimality.
+
+### 1. Equivalent states
+Two states p and q in a DFA are equivalent if every possible suffix w leads either both states to acceptance or both to rejection:
+[
+p sim q iff orall w in Sigma^*,; delta^*(p,w)in F Leftrightarrow delta^*(q,w)in F.
+]
+If there exists at least one suffix that makes one state accept and the other reject, the states are distinguishable. A suffix that separates them is called a distinguishing string.
+
+Equivalent states can be merged without changing the language recognised by the automaton. Distinguishable states cannot be merged in a language-preserving minimisation.
+
+### 2. Worked example: immediate distinction
+In a DFA, any accepting state is distinguishable from any rejecting state using ε, because the empty suffix leaves the machine in its current state. Thus the initial partition must separate F from Q  F.
+
+For states that are both accepting, or both rejecting, ε does not distinguish them. Examine one-symbol suffixes and then longer suffixes. If reading 0 from p leads to an accepting class but reading 0 from q leads to a rejecting class, then suffix 0 distinguishes p and q.
+
+### 3. Partition refinement
+A standard refinement method:
+1. Remove unreachable states; they cannot affect accepted strings from the start state.
+2. Partition the remaining states into accepting and non-accepting blocks.
+3. For each block, split states whose transitions on some symbol lead to different current blocks.
+4. Repeat until no block can be split.
+5. Each final block becomes one state in the quotient DFA; transitions are induced by the original transitions.
+
+The algorithm's correctness relies on the stable partition: states in one block have the same acceptance status and transitions into the same blocks for every symbol.
+
+### 4. Guided example
+Use a DFA with states {A,B,C,D}, alphabet {0,1}, start A and accepting set {C,D}. Suppose:
+- A: 0→B, 1→A
+- B: 0→B, 1→C
+- C: 0→D, 1→A
+- D: 0→D, 1→A
+
+Start with partitions {A,B} and {C,D}. Compare A and B: on input 1, A goes to A (non-accepting block) while B goes to C (accepting block), so A and B must split. Compare C and D: on 0, C goes to D and D goes to D, both in the accepting block; on 1, both go to A. They remain equivalent and can be merged. The minimal machine has three states.
+
+Trace several strings before and after merging to check language preservation.
+
+### 5. Guided lab
+1. Implement a DFA representation with a transition map.
+2. Compute reachable states using graph traversal from the start state.
+3. Implement partition refinement.
+4. Print the partition after each iteration.
+5. Build the quotient automaton.
+6. Enumerate strings up to a chosen length and compare acceptance before and after minimization. This is a regression check, not a proof; justify the refinement invariant separately.
+
+### 6. Independent practice
+Minimise a supplied DFA with at least six states, including one unreachable state and two equivalent accepting states. Show the reachable-state set, initial partition, every refinement step, final quotient transition table and a proof that each pair of distinct final states is distinguishable. Explain why the result is minimal.
+
+### 7. Knowledge check
+1. What makes two DFA states equivalent?  
+   **Answer:** Every suffix produces the same acceptance result from both states.
+2. Why are accepting and rejecting states initially separated?  
+   **Answer:** The empty suffix ε distinguishes them.
+3. Can unreachable states be removed before minimization?  
+   **Answer:** Yes. They cannot be reached from the start state and do not affect the recognised language.
+4. What causes a partition block to split?  
+   **Answer:** States transition on some symbol into different current partition blocks.
+5. Does testing all strings up to length 5 prove two automata equivalent?  
+   **Answer:** No. A proof follows from the equivalence/refinement argument, not a bounded test alone.
+
+### 8. Mastery evidence
+Submit the original DFA, reachable-state analysis, refinement trace, quotient DFA, bounded equivalence tests and a proof sketch of language preservation and minimality.
+
+### 9. References
+- Hopcroft, Motwani and Ullman, *Introduction to Automata Theory, Languages, and Computation*, DFA minimization chapter — standard textbook; typically paid.
+- MIT OCW 18.404J Theory of Computation: https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/ — free course materials.
+- JFLAP: https://www.jflap.org/ — free automata construction/simulation tool; inspect current licence.
+- OpenDSA finite automata modules: https://opendsa-server.cs.vt.edu/ — free interactive materials.
+
+## Day 4: Nondeterministic finite automata and ε-transitions
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** DFA transitions, language concatenation, Kleene star and set operations.  
+**Tools:** JFLAP or paper, graph paper and an automata simulator.
+
+### Learning outcomes
+1. Define an NFA and explain nondeterministic transition choices.
+2. Explain acceptance as the existence of at least one accepting computation path.
+3. Compute ε-closure of a set of states.
+4. Convert an ε-NFA into an equivalent DFA using subset construction.
+5. Explain why a DFA can simulate an NFA and why determinisation may cause exponential state growth.
+
+### 1. NFA definition
+An NFA can be defined as a tuple (Q, Σ, δ, q₀, F), where δ maps a state and input symbol to a set of possible next states:
+[
+delta: Q 	imes Sigma ightarrow mathcal{P}(Q).
+]
+An ε-NFA also permits transitions that consume no input symbol. Some definitions incorporate ε into the transition alphabet; state the convention you use.
+
+An NFA accepts a string if at least one path beginning at q₀ consumes the entire string and ends in an accepting state. A path that gets stuck or ends in a rejecting state does not invalidate another accepting path.
+
+### 2. Worked example: multiple possible paths
+Suppose from q0 on input 0 the NFA can move to q1 or q2. If q1 is accepting but q2 is not, the input prefix may leave the machine in both states. The NFA accepts only if some complete path consumes the full string and ends in an accepting state. Do not treat nondeterminism as random choice: it is a mathematical model of possible paths.
+
+### 3. ε-closure
+The ε-closure of a set S is the set of all states reachable from any state in S using zero or more ε-transitions. It always includes S itself because zero ε-transitions are allowed.
+
+To compute it:
+1. Start with all states in S.
+2. Add every state reachable by one ε-transition from a state already included.
+3. Repeat until no new state can be added.
+
+### 4. Subset construction
+A DFA state represents a set of NFA states. For an ε-NFA:
+- the DFA start state is ε-closure({q₀});
+- on symbol a, take all a-transitions from states in the current set, then take ε-closure of the result;
+- a DFA subset is accepting if it contains at least one NFA accepting state.
+
+The empty subset may be included as a sink state to make the DFA transition function complete. In the worst case, an NFA with n states can produce up to 2ⁿ DFA subsets, although many subsets may be unreachable.
+
+### 5. Worked calculation
+Let an ε-NFA have states {q0,q1,q2}, start q0, accepting q2, with ε-transition q0→q1, transition q1 --a--> q1, and transition q1 --b--> q2.
+
+- ε-closure({q0}) = {q0,q1}, the DFA start subset.
+- On a, q1 transitions to q1; ε-closure({q1}) = {q1}.
+- On b, q1 transitions to q2; ε-closure({q2}) = {q2}.
+- The subset {q2} is accepting because it contains q2.
+
+The resulting DFA recognises strings consisting of zero or more a symbols followed by one b, under the specified transition table. Add missing transitions to the empty subset if constructing a complete DFA.
+
+### 6. Guided lab
+1. Draw the NFA with all transitions labelled.
+2. Calculate ε-closure for every relevant subset.
+3. Start the subset construction from the ε-closure of the start state.
+4. Apply every alphabet symbol to each discovered subset.
+5. Continue until no new subsets appear.
+6. Mark accepting subsets and add the empty sink subset if required.
+7. Trace ε, a, b, ab, aab, ba and compare NFA and DFA acceptance.
+
+### 7. Independent practice
+Construct an NFA for strings over {0,1} containing substring 101. Then convert it to a DFA using subset construction. Show the subset-state table, identify unreachable subsets and compare the number of states before and after conversion. Explain why an NFA can be simpler to design even if the equivalent DFA is larger.
+
+### 8. Knowledge check
+1. What does NFA acceptance require?  
+   **Answer:** At least one complete computation path consumes the entire input and ends in an accepting state.
+2. Does an ε-transition consume an input symbol?  
+   **Answer:** No.
+3. What is included in ε-closure(S)?  
+   **Answer:** Every state in S and every state reachable from S by zero or more ε-transitions.
+4. When is a DFA subset accepting?  
+   **Answer:** When it contains at least one accepting NFA state.
+5. What is the worst-case number of DFA subsets for an n-state NFA?  
+   **Answer:** Up to 2ⁿ, including the empty subset.
+
+### 9. Mastery evidence
+Submit an NFA definition, ε-closure calculations, full subset-construction table, equivalent DFA diagram, acceptance traces and an explanation of the possible exponential blow-up.
+
+### 10. References
+- MIT OCW 18.404J Theory of Computation: https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/ — free course materials.
+- Sipser, *Introduction to the Theory of Computation*, Chapter 1 — standard textbook; typically paid.
+- JFLAP: https://www.jflap.org/ — free automata construction/simulation tool.
+- OpenDSA, NFAs and subset construction: https://opendsa-server.cs.vt.edu/ — free interactive materials.
 
 ## Day 5: Regular expressions and regular languages
 

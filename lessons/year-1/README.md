@@ -1705,119 +1705,648 @@ Before moving on, explain:
 
 **Reference check date:** 29 November 2026. Official Python references are free to read. MIT OCW materials are provided under course-specific terms; verify the license of an individual item before copying or redistributing it. The OpenStax URL is a collection landing page, not a pinpoint chapter citation.
 
-## Day 5: CPython execution and memory model
+## Day 5: CPython execution, names and memory model
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+**Study time:** 90–120 minutes  
+**Prerequisites:** Python expressions, assignment, functions, lists and dictionaries.  
+**Tools:** Python 3.11+, terminal or an interactive notebook, editor and debugger.
 
-### Lesson notes
-Describe source parsing/bytecode execution at a high level, object references, frames, call stack and heap-managed objects. Avoid treating one CPython version's internals as a language guarantee.
+### Learning outcomes
+1. Distinguish Python names from the objects to which they are bound.
+2. Explain object identity, type and value.
+3. Trace function calls using local namespaces and a conceptual call stack.
+4. Distinguish rebinding from mutation and predict aliasing behaviour.
+5. Explain CPython bytecode as an implementation detail rather than a Python language guarantee.
 
-### Guided practical
-Use id(), type() and a simple call stack trace to observe references; compare rebinding and mutation.
+### 1. Names are bindings, not boxes
+In Python, assignment binds a name to an object. It does not mean that the name is a permanently typed storage box containing a raw value. An object has an identity, a type and a value. The built-in `id()` returns an identity value that is unique and constant during that object's lifetime; in CPython it is commonly related to a memory address, but portable Python code must not rely on that representation.
 
-### Independent exercise and evidence
-Annotate a short program showing names, objects and function frames.
+Run:
+```python
+a = [1, 2]
+b = a
+print(a is b)
+print(a == b)
+```
+Both are true: the names refer to the same list, and the lists have equal values.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+Now run:
+```python
+b = [1, 2]
+print(a is b)
+print(a == b)
+```
+The values compare equal, but the objects are distinct. `is` tests identity; `==` tests equality as defined by the objects' comparison behaviour.
 
-## Day 6: Conditionals and branch invariants
+### 2. Rebinding versus mutation
+```python
+items = [10, 20]
+alias = items
+alias.append(30)
+print(items)          # [10, 20, 30]
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+alias = ["new list"]
+print(items)          # [10, 20, 30]
+```
+The append mutates the shared list, so both names observe the changed object. The later assignment rebinds only `alias`; it does not replace the object bound to `items`.
 
-### Lesson notes
-Use if/elif/else, comparison and Boolean operators; design mutually exclusive branches and boundary conditions.
+This distinction explains many surprising bugs with mutable default arguments, shared dictionaries and lists passed into functions.
 
-### Guided practical
-Implement grade classification and a leap-year predicate with explicit boundaries.
+### 3. Worked example: function parameters
+```python
+def add_item(values, item):
+    values.append(item)
 
-### Independent exercise and evidence
-Create test cases for boundaries, invalid inputs and ordinary values.
+def replace_list(values):
+    values = ["replacement"]
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+data = ["a"]
+add_item(data, "b")
+replace_list(data)
+print(data)
+```
+Output is `['a', 'b']`. The first function mutates the object referenced by its local parameter. The second rebinds its local name and does not change the caller's binding. Python's argument passing is often described as object sharing or call-by-object-reference; it is not call-by-reference in the sense of allowing assignment to the parameter name to rebind the caller's variable.
 
-## Day 7: Loops and loop invariants
+### 4. Function frames and namespaces
+When a function is called, Python creates a new local namespace for that invocation. The function's parameters and local names live in that namespace. Nested calls create nested execution contexts. When a function returns, its local namespace may become unreachable unless objects are still referenced elsewhere.
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+Use:
+```python
+def outer(value):
+    label = "outer"
+    def inner(extra):
+        return value + extra
+    return inner(5)
 
-### Lesson notes
-Use for/while, range, break/continue and accumulators; explain termination and loop invariants.
+print(outer(7))
+```
+Trace the call: `outer(7)` binds `value`; `inner(5)` reads the enclosing `value` through lexical scope and returns 12. Explain the closure relationship rather than assuming all local names are copied into a single global namespace.
 
-### Guided practical
-Compute sums, factorials and search through a list; state what remains true after each iteration.
+### 5. CPython bytecode: observe, do not overgeneralise
+CPython compiles source into bytecode for its virtual machine. You can inspect it with:
+```python
+import dis
 
-### Independent exercise and evidence
-Trace a loop table and justify its termination condition.
+def area(length, width):
+    return length * width
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+dis.dis(area)
+```
+Instruction names and bytecode format change between Python releases. The Python language specifies program behaviour, not the exact CPython bytecode sequence. Record `python --version` with your observations. Do not build application logic that depends on opcode names or memory addresses.
 
-## Day 8: Functions, parameters and return values
+### 6. Guided lab
+1. Create two names referring to the same list. Mutate through one and inspect through the other.
+2. Create a second list with equal values. Compare `is` and `==`.
+3. Write a function that mutates a dictionary and another that rebinds its parameter. Predict output before execution.
+4. Add nested functions and use `locals()` and `globals()` to inspect namespaces; explain why introspection output is a snapshot, not a substitute for understanding scope.
+5. Use `dis.dis` on two short functions. Compare their bytecode on your Python version and record the version.
+6. Use a debugger or print tracing to follow function entry, local variables and return values.
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+### 7. Independent practice
+Write a function that receives a list of records and returns a filtered result without unexpectedly mutating the caller's list. Add a second version that deliberately mutates in place. Document the contract for each. Test:
+- empty input;
+- one record;
+- duplicate values;
+- nested mutable values;
+- caller retaining an alias to the original object.
 
-### Lesson notes
-Define functions, positional/keyword/default parameters, return values, docstrings and pure-function intuition.
+### 8. Knowledge check
+1. What does assignment do in Python?  
+   **Answer:** It binds a name to an object; it does not necessarily copy the object.
+2. What is the difference between `is` and `==`?  
+   **Answer:** `is` tests identity; `==` tests equality.
+3. Why does mutating a list parameter affect the caller's list?  
+   **Answer:** The caller and parameter can refer to the same mutable object.
+4. Why does rebinding a parameter not rebind the caller's variable?  
+   **Answer:** The assignment changes the local name binding in the function's namespace.
+5. Is CPython bytecode a stable Python language contract?  
+   **Answer:** No. It is an implementation detail that can change between CPython versions.
 
-### Guided practical
-Refactor a procedural calculator into small tested functions.
+### 9. Mastery evidence
+Submit the source and outputs, a name/object graph before and after each operation, a call trace for the nested function, CPython version and disassembly excerpt, and a written comparison of mutation and rebinding.
 
-### Independent exercise and evidence
-Write unit tests for normal, boundary and invalid cases.
+### 10. References
+- Python tutorial, *Names and Objects*: https://docs.python.org/3/tutorial/classes.html — free official documentation; see the sections on namespaces and objects.
+- Python data model: https://docs.python.org/3/reference/datamodel.html — free official language reference.
+- `dis` module documentation: https://docs.python.org/3/library/dis.html — free official CPython bytecode inspection reference.
+- Python execution model: https://docs.python.org/3/reference/executionmodel.html — free official language reference.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+## Day 6: Conditionals, Boolean reasoning and branch invariants
 
-## Day 9: Lists, tuples and sequence operations
+**Study time:** 90–120 minutes  
+**Prerequisites:** Boolean values, comparisons, logical operators, input/output and functions.  
+**Tools:** Python 3.11+, editor, terminal and pytest.
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+### Learning outcomes
+1. Evaluate compound Boolean expressions using precedence and truth tables.
+2. Design mutually exclusive and exhaustive conditional branches.
+3. Identify boundary conditions and invalid inputs.
+4. Express a branch invariant and test it with representative cases.
+5. Use guard clauses to make validation and control flow easier to reason about.
 
-### Lesson notes
-Explain indexing, slicing, iteration, aliasing, mutability and tuple immutability.
+### 1. Conditions are Boolean expressions
+An `if` statement evaluates a condition and selects a suite. Python's Boolean operators are `and`, `or` and `not`. Their precedence is not the same as arithmetic operators; use parentheses when grouping matters. Python also has truth-value testing for non-Boolean objects, but explicit comparisons often make business rules easier to read.
 
-### Guided practical
-Implement list transformations without changing the original input; compare shallow aliasing examples.
+Example:
+```python
+age = 19
+has_id = True
+eligible = age >= 18 and has_id
+print(eligible)
+```
+The result is true only when both conditions are true.
 
-### Independent exercise and evidence
-Predict outputs for aliasing and slicing examples.
+### 2. Worked example: leap-year predicate
+The Gregorian leap-year rule is:
+- divisible by 400; or
+- divisible by 4 and not divisible by 100.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+```python
+def is_leap_year(year):
+    if not isinstance(year, int) or isinstance(year, bool):
+        raise TypeError("year must be an integer")
+    if year < 1:
+        raise ValueError("year must be positive")
+    return year % 400 == 0 or (year % 4 == 0 and year % 100 != 0)
+```
 
-## Day 10: Dictionaries, sets and data aggregation
+Trace the expression for 2000, 1900, 2024 and 2023:
+- 2000 is divisible by 400, so true.
+- 1900 is divisible by 100 but not 400, so false.
+- 2024 is divisible by 4 and not 100, so true.
+- 2023 is not divisible by 4, so false.
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+The explicit parentheses make the intended grouping clear. In Python, `bool` is a subclass of `int`, which is why the type check explicitly rejects booleans if the domain requires a genuine year number.
 
-### Lesson notes
-Explain hash-based lookup conceptually, key uniqueness, set membership and aggregation patterns.
+### 3. Worked example: grade classification
+Suppose a course defines marks from 0 through 100:
+- A: 80–100
+- B: 70–79
+- C: 60–69
+- D: 50–59
+- F: 0–49
 
-### Guided practical
-Count word frequencies from text; group records by category and remove duplicates with sets.
+```python
+def grade(mark):
+    if not isinstance(mark, (int, float)) or isinstance(mark, bool):
+        raise TypeError("mark must be numeric")
+    if not 0 <= mark <= 100:
+        raise ValueError("mark must be between 0 and 100")
+    if mark >= 80:
+        return "A"
+    elif mark >= 70:
+        return "B"
+    elif mark >= 60:
+        return "C"
+    elif mark >= 50:
+        return "D"
+    else:
+        return "F"
+```
 
-### Independent exercise and evidence
-Submit frequency map, tests and complexity discussion.
+The order matters: after the range check, a mark of 85 enters the first branch and never reaches the later branches. The ranges are exhaustive and non-overlapping under the descending threshold design. If the institution uses a different grading policy, encode that published policy rather than assuming these thresholds are universal.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+### 4. Branch invariants
+An invariant is a property that should hold at a particular point in the program. Before classifying a mark, the range check establishes the invariant 0 ≤ mark ≤ 100. The subsequent branches can rely on that precondition. Guard clauses make invalid states fail early and keep the main decision tree focused.
+
+For each conditional, ask:
+- Are all valid inputs covered?
+- Can two branches match the same input?
+- What happens at each boundary?
+- What happens for invalid types and values?
+- Is the rule stated in a way that can be tested?
+
+### 5. Guided truth-table exercise
+Construct truth tables for:
+- `A and B`;
+- `A or B`;
+- `not A`;
+- `A and not B`;
+- `(A or B) and C`.
+
+Use all combinations of true and false. Then compare the table to Python output for all combinations. This reveals precedence errors and tests the implementation against a complete finite input space.
+
+### 6. Guided lab
+1. Implement `is_leap_year` and test the four worked years.
+2. Implement `grade` and test 0, 49, 50, 59, 60, 69, 70, 79, 80 and 100.
+3. Test −1 and 101; verify that they raise the expected exception.
+4. Test strings, `None` and booleans; verify that type validation is deliberate.
+5. Refactor one deeply nested conditional into guard clauses and compare readability without changing behaviour.
+
+### 7. Independent practice
+Design an admission eligibility function using three published conditions of your choice. Write a decision table before writing code. Include boundary and invalid-input cases. Implement the function, then use pytest parameterisation to cover every row in your table. Explain any assumption that is not explicitly part of the policy.
+
+### 8. Knowledge check
+1. Why are parentheses useful in compound conditions?  
+   **Answer:** They make grouping explicit and prevent precedence misunderstandings.
+2. What does it mean for branches to be exhaustive?  
+   **Answer:** Every valid input in the stated domain is handled by one branch.
+3. Why validate the range before grade thresholds?  
+   **Answer:** It establishes the valid input domain so later branches can rely on it.
+4. Why reject `True` when the function expects an integer year?  
+   **Answer:** In Python, bool is a subclass of int; domain validation may need to distinguish logical values from numeric years.
+5. What is a branch invariant?  
+   **Answer:** A property established or assumed at a decision point that helps reason about the correctness of subsequent code.
+
+### 9. Mastery evidence
+Submit both functions, truth tables, a decision table, pytest tests for all boundaries and invalid inputs, and a short explanation of branch exhaustiveness and invariants.
+
+### 10. References
+- Python tutorial, *More Control Flow Tools*: https://docs.python.org/3/tutorial/controlflow.html — free official documentation.
+- Python expression reference, Boolean operations: https://docs.python.org/3/reference/expressions.html#boolean-operations — free official language reference.
+- pytest documentation, parametrization: https://docs.pytest.org/en/stable/how-to/parametrize.html — free official project documentation.
+- Python built-in exceptions: https://docs.python.org/3/library/exceptions.html — free official documentation.
+
+## Day 7: Loops, iteration and loop invariants
+
+**Study time:** 90–120 minutes  
+**Prerequisites:** Variables, assignment, Boolean conditions and sequences.  
+**Tools:** Python 3.11+, editor, terminal and pytest.
+
+### Learning outcomes
+1. Choose between `for` and `while` loops based on the problem.
+2. Trace loop state using a table of variables and conditions.
+3. State a loop invariant and explain how it is preserved.
+4. Prove termination using a decreasing measure for a simple loop.
+5. Test empty, single-element, boundary and non-terminating edge cases.
+
+### 1. Repetition and iteration
+A loop repeats a block of code. A `for` loop iterates over an iterable, while a `while` loop repeats as long as its condition is true. Prefer `for` when iterating over a known collection or range; use `while` when repetition depends on a condition that changes during execution.
+
+The key correctness questions are:
+- **Initialisation:** Are loop variables and accumulators given valid starting values?
+- **Condition:** Does the loop continue exactly when another iteration is required?
+- **Progress:** Does each iteration move toward termination?
+- **Postcondition:** What is true when the loop finishes?
+
+### 2. Worked example: sum a sequence
+```python
+def sum_values(values):
+    total = 0
+    for value in values:
+        total += value
+    return total
+
+print(sum_values([3, 4, 5]))  # 12
+```
+
+A useful invariant is: after processing the first k elements, `total` equals the sum of those k elements. Initially k = 0 and total = 0, so the invariant holds. Each iteration adds the next element, preserving the invariant. After all n elements, the invariant says total is the sum of the entire sequence.
+
+This is an informal loop proof: initialisation, preservation and termination/postcondition.
+
+### 3. Worked example: while-loop progress
+```python
+def countdown(start):
+    if start < 0:
+        raise ValueError("start must be non-negative")
+    values = []
+    current = start
+    while current > 0:
+        values.append(current)
+        current -= 1
+    return values
+```
+
+A decreasing measure is `current`, a non-negative integer that decreases by one on each iteration. It cannot decrease forever while remaining non-negative, so the loop terminates. If the update were removed, the loop would not make progress and could run indefinitely.
+
+### 4. Worked example: linear search
+```python
+def find_index(values, target):
+    for index, value in enumerate(values):
+        if value == target:
+            return index
+    return -1
+```
+Before each iteration, every earlier position has already been checked and does not contain the target. If the function returns an index, it identifies a matching element. If the loop ends, no element matches. The algorithm takes O(n) time in the worst case and O(1) auxiliary space.
+
+### 5. Guided tracing
+For each example, create a trace table with columns iteration, loop variables, condition, body action and state after the iteration. Trace:
+- summing [3, 4, 5];
+- countdown(3);
+- searching for a value at the beginning, middle, end and not present.
+
+Predict the result before running each program. Include the zero-iteration case.
+
+### 6. Guided lab
+1. Implement sum and product functions for a sequence.
+2. Implement factorial iteratively; validate that n is a non-negative integer and reject booleans if the domain requires an integer count.
+3. Implement linear search and return the first matching index.
+4. Add a loop invariant comment to each function.
+5. Use a debugger or print trace to verify the invariant for the first, middle and final iterations.
+6. Remove a progress update in a separate test copy and explain why the loop no longer has a termination argument. Do not run an infinite loop in a shared or production environment.
+
+### 7. Independent practice
+Implement a function that finds the longest consecutive run of equal values in a list. Define behaviour for an empty list. State an invariant for the current run and best run, then test:
+- empty list;
+- one element;
+- all equal;
+- all distinct;
+- equal runs at the beginning, middle and end;
+- negative and string values if your function supports generic equality.
+
+### 8. Knowledge check
+1. When is a `for` loop usually preferable?  
+   **Answer:** When iterating over an iterable or known collection of values.
+2. What are the three main parts of an informal loop-invariant proof?  
+   **Answer:** Initialisation, preservation and the termination/postcondition argument.
+3. Why is a decreasing non-negative measure useful?  
+   **Answer:** It provides a well-founded progress argument showing that a loop cannot continue indefinitely.
+4. What is the worst-case time complexity of linear search?  
+   **Answer:** O(n), because it may inspect every element.
+5. Why test an empty sequence?  
+   **Answer:** It verifies the zero-iteration path and often reveals incorrect initialisation or assumptions.
+
+### 9. Mastery evidence
+Submit the three algorithms, trace tables, invariant statements, termination argument, tests for edge cases and a short complexity analysis.
+
+### 10. References
+- Python tutorial, *More Control Flow Tools*: https://docs.python.org/3/tutorial/controlflow.html — free official documentation.
+- Python built-in functions, `range` and `enumerate`: https://docs.python.org/3/library/functions.html — free official documentation.
+- OpenDSA, algorithm analysis and loop reasoning modules: https://opendsa-server.cs.vt.edu/ — free educational materials; check individual reuse terms.
+- MIT OpenCourseWare, 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ — free course materials.
+
+## Day 8: Functions, parameters, return values and contracts
+
+**Study time:** 90–120 minutes  
+**Prerequisites:** Variables, conditionals, loops and basic data types.  
+**Tools:** Python 3.11+, editor, terminal and pytest.
+
+### Learning outcomes
+1. Define and call functions with positional, keyword and default parameters.
+2. Distinguish returning a value from printing output.
+3. State a function's preconditions, postconditions and side effects.
+4. Decompose a problem into small cohesive functions.
+5. Test normal, boundary and invalid inputs.
+
+### 1. Why functions?
+Functions give a name to a reusable operation. A well-designed function has a clear responsibility, explicit inputs and a documented result. It can hide implementation details while exposing a useful contract.
+
+A function is not automatically pure. It may mutate an object, write a file, read global state or make a network request. A pure function returns a result determined by its inputs and has no observable side effects. Pure functions are easier to test and reason about, but side-effecting functions are necessary for useful programs.
+
+### 2. Define, call and return
+```python
+def rectangle_area(length, width):
+    return length * width
+
+area = rectangle_area(5, 3)
+print(area)  # 15
+```
+The `def` statement creates a function object and binds its name. Calling the function supplies arguments. The `return` statement sends a value to the caller and exits that invocation. A function that reaches its end without returning a value returns `None`.
+
+Printing and returning are different: printing displays text to an output stream; returning makes a value available to the caller.
+
+### 3. Parameters and arguments
+```python
+def greet(name, greeting="Hello"):
+    return f"{greeting}, {name}!"
+
+print(greet("Ama"))
+print(greet(name="Kojo", greeting="Good morning"))
+```
+The first call uses the default greeting. The second supplies keyword arguments. Positional arguments are matched by position; keyword arguments by parameter name. Avoid mutable default values such as `items=[]` because the same default object is reused across calls. Prefer `None` and create a new object inside the function.
+
+### 4. Worked example: calculator decomposition
+```python
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def calculate(a, operator, b):
+    operations = {"+": add, "-": subtract}
+    if operator not in operations:
+        raise ValueError("unsupported operator")
+    return operations[operator](a, b)
+
+print(calculate(10, "+", 4))  # 14
+```
+The small functions isolate arithmetic operations. The dispatcher validates the operator and delegates. The design separates the interface from the operation details and makes each function independently testable.
+
+### 5. Contracts and validation
+A function contract describes:
+- preconditions: what must be true before the call;
+- postconditions: what the function guarantees on successful return;
+- invariants: properties maintained by the function or object;
+- side effects: state changes or external interactions.
+
+For `rectangle_area`, a possible contract is that both dimensions are non-negative numbers and the result is their product. Decide whether invalid input should raise an exception or be represented another way; document the choice and apply it consistently.
+
+### 6. Guided lab
+1. Refactor a single long calculator into input parsing, operation selection and arithmetic functions.
+2. Ensure arithmetic functions return values and do not print.
+3. Add docstrings describing parameters, return values and exceptions.
+4. Add keyword-argument calls and a default parameter.
+5. Add a function that uses a mutable collection safely without a shared mutable default.
+6. Use pytest to test each function independently and test the dispatcher separately.
+
+### 7. Independent practice
+Build a small grade-report module with functions to validate a mark, classify a grade, calculate a class average and format a report. Keep formatting separate from calculation. Test empty input, a single value, boundary marks, invalid types and values outside the accepted range. Explain each function's contract.
+
+### 8. Knowledge check
+1. What does `return` do?  
+   **Answer:** It ends the current function call and provides a value to the caller.
+2. Does `print(x)` return x?  
+   **Answer:** No. `print` writes output and returns None.
+3. Why are mutable default arguments dangerous?  
+   **Answer:** The same default object is reused across calls, so mutations can leak between calls.
+4. What is a precondition?  
+   **Answer:** A requirement that must hold before the function is called.
+5. What makes a function pure?  
+   **Answer:** Its result depends only on its inputs and it has no observable side effects.
+
+### 9. Mastery evidence
+Submit the decomposed calculator, documented contracts, tests for each function, a grade-report module and a short reflection on cohesion, side effects and testability.
+
+### 10. References
+- Python tutorial, *Defining Functions*: https://docs.python.org/3/tutorial/controlflow.html#defining-functions — free official documentation.
+- Python tutorial, *Default Argument Values*: https://docs.python.org/3/tutorial/controlflow.html#default-argument-values — free official documentation.
+- pytest documentation: https://docs.pytest.org/en/stable/ — free official project documentation.
+- Python typing documentation: https://docs.python.org/3/library/typing.html — free official documentation; annotations are not automatic runtime validation.
+
+## Day 9: Lists, tuples, slicing and sequence semantics
+
+**Study time:** 90–120 minutes  
+**Prerequisites:** Variables, loops, functions and object identity from Day 5.  
+**Tools:** Python 3.11+, editor, terminal and pytest.
+
+### Learning outcomes
+1. Use indexing, slicing and iteration safely.
+2. Explain list mutability and tuple immutability.
+3. Predict aliasing behaviour and distinguish shallow from deep copying.
+4. Choose a suitable sequence operation for a task.
+5. Analyse the time and space costs of common list operations.
+
+### 1. Sequence basics
+Lists and tuples are ordered sequences. Lists are mutable; tuples are immutable as containers. Both support indexing and slicing. A sequence index starts at zero; negative indices count from the end. Slicing `sequence[start:stop:step]` includes start and excludes stop.
+
+```python
+values = [10, 20, 30, 40, 50]
+print(values[0])      # 10
+print(values[-1])     # 50
+print(values[1:4])    # [20, 30, 40]
+print(values[::2])   # [10, 30, 50]
+```
+
+### 2. Worked example: aliasing
+```python
+original = [[1, 2], [3, 4]]
+shallow = original[:]
+shallow[0].append(99)
+print(original)  # [[1, 2, 99], [3, 4]]
+```
+The outer list was copied, but the inner lists are still shared references. A shallow copy creates a new outer container and copies references to its elements. Use a deep copy only when the data structure and desired semantics require recursively copying nested objects; deep copying is not always correct or efficient.
+
+### 3. Tuple immutability nuance
+A tuple cannot have its element bindings reassigned, but it can contain a mutable object:
+```python
+record = ("student", ["Python", "Math"])
+record[1].append("Logic")
+print(record)
+```
+The tuple still refers to the same list object, whose contents changed. “Tuple is immutable” does not mean every object reachable through a tuple is immutable.
+
+### 4. Worked example: non-mutating transformation
+```python
+def normalise_names(names):
+    return [name.strip().title() for name in names]
+
+source = [" ama ", "KOJO"]
+result = normalise_names(source)
+print(source)  # [' ama ', 'KOJO']
+print(result)  # ['Ama', 'Kojo']
+```
+The list comprehension creates a new list. The function does not mutate the caller's list. For strings, `strip` and `title` return new string values because strings are immutable.
+
+### 5. Common operation costs
+For a Python list:
+- indexing by position is O(1) on the usual implementation model;
+- appending is amortised O(1);
+- inserting or deleting near the beginning is O(n) because elements shift;
+- membership search is O(n);
+- slicing k elements takes O(k) time and space for a new list.
+
+These are CPython-style implementation expectations for standard lists, not a promise that every Python implementation has identical internal representation.
+
+### 6. Guided lab
+1. Implement a function that returns a reversed copy without changing the input.
+2. Compare `values[::-1]`, `reversed(values)` and `list(reversed(values))`.
+3. Demonstrate aliasing with nested lists and compare shallow and deep copy.
+4. Create a tuple containing a list and demonstrate the nuance above.
+5. Write tests that verify both returned values and whether the original input was mutated.
+
+### 7. Independent practice
+Implement a function that receives a list of transaction records and returns a new list containing only records above a threshold, sorted by amount. The input must remain unchanged. Define behaviour for empty input, equal amounts, missing fields and invalid values. State the time and auxiliary-space complexity.
+
+### 8. Knowledge check
+1. Is the stop index included in a slice?  
+   **Answer:** No. The stop index is excluded.
+2. Does a shallow copy recursively copy nested lists?  
+   **Answer:** No. It copies the outer container and retains references to nested objects.
+3. Can a tuple contain a mutable list?  
+   **Answer:** Yes. The tuple's element reference cannot be reassigned, but the referenced list can be mutated.
+4. Why is inserting at the front of a list O(n)?  
+   **Answer:** Existing elements must be shifted to make room.
+5. What should a non-mutating function test?  
+   **Answer:** Both the returned value and the fact that the original input remains unchanged.
+
+### 9. Mastery evidence
+Submit sequence-operation examples, aliasing diagrams, tests for mutation behaviour, the transaction filter and complexity analysis. Include a short explanation of shallow versus deep copy and tuple semantics.
+
+### 10. References
+- Python tutorial, *Data Structures*: https://docs.python.org/3/tutorial/datastructures.html — free official documentation.
+- Python sequence types: https://docs.python.org/3/library/stdtypes.html#sequence-types-list-tuple-range — free official reference.
+- Python `copy` module: https://docs.python.org/3/library/copy.html — free official documentation.
+
+## Day 10: Dictionaries, sets, hashing and data aggregation
+
+**Study time:** 90–120 minutes  
+**Prerequisites:** Lists, tuples, loops, functions and equality/identity.  
+**Tools:** Python 3.11+, editor, terminal and pytest.
+
+### Learning outcomes
+1. Use dictionaries for key-value lookup and sets for uniqueness and membership.
+2. Explain hashing, equality and the hashability requirement.
+3. Implement frequency counting and grouping.
+4. Explain average-case versus worst-case lookup assumptions.
+5. Test aggregation logic with empty input, duplicates and missing data.
+
+### 1. Dictionaries and sets
+A dictionary maps hashable keys to values. A set stores distinct hashable elements. Both are implemented using hash-table techniques in CPython. Hashing helps locate a candidate storage position; equality checks distinguish keys that share a hash. A hash value is not a unique identifier, and collisions are possible.
+
+Dictionary keys must be hashable: their hash and equality behaviour must remain stable while they are used as keys. Immutable built-in values such as strings and many tuples are commonly hashable; lists and dictionaries are not.
+
+### 2. Worked example: frequency counting
+```python
+def word_counts(words):
+    counts = {}
+    for word in words:
+        normalised = word.casefold()
+        counts[normalised] = counts.get(normalised, 0) + 1
+    return counts
+
+print(word_counts(["Nova", "AI", "nova"]))
+# {'nova': 2, 'ai': 1}
+```
+The dictionary stores one count per distinct normalised word. Each input word performs an expected average O(1) lookup/update under normal hash-table assumptions, so the overall expected time is O(n) for n words. Worst-case behaviour can be worse; do not turn average-case assumptions into guarantees.
+
+### 3. Worked example: grouping records
+```python
+def group_by_department(records):
+    groups = {}
+    for record in records:
+        department = record["department"]
+        groups.setdefault(department, []).append(record)
+    return groups
+```
+The dictionary maps each department to a list of records. `setdefault` creates a list when the key is first encountered and returns the existing list on later encounters. The function groups references to the original records; it does not deep-copy them. Document that behaviour if callers may mutate records.
+
+### 4. Set operations
+```python
+required = {"Python", "Math", "Logic"}
+completed = {"Python", "Logic"}
+print(required - completed)  # {'Math'}
+print(required & completed)  # {'Python', 'Logic'}
+```
+Difference identifies missing items; intersection identifies shared items; union combines distinct items. Set iteration order is not a sorting guarantee. Sort explicitly when deterministic presentation order is required.
+
+### 5. Guided lab
+1. Implement word-frequency counting using `dict.get`.
+2. Reimplement with `collections.Counter` and compare readability and output.
+3. Group student records by programme.
+4. Use sets to find missing prerequisites and duplicate identifiers.
+5. Test keys that are equal but not identical, and explain why equality and hashing must agree.
+6. Verify that your output is deterministic where required; sort keys for reports rather than relying on incidental set order.
+
+### 6. Independent practice
+Build a small course-enrolment aggregation report. Given records with student ID, programme and completed modules, produce:
+- enrolment count by programme;
+- unique student IDs;
+- most frequently completed modules;
+- missing prerequisite sets for each student.
+
+Validate missing fields and duplicate records explicitly. State which operations use hash-based average-case assumptions and where sorting adds O(n log n) cost.
+
+### 7. Knowledge check
+1. What is a hash collision?  
+   **Answer:** Two unequal keys produce the same hash value; equality is then used to distinguish them.
+2. Why must dictionary keys be hashable?  
+   **Answer:** Their hash and equality behaviour must remain stable while stored in the hash table.
+3. Does a set guarantee sorted iteration?  
+   **Answer:** No. Sort explicitly if order matters.
+4. What is the expected average lookup cost for a well-behaved dictionary?  
+   **Answer:** O(1) under typical hash distribution assumptions, not a universal worst-case guarantee.
+5. Why must equal objects have compatible hashes?  
+   **Answer:** Hash-based containers rely on equal keys being placed and found consistently.
+
+### 8. Mastery evidence
+Submit the aggregation program, unit tests, examples of set operations, a brief hash-collision explanation, complexity assumptions and a deterministic report output.
+
+### 9. References
+- Python tutorial, *Dictionaries*: https://docs.python.org/3/tutorial/datastructures.html#dictionaries — free official documentation.
+- Python set types: https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset — free official reference.
+- Python `collections.Counter` and `defaultdict`: https://docs.python.org/3/library/collections.html — free official documentation.
+- Python data model, `__hash__` and `__eq__`: https://docs.python.org/3/reference/datamodel.html#object.__hash__ — free official language reference.
 
 ## Day 11: Iteration protocol: iter and next
 

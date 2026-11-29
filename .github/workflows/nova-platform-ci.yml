@@ -15,6 +15,13 @@ on:
   workflow_dispatch:
 
 jobs:
+  curriculum-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit instructional depth across all seven CS years
+        run: node scripts/audit-curriculum.mjs
+
   frontend:
     runs-on: ubuntu-latest
     defaults:
