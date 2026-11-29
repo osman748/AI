@@ -193,6 +193,58 @@ app.post("/api/lessons/:lessonId/complete", authenticate, asyncRoute(async (req,
   return res.json({ progress });
 }));
 
+app.post("/api/instructor/courses/:courseId/quizzes", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
+  const questionSchema = z.object({ prompt: z.string().trim().min(5).max(2000), options: z.array(z.string().trim().min(1).max(500)).min(2).max(8), correctAnswer: z.string().min(1).max(500), explanation: z.string().max(2000).default(""), points: z.number().int().min(1).max(100).default(1) });
+  const parsed = z.object({ title: z.string().trim().min(3).max(180), description: z.string().max(2000).default(""), published: z.boolean().default(false), maxAttempts: z.number().int().min(1).max(100).nullable().optional(), questions: z.array(questionSchema).min(1).max(50) }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Invalid quiz details.", details: parsed.error.flatten() });
+  for (const q of parsed.data.questions) if (!q.options.includes(q.correctAnswer)) return res.status(400).json({ error: "Each correct answer must exactly match one of its options." });
+  const quiz = await prisma.quiz.create({ data: { courseId: req.params.courseId, title: parsed.data.title, description: parsed.data.description, published: parsed.data.published, maxAttempts: parsed.data.maxAttempts, questions: { create: parsed.data.questions.map((q, i) => ({ ...q, position: i + 1 })) } }, include: { questions: { select: { id: true, prompt: true, options: true, explanation: true, points: true, position: true } } } });
+  await audit(req, "QUIZ_CREATED", "Quiz", quiz.id);
+  return res.status(201).json({ quiz });
+}));
+
+app.get("/api/courses/:courseId/quizzes", authenticate, asyncRoute(async (req, res) => {
+  const course = await prisma.course.findFirst({ where: { OR: [{ id: req.params.courseId }, { slug: req.params.courseId }], published: true } });
+  if (!course) return res.status(404).json({ error: "Course not found." });
+  const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: req.user!.id, courseId: course.id } } });
+  if (!enrollment && req.user!.role === "LEARNER") return res.status(403).json({ error: "Course enrolment required." });
+  const quizzes = await prisma.quiz.findMany({ where: { courseId: course.id, published: true }, orderBy: { createdAt: "asc" }, select: { id: true, title: true, description: true, maxAttempts: true, questions: { orderBy: { position: "asc" }, select: { id: true, prompt: true, options: true, points: true, position: true } } } });
+  return res.json({ quizzes });
+}));
+
+app.post("/api/quizzes/:quizId/attempts", authenticate, asyncRoute(async (req, res) => {
+  const parsed = z.object({ answers: z.array(z.object({ questionId: z.string().min(1), answer: z.string().max(500) })).min(1).max(50) }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Submit at least one valid answer." });
+  const quiz = await prisma.quiz.findFirst({ where: { id: req.params.quizId, published: true }, include: { questions: { orderBy: { position: "asc" } } } });
+  if (!quiz) return res.status(404).json({ error: "Quiz not found." });
+  const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: req.user!.id, courseId: quiz.courseId } } });
+  if (!enrollment && req.user!.role === "LEARNER") return res.status(403).json({ error: "Course enrolment required." });
+  if (quiz.maxAttempts !== null) {
+    const count = await prisma.quizAttempt.count({ where: { quizId: quiz.id, userId: req.user!.id } });
+    if (count >= quiz.maxAttempts) return res.status(409).json({ error: "Maximum quiz attempts reached." });
+  }
+  const submitted = new Map(parsed.data.answers.map(a => [a.questionId, a.answer]));
+  if (submitted.size !== parsed.data.answers.length) return res.status(400).json({ error: "Duplicate question answers are not allowed." });
+  const validIds = new Set(quiz.questions.map(q => q.id));
+  if ([...submitted.keys()].some(id => !validIds.has(id))) return res.status(400).json({ error: "One or more question IDs do not belong to this quiz." });
+  const scored = quiz.questions.map(q => { const answer = submitted.get(q.id) ?? ""; const correct = answer === q.correctAnswer; return { questionId: q.id, answer, isCorrect: correct, pointsAwarded: correct ? q.points : 0 }; });
+  const score = scored.reduce((n, a) => n + a.pointsAwarded, 0);
+  const totalPoints = quiz.questions.reduce((n, q) => n + q.points, 0);
+  const attempt = await prisma.quizAttempt.create({ data: { quizId: quiz.id, userId: req.user!.id, score, totalPoints, answers: { create: scored } }, include: { answers: { include: { question: { select: { prompt: true, explanation: true, points: true, position: true } } } } } });
+  await audit(req, "QUIZ_ATTEMPT_SUBMITTED", "QuizAttempt", attempt.id, { score, totalPoints });
+  return res.status(201).json({ attempt });
+}));
+
+app.get("/api/me/quiz-attempts", authenticate, asyncRoute(async (req, res) => {
+  const attempts = await prisma.quizAttempt.findMany({ where: { userId: req.user!.id }, include: { quiz: { select: { title: true } } }, orderBy: { submittedAt: "desc" } });
+  return res.json({ attempts });
+}));
+
+app.get("/api/instructor/quizzes/:quizId/attempts", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
+  const attempts = await prisma.quizAttempt.findMany({ where: { quizId: req.params.quizId }, include: { user: { select: { id: true, name: true, email: true } }, answers: { include: { question: { select: { prompt: true, correctAnswer: true, position: true } } } } }, orderBy: { submittedAt: "desc" } });
+  return res.json({ attempts });
+}));
+
 app.post("/api/assignments/:assignmentId/submissions", authenticate, asyncRoute(async (req, res) => {
   const parsed = z.object({ content: z.string().trim().min(1).max(50000) }).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Submission content is required (maximum 50,000 characters)." });
