@@ -1957,24 +1957,113 @@ Submit both functions, truth tables, a decision table, pytest tests for all boun
 - pytest documentation, parametrization: https://docs.pytest.org/en/stable/how-to/parametrize.html — free official project documentation.
 - Python built-in exceptions: https://docs.python.org/3/library/exceptions.html — free official documentation.
 
-## Day 7: Loops and loop invariants
+## Day 7: Loops, iteration and loop invariants
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+**Study time:** 90–120 minutes  
+**Prerequisites:** Variables, assignment, Boolean conditions and sequences.  
+**Tools:** Python 3.11+, editor, terminal and pytest.
 
-### Lesson notes
-Use for/while, range, break/continue and accumulators; explain termination and loop invariants.
+### Learning outcomes
+1. Choose between `for` and `while` loops based on the problem.
+2. Trace loop state using a table of variables and conditions.
+3. State a loop invariant and explain how it is preserved.
+4. Prove termination using a decreasing measure for a simple loop.
+5. Test empty, single-element, boundary and non-terminating edge cases.
 
-### Guided practical
-Compute sums, factorials and search through a list; state what remains true after each iteration.
+### 1. Repetition and iteration
+A loop repeats a block of code. A `for` loop iterates over an iterable, while a `while` loop repeats as long as its condition is true. Prefer `for` when iterating over a known collection or range; use `while` when repetition depends on a condition that changes during execution.
 
-### Independent exercise and evidence
-Trace a loop table and justify its termination condition.
+The key correctness questions are:
+- **Initialisation:** Are loop variables and accumulators given valid starting values?
+- **Condition:** Does the loop continue exactly when another iteration is required?
+- **Progress:** Does each iteration move toward termination?
+- **Postcondition:** What is true when the loop finishes?
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+### 2. Worked example: sum a sequence
+```python
+def sum_values(values):
+    total = 0
+    for value in values:
+        total += value
+    return total
+
+print(sum_values([3, 4, 5]))  # 12
+```
+
+A useful invariant is: after processing the first k elements, `total` equals the sum of those k elements. Initially k = 0 and total = 0, so the invariant holds. Each iteration adds the next element, preserving the invariant. After all n elements, the invariant says total is the sum of the entire sequence.
+
+This is an informal loop proof: initialisation, preservation and termination/postcondition.
+
+### 3. Worked example: while-loop progress
+```python
+def countdown(start):
+    if start < 0:
+        raise ValueError("start must be non-negative")
+    values = []
+    current = start
+    while current > 0:
+        values.append(current)
+        current -= 1
+    return values
+```
+
+A decreasing measure is `current`, a non-negative integer that decreases by one on each iteration. It cannot decrease forever while remaining non-negative, so the loop terminates. If the update were removed, the loop would not make progress and could run indefinitely.
+
+### 4. Worked example: linear search
+```python
+def find_index(values, target):
+    for index, value in enumerate(values):
+        if value == target:
+            return index
+    return -1
+```
+Before each iteration, every earlier position has already been checked and does not contain the target. If the function returns an index, it identifies a matching element. If the loop ends, no element matches. The algorithm takes O(n) time in the worst case and O(1) auxiliary space.
+
+### 5. Guided tracing
+For each example, create a trace table with columns iteration, loop variables, condition, body action and state after the iteration. Trace:
+- summing [3, 4, 5];
+- countdown(3);
+- searching for a value at the beginning, middle, end and not present.
+
+Predict the result before running each program. Include the zero-iteration case.
+
+### 6. Guided lab
+1. Implement sum and product functions for a sequence.
+2. Implement factorial iteratively; validate that n is a non-negative integer and reject booleans if the domain requires an integer count.
+3. Implement linear search and return the first matching index.
+4. Add a loop invariant comment to each function.
+5. Use a debugger or print trace to verify the invariant for the first, middle and final iterations.
+6. Remove a progress update in a separate test copy and explain why the loop no longer has a termination argument. Do not run an infinite loop in a shared or production environment.
+
+### 7. Independent practice
+Implement a function that finds the longest consecutive run of equal values in a list. Define behaviour for an empty list. State an invariant for the current run and best run, then test:
+- empty list;
+- one element;
+- all equal;
+- all distinct;
+- equal runs at the beginning, middle and end;
+- negative and string values if your function supports generic equality.
+
+### 8. Knowledge check
+1. When is a `for` loop usually preferable?  
+   **Answer:** When iterating over an iterable or known collection of values.
+2. What are the three main parts of an informal loop-invariant proof?  
+   **Answer:** Initialisation, preservation and the termination/postcondition argument.
+3. Why is a decreasing non-negative measure useful?  
+   **Answer:** It provides a well-founded progress argument showing that a loop cannot continue indefinitely.
+4. What is the worst-case time complexity of linear search?  
+   **Answer:** O(n), because it may inspect every element.
+5. Why test an empty sequence?  
+   **Answer:** It verifies the zero-iteration path and often reveals incorrect initialisation or assumptions.
+
+### 9. Mastery evidence
+Submit the three algorithms, trace tables, invariant statements, termination argument, tests for edge cases and a short complexity analysis.
+
+### 10. References
+- Python tutorial, *More Control Flow Tools*: https://docs.python.org/3/tutorial/controlflow.html — free official documentation.
+- Python built-in functions, `range` and `enumerate`: https://docs.python.org/3/library/functions.html — free official documentation.
+- OpenDSA, algorithm analysis and loop reasoning modules: https://opendsa-server.cs.vt.edu/ — free educational materials; check individual reuse terms.
+- MIT OpenCourseWare, 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ — free course materials.
 
 ## Day 8: Functions, parameters and return values
 
