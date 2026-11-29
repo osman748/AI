@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: nova-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: platform/api
+    buildCommand: npm install && npx prisma generate && npm run build
+    startCommand: npx prisma migrate deploy && node dist/src/server.js
+    healthCheckPath: /api/health/ready
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_ORIGIN
+        value: https://nova-web.onrender.com
+      - key: SEMANTIC_SCHOLAR_API_KEY
+        sync: false
+      - key: TRUST_PROXY
+        value: "1"
+
+  - type: web
+    name: nova-web
+    runtime: static
+    rootDir: platform/app
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_NOVA_API_URL
+        value: https://nova-api.onrender.com
