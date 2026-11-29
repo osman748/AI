@@ -952,180 +952,233 @@ Go race detector documentation; net/http/httptest and context package docs; Go b
 ### Module 4 — Day 1: C ABI and foreign-function boundaries
 
 **Learning outcomes**
-- Explain the central ideas in c abi and foreign-function boundaries and relate them to ffi and lsm storage.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+- Explain an application binary interface (ABI), symbol naming, calling conventions and data layout.
+- Identify why Rust, C and C++ types do not automatically share a safe binary representation.
+- Design a narrow C-compatible interface with explicit input and output contracts.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: C ABI and foreign-function boundaries. Connect the result to the module's wider engineering objective: Explain ABI, symbol naming, data layout and why language-level types do not automatically share a safe binary representation.
+**Lesson: a language boundary is a contract**
+
+An ABI defines how compiled components communicate: how functions are called, how values are passed and returned, how symbols are named, and how data is laid out. A source-level type that looks similar in two languages may have different size, alignment, ownership or representation. Rust's C interoperability uses extern "C" and types with defined C-compatible representations, commonly marked with repr(C). Only types with a documented compatible representation should cross the boundary.
+
+The boundary must also define string encoding, pointer validity, buffer lengths, nullability, ownership, error reporting and thread-safety. Never assume a pointer is valid because it is non-null. A C caller can violate assumptions that Rust's safe type system normally enforces, so the unsafe boundary must validate what can be validated and document the remaining preconditions.
+
+**Worked example**
+~~~rust
+use std::ffi::c_int;
+
+#[repr(C)]
+pub struct Pair {
+    pub left: i32,
+    pub right: i32,
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn pair_sum(value: Pair) -> c_int {
+    value.left + value.right
+}
+~~~
+This illustrates a C-compatible struct and function boundary on toolchains using the current unsafe-attribute syntax. Check the Rust compiler version and adapt the no_mangle attribute syntax for the edition in use. The function has no pointer ownership or string-lifetime problem because it receives a small value type. Integer overflow policy still needs consideration for production use.
 
 **Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+1. Create a Rust library crate with crate-type cdylib and build it.
+2. Generate or write a matching C header for Pair and pair_sum.
+3. Compile a tiny C caller against the produced library using the platform's compiler and linker.
+4. Inspect exported symbols with the platform's symbol inspection tool.
+5. Change a field type or layout in one language only; observe why ABI declarations must evolve together.
 
 **Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Design a C ABI for a small versioned library that adds two integers and returns a status code plus output parameter. Define valid input ranges, error values, symbol names and compatibility policy. Include a C caller and Rust implementation; do not expose Rust String, Vec or trait objects directly.
 
 **Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+1. What does an ABI specify that a source-language type declaration does not?
+2. Why is repr(C) relevant?
+3. Why should an FFI header and implementation be versioned together?
+4. Which kinds of Rust types should not be passed directly through an ordinary C ABI?
 
 **Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Submit Rust source, C header, C caller, build/link commands, exported-symbol listing and a one-page ABI contract. Include OS, architecture, compiler and Rust edition.
 
 **Suggested open resources**
-SQLite architecture notes; RocksDB documentation; Rustonomicon FFI chapter; C language reference. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+The Rustonomicon FFI chapter; Rust Reference on type layout and external blocks; C language standard references; platform linker documentation.
 
 ---
 
 ### Module 4 — Day 2: Ownership and errors across FFI
 
 **Learning outcomes**
-- Explain the central ideas in ownership and errors across ffi and relate them to ffi and lsm storage.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+- Define who allocates and frees memory crossing a language boundary.
+- Prevent double-free, use-after-free, invalid pointer and mismatched allocator errors.
+- Translate failures through a C-compatible status/error contract without unwinding across the ABI.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Ownership and errors across FFI. Connect the result to the module's wider engineering objective: Design explicit ownership, lifetime and error contracts at a C ABI boundary; test invalid inputs and cleanup paths.
+**Lesson: ownership must be unambiguous**
+
+A pointer crossing FFI does not carry an ownership type. The API must specify whether the pointer is borrowed for the duration of a call, retained by the library, or transferred to the caller. Memory should generally be released by the same component and allocator that created it. One robust pattern is to expose a library-owned opaque handle and a matching destroy function. Another is caller-allocated output buffers with explicit capacity and returned length.
+
+Rust panics must not unwind through an ordinary C ABI boundary. Catch panics where appropriate and translate them to a stable error code, while recognizing that not every panic can safely be recovered from. C++ exceptions must likewise not cross an incompatible Rust boundary. Use explicit status codes or tagged result structures and document which errors are recoverable.
+
+**Worked example**
+~~~rust
+use std::panic::{catch_unwind, AssertUnwindSafe};
+
+#[unsafe(no_mangle)]
+pub extern "C" fn safe_add(a: i32, b: i32, out: *mut i32) -> i32 {
+    if out.is_null() {
+        return 1; // invalid output pointer
+    }
+    let result = catch_unwind(AssertUnwindSafe(|| a.checked_add(b)));
+    match result {
+        Ok(Some(value)) => {
+            unsafe { *out = value; }
+            0
+        }
+        Ok(None) => 2, // arithmetic overflow
+        Err(_) => 3,   // panic caught at boundary
+    }
+}
+~~~
+The caller must provide a valid, writable pointer to an i32; null checking cannot prove that an arbitrary non-null pointer is valid. The unsafe write is justified only by the documented caller precondition. A production API should minimize raw pointers and consider whether panic catching is needed for the library's panic strategy.
 
 **Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+1. Write a C header defining the status values and function signature.
+2. Test valid output, null output pointer and integer overflow.
+3. Add an opaque handle API with create and destroy functions; allocate and free within the Rust library.
+4. Use AddressSanitizer or another memory checker on the C caller where supported.
+5. Write a table stating ownership before call, during call and after return for every pointer argument.
 
 **Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Create a small opaque key-value-store handle with open, put, get and close functions. Define buffer lengths, output capacity, missing-key status, allocation ownership and close semantics. Ensure every successful open has one matching close in normal and error paths.
 
 **Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+1. Why should memory usually be freed by the allocator that created it?
+2. Why is checking for null not enough to validate a pointer?
+3. What should happen to a Rust panic at a C ABI boundary?
+4. What ownership contract does an opaque handle provide?
 
 **Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Submit the header, implementation, C tests, ownership table and failure-injection results. Include a review of every unsafe block and the invariant that makes it sound.
 
 **Suggested open resources**
-SQLite architecture notes; RocksDB documentation; Rustonomicon FFI chapter; C language reference. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+Rustonomicon: FFI and unwinding; Rust standard library FFI types; C memory allocation documentation; AddressSanitizer documentation.
 
 ---
 
 ### Module 4 — Day 3: Memtables and sorted-string tables
 
 **Learning outcomes**
-- Explain the central ideas in memtables and sorted-string tables and relate them to ffi and lsm storage.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+- Trace a write through a write-ahead log, memtable and immutable sorted-string table (SSTable).
+- Explain key ordering, sparse indexes, block layout and lookup paths.
+- Implement a small sorted run and reason about crash recovery and duplicate keys.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Memtables and sorted-string tables. Connect the result to the module's wider engineering objective: Trace writes through a memtable and immutable SSTable; explain sorted keys, indexes and lookup paths.
+**Lesson: turning random writes into sorted runs**
+
+A log-structured merge-tree (LSM) store accepts writes into an append-only write-ahead log (WAL) and an in-memory ordered structure called a memtable. When the memtable reaches a threshold, it is frozen and flushed as an immutable SSTable. An SSTable stores sorted key/value records, often divided into blocks with an index and optional filters. A read checks the newest in-memory state and then relevant on-disk levels, respecting version or sequence ordering.
+
+The WAL supports recovery after a crash: replay records that were committed to the log but not yet safely represented in durable table files. A correct implementation must define when a write is acknowledged as durable, how partial files are detected, and how duplicate keys/tombstones are resolved. Bloom filters can reduce unnecessary table reads but cannot replace correctness checks.
+
+**Worked example**
+Consider this write sequence: put(a, 1), put(c, 3), put(b, 2), put(a, 4). The memtable's ordered view is a→4, b→2, c→3 because the latest value for a wins. A flush creates a sorted run with keys a, b, c. If a later run contains a→9, a read for a must choose the newest sequence, not simply the first file found. Draw the WAL, memtable and SSTable states after each operation.
 
 **Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+1. Implement an in-memory ordered map with a monotonically increasing sequence number per write.
+2. Add a simple append-only WAL record format with length, key, value and checksum.
+3. Replay the WAL after a simulated restart and verify that the latest value for each key is recovered.
+4. Flush the memtable into a sorted text/binary run and write a sparse index every fixed number of records.
+5. Test duplicate keys, empty keys (if allowed), large values, truncated WAL records and checksum mismatch.
 
 **Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Implement a read path across a mutable memtable and two immutable sorted runs. Return the value with the highest sequence number and support a tombstone that represents deletion. Provide tests where old values exist in multiple runs and prove that the newest write wins.
 
 **Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+1. Why is the WAL written before acknowledging a durable write?
+2. What does flushing a memtable produce?
+3. Why must a read consider sequence numbers across runs?
+4. What does a Bloom filter tell you, and what can it not prove?
 
 **Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Submit record-format documentation, WAL replay tests, sorted-run output, index diagram and a crash-recovery test report. Identify the exact point at which your prototype considers a write durable.
 
 **Suggested open resources**
-SQLite architecture notes; RocksDB documentation; Rustonomicon FFI chapter; C language reference. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+RocksDB overview and architecture notes; LevelDB implementation notes; SQLite architecture documentation; research literature on LSM trees. Verify implementation details against the selected engine/version.
 
 ---
 
 ### Module 4 — Day 4: Compaction and write amplification
 
 **Learning outcomes**
-- Explain the central ideas in compaction and write amplification and relate them to ffi and lsm storage.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+- Explain why LSM engines compact sorted runs and compare leveled and tiered strategies.
+- Calculate write amplification from a measured or explicitly specified workload.
+- Discuss read amplification, space amplification, tombstones and compaction debt.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Compaction and write amplification. Connect the result to the module's wider engineering objective: Compare compaction strategies and calculate write amplification from a simple workload; identify read/write trade-offs.
+**Lesson: maintenance trades write cost for read efficiency**
+
+As SSTables accumulate, reads may need to inspect many files. Compaction merges sorted runs, discards obsolete versions and applies tombstones when it is safe to do so. Leveled compaction keeps files in levels with non-overlapping key ranges within a level, reducing read fan-out but rewriting data more often. Tiered compaction merges groups of runs less frequently, often reducing write amplification at the cost of more files and potentially higher read amplification.
+
+Write amplification is the amount of physical storage written divided by the logical bytes written by the application. If an application writes 100 MB and the storage engine writes 500 MB across WAL, flush and compaction, the observed write amplification is 5× under that measurement definition. Be explicit about whether WAL bytes, replication, filesystem metadata and background rewrites are included. Space amplification measures stored bytes relative to live logical data; read amplification concerns work required to find data.
+
+**Worked calculation**
+A test writes 200 MB of logical values. The WAL writes 200 MB, memtable flush writes 200 MB, and compaction rewrites 600 MB. Total counted writes are 1,000 MB, so write amplification is 1,000 / 200 = 5×. If WAL writes are excluded by the measurement policy, the reported value becomes 800 / 200 = 4×. Both calculations can be valid only when the metric definition is stated.
 
 **Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+1. Create three sorted runs with overlapping key ranges and draw the merge output.
+2. Mark superseded values and tombstones; identify when a tombstone can safely be removed.
+3. Calculate write amplification from a supplied table of logical writes, flush bytes and compaction bytes.
+4. Compare leveled and tiered compaction for read-heavy and write-heavy workloads.
+5. Simulate compaction falling behind incoming writes and explain compaction debt and its operational symptoms.
 
 **Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Extend the prototype store with a simple compaction operation that merges two sorted runs and retains only the newest sequence for each key. Track logical bytes, flush bytes and compaction bytes separately. Report write amplification under a declared definition and add tests for tombstones and duplicate versions.
 
 **Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+1. Why does an LSM tree need compaction?
+2. How do leveled and tiered strategies trade read and write amplification?
+3. Calculate write amplification when 120 MB logical writes produce 480 MB physical writes.
+4. Why can a tombstone not always be discarded immediately?
 
 **Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Submit the merge implementation, unit tests, one worked metric calculation, and a comparison table covering read, write and space amplification. Label measured data separately from simulated values.
 
 **Suggested open resources**
-SQLite architecture notes; RocksDB documentation; Rustonomicon FFI chapter; C language reference. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+RocksDB tuning guide and compaction documentation; LevelDB design notes; LSM-tree research papers. Use a named version when comparing implementation defaults.
 
 ---
 
 ### Module 4 — Day 5: Integrated key-value store
 
 **Learning outcomes**
-- Explain the central ideas in integrated key-value store and relate them to ffi and lsm storage.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+- Integrate a WAL, memtable, sorted runs and a basic compaction path into a key-value prototype.
+- Define crash recovery, durability, ordering and concurrency guarantees.
+- Produce a testable FFI boundary and a safety review for the storage engine.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Integrated key-value store. Connect the result to the module's wider engineering objective: Prototype a key-value store with tests, a shared interface and a written FFI safety review.
+**Lesson: correctness before throughput**
+
+An integrated key-value store combines the previous components into a coherent state machine. A put operation validates the key/value, assigns a sequence number, appends a WAL record, updates the memtable and acknowledges according to a declared durability policy. A get operation checks the memtable and immutable runs, selects the newest visible version and respects tombstones. A flush creates a durable sorted run and updates metadata atomically enough that recovery can distinguish committed files from incomplete output.
+
+The prototype should state its limits: single-process or multi-process, single-writer or concurrent writers, synchronous or buffered durability, supported key/value sizes, and whether checksums and corruption recovery are implemented. A toy engine must not be described as production-ready. Correctness tests should cover restart, truncated records, duplicate keys, deletion, compaction and FFI misuse before performance optimization.
+
+**Worked example: operation trace**
+Start with an empty store. Put(k, red) at sequence 1; put(k, blue) at sequence 2; delete(k) at sequence 3; flush; restart; then get(k). The correct result is not-found because the newest visible operation is the tombstone. If an older SSTable still contains red or blue, the read path must not resurrect either value. Draw the sequence of WAL, memtable and SSTable states before and after restart.
 
 **Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+1. Integrate put, get, delete, WAL replay, flush and compaction behind one Rust API.
+2. Add deterministic tests for overwrite, delete, restart, truncated WAL, checksum failure and compaction.
+3. Add a C ABI with opaque handles and explicit status codes; keep Rust-owned data inside the library unless a copy-out contract is defined.
+4. Run memory and undefined-behaviour tooling where available; fuzz key lengths, value lengths and malformed records.
+5. Write a design review covering durability point, atomic file replacement, corruption handling, concurrency and FFI invariants.
 
 **Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Create a reproducible benchmark harness for sequential writes, random writes, point reads and mixed workloads. Use a fixed seed and dataset, warm-up and repeated runs. Compare the prototype with a well-known embedded store only if the comparison uses equivalent durability settings and reports hardware/software versions. Do not optimize based on incomparable numbers.
 
 **Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+1. What must be durable before a synchronous put reports success?
+2. How does the read path prevent an old value from reappearing after deletion?
+3. What failure cases must WAL replay handle?
+4. Which invariants make the FFI wrapper safe?
 
 **Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Submit source, test and fuzz results, operation-state diagrams, ABI header, benchmark methodology and a design review. State explicitly which guarantees are implemented, which are assumed and which remain future work.
 
 **Suggested open resources**
-SQLite architecture notes; RocksDB documentation; Rustonomicon FFI chapter; C language reference. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+RocksDB and LevelDB architecture documentation; SQLite file-format and architecture notes; Rustonomicon FFI guidance; Rust testing and fuzzing documentation.
 
 ---
 
