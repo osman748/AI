@@ -220,27 +220,182 @@ Submit the translation calculations, a tested address-translation simulator, a p
 - Intel, *64 and IA-32 Architectures Software Developer Manuals*: https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html — free technical manuals; architecture-specific.
 - Arm, *Architecture Reference Manuals*: https://developer.arm.com/documentation — free documentation access varies by document and registration.
 
-## Day 3: Threads and schedulers
+## Day 3: Threads, scheduling and context switches
 
-**Lesson**  
-Compare process/thread state, preemption, scheduling goals, starvation and context-switch costs.
+**Study time:** 100–130 minutes  
+**Prerequisites:** Processes, C basics, system calls and virtual memory.  
+**Tools:** Linux VM or WSL, C compiler, shell, `ps`, `top` or `htop`, and `perf` if available.
 
-**Practical**  
-Simulate round-robin and priority scheduling.
+### Learning outcomes
+1. Distinguish a process from a thread and describe their shared and private state.
+2. Explain a context switch and the scheduler's role.
+3. Compare preemptive and cooperative scheduling.
+4. Calculate waiting time, turnaround time and response time for a small workload.
+5. Explain why scheduling policy, workload and hardware all affect observed performance.
 
-**Evidence / check**  
-Calculate waiting and turnaround times.
+### 1. Process and thread
+A process provides an address space and operating-system resources such as file descriptors. A thread is an execution stream scheduled by the OS. Threads in one process generally share the process address space and many resources, while each thread has its own execution context, including a stack and register state. Exact kernel data structures and implementation details differ by operating system.
 
-## Day 4: Synchronization
+Multiple threads can improve responsiveness or exploit parallel hardware, but shared memory introduces synchronization requirements. A thread is not simply a lightweight process with no cost: creation, scheduling, stack memory and coordination all consume resources.
 
-**Lesson**  
-Explain race conditions, critical sections, mutexes, semaphores and condition variables.
+### 2. Scheduling vocabulary
+- **Arrival time:** when a job becomes ready.
+- **Burst time:** CPU time required for a simplified CPU-bound job.
+- **Completion time:** when it finishes.
+- **Turnaround time:** completion minus arrival.
+- **Waiting time:** turnaround minus CPU burst for the simple single-burst model.
+- **Response time:** first scheduled time minus arrival.
 
-**Practical**  
-Fix a shared-counter race with a mutex.
+Real workloads include I/O blocking, multiple CPU bursts and priority changes. The single-burst model is a teaching abstraction.
 
-**Evidence / check**  
-State the invariant protected by the lock.
+### 3. Worked example: FCFS schedule
+Three jobs arrive at time zero:
+- A: burst 5
+- B: burst 3
+- C: burst 2
+
+Under First-Come, First-Served in A, B, C order, the timeline is A [0,5), B [5,8), C [8,10). Completion times are 5, 8 and 10. Turnaround times are 5, 8 and 10. Waiting times are 0, 5 and 8. Response times in this non-preemptive model equal waiting times. Average waiting time is (0+5+8)/3 = 13/3.
+
+The result depends on order. If a long job arrives before several short jobs, short jobs can wait a long time: the convoy effect.
+
+### 4. Worked comparison: Round Robin
+Use the same jobs and a time quantum q = 2. Draw the queue after every quantum and record remaining burst time. A and B and C each receive CPU time in turn; a job that is not complete returns to the ready queue. Calculate first response time separately from final completion and turnaround time. A smaller quantum can improve responsiveness but increases context-switch overhead; an excessively large quantum approaches FCFS behaviour.
+
+### 5. Context switching
+A context switch saves enough execution state for one thread to stop and another to resume. The OS scheduler chooses which ready thread should run. A switch may involve register state, scheduling metadata and memory-management context. Switching between threads in the same process can have different costs from switching between processes, but no context switch is free. Cache and TLB effects can also influence performance after the switch.
+
+### 6. Guided Linux observation
+Compile a CPU-bound test and a sleeping test. Run each in the background and inspect process/thread information with `ps -eLf` and `top -H`. Use `time` to compare wall-clock and CPU time. If `perf stat` is available and permissions allow, record context switches and CPU migrations. Do not interpret one short noisy run as a universal scheduler benchmark.
+
+### 7. Independent practice
+Implement a discrete-event simulator for FCFS, non-preemptive shortest-job-first and Round Robin. Accept arrival times, burst times and quantum. Produce a Gantt chart or timeline plus per-job waiting, turnaround and response times. Test simultaneous arrivals, idle CPU intervals, one job, zero/invalid burst input and a job that spans several quanta. State your tie-breaking rule.
+
+### 8. Knowledge check
+1. What is shared by threads in one process?  
+   **Answer:** They share the process address space and many process resources; each thread has its own execution state and stack.
+2. What is response time?  
+   **Answer:** Time from arrival until the job first receives CPU service.
+3. Does Round Robin eliminate context-switch overhead?  
+   **Answer:** No. It trades time-sliced responsiveness against scheduling and switching overhead.
+4. What is the convoy effect?  
+   **Answer:** Short jobs can wait behind a long job in a non-preemptive queue such as FCFS.
+5. Is wall-clock time equal to CPU time?  
+   **Answer:** Not necessarily. Wall time includes waiting and scheduling; CPU time measures processor time consumed.
+
+### 9. Mastery evidence
+Submit the simulator, tests, Gantt charts, metric calculations for all three policies and a short Linux observation report that distinguishes measured results from scheduler guarantees.
+
+### 10. References
+- *Operating Systems: Three Easy Pieces*, scheduling chapters: https://pages.cs.wisc.edu/~remzi/OSTEP/ — free online textbook.
+- Linux man-pages, `pthreads(7)`: https://man7.org/linux/man-pages/man7/pthreads.7.html — free manual page.
+- Linux man-pages, `sched(7)`: https://man7.org/linux/man-pages/man7/sched.7.html — free manual page.
+- Linux kernel scheduler documentation: https://docs.kernel.org/scheduler/ — free implementation documentation.
+
+## Day 4: Synchronization, mutexes and condition variables
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Threads, shared memory, C pointers and process scheduling.  
+**Tools:** Linux VM/WSL, C compiler, pthreads, sanitizers and debugger.
+
+### Learning outcomes
+1. Explain a data race and distinguish it from a race condition more broadly.
+2. Identify critical sections and state the mutual-exclusion invariant.
+3. Use a mutex to protect shared state.
+4. Use condition variables with a predicate loop to coordinate threads.
+5. Explain deadlock risks, lock ordering and the limits of testing for concurrency correctness.
+
+### 1. The race problem
+When two threads access shared mutable state without an appropriate synchronization discipline, the result may depend on timing. In C, conflicting unsynchronised non-atomic accesses where at least one is a write constitute a data race and result in undefined behaviour under the C memory model. A program that appears to work repeatedly is not proof of correctness.
+
+A **critical section** is code that accesses a shared resource under an invariant that must not be violated. A mutex provides mutual exclusion: at most one thread holding that mutex executes the protected critical section at a time.
+
+### 2. Worked example: lost update
+Consider a shared integer counter incremented by two threads many times. Conceptually, increment is a read-modify-write sequence: read the old value, add one, store the new value. Two threads can read the same old value and both store the same incremented result, losing one update. Do not rely on a particular interleaving; unsynchronised conflicting non-atomic C accesses are already undefined behaviour.
+
+### 3. Protect with a mutex
+```c
+#include <pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+static long counter = 0;
+static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
+
+static void *worker(void *unused) {
+    (void)unused;
+    for (int i = 0; i < 100000; i++) {
+        int rc = pthread_mutex_lock(&lock);
+        if (rc != 0) return (void *)1;
+        counter++;
+        rc = pthread_mutex_unlock(&lock);
+        if (rc != 0) return (void *)1;
+    }
+    return NULL;
+}
+
+int main(void) {
+    pthread_t a, b;
+    if (pthread_create(&a, NULL, worker, NULL) != 0) return 1;
+    if (pthread_create(&b, NULL, worker, NULL) != 0) return 1;
+    void *ra = NULL, *rb = NULL;
+    pthread_join(a, &ra);
+    pthread_join(b, &rb);
+    printf("counter=%ld\n", counter);
+    pthread_mutex_destroy(&lock);
+    return (ra || rb) ? 1 : 0;
+}
+```
+
+Expected counter is 200000 if both workers complete successfully. For production code, handle every pthread return code carefully, including thread-creation failure after the first thread has already started; this compact example is a teaching illustration, not a fully hardened lifecycle wrapper.
+
+### 4. Condition variables and predicates
+A condition variable allows a thread to sleep until a condition may have changed. The condition itself is shared state protected by a mutex. Always wait in a loop:
+
+```c
+pthread_mutex_lock(&lock);
+while (!ready) {
+    pthread_cond_wait(&condition, &lock);
+}
+consume_shared_state();
+pthread_mutex_unlock(&lock);
+```
+
+The loop is necessary because wakeups may be spurious and because another thread can change the predicate before the awakened thread reacquires the mutex. A signal is not the condition; it is a notification to re-check the condition.
+
+### 5. Guided lab
+1. Build the counter program and record the expected result.
+2. Create an intentionally unsynchronised version in a disposable test program. Do not rely on its output; use ThreadSanitizer if supported to detect the data race.
+3. Restore mutex protection and run the test repeatedly.
+4. Implement a bounded producer-consumer queue using a mutex and two condition variables: not-empty and not-full.
+5. Protect queue state and predicates with one documented lock.
+6. Test empty queue, full queue, producer/consumer start order, multiple producers and clean shutdown.
+
+### 6. Lock ordering and deadlock prevention
+If thread A locks mutex X then waits for Y, while thread B locks Y then waits for X, neither can proceed. Establish a global lock order and acquire locks consistently. Keep critical sections short; avoid blocking I/O or callbacks while holding a lock unless the design explicitly requires it. Do not recursively acquire a non-recursive mutex.
+
+### 7. Independent practice
+Implement a thread-safe bank-transfer model with two accounts. Transfers must preserve the invariant that total balance remains constant and no account becomes negative. Use a deterministic lock ordering based on account identity to prevent opposite-direction transfers from deadlocking. Add concurrent stress tests and a race detector run. Explain why stress tests alone cannot prove absence of races or deadlocks.
+
+### 8. Knowledge check
+1. What is a data race in C?  
+   **Answer:** Conflicting concurrent accesses to the same memory location, at least one a write, without the required atomic or happens-before synchronization; the behaviour is undefined.
+2. Why must a condition-variable wait use a while loop?  
+   **Answer:** Wakeups can be spurious and the predicate may no longer be true when the mutex is reacquired.
+3. Does a mutex automatically protect every access to a variable?  
+   **Answer:** No. Every access that participates in the shared invariant must follow the same synchronization discipline.
+4. How can consistent lock ordering reduce deadlock risk?  
+   **Answer:** It prevents cycles in the lock acquisition order.
+5. Does a successful stress test prove concurrency correctness?  
+   **Answer:** No. Use invariants, reasoning, sanitizers and targeted tests; no finite test proves all schedules.
+
+### 9. Mastery evidence
+Submit the protected counter, producer-consumer queue, bank-transfer implementation, tests and sanitizer output. Include a written invariant for each shared data structure, the mutex protecting it and the lock-order rule.
+
+### 10. References
+- The Open Group, POSIX Threads functions: https://pubs.opengroup.org/onlinepubs/9699919799/ — free POSIX specification.
+- Linux man-pages, `pthreads(7)`: https://man7.org/linux/man-pages/man7/pthreads.7.html — free manual page.
+- C11 draft N1570, §5.1.2.4 (multi-threaded executions and data races): https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf — publicly available committee draft; not the final paid ISO publication.
+- *Operating Systems: Three Easy Pieces*, concurrency chapters: https://pages.cs.wisc.edu/~remzi/OSTEP/ — free online textbook.
 
 ## Day 5: Deadlocks and Banker's Algorithm
 
