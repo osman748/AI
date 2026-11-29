@@ -42,5 +42,10 @@ Nova Knowledge Commons is a developing academic learning and research platform. 
 ## Disclaimer
 Nova Knowledge Commons is an educational and research aid, not medical diagnostics, legal counsel or professional engineering safety certification. AI-generated explanations may contain errors; verify important claims against primary sources and course requirements.
 
+## Learning platform application
+An initial React/Vite MVP now lives in `platform/app/`. It includes a seven-year CS course catalogue, learner/instructor demo views, course enrolment, lesson navigation, browser-local progress, sample knowledge checks, a learning journal draft, a curated resource library and a research centre with a Scite external link. See `platform/app/README.md` for setup instructions and limitations.
+
+The current MVP is a frontend prototype. It does not yet include production authentication, server-side persistence, secure file uploads, shared learner records, grading workflows, certificate verification or a direct Scite API integration.
+
 ## Project status
-This repository is a public curriculum/research workspace, not yet the complete platform application. A full multi-disciplinary catalogue, learner accounts, assessments, search and interactive features remain future implementation work.
+The WordPress public curriculum and research portal remains active. The independent learning application has begun as an MVP in this repository; backend, security, persistent storage, testing and production deployment remain future milestones.
