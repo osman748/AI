@@ -45,6 +45,19 @@ The function uses the Neon branch's injected S3-compatible `AWS_*` environment v
 4. Test restoration periodically into a separate Neon branch or isolated PostgreSQL database. A backup that has not been restored in a test is not a verified recovery plan.
 5. Never paste connection strings or database passwords into chat, source code, CI logs or public issue trackers.
 
+### Optional encrypted GitHub backup automation
+
+A weekly workflow is committed at `.github/workflows/nova-db-backup.yml`. It is deliberately disabled until the repository owner opts in.
+
+To activate it in GitHub:
+1. Add repository secret `NOVA_BACKUP_DATABASE_URL` using the Neon direct/unpooled connection string.
+2. Add repository secret `NOVA_BACKUP_PASSPHRASE` with a strong, unique passphrase (at least 32 random characters). Keep a separate offline copy; without it, encrypted backups cannot be restored.
+3. Add repository variable `NOVA_BACKUP_ENABLED=true`.
+4. Run the workflow manually once and confirm it uploads an encrypted `.dump.gpg` artifact. The scheduled run is every Sunday at 02:17 UTC.
+5. Download and retain encrypted artifacts outside GitHub as needed. The workflow retains each artifact for 30 days and checks that the encrypted dump can be decrypted and listed by `pg_restore`; it does not automatically restore a database.
+
+The workflow uses a Neon direct connection URL, so keep it in GitHub Secrets only. It does not expose the database URL or passphrase in logs.
+
 Example logical backup command (run in a trusted environment with `DATABASE_URL` supplied securely):
 
 ```bash
