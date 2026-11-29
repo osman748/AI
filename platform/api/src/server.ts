@@ -156,6 +156,19 @@ app.post("/api/courses/:courseId/lessons/:position/complete", authenticate, asyn
   return res.json({ progress });
 }));
 
+app.delete("/api/courses/:courseId/lessons/:position/complete", authenticate, asyncRoute(async (req, res) => {
+  const position = Number(req.params.position);
+  const course = await prisma.course.findFirst({ where: { OR: [{ id: req.params.courseId }, { slug: req.params.courseId }], published: true } });
+  if (!course || !Number.isInteger(position) || position < 1) return res.status(404).json({ error: "Course or lesson not found." });
+  const lesson = await prisma.lesson.findFirst({ where: { courseId: course.id, position, published: true } });
+  if (!lesson) return res.status(404).json({ error: "Lesson not found." });
+  const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: req.user!.id, courseId: course.id } } });
+  if (!enrollment && req.user!.role === "LEARNER") return res.status(403).json({ error: "Course enrolment required." });
+  await prisma.lessonProgress.deleteMany({ where: { userId: req.user!.id, lessonId: lesson.id } });
+  await audit(req, "LESSON_MARKED_INCOMPLETE", "Lesson", lesson.id);
+  return res.status(204).send();
+}));
+
 app.get("/api/me/courses", authenticate, asyncRoute(async (req, res) => {
   const enrollments = await prisma.enrollment.findMany({ where: { userId: req.user!.id }, include: { course: { include: { lessons: { where: { published: true }, select: { id: true } } } } }, orderBy: { enrolledAt: "desc" } });
   return res.json({ enrollments });
