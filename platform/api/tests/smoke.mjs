@@ -91,6 +91,14 @@ try {
   assert(grades.submissions?.[0]?.score === 9 && grades.submissions?.[0]?.feedback === "Good test submission.", "Learner cannot retrieve grading feedback.");
   const progress = await request(`/api/courses/${courseId}/lessons/1/complete`, { method: "POST", token: learnerToken });
   assert(progress.progress?.completed === true, "Lesson completion did not persist.");
+  await prisma.user.update({ where: { id: instructorId }, data: { role: "ADMIN" } });
+  const adminLogin = await request("/api/auth/login", { method: "POST", body: { email: instructorEmail, password } });
+  const users = await request("/api/admin/users?limit=100", { token: adminLogin.token });
+  assert(users.users?.some(user => user.id === learnerId), "Administrator user listing is missing the learner.");
+  const changedRole = await request(`/api/admin/users/${learnerId}/role`, { method: "PATCH", token: adminLogin.token, body: { role: "INSTRUCTOR" } });
+  assert(changedRole.user?.role === "INSTRUCTOR", "Administrator role management did not update the account.");
+  const audit = await request("/api/admin/audit-events?limit=50", { token: adminLogin.token });
+  assert(audit.events?.some(event => event.action === "USER_ROLE_CHANGED"), "Administrator audit log is missing the role change.");
   console.log("PASS: registration, instructor promotion, programme/lesson/quiz/assignment authoring, publishing, enrolment, quiz scoring/history, assignment submission/grading/feedback, learner dashboard and lesson progress.");
 } catch (error) {
   console.error(error);
