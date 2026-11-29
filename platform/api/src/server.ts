@@ -179,7 +179,14 @@ app.get("/api/auth/me", authenticate, asyncRoute(async (req, res) => {
 }));
 
 app.get("/api/courses", asyncRoute(async (_req, res) => {
-  const courses = await prisma.course.findMany({ where: { published: true }, orderBy: { year: "asc" }, include: { _count: { select: { lessons: true, enrollments: true } } } });
+  const courses = await prisma.course.findMany({
+    where: { published: true },
+    orderBy: { year: "asc" },
+    include: {
+      lessons: { where: { published: true }, orderBy: { position: "asc" }, select: { id: true, title: true, summary: true, position: true } },
+      _count: { select: { lessons: true, enrollments: true } }
+    }
+  });
   return res.json({ courses });
 }));
 
