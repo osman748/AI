@@ -29,3 +29,17 @@
 .lesson-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
 .lesson-table th, .lesson-table td { border: 1px solid var(--line, #dfe5ed); padding: .65rem .75rem; text-align: left; vertical-align: top; }
 .lesson-table th { background: #f3f6fa; font-weight: 700; }
+
+/* Interactive, browser-isolated Python practice lab */
+.python-lab{margin:24px 0;padding:20px;border:1px solid var(--border,#d8dee8);border-radius:16px;background:var(--panel,#fff)}
+.python-lab-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.python-lab-heading h3{margin:6px 0 10px}
+.lab-runtime{font-size:.78rem;padding:6px 9px;border-radius:999px;background:#e8f3ed;color:#17643c}
+.lab-editor-label{display:block;font-weight:650;margin:14px 0 7px}
+.python-lab textarea{display:block;width:100%;min-height:180px;resize:vertical;padding:14px;border-radius:10px;border:1px solid #38465a;background:#111827;color:#e5eefb;font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4}
+.lab-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lab-output{margin-top:14px;padding:12px;border:1px solid var(--border,#d8dee8);border-radius:10px;background:var(--surface,#f7f9fc)}
+.lab-output pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;font:13px/1.5 ui-monospace,monospace}
+.lab-status{font-size:.9rem;margin:10px 0}
+.python-lab details{margin-top:12px}
+@media(max-width:640px){.python-lab{padding:14px}.python-lab textarea{font-size:13px}}
