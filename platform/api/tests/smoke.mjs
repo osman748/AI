@@ -1,0 +1,105 @@
+import { spawn } from "node:child_process";
+import { setTimeout as sleep } from "node:timers/promises";
+import { PrismaClient } from "@prisma/client";
+
+const prisma = new PrismaClient();
+const port = 4179;
+const base = `http://127.0.0.1:${port}`;
+const suffix = Date.now().toString(36);
+const learnerEmail = `nova-learner-${suffix}@example.test`;
+const instructorEmail = `nova-instructor-${suffix}@example.test`;
+const password = "NovaIntegrationPass123!";
+const server = spawn(process.execPath, ["dist/src/server.js"], {
+  env: { ...process.env, PORT: String(port), FRONTEND_ORIGIN: "http://localhost:5173" },
+  stdio: ["ignore", "pipe", "pipe"]
+});
+let serverOutput = "";
+server.stdout.on("data", chunk => { serverOutput += chunk.toString(); });
+server.stderr.on("data", chunk => { serverOutput += chunk.toString(); });
+
+async function request(path, { token, method = "GET", body } = {}) {
+  const response = await fetch(base + path, {
+    method,
+    headers: {
+      ...(body ? { "content-type": "application/json" } : {}),
+      ...(token ? { authorization: `Bearer ${token}` } : {})
+    },
+    ...(body ? { body: JSON.stringify(body) } : {})
+  });
+  const raw = await response.text();
+  let data = {};
+  try { data = raw ? JSON.parse(raw) : {}; } catch {}
+  if (!response.ok) throw new Error(`${method} ${path} failed (${response.status}): ${JSON.stringify(data)}`);
+  return data;
+}
+function assert(condition, message) { if (!condition) throw new Error(message); }
+
+let learnerId;
+let instructorId;
+let courseId;
+try {
+  let ready = false;
+  for (let i = 0; i < 40; i++) {
+    try {
+      const health = await request("/api/health/ready");
+      if (health.status === "ready" && health.database === "connected") { ready = true; break; }
+    } catch {}
+    if (server.exitCode !== null) throw new Error("API process exited early. " + serverOutput);
+    await sleep(500);
+  }
+  assert(ready, "API did not become ready. " + serverOutput);
+
+  const learner = await request("/api/auth/register", { method: "POST", body: { name: "Nova Test Learner", email: learnerEmail, password } });
+  learnerId = learner.user.id;
+  const instructor = await request("/api/auth/register", { method: "POST", body: { name: "Nova Test Instructor", email: instructorEmail, password } });
+  instructorId = instructor.user.id;
+  await prisma.user.update({ where: { id: instructorId }, data: { role: "INSTRUCTOR" } });
+
+  const instructorLogin = await request("/api/auth/login", { method: "POST", body: { email: instructorEmail, password } });
+  const instructorToken = instructorLogin.token;
+  const learnerToken = learner.token;
+  const created = await request("/api/instructor/courses", { method: "POST", token: instructorToken, body: {
+    slug: `integration-${suffix}`, year: 1, title: "Integration Test Programme",
+    description: "A temporary programme used to validate Nova's core learning workflows.", published: false
+  }});
+  courseId = created.course.id;
+  const lesson = await request(`/api/instructor/courses/${courseId}/lessons`, { method: "POST", token: instructorToken, body: {
+    title: "Integration lesson", summary: "A valid lesson summary for testing.", body: "Test lesson body.", published: true
+  }});
+  const assignment = await request(`/api/instructor/courses/${courseId}/assignments`, { method: "POST", token: instructorToken, body: {
+    title: "Integration assignment", instructions: "Write a short response to validate submission and grading.", maxPoints: 10, published: true
+  }});
+  const quiz = await request(`/api/instructor/courses/${courseId}/quizzes`, { method: "POST", token: instructorToken, body: {
+    title: "Integration quiz", description: "A one-question integration quiz.", published: true,
+    questions: [{ prompt: "Which value is correct?", options: ["A", "B"], correctAnswer: "A", explanation: "A is correct.", points: 2 }]
+  }});
+  await request(`/api/instructor/courses/${courseId}`, { method: "PATCH", token: instructorToken, body: { published: true } });
+  await request(`/api/courses/${courseId}/enroll`, { method: "POST", token: learnerToken });
+  const publishedQuizzes = await request(`/api/courses/${courseId}/quizzes`, { token: learnerToken });
+  assert(publishedQuizzes.quizzes?.length === 1, "Learner cannot see the published quiz.");
+  const question = publishedQuizzes.quizzes[0].questions[0];
+  const attempt = await request(`/api/quizzes/${quiz.quiz.id}/attempts`, { method: "POST", token: learnerToken, body: { answers: [{ questionId: question.id, answer: "A" }] } });
+  assert(attempt.attempt.score === 2, "Quiz scoring did not award expected points.");
+  const submission = await request(`/api/assignments/${assignment.assignment.id}/submissions`, { method: "POST", token: learnerToken, body: { content: "Integration test response." } });
+  await request(`/api/instructor/submissions/${submission.submission.id}/grade`, { method: "POST", token: instructorToken, body: { score: 9, feedback: "Good test submission." } });
+  const dashboard = await request("/api/me/dashboard", { token: learnerToken });
+  assert(dashboard.courseProgress?.some(item => item.courseId === courseId && item.totalLessons === 1), "Learner dashboard did not include the enrolled programme.");
+  assert(dashboard.quizAttempts?.length === 1 && dashboard.submissions?.length === 1, "Learner dashboard did not include assessment history.");
+  const history = await request("/api/me/quiz-attempts", { token: learnerToken });
+  assert(history.attempts?.[0]?.answers?.length === 1, "Quiz attempt review data is missing.");
+  const grades = await request("/api/me/submissions", { token: learnerToken });
+  assert(grades.submissions?.[0]?.score === 9 && grades.submissions?.[0]?.feedback === "Good test submission.", "Learner cannot retrieve grading feedback.");
+  const progress = await request(`/api/courses/${courseId}/lessons/1/complete`, { method: "POST", token: learnerToken });
+  assert(progress.progress?.completed === true, "Lesson completion did not persist.");
+  console.log("PASS: registration, instructor promotion, programme/lesson/quiz/assignment authoring, publishing, enrolment, quiz scoring/history, assignment submission/grading/feedback, learner dashboard and lesson progress.");
+} catch (error) {
+  console.error(error);
+  console.error(serverOutput);
+  process.exitCode = 1;
+} finally {
+  if (courseId) await prisma.course.deleteMany({ where: { id: courseId } }).catch(() => {});
+  if (learnerId) await prisma.user.deleteMany({ where: { id: learnerId } }).catch(() => {});
+  if (instructorId) await prisma.user.deleteMany({ where: { id: instructorId } }).catch(() => {});
+  server.kill("SIGTERM");
+  await prisma.$disconnect();
+}
