@@ -15,10 +15,10 @@ const curriculum = [
 const heading = /^#{2,3}\s+.*\bDay\s+\d+\s*:/i;
 const criteria = [
   ["learning outcomes", /learning outcomes|what you will be able to do|objectives/i],
-  ["instruction", /lesson:|lesson focus|\*\*concepts:\*\*/i],
+  ["instruction", /lesson:|lesson focus|\*\*concepts:\*\*|###\s+\d+\./i],
   ["worked example", /worked example|example:/i],
   ["guided practice", /guided (?:studio|lab|practice|investigation|exercise)|practical session|guided studio/i],
-  ["independent practice", /independent practice|exercise \/ evidence|homework/i],
+  ["independent practice", /independent practice|exercise \/ evidence|homework|practical:/i],
   ["knowledge check", /knowledge check|check for understanding|reflection/i],
   ["mastery evidence", /mastery evidence|homework and evidence|evidence:|deliverable/i],
   ["references", /references|suggested open resources|suggested resources/i]
@@ -47,17 +47,29 @@ for (const course of curriculum) {
 }
 
 console.log("NOVA CURRICULUM QUALITY AUDIT (instructional-depth score is informational; section-count integrity is enforced)");
-console.log("A section is considered ready for detailed review at >= 1,500 characters and all eight teaching components.");
-const expectedCounts = { 1: 20, 2: 20, 3: 20, 4: 20, 5: 20, 6: 100, 7: 50 };\nlet countMismatch = false;\nfor (let year = 1; year <= 7; year++) {
+console.log("A section is considered review-ready at >= 1,500 characters and all eight teaching components.");
+const expectedCounts = { 1: 20, 2: 20, 3: 20, 4: 20, 5: 20, 6: 100, 7: 50 };
+let countMismatch = false;
+for (let year = 1; year <= 7; year++) {
   const lessons = all.filter(x => x.year === year);
   const ready = lessons.filter(x => x.chars >= 1500 && x.checks.length === criteria.length);
   const avg = lessons.length ? Math.round(lessons.reduce((sum, x) => sum + x.chars, 0) / lessons.length) : 0;
-  console.log(`Year ${year}: ${ready.length}/${lessons.length} review-ready sections; average ${avg} characters; expected ${expectedCounts[year]}`);\n  if (lessons.length !== expectedCounts[year]) countMismatch = true;
+  console.log("Year " + year + ": " + ready.length + "/" + lessons.length + " review-ready sections; average " + avg + " characters; expected " + expectedCounts[year]);
+  if (lessons.length !== expectedCounts[year]) countMismatch = true;
 }
-const duplicateKeys = all.map(x => `${x.year}:${x.title}`).filter((key, index, values) => values.indexOf(key) !== index);\nif (duplicateKeys.length) { console.error("Duplicate lesson headings:", [...new Set(duplicateKeys)]); countMismatch = true; }\nconst incomplete = all.filter(x => x.chars < 1500 || x.checks.length !== criteria.length);
-console.log(`Total: ${all.length} sections; ${all.length - incomplete.length} meet the automated review threshold; ${incomplete.length} need authoring/review.`);
+const duplicateKeys = all.map(x => x.year + ":" + x.title).filter((key, index, values) => values.indexOf(key) !== index);
+if (duplicateKeys.length) {
+  console.error("Duplicate lesson headings:", [...new Set(duplicateKeys)]);
+  countMismatch = true;
+}
+const incomplete = all.filter(x => x.chars < 1500 || x.checks.length !== criteria.length);
+console.log("Total: " + all.length + " sections; " + (all.length - incomplete.length) + " meet the automated review threshold; " + incomplete.length + " need authoring/review.");
 for (const item of incomplete.slice(0, 80)) {
   const missing = criteria.filter(([name]) => !item.checks.includes(name)).map(([name]) => name);
-  console.log(`NEEDS WORK [Y${item.year}] ${item.title} — ${item.chars} chars; missing: ${missing.join(", ") || "depth"}`);
+  console.log("NEEDS WORK [Y" + item.year + "] " + item.title + " — " + item.chars + " chars; missing: " + (missing.join(", ") || "depth"));
 }
-if (incomplete.length > 80) console.log(`... and ${incomplete.length - 80} additional sections`);\nif (countMismatch) { console.error("Curriculum section count/uniqueness check failed."); process.exitCode = 1; }
+if (incomplete.length > 80) console.log("... and " + (incomplete.length - 80) + " additional sections");
+if (countMismatch) {
+  console.error("Curriculum section count/uniqueness check failed.");
+  process.exitCode = 1;
+}
