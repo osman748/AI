@@ -38,6 +38,7 @@ async function audit(req: AuthRequest, action: string, entity: string, entityId?
 
 const emailConfigured = () => Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM && process.env.FRONTEND_ORIGIN);
 const apiPublicUrl = () => (process.env.API_PUBLIC_URL || "https://nova-api-nnq6.onrender.com").replace(/\/$/, "");
+const frontendPublicUrl = () => (process.env.FRONTEND_ORIGIN || "https://nova-web-qqwc.onrender.com").split(",")[0].trim().replace(/\/$/, "");
 const hashAuthToken = (token: string) => createHash("sha256").update(token).digest("hex");
 async function deliverAuthEmail(to: string, subject: string, link: string, action: string) {
   if (!emailConfigured()) throw new Error("Email delivery is not configured. Set RESEND_API_KEY, EMAIL_FROM and FRONTEND_ORIGIN.");
@@ -150,7 +151,7 @@ app.post("/api/auth/forgot-password", asyncRoute(async (req, res) => {
   const user = await prisma.user.findUnique({ where: { email: parsed.data.email.toLowerCase() } });
   if (user) {
     const token = await createAuthToken(user.id, "PASSWORD_RESET", 60 * 60 * 1000);
-    const link = `${process.env.FRONTEND_ORIGIN!.replace(/\/$/, "")}/?resetToken=${encodeURIComponent(token)}`;
+    const link = `${frontendPublicUrl()}/?resetToken=${encodeURIComponent(token)}`;
     await deliverAuthEmail(user.email, "Reset your Nova password", link, "reset your password");
   }
   return res.json({ message: "If the account exists, a password reset link has been sent." });
