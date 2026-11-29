@@ -114,7 +114,7 @@ function CourseAuthoring({courses}){
   if(!courseId||!title.trim()){setNotice('Choose a programme and enter a title.');return;}
   const headers={'Content-Type':'application/json',Authorization:'Bearer '+token};
   let path='',payload={};
-  if(kind==='lesson'){path='/api/instructor/courses/'+courseId+'/lessons';payload={title,summary:description,body,position:1,published};}
+  if(kind==='lesson'){path='/api/instructor/courses/'+courseId+'/lessons';payload={title,summary:description,body,published};}
   if(kind==='assignment'){path='/api/instructor/courses/'+courseId+'/assignments';payload={title,instructions:description,maxPoints:Number(maxPoints),published};}
   if(kind==='quiz'){
    const choices=options.split(',').map(x=>x.trim()).filter(Boolean);
