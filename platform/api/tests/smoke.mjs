@@ -36,6 +36,7 @@ function assert(condition, message) { if (!condition) throw new Error(message); 
 
 let learnerId;
 let instructorId;
+let outsiderId;
 let courseId;
 try {
   let ready = false;
@@ -53,6 +54,8 @@ try {
   learnerId = learner.user.id;
   const instructor = await request("/api/auth/register", { method: "POST", body: { name: "Nova Test Instructor", email: instructorEmail, password } });
   instructorId = instructor.user.id;
+  const outsider = await request("/api/auth/register", { method: "POST", body: { name: "Nova Test Outsider", email: `nova-outsider-${suffix}@example.test`, password } });
+  outsiderId = outsider.user.id;
   await prisma.user.update({ where: { id: instructorId }, data: { role: "INSTRUCTOR" } });
 
   const instructorLogin = await request("/api/auth/login", { method: "POST", body: { email: instructorEmail, password } });
@@ -92,6 +95,8 @@ try {
   const fileList = await request("/api/files", { token: learnerToken });
   assert(fileList.assets?.some(file => file.id === fileRecord.asset.id), "Learner cannot list their private file metadata.");
   const fileDetails = await request("/api/files/" + fileRecord.asset.id, { token: learnerToken });
+  const outsiderFileAccess = await fetch(base + "/api/files/" + fileRecord.asset.id, { headers: { Authorization: "Bearer " + outsider.token } });
+  assert(outsiderFileAccess.status === 403, "A different learner must not access another learner's private file.");
   assert(fileDetails.asset?.objectKey?.startsWith("uploads/" + learnerId + "/"), "Private file object key is not scoped to its owner.");
   const deniedFile = await fetch(base + "/api/files/" + fileRecord.asset.id, { headers: { Authorization: "Bearer " + adminLogin.token } });
   assert(deniedFile.status === 200, "Administrator file access should be allowed.");
@@ -120,6 +125,7 @@ try {
   if (courseId) await prisma.course.deleteMany({ where: { id: courseId } }).catch(() => {});
   if (learnerId) await prisma.user.deleteMany({ where: { id: learnerId } }).catch(() => {});
   if (instructorId) await prisma.user.deleteMany({ where: { id: instructorId } }).catch(() => {});
+  if (outsiderId) await prisma.user.deleteMany({ where: { id: outsiderId } }).catch(() => {});
   server.kill("SIGTERM");
   await prisma.$disconnect();
 }
