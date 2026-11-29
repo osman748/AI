@@ -38,7 +38,6 @@ CREATE TABLE "QuizAnswer" (
   "pointsAwarded" INTEGER NOT NULL,
   CONSTRAINT "QuizAnswer_pkey" PRIMARY KEY ("id")
 );
-CREATE INDEX "QuizQuestion_quizId_position_idx" ON "QuizQuestion"("quizId", "position");
 CREATE UNIQUE INDEX "QuizQuestion_quizId_position_key" ON "QuizQuestion"("quizId", "position");
 CREATE INDEX "QuizAttempt_userId_submittedAt_idx" ON "QuizAttempt"("userId", "submittedAt");
 CREATE INDEX "QuizAttempt_quizId_submittedAt_idx" ON "QuizAttempt"("quizId", "submittedAt");
