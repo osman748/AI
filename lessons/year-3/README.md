@@ -658,16 +658,79 @@ Submit source code, reproducible compile/run commands, `ss` and `strace` observa
 - Beej's Guide to Network Programming: https://beej.us/guide/bgnet/ — free online guide; review its licence before redistribution.
 - RFC 9293, Transmission Control Protocol: https://www.rfc-editor.org/rfc/rfc9293 — free IETF standard.
 
-## Day 7: TCP reliability
+## Day 7: TCP reliability, sequence numbers and acknowledgements
 
-**Lesson**  
-Explain handshake, sequence/ack numbers, retransmission, flow control and teardown.
+**Study time:** 100–130 minutes  
+**Prerequisites:** IP addressing, POSIX sockets, byte streams and basic binary arithmetic.  
+**Tools:** Linux VM/WSL, Wireshark or tcpdump, `ss`, and a local client/server program.
 
-**Practical**  
-Inspect a packet trace and label SYN/SYN-ACK/ACK.
+### Learning outcomes
+1. Explain TCP's reliable, ordered byte-stream service.
+2. Interpret sequence and acknowledgement numbers in a simplified exchange.
+3. Explain retransmission, duplicate detection and receiver acknowledgement.
+4. Distinguish transport reliability from application-level message framing.
+5. Analyse a packet capture without confusing packet boundaries with application writes.
 
-**Evidence / check**  
-Explain a retransmission and cumulative ACK.
+### 1. What TCP promises
+TCP provides a reliable, in-order byte stream between endpoints. It uses sequence numbers to identify byte positions, acknowledgements to communicate received progress, retransmission to recover from loss and flow/congestion-control mechanisms to regulate transmission. TCP does not preserve application message boundaries. An application protocol must define its own framing.
+
+The transport service is not a guarantee of zero delay or zero failure. Connections can time out, reset or close; applications must handle errors and define retry semantics where appropriate.
+
+### 2. Sequence numbers count bytes
+TCP sequence numbers identify positions in the byte stream, not packet numbers. In the simplified case, if a sender transmits 100 bytes beginning at sequence number 1,000, the next byte has sequence number 1,100. An acknowledgement number of 1,100 means the receiver has received all bytes up to but not including 1,100 and expects byte 1,100 next.
+
+SYN and FIN each consume one sequence number in TCP's sequence space even though they do not carry application data. Real captures also use sequence-number randomisation and Wireshark may display relative sequence numbers.
+
+### 3. Worked example: cumulative acknowledgement
+Assume a sender transmits:
+- segment A: sequence 1,000, length 500 bytes;
+- segment B: sequence 1,500, length 300 bytes.
+
+If the receiver gets A and B in order, it can acknowledge 1,800: the next byte expected. If B arrives first, the receiver may acknowledge 1,000 because the earlier bytes are still missing. When A arrives and the gap is filled, the receiver can cumulatively acknowledge 1,800.
+
+The acknowledgement is cumulative: it confirms a contiguous prefix of the byte stream. It does not mean “packet number 1,800”.
+
+### 4. Loss and retransmission
+If a segment is lost, the receiver cannot advance the cumulative acknowledgement beyond the missing byte range. Duplicate acknowledgements may signal a gap. The sender may retransmit after a retransmission timeout or use fast retransmit based on duplicate acknowledgements. Modern TCP implementations include additional mechanisms such as selective acknowledgements (SACK), congestion control algorithms and recovery strategies.
+
+Do not infer a single fixed retransmission timer or congestion algorithm from the TCP specification alone; implementations and negotiated options matter.
+
+### 5. Guided packet-capture lab
+1. Start a local TCP echo server and client from Day 6.
+2. Capture loopback traffic with Wireshark or `tcpdump -i lo -nn tcp port 5050`.
+3. Identify the three-way handshake: SYN, SYN-ACK and ACK.
+4. Follow the TCP stream and compare application bytes with TCP sequence numbers.
+5. Identify a data segment and its cumulative acknowledgement.
+6. Close the client and observe FIN/ACK behaviour. Repeat with an abortive close if you know how to do so safely.
+7. Record whether Wireshark displays relative sequence numbers and explain the difference from raw sequence values.
+
+### 6. Guided calculation
+A segment begins at sequence number 4,200 and carries 700 bytes. Calculate the next expected sequence number. Then a later segment begins at 4,900 and carries 250 bytes. If the receiver acknowledges 4,900, explain which contiguous bytes have been received and which byte is expected next. If the second segment arrives before the first, state why the cumulative ACK may remain at 4,200.
+
+### 7. Independent practice
+Write a packet-trace analysis for a transfer of at least 2 KB. Annotate the handshake, data sequence ranges, acknowledgements, window advertisements and connection close. If the capture contains retransmissions, explain the evidence; if it does not, do not fabricate a loss event. Use a simulator or controlled lab if you need to study loss, and clearly label simulated traces.
+
+### 8. Knowledge check
+1. What do TCP sequence numbers count?  
+   **Answer:** Byte positions in the stream, not application messages or packet ordinals.
+2. What does an ACK of 1,800 mean in the worked example?  
+   **Answer:** All bytes before 1,800 in the contiguous stream have been received; 1,800 is the next expected byte.
+3. Does TCP preserve the sender's write boundaries?  
+   **Answer:** No. It provides an ordered byte stream.
+4. Why can a receiver acknowledge an earlier sequence number after receiving a later segment?  
+   **Answer:** Cumulative acknowledgement cannot advance across a missing byte range.
+5. Does the TCP specification mandate one universal congestion-control algorithm?  
+   **Answer:** No. Congestion-control algorithms and implementation behaviour vary.
+
+### 9. Mastery evidence
+Submit the capture file or a sanitised screenshot set, annotated sequence/ACK table, worked calculations, and an explanation of retransmission and cumulative acknowledgement. Distinguish raw observations from protocol-level inference.
+
+### 10. References
+- RFC 9293, Transmission Control Protocol: https://www.rfc-editor.org/rfc/rfc9293 — free IETF standard.
+- RFC 5681, TCP Congestion Control: https://www.rfc-editor.org/rfc/rfc5681 — free IETF standard; check for updates/obsoleting documents.
+- RFC 2018, TCP Selective Acknowledgement Options: https://www.rfc-editor.org/rfc/rfc2018 — free IETF standard.
+- Wireshark User's Guide, TCP analysis: https://www.wireshark.org/docs/wsug_html_chunked/ — free documentation.
+- Linux man-pages, `tcp(7)`: https://man7.org/linux/man-pages/man7/tcp.7.html — free manual page.
 
 ## Day 8: Sliding windows
 
