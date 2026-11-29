@@ -162,7 +162,14 @@ app.get("/api/me/dashboard", authenticate, asyncRoute(async (req, res) => {
   const [enrollments, progress, submissions, quizAttempts] = await Promise.all([
     prisma.enrollment.findMany({
       where: { userId, status: { not: "WITHDRAWN" } },
-      include: { course: { include: { lessons: { where: { published: true }, select: { id: true, title: true, position: true } }, _count: { select: { assignments: { where: { published: true } }, quizzes: { where: { published: true } } } } } },
+      include: {
+        course: {
+          include: {
+            lessons: { where: { published: true }, select: { id: true, title: true, position: true } },
+            _count: { select: { assignments: true, quizzes: true } }
+          }
+        }
+      },
       orderBy: { enrolledAt: "desc" }
     }),
     prisma.lessonProgress.findMany({ where: { userId, completed: true }, include: { lesson: { select: { id: true, title: true, courseId: true, course: { select: { title: true, year: true } } } } }, orderBy: { updatedAt: "desc" } }),
