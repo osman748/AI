@@ -130,11 +130,30 @@ app.post("/api/instructor/courses/:courseId/assignments", authenticate, allowRol
 }));
 
 app.post("/api/courses/:courseId/enroll", authenticate, asyncRoute(async (req, res) => {
-  const course = await prisma.course.findFirst({ where: { id: req.params.courseId, published: true } });
+  const course = await prisma.course.findFirst({ where: { OR: [{ id: req.params.courseId }, { slug: req.params.courseId }], published: true } });
   if (!course) return res.status(404).json({ error: "Course not found." });
   const enrollment = await prisma.enrollment.upsert({ where: { userId_courseId: { userId: req.user!.id, courseId: course.id } }, create: { userId: req.user!.id, courseId: course.id }, update: { status: "ACTIVE" } });
   await audit(req, "ENROLL", "Course", course.id);
   return res.status(200).json({ enrollment });
+}));
+
+app.get("/api/me/progress", authenticate, asyncRoute(async (req, res) => {
+  const progress = await prisma.lessonProgress.findMany({ where: { userId: req.user!.id }, include: { lesson: { include: { course: { select: { slug: true, year: true } } } } }, orderBy: { updatedAt: "desc" } });
+  return res.json({ progress });
+}));
+
+app.post("/api/courses/:courseId/lessons/:position/complete", authenticate, asyncRoute(async (req, res) => {
+  const position = Number(req.params.position);
+  if (!Number.isInteger(position) || position < 1) return res.status(400).json({ error: "Invalid lesson position." });
+  const course = await prisma.course.findFirst({ where: { OR: [{ id: req.params.courseId }, { slug: req.params.courseId }], published: true } });
+  if (!course) return res.status(404).json({ error: "Course not found." });
+  const lesson = await prisma.lesson.findFirst({ where: { courseId: course.id, position, published: true } });
+  if (!lesson) return res.status(404).json({ error: "Lesson not found." });
+  const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: req.user!.id, courseId: course.id } } });
+  if (!enrollment && req.user!.role === "LEARNER") return res.status(403).json({ error: "Course enrolment required." });
+  const progress = await prisma.lessonProgress.upsert({ where: { userId_lessonId: { userId: req.user!.id, lessonId: lesson.id } }, create: { userId: req.user!.id, lessonId: lesson.id, completed: true, completedAt: new Date() }, update: { completed: true, completedAt: new Date() } });
+  await audit(req, "LESSON_COMPLETED", "Lesson", lesson.id);
+  return res.json({ progress });
 }));
 
 app.get("/api/me/courses", authenticate, asyncRoute(async (req, res) => {
