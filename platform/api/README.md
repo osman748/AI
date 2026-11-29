@@ -19,6 +19,9 @@ For a one-command container deployment, set `POSTGRES_PASSWORD`, `JWT_SECRET` an
 - `POST /api/instructor/courses/:courseId/lessons`, `POST /api/instructor/courses/:courseId/assignments`
 - `GET /api/me/courses`, `GET /api/me/progress`, `GET /api/lessons/:lessonId`
 - `POST|DELETE /api/courses/:courseId/lessons/:position/complete` (completion progress)
+- `POST /api/instructor/courses/:courseId/quizzes` (MCQ quiz authoring with answer-key validation)
+- `GET /api/courses/:courseId/quizzes`, `POST /api/quizzes/:quizId/attempts`, `GET /api/me/quiz-attempts`
+- `GET /api/instructor/quizzes/:quizId/attempts`
 - `POST /api/assignments/:assignmentId/submissions`, `GET /api/me/submissions`
 - `GET /api/instructor/submissions`, `POST /api/instructor/submissions/:submissionId/grade`
 - `GET /api/research/search?q=...` (Crossref and Semantic Scholar server-side proxy; optional Semantic Scholar key remains server-side)
@@ -35,4 +38,4 @@ For a one-command container deployment, set `POSTGRES_PASSWORD`, `JWT_SECRET` an
 - Set `TRUST_PROXY=1` only when the API is actually behind a trusted reverse proxy/load balancer.
 
 ## Current scope limitations
-This is an initial backend foundation, not a finished production LMS. Quiz authoring/attempt engine, email verification, password reset, refresh-token rotation, MFA, secure file storage, payment/certificates, full admin UI, comprehensive automated tests and final production deployment remain to be implemented. The seed creates course shells and short starter lesson descriptions only; it does not replace the full published curriculum workbooks.
+This is an initial backend foundation, not a finished production LMS. The quiz engine currently supports single-answer multiple-choice assessments only; timed exams, question banks, randomized variants, manual rubric grading and accessibility review remain outstanding. Email verification, password reset, refresh-token rotation, MFA, secure file storage, payment/certificates, full admin UI, comprehensive automated tests and final production deployment remain to be implemented. The seed creates course shells and short starter lesson descriptions only; it does not replace the full published curriculum workbooks.
