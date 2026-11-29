@@ -2,21 +2,173 @@
 
 **20-day guided sequence.** This is an instructional expansion aligned with the supplied curriculum scope. It does not replace the source PDF or imply every cloud/tool feature is free.
 
-## Day 1: REST design and HTTP semantics
+## Day 1: REST resource design and HTTP semantics
 
-**Lesson:** Resources, methods, status codes, idempotency, content negotiation and error models.
+**Study time:** 100–130 minutes  
+**Prerequisites:** HTTP request/response basics, JSON, client-server architecture and database fundamentals.  
+**Tools:** HTTP client such as curl or Bruno, OpenAPI editor and a local mock server.
 
-**Practical and evidence:** Design a versioned REST API contract for a course service.
+### Learning outcomes
+1. Model an API around resources and stable identifiers.
+2. Choose HTTP methods according to their semantics.
+3. Distinguish safe and idempotent operations.
+4. Select status codes and error representations deliberately.
+5. Specify pagination, filtering, versioning and authentication boundaries in an API contract.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 1. Resource-oriented design
+REST is an architectural style, not a requirement to use a particular URL naming convention. In a resource-oriented HTTP API, a resource has a stable identifier and representations are exchanged through HTTP. Prefer nouns for resource paths and let the method express the operation.
 
-## Day 2: API implementation with Spring Boot
+Example resources for a learning platform:
+- /courses
+- /courses/{courseId}
+- /courses/{courseId}/lessons
+- /lessons/{lessonId}
+- /lessons/{lessonId}/progress
 
-**Lesson:** Controllers, dependency injection, validation, service and repository layers.
+Avoid embedding every business action into an ad hoc endpoint. Some domain actions are naturally commands, but model them consistently and document their semantics.
 
-**Practical and evidence:** Build CRUD endpoints and automated controller tests.
+### 2. HTTP method semantics
+- GET retrieves a representation and is safe: it should not request a state change.
+- HEAD is like GET but returns no response body.
+- POST commonly creates subordinate resources or triggers processing; it is not generally idempotent.
+- PUT replaces a resource representation at a known URI and is idempotent by intended effect.
+- PATCH applies a partial modification; idempotency depends on the patch operation and design.
+- DELETE requests removal and is defined as idempotent in terms of intended server effect, even if repeated responses differ.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+Safe means the client does not request a state change. Idempotent means repeating the same request has the same intended effect as making it once. Neither property guarantees that a response body or status code is identical on every repetition.
+
+### 3. Worked example: course enrolment
+A request such as POST /courses/{courseId}/enrolments creates an enrolment resource. If the client retries after a network timeout, it may create a duplicate unless the server enforces a uniqueness constraint or supports an idempotency key. A robust design defines the duplicate-enrolment outcome, uses a database uniqueness constraint and returns a documented response.
+
+For an update, PUT /enrolments/{enrolmentId} can replace the enrolment representation. PATCH can update selected fields. Document whether omitted fields are preserved or reset.
+
+### 4. Status codes and error model
+Use status codes according to HTTP semantics:
+- 200 OK for a successful request with a representation;
+- 201 Created when a resource is created, commonly with Location;
+- 204 No Content when success has no response body;
+- 400 Bad Request for malformed or invalid request syntax/content;
+- 401 Unauthorized when authentication is required or invalid;
+- 403 Forbidden when the caller is authenticated but not allowed;
+- 404 Not Found when the target resource is absent or intentionally concealed;
+- 409 Conflict for a state conflict;
+- 422 Unprocessable Content for syntactically valid but semantically invalid content where the API adopts that convention;
+- 429 Too Many Requests for rate limiting;
+- 500/503 for server errors and temporary unavailability.
+
+Use a consistent error schema with a stable error code, human-readable message and optional field-level details. Do not leak stack traces, secrets or internal database errors.
+
+### 5. Pagination and filtering
+Unbounded list endpoints can exhaust memory and bandwidth. Define pagination explicitly. Offset pagination is easy to understand but can become unstable or expensive for large changing datasets. Cursor pagination is often more reliable for ordered feeds, but requires a stable sort key and opaque cursor handling.
+
+Specify maximum page size, sort order, filters, empty results and how invalid cursors are handled. Never trust arbitrary SQL fragments from query parameters.
+
+### 6. Guided contract lab
+Design a course API with:
+- list courses;
+- retrieve one course;
+- create a course for authorised instructors;
+- enrol a learner;
+- retrieve paginated lessons;
+- record lesson study progress.
+
+For each endpoint document method, path, authentication, role permission, request schema, response schema, status codes, idempotency, pagination and error cases. Include one OpenAPI 3.1 document and validate it with an OpenAPI tool.
+
+### 7. Independent practice
+Create an API contract for assignment submission and grading. Include duplicate submission policy, optimistic concurrency or versioning, due-date validation, role permissions, idempotency considerations and privacy constraints. Provide example requests/responses for success, validation error, unauthenticated access and forbidden access.
+
+### 8. Knowledge check
+1. What is the difference between safe and idempotent?  
+   **Answer:** Safe means the request does not ask for a state change; idempotent means repeating it has the same intended effect as making it once.
+2. Is POST generally idempotent?  
+   **Answer:** No, not by default. An API can add idempotency-key handling for specific operations.
+3. When is 201 Created appropriate?  
+   **Answer:** When the request creates a resource; a Location header can identify it.
+4. Why paginate list endpoints?  
+   **Answer:** To bound resource use, response size and query work.
+5. Should an API return internal stack traces to clients?  
+   **Answer:** No. Return stable, safe error information and log diagnostic detail securely on the server.
+
+### 9. Mastery evidence
+Submit a validated OpenAPI contract, endpoint decision table, example requests/responses, status-code/error schema, pagination design and a written security/permission model.
+
+### 10. References
+- RFC 9110, HTTP Semantics: https://www.rfc-editor.org/rfc/rfc9110 — free IETF standard.
+- RFC 9111, HTTP Caching: https://www.rfc-editor.org/rfc/rfc9111 — free IETF standard.
+- OpenAPI Specification 3.1: https://spec.openapis.org/oas/v3.1.0 — free specification.
+- MDN HTTP request methods: https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods — free reference; use RFCs for normative semantics.
+- Google API Design Guide: https://cloud.google.com/apis/design — free design guidance; Google-specific conventions.
+
+## Day 2: Spring Boot API implementation and layered architecture
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Java, HTTP semantics, dependency injection and relational database basics.  
+**Tools:** JDK 21 or supported current LTS, Spring Boot current stable release, Maven or Gradle, PostgreSQL and HTTP client.
+
+### Learning outcomes
+1. Build a Spring Boot REST service with controller, service and repository responsibilities.
+2. Explain dependency injection and inversion of control.
+3. Validate request DTOs and return consistent HTTP errors.
+4. Persist data using a repository and transaction boundary.
+5. Test controller, service and persistence behaviour without relying only on manual browser requests.
+
+### 1. Layer responsibilities
+A common layered design separates:
+- **Controller:** HTTP routing, request/response mapping and transport-level validation.
+- **Service:** application use cases, business rules and transaction orchestration.
+- **Repository:** persistence operations and database interaction.
+- **Domain/model:** business entities and invariants.
+- **DTOs:** request/response representations that need not mirror database entities.
+
+Do not expose persistence entities directly as public API contracts. Doing so couples database schema changes to external clients and can expose fields that should remain private.
+
+### 2. Dependency injection
+Spring's container creates and wires application components. Prefer constructor injection because required dependencies are explicit and the class can be tested without field reflection. Avoid using a global application context as a service locator.
+
+### 3. Worked endpoint design
+A CourseController can accept a validated CreateCourseRequest and delegate to CourseService. The service enforces business rules and calls CourseRepository. The controller returns a response DTO and appropriate status. The repository performs persistence. The controller should not contain SQL or business policy, and the repository should not decide HTTP status codes.
+
+### 4. DTO validation
+Use request DTOs with validation annotations such as NotBlank, Size and appropriate numeric constraints. Validate cross-field rules in a service or class-level validator. Validation must match the domain contract; a syntactically valid request may still violate a business invariant such as an invalid course-year range.
+
+### 5. Transactions and error mapping
+A service method that performs multiple related database changes may need a transaction. Define rollback behaviour and avoid holding database transactions open while waiting for external network calls. Map known domain exceptions to stable API errors using controller advice or a consistent exception-handling layer. Do not return raw exception messages for unexpected failures.
+
+### 6. Guided lab
+1. Generate a Spring Boot project with Web, Validation, Data JPA and PostgreSQL dependencies.
+2. Create Course entity and repository.
+3. Create CreateCourseRequest and CourseResponse DTOs.
+4. Implement CourseService with business validation.
+5. Implement CourseController with GET and POST endpoints.
+6. Configure database connection through environment variables; never commit credentials.
+7. Add a global error handler with a stable error response.
+8. Add tests for controller validation, service rules and repository persistence.
+9. Use a test database or Testcontainers where feasible; document if local PostgreSQL is used instead.
+
+### 7. Independent practice
+Add lesson enrolment endpoints with learner/instructor role checks. Use a database uniqueness constraint for one active enrolment per learner/course and define duplicate-request behaviour. Test unauthorised, forbidden, missing-resource, duplicate-enrolment and successful cases. Include one integration test that exercises the HTTP layer through persistence.
+
+### 8. Knowledge check
+1. Why use constructor injection?  
+   **Answer:** It makes required dependencies explicit, supports immutability and simplifies unit testing.
+2. What belongs in a service layer?  
+   **Answer:** Application use cases, business rules and transaction orchestration.
+3. Why use DTOs instead of returning JPA entities directly?  
+   **Answer:** DTOs decouple API contracts from persistence and control exposed fields.
+4. When should a transaction boundary be applied?  
+   **Answer:** Around related database operations that must commit or roll back together.
+5. Why should secrets be environment-managed?  
+   **Answer:** To prevent credentials from entering source control, build artefacts or public logs.
+
+### 9. Mastery evidence
+Submit the Spring Boot project, OpenAPI contract, layered architecture diagram, migrations/schema, unit and integration tests, HTTP examples and setup instructions. Demonstrate validation errors and access-control failures.
+
+### 10. References
+- Spring Boot reference documentation: https://docs.spring.io/spring-boot/reference/ — free official documentation.
+- Spring Framework dependency injection: https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html — free official documentation.
+- Spring Data JPA reference: https://docs.spring.io/spring-data/jpa/reference/ — free official documentation.
+- Jakarta Bean Validation: https://beanvalidation.org/ — specification and documentation; check implementation/version compatibility.
+- Testcontainers documentation: https://java.testcontainers.org/ — free official documentation; inspect current licence.
 
 ## Day 3: API implementation with FastAPI
 
