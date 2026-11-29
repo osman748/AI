@@ -49,6 +49,7 @@ model User {
   quizAttempts   QuizAttempt[]
   auditEvents    AuditEvent[] @relation("ActorEvents")
   fileAssets     FileAsset[]
+  certificates   Certificate[]
 }
 
 model Course {
@@ -64,6 +65,7 @@ model Course {
   assignments Assignment[]
   quizzes     Quiz[]
   enrollments Enrollment[]
+  certificates Certificate[]
 }
 
 model Lesson {
@@ -235,4 +237,16 @@ model FileAsset {
   createdAt   DateTime @default(now())
   owner       User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
   @@index([ownerId, createdAt])
+}
+
+model Certificate {
+  id                String   @id @default(cuid())
+  userId            String
+  courseId          String
+  certificateNumber String   @unique
+  issuedAt          DateTime @default(now())
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course            Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  @@unique([userId, courseId])
+  @@index([userId, issuedAt])
 }
