@@ -16,7 +16,7 @@ const heading = /^#{2,3}\s+.*\bDay\s+\d+\s*:/i;
 const criteria = [
   ["learning outcomes", /learning outcomes|what you will be able to do|objectives/i],
   ["instruction", /lesson:|lesson focus|lesson notes|learning objectives|what you will be able to do|concepts|###\s+\d+\.|##\s+\d+\./i],
-  ["worked example", /worked example|worked trace|worked numerical|worked insertion|worked safety|example:/i],
+  ["worked example", /worked|example:/i],
   ["guided practice", /guided|practical session/i],
   ["independent practice", /independent practice|exercise \/ evidence|homework|practical:|independent exercise/i],
   ["knowledge check", /knowledge check|check for understanding|exit ticket|reflection/i],
