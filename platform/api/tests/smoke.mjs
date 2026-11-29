@@ -85,6 +85,8 @@ try {
   const dashboard = await request("/api/me/dashboard", { token: learnerToken });
   assert(dashboard.courseProgress?.some(item => item.courseId === courseId && item.totalLessons === 1), "Learner dashboard did not include the enrolled programme.");
   assert(dashboard.quizAttempts?.length === 1 && dashboard.submissions?.length === 1, "Learner dashboard did not include assessment history.");
+  await prisma.user.update({ where: { id: instructorId }, data: { role: "ADMIN" } });
+  const adminLogin = await request("/api/auth/login", { method: "POST", body: { email: instructorEmail, password } });
   const fileRecord = await request("/api/files", { method: "POST", token: learnerToken, body: { fileName: "integration-notes.pdf", contentType: "application/pdf", sizeBytes: 1234 } });
   assert(fileRecord.asset?.fileName === "integration-notes.pdf", "Private file metadata could not be created.");
   const fileList = await request("/api/files", { token: learnerToken });
@@ -99,8 +101,6 @@ try {
   assert(grades.submissions?.[0]?.score === 9 && grades.submissions?.[0]?.feedback === "Good test submission.", "Learner cannot retrieve grading feedback.");
   const progress = await request(`/api/courses/${courseId}/lessons/1/complete`, { method: "POST", token: learnerToken });
   assert(progress.progress?.completed === true, "Lesson completion did not persist.");
-  await prisma.user.update({ where: { id: instructorId }, data: { role: "ADMIN" } });
-  const adminLogin = await request("/api/auth/login", { method: "POST", body: { email: instructorEmail, password } });
   const users = await request("/api/admin/users?limit=100", { token: adminLogin.token });
   assert(users.users?.some(user => user.id === learnerId), "Administrator user listing is missing the learner.");
   const changedRole = await request(`/api/admin/users/${learnerId}/role`, { method: "PATCH", token: adminLogin.token, body: { role: "INSTRUCTOR" } });
