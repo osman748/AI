@@ -1608,6 +1608,16 @@ A realistic small compiler can support integer literals, variables, arithmetic, 
 
 Do not claim to implement a full production language. Document the subset and unsupported constructs.
 
+### Guided capstone workshop
+1. Write the problem statement and acceptance criteria before implementation.
+2. Select the pathway and define the smallest working vertical slice.
+3. Draw the architecture or formal model and identify trust/resource boundaries.
+4. Implement one end-to-end path, then add unit and negative tests.
+5. Add reproducible build commands and a clean setup environment.
+6. Record baseline measurements or formal proof obligations.
+7. Conduct a peer review and resolve at least one identified defect.
+8. Freeze a tagged candidate and rehearse the defense using the evidence, not slides alone.
+
 ### 4. Testing and evidence
 Include unit tests for lexer, parser, semantic analysis and execution; integration tests for complete programs; negative tests for malformed input; and regression tests for previously fixed bugs. For parallel projects, include correctness checks against a serial reference and a reproducible benchmark. For formal projects, include definitions, proofs and counterexamples.
 
@@ -1633,7 +1643,7 @@ Be prepared to explain one important design decision, one bug you found, one lim
 
 A project cannot receive a passing result if it is not reproducible or if its core technical claim is unsupported, even if the demonstration appears polished.
 
-### 7. Independent reflection
+### 8. Independent practice and reflection
 After the defense, write a one-page reflection identifying:
 - the strongest evidence supporting your main claim;
 - the weakest assumption in your method;
@@ -1641,10 +1651,10 @@ After the defense, write a one-page reflection identifying:
 - which parts are original and which are adapted from references;
 - what you learned about the limits of your implementation.
 
-### 8. Mastery evidence
+### 9. Mastery evidence
 Submit the repository, tagged release or commit, test report, technical report, architecture diagrams, reproducibility package, oral-defense recording or assessor notes, and reflection. The assessor should be able to build and test the artefact without relying on your personal machine.
 
-### 9. References
+### 10. References
 - ACM artifact review and badging: https://www.acm.org/publications/policies/artifact-review-and-badging-current — reproducibility guidance.
 - ACM Code of Ethics: https://www.acm.org/code-of-ethics — professional practice.
 - GitHub documentation, repositories and releases: https://docs.github.com/ — free official documentation.
