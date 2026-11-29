@@ -16,13 +16,10 @@ services:
       - key: PORT
         value: "10000"
       - key: DATABASE_URL
-        sync: false
       - key: JWT_SECRET
         generateValue: true
       - key: FRONTEND_ORIGIN
         value: https://nova-web.onrender.com
-      - key: SEMANTIC_SCHOLAR_API_KEY
-        sync: false
       - key: TRUST_PROXY
         value: "1"
 
@@ -35,3 +32,4 @@ services:
     envVars:
       - key: VITE_NOVA_API_URL
         value: https://nova-api.onrender.com
+
