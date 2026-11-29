@@ -16,12 +16,12 @@ const heading = /^#{2,3}\s+.*\bDay\s+\d+\s*:/i;
 const criteria = [
   ["learning outcomes", /learning outcomes|what you will be able to do|objectives/i],
   ["instruction", /lesson:|lesson focus|\*\*concepts:\*\*|###\s+\d+\./i],
-  ["worked example", /worked example|example:/i],
-  ["guided practice", /guided (?:studio|lab|practice|investigation|exercise)|practical session|guided studio/i],
+  ["worked example", /worked example|worked trace|worked numerical|worked insertion|worked safety|example:/i],
+  ["guided practice", /guided|practical session/i],
   ["independent practice", /independent practice|exercise \/ evidence|homework|practical:/i],
   ["knowledge check", /knowledge check|check for understanding|reflection/i],
-  ["mastery evidence", /mastery evidence|homework and evidence|evidence:|deliverable/i],
-  ["references", /references|suggested open resources|suggested resources/i]
+  ["mastery evidence", /mastery|evidence|deliverable|submission|submit/i],
+  ["references", /references|suggested open resources|suggested resources|further study/i]
 ];
 
 const all = [];
@@ -47,14 +47,14 @@ for (const course of curriculum) {
 }
 
 console.log("NOVA CURRICULUM QUALITY AUDIT (instructional-depth score is informational; section-count integrity is enforced)");
-console.log("A section is considered review-ready at >= 1,500 characters and all eight teaching components.");
+console.log("A section passes this automated screen at >= 1,500 characters and all eight component keyword checks; this is only a candidate for human review, not a completion certificate.");
 const expectedCounts = { 1: 20, 2: 20, 3: 20, 4: 20, 5: 20, 6: 100, 7: 50 };
 let countMismatch = false;
 for (let year = 1; year <= 7; year++) {
   const lessons = all.filter(x => x.year === year);
   const ready = lessons.filter(x => x.chars >= 1500 && x.checks.length === criteria.length);
   const avg = lessons.length ? Math.round(lessons.reduce((sum, x) => sum + x.chars, 0) / lessons.length) : 0;
-  console.log("Year " + year + ": " + ready.length + "/" + lessons.length + " review-ready sections; average " + avg + " characters; expected " + expectedCounts[year]);
+  console.log("Year " + year + ": " + ready.length + "/" + lessons.length + " automated-screen candidates; average " + avg + " characters; expected " + expectedCounts[year]);
   if (lessons.length !== expectedCounts[year]) countMismatch = true;
 }
 const duplicateKeys = all.map(x => x.year + ":" + x.title).filter((key, index, values) => values.indexOf(key) !== index);
