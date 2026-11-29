@@ -521,21 +521,172 @@ Submit the grammar four-tuple, leftmost and rightmost derivations, parse trees, 
 - Cornell computer science course materials: https://www.cs.cornell.edu/courses/ — free course materials vary by offering.
 - Crafting Interpreters, parsing chapters: https://craftinginterpreters.com/ — free online book; verify licence before redistributing.
 
-## Day 7: Ambiguity and parsing
+## Day 7: Grammar ambiguity, parsing strategies and expression structure
 
-**Lesson:** Ambiguous grammars, precedence, associativity and parse-tree structure.
+**Study time:** 110–140 minutes  
+**Prerequisites:** Context-free grammars, derivations, parse trees and regular-language foundations.  
+**Tools:** Python 3.11+, a parser generator or grammar visualiser, and graph paper.
 
-**Practical and evidence:** Resolve expression grammar ambiguity.
+### Learning outcomes
+1. Distinguish a grammar's derivation from a parser's construction procedure.
+2. Identify ambiguity using two distinct parse trees for one string.
+3. Encode precedence and associativity in an expression grammar.
+4. Compare top-down and bottom-up parsing at a conceptual level.
+5. Diagnose left recursion and explain why naive recursive-descent parsers can fail on it.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 1. Grammar versus parser
+A grammar defines a language and the possible syntactic structures of its strings. A parser is an algorithm that analyses an input according to a grammar or parsing formalism and constructs a parse tree, abstract syntax tree or another representation. Different parsers can process the same grammar, and a parser's implementation strategy does not redefine the grammar's language.
 
-## Day 8: Pushdown automata
+### 2. Ambiguity
+A CFG is ambiguous if at least one string in its language has two distinct parse trees (equivalently, two distinct leftmost derivations or two distinct rightmost derivations). Ambiguity is a property of a grammar, not merely a parser's error message.
 
-**Lesson:** Stack behavior and relation to context-free languages.
+For arithmetic, the grammar E → E+E | E*E | id is ambiguous for id + id * id. One parse groups the addition first; another groups multiplication first. A parser cannot infer the intended precedence from an ambiguous grammar alone.
 
-**Practical and evidence:** Trace a PDA for balanced delimiters.
+### 3. Encode precedence and associativity
+A layered grammar can encode precedence:
+- E handles addition and subtraction;
+- T handles multiplication and division;
+- F handles atoms, identifiers and parenthesised expressions.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+For example:
+
+    E → E + T | E - T | T
+    T → T * F | T / F | F
+    F → (E) | id | number
+
+The grammar gives multiplication and division tighter binding than addition and subtraction. Left recursion makes operators at a level left-associative. Thus a-b-c groups as (a-b)-c under this grammar, not a-(b-c).
+
+A language specification must define operator semantics as well as syntax. Division by zero, integer versus floating-point division and overflow are semantic questions, not resolved by the grammar.
+
+### 4. Top-down and bottom-up parsing
+- **Recursive descent** is a top-down strategy that expands productions from the start symbol. It is intuitive but direct left recursion causes a naive implementation to recurse indefinitely.
+- **Predictive parsing** uses lookahead to choose a production; LL(1) grammars are designed so one lookahead symbol is sufficient.
+- **Shift-reduce parsing** is a bottom-up strategy that shifts input symbols and reduces recognised handles to grammar variables.
+- **LR parsing** handles a broader class of deterministic CFGs than simple LL(1) parsing, but its tables and conflict diagnostics are more complex.
+
+Do not claim that every CFG is LL(1) or that every CFG has an unambiguous equivalent grammar. Some context-free languages are inherently ambiguous.
+
+### 5. Worked example: eliminate immediate left recursion
+For A → Aα | β, a common transformation is:
+- A → βA'
+- A' → αA' | ε
+
+For the expression production E → E + T | T, transform to:
+- E → T E'
+- E' → + T E' | ε
+
+This preserves the intended sequence of additions while making the grammar suitable for a simple top-down parser. The transformation changes parse-tree shape, so an AST builder may need to reconstruct left associativity explicitly.
+
+### 6. Guided lab
+1. Draw both parse trees for id + id * id under the ambiguous grammar.
+2. Rewrite the grammar with separate precedence levels.
+3. Write a recursive-descent parser for factors, terms and expressions.
+4. Parse 2+3*4, (2+3)*4 and 10-3-2.
+5. Construct an AST and evaluate it, keeping parsing separate from evaluation.
+6. Add malformed inputs such as 2+*3, unmatched parentheses and an empty expression; report useful syntax errors.
+7. Explain why a naive parser for left-recursive E → E+T | T does not terminate.
+
+### 7. Independent practice
+Extend the expression language with unary minus, exponentiation and function calls. Define precedence and associativity explicitly, then write the grammar and parser. Include tests for -2^2, (-2)^2, 2^3^2 and nested calls. State whether exponentiation is left- or right-associative and ensure the grammar matches that choice.
+
+### 8. Knowledge check
+1. Is ambiguity a property of a parser or a grammar?  
+   **Answer:** It is a property of a grammar.
+2. Why is E → E+T | T problematic for naive recursive descent?  
+   **Answer:** The first production immediately calls E again without consuming input, causing unbounded recursion.
+3. How does a layered expression grammar encode precedence?  
+   **Answer:** Higher-precedence operators are placed deeper in the grammar hierarchy.
+4. What is the difference between a parse tree and an AST?  
+   **Answer:** A parse tree represents grammar productions; an AST removes syntactic detail and keeps the semantic structure needed by later compiler stages.
+5. Does removing left recursion guarantee a grammar is LL(1)?  
+   **Answer:** No. Other conflicts or shared prefixes may still require factoring or a different parsing method.
+
+### 9. Mastery evidence
+Submit ambiguous and unambiguous parse trees, transformed grammar, parser source, AST examples, tests for precedence/associativity and malformed inputs, and a written explanation of parser limitations.
+
+### 10. References
+- Crafting Interpreters, parsing and expression evaluation: https://craftinginterpreters.com/ — free online book; check its licence before redistribution.
+- MIT OCW 18.404J Theory of Computation: https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/ — free course materials.
+- Aho, Lam, Sethi and Ullman, Compilers: Principles, Techniques, and Tools — standard textbook; typically paid.
+- GNU Bison manual: https://www.gnu.org/software/bison/manual/ — free parser-generator documentation.
+
+## Day 8: Pushdown automata and stack-based computation
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** CFGs, derivations, balanced-parenthesis language and finite automata.  
+**Tools:** Paper, Python 3.11+ and a PDA simulator such as JFLAP.
+
+### Learning outcomes
+1. Explain how a pushdown automaton (PDA) extends a finite automaton with a stack.
+2. Trace push, pop and no-op transitions.
+3. Design a PDA for balanced parentheses.
+4. Explain acceptance by final state and acceptance by empty stack.
+5. Relate context-free grammars and pushdown automata.
+
+### 1. Why a stack?
+A DFA has only finitely many states, so it cannot remember an arbitrarily large count or nesting depth. A PDA adds a stack, a last-in-first-out memory structure. The stack can store an unbounded sequence of symbols in the mathematical model, enabling recognition of nested structures such as balanced parentheses.
+
+A PDA transition may depend on the current state, next input symbol (or ε) and top stack symbol. It can change state, consume input and push or pop stack symbols according to its transition relation.
+
+### 2. Worked example: balanced parentheses
+Use stack symbol Z as the bottom marker and X for each unmatched opening parenthesis.
+- On input (, push X.
+- On input ), require X at the top and pop it.
+- If ) appears when only Z remains, reject.
+- Accept at end of input when only Z remains.
+
+Trace (()()):
+1. Start with Z.
+2. Read (: push X → XZ.
+3. Read (: push X → XXZ.
+4. Read ): pop X → XZ.
+5. Read (: push X → XXZ.
+6. Read ): pop X → XZ.
+7. Read ): pop X → Z.
+8. Input ends and only Z remains, so accept.
+
+Trace (() and the stack retains an X at end, so reject. Trace )( and the first symbol has no matching X to pop, so reject.
+
+### 3. Acceptance conventions
+A PDA can be defined to accept by final state after all input is consumed, or by empty stack after all input is consumed. These conventions are equivalent in expressive power for nondeterministic PDAs, but the construction and transition rules differ. State which convention your design uses. Do not accept merely because the stack becomes empty before the input ends unless the model explicitly allows it.
+
+### 4. Grammar-to-PDA intuition
+A nondeterministic PDA can simulate a CFG derivation by placing the start variable on its stack, replacing a variable by a production's right-hand side, and matching terminals against the input. This gives the central relationship: a language is context-free exactly when some nondeterministic PDA recognises it.
+
+The exact stack orientation and transition notation vary by textbook; specify whether the leftmost or rightmost symbol is considered the top.
+
+### 5. Guided lab
+1. Implement a deterministic stack recogniser for balanced parentheses.
+2. Record the stack after every input symbol.
+3. Reject an unmatched closing parenthesis immediately.
+4. Reject if unmatched opening symbols remain after input ends.
+5. Extend the alphabet with square brackets and braces, using distinct stack symbols.
+6. Test empty input, nested pairs, sequential pairs, crossed delimiters and incomplete prefixes.
+7. Compare your recogniser with a DFA attempt and explain why a finite state set cannot encode unbounded nesting depth.
+
+### 6. Independent practice
+Design a PDA for the language {a^n b^n | n ≥ 0}. Push one marker for each a, then pop one marker for each b. Reject if a appears after the b phase begins, if a b has no matching marker, or if markers remain at end. Explain why this language is not regular using a pumping-lemma argument or Myhill–Nerode distinguishability, and why the stack recognises it.
+
+### 7. Knowledge check
+1. What extra memory does a PDA have compared with a DFA?  
+   **Answer:** A stack.
+2. Why can a PDA recognise balanced parentheses?  
+   **Answer:** It pushes for opening delimiters and pops for matching closing delimiters, tracking unbounded nesting.
+3. What does the stack represent in the worked trace?  
+   **Answer:** The unmatched opening parentheses.
+4. Are final-state and empty-stack acceptance equally expressive for nondeterministic PDAs?  
+   **Answer:** Yes, they recognise the same class of context-free languages, though constructions differ.
+5. Why is {a^n b^n | n ≥ 0} not regular?  
+   **Answer:** A finite automaton cannot retain the unbounded count of a symbols needed to match the subsequent b symbols; a pumping-lemma or Myhill–Nerode proof formalises this.
+
+### 8. Mastery evidence
+Submit the PDA definition, transition diagram, complete stack traces for accepted and rejected inputs, balanced-delimiter implementation and tests, and a proof sketch that the a^n b^n language is not regular.
+
+### 9. References
+- MIT OCW 18.404J Theory of Computation: https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/ — free course materials.
+- Sipser, Introduction to the Theory of Computation, context-free languages chapter — standard textbook; typically paid.
+- JFLAP: https://www.jflap.org/ — free PDA and automata simulator; inspect current licence.
+- OpenDSA, pushdown automata: https://opendsa-server.cs.vt.edu/ — free interactive material.
 
 ## Day 9: Compiler pipeline and lexical analysis
 
