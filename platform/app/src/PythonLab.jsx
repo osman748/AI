@@ -25,7 +25,7 @@ function makeWorker() {
   return new Worker(URL.createObjectURL(new Blob([source], { type: 'text/javascript' })));
 }
 
-export default function PythonLab() {
+export default function PythonLab({ onPass = () => {}, onEdit = () => {} }) {
   const [code, setCode] = useState(STARTER);
   const [status, setStatus] = useState('Python runs locally in your browser using WebAssembly. Your code is not sent to Nova’s server.');
   const [output, setOutput] = useState('');
@@ -56,7 +56,7 @@ export default function PythonLab() {
       setRunning(false);
       if (data.ok) {
         setOutput(data.output || '(No output)');
-        setStatus(data.output.trim() === EXPECTED ? 'Test passed: the rectangle area is 40 square units.' : 'Execution finished. Compare the output with the expected result: Area: 40.');
+        if (data.output.trim() === EXPECTED) { setStatus('Test passed: the rectangle area is 40 square units.'); onPass(); } else { setStatus('Execution finished. Compare the output with the expected result: Area: 40.'); onEdit(); }
       } else {
         setOutput(data.error);
         setStatus('Python reported an error. Read the traceback, identify the line, and try again.');
@@ -77,8 +77,8 @@ export default function PythonLab() {
     <div className="python-lab-heading"><div><span className="eyebrow">PRACTICAL LAB · PYTHON</span><h3>Run and test your first program</h3></div><span className="lab-runtime">Browser-based Python</span></div>
     <p>Change the rectangle dimensions, run the program, and inspect the result. Then deliberately change <code>area</code> to <code>length + width</code> and observe why the output becomes incorrect.</p>
     <label className="lab-editor-label" htmlFor="nova-python-editor">Python editor</label>
-    <textarea id="nova-python-editor" spellCheck="false" value={code} onChange={e => setCode(e.target.value)} rows={9} />
-    <div className="lab-actions"><button className="primary" onClick={run} disabled={running}>{running ? 'Running…' : 'Run Python'}</button><button className="secondary" onClick={() => {setCode(STARTER);setOutput('');setStatus('Starter program restored.');}} disabled={running}>Reset example</button></div>
+    <textarea id="nova-python-editor" spellCheck="false" value={code} onChange={e => {setCode(e.target.value);onEdit();}} rows={9} />
+    <div className="lab-actions"><button className="primary" onClick={run} disabled={running}>{running ? 'Running…' : 'Run Python'}</button><button className="secondary" onClick={() => {setCode(STARTER);setOutput('');setStatus('Starter program restored.');onEdit();}} disabled={running}>Reset example</button></div>
     <div className="lab-output"><b>Program output</b><pre>{output || 'Output will appear here after you run the program.'}</pre></div>
     <p className="lab-status" role="status">{status}</p>
     <details><summary>Expected result and reasoning</summary><p>With length 8 and width 5, the rectangle area is length × width = 8 × 5 = 40 square units. The program should print <code>Area: 40</code>. This checks both arithmetic and formatted output.</p></details>
