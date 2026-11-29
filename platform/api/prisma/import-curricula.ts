@@ -22,12 +22,12 @@ function extractSections(markdown, mode, prefix = "") {
   const sections = [];
   let current = null;
   const isHeading = mode === "day"
-    ? /^#{2,3}\\s+.*\\bDay\\s+\\d+\\s*:/i
+    ? /^#{2,3}\s+.*\bDay\s+\d+\s*:/i
     : /^##\s+(?:(?:Module|Quarter|Track|Specialisation|Specialization|Capstone|Research)\b|\d+\.)/i;
   for (const line of lines) {
     if (isHeading.test(line)) {
       if (current && current.body.trim()) sections.push(current);
-      current = { title: prefix + line.replace(/^##\s+/, "").trim(), body: line + "\n" };
+      current = { title: prefix + line.replace(/^#{2,3}\s+/, "").trim(), body: line + "\n" };
     } else if (current) {
       current.body += line + "\n";
     }
