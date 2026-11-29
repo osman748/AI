@@ -2065,62 +2065,288 @@ Submit the three algorithms, trace tables, invariant statements, termination arg
 - OpenDSA, algorithm analysis and loop reasoning modules: https://opendsa-server.cs.vt.edu/ — free educational materials; check individual reuse terms.
 - MIT OpenCourseWare, 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ — free course materials.
 
-## Day 8: Functions, parameters and return values
+## Day 8: Functions, parameters, return values and contracts
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+**Study time:** 90–120 minutes  
+**Prerequisites:** Variables, conditionals, loops and basic data types.  
+**Tools:** Python 3.11+, editor, terminal and pytest.
 
-### Lesson notes
-Define functions, positional/keyword/default parameters, return values, docstrings and pure-function intuition.
+### Learning outcomes
+1. Define and call functions with positional, keyword and default parameters.
+2. Distinguish returning a value from printing output.
+3. State a function's preconditions, postconditions and side effects.
+4. Decompose a problem into small cohesive functions.
+5. Test normal, boundary and invalid inputs.
 
-### Guided practical
-Refactor a procedural calculator into small tested functions.
+### 1. Why functions?
+Functions give a name to a reusable operation. A well-designed function has a clear responsibility, explicit inputs and a documented result. It can hide implementation details while exposing a useful contract.
 
-### Independent exercise and evidence
-Write unit tests for normal, boundary and invalid cases.
+A function is not automatically pure. It may mutate an object, write a file, read global state or make a network request. A pure function returns a result determined by its inputs and has no observable side effects. Pure functions are easier to test and reason about, but side-effecting functions are necessary for useful programs.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+### 2. Define, call and return
+```python
+def rectangle_area(length, width):
+    return length * width
 
-## Day 9: Lists, tuples and sequence operations
+area = rectangle_area(5, 3)
+print(area)  # 15
+```
+The `def` statement creates a function object and binds its name. Calling the function supplies arguments. The `return` statement sends a value to the caller and exits that invocation. A function that reaches its end without returning a value returns `None`.
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+Printing and returning are different: printing displays text to an output stream; returning makes a value available to the caller.
 
-### Lesson notes
-Explain indexing, slicing, iteration, aliasing, mutability and tuple immutability.
+### 3. Parameters and arguments
+```python
+def greet(name, greeting="Hello"):
+    return f"{greeting}, {name}!"
 
-### Guided practical
-Implement list transformations without changing the original input; compare shallow aliasing examples.
+print(greet("Ama"))
+print(greet(name="Kojo", greeting="Good morning"))
+```
+The first call uses the default greeting. The second supplies keyword arguments. Positional arguments are matched by position; keyword arguments by parameter name. Avoid mutable default values such as `items=[]` because the same default object is reused across calls. Prefer `None` and create a new object inside the function.
 
-### Independent exercise and evidence
-Predict outputs for aliasing and slicing examples.
+### 4. Worked example: calculator decomposition
+```python
+def add(a, b):
+    return a + b
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+def subtract(a, b):
+    return a - b
 
-## Day 10: Dictionaries, sets and data aggregation
+def calculate(a, operator, b):
+    operations = {"+": add, "-": subtract}
+    if operator not in operations:
+        raise ValueError("unsupported operator")
+    return operations[operator](a, b)
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+print(calculate(10, "+", 4))  # 14
+```
+The small functions isolate arithmetic operations. The dispatcher validates the operator and delegates. The design separates the interface from the operation details and makes each function independently testable.
 
-### Lesson notes
-Explain hash-based lookup conceptually, key uniqueness, set membership and aggregation patterns.
+### 5. Contracts and validation
+A function contract describes:
+- preconditions: what must be true before the call;
+- postconditions: what the function guarantees on successful return;
+- invariants: properties maintained by the function or object;
+- side effects: state changes or external interactions.
 
-### Guided practical
-Count word frequencies from text; group records by category and remove duplicates with sets.
+For `rectangle_area`, a possible contract is that both dimensions are non-negative numbers and the result is their product. Decide whether invalid input should raise an exception or be represented another way; document the choice and apply it consistently.
 
-### Independent exercise and evidence
-Submit frequency map, tests and complexity discussion.
+### 6. Guided lab
+1. Refactor a single long calculator into input parsing, operation selection and arithmetic functions.
+2. Ensure arithmetic functions return values and do not print.
+3. Add docstrings describing parameters, return values and exceptions.
+4. Add keyword-argument calls and a default parameter.
+5. Add a function that uses a mutable collection safely without a shared mutable default.
+6. Use pytest to test each function independently and test the dispatcher separately.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+### 7. Independent practice
+Build a small grade-report module with functions to validate a mark, classify a grade, calculate a class average and format a report. Keep formatting separate from calculation. Test empty input, a single value, boundary marks, invalid types and values outside the accepted range. Explain each function's contract.
+
+### 8. Knowledge check
+1. What does `return` do?  
+   **Answer:** It ends the current function call and provides a value to the caller.
+2. Does `print(x)` return x?  
+   **Answer:** No. `print` writes output and returns None.
+3. Why are mutable default arguments dangerous?  
+   **Answer:** The same default object is reused across calls, so mutations can leak between calls.
+4. What is a precondition?  
+   **Answer:** A requirement that must hold before the function is called.
+5. What makes a function pure?  
+   **Answer:** Its result depends only on its inputs and it has no observable side effects.
+
+### 9. Mastery evidence
+Submit the decomposed calculator, documented contracts, tests for each function, a grade-report module and a short reflection on cohesion, side effects and testability.
+
+### 10. References
+- Python tutorial, *Defining Functions*: https://docs.python.org/3/tutorial/controlflow.html#defining-functions — free official documentation.
+- Python tutorial, *Default Argument Values*: https://docs.python.org/3/tutorial/controlflow.html#default-argument-values — free official documentation.
+- pytest documentation: https://docs.pytest.org/en/stable/ — free official project documentation.
+- Python typing documentation: https://docs.python.org/3/library/typing.html — free official documentation; annotations are not automatic runtime validation.
+
+## Day 9: Lists, tuples, slicing and sequence semantics
+
+**Study time:** 90–120 minutes  
+**Prerequisites:** Variables, loops, functions and object identity from Day 5.  
+**Tools:** Python 3.11+, editor, terminal and pytest.
+
+### Learning outcomes
+1. Use indexing, slicing and iteration safely.
+2. Explain list mutability and tuple immutability.
+3. Predict aliasing behaviour and distinguish shallow from deep copying.
+4. Choose a suitable sequence operation for a task.
+5. Analyse the time and space costs of common list operations.
+
+### 1. Sequence basics
+Lists and tuples are ordered sequences. Lists are mutable; tuples are immutable as containers. Both support indexing and slicing. A sequence index starts at zero; negative indices count from the end. Slicing `sequence[start:stop:step]` includes start and excludes stop.
+
+```python
+values = [10, 20, 30, 40, 50]
+print(values[0])      # 10
+print(values[-1])     # 50
+print(values[1:4])    # [20, 30, 40]
+print(values[::2])   # [10, 30, 50]
+```
+
+### 2. Worked example: aliasing
+```python
+original = [[1, 2], [3, 4]]
+shallow = original[:]
+shallow[0].append(99)
+print(original)  # [[1, 2, 99], [3, 4]]
+```
+The outer list was copied, but the inner lists are still shared references. A shallow copy creates a new outer container and copies references to its elements. Use a deep copy only when the data structure and desired semantics require recursively copying nested objects; deep copying is not always correct or efficient.
+
+### 3. Tuple immutability nuance
+A tuple cannot have its element bindings reassigned, but it can contain a mutable object:
+```python
+record = ("student", ["Python", "Math"])
+record[1].append("Logic")
+print(record)
+```
+The tuple still refers to the same list object, whose contents changed. “Tuple is immutable” does not mean every object reachable through a tuple is immutable.
+
+### 4. Worked example: non-mutating transformation
+```python
+def normalise_names(names):
+    return [name.strip().title() for name in names]
+
+source = [" ama ", "KOJO"]
+result = normalise_names(source)
+print(source)  # [' ama ', 'KOJO']
+print(result)  # ['Ama', 'Kojo']
+```
+The list comprehension creates a new list. The function does not mutate the caller's list. For strings, `strip` and `title` return new string values because strings are immutable.
+
+### 5. Common operation costs
+For a Python list:
+- indexing by position is O(1) on the usual implementation model;
+- appending is amortised O(1);
+- inserting or deleting near the beginning is O(n) because elements shift;
+- membership search is O(n);
+- slicing k elements takes O(k) time and space for a new list.
+
+These are CPython-style implementation expectations for standard lists, not a promise that every Python implementation has identical internal representation.
+
+### 6. Guided lab
+1. Implement a function that returns a reversed copy without changing the input.
+2. Compare `values[::-1]`, `reversed(values)` and `list(reversed(values))`.
+3. Demonstrate aliasing with nested lists and compare shallow and deep copy.
+4. Create a tuple containing a list and demonstrate the nuance above.
+5. Write tests that verify both returned values and whether the original input was mutated.
+
+### 7. Independent practice
+Implement a function that receives a list of transaction records and returns a new list containing only records above a threshold, sorted by amount. The input must remain unchanged. Define behaviour for empty input, equal amounts, missing fields and invalid values. State the time and auxiliary-space complexity.
+
+### 8. Knowledge check
+1. Is the stop index included in a slice?  
+   **Answer:** No. The stop index is excluded.
+2. Does a shallow copy recursively copy nested lists?  
+   **Answer:** No. It copies the outer container and retains references to nested objects.
+3. Can a tuple contain a mutable list?  
+   **Answer:** Yes. The tuple's element reference cannot be reassigned, but the referenced list can be mutated.
+4. Why is inserting at the front of a list O(n)?  
+   **Answer:** Existing elements must be shifted to make room.
+5. What should a non-mutating function test?  
+   **Answer:** Both the returned value and the fact that the original input remains unchanged.
+
+### 9. Mastery evidence
+Submit sequence-operation examples, aliasing diagrams, tests for mutation behaviour, the transaction filter and complexity analysis. Include a short explanation of shallow versus deep copy and tuple semantics.
+
+### 10. References
+- Python tutorial, *Data Structures*: https://docs.python.org/3/tutorial/datastructures.html — free official documentation.
+- Python sequence types: https://docs.python.org/3/library/stdtypes.html#sequence-types-list-tuple-range — free official reference.
+- Python `copy` module: https://docs.python.org/3/library/copy.html — free official documentation.
+
+## Day 10: Dictionaries, sets, hashing and data aggregation
+
+**Study time:** 90–120 minutes  
+**Prerequisites:** Lists, tuples, loops, functions and equality/identity.  
+**Tools:** Python 3.11+, editor, terminal and pytest.
+
+### Learning outcomes
+1. Use dictionaries for key-value lookup and sets for uniqueness and membership.
+2. Explain hashing, equality and the hashability requirement.
+3. Implement frequency counting and grouping.
+4. Explain average-case versus worst-case lookup assumptions.
+5. Test aggregation logic with empty input, duplicates and missing data.
+
+### 1. Dictionaries and sets
+A dictionary maps hashable keys to values. A set stores distinct hashable elements. Both are implemented using hash-table techniques in CPython. Hashing helps locate a candidate storage position; equality checks distinguish keys that share a hash. A hash value is not a unique identifier, and collisions are possible.
+
+Dictionary keys must be hashable: their hash and equality behaviour must remain stable while they are used as keys. Immutable built-in values such as strings and many tuples are commonly hashable; lists and dictionaries are not.
+
+### 2. Worked example: frequency counting
+```python
+def word_counts(words):
+    counts = {}
+    for word in words:
+        normalised = word.casefold()
+        counts[normalised] = counts.get(normalised, 0) + 1
+    return counts
+
+print(word_counts(["Nova", "AI", "nova"]))
+# {'nova': 2, 'ai': 1}
+```
+The dictionary stores one count per distinct normalised word. Each input word performs an expected average O(1) lookup/update under normal hash-table assumptions, so the overall expected time is O(n) for n words. Worst-case behaviour can be worse; do not turn average-case assumptions into guarantees.
+
+### 3. Worked example: grouping records
+```python
+def group_by_department(records):
+    groups = {}
+    for record in records:
+        department = record["department"]
+        groups.setdefault(department, []).append(record)
+    return groups
+```
+The dictionary maps each department to a list of records. `setdefault` creates a list when the key is first encountered and returns the existing list on later encounters. The function groups references to the original records; it does not deep-copy them. Document that behaviour if callers may mutate records.
+
+### 4. Set operations
+```python
+required = {"Python", "Math", "Logic"}
+completed = {"Python", "Logic"}
+print(required - completed)  # {'Math'}
+print(required & completed)  # {'Python', 'Logic'}
+```
+Difference identifies missing items; intersection identifies shared items; union combines distinct items. Set iteration order is not a sorting guarantee. Sort explicitly when deterministic presentation order is required.
+
+### 5. Guided lab
+1. Implement word-frequency counting using `dict.get`.
+2. Reimplement with `collections.Counter` and compare readability and output.
+3. Group student records by programme.
+4. Use sets to find missing prerequisites and duplicate identifiers.
+5. Test keys that are equal but not identical, and explain why equality and hashing must agree.
+6. Verify that your output is deterministic where required; sort keys for reports rather than relying on incidental set order.
+
+### 6. Independent practice
+Build a small course-enrolment aggregation report. Given records with student ID, programme and completed modules, produce:
+- enrolment count by programme;
+- unique student IDs;
+- most frequently completed modules;
+- missing prerequisite sets for each student.
+
+Validate missing fields and duplicate records explicitly. State which operations use hash-based average-case assumptions and where sorting adds O(n log n) cost.
+
+### 7. Knowledge check
+1. What is a hash collision?  
+   **Answer:** Two unequal keys produce the same hash value; equality is then used to distinguish them.
+2. Why must dictionary keys be hashable?  
+   **Answer:** Their hash and equality behaviour must remain stable while stored in the hash table.
+3. Does a set guarantee sorted iteration?  
+   **Answer:** No. Sort explicitly if order matters.
+4. What is the expected average lookup cost for a well-behaved dictionary?  
+   **Answer:** O(1) under typical hash distribution assumptions, not a universal worst-case guarantee.
+5. Why must equal objects have compatible hashes?  
+   **Answer:** Hash-based containers rely on equal keys being placed and found consistently.
+
+### 8. Mastery evidence
+Submit the aggregation program, unit tests, examples of set operations, a brief hash-collision explanation, complexity assumptions and a deterministic report output.
+
+### 9. References
+- Python tutorial, *Dictionaries*: https://docs.python.org/3/tutorial/datastructures.html#dictionaries — free official documentation.
+- Python set types: https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset — free official reference.
+- Python `collections.Counter` and `defaultdict`: https://docs.python.org/3/library/collections.html — free official documentation.
+- Python data model, `__hash__` and `__eq__`: https://docs.python.org/3/reference/datamodel.html#object.__hash__ — free official language reference.
 
 ## Day 11: Iteration protocol: iter and next
 
