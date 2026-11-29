@@ -96,7 +96,9 @@ function ResearchSearch(){const [term,setTerm]=useState('');const [source,setSou
 function CourseAuthoring({courses}){
  const api=(import.meta.env.VITE_NOVA_API_URL||'http://localhost:4000').replace(/\/$/,'');
  const [courseId,setCourseId]=useState('');
+ const [remoteCourses,setRemoteCourses]=useState([]);
  const [kind,setKind]=useState('lesson');
+ useEffect(()=>{fetch(api+'/api/courses').then(async r=>{if(!r.ok)throw Error('Could not load programmes');const j=await r.json();setRemoteCourses(j.courses||[]);}).catch(e=>setNotice(e.message));},[]);
  const [title,setTitle]=useState('');
  const [description,setDescription]=useState('');
  const [body,setBody]=useState('');
@@ -127,7 +129,7 @@ function CourseAuthoring({courses}){
   finally{setBusy(false);}
  };
  return <div className="authoring-form">
-  <label>Programme<select value={courseId} onChange={e=>setCourseId(e.target.value)}><option value="">Choose a programme…</option>{courses.map(c=><option key={c.id} value={c.id}>{c.year} — {c.title}</option>)}</select></label>
+  <label>Programme<select value={courseId} onChange={e=>setCourseId(e.target.value)}><option value="">Choose a programme…</option>{remoteCourses.map(c=><option key={c.id} value={c.id}>Year {c.year} — {c.title}</option>)}</select></label>
   <label>Content type<select value={kind} onChange={e=>setKind(e.target.value)}><option value="lesson">Lesson</option><option value="quiz">Multiple-choice quiz</option><option value="assignment">Assignment</option></select></label>
   <label>Title<input value={title} onChange={e=>setTitle(e.target.value)} placeholder="Content title"/></label>
   {kind==='lesson'&&<><label>Lesson summary<textarea value={description} onChange={e=>setDescription(e.target.value)} placeholder="Learning objectives and short summary"/></label><label>Lesson body<textarea value={body} onChange={e=>setBody(e.target.value)} placeholder="Write lesson notes, examples and activities…"/></label></>}
