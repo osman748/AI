@@ -13,7 +13,7 @@ function makeWorker() {
           pyodidePromise = loadPyodide();
         }
         const pyodide = await pyodidePromise;
-        await pyodide.runPythonAsync("import sys, io\\n_nova_out = io.StringIO()\\nsys.stdout = _nova_out\\nsys.stderr = _nova_out");
+        await pyodide.runPythonAsync("import sys, io\n_nova_out = io.StringIO()\nsys.stdout = _nova_out\nsys.stderr = _nova_out");
         await pyodide.runPythonAsync(data.code);
         const output = await pyodide.runPythonAsync("_nova_out.getvalue()");
         self.postMessage({ ok: true, output });
