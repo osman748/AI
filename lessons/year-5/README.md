@@ -456,21 +456,157 @@ Submit a validation policy, threat model, tests for signature/issuer/audience/ex
 - OWASP JSON Web Token Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html — free security guidance.
 - OWASP Session Management Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html — free security guidance.
 
-## Day 7: Relational transactions and rollback
+## Day 7: Relational transactions, ACID and failure handling
 
-**Lesson:** ACID, transaction boundaries, isolation and failure handling.
+**Study time:** 100–130 minutes  
+**Prerequisites:** SQL, relational modelling, REST services, transactions and concurrency basics.  
+**Tools:** PostgreSQL, SQL client, Java/Spring or Python/FastAPI application and test framework.
 
-**Practical and evidence:** Implement a transfer operation with rollback tests.
+### Learning outcomes
+1. Explain atomicity, consistency, isolation and durability.
+2. Define transaction boundaries around business invariants.
+3. Compare common isolation levels and identify anomalies.
+4. Implement a multi-step transfer with rollback on failure.
+5. Test concurrent updates and avoid lost updates or double spending.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 1. Transaction and ACID
+A transaction groups database operations into one logical unit. ACID describes:
+- Atomicity: all operations in the transaction succeed or the transaction is rolled back.
+- Consistency: committed transactions preserve declared constraints and application invariants.
+- Isolation: concurrent transactions interact according to the database's isolation model.
+- Durability: committed changes survive failures according to the database's guarantees and configuration.
 
-## Day 8: Redis caching
+ACID does not mean the database automatically knows every business rule. Constraints, application logic and transaction design must express the invariants.
 
-**Lesson:** Cache-aside, TTL, invalidation, stampede prevention and consistency trade-offs.
+### 2. Worked example: account transfer
+A transfer of amount x from account A to account B must preserve total balance and prevent A from becoming negative. A transaction should:
+1. validate that amount is positive;
+2. lock or safely update the source account;
+3. verify sufficient funds;
+4. debit A;
+5. credit B;
+6. record a transfer ledger entry;
+7. commit.
 
-**Practical and evidence:** Add a cache layer and measure hit/miss behavior locally.
+If any step fails, all database changes must roll back. A check performed outside the transaction can become stale before the update; enforce the invariant atomically using row locks, conditional updates or an appropriate isolation strategy.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 3. Isolation anomalies
+Common anomalies include:
+- dirty read: reading uncommitted data;
+- non-repeatable read: the same row read twice returns different committed values;
+- phantom read: repeating a predicate query returns a different set of rows;
+- lost update: one concurrent write overwrites another;
+- write skew: concurrent transactions each preserve a local observation but jointly violate a cross-row invariant.
+
+Database implementations differ in the exact guarantees provided by each isolation level. Consult the database's documentation rather than assuming every vendor implements identical behaviour.
+
+### 4. Guided PostgreSQL lab
+1. Create two account rows with known balances.
+2. Implement a transfer in a single database transaction.
+3. Force a failure after the debit and verify rollback.
+4. Run two concurrent withdrawals against the same balance.
+5. Demonstrate a lost-update risk with a read-modify-write sequence.
+6. Correct it using a row lock or atomic conditional update.
+7. Record isolation level and SQL statements for each test.
+
+### 5. Idempotency and retries
+A network timeout can occur after a transaction commits but before the client receives the response. The client may retry. Use an idempotency key or unique business operation identifier to prevent a repeated request from applying the transfer twice. Persist the idempotency record in the same transaction as the business effect.
+
+### 6. Independent practice
+Implement a course-enrolment purchase or credit-transfer workflow. Define the invariants, schema constraints, transaction boundary, retry policy and concurrent-request behaviour. Add tests for insufficient funds, duplicate idempotency key, database failure and two simultaneous requests. Do not treat an application-level check alone as a concurrency guarantee.
+
+### 7. Knowledge check
+1. What does atomicity guarantee?  
+   **Answer:** The transaction's operations commit together or roll back together.
+2. Why is checking a balance outside the transaction unsafe?  
+   **Answer:** Another transaction can change the balance between the check and the update.
+3. What is a lost update?  
+   **Answer:** One concurrent write overwrites another update that should have been preserved.
+4. Why are idempotency keys useful?  
+   **Answer:** They let a retry return the original operation result rather than repeat its side effect.
+5. Does ACID automatically enforce every business invariant?  
+   **Answer:** No. The application and database schema must express the invariant through constraints and transaction logic.
+
+### 8. Mastery evidence
+Submit schema, transfer implementation, transaction diagram, rollback tests, concurrent update tests, idempotency design and a written explanation of isolation guarantees.
+
+### 9. References
+- PostgreSQL documentation, transactions: https://www.postgresql.org/docs/current/tutorial-transactions.html — free official documentation.
+- PostgreSQL documentation, transaction isolation: https://www.postgresql.org/docs/current/transaction-iso.html — free official documentation.
+- PostgreSQL explicit locking: https://www.postgresql.org/docs/current/explicit-locking.html — free official documentation.
+- Martin Kleppmann, Designing Data-Intensive Applications — standard textbook; typically paid, library access may be available.
+
+## Day 8: Redis caching, invalidation and consistency
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** HTTP APIs, databases, key-value data structures, latency and distributed-systems basics.  
+**Tools:** Redis or Valkey local instance, application client library, load-test tool and metrics.
+
+### Learning outcomes
+1. Explain cache-aside and read-through caching patterns.
+2. Design cache keys, TTLs and invalidation policies.
+3. Identify stale-data and cache-stampede risks.
+4. Implement cache failure behaviour that does not corrupt source-of-truth data.
+5. Measure hit rate, latency and resource cost.
+
+### 1. Cache purpose and trade-offs
+A cache stores a derived or copied value to reduce repeated work or latency. It introduces a second copy of data and therefore a consistency problem. The database remains the source of truth unless the system explicitly adopts a different data model.
+
+A cache can improve performance, but it can also serve stale values, amplify outages, consume memory and create operational complexity. Cache only after identifying a measured bottleneck or a clear repeated-read workload.
+
+### 2. Cache-aside pattern
+A typical read:
+1. construct a deterministic cache key;
+2. look up the value;
+3. on hit, return it;
+4. on miss, query the database;
+5. populate the cache with a bounded TTL;
+6. return the database result.
+
+A typical update changes the database first, then invalidates or refreshes the cache. Updating the cache before the database commits can expose data that never became durable.
+
+### 3. Worked example: course detail
+Use a key such as course:{courseId}:v1. On a cache miss, fetch the published course from PostgreSQL and store a serialised response with a TTL. When an instructor changes the course, invalidate the key after a successful database commit. Include a version or namespace in keys when response schema changes.
+
+Avoid putting personal or permission-sensitive data in a shared cache key without including the relevant user/tenant/security context. A cache hit must not bypass authorization.
+
+### 4. Cache stampede and failure
+If a popular key expires, many concurrent requests may all query the database. Mitigations include request coalescing, short jittered TTLs, stale-while-revalidate patterns, locks with bounded waits or background refresh. Each has trade-offs.
+
+If Redis is unavailable, the application should normally fall back to the source of truth with sensible timeouts and load shedding. Do not allow a cache outage to create unbounded database traffic.
+
+### 5. Guided lab
+1. Run Redis locally and connect from the application.
+2. Add cache-aside to a course-detail endpoint.
+3. Measure cold-cache and warm-cache latency.
+4. Update a course and verify invalidation.
+5. Simulate Redis unavailability and verify fallback.
+6. Generate concurrent requests for one expired key and observe database load.
+7. Add a mitigation and compare results.
+
+### 6. Independent practice
+Cache a paginated course catalogue with filtering. Define key normalisation, TTL, invalidation on create/update/delete, maximum cache size and authorization behaviour. Test stale data, cache outage, malformed cache payload and a cache stampede. Record hit/miss metrics and explain why cache hit rate alone is not a complete performance measure.
+
+### 7. Knowledge check
+1. What is the source of truth in cache-aside?  
+   **Answer:** Usually the primary database; the cache is a derived copy.
+2. Why invalidate after database commit?  
+   **Answer:** To avoid caching a value for a transaction that may still fail or roll back.
+3. What is a cache stampede?  
+   **Answer:** Many concurrent misses cause a burst of duplicate work against the source of truth.
+4. Can a cache hit bypass authorization?  
+   **Answer:** No. Authorization must still be enforced for the requesting principal.
+5. What should happen if the cache is unavailable?  
+   **Answer:** Use a deliberate fallback, timeouts and load protection; do not allow unbounded downstream pressure.
+
+### 8. Mastery evidence
+Submit cache key design, code, invalidation tests, outage test, load-test results, latency/hit-rate metrics and a written consistency trade-off analysis.
+
+### 9. References
+- Redis documentation: https://redis.io/docs/latest/ — free official documentation.
+- Redis cache-aside pattern: https://redis.io/docs/latest/develop/use/patterns/ — free official guidance.
+- Valkey documentation: https://valkey.io/ — open-source Redis-compatible project documentation; verify compatibility and licence.
+- AWS caching best practices: https://aws.amazon.com/caching/best-practices/ — free vendor guidance; treat as design advice, not a neutral standard.
 
 ## Day 9: gRPC and service contracts
 
