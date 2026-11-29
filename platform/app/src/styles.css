@@ -24,3 +24,8 @@
 .lesson-markdown .lesson-code code { background: transparent; color: inherit; padding: 0; white-space: pre; }
 .lesson-markdown strong { color: var(--ink, #17243a); }
 @media (max-width: 640px) { .lesson-markdown { font-size: .96rem; } .lesson-markdown .lesson-code { font-size: .82rem; padding: .8rem; } }
+
+.lesson-table-wrap { max-width: 100%; overflow-x: auto; margin: 1rem 0 1.25rem; }
+.lesson-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.lesson-table th, .lesson-table td { border: 1px solid var(--line, #dfe5ed); padding: .65rem .75rem; text-align: left; vertical-align: top; }
+.lesson-table th { background: #f3f6fa; font-weight: 700; }
