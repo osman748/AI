@@ -6,7 +6,7 @@ services:
     region: frankfurt
     rootDir: platform/api
     buildCommand: npm install --include=dev && npx prisma generate && npm run build
-    startCommand: npx prisma migrate deploy && npm run db:seed && node dist/src/server.js
+    startCommand: npx prisma migrate deploy && npm run db:seed && npm run db:import-curricula && node dist/src/server.js
     healthCheckPath: /api/health/ready
     envVars:
       - key: NODE_ENV
