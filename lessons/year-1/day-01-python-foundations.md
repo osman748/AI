@@ -1,0 +1,314 @@
+# Day 1 — Python environment, expressions and the REPL
+
+**Estimated study time:** 75–90 minutes  
+**Prerequisites:** None beyond being able to use a keyboard, open a browser and follow file/folder instructions.  
+**Tools:** Python 3.11 or later, or an online Python interpreter. You can complete the reading without installing anything.
+
+## What you will be able to do
+
+By the end of this lesson, you should be able to:
+
+1. Explain what a programming language and a Python interpreter do.
+2. Distinguish an expression from a statement.
+3. Predict the result and type of basic Python expressions.
+4. run a Python instruction in the interactive shell (REPL) and run a saved `.py` script.
+5. Write and test a small program that converts temperatures and calculates a rectangle's area.
+6. Explain a syntax error and a runtime error at a beginner level.
+
+## 1. Begin with the problem: giving precise instructions
+
+A computer does not infer what you meant. It follows instructions expressed in a language whose rules it can process. A program is a sequence of instructions that describes a computation.
+
+Suppose you want a computer to convert 25 degrees Celsius to Fahrenheit. The mathematical relationship is:
+
+`F = (C × 9 / 5) + 32`
+
+For C = 25:
+
+- Multiply 25 by 9: 225.
+- Divide 225 by 5: 45.
+- Add 32: 77.
+- Therefore, 25°C is 77°F.
+
+Python lets us express that procedure precisely:
+
+```python
+celsius = 25
+fahrenheit = (celsius * 9 / 5) + 32
+print(fahrenheit)
+```
+
+The computer evaluates the right-hand expression, stores the resulting value under the name `fahrenheit`, and sends the value to the output stream through `print`.
+
+## 2. What Python does when you run a program
+
+Python is both a language and the name commonly used for its interpreter implementation. The language defines syntax and behaviour; the interpreter executes a program.
+
+A simplified execution cycle is:
+
+1. You write source code in a text file, commonly ending in `.py`.
+2. Python reads and parses the source. Invalid syntax is reported before the affected code can run.
+3. The implementation executes the program. CPython, the most widely used implementation, normally compiles source to bytecode and evaluates that bytecode in its virtual machine.
+4. The program may display output, read input, calculate values or interact with files and other systems.
+
+Do not confuse this simplified description with a promise that every Python implementation uses CPython's internal bytecode or memory model. Python language behaviour is the portable contract; CPython internals are implementation details.
+
+## 3. Expressions, values and types
+
+An **expression** is code that Python evaluates to produce a value. Examples include `2 + 3`, `"Nova"`, and `(25 * 9 / 5) + 32`.
+
+A **statement** performs an action in the program. An assignment statement such as `score = 10` binds a name to the value produced by its expression. A `print(...)` call is an expression used as part of a statement-like instruction in everyday beginner descriptions; technically, a call expression evaluates to the return value of the called function.
+
+Try these expressions in order:
+
+```python
+2 + 3
+10 / 4
+10 // 4
+10 % 4
+2 ** 3
+"Nova" + " Se"
+```
+
+Expected results:
+
+| Expression | Result | Explanation |
+|---|---:|---|
+| `2 + 3` | `5` | Addition |
+| `10 / 4` | `2.5` | True division produces a float |
+| `10 // 4` | `2` | Floor division rounds down |
+| `10 % 4` | `2` | Remainder after division |
+| `2 ** 3` | `8` | Exponentiation |
+| `"Nova" + " Se"` | `'Nova Se'` | String concatenation |
+
+A value has a type. The built-in `type()` function lets you inspect it:
+
+```python
+type(7)          # int
+type(7.0)        # float
+type("seven")    # str
+type(True)       # bool
+```
+
+The four types above represent an integer, a floating-point number, a string of text and a Boolean truth value. Python is dynamically typed: a name is not permanently declared as one type, although each value still has a type.
+
+## 4. Run Python in two different ways
+
+### The interactive shell (REPL)
+
+REPL means Read–Eval–Print Loop. Python reads one instruction, evaluates it, displays the result and waits for the next instruction. It is useful for experimentation.
+
+Open a terminal and enter `python` or `python3`. At the `>>>` prompt, type:
+
+```python
+2 + 2
+name = "Nova"
+name.upper()
+```
+
+You should see `4` and then `'NOVA'`. The assignment itself displays no result because assigning a name does not automatically print it.
+
+To leave the shell, enter `exit()` or use your terminal's end-of-input shortcut.
+
+### A saved script
+
+Create a file named `day1.py` and put the following program in it:
+
+```python
+student = "Amina"
+hours_studied = 2
+print("Student:", student)
+print("Study hours:", hours_studied)
+```
+
+Save the file. In the terminal, move to the folder containing it and run `python day1.py` (or `python3 day1.py`). The output should be:
+
+```text
+Student: Amina
+Study hours: 2
+```
+
+The REPL is excellent for short experiments. A saved script is better when you want to keep, test, share and rerun a complete program.
+
+## 5. Worked example: a rectangle calculator
+
+**Problem:** Given a rectangle's width and height, calculate its area and perimeter.
+
+**Step 1 — Identify the inputs.** We need a width and a height.
+
+**Step 2 — Identify the rules.** Area = width × height. Perimeter = 2 × (width + height).
+
+**Step 3 — Translate the rules into expressions.**
+
+```python
+width = 8
+height = 3
+
+area = width * height
+perimeter = 2 * (width + height)
+
+print("Area:", area)
+print("Perimeter:", perimeter)
+```
+
+**Step 4 — Trace the values.**
+
+- `width` is bound to `8`; `height` is bound to `3`.
+- `width * height` evaluates to `24`, so `area` is bound to `24`.
+- `width + height` evaluates to `11`; multiplying by 2 gives `22`.
+- The output is `Area: 24` and `Perimeter: 22`.
+
+**Step 5 — Test a second case.** For width 5 and height 5, area should be 25 and perimeter should be 20. A square is a rectangle, so this is a useful check.
+
+## 6. Guided practical: temperature converter
+
+Create a file named `temperature.py`. Type the program yourself rather than copying it without thought:
+
+```python
+celsius = 25
+fahrenheit = (celsius * 9 / 5) + 32
+print("Celsius:", celsius)
+print("Fahrenheit:", fahrenheit)
+```
+
+Run it. Confirm that the Fahrenheit result is `77.0`.
+
+Now change `celsius` to `0`. The result should be `32.0`. Change it to `100`; the result should be `212.0`.
+
+**Why these tests?** They check the freezing and boiling points of water at standard atmospheric pressure, giving you two recognisable reference cases. They do not prove every possible input is correct, but they are stronger than testing only one arbitrary value.
+
+## 7. Debugging: read the error, do not guess
+
+A **syntax error** means Python cannot parse the code as written. For example, a missing closing parenthesis:
+
+```python
+print("Hello"
+```
+
+A **runtime error** occurs while a syntactically valid program is running. For example:
+
+```python
+result = 10 / 0
+```
+
+This raises `ZeroDivisionError`. The expression is grammatically valid, but division by zero is not defined.
+
+When an error occurs:
+
+1. Read the last line of the traceback first; it usually names the exception.
+2. Read the line number and inspect that exact line.
+3. Check the values and types involved.
+4. Make one change at a time, then run the program again.
+
+## 8. Independent practice
+
+Complete these tasks without looking at the worked examples first.
+
+**Exercise A — Unit conversion:** Write a program that converts 12 kilometres to metres and centimetres. Use named variables and labelled output.
+
+**Exercise B — Circle measurements:** Set `radius = 4`. Calculate circumference using `2 * 3.14159 * radius` and area using `3.14159 * radius ** 2`. Label both outputs. State why the value of pi is an approximation here.
+
+**Exercise C — Predict before running:** Write down the result and type of each expression, then check your predictions in Python:
+
+- `7 / 2`
+- `7 // 2`
+- `7 % 2`
+- `"7" * 2`
+- `bool(0)`
+- `bool("0")`
+
+**Exercise D — Explain:** In your own words, explain why `width = 8` does not automatically display `8` in a saved script, while entering `2 + 2` at the interactive prompt displays `4`.
+
+### Hints
+
+- One kilometre is 1,000 metres; one metre is 100 centimetres.
+- The circle calculations should use the exponentiation operator `**`.
+- An empty string and the string `"0"` are not the same value.
+- The interactive shell displays the representation of an expression result; a script normally needs an explicit `print()` call to display output.
+
+### Worked solutions
+
+Exercise A:
+```python
+kilometres = 12
+metres = kilometres * 1000
+centimetres = metres * 100
+print("Metres:", metres)
+print("Centimetres:", centimetres)
+```
+Expected output: `Metres: 12000`, `Centimetres: 1200000`.
+
+Exercise B:
+```python
+radius = 4
+pi = 3.14159
+circumference = 2 * pi * radius
+area = pi * radius ** 2
+print("Circumference:", circumference)
+print("Area:", area)
+```
+Expected values: circumference `25.13272`, area `50.26544`. The decimal `3.14159` is a finite approximation of the irrational number π.
+
+Exercise C: `3.5` (float), `3` (int), `1` (int), `77` (str), `False` (bool), `True` (bool).
+
+Exercise D: In a script, assignment binds a name but does not request output. The interactive shell automatically displays the result of an expression entered at the prompt; a script uses `print()` when output is required.
+
+## 9. Knowledge check
+
+Choose the best answer for each question. Try to answer before revealing the explanation.
+
+1. Which is an expression?
+   - A. `score = 12`
+   - B. `3 * (4 + 1)`
+   - C. `if score > 10:`
+   - **Correct: B.** Python evaluates it to the integer value 15. A is an assignment statement; C begins a compound statement and is incomplete without a suite.
+
+2. What is the result of `9 / 2` in Python 3?
+   - A. `4`
+   - B. `4.5`
+   - C. `1`
+   - **Correct: B.** The `/` operator performs true division and returns a float.
+
+3. Why does `print(10 / 0)` fail?
+   - A. Syntax error
+   - B. Runtime `ZeroDivisionError`
+   - C. The number 0 is not a Python value
+   - **Correct: B.** The expression parses, but the operation fails during execution.
+
+4. Which statement about Python types is accurate?
+   - A. Every variable must be declared as an integer first.
+   - B. Values have types; names can be rebound to values of different types.
+   - C. `type()` changes a value into a string.
+   - **Correct: B.** Python is dynamically typed, and `type()` reports the type of its argument.
+
+## 10. Lesson summary
+
+- A program is a precise set of instructions.
+- Python evaluates expressions to produce values; values have types.
+- Assignment binds a name to an object/value and does not itself print output.
+- The REPL is suited to experimentation; saved scripts are suited to repeatable programs.
+- Syntax errors prevent parsing; runtime errors occur during execution.
+- A reliable beginner workflow is predict → run → inspect → explain → test again.
+
+## 11. References and further study
+
+The following resources are selected for this lesson's exact topics. Access and licensing are not interchangeable: free-to-read does not automatically mean open-licensed.
+
+1. **Python Software Foundation, The Python Tutorial — Using the Python Interpreter; An Informal Introduction to Python.**  
+   https://docs.python.org/3/tutorial/interpreter.html  
+   https://docs.python.org/3/tutorial/introduction.html  
+   Access: free online official documentation. The Python documentation is licensed under the PSF documentation license; check the current license before republishing excerpts.
+
+2. **Harvard University, CS50P — Introduction to Programming with Python.**  
+   https://cs50.harvard.edu/python/  
+   Access: free course materials and videos; course platform may require an account for some activities. Use the functions, expressions and debugging material as supplementary instruction.
+
+3. **MIT OpenCourseWare, 6.100L Introduction to Computer Science and Programming Using Python.**  
+   https://ocw.mit.edu/courses/6-100l-introduction-to-computer-science-and-programming-using-python-fall-2022/  
+   Access: free-to-read course materials. MIT OCW course materials commonly use CC BY-NC-SA; verify the notice attached to each item before reuse.
+
+4. **Python Software Foundation, Built-in Functions — `print()` and `type()`.**  
+   https://docs.python.org/3/library/functions.html  
+   Access: free official documentation.
+
+**Study method:** Read the relevant Python Tutorial sections, run every example, then complete the independent exercises without copying the solutions. The external courses supplement Nova's instruction; they do not replace the guided lesson and assessment here.

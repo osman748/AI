@@ -9,3 +9,37 @@
 .authoring-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.authoring-form label{display:grid;gap:7px;font-size:11px;color:#60796f}.authoring-form input,.authoring-form textarea,.authoring-form select{width:100%;border:1px solid #e0e9e4;border-radius:7px;padding:11px 12px;background:#fff;color:#34544a;font:12px 'DM Sans';min-width:0}.authoring-form textarea{min-height:86px;resize:vertical}.authoring-form .publish-toggle{display:flex;align-items:center;gap:9px}.authoring-form .publish-toggle input{width:auto}.authoring-form button{justify-self:start}.authoring-form .feedback{grid-column:1/-1}@media(max-width:760px){.authoring-form{grid-template-columns:1fr}}
 
 .lesson-fulltext{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.75 'DM Sans',sans-serif;color:#38584d;background:#fbfdfb;border:1px solid #e5eee8;border-radius:10px;padding:18px;margin:18px 0;max-width:100%;overflow-x:auto}.lesson-content{min-width:0}.lesson-fulltext code{font-family:ui-monospace,SFMono-Regular,monospace}
+
+
+/* Structured lesson rendering: readable hierarchy, code and practice material */
+.lesson-markdown { color: var(--ink, #243044); line-height: 1.78; font-size: 1rem; overflow-wrap: anywhere; }
+.lesson-markdown h2, .lesson-markdown h3, .lesson-markdown h4 { margin: 1.7rem 0 .65rem; line-height: 1.3; color: var(--ink, #17243a); }
+.lesson-markdown h2 { font-size: 1.35rem; padding-bottom: .45rem; border-bottom: 1px solid var(--line, #e5e9ef); }
+.lesson-markdown h3 { font-size: 1.12rem; }
+.lesson-markdown p { margin: .7rem 0; }
+.lesson-markdown ul, .lesson-markdown ol { margin: .65rem 0 1rem; padding-left: 1.5rem; }
+.lesson-markdown li { margin: .35rem 0; padding-left: .2rem; }
+.lesson-markdown code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #f0f3f8; border-radius: 4px; padding: .12rem .32rem; font-size: .92em; }
+.lesson-markdown .lesson-code { margin: .9rem 0 1.2rem; padding: 1rem 1.1rem; overflow-x: auto; border-radius: 10px; background: #111827; color: #e5edf8; line-height: 1.65; font-size: .9rem; }
+.lesson-markdown .lesson-code code { background: transparent; color: inherit; padding: 0; white-space: pre; }
+.lesson-markdown strong { color: var(--ink, #17243a); }
+@media (max-width: 640px) { .lesson-markdown { font-size: .96rem; } .lesson-markdown .lesson-code { font-size: .82rem; padding: .8rem; } }
+
+.lesson-table-wrap { max-width: 100%; overflow-x: auto; margin: 1rem 0 1.25rem; }
+.lesson-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.lesson-table th, .lesson-table td { border: 1px solid var(--line, #dfe5ed); padding: .65rem .75rem; text-align: left; vertical-align: top; }
+.lesson-table th { background: #f3f6fa; font-weight: 700; }
+
+/* Interactive, browser-isolated Python practice lab */
+.python-lab{margin:24px 0;padding:20px;border:1px solid var(--border,#d8dee8);border-radius:16px;background:var(--panel,#fff)}
+.python-lab-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.python-lab-heading h3{margin:6px 0 10px}
+.lab-runtime{font-size:.78rem;padding:6px 9px;border-radius:999px;background:#e8f3ed;color:#17643c}
+.lab-editor-label{display:block;font-weight:650;margin:14px 0 7px}
+.python-lab textarea{display:block;width:100%;min-height:180px;resize:vertical;padding:14px;border-radius:10px;border:1px solid #38465a;background:#111827;color:#e5eefb;font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4}
+.lab-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.lab-output{margin-top:14px;padding:12px;border:1px solid var(--border,#d8dee8);border-radius:10px;background:var(--surface,#f7f9fc)}
+.lab-output pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;font:13px/1.5 ui-monospace,monospace}
+.lab-status{font-size:.9rem;margin:10px 0}
+.python-lab details{margin-top:12px}
+@media(max-width:640px){.python-lab{padding:14px}.python-lab textarea{font-size:13px}}
