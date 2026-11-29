@@ -585,180 +585,365 @@ Axum and Hyper documentation; Tokio async I/O and cancellation guides; HTTP Sema
 ### Module 3 — Day 1: Goroutines, channels and select
 
 **Learning outcomes**
-- Explain the central ideas in goroutines, channels and select and relate them to go runtime and profiling.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+- Explain goroutines, the Go M:N scheduler, channels and select.
+- Distinguish concurrent progress from parallel execution.
+- Identify channel ownership, closure and deadlock risks in a small pipeline.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Goroutines, channels and select. Connect the result to the module's wider engineering objective: Explain goroutines, the M:N scheduler, channels and select using small runnable examples.
+**Lesson: communicating concurrent work**
+
+A goroutine is a lightweight execution unit managed by the Go runtime. The runtime schedules goroutines onto operating-system threads; the relationship is many-to-many and can change while a program runs. Concurrency is the structure of independently progressing tasks; parallelism is simultaneous execution on multiple cores. A program may be concurrent without running in parallel.
+
+A channel transfers values between goroutines and can coordinate progress. An unbuffered channel synchronizes sender and receiver; a buffered channel can hold a limited number of values before senders block. Closing a channel signals that no more values will be sent; the sender, not the receiver, should normally close it. A receive from a closed channel yields the zero value immediately, with the comma-ok result indicating closure. The select statement waits on multiple channel operations and chooses one that can proceed.
+
+**Worked example**
+~~~go
+package main
+
+import (
+    "fmt"
+    "time"
+)
+
+func worker(id int, jobs <-chan int, results chan<- int) {
+    for job := range jobs {
+        time.Sleep(10 * time.Millisecond) // stand-in for work
+        results <- job * job
+        fmt.Println("worker", id, "completed", job)
+    }
+}
+
+func main() {
+    jobs := make(chan int)
+    results := make(chan int)
+    go worker(1, jobs, results)
+
+    go func() {
+        for n := 1; n <= 3; n++ { jobs <- n }
+        close(jobs)
+    }()
+
+    for i := 0; i < 3; i++ {
+        fmt.Println("result", <-results)
+    }
+}
+~~~
+The jobs channel communicates work and its closure ends the worker's range loop. The results channel has one receiver. The example uses one worker to keep the flow visible; adding workers changes completion order, so results should carry identifiers if they must be matched to input jobs.
 
 **Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+1. Run the program and draw the sender, worker and receiver as separate timelines.
+2. Add a second worker and observe that completion order is not guaranteed.
+3. Convert results to a buffered channel and explain exactly when the sender can proceed without a receiver.
+4. Add a select with a time.After case and explain the timeout path.
+5. Create an intentional deadlock in a separate small program; inspect Go's deadlock diagnostic and identify the blocked send/receive pair.
 
 **Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Build a two-stage pipeline that reads integers, transforms them and aggregates a checksum. Use directional channel types in function signatures, close channels from their sending goroutines, and ensure every goroutine can terminate when the input ends. Add tests for empty input and a single value.
 
 **Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+1. What is the difference between concurrency and parallelism?
+2. What happens when an unbuffered send has no waiting receiver?
+3. Who should close a channel, and why?
+4. What problem does select solve?
 
 **Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Submit source, tests, a channel-flow diagram, and a written explanation of the program's termination conditions. Include go version and exact commands. Explain how you would prevent a blocked goroutine if a downstream stage exits early.
 
 **Suggested open resources**
-A Tour of Go; Go memory model; Go diagnostics and pprof documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+A Tour of Go: goroutines and channels; Go specification sections on channel types and select; Go memory model. Record the Go toolchain version.
 
 ---
 
 ### Module 3 — Day 2: Worker pools and cancellation
 
 **Learning outcomes**
-- Explain the central ideas in worker pools and cancellation and relate them to go runtime and profiling.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+- Build a bounded worker pool with a fixed number of workers and a finite job queue.
+- Use context cancellation and deadlines to stop work cooperatively.
+- Prevent goroutine leaks and distinguish graceful shutdown from abrupt termination.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Worker pools and cancellation. Connect the result to the module's wider engineering objective: Build a bounded worker pool with context cancellation; prevent goroutine leaks and unbounded queues.
+**Lesson: bound concurrency and define shutdown**
+
+A worker pool separates job production from job execution. A fixed worker count bounds simultaneous work; a bounded jobs channel also limits queued work. Without these limits, a burst can create too many goroutines, consume memory and overwhelm downstream services. A context carries cancellation, deadlines and request-scoped values across API boundaries. Workers should check ctx.Done() at blocking points and return when cancellation is signalled.
+
+Cancellation is cooperative: cancelling a context does not forcibly terminate a goroutine. Every operation that may block must have a way to observe cancellation, and every goroutine started by a component should have a defined owner and shutdown path. A WaitGroup can wait for workers to finish, but it does not cancel them by itself.
+
+**Worked example**
+~~~go
+package main
+
+import (
+    "context"
+    "fmt"
+    "sync"
+    "time"
+)
+
+func worker(ctx context.Context, id int, jobs <-chan int, wg *sync.WaitGroup) {
+    defer wg.Done()
+    for {
+        select {
+        case <-ctx.Done():
+            return
+        case job, ok := <-jobs:
+            if !ok { return }
+            select {
+            case <-ctx.Done():
+                return
+            case <-time.After(15 * time.Millisecond):
+                fmt.Println("worker", id, "processed", job)
+            }
+        }
+    }
+}
+
+func main() {
+    ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+    defer cancel()
+
+    jobs := make(chan int, 4)
+    var wg sync.WaitGroup
+    for id := 1; id <= 2; id++ {
+        wg.Add(1)
+        go worker(ctx, id, jobs, &wg)
+    }
+    for job := 1; job <= 4; job++ { jobs <- job }
+    close(jobs)
+    wg.Wait()
+}
+~~~
+The example has two workers, a queue of four and a deadline. Production code should also handle a producer blocked while sending, report jobs that were not completed, and decide whether accepted work is drained or abandoned during shutdown.
 
 **Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+1. Change worker count and queue capacity independently; predict where backpressure occurs.
+2. Cancel the context before all jobs finish and verify workers exit.
+3. Add a producer that selects between sending a job and ctx.Done().
+4. Use a WaitGroup to prove all owned goroutines have returned before main exits.
+5. Run go test -race and explain what it can detect and what it cannot prove.
 
 **Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Implement a worker pool with configurable worker count, queue capacity and per-job deadline. Return a result for every accepted job, including cancellation and processing errors. Add tests for queue saturation, cancellation before start, cancellation during work and normal drain.
 
 **Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+1. Does context cancellation forcibly kill a goroutine?
+2. Why should queue capacity be finite?
+3. What is the role of WaitGroup?
+4. What can leak if a producer ignores ctx.Done()?
 
 **Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Submit code, race-detector output, tests and a lifecycle diagram showing who starts, owns, cancels and joins each goroutine. State the shutdown contract and the fate of queued jobs.
 
 **Suggested open resources**
-A Tour of Go; Go memory model; Go diagnostics and pprof documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+Go blog: Go Concurrency Patterns: Context; package context and sync documentation; Go blog: Pipelines and cancellation.
 
 ---
 
 ### Module 3 — Day 3: Interfaces and escape analysis
 
 **Learning outcomes**
-- Explain the central ideas in interfaces and escape analysis and relate them to go runtime and profiling.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+- Use small structural interfaces to decouple callers from concrete implementations.
+- Explain interface values as dynamic type/value pairs at a conceptual level.
+- Inspect compiler escape-analysis output and relate allocation decisions to lifetime and performance.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Interfaces and escape analysis. Connect the result to the module's wider engineering objective: Use structural interfaces and inspect escape-analysis output; relate allocation decisions to performance.
+**Lesson: abstraction without guessing about allocation**
+
+Go interfaces are satisfied implicitly: a type implements an interface by providing its methods. This supports decoupling because a function can depend on the behaviour it needs rather than a concrete package type. Small interfaces are easier to fake in tests and less likely to impose unnecessary methods. An interface value conceptually carries a dynamic type and a dynamic value; a nil interface differs from an interface containing a typed nil pointer, an important source of bugs.
+
+Escape analysis is a compiler analysis that determines whether values can remain on a function's stack or must live on the heap so they remain valid after the function returns or are shared in ways that require longer lifetime. Do not assume that taking an address always forces a heap allocation or that stack allocation is always faster. Inspect the compiler's decisions and benchmark representative workloads.
+
+**Worked example**
+~~~go
+package main
+
+import (
+    "fmt"
+    "io"
+    "os"
+)
+
+type Greeting interface {
+    WriteGreeting(io.Writer) error
+}
+
+type Learner struct { Name string }
+
+func (l Learner) WriteGreeting(w io.Writer) error {
+    _, err := fmt.Fprintf(w, "Welcome, %s\n", l.Name)
+    return err
+}
+
+func printGreeting(g Greeting) error {
+    return g.WriteGreeting(os.Stdout)
+}
+
+func main() {
+    learner := Learner{Name: "Nova"}
+    if err := printGreeting(learner); err != nil {
+        panic(err)
+    }
+}
+~~~
+The function depends on the Greeting behaviour rather than a specific Learner implementation. In tests, a second type can implement Greeting and write to a bytes.Buffer. The interface does not automatically make the implementation allocate on the heap; the compiler's escape analysis decides based on how values are used.
 
 **Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+1. Add a second Greeting implementation and test both using bytes.Buffer.
+2. Compare a nil Greeting with a Greeting holding a typed nil pointer; write a safe test demonstrating the difference.
+3. Run go build -gcflags=-m=2 ./... and identify escape-analysis messages for a small function.
+4. Change whether a pointer is returned, stored globally or passed to an interface; compare compiler output rather than assuming.
+5. Write a benchmark with testing.B and run it with -benchmem. Do not infer a general rule from one microbenchmark.
 
 **Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Create a storage interface with Put and Get methods and implement an in-memory adapter for tests. Design a service that depends only on that interface. Add tests for missing keys and write/read behaviour, then inspect whether any test allocations matter to the actual application.
 
 **Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+1. How does a type satisfy a Go interface?
+2. Why can a typed nil inside an interface differ from a nil interface?
+3. What does escape analysis determine?
+4. Why is compiler output not a substitute for representative benchmarking?
 
 **Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Submit implementation, tests with a fake adapter, selected compiler escape-analysis output, and a benchmark report with Go version, machine details and command. Explain at least one allocation you expected and whether the compiler confirmed it.
 
 **Suggested open resources**
-A Tour of Go; Go memory model; Go diagnostics and pprof documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+Go FAQ on interfaces and nil; Go compiler documentation for gcflags; Go blog articles on interfaces and profiling; package testing documentation.
 
 ---
 
 ### Module 3 — Day 4: pprof CPU, heap and blocking profiles
 
 **Learning outcomes**
-- Explain the central ideas in pprof cpu, heap and blocking profiles and relate them to go runtime and profiling.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+- Capture CPU, heap and blocking profiles from a reproducible Go program.
+- Read top functions and call graphs in pprof and distinguish cumulative from flat cost.
+- Form and test a performance hypothesis before changing code.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: pprof CPU, heap and blocking profiles. Connect the result to the module's wider engineering objective: Capture and interpret CPU, heap and block profiles with pprof; distinguish measurement from speculation.
+**Lesson: measure the bottleneck**
+
+A CPU profile samples where a program spends CPU time. A heap profile describes sampled memory allocations or retained objects, depending on the selected profile view. A block profile records time goroutines spend blocked on synchronization primitives when block profiling is enabled. These profiles answer different questions: CPU hot spots, allocation/retention pressure and synchronization waits. A profile is evidence about one workload and environment, not a universal ranking of code quality.
+
+The net/http/pprof package exposes profiling endpoints when deliberately registered. Those endpoints can reveal sensitive operational information; never expose them publicly without strong access controls. For local experiments, run the profile endpoint on loopback only. Capture a baseline, state the workload, change one thing, then repeat under the same conditions.
+
+**Worked example**
+~~~go
+package main
+
+import (
+    "net/http"
+    _ "net/http/pprof"
+    "strings"
+)
+
+func main() {
+    go func() {
+        // Local-only diagnostic endpoint for this exercise.
+        _ = http.ListenAndServe("127.0.0.1:6060", nil)
+    }()
+    for {
+        _ = strings.Repeat("nova-learning-", 10000)
+    }
+}
+~~~
+Run the program locally, then in another terminal use go tool pprof against the loopback CPU profile endpoint for a short capture. This intentionally allocation-heavy loop is a teaching workload, not a production server. Stop it after the capture. For a heap profile, request the heap profile and inspect alloc_space versus inuse_space to distinguish cumulative allocation volume from currently retained memory.
 
 **Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+1. Run the program locally and capture a 10-second CPU profile from 127.0.0.1:6060.
+2. Use pprof top and web (if Graphviz is installed) to identify dominant functions; explain flat and cumulative columns.
+3. Capture a heap profile and compare alloc_space with inuse_space.
+4. Add a mutex contention workload, enable block profiling in a separate exercise, and inspect blocking time.
+5. Modify one cause of excess work, repeat the same capture and compare profiles. Record the exact command and workload.
 
 **Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Profile a small JSON-processing service with a fixed fixture. Produce a baseline report, identify one measurable bottleneck, change one implementation detail and repeat the experiment. Keep correctness tests identical across runs and report variance if repeated measurements differ.
 
 **Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+1. Which question does a CPU profile answer?
+2. How do alloc_space and inuse_space differ?
+3. What does a block profile help reveal?
+4. Why should pprof endpoints not be exposed without access control?
 
 **Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Submit source, workload fixture, commands, baseline and post-change profile summaries, and a one-page explanation of the bottleneck and change. Do not invent speedups; include raw measured values and environment details.
 
 **Suggested open resources**
-A Tour of Go; Go memory model; Go diagnostics and pprof documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+Go diagnostics documentation; runtime/pprof and net/http/pprof package docs; Go blog profiling articles; pprof documentation.
 
 ---
 
 ### Module 3 — Day 5: Concurrent crawler and race analysis
 
 **Learning outcomes**
-- Explain the central ideas in concurrent crawler and race analysis and relate them to go runtime and profiling.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+- Build a concurrent crawler for a controlled set of test pages with explicit rate and concurrency limits.
+- Protect shared state and use the race detector to identify data races.
+- Add cancellation, deduplication and deterministic tests.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Concurrent crawler and race analysis. Connect the result to the module's wider engineering objective: Build a concurrent crawler with rate limits, cancellation, race-detector checks and a reproducible profile report.
+**Lesson: concurrency requires ownership of shared state**
+
+A concurrent crawler can fetch multiple pages at once, but unrestricted concurrency can overload the target and the crawler itself. Define a maximum number of active requests, per-host rate limit, request timeout, maximum pages and maximum response size. Crawl only sites you own or have explicit permission to test; respect robots.txt and the site's published terms.
+
+A data race occurs when goroutines access the same memory concurrently and at least one access is a write without synchronization. A mutex can protect a shared visited set, while a single owner goroutine receiving updates over a channel can serialize mutations. Both are valid designs; choose the simplest one that preserves clear invariants. The race detector is valuable evidence but only covers execution paths exercised by the tests.
+
+**Worked example: synchronized visited set**
+~~~go
+package main
+
+import (
+    "fmt"
+    "sync"
+)
+
+type Visited struct {
+    mu sync.Mutex
+    urls map[string]struct{}
+}
+
+func NewVisited() *Visited {
+    return &Visited{urls: make(map[string]struct{})}
+}
+
+func (v *Visited) Add(url string) bool {
+    v.mu.Lock()
+    defer v.mu.Unlock()
+    if _, exists := v.urls[url]; exists {
+        return false
+    }
+    v.urls[url] = struct{}{}
+    return true
+}
+
+func main() {
+    seen := NewVisited()
+    var wg sync.WaitGroup
+    for i := 0; i < 20; i++ {
+        wg.Add(1)
+        go func() {
+            defer wg.Done()
+            seen.Add("https://example.test/")
+        }()
+    }
+    wg.Wait()
+    fmt.Println("duplicate insertions prevented")
+}
+~~~
+The mutex makes the check-and-insert operation atomic with respect to other goroutines. Without the lock, concurrent map writes can cause a race and may crash the program. The example tests shared-state protection only; it is not a network crawler.
 
 **Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+1. Run the example with go run -race and explain why the map access is protected.
+2. Remove the mutex in a separate branch and run the race detector; observe the report without relying on a particular scheduling outcome.
+3. Add a semaphore or fixed worker pool to cap active fetches.
+4. Add per-host rate limiting, context cancellation, a maximum page count and response-size limit.
+5. Use httptest.Server for deterministic tests; do not send test traffic to unrelated public sites.
 
 **Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Implement a crawler for an httptest fixture containing links, duplicate links, a redirect and a deliberately slow endpoint. Ensure each URL is visited at most once, cancellation stops new requests, and the crawler terminates even if one endpoint stalls. Compare a mutex-based visited set with a single-owner goroutine design in a short trade-off note.
 
 **Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+1. What conditions define a data race?
+2. Why must the visited check and insert be one synchronized operation?
+3. What does the Go race detector not prove?
+4. Why should a crawler have both concurrency and rate limits?
 
 **Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Submit source, deterministic httptest fixtures, go test -race output, a concurrency diagram and a configuration table for worker count, rate limit, timeout and page limit. State the authorization scope for any real target; the default assignment should use local fixtures.
 
 **Suggested open resources**
-A Tour of Go; Go memory model; Go diagnostics and pprof documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+Go race detector documentation; net/http/httptest and context package docs; Go blog: Pipelines and cancellation; robots.txt standard (RFC 9309).
 
 ---
 
