@@ -27,6 +27,16 @@ For a one-command container deployment, set `POSTGRES_PASSWORD`, `JWT_SECRET` an
 - `GET /api/research/search?q=...` (Crossref and Semantic Scholar server-side proxy; optional Semantic Scholar key remains server-side)
 - `GET /api/research-notes`, `POST /api/research-notes`, `DELETE /api/research-notes/:noteId`
 
+## First administrator bootstrap
+
+Registration intentionally creates learner accounts only. After creating the first trusted account, grant administrator status through a secure database session (never expose this command as a public endpoint):
+
+```sql
+UPDATE "User" SET "role" = 'ADMIN' WHERE "email" = 'admin@example.com';
+```
+
+Replace the email with the exact account address. Verify the account owner before running this statement. An administrator can then provision instructor access through a future admin console; until that console exists, role changes must remain a trusted database operation.
+
 ## Security baseline
 - Passwords are hashed with bcrypt (12 rounds); registration cannot self-assign instructor/admin roles.
 - JWT-protected routes and role checks protect learner/instructor operations.
