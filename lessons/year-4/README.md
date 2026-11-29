@@ -1004,21 +1004,164 @@ Submit Python and TypeScript implementations, static-checker output, runtime val
 - Pyright documentation: https://microsoft.github.io/pyright/ — free official documentation.
 - Pierce, Types and Programming Languages — standard theoretical textbook; typically paid.
 
-## Day 13: Rust ownership
+## Day 13: Rust ownership, moves, borrowing and lifetimes
 
-**Lesson:** Move/copy, borrowing, references and data-race prevention.
+**Study time:** 110–140 minutes  
+**Prerequisites:** Variables, references, stack/heap concepts, functions and basic systems programming.  
+**Tools:** Rust stable toolchain, Cargo, rustc, editor and compiler diagnostics.
 
-**Practical and evidence:** Implement a safe data-processing routine and resolve borrow errors.
+### Learning outcomes
+1. Explain ownership, move semantics and the single-owner rule.
+2. Distinguish Copy types from moved values.
+3. Use immutable and mutable borrowing while respecting aliasing rules.
+4. Interpret borrow-checker diagnostics and redesign code safely.
+5. Explain how ownership provides memory-safety guarantees without a tracing garbage collector.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 1. Ownership model
+Rust associates each value with an owner. When the owner goes out of scope, the value is dropped. Moving a non-Copy value transfers ownership; the previous binding can no longer be used. Copy types such as many simple scalar values are copied by assignment rather than moved.
 
-## Day 14: Rust lifetimes and traits
+Ownership is a compile-time discipline. It is not a runtime garbage collector and does not mean Rust never allocates memory. Values can live on the stack or heap according to their representation and use; ownership governs who is responsible for a value and when it is destroyed.
 
-**Lesson:** Lifetime relationships, trait bounds, generics and dynamic dispatch.
+### 2. Worked example: move
+    let first = String::from("Nova");
+    let second = first;
+    // first is no longer usable here
+    println!("{second}");
 
-**Practical and evidence:** Model a generic interface with traits and lifetimes.
+A String owns a heap allocation. Assigning first to second moves ownership rather than duplicating the allocation. If the program tries to print first after the move, the compiler rejects the use-after-move.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+By contrast, assigning an i32 copies the scalar value because i32 implements Copy.
+
+### 3. Borrowing
+A reference borrows a value without taking ownership:
+- many immutable references (&T) may coexist;
+- a mutable reference (&mut T) must be exclusive for the relevant borrow period;
+- references must not outlive the data they refer to.
+
+These rules prevent invalid aliasing patterns that could otherwise lead to data races or use-after-free. The borrow checker analyses the program statically; it is not a runtime lock manager.
+
+### 4. Worked example: mutable borrow
+    fn add_suffix(name: &mut String) {
+        name.push_str(" Se");
+    }
+
+    fn main() {
+        let mut title = String::from("Nova");
+        add_suffix(&mut title);
+        println!("{title}");
+    }
+
+The caller retains ownership of title and temporarily lends an exclusive mutable reference. While that mutable borrow is active, the caller cannot also use another conflicting reference to the same value.
+
+### 5. Common borrow-checker problem
+Returning a reference to a local String is invalid because the local value is dropped at function exit. Return an owned String instead, or accept an input reference and return a reference whose lifetime is tied to the input when that relationship is valid. Do not silence the compiler with unsafe code merely to make an example compile; first understand the lifetime relationship.
+
+### 6. Guided lab
+1. Create a Cargo project and run cargo check and cargo test.
+2. Demonstrate a move of String and a Copy of i32.
+3. Write a function that accepts &String and another that accepts &mut String.
+4. Deliberately create conflicting borrows and read the compiler diagnostic.
+5. Refactor the code into shorter borrow scopes.
+6. Implement a function that returns an owned filtered collection rather than references to temporary local values.
+7. Use tests to verify content and ownership-safe behaviour.
+
+### 7. Independent practice
+Implement a text-processing routine that accepts a borrowed input string, counts words and returns an owned summary. Add a mutable accumulator version. Explain which function owns the input, which borrows it, and why returned data remains valid after the call. Test empty input, Unicode text, repeated whitespace and large input.
+
+### 8. Knowledge check
+1. What happens when a non-Copy String is assigned to another binding?  
+   **Answer:** Ownership moves; the original binding cannot be used afterward.
+2. Why can an i32 be assigned without invalidating the original?  
+   **Answer:** i32 implements Copy, so the scalar value is copied.
+3. How many mutable references may be active under the ordinary borrowing rules?  
+   **Answer:** One exclusive mutable borrow for the relevant lifetime/region, with no conflicting references.
+4. Why is returning a reference to a local variable invalid?  
+   **Answer:** The local value is dropped at function exit, so the reference would dangle.
+5. Does ownership eliminate every possible concurrency bug?  
+   **Answer:** No. It prevents many unsafe aliasing/data-race patterns, but logic errors, deadlocks and unsafe-code defects remain possible.
+
+### 9. Mastery evidence
+Submit a Cargo project, tests, move/borrow examples, compiler diagnostics for deliberately invalid programs, corrected implementations and a written ownership diagram for the text-processing routine.
+
+### 10. References
+- The Rust Programming Language, ownership: https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html — free official online book.
+- Rust By Example, ownership and borrowing: https://doc.rust-lang.org/rust-by-example/scope/move.html — free official learning material.
+- Rustonomicon: https://doc.rust-lang.org/nomicon/ — free advanced reference; use only after mastering safe Rust.
+- Rust standard library documentation: https://doc.rust-lang.org/std/ — free official API reference.
+
+## Day 14: Rust lifetimes, traits, generics and dynamic dispatch
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Rust ownership and borrowing, structs, enums, functions and modules.  
+**Tools:** Rust stable toolchain, Cargo and editor.
+
+### Learning outcomes
+1. Explain lifetime annotations as relationships between references, not as runtime timers.
+2. Identify when lifetime elision rules apply and when explicit annotations are required.
+3. Define traits and implement them for custom types.
+4. Use generic type parameters and trait bounds.
+5. Distinguish static dispatch through generics from dynamic dispatch through trait objects.
+
+### 1. Lifetimes express validity relationships
+A reference must not outlive the value it points to. The compiler often infers lifetimes from context. Explicit lifetime parameters describe relationships between input and output references when the compiler cannot infer the intended relationship from the signature.
+
+A lifetime annotation does not extend an object's lifetime. It constrains the program so the compiler can verify that the reference remains valid.
+
+### 2. Worked example: returned reference
+    fn longer<'a>(left: &'a str, right: &'a str) -> &'a str {
+        if left.len() >= right.len() { left } else { right }
+    }
+
+The signature states that the returned reference is valid for a lifetime no longer than the common lifetime 'a of both inputs. It does not say the two inputs have identical physical lifetimes; the caller must provide references that satisfy the relationship.
+
+### 3. Traits define shared behaviour
+A trait declares methods that implementing types provide. A generic function can require T: Display, for example, and call the Display behaviour without knowing the concrete type. Trait bounds express compile-time requirements on generic types.
+
+### 4. Static and dynamic dispatch
+Generic code such as fn show<T: Display>(value: T) is commonly monomorphised for concrete types, enabling static dispatch and optimisation. A trait object such as &dyn Display uses dynamic dispatch through a runtime vtable-like mechanism. This is a common implementation model; understand the language contract and object-safety rules rather than assuming every detail of memory representation.
+
+### 5. Worked example: trait bound
+    use std::fmt::Display;
+
+    fn print_twice<T: Display>(value: T) {
+        println!("{value}");
+        println!("{value}");
+    }
+
+Any type implementing Display can be passed. The generic function is checked against the trait contract, not against one concrete type.
+
+### 6. Guided lab
+1. Implement a trait named Summary for two different structs.
+2. Write a generic function that accepts any Summary type.
+3. Add a lifetime-aware function that returns one of its input string slices.
+4. Create a trait-object collection using Box<dyn Summary> or references to dyn Summary.
+5. Compare the generic and trait-object versions; explain static versus dynamic dispatch.
+6. Deliberately write a function whose output reference could outlive its source and inspect the compiler error.
+7. Add tests for each implementation and edge case.
+
+### 7. Independent practice
+Create a generic cache or collection interface with a trait describing insertion and lookup. Implement it for two concrete types. Add a function that accepts a trait object and a generic function with a trait bound. Explain trade-offs in code reuse, monomorphisation, object safety and runtime dispatch. Include a lifetime diagram for any borrowed values.
+
+### 8. Knowledge check
+1. Do lifetime annotations extend the life of an object?  
+   **Answer:** No. They describe and constrain reference-validity relationships.
+2. What does a trait define?  
+   **Answer:** A shared behaviour contract that types can implement.
+3. What is a trait bound?  
+   **Answer:** A constraint requiring a generic type to implement specified traits.
+4. What is the difference between generic dispatch and a trait object?  
+   **Answer:** Generics commonly use static dispatch; trait objects use dynamic dispatch.
+5. Can every trait be used as a dyn trait object?  
+   **Answer:** No. Object-safety and other trait-object rules apply.
+
+### 9. Mastery evidence
+Submit the trait implementations, generic and dynamic-dispatch examples, lifetime-aware function, compiler diagnostics, tests and a written comparison of dispatch strategies and lifetime relationships.
+
+### 10. References
+- The Rust Programming Language, validating references with lifetimes: https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html — free official online book.
+- The Rust Programming Language, traits: https://doc.rust-lang.org/book/ch10-02-traits.html — free official online book.
+- Rust Reference, trait objects: https://doc.rust-lang.org/reference/types/trait-object.html — free language reference.
+- Rustonomicon, advanced lifetimes and trait objects: https://doc.rust-lang.org/nomicon/ — free advanced reference.
 
 ## Day 15: TypeScript type system
 
