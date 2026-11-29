@@ -27,10 +27,10 @@ const asyncRoute = (fn: (req: AuthRequest, res: express.Response) => Promise<unk
 const registerSchema = z.object({ name: z.string().trim().min(2).max(80), email: z.string().trim().email().max(254), password: z.string().min(12).max(128) });
 const loginSchema = z.object({ email: z.string().email(), password: z.string().min(1).max(128) });
 const safeUser = (u: { id: string; name: string; email: string; role: UserRole }) => ({ id: u.id, name: u.name, email: u.email, role: u.role });
-function issueToken(user: { id: string; name: string; email: string; role: UserRole }) {
+function issueToken(user: { id: string; name: string; email: string; role: UserRole; sessionVersion?: number }) {
   const secret = process.env.JWT_SECRET;
   if (!secret || secret.length < 32) throw new Error("Set JWT_SECRET to a random value of at least 32 characters.");
-  return jwt.sign(safeUser(user), secret, { expiresIn: (process.env.JWT_EXPIRES_IN || "12h") as jwt.SignOptions["expiresIn"] });
+  return jwt.sign({ ...safeUser(user), sessionVersion: user.sessionVersion ?? 0 }, secret, { expiresIn: (process.env.JWT_EXPIRES_IN || "12h") as jwt.SignOptions["expiresIn"] });
 }
 async function audit(req: AuthRequest, action: string, entity: string, entityId?: string, metadata?: Prisma.InputJsonValue) {
   await prisma.auditEvent.create({ data: { actorId: req.user?.id, action, entity, entityId, metadata, ipAddress: req.ip ?? null } });
@@ -164,7 +164,7 @@ app.post("/api/auth/reset-password", asyncRoute(async (req, res) => {
   if (!record || record.type !== "PASSWORD_RESET" || record.usedAt || record.expiresAt <= new Date()) return res.status(400).json({ error: "This password reset link is invalid or has expired." });
   const passwordHash = await bcrypt.hash(parsed.data.password, 12);
   await prisma.$transaction([
-    prisma.user.update({ where: { id: record.userId }, data: { passwordHash } }),
+    prisma.user.update({ where: { id: record.userId }, data: { passwordHash, sessionVersion: { increment: 1 } } }),
     prisma.authToken.update({ where: { id: record.id }, data: { usedAt: new Date() } }),
     prisma.authToken.updateMany({ where: { userId: record.userId, type: "PASSWORD_RESET", usedAt: null }, data: { usedAt: new Date() } })
   ]);
