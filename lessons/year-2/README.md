@@ -573,37 +573,202 @@ Submit the runnable source, tests, a call-selection table for at least six calls
 - Oracle, *Java Virtual Machine Specification*, §6.5 (`invokevirtual`, `invokeinterface`): https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-6.html — free specification text; bytecode instruction reference.
 - Dev.java, *Inheritance and Polymorphism*: https://dev.java/learn/inheritance/ — free learning material.
 
-## Day 6: Asymptotic analysis foundations
+## Day 6: Asymptotic analysis and algorithmic growth
 
-**Lesson focus**  
-Define input size, O, Ω and Θ; distinguish upper/lower/tight bounds and worst/average/best cases.
+**Study time:** 100–130 minutes  
+**Prerequisites:** Basic Java or pseudocode, loops, functions, arrays and elementary algebra.  
+**Tools:** JDK 17+ or Python 3, spreadsheet or plotting tool (optional).
 
-**Practical session**  
-Count operations in loops and nested loops; plot growth with a small table.
+### Learning outcomes
+1. Define input size and identify the dominant operation in an algorithm.
+2. Distinguish O, Ω and Θ notation as asymptotic upper, lower and tight bounds.
+3. Compare worst-case, average-case and best-case analysis.
+4. Derive bounds for constant, linear, logarithmic, quadratic and n log n growth.
+5. Validate a theoretical prediction with measurements while explaining why measurements do not prove asymptotic complexity.
 
-**Exercise / evidence**  
-Exercise: classify six code fragments and state assumptions.
+### 1. Why asymptotic analysis?
+Two programs may both solve the same problem but behave very differently as the input grows. Timing one small input is not enough to understand scalability: machine load, runtime warm-up, caching, compiler optimisations and implementation details all affect observed time.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+Asymptotic analysis studies how resource use grows as input size n increases. It deliberately ignores constant factors and lower-order terms when describing long-run growth. It helps compare algorithmic strategies, but it does not replace profiling or careful engineering.
 
-## Day 7: Balanced search-tree invariants
+### 2. Choose a meaningful input-size variable
+For an array algorithm, n may be the number of elements. For a graph, the relevant parameters may be both vertices V and edges E. For a string algorithm, n may be the number of characters. State the input model before deriving a bound. A statement such as O(n) is incomplete if the reader cannot tell what n represents.
 
-**Lesson focus**  
-Review BST ordering, height, balance factor and why skewed trees degrade to linear height.
+### 3. O, Ω and Θ
+- **O(g(n))**: an asymptotic upper bound; beyond some input size, the function is bounded above by a constant multiple of g(n).
+- **Ω(g(n))**: an asymptotic lower bound.
+- **Θ(g(n))**: a tight asymptotic bound, meaning both an O and Ω bound of the same order hold.
 
-**Practical session**  
-Implement BST insertion/search and measure height for sorted versus shuffled input.
+These symbols describe mathematical bounds. They are not synonyms for worst case, average case and best case. You can analyse the worst-case running time using Θ, or the average-case using O, depending on the function being bounded.
 
-**Exercise / evidence**  
-Deliverable: tests demonstrating skewed-tree degeneration.
+### 4. Worked example: one loop
+```java
+static long sum(int[] values) {
+    long total = 0;
+    for (int i = 0; i < values.length; i++) {
+        total += values[i];
+    }
+    return total;
+}
+```
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+If n is the array length, the loop body executes n times. Assuming constant-time array access and addition under the chosen machine model, the running time is Θ(n). The extra space used by the algorithm is Θ(1), excluding the input array.
+
+Do not claim the total time is literally n nanoseconds. Big-Theta describes growth, not a wall-clock duration.
+
+### 5. Worked example: nested loops and triangular work
+```java
+static long countPairs(int n) {
+    long count = 0;
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            count++;
+        }
+    }
+    return count;
+}
+```
+
+For i = 0, the inner loop runs n−1 times; for i = 1, n−2 times; and so on. The total is:
+[
+(n-1)+(n-2)+cdots+1 = \frac{n(n-1)}{2}
+]
+The dominant term is n²/2, so the growth is Θ(n²). This derivation is more reliable than merely seeing two loops and asserting that every nested loop is quadratic; inner-loop bounds can depend on the outer index or input values.
+
+### 6. Growth-rate comparison
+For sufficiently large n, constant growth scales better than logarithmic, linear, n log n, quadratic, cubic and exponential growth. But a theoretically superior algorithm can lose on small inputs because of constants, allocation, cache locality or setup costs. State the range and workload before recommending an implementation.
+
+### 7. Guided analysis
+For each fragment below:
+1. Define n.
+2. Count the dominant operation.
+3. Express the count as a sum if necessary.
+4. Simplify to O, Ω and Θ where possible.
+5. State auxiliary space.
+
+Investigate:
+- a loop that halves n each iteration;
+- two independent loops each running n times;
+- nested loops where the inner bound is i;
+- merge sort's recurrence T(n)=2T(n/2)+Θ(n).
+
+**Hint:** A loop that repeatedly halves its remaining input performs approximately log₂(n) iterations. A pair of independent linear loops is still linear, not quadratic.
+
+### 8. Measurement lab
+Implement linear search, binary search (on sorted data) and merge sort. For each, record input size, repetitions, warm-up strategy, median time and environment. Use multiple input sizes and plot runtime against n or n log₂ n. Explain why a timing chart can support but cannot establish a proof of asymptotic complexity. Ensure the binary-search precondition (sorted input) is satisfied.
+
+### 9. Independent practice
+Analyse six algorithms of your own choosing, including:
+- one O(1) operation;
+- one O(log n) search;
+- one O(n) traversal;
+- one O(n log n) divide-and-conquer algorithm;
+- one O(n²) algorithm;
+- one algorithm with input-dependent best and worst cases.
+
+For each, submit pseudocode, a derivation, assumptions, auxiliary-space analysis and at least one edge case.
+
+### 10. Knowledge check
+1. Does O(n) mean the algorithm takes n seconds?  
+   **Answer:** No. It describes an asymptotic upper bound on growth, not a time unit.
+2. Are O, Ω and Θ synonyms for worst, best and average case?  
+   **Answer:** No. They describe upper, lower and tight bounds; each can be applied to a selected case function.
+3. What is the sum 1+2+...+(n−1)?  
+   **Answer:** n(n−1)/2, which is Θ(n²).
+4. Why is binary search O(log n) only under a precondition?  
+   **Answer:** The input must be ordered according to the search key and support efficient indexed access for the usual array analysis.
+5. Do benchmark results prove an algorithm's asymptotic bound?  
+   **Answer:** No. They are empirical evidence under a particular environment; proof comes from reasoning about the algorithm and input model.
+
+### 11. Mastery evidence
+Submit derivations for all six growth classes, a table distinguishing O/Ω/Θ from case analysis, source code and measurements, plots, environment details and a short critique of benchmark limitations.
+
+### 12. References
+- MIT OpenCourseWare, 6.006 Introduction to Algorithms, lecture notes and assignments: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ — free course materials; check individual resource licences before redistribution.
+- Open Data Structures, analysis and searching chapters: https://opendatastructures.org/ — free online textbook; verify the licence on the book site.
+- *OpenDSA* algorithm analysis modules: https://opendsa-server.cs.vt.edu/ — free interactive materials; access and reuse terms vary by module.
+- *Introduction to Algorithms* (CLRS), chapter on growth of functions — standard textbook; typically paid, library access may be available.
+
+## Day 7: Binary-search-tree invariants and degeneration
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** Day 6 asymptotic analysis, Java classes, recursion and comparator-based ordering.  
+**Tools:** JDK 17+, editor, terminal and a unit-test framework.
+
+### Learning outcomes
+1. State the binary-search-tree ordering invariant precisely.
+2. Implement search and insertion while preserving the invariant.
+3. Relate tree height to search and insertion cost.
+4. Demonstrate why sorted insertion can produce a degenerate tree.
+5. Test structural properties rather than relying only on example outputs.
+
+### 1. The ordering invariant
+For a binary search tree (BST), each node stores a key and has at most two children. Under a strict ordering policy, every key in the left subtree is less than the node's key, and every key in the right subtree is greater. A duplicate-key policy must be explicit: reject duplicates, count multiplicity or consistently place equal keys on one side. Mixing policies breaks reasoning and can break tests.
+
+The invariant applies to entire subtrees, not only immediate children. A node in a left subtree must be less than every ancestor key that bounds that subtree.
+
+### 2. Search
+At each node:
+- if the target compares equal, return the node;
+- if the target is smaller, continue left;
+- if larger, continue right.
+
+Each comparison eliminates one subtree. The number of comparisons is proportional to the number of visited levels, so search is O(h), where h is tree height. A balanced tree has h = Θ(log n); a chain has h = Θ(n).
+
+### 3. Worked example: a balanced insertion order
+Insert keys 8, 4, 12, 2, 6, 10, 14. The resulting tree has 8 at the root, 4 and 12 at the next level, and the remaining keys as leaves. Search for 10 compares 8, then 12, then 10. Search for 5 compares 8, 4, 6 and then reaches a missing child. Draw the tree and write the comparison sequence before running code.
+
+### 4. Worked example: sorted insertion
+Insert 2, 4, 6, 8, 10 into an initially empty unbalanced BST. Each new key is greater than every previous key, so it becomes the right child of the last node. The result is a chain. Searching for 10 requires visiting every node; height is Θ(n), and building this particular tree by repeated insertion performs Θ(n²) comparisons in total.
+
+The BST invariant is still correct. The problem is performance: ordering alone does not guarantee balance.
+
+### 5. Guided implementation
+Implement a generic or integer BST with:
+- a node type;
+- iterative or recursive search;
+- insertion with a clearly documented duplicate policy;
+- an in-order traversal;
+- a height calculation;
+- a structural invariant checker used by tests.
+
+Use a comparator rather than assuming every key can be compared with arithmetic operators. Define height consistently (for example, empty tree height −1 and leaf height 0) and use that convention in all tests.
+
+### 6. Guided testing
+Test:
+1. empty tree;
+2. one-node tree;
+3. ascending and descending insertion sequences;
+4. a balanced insertion sequence;
+5. duplicate keys according to your stated policy;
+6. search for present and absent values;
+7. in-order traversal produces sorted keys.
+
+Add property-style tests: after every insertion, recursively verify that all keys in each subtree obey inherited lower and upper bounds. Checking only parent-child order is insufficient.
+
+### 7. Independent practice
+Generate 1,000 distinct keys in ascending order, descending order and shuffled order using a recorded random seed. Insert them into three BSTs. Record height, total comparisons during construction and average search comparisons over a fixed query set. Explain the effect of input order. Do not label a random tree guaranteed balanced; random insertion can still produce uneven shapes.
+
+### 8. Knowledge check
+1. What does BST ordering require?  
+   **Answer:** Every key in a left subtree is less than its node key and every key in a right subtree is greater, under the chosen duplicate policy.
+2. What determines the asymptotic cost of BST search?  
+   **Answer:** Tree height h; search is O(h).
+3. Is an ordinary BST guaranteed to have logarithmic height?  
+   **Answer:** No. Sorted or adversarial insertion can create a chain with linear height.
+4. Why is checking only each node's immediate children insufficient?  
+   **Answer:** A deeper descendant may violate an ancestor's ordering constraint.
+5. What should tests verify beyond returned values?  
+   **Answer:** The structural invariant, traversal order, duplicate policy and height behaviour.
+
+### 9. Mastery evidence
+Submit source code, unit tests, an invariant-checking function, diagrams for balanced and degenerate trees, comparison counts for three input orders and a written explanation of O(h) versus O(log n) and O(n).
+
+### 10. References
+- Open Data Structures, Chapter 6: Binary Trees and Binary Search Trees: https://opendatastructures.org/ods-java/6_Binary_Trees.html — free online textbook.
+- MIT OCW 6.006, binary search trees and data structures materials: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ — free course materials.
+- Princeton Algorithms, BSTs: https://algs4.cs.princeton.edu/32bst/ — free educational materials; check reuse terms.
+- OpenDSA, Binary Search Trees: https://opendsa-server.cs.vt.edu/ — free interactive materials.
 
 ## Day 8: AVL rotations
 
