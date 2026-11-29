@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 // Curriculum markdown is part of the deployed application content; import it on every API release.
+// Keep this importer release coupled to curriculum markdown commits so Render re-imports the latest lessons.
 const prisma = new PrismaClient();
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "../../..");
