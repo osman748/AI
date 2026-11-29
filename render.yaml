@@ -6,7 +6,7 @@ services:
     region: frankfurt
     rootDir: platform/api
     buildCommand: npm install --include=dev && npx prisma generate && npm run build
-    startCommand: npx prisma migrate deploy && npm run db:seed && npm run db:import-curricula && node dist/src/server.js
+    startCommand: set -e; attempt=1; until npx prisma migrate deploy; do if [ "$attempt" -ge 12 ]; then echo "Prisma migrations remained locked after 12 attempts; stopping safely."; exit 1; fi; echo "Migration lock is busy; retrying in 10 seconds (attempt $attempt/12)."; sleep 10; attempt=$((attempt + 1)); done; npm run db:seed; npm run db:import-curricula; exec node dist/src/server.js
     healthCheckPath: /api/health/ready
     envVars:
       - key: NODE_ENV
