@@ -1,0 +1,3647 @@
+# Year 6 — Systems, AI and Reliability Engineering: Daily Curriculum
+
+**Delivery plan:** 20 modules × 5 focused study days = 100 instructional days. Each day assumes a guided 5–6 hour studio block, adjustable to the learner's access to hardware. All cloud, GPU and security exercises have local or simulated alternatives. Never scan or test systems without explicit authorization.
+
+## Module 1: C++ ownership and atomics
+
+### Module 1 — Day 1: RAII and deterministic lifetime
+
+**Learning outcomes**
+- Explain the central ideas in raii and deterministic lifetime and relate them to c++ ownership and atomics.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: RAII and deterministic lifetime. Connect the result to the module's wider engineering objective: Explain stack/heap lifetime, constructors, destructors and RAII; trace resource release on normal and exceptional exits.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+C++ reference documentation; cppreference memory model and smart-pointer sections; GoogleTest documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 1 — Day 2: Unique and shared ownership
+
+**Learning outcomes**
+- Explain the central ideas in unique and shared ownership and relate them to c++ ownership and atomics.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Unique and shared ownership. Connect the result to the module's wider engineering objective: Compare unique_ptr and shared_ptr; model ownership transfer and reference-counting costs; identify cycles and weak_ptr use.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+C++ reference documentation; cppreference memory model and smart-pointer sections; GoogleTest documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 1 — Day 3: Templates, constexpr and concepts
+
+**Learning outcomes**
+- Explain the central ideas in templates, constexpr and concepts and relate them to c++ ownership and atomics.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Templates, constexpr and concepts. Connect the result to the module's wider engineering objective: Use templates, constexpr/consteval and concepts to express compile-time constraints; distinguish compile-time from runtime work.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+C++ reference documentation; cppreference memory model and smart-pointer sections; GoogleTest documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 1 — Day 4: Memory ordering and acquire-release
+
+**Learning outcomes**
+- Explain the central ideas in memory ordering and acquire-release and relate them to c++ ownership and atomics.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Memory ordering and acquire-release. Connect the result to the module's wider engineering objective: Explain data races, atomic operations and happens-before; compare relaxed, acquire and release ordering without assuming stronger ordering is always needed.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+C++ reference documentation; cppreference memory model and smart-pointer sections; GoogleTest documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 1 — Day 5: Concurrent ring-buffer implementation
+
+**Learning outcomes**
+- Explain the central ideas in concurrent ring-buffer implementation and relate them to c++ ownership and atomics.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Concurrent ring-buffer implementation. Connect the result to the module's wider engineering objective: Design and test a bounded ring buffer; use CMake, GoogleTest, sanitizers and stress tests; treat lock-free performance as a hypothesis.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+C++ reference documentation; cppreference memory model and smart-pointer sections; GoogleTest documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+## Module 2: Rust ownership and async runtime
+
+### Module 2 — Day 1: Move semantics and borrowing
+
+**Learning outcomes**
+- Explain the central ideas in move semantics and borrowing and relate them to rust ownership and async runtime.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Move semantics and borrowing. Connect the result to the module's wider engineering objective: Trace moves, copies, borrowing and mutable aliasing; predict compiler acceptance for small examples.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+The Rust Book; Tokio tutorial and API documentation; Rust standard library docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 2 — Day 2: Lifetimes and trait objects
+
+**Learning outcomes**
+- Explain the central ideas in lifetimes and trait objects and relate them to rust ownership and async runtime.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Lifetimes and trait objects. Connect the result to the module's wider engineering objective: Read lifetime annotations and trait-object examples; explain what a lifetime does and does not guarantee.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+The Rust Book; Tokio tutorial and API documentation; Rust standard library docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 2 — Day 3: Tokio tasks and scheduling
+
+**Learning outcomes**
+- Explain the central ideas in tokio tasks and scheduling and relate them to rust ownership and async runtime.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Tokio tasks and scheduling. Connect the result to the module's wider engineering objective: Build async tasks with Tokio; distinguish async I/O from blocking work and understand cooperative scheduling.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+The Rust Book; Tokio tutorial and API documentation; Rust standard library docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 2 — Day 4: Backpressure, cancellation and errors
+
+**Learning outcomes**
+- Explain the central ideas in backpressure, cancellation and errors and relate them to rust ownership and async runtime.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Backpressure, cancellation and errors. Connect the result to the module's wider engineering objective: Implement bounded channels, cancellation and error propagation; explain backpressure and resource cleanup.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+The Rust Book; Tokio tutorial and API documentation; Rust standard library docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 2 — Day 5: HTTP streaming service
+
+**Learning outcomes**
+- Explain the central ideas in http streaming service and relate them to rust ownership and async runtime.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: HTTP streaming service. Connect the result to the module's wider engineering objective: Build a bounded HTTP file-streaming service with integration tests and latency measurements.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+The Rust Book; Tokio tutorial and API documentation; Rust standard library docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+## Module 3: Go runtime and profiling
+
+### Module 3 — Day 1: Goroutines, channels and select
+
+**Learning outcomes**
+- Explain the central ideas in goroutines, channels and select and relate them to go runtime and profiling.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Goroutines, channels and select. Connect the result to the module's wider engineering objective: Explain goroutines, the M:N scheduler, channels and select using small runnable examples.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+A Tour of Go; Go memory model; Go diagnostics and pprof documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 3 — Day 2: Worker pools and cancellation
+
+**Learning outcomes**
+- Explain the central ideas in worker pools and cancellation and relate them to go runtime and profiling.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Worker pools and cancellation. Connect the result to the module's wider engineering objective: Build a bounded worker pool with context cancellation; prevent goroutine leaks and unbounded queues.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+A Tour of Go; Go memory model; Go diagnostics and pprof documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 3 — Day 3: Interfaces and escape analysis
+
+**Learning outcomes**
+- Explain the central ideas in interfaces and escape analysis and relate them to go runtime and profiling.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Interfaces and escape analysis. Connect the result to the module's wider engineering objective: Use structural interfaces and inspect escape-analysis output; relate allocation decisions to performance.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+A Tour of Go; Go memory model; Go diagnostics and pprof documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 3 — Day 4: pprof CPU, heap and blocking profiles
+
+**Learning outcomes**
+- Explain the central ideas in pprof cpu, heap and blocking profiles and relate them to go runtime and profiling.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: pprof CPU, heap and blocking profiles. Connect the result to the module's wider engineering objective: Capture and interpret CPU, heap and block profiles with pprof; distinguish measurement from speculation.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+A Tour of Go; Go memory model; Go diagnostics and pprof documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 3 — Day 5: Concurrent crawler and race analysis
+
+**Learning outcomes**
+- Explain the central ideas in concurrent crawler and race analysis and relate them to go runtime and profiling.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Concurrent crawler and race analysis. Connect the result to the module's wider engineering objective: Build a concurrent crawler with rate limits, cancellation, race-detector checks and a reproducible profile report.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+A Tour of Go; Go memory model; Go diagnostics and pprof documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+## Module 4: FFI and LSM storage
+
+### Module 4 — Day 1: C ABI and foreign-function boundaries
+
+**Learning outcomes**
+- Explain the central ideas in c abi and foreign-function boundaries and relate them to ffi and lsm storage.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: C ABI and foreign-function boundaries. Connect the result to the module's wider engineering objective: Explain ABI, symbol naming, data layout and why language-level types do not automatically share a safe binary representation.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+SQLite architecture notes; RocksDB documentation; Rustonomicon FFI chapter; C language reference. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 4 — Day 2: Ownership and errors across FFI
+
+**Learning outcomes**
+- Explain the central ideas in ownership and errors across ffi and relate them to ffi and lsm storage.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Ownership and errors across FFI. Connect the result to the module's wider engineering objective: Design explicit ownership, lifetime and error contracts at a C ABI boundary; test invalid inputs and cleanup paths.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+SQLite architecture notes; RocksDB documentation; Rustonomicon FFI chapter; C language reference. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 4 — Day 3: Memtables and sorted-string tables
+
+**Learning outcomes**
+- Explain the central ideas in memtables and sorted-string tables and relate them to ffi and lsm storage.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Memtables and sorted-string tables. Connect the result to the module's wider engineering objective: Trace writes through a memtable and immutable SSTable; explain sorted keys, indexes and lookup paths.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+SQLite architecture notes; RocksDB documentation; Rustonomicon FFI chapter; C language reference. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 4 — Day 4: Compaction and write amplification
+
+**Learning outcomes**
+- Explain the central ideas in compaction and write amplification and relate them to ffi and lsm storage.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Compaction and write amplification. Connect the result to the module's wider engineering objective: Compare compaction strategies and calculate write amplification from a simple workload; identify read/write trade-offs.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+SQLite architecture notes; RocksDB documentation; Rustonomicon FFI chapter; C language reference. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 4 — Day 5: Integrated key-value store
+
+**Learning outcomes**
+- Explain the central ideas in integrated key-value store and relate them to ffi and lsm storage.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Integrated key-value store. Connect the result to the module's wider engineering objective: Prototype a key-value store with tests, a shared interface and a written FFI safety review.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+SQLite architecture notes; RocksDB documentation; Rustonomicon FFI chapter; C language reference. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+## Module 5: Unified systems benchmark
+
+### Module 5 — Day 1: Questions, hypotheses and workload design
+
+**Learning outcomes**
+- Explain the central ideas in questions, hypotheses and workload design and relate them to unified systems benchmark.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Questions, hypotheses and workload design. Connect the result to the module's wider engineering objective: Turn a performance claim into a falsifiable question; define throughput, latency percentiles and resource metrics.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Google Benchmark user guide; Linux perf documentation; Brendan Gregg performance methodology. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 5 — Day 2: Warm-up, repetitions and controls
+
+**Learning outcomes**
+- Explain the central ideas in warm-up, repetitions and controls and relate them to unified systems benchmark.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Warm-up, repetitions and controls. Connect the result to the module's wider engineering objective: Design warm-up, repeated trials, controlled environment and workload distributions; identify confounders.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Google Benchmark user guide; Linux perf documentation; Brendan Gregg performance methodology. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 5 — Day 3: CPU, memory and I/O profiling
+
+**Learning outcomes**
+- Explain the central ideas in cpu, memory and i/o profiling and relate them to unified systems benchmark.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: CPU, memory and I/O profiling. Connect the result to the module's wider engineering objective: Collect CPU, heap, allocation, IPC and memory-pressure evidence; choose tools that match the question.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Google Benchmark user guide; Linux perf documentation; Brendan Gregg performance methodology. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 5 — Day 4: Comparative experiment analysis
+
+**Learning outcomes**
+- Explain the central ideas in comparative experiment analysis and relate them to unified systems benchmark.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Comparative experiment analysis. Connect the result to the module's wider engineering objective: Compare distributions and effect sizes; explain variance, outliers and why one best run is not a conclusion.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Google Benchmark user guide; Linux perf documentation; Brendan Gregg performance methodology. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 5 — Day 5: Reproducible benchmark dossier
+
+**Learning outcomes**
+- Explain the central ideas in reproducible benchmark dossier and relate them to unified systems benchmark.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Reproducible benchmark dossier. Connect the result to the module's wider engineering objective: Publish a reproducible benchmark harness, environment manifest, results and limitations.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Google Benchmark user guide; Linux perf documentation; Brendan Gregg performance methodology. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+## Module 6: Tensor memory and autograd
+
+### Module 6 — Day 1: Tensor shapes, strides and layouts
+
+**Learning outcomes**
+- Explain the central ideas in tensor shapes, strides and layouts and relate them to tensor memory and autograd.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Tensor shapes, strides and layouts. Connect the result to the module's wider engineering objective: Calculate tensor element counts, strides and offsets; distinguish logical shape from physical layout.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+NumPy documentation; Dive into Deep Learning; PyTorch autograd mechanics. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 6 — Day 2: Broadcasting and vectorization
+
+**Learning outcomes**
+- Explain the central ideas in broadcasting and vectorization and relate them to tensor memory and autograd.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Broadcasting and vectorization. Connect the result to the module's wider engineering objective: Apply broadcasting rules and vectorized operations; predict valid and invalid shape combinations.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+NumPy documentation; Dive into Deep Learning; PyTorch autograd mechanics. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 6 — Day 3: Computational graphs and chain rule
+
+**Learning outcomes**
+- Explain the central ideas in computational graphs and chain rule and relate them to tensor memory and autograd.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Computational graphs and chain rule. Connect the result to the module's wider engineering objective: Construct a computational graph and derive gradients for elementary operations using the chain rule.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+NumPy documentation; Dive into Deep Learning; PyTorch autograd mechanics. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 6 — Day 4: Reverse-mode differentiation
+
+**Learning outcomes**
+- Explain the central ideas in reverse-mode differentiation and relate them to tensor memory and autograd.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Reverse-mode differentiation. Connect the result to the module's wider engineering objective: Implement reverse-mode gradient accumulation; explain why shared graph nodes accumulate contributions.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+NumPy documentation; Dive into Deep Learning; PyTorch autograd mechanics. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 6 — Day 5: Gradient checking and MLP
+
+**Learning outcomes**
+- Explain the central ideas in gradient checking and mlp and relate them to tensor memory and autograd.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Gradient checking and MLP. Connect the result to the module's wider engineering objective: Implement a small NumPy MLP and compare analytical gradients against finite differences.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+NumPy documentation; Dive into Deep Learning; PyTorch autograd mechanics. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+## Module 7: PyTorch and data curation
+
+### Module 7 — Day 1: Tensors, datasets and data loaders
+
+**Learning outcomes**
+- Explain the central ideas in tensors, datasets and data loaders and relate them to pytorch and data curation.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Tensors, datasets and data loaders. Connect the result to the module's wider engineering objective: Represent a dataset with tensors, Dataset and DataLoader; inspect batching, shuffling and splits.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+PyTorch tutorials; Hugging Face dataset documentation; Google Research MinHash literature. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 7 — Day 2: Training loop and autograd
+
+**Learning outcomes**
+- Explain the central ideas in training loop and autograd and relate them to pytorch and data curation.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Training loop and autograd. Connect the result to the module's wider engineering objective: Write a training loop with forward pass, loss, backward pass, optimizer step and validation.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+PyTorch tutorials; Hugging Face dataset documentation; Google Research MinHash literature. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 7 — Day 3: Data provenance and dataset cards
+
+**Learning outcomes**
+- Explain the central ideas in data provenance and dataset cards and relate them to pytorch and data curation.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Data provenance and dataset cards. Connect the result to the module's wider engineering objective: Record source, licence, collection date, personal-data risks and transformations in a dataset card.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+PyTorch tutorials; Hugging Face dataset documentation; Google Research MinHash literature. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 7 — Day 4: MinHash and near-duplicate detection
+
+**Learning outcomes**
+- Explain the central ideas in minhash and near-duplicate detection and relate them to pytorch and data curation.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: MinHash and near-duplicate detection. Connect the result to the module's wider engineering objective: Explain shingling, Jaccard similarity and MinHash; deduplicate a small corpus and measure false positives.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+PyTorch tutorials; Hugging Face dataset documentation; Google Research MinHash literature. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 7 — Day 5: Reproducible training experiment
+
+**Learning outcomes**
+- Explain the central ideas in reproducible training experiment and relate them to pytorch and data curation.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Reproducible training experiment. Connect the result to the module's wider engineering objective: Run a small PyTorch experiment with fixed seeds, validation metrics, provenance and training curves.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+PyTorch tutorials; Hugging Face dataset documentation; Google Research MinHash literature. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+## Module 8: Attention and parameter-efficient tuning
+
+### Module 8 — Day 1: Token embeddings and Q/K/V
+
+**Learning outcomes**
+- Explain the central ideas in token embeddings and q/k/v and relate them to attention and parameter-efficient tuning.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Token embeddings and Q/K/V. Connect the result to the module's wider engineering objective: Trace token IDs, embeddings and tensor dimensions through a transformer attention block.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+The Illustrated Transformer; original LoRA paper; Hugging Face PEFT and bitsandbytes docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 8 — Day 2: Scaled dot-product attention
+
+**Learning outcomes**
+- Explain the central ideas in scaled dot-product attention and relate them to attention and parameter-efficient tuning.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Scaled dot-product attention. Connect the result to the module's wider engineering objective: Calculate scaled dot-product attention on a tiny numeric example; explain masking and softmax.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+The Illustrated Transformer; original LoRA paper; Hugging Face PEFT and bitsandbytes docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 8 — Day 3: Frozen weights and LoRA
+
+**Learning outcomes**
+- Explain the central ideas in frozen weights and lora and relate them to attention and parameter-efficient tuning.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Frozen weights and LoRA. Connect the result to the module's wider engineering objective: Derive the low-rank update idea behind LoRA and compare frozen base weights with trainable adapters.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+The Illustrated Transformer; original LoRA paper; Hugging Face PEFT and bitsandbytes docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 8 — Day 4: Quantization and QLoRA constraints
+
+**Learning outcomes**
+- Explain the central ideas in quantization and qlora constraints and relate them to attention and parameter-efficient tuning.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Quantization and QLoRA constraints. Connect the result to the module's wider engineering objective: Explain quantization levels, NF4 and double quantization conceptually; estimate memory needs before selecting hardware.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+The Illustrated Transformer; original LoRA paper; Hugging Face PEFT and bitsandbytes docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 8 — Day 5: Toy adapter experiment
+
+**Learning outcomes**
+- Explain the central ideas in toy adapter experiment and relate them to attention and parameter-efficient tuning.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Toy adapter experiment. Connect the result to the module's wider engineering objective: Run a toy-matrix LoRA demonstration or small-model adapter experiment and document compute limits.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+The Illustrated Transformer; original LoRA paper; Hugging Face PEFT and bitsandbytes docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+## Module 9: Preference optimization
+
+### Module 9 — Day 1: Preference data and alignment pipeline
+
+**Learning outcomes**
+- Explain the central ideas in preference data and alignment pipeline and relate them to preference optimization.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Preference data and alignment pipeline. Connect the result to the module's wider engineering objective: Map the supervised fine-tuning, reward modelling and preference-optimization stages; identify data dependencies.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Direct Preference Optimization paper; InstructGPT paper; Hugging Face TRL documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 9 — Day 2: Reward models and preference pairs
+
+**Learning outcomes**
+- Explain the central ideas in reward models and preference pairs and relate them to preference optimization.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Reward models and preference pairs. Connect the result to the module's wider engineering objective: Inspect chosen/rejected response pairs; assess ambiguity, annotator disagreement and reward hacking risks.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Direct Preference Optimization paper; InstructGPT paper; Hugging Face TRL documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 9 — Day 3: DPO objective intuition
+
+**Learning outcomes**
+- Explain the central ideas in dpo objective intuition and relate them to preference optimization.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: DPO objective intuition. Connect the result to the module's wider engineering objective: Derive the high-level DPO objective and explain the role of policy/reference log probabilities and preference margins.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Direct Preference Optimization paper; InstructGPT paper; Hugging Face TRL documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 9 — Day 4: Simulation and evaluation
+
+**Learning outcomes**
+- Explain the central ideas in simulation and evaluation and relate them to preference optimization.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Simulation and evaluation. Connect the result to the module's wider engineering objective: Implement a small mathematical simulation of preference updates; compare outcomes under controlled synthetic data.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Direct Preference Optimization paper; InstructGPT paper; Hugging Face TRL documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 9 — Day 5: Safety, bias and failure analysis
+
+**Learning outcomes**
+- Explain the central ideas in safety, bias and failure analysis and relate them to preference optimization.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Safety, bias and failure analysis. Connect the result to the module's wider engineering objective: Write a dataset card, evaluation plan and failure analysis covering bias, safety and over-optimization.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Direct Preference Optimization paper; InstructGPT paper; Hugging Face TRL documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+## Module 10: RAG and model serving
+
+### Module 10 — Day 1: Corpus preparation and chunking
+
+**Learning outcomes**
+- Explain the central ideas in corpus preparation and chunking and relate them to rag and model serving.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Corpus preparation and chunking. Connect the result to the module's wider engineering objective: Design a document ingestion pipeline with provenance, chunk boundaries and metadata; compare chunk-size trade-offs.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Sentence Transformers documentation; pgvector or FAISS docs; vLLM documentation; OWASP LLM Top 10. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 10 — Day 2: Embeddings and retrieval evaluation
+
+**Learning outcomes**
+- Explain the central ideas in embeddings and retrieval evaluation and relate them to rag and model serving.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Embeddings and retrieval evaluation. Connect the result to the module's wider engineering objective: Generate embeddings and evaluate retrieval with recall@k, precision@k and a labelled query set.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Sentence Transformers documentation; pgvector or FAISS docs; vLLM documentation; OWASP LLM Top 10. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 10 — Day 3: Reranking and vector indexes
+
+**Learning outcomes**
+- Explain the central ideas in reranking and vector indexes and relate them to rag and model serving.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Reranking and vector indexes. Connect the result to the module's wider engineering objective: Compare cross-encoder reranking with vector retrieval; explain HNSW and IVF-PQ at a conceptual level.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Sentence Transformers documentation; pgvector or FAISS docs; vLLM documentation; OWASP LLM Top 10. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 10 — Day 4: Grounded generation and tool loops
+
+**Learning outcomes**
+- Explain the central ideas in grounded generation and tool loops and relate them to rag and model serving.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Grounded generation and tool loops. Connect the result to the module's wider engineering objective: Build a retrieval-augmented answer flow with source attribution, abstention and a controlled tool loop.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Sentence Transformers documentation; pgvector or FAISS docs; vLLM documentation; OWASP LLM Top 10. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 10 — Day 5: Serving, guardrails and drift
+
+**Learning outcomes**
+- Explain the central ideas in serving, guardrails and drift and relate them to rag and model serving.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Serving, guardrails and drift. Connect the result to the module's wider engineering objective: Profile latency and quality; document guardrails, prompt-injection risks, monitoring and model/data drift.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Sentence Transformers documentation; pgvector or FAISS docs; vLLM documentation; OWASP LLM Top 10. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+## Module 11: Threat modeling and secure SDLC
+
+### Module 11 — Day 1: Assets, trust boundaries and attack surfaces
+
+**Learning outcomes**
+- Explain the central ideas in assets, trust boundaries and attack surfaces and relate them to threat modeling and secure sdlc.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Assets, trust boundaries and attack surfaces. Connect the result to the module's wider engineering objective: Inventory assets, actors, trust boundaries and entry points for a small web service.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+OWASP ASVS and SAMM; STRIDE references; Semgrep, Trivy and GitHub Actions documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 11 — Day 2: STRIDE threat modelling
+
+**Learning outcomes**
+- Explain the central ideas in stride threat modelling and relate them to threat modeling and secure sdlc.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: STRIDE threat modelling. Connect the result to the module's wider engineering objective: Apply STRIDE to identify spoofing, tampering, repudiation, information disclosure, denial of service and privilege escalation.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+OWASP ASVS and SAMM; STRIDE references; Semgrep, Trivy and GitHub Actions documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 11 — Day 3: SAST, dependency and SBOM checks
+
+**Learning outcomes**
+- Explain the central ideas in sast, dependency and sbom checks and relate them to threat modeling and secure sdlc.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: SAST, dependency and SBOM checks. Connect the result to the module's wider engineering objective: Add static analysis, dependency scanning and SBOM generation to a GitHub Actions pipeline.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+OWASP ASVS and SAMM; STRIDE references; Semgrep, Trivy and GitHub Actions documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 11 — Day 4: DAST and signed artefacts
+
+**Learning outcomes**
+- Explain the central ideas in dast and signed artefacts and relate them to threat modeling and secure sdlc.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: DAST and signed artefacts. Connect the result to the module's wider engineering objective: Run dynamic testing only against an owned lab; verify signatures and provenance of release artefacts.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+OWASP ASVS and SAMM; STRIDE references; Semgrep, Trivy and GitHub Actions documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 11 — Day 5: Remediation and secure release gate
+
+**Learning outcomes**
+- Explain the central ideas in remediation and secure release gate and relate them to threat modeling and secure sdlc.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Remediation and secure release gate. Connect the result to the module's wider engineering objective: Prioritise findings by exploitability and impact; produce remediation evidence and a release decision.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+OWASP ASVS and SAMM; STRIDE references; Semgrep, Trivy and GitHub Actions documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+## Module 12: Linux and Kubernetes hardening
+
+### Module 12 — Day 1: Linux processes, namespaces and cgroups
+
+**Learning outcomes**
+- Explain the central ideas in linux processes, namespaces and cgroups and relate them to linux and kubernetes hardening.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Linux processes, namespaces and cgroups. Connect the result to the module's wider engineering objective: Explain process isolation, namespaces and cgroups; inspect resource limits in a local container.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Linux kernel docs; Kubernetes security concepts; Kubernetes RBAC and Pod Security documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 12 — Day 2: Capabilities, seccomp and AppArmor
+
+**Learning outcomes**
+- Explain the central ideas in capabilities, seccomp and apparmor and relate them to linux and kubernetes hardening.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Capabilities, seccomp and AppArmor. Connect the result to the module's wider engineering objective: Compare Linux capabilities, seccomp filters and AppArmor profiles; apply least privilege in a lab.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Linux kernel docs; Kubernetes security concepts; Kubernetes RBAC and Pod Security documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 12 — Day 3: Kubernetes identity and RBAC
+
+**Learning outcomes**
+- Explain the central ideas in kubernetes identity and rbac and relate them to linux and kubernetes hardening.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Kubernetes identity and RBAC. Connect the result to the module's wider engineering objective: Model Kubernetes service accounts, roles and role bindings; remove unnecessary permissions.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Linux kernel docs; Kubernetes security concepts; Kubernetes RBAC and Pod Security documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 12 — Day 4: Pod Security and network policy
+
+**Learning outcomes**
+- Explain the central ideas in pod security and network policy and relate them to linux and kubernetes hardening.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Pod Security and network policy. Connect the result to the module's wider engineering objective: Apply Pod Security Standards and network policies; reason about ingress, egress and default-deny posture.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Linux kernel docs; Kubernetes security concepts; Kubernetes RBAC and Pod Security documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 12 — Day 5: Negative tests and hardening review
+
+**Learning outcomes**
+- Explain the central ideas in negative tests and hardening review and relate them to linux and kubernetes hardening.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Negative tests and hardening review. Connect the result to the module's wider engineering objective: Run negative tests proving prohibited actions fail; record manifests, assumptions and rollback steps.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Linux kernel docs; Kubernetes security concepts; Kubernetes RBAC and Pod Security documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+## Module 13: Cryptography and zero trust
+
+### Module 13 — Day 1: Security properties and TLS
+
+**Learning outcomes**
+- Explain the central ideas in security properties and tls and relate them to cryptography and zero trust.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Security properties and TLS. Connect the result to the module's wider engineering objective: Distinguish confidentiality, integrity, authenticity and availability; map TLS to the threats it addresses.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+OWASP Cryptographic Storage Cheat Sheet; OpenSSL docs; NIST cryptographic guidance. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 13 — Day 2: Public-key roles and certificates
+
+**Learning outcomes**
+- Explain the central ideas in public-key roles and certificates and relate them to cryptography and zero trust.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Public-key roles and certificates. Connect the result to the module's wider engineering objective: Explain public/private key roles, certificate chains, signatures and certificate validation.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+OWASP Cryptographic Storage Cheat Sheet; OpenSSL docs; NIST cryptographic guidance. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 13 — Day 3: AES-GCM and authenticated encryption
+
+**Learning outcomes**
+- Explain the central ideas in aes-gcm and authenticated encryption and relate them to cryptography and zero trust.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: AES-GCM and authenticated encryption. Connect the result to the module's wider engineering objective: Use a maintained library for AES-GCM; understand nonce uniqueness, authentication tags and key handling.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+OWASP Cryptographic Storage Cheat Sheet; OpenSSL docs; NIST cryptographic guidance. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 13 — Day 4: mTLS identity and rotation
+
+**Learning outcomes**
+- Explain the central ideas in mtls identity and rotation and relate them to cryptography and zero trust.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: mTLS identity and rotation. Connect the result to the module's wider engineering objective: Configure mutual TLS in an isolated lab; rotate certificates and test expiry and trust failures.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+OWASP Cryptographic Storage Cheat Sheet; OpenSSL docs; NIST cryptographic guidance. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 13 — Day 5: Zero-trust service design
+
+**Learning outcomes**
+- Explain the central ideas in zero-trust service design and relate them to cryptography and zero trust.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Zero-trust service design. Connect the result to the module's wider engineering objective: Design identity-aware service access and document trust assumptions, lifecycle and security tests.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+OWASP Cryptographic Storage Cheat Sheet; OpenSSL docs; NIST cryptographic guidance. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+## Module 14: SLI, SLO and observability
+
+### Module 14 — Day 1: Service indicators and objectives
+
+**Learning outcomes**
+- Explain the central ideas in service indicators and objectives and relate them to sli, slo and observability.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Service indicators and objectives. Connect the result to the module's wider engineering objective: Define user-centred SLIs for availability and latency; specify numerator, denominator and measurement window.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Google SRE Workbook; Prometheus documentation; OpenTelemetry docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 14 — Day 2: Error budgets and alert design
+
+**Learning outcomes**
+- Explain the central ideas in error budgets and alert design and relate them to sli, slo and observability.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Error budgets and alert design. Connect the result to the module's wider engineering objective: Calculate an error budget and design alerts that signal actionable user impact rather than noise.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Google SRE Workbook; Prometheus documentation; OpenTelemetry docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 14 — Day 3: Metrics and Prometheus
+
+**Learning outcomes**
+- Explain the central ideas in metrics and prometheus and relate them to sli, slo and observability.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Metrics and Prometheus. Connect the result to the module's wider engineering objective: Instrument a demo service with counters, gauges and histograms; query metrics in Prometheus.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Google SRE Workbook; Prometheus documentation; OpenTelemetry docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 14 — Day 4: Tracing and OpenTelemetry
+
+**Learning outcomes**
+- Explain the central ideas in tracing and opentelemetry and relate them to sli, slo and observability.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Tracing and OpenTelemetry. Connect the result to the module's wider engineering objective: Trace a request across services with OpenTelemetry; connect traces, logs and metrics using correlation context.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Google SRE Workbook; Prometheus documentation; OpenTelemetry docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 14 — Day 5: Dashboard and SLO review
+
+**Learning outcomes**
+- Explain the central ideas in dashboard and slo review and relate them to sli, slo and observability.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Dashboard and SLO review. Connect the result to the module's wider engineering objective: Build a dashboard, set an SLO and explain alert thresholds, data gaps and operational ownership.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Google SRE Workbook; Prometheus documentation; OpenTelemetry docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+## Module 15: Resilience and incident response
+
+### Module 15 — Day 1: Failure modes and dependency mapping
+
+**Learning outcomes**
+- Explain the central ideas in failure modes and dependency mapping and relate them to resilience and incident response.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Failure modes and dependency mapping. Connect the result to the module's wider engineering objective: Map critical dependencies and failure domains; identify single points of failure and cascading risk.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Google SRE book; resilience engineering patterns; Chaos Engineering principles. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 15 — Day 2: Retries, jitter and circuit breakers
+
+**Learning outcomes**
+- Explain the central ideas in retries, jitter and circuit breakers and relate them to resilience and incident response.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Retries, jitter and circuit breakers. Connect the result to the module's wider engineering objective: Implement bounded retries with exponential backoff and jitter; explain retry storms and idempotency.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Google SRE book; resilience engineering patterns; Chaos Engineering principles. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 15 — Day 3: Load shedding and graceful degradation
+
+**Learning outcomes**
+- Explain the central ideas in load shedding and graceful degradation and relate them to resilience and incident response.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Load shedding and graceful degradation. Connect the result to the module's wider engineering objective: Apply timeouts, circuit breakers, bulkheads and load shedding; preserve core user journeys under stress.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Google SRE book; resilience engineering patterns; Chaos Engineering principles. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 15 — Day 4: Controlled fault injection
+
+**Learning outcomes**
+- Explain the central ideas in controlled fault injection and relate them to resilience and incident response.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Controlled fault injection. Connect the result to the module's wider engineering objective: Inject controlled faults in a local isolated environment; measure recovery and verify rollback procedures.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Google SRE book; resilience engineering patterns; Chaos Engineering principles. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 15 — Day 5: Incident response and postmortem
+
+**Learning outcomes**
+- Explain the central ideas in incident response and postmortem and relate them to resilience and incident response.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Incident response and postmortem. Connect the result to the module's wider engineering objective: Write an incident timeline and blameless postmortem with impact, root causes, actions and owners.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Google SRE book; resilience engineering patterns; Chaos Engineering principles. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+## Module 16: Capacity estimation
+
+### Module 16 — Day 1: Workload assumptions and QPS
+
+**Learning outcomes**
+- Explain the central ideas in workload assumptions and qps and relate them to capacity estimation.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Workload assumptions and QPS. Connect the result to the module's wider engineering objective: Convert user activity assumptions into average and peak requests per second; state concurrency and burst assumptions.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+AWS Well-Architected reliability/performance pillars; Google SRE capacity planning; cloud provider pricing calculators. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 16 — Day 2: Storage and retention growth
+
+**Learning outcomes**
+- Explain the central ideas in storage and retention growth and relate them to capacity estimation.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Storage and retention growth. Connect the result to the module's wider engineering objective: Estimate data generated per user, indexes, replication overhead and retention growth.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+AWS Well-Architected reliability/performance pillars; Google SRE capacity planning; cloud provider pricing calculators. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 16 — Day 3: Bandwidth, I/O and memory models
+
+**Learning outcomes**
+- Explain the central ideas in bandwidth, i/o and memory models and relate them to capacity estimation.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Bandwidth, I/O and memory models. Connect the result to the module's wider engineering objective: Estimate bandwidth, disk I/O, RAM and VRAM from explicit workloads; separate theoretical from measured capacity.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+AWS Well-Architected reliability/performance pillars; Google SRE capacity planning; cloud provider pricing calculators. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 16 — Day 4: Bottlenecks and sensitivity analysis
+
+**Learning outcomes**
+- Explain the central ideas in bottlenecks and sensitivity analysis and relate them to capacity estimation.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Bottlenecks and sensitivity analysis. Connect the result to the module's wider engineering objective: Identify bottlenecks with sensitivity analysis; model uncertainty and headroom rather than a single magic number.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+AWS Well-Architected reliability/performance pillars; Google SRE capacity planning; cloud provider pricing calculators. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 16 — Day 5: 100M-user scenario workbook
+
+**Learning outcomes**
+- Explain the central ideas in 100m-user scenario workbook and relate them to capacity estimation.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: 100M-user scenario workbook. Connect the result to the module's wider engineering objective: Build a capacity workbook for a hypothetical 100M-DAU service and defend assumptions and ranges.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+AWS Well-Architected reliability/performance pillars; Google SRE capacity planning; cloud provider pricing calculators. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+## Module 17: Caching and hot-key mitigation
+
+### Module 17 — Day 1: Cache patterns and consistency
+
+**Learning outcomes**
+- Explain the central ideas in cache patterns and consistency and relate them to caching and hot-key mitigation.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Cache patterns and consistency. Connect the result to the module's wider engineering objective: Compare cache-aside, read-through, write-through and write-back; define consistency expectations.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Redis documentation; caching design patterns; distributed systems texts. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 17 — Day 2: TTL and invalidation
+
+**Learning outcomes**
+- Explain the central ideas in ttl and invalidation and relate them to caching and hot-key mitigation.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: TTL and invalidation. Connect the result to the module's wider engineering objective: Design TTL and invalidation rules; analyse stale reads and cache/database divergence.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Redis documentation; caching design patterns; distributed systems texts. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 17 — Day 3: Thundering herd and stampede control
+
+**Learning outcomes**
+- Explain the central ideas in thundering herd and stampede control and relate them to caching and hot-key mitigation.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Thundering herd and stampede control. Connect the result to the module's wider engineering objective: Simulate a cache stampede and apply request coalescing, jittered expiry and stale-while-revalidate.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Redis documentation; caching design patterns; distributed systems texts. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 17 — Day 4: Consistent hashing and hot partitions
+
+**Learning outcomes**
+- Explain the central ideas in consistent hashing and hot partitions and relate them to caching and hot-key mitigation.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Consistent hashing and hot partitions. Connect the result to the module's wider engineering objective: Explain consistent hashing, virtual nodes and hot-key detection; distinguish balanced nodes from balanced keys.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Redis documentation; caching design patterns; distributed systems texts. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 17 — Day 5: Load-test mitigation strategies
+
+**Learning outcomes**
+- Explain the central ideas in load-test mitigation strategies and relate them to caching and hot-key mitigation.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Load-test mitigation strategies. Connect the result to the module's wider engineering objective: Load-test alternative mitigations and report hit rate, tail latency, freshness and failure behaviour.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Redis documentation; caching design patterns; distributed systems texts. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+## Module 18: Sharding and transactions
+
+### Module 18 — Day 1: Partition keys and data locality
+
+**Learning outcomes**
+- Explain the central ideas in partition keys and data locality and relate them to sharding and transactions.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Partition keys and data locality. Connect the result to the module's wider engineering objective: Choose partition keys from access patterns; compare range and hash partitioning and explain locality trade-offs.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+PostgreSQL partitioning documentation; distributed transaction references; Jepsen analyses. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 18 — Day 2: Rebalancing and hot shards
+
+**Learning outcomes**
+- Explain the central ideas in rebalancing and hot shards and relate them to sharding and transactions.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Rebalancing and hot shards. Connect the result to the module's wider engineering objective: Model shard skew, hot partitions and rebalancing; estimate data movement and operational risk.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+PostgreSQL partitioning documentation; distributed transaction references; Jepsen analyses. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 18 — Day 3: Two-phase commit
+
+**Learning outcomes**
+- Explain the central ideas in two-phase commit and relate them to sharding and transactions.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Two-phase commit. Connect the result to the module's wider engineering objective: Trace prepare and commit phases in two-phase commit; identify blocking and failure states.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+PostgreSQL partitioning documentation; distributed transaction references; Jepsen analyses. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 18 — Day 4: Coordinator failure and recovery
+
+**Learning outcomes**
+- Explain the central ideas in coordinator failure and recovery and relate them to sharding and transactions.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Coordinator failure and recovery. Connect the result to the module's wider engineering objective: Analyse coordinator loss, participant timeouts and recovery logs; compare alternatives and consistency trade-offs.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+PostgreSQL partitioning documentation; distributed transaction references; Jepsen analyses. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 18 — Day 5: Sharded ledger design
+
+**Learning outcomes**
+- Explain the central ideas in sharded ledger design and relate them to sharding and transactions.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Sharded ledger design. Connect the result to the module's wider engineering objective: Design a sharded ledger with sequence diagrams, invariants, failure matrix and consistency analysis.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+PostgreSQL partitioning documentation; distributed transaction references; Jepsen analyses. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+## Module 19: Kafka topology and idempotency
+
+### Module 19 — Day 1: Topics, partitions and ordering
+
+**Learning outcomes**
+- Explain the central ideas in topics, partitions and ordering and relate them to kafka topology and idempotency.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Topics, partitions and ordering. Connect the result to the module's wider engineering objective: Design topics, partition keys and replication assumptions; explain ordering within a partition.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Apache Kafka documentation; Kafka design and delivery semantics. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 19 — Day 2: Consumer groups and offsets
+
+**Learning outcomes**
+- Explain the central ideas in consumer groups and offsets and relate them to kafka topology and idempotency.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Consumer groups and offsets. Connect the result to the module's wider engineering objective: Trace consumer-group assignment, offset commits and rebalances; avoid committing before durable processing.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Apache Kafka documentation; Kafka design and delivery semantics. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 19 — Day 3: Delivery semantics and replay
+
+**Learning outcomes**
+- Explain the central ideas in delivery semantics and replay and relate them to kafka topology and idempotency.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Delivery semantics and replay. Connect the result to the module's wider engineering objective: Compare at-most-once, at-least-once and exactly-once claims; understand replay and duplicate delivery.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Apache Kafka documentation; Kafka design and delivery semantics. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 19 — Day 4: Idempotent event processing
+
+**Learning outcomes**
+- Explain the central ideas in idempotent event processing and relate them to kafka topology and idempotency.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Idempotent event processing. Connect the result to the module's wider engineering objective: Implement an idempotent consumer using event IDs and durable deduplication; test duplicate and out-of-order events.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Apache Kafka documentation; Kafka design and delivery semantics. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 19 — Day 5: Event-ledger operational runbook
+
+**Learning outcomes**
+- Explain the central ideas in event-ledger operational runbook and relate them to kafka topology and idempotency.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Event-ledger operational runbook. Connect the result to the module's wider engineering objective: Document topology, retention, failure recovery, lag monitoring and operational procedures.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Apache Kafka documentation; Kafka design and delivery semantics. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+## Module 20: Architecture catalog and ADR defense
+
+### Module 20 — Day 1: Architecture trade-offs and quality attributes
+
+**Learning outcomes**
+- Explain the central ideas in architecture trade-offs and quality attributes and relate them to architecture catalog and adr defense.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Architecture trade-offs and quality attributes. Connect the result to the module's wider engineering objective: Compare availability, consistency, latency, cost, security and operability; frame design decisions as trade-offs.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Architecture Decision Records; Google Cloud Architecture Framework; AWS Well-Architected Framework. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 20 — Day 2: Messaging and video delivery designs
+
+**Learning outcomes**
+- Explain the central ideas in messaging and video delivery designs and relate them to architecture catalog and adr defense.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Messaging and video delivery designs. Connect the result to the module's wider engineering objective: Design messaging and video delivery systems; estimate traffic, storage, caching and failure domains.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Architecture Decision Records; Google Cloud Architecture Framework; AWS Well-Architected Framework. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 20 — Day 3: Clinical-data and telemetry networks
+
+**Learning outcomes**
+- Explain the central ideas in clinical-data and telemetry networks and relate them to architecture catalog and adr defense.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Clinical-data and telemetry networks. Connect the result to the module's wider engineering objective: Design privacy-conscious clinical-data exchange and telemetry ingestion; address provenance, access and retention.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Architecture Decision Records; Google Cloud Architecture Framework; AWS Well-Architected Framework. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 20 — Day 4: Ten architecture decision records
+
+**Learning outcomes**
+- Explain the central ideas in ten architecture decision records and relate them to architecture catalog and adr defense.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Ten architecture decision records. Connect the result to the module's wider engineering objective: Write ten concise ADRs with context, options, decision, consequences, risks and validation evidence.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Architecture Decision Records; Google Cloud Architecture Framework; AWS Well-Architected Framework. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+### Module 20 — Day 5: Technical defense and design binder
+
+**Learning outcomes**
+- Explain the central ideas in technical defense and design binder and relate them to architecture catalog and adr defense.
+- Apply the ideas to a small, observable engineering problem.
+- Defend a design choice using tests, measurements or a reasoned written argument.
+
+**Lesson and worked example**
+Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Technical defense and design binder. Connect the result to the module's wider engineering objective: Assemble architecture diagrams, threat models, capacity assumptions and a technical defense of design choices.
+
+**Guided studio**
+1. Create a minimal example that isolates the concept.
+2. Run it with a normal input and at least two edge cases.
+3. Observe behaviour with an appropriate test, debugger, profiler or trace.
+4. Change one assumption and record how the result changes.
+5. Explain one failure mode and how you would detect it.
+
+**Independent practice**
+- Complete one implementation or worked calculation without copying the guided example.
+- Add at least three tests, including a boundary or failure case.
+- Write a short comparison of two possible approaches, including their trade-offs.
+
+**Knowledge check**
+1. Define the principal concept in your own words.
+2. What assumption would make the example fail?
+3. Which test or measurement would provide the strongest evidence that your solution works?
+4. What is one limitation that should be disclosed to a reviewer?
+
+**Homework and evidence**
+Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+
+**Suggested open resources**
+Architecture Decision Records; Google Cloud Architecture Framework; AWS Well-Architected Framework. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+
+---
+
+## Year 6 portfolio assessment
+
+Submit four cumulative portfolios: (T601) C++/Rust/Go systems and storage benchmark; (T602) tensor, model-adaptation and evaluated RAG experiments; (T603) secure SDLC, hardening, cryptography and SRE dossier; (T604) capacity, caching, sharding, Kafka and architecture decision binder. Each portfolio must include source, reproducible steps, tests, results, assumptions, limitations and a short technical reflection. GPU-heavy training is optional and must not incur costs without approval.
