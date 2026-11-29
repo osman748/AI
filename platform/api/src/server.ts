@@ -359,6 +359,52 @@ app.delete("/api/research-notes/:noteId", authenticate, asyncRoute(async (req, r
   return res.status(204).send();
 }));
 
+app.get("/api/admin/users", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({ q: z.string().trim().max(120).optional(), limit: z.coerce.number().int().min(1).max(100).default(50), cursor: z.string().optional() }).safeParse(req.query);
+  if (!parsed.success) return res.status(400).json({ error: "Invalid user search parameters." });
+  const where: Prisma.UserWhereInput = parsed.data.q ? {
+    OR: [
+      { name: { contains: parsed.data.q, mode: "insensitive" } },
+      { email: { contains: parsed.data.q, mode: "insensitive" } }
+    ]
+  } : {};
+  const users = await prisma.user.findMany({
+    where,
+    take: parsed.data.limit,
+    ...(parsed.data.cursor ? { skip: 1, cursor: { id: parsed.data.cursor } } : {}),
+    orderBy: { createdAt: "desc" },
+    select: { id: true, name: true, email: true, role: true, createdAt: true }
+  });
+  return res.json({ users, nextCursor: users.length === parsed.data.limit ? users[users.length - 1]?.id : null });
+}));
+
+app.patch("/api/admin/users/:userId/role", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({ role: z.nativeEnum(UserRole) }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Choose a valid account role." });
+  const target = await prisma.user.findUnique({ where: { id: req.params.userId } });
+  if (!target) return res.status(404).json({ error: "User not found." });
+  if (target.id === req.user!.id && parsed.data.role !== "ADMIN") return res.status(400).json({ error: "You cannot remove your own administrator role." });
+  if (target.role === "ADMIN" && parsed.data.role !== "ADMIN") {
+    const admins = await prisma.user.count({ where: { role: "ADMIN" } });
+    if (admins <= 1) return res.status(409).json({ error: "The final administrator account cannot be demoted." });
+  }
+  const user = await prisma.user.update({ where: { id: target.id }, data: { role: parsed.data.role }, select: { id: true, name: true, email: true, role: true } });
+  await audit(req, "USER_ROLE_CHANGED", "User", user.id, { previousRole: target.role, newRole: user.role });
+  return res.json({ user });
+}));
+
+app.get("/api/admin/audit-events", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({ limit: z.coerce.number().int().min(1).max(100).default(50), cursor: z.string().optional() }).safeParse(req.query);
+  if (!parsed.success) return res.status(400).json({ error: "Invalid audit pagination parameters." });
+  const events = await prisma.auditEvent.findMany({
+    take: parsed.data.limit,
+    ...(parsed.data.cursor ? { skip: 1, cursor: { id: parsed.data.cursor } } : {}),
+    include: { actor: { select: { name: true, email: true } } },
+    orderBy: { createdAt: "desc" }
+  });
+  return res.json({ events, nextCursor: events.length === parsed.data.limit ? events[events.length - 1]?.id : null });
+}));
+
 app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
   console.error(err);
   if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") return res.status(409).json({ error: "A record with that unique value already exists." });
