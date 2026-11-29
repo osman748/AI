@@ -75,6 +75,7 @@ pg_restore --clean --if-exists --no-owner --no-acl --dbname "$RESTORE_DATABASE_U
 Implemented:
 - Password hashing with bcrypt.
 - JWT authentication; the API reloads the user's role from the database rather than trusting a role claim.
+- Password-reset tokens are single-use and hashed at rest; a successful reset increments the session version and invalidates previously issued JWT sessions.
 - Role-protected instructor and administrator endpoints.
 - Rate limiting on authentication and research search routes.
 - Helmet security headers, CORS origin allowlisting and Zod request validation.
