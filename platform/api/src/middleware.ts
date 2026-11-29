@@ -1,4 +1,4 @@
-import type { NextFunction, RequestHandler, Response } from "express";
+import type { RequestHandler } from "express";
 import jwt from "jsonwebtoken";
 import { prisma } from "./db.js";
 import type { AuthRequest, AuthUser } from "./types.js";
