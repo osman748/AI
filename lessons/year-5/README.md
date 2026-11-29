@@ -307,21 +307,154 @@ Submit a runnable NestJS service, module diagram, DTOs, validation configuration
 - Jest documentation: https://jestjs.io/docs/getting-started — free official documentation.
 - Supertest: https://github.com/ladjs/supertest — open-source HTTP testing library; inspect current licence.
 
-## Day 5: Authentication and OAuth 2.0
+## Day 5: Authentication, authorization and OAuth 2.0
 
-**Lesson:** Principals, scopes, authorization code flow, PKCE and token lifetimes; never store plaintext secrets.
+**Study time:** 110–140 minutes  
+**Prerequisites:** HTTP, API design, browser/server architecture, cryptographic hash basics and role-based access control.  
+**Tools:** Local test identity provider or OAuth playground, browser developer tools, HTTP client and a diagramming tool.
 
-**Practical and evidence:** Draw a secure OAuth flow and identify trust boundaries.
+### Learning outcomes
+1. Distinguish authentication from authorization.
+2. Identify principals, clients, resources, scopes and trust boundaries.
+3. Explain the OAuth 2.0 authorization-code flow with PKCE.
+4. Distinguish OAuth authorization from OpenID Connect authentication.
+5. Design safe token handling and least-privilege permissions.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 1. Authentication versus authorization
+Authentication establishes which principal is making a request. Authorization decides what that principal is allowed to do. A user may be authenticated but not permitted to grade an assignment or read another learner's private records.
 
-## Day 6: JWT and session security
+A **principal** is an entity whose identity is represented to the system. A **client** is software acting on behalf of a user or itself. A **resource server** hosts protected resources. An **authorization server** issues tokens and manages authorisation decisions. A **scope** represents a bounded permission requested by a client.
 
-**Lesson:** Claims, signatures, expiry, issuer/audience checks, refresh and revocation trade-offs.
+### 2. OAuth 2.0 and OpenID Connect
+OAuth 2.0 is an authorisation framework for delegated access. It is not, by itself, an identity protocol. OpenID Connect (OIDC) adds an identity layer and defines an ID token and user identity claims. Do not treat an access token as an ID token or assume that every OAuth access token is a JWT.
 
-**Practical and evidence:** Validate tokens safely in a local test; do not invent cryptographic algorithms.
+For user sign-in, use a recognised OIDC provider and a maintained client library. Do not invent your own authentication protocol.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 3. Authorization-code flow with PKCE
+A browser/mobile public client cannot safely keep a client secret. PKCE binds the authorisation request to the later token exchange using a high-entropy verifier and derived challenge:
+1. Client creates a random code verifier and computes a code challenge.
+2. Client redirects the user to the authorisation server with client ID, redirect URI, requested scopes, state, nonce where applicable and the challenge.
+3. User authenticates and consents at the provider.
+4. Provider redirects to the registered URI with a short-lived authorisation code.
+5. Client validates state and exchanges the code plus verifier.
+6. Provider returns tokens according to the protocol and client type.
+
+State protects against request forgery/correlation errors. OIDC nonce binds the ID token to the authentication request. Redirect URIs must be registered and validated exactly according to provider rules.
+
+### 4. Trust boundaries and token storage
+Treat tokens as bearer credentials: anyone who obtains a valid bearer token may be able to use it. Avoid storing long-lived sensitive tokens in JavaScript-accessible storage when a secure server-side session or HttpOnly cookie architecture is feasible. Cookie-based sessions require Secure, HttpOnly and appropriate SameSite settings, plus CSRF protection based on the application design.
+
+Never place access tokens in URLs, logs, analytics events or screenshots. Use TLS for all credential and token exchanges.
+
+### 5. Worked authorization decision
+A learner requests GET /api/submissions/123. The server authenticates the principal, loads the submission and checks whether the principal is the owner or has an explicitly authorised instructor/admin role. Knowing the submission ID is not permission. This is an object-level authorization check and prevents insecure direct object reference (IDOR).
+
+### 6. Guided lab
+1. Draw the authorization-code + PKCE flow with browser, client, authorization server and resource server.
+2. Mark every redirect and token exchange.
+3. Identify where TLS, state, nonce and PKCE are used.
+4. Model scopes such as courses:read, submissions:write and grades:read.
+5. Define server-side authorization rules for learner, instructor and admin roles.
+6. Write tests for unauthenticated, authenticated-but-forbidden and authorised requests.
+7. Inspect a local test flow; never paste real production tokens into a public decoder or third-party website.
+
+### 7. Independent practice
+Design OIDC sign-in for a learning platform with web and mobile clients. Define redirect URIs, PKCE, state/nonce handling, token audience and session establishment. Add an object-level permission matrix for courses, lessons, assignments, submissions and grades. Include a threat model for token theft, CSRF, redirect manipulation, IDOR and privilege escalation.
+
+### 8. Knowledge check
+1. What is the difference between authentication and authorization?  
+   **Answer:** Authentication establishes identity; authorization decides permitted actions.
+2. Is OAuth 2.0 itself an identity protocol?  
+   **Answer:** No. OpenID Connect adds an identity layer on top of OAuth 2.0.
+3. Why use PKCE for public clients?  
+   **Answer:** It binds the authorisation request to the token exchange without relying on a confidential client secret.
+4. What does state help protect?  
+   **Answer:** It correlates the authorisation response to the initiating request and helps mitigate CSRF-style attacks.
+5. Does knowing a resource ID grant access?  
+   **Answer:** No. The server must perform object-level authorization checks.
+
+### 9. Mastery evidence
+Submit a sequence diagram, scope and role matrix, threat model, token-handling policy and automated tests for owner, instructor, admin, unauthenticated and forbidden cases. Explain why OAuth and OIDC must not be conflated.
+
+### 10. References
+- RFC 6749, OAuth 2.0: https://www.rfc-editor.org/rfc/rfc6749 — free IETF standard; consult current security BCPs as well.
+- RFC 7636, Proof Key for Code Exchange (PKCE): https://www.rfc-editor.org/rfc/rfc7636 — free IETF standard.
+- OpenID Connect Core 1.0: https://openid.net/specs/openid-connect-core-1_0.html — free specification.
+- RFC 9700, Best Current Practice for OAuth 2.0 Security: https://www.rfc-editor.org/rfc/rfc9700 — free IETF security guidance.
+- OWASP Authorization Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html — free security guidance.
+
+## Day 6: JWT, sessions, refresh and revocation security
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** HTTP, authentication, OAuth/OIDC concepts, cryptographic signatures and secure cookie handling.  
+**Tools:** Local application, maintained JWT library, browser developer tools and automated security tests.
+
+### Learning outcomes
+1. Explain JWT structure and distinguish signed, encrypted and unsigned tokens.
+2. Validate signature, issuer, audience, expiry and permitted algorithm.
+3. Compare server-side sessions with self-contained access tokens.
+4. Design refresh-token rotation, revocation and session invalidation.
+5. Identify common JWT implementation failures.
+
+### 1. JWT structure
+A JSON Web Token (JWT) commonly uses three Base64URL-encoded parts: header, payload and signature. The payload contains claims such as issuer (iss), subject (sub), audience (aud), expiry (exp) and issued-at (iat). A signed JWT provides integrity/authenticity under the chosen signing algorithm; it does not automatically encrypt the payload. Anyone holding the token can generally decode its header and payload.
+
+Do not put passwords, private keys or sensitive personal data in a signed-but-unencrypted JWT.
+
+### 2. Signature validation
+A verifier must use a trusted key and an explicitly permitted algorithm. It should validate:
+- signature;
+- issuer;
+- audience;
+- expiry and not-before where used;
+- token type and expected claim structure;
+- key identifier and rotation rules.
+
+Do not accept whatever algorithm the untrusted token header requests. Do not disable signature verification. Use a maintained library and follow its secure validation APIs.
+
+### 3. Sessions versus self-contained access tokens
+A server-side session stores session state on the server and sends the client an opaque session identifier. Revocation can be immediate by invalidating the session record. A self-contained access token can be verified without a database lookup, but revocation is harder until expiry unless the system uses a denylist, token-version check or other stateful mechanism.
+
+A short-lived access token plus a rotating refresh token is a common design. The refresh token is more sensitive because it can obtain new access tokens. Store and rotate it carefully, detect reuse and revoke the token family when reuse is detected.
+
+### 4. Worked threat: stolen bearer token
+If an attacker steals a valid bearer access token, they may use it until it expires or is revoked. Mitigations include TLS, short access-token lifetime, secure storage, audience restriction, refresh rotation, anomaly detection and revocation mechanisms. A JWT signature does not prevent replay by someone who possesses the token.
+
+### 5. Guided lab
+1. Generate a local test token using a maintained library and a non-production key.
+2. Validate it with explicit issuer, audience, expiry and algorithm settings.
+3. Alter one payload byte and verify signature failure.
+4. Test expired, wrong-issuer, wrong-audience and not-yet-valid tokens.
+5. Implement a session-version or token-revocation check in a local test service.
+6. Implement refresh rotation with one-time use and reuse detection.
+7. Verify that tokens never appear in application logs or URL query strings.
+
+Never use real production keys in a classroom exercise. Do not create a custom cryptographic implementation.
+
+### 6. Independent practice
+Compare a cookie-backed server session and JWT access-token architecture for a university platform. Evaluate logout, password reset, device management, instructor role changes, revocation, CSRF/XSS exposure and operational complexity. Select one design for the stated threat model and document the trade-offs.
+
+### 7. Knowledge check
+1. Does a signed JWT hide its payload?  
+   **Answer:** No. Signing protects integrity; encryption is a separate mechanism.
+2. Why validate audience?  
+   **Answer:** To ensure the token was issued for the intended resource server.
+3. What is a refresh-token rotation policy?  
+   **Answer:** Each refresh exchanges the current token for a new one and invalidates the old token; reuse can indicate theft.
+4. Why can stateless JWT revocation be difficult?  
+   **Answer:** A verifier may accept the token until expiry unless an additional revocation or version check exists.
+5. Does a valid signature prove the user is authorised for every resource?  
+   **Answer:** No. Authentication and token validity do not replace role and object-level authorization.
+
+### 8. Mastery evidence
+Submit a validation policy, threat model, tests for signature/issuer/audience/expiry failures, refresh-rotation design, revocation strategy and comparison with server-side sessions. Include proof that secrets and tokens are excluded from logs and source control.
+
+### 9. References
+- RFC 7519, JSON Web Token: https://www.rfc-editor.org/rfc/rfc7519 — free IETF standard.
+- RFC 8725, JSON Web Token Best Current Practices: https://www.rfc-editor.org/rfc/rfc8725 — free IETF security guidance.
+- RFC 9700, OAuth 2.0 Security Best Current Practice: https://www.rfc-editor.org/rfc/rfc9700 — free IETF guidance.
+- OWASP JSON Web Token Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html — free security guidance.
+- OWASP Session Management Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html — free security guidance.
 
 ## Day 7: Relational transactions and rollback
 
