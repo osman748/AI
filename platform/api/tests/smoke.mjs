@@ -101,6 +101,10 @@ try {
   assert(grades.submissions?.[0]?.score === 9 && grades.submissions?.[0]?.feedback === "Good test submission.", "Learner cannot retrieve grading feedback.");
   const progress = await request(`/api/courses/${courseId}/lessons/1/complete`, { method: "POST", token: learnerToken });
   assert(progress.progress?.completed === true, "Lesson completion did not persist.");
+  const certificate = await request(`/api/courses/${courseId}/certificate`, { method: "POST", token: learnerToken });
+  assert(certificate.certificate?.certificateNumber?.startsWith("NOVA-"), "Course completion certificate was not issued.");
+  const verified = await request(`/api/certificates/${certificate.certificate.certificateNumber}/verify`);
+  assert(verified.valid === true && verified.certificate.learnerName === "Nova Test Learner", "Public certificate verification failed.");
   const users = await request("/api/admin/users?limit=100", { token: adminLogin.token });
   assert(users.users?.some(user => user.id === learnerId), "Administrator user listing is missing the learner.");
   const changedRole = await request(`/api/admin/users/${learnerId}/role`, { method: "PATCH", token: adminLogin.token, body: { role: "INSTRUCTOR" } });
