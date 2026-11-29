@@ -1,0 +1,48 @@
+name: Nova encrypted database backup
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * 0"
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    if: ${{ vars.NOVA_BACKUP_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Install PostgreSQL client and GPG
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client gnupg
+      - name: Create and encrypt logical backup
+        env:
+          DATABASE_URL: ${{ secrets.NOVA_BACKUP_DATABASE_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.NOVA_BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [ -z "${DATABASE_URL}" ] || [ -z "${BACKUP_PASSPHRASE}" ]; then
+            echo "::error::Set NOVA_BACKUP_DATABASE_URL and NOVA_BACKUP_PASSPHRASE in repository secrets."
+            exit 1
+          fi
+          stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+          dump="/tmp/nova-${stamp}.dump"
+          encrypted="/tmp/nova-${stamp}.dump.gpg"
+          pg_dump --format=custom --no-owner --no-acl "${DATABASE_URL}" --file "${dump}"
+          pg_restore --list "${dump}" >/tmp/nova-restore-list.txt
+          gpg --batch --yes --pinentry-mode loopback --passphrase "${BACKUP_PASSPHRASE}" --symmetric --cipher-algo AES256 --output "${encrypted}" "${dump}"
+          gpg --batch --yes --pinentry-mode loopback --passphrase "${BACKUP_PASSPHRASE}" --decrypt "${encrypted}" | pg_restore --list >/tmp/nova-encrypted-restore-list.txt
+          test -s /tmp/nova-encrypted-restore-list.txt
+          rm -f "${dump}" /tmp/nova-restore-list.txt /tmp/nova-encrypted-restore-list.txt
+          echo "BACKUP_FILE=${encrypted}" >> "$GITHUB_ENV"
+          echo "BACKUP_NAME=nova-${stamp}.dump.gpg" >> "$GITHUB_ENV"
+      - name: Upload encrypted backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.BACKUP_NAME }}
+          path: ${{ env.BACKUP_FILE }}
+          if-no-files-found: error
+          retention-days: 30
