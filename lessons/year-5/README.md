@@ -1522,4 +1522,7 @@ Submit source repository, versioned API contract, database migrations, tests, co
 - OWASP Application Security Verification Standard: https://owasp.org/www-project-application-security-verification-standard/ — free security standard.
 
 ## Final assessment
-Submit source, tests, architecture/API diagrams, setup instructions, security notes, cost assumptions and an oral defense. Never deploy paid cloud resources without explicit budget approval.
+Submit source, tests, architecture/API diagrams, setup instructions, security notes, cost assumptions and an oral defense. Never deploy paid cloud resources without explicit budget approval### 3. Worked example: release and rollback
+A learner-enrolment API change is merged after CI passes. The pipeline builds an immutable image tagged with the commit SHA, scans it, and publishes it. A reviewed deployment manifest references that exact image digest. The staging environment reconciles to the new manifest and runs smoke tests. After approval, production is promoted to the same digest. If readiness checks fail, the deployment controller rolls back to the previous known-good manifest. If the release included a database migration, the team must also verify backward compatibility; reverting an image alone does not undo an irreversible schema change.
+
+.
