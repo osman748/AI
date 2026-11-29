@@ -1,0 +1,168 @@
+import "dotenv/config";
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
+import rateLimit from "express-rate-limit";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+import { z } from "zod";
+import { Prisma, UserRole, CitationAssessment } from "@prisma/client";
+import { prisma } from "./db.js";
+import { authenticate, allowRoles } from "./middleware.js";
+import type { AuthRequest } from "./types.js";
+
+const app = express();
+const port = Number(process.env.PORT || 4000);
+const allowedOrigins = (process.env.FRONTEND_ORIGIN || "http://localhost:5173").split(",").map(s => s.trim());
+app.disable("x-powered-by");
+app.use(helmet());
+app.use(cors({ origin: (origin, cb) => !origin || allowedOrigins.includes(origin) ? cb(null, true) : cb(new Error("Origin not allowed")) }));
+app.use(express.json({ limit: "1mb" }));
+app.use("/api/auth", rateLimit({ windowMs: 15 * 60 * 1000, limit: 12, standardHeaders: true, legacyHeaders: false }));
+
+const asyncRoute = (fn: (req: AuthRequest, res: express.Response) => Promise<unknown>) =>
+  (req: AuthRequest, res: express.Response, next: express.NextFunction) => Promise.resolve(fn(req, res)).catch(next);
+const registerSchema = z.object({ name: z.string().trim().min(2).max(80), email: z.string().trim().email().max(254), password: z.string().min(12).max(128) });
+const loginSchema = z.object({ email: z.string().email(), password: z.string().min(1).max(128) });
+const safeUser = (u: { id: string; name: string; email: string; role: UserRole }) => ({ id: u.id, name: u.name, email: u.email, role: u.role });
+function issueToken(user: { id: string; name: string; email: string; role: UserRole }) {
+  const secret = process.env.JWT_SECRET;
+  if (!secret || secret.length < 32) throw new Error("Set JWT_SECRET to a random value of at least 32 characters.");
+  return jwt.sign(safeUser(user), secret, { expiresIn: process.env.JWT_EXPIRES_IN || "12h" });
+}
+async function audit(req: AuthRequest, action: string, entity: string, entityId?: string, metadata?: Prisma.InputJsonValue) {
+  await prisma.auditEvent.create({ data: { actorId: req.user?.id, action, entity, entityId, metadata, ipAddress: req.ip } });
+}
+
+app.get("/api/health", (_req, res) => res.json({ status: "ok", service: "nova-api" }));
+
+app.post("/api/auth/register", asyncRoute(async (req, res) => {
+  const parsed = registerSchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Invalid registration details.", details: parsed.error.flatten() });
+  const email = parsed.data.email.toLowerCase();
+  const exists = await prisma.user.findUnique({ where: { email } });
+  if (exists) return res.status(409).json({ error: "An account with this email already exists." });
+  const passwordHash = await bcrypt.hash(parsed.data.password, 12);
+  const user = await prisma.user.create({ data: { name: parsed.data.name, email, passwordHash, role: "LEARNER" } });
+  await prisma.auditEvent.create({ data: { actorId: user.id, action: "REGISTER", entity: "User", entityId: user.id, ipAddress: req.ip } });
+  return res.status(201).json({ user: safeUser(user), token: issueToken(user) });
+}));
+
+app.post("/api/auth/login", asyncRoute(async (req, res) => {
+  const parsed = loginSchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Enter a valid email and password." });
+  const user = await prisma.user.findUnique({ where: { email: parsed.data.email.toLowerCase() } });
+  if (!user || !(await bcrypt.compare(parsed.data.password, user.passwordHash))) return res.status(401).json({ error: "Email or password is incorrect." });
+  return res.json({ user: safeUser(user), token: issueToken(user) });
+}));
+
+app.get("/api/auth/me", authenticate, asyncRoute(async (req, res) => {
+  const user = await prisma.user.findUnique({ where: { id: req.user!.id } });
+  if (!user) return res.status(404).json({ error: "Account not found." });
+  return res.json({ user: safeUser(user) });
+}));
+
+app.get("/api/courses", asyncRoute(async (_req, res) => {
+  const courses = await prisma.course.findMany({ where: { published: true }, orderBy: { year: "asc" }, include: { _count: { select: { lessons: true, enrollments: true } } } });
+  return res.json({ courses });
+}));
+
+app.get("/api/courses/:courseId", asyncRoute(async (req, res) => {
+  const course = await prisma.course.findFirst({ where: { id: req.params.courseId, published: true }, include: { lessons: { where: { published: true }, orderBy: { position: "asc" }, select: { id: true, title: true, summary: true, position: true } }, assignments: { where: { published: true }, select: { id: true, title: true, instructions: true, maxPoints: true, dueAt: true } } } });
+  if (!course) return res.status(404).json({ error: "Course not found." });
+  return res.json({ course });
+}));
+
+app.post("/api/courses/:courseId/enroll", authenticate, asyncRoute(async (req, res) => {
+  const course = await prisma.course.findFirst({ where: { id: req.params.courseId, published: true } });
+  if (!course) return res.status(404).json({ error: "Course not found." });
+  const enrollment = await prisma.enrollment.upsert({ where: { userId_courseId: { userId: req.user!.id, courseId: course.id } }, create: { userId: req.user!.id, courseId: course.id }, update: { status: "ACTIVE" } });
+  await audit(req, "ENROLL", "Course", course.id);
+  return res.status(200).json({ enrollment });
+}));
+
+app.get("/api/me/courses", authenticate, asyncRoute(async (req, res) => {
+  const enrollments = await prisma.enrollment.findMany({ where: { userId: req.user!.id }, include: { course: { include: { lessons: { where: { published: true }, select: { id: true } } } } }, orderBy: { enrolledAt: "desc" } });
+  return res.json({ enrollments });
+}));
+
+app.get("/api/lessons/:lessonId", authenticate, asyncRoute(async (req, res) => {
+  const lesson = await prisma.lesson.findFirst({ where: { id: req.params.lessonId, published: true } });
+  if (!lesson) return res.status(404).json({ error: "Lesson not found." });
+  const enrolled = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: req.user!.id, courseId: lesson.courseId } } });
+  if (!enrolled && req.user!.role === "LEARNER") return res.status(403).json({ error: "Enrol in this course to access the lesson." });
+  return res.json({ lesson });
+}));
+
+app.post("/api/lessons/:lessonId/complete", authenticate, asyncRoute(async (req, res) => {
+  const lesson = await prisma.lesson.findFirst({ where: { id: req.params.lessonId, published: true } });
+  if (!lesson) return res.status(404).json({ error: "Lesson not found." });
+  const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: req.user!.id, courseId: lesson.courseId } } });
+  if (!enrollment && req.user!.role === "LEARNER") return res.status(403).json({ error: "Course enrolment required." });
+  const progress = await prisma.lessonProgress.upsert({ where: { userId_lessonId: { userId: req.user!.id, lessonId: lesson.id } }, create: { userId: req.user!.id, lessonId: lesson.id, completed: true, completedAt: new Date() }, update: { completed: true, completedAt: new Date() } });
+  await audit(req, "LESSON_COMPLETED", "Lesson", lesson.id);
+  return res.json({ progress });
+}));
+
+app.post("/api/assignments/:assignmentId/submissions", authenticate, asyncRoute(async (req, res) => {
+  const parsed = z.object({ content: z.string().trim().min(1).max(50000) }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Submission content is required (maximum 50,000 characters)." });
+  const assignment = await prisma.assignment.findFirst({ where: { id: req.params.assignmentId, published: true } });
+  if (!assignment) return res.status(404).json({ error: "Assignment not found." });
+  const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: req.user!.id, courseId: assignment.courseId } } });
+  if (!enrollment && req.user!.role === "LEARNER") return res.status(403).json({ error: "Course enrolment required." });
+  const submission = await prisma.submission.create({ data: { assignmentId: assignment.id, learnerId: req.user!.id, content: parsed.data.content } });
+  await audit(req, "ASSIGNMENT_SUBMITTED", "Submission", submission.id);
+  return res.status(201).json({ submission });
+}));
+
+app.get("/api/me/submissions", authenticate, asyncRoute(async (req, res) => {
+  const submissions = await prisma.submission.findMany({ where: { learnerId: req.user!.id }, include: { assignment: { select: { title: true, maxPoints: true } } }, orderBy: { submittedAt: "desc" } });
+  return res.json({ submissions });
+}));
+
+app.get("/api/instructor/submissions", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (_req, res) => {
+  const submissions = await prisma.submission.findMany({ include: { learner: { select: { id: true, name: true, email: true } }, assignment: { select: { id: true, title: true, maxPoints: true, course: { select: { title: true } } } } }, orderBy: { submittedAt: "asc" } });
+  return res.json({ submissions });
+}));
+
+app.post("/api/instructor/submissions/:submissionId/grade", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({ score: z.number().min(0), feedback: z.string().max(10000).default("") }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Provide a valid score and feedback." });
+  const existing = await prisma.submission.findUnique({ where: { id: req.params.submissionId }, include: { assignment: true } });
+  if (!existing) return res.status(404).json({ error: "Submission not found." });
+  if (parsed.data.score > existing.assignment.maxPoints) return res.status(400).json({ error: "Score exceeds the assignment maximum." });
+  const submission = await prisma.submission.update({ where: { id: existing.id }, data: { score: parsed.data.score, feedback: parsed.data.feedback, status: "GRADED", gradedById: req.user!.id, gradedAt: new Date() } });
+  await audit(req, "SUBMISSION_GRADED", "Submission", submission.id, { score: parsed.data.score });
+  return res.json({ submission });
+}));
+
+app.get("/api/research-notes", authenticate, asyncRoute(async (req, res) => {
+  const notes = await prisma.researchNote.findMany({ where: { userId: req.user!.id }, orderBy: { updatedAt: "desc" } });
+  return res.json({ notes });
+}));
+
+app.post("/api/research-notes", authenticate, asyncRoute(async (req, res) => {
+  const parsed = z.object({ title: z.string().trim().min(1).max(500), provider: z.string().max(100).optional(), doi: z.string().max(300).optional(), sourceUrl: z.string().url().max(2000).optional(), publicationYear: z.number().int().min(1400).max(2200).optional(), assessment: z.nativeEnum(CitationAssessment).default("NOT_ASSESSED"), criticalNote: z.string().max(20000).default(""), citationPassage: z.string().max(10000).default("") }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Invalid research note.", details: parsed.error.flatten() });
+  const note = await prisma.researchNote.create({ data: { ...parsed.data, userId: req.user!.id } });
+  await audit(req, "RESEARCH_NOTE_CREATED", "ResearchNote", note.id);
+  return res.status(201).json({ note });
+}));
+
+app.delete("/api/research-notes/:noteId", authenticate, asyncRoute(async (req, res) => {
+  const note = await prisma.researchNote.findUnique({ where: { id: req.params.noteId } });
+  if (!note) return res.status(404).json({ error: "Research note not found." });
+  if (note.userId !== req.user!.id && req.user!.role !== "ADMIN") return res.status(403).json({ error: "You cannot delete this note." });
+  await prisma.researchNote.delete({ where: { id: note.id } });
+  await audit(req, "RESEARCH_NOTE_DELETED", "ResearchNote", note.id);
+  return res.status(204).send();
+}));
+
+app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  console.error(err);
+  if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") return res.status(409).json({ error: "A record with that unique value already exists." });
+  return res.status(500).json({ error: "Unexpected server error." });
+});
+
+app.listen(port, () => console.log(`Nova API listening on :${port}`));
