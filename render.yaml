@@ -24,8 +24,9 @@ services:
       - key: TRUST_PROXY
         value: "1"
 
-  - type: static
+  - type: web
     name: nova-web
+    runtime: static
     rootDir: platform/app
     buildCommand: npm install && npm run build
     staticPublishPath: dist
