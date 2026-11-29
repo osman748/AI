@@ -12,7 +12,7 @@
     "db:dev": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
     "db:import-curricula": "tsx prisma/import-curricula.ts",
-    "test:smoke": "node tests/smoke.mjs"
+    "test:smoke": "npm run db:import-curricula && node tests/smoke.mjs"
   },
   "dependencies": {
     "@prisma/client": "^6.19.0",
