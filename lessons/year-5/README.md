@@ -170,21 +170,142 @@ Submit the Spring Boot project, OpenAPI contract, layered architecture diagram, 
 - Jakarta Bean Validation: https://beanvalidation.org/ — specification and documentation; check implementation/version compatibility.
 - Testcontainers documentation: https://java.testcontainers.org/ — free official documentation; inspect current licence.
 
-## Day 3: API implementation with FastAPI
+## Day 3: FastAPI service design, validation and asynchronous endpoints
 
-**Lesson:** Pydantic models, dependency injection, async endpoints and OpenAPI generation.
+**Study time:** 100–130 minutes  
+**Prerequisites:** Python functions, type hints, HTTP semantics, JSON and relational database basics.  
+**Tools:** Python 3.11+, FastAPI, Pydantic, Uvicorn, pytest and HTTPX.
 
-**Practical and evidence:** Build validated CRUD endpoints and inspect generated OpenAPI.
+### Learning outcomes
+1. Define request and response schemas with Pydantic.
+2. Implement REST endpoints with FastAPI path, query and body parameters.
+3. Use dependency injection for shared services and database sessions.
+4. Distinguish synchronous and asynchronous endpoint behaviour.
+5. Test validation, error handling and generated OpenAPI documentation.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 1. FastAPI request handling
+FastAPI uses Python type annotations and Pydantic models to validate request data and generate API documentation. A path parameter identifies a resource; a query parameter commonly filters or paginates; a request body carries structured data. The framework generates OpenAPI schema from the endpoint definitions and models.
 
-## Day 4: API implementation with NestJS
+Annotations help FastAPI construct validation and documentation, but external data still needs validation. Do not accept an arbitrary dictionary and assume it matches the business contract.
 
-**Lesson:** Modules, controllers, providers, dependency injection and DTO validation.
+### 2. Worked schema
+    from pydantic import BaseModel, Field
 
-**Practical and evidence:** Create a small NestJS module and e2e test.
+    class CourseCreate(BaseModel):
+        title: str = Field(min_length=3, max_length=180)
+        year: int = Field(ge=1, le=7)
+        description: str = Field(min_length=10, max_length=3000)
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+    class CourseRead(CourseCreate):
+        id: str
+
+Separate input and output models when fields differ. A public response should not expose internal credentials, ownership secrets or persistence-only attributes.
+
+### 3. Endpoint and service separation
+A route handler should parse validated input, call a service and return a response. The service owns business rules and persistence orchestration. Database access should use a managed session/dependency whose lifecycle is well defined. Do not create a global database connection per request or share a non-thread-safe session across concurrent requests.
+
+### 4. Async is not automatic speed
+An async endpoint is useful when it awaits non-blocking I/O through async-compatible libraries. Calling a blocking database driver or CPU-heavy function inside async def can block the event loop. Use compatible async clients, a thread pool for appropriate blocking operations, or a synchronous endpoint when that is the correct model. CPU-bound parallelism may require processes or external workers.
+
+### 5. Guided lab
+1. Create a FastAPI app with CourseCreate and CourseRead models.
+2. Implement list, retrieve and create endpoints.
+3. Add pagination and a maximum page size.
+4. Add a dependency that provides a database session or repository.
+5. Implement a service that enforces course-year and title rules.
+6. Generate the OpenAPI document and inspect request/response schemas.
+7. Write pytest/HTTPX tests for valid input, invalid fields, missing records, duplicate creation and unauthenticated access.
+
+### 6. Independent practice
+Implement learner enrolment endpoints. Enforce authentication and role permissions, database uniqueness and idempotent retry behaviour. Add integration tests for duplicate enrolment, concurrent requests, missing course, invalid learner and successful enrolment. Document how your database session is opened and closed.
+
+### 7. Knowledge check
+1. What does a Pydantic model provide?  
+   **Answer:** A typed schema for parsing and validating structured data, and a basis for API documentation.
+2. Where should business rules live?  
+   **Answer:** In a service/domain layer, not only in the HTTP route handler.
+3. Does async def make blocking code non-blocking?  
+   **Answer:** No. Blocking calls can still block the event loop.
+4. Why use separate create and read schemas?  
+   **Answer:** They expose only appropriate fields and decouple API contracts from persistence.
+5. Why cap page size?  
+   **Answer:** To bound query and response resource consumption.
+
+### 8. Mastery evidence
+Submit the FastAPI project, Pydantic schemas, service/repository separation, generated OpenAPI file, test suite and setup instructions. Include one test that demonstrates a validation failure and one that proves a role-protected endpoint rejects an unauthorised caller.
+
+### 9. References
+- FastAPI official tutorial: https://fastapi.tiangolo.com/tutorial/ — free official documentation.
+- Pydantic documentation: https://docs.pydantic.dev/ — free official documentation.
+- HTTPX documentation: https://www.python-httpx.org/ — free official documentation.
+- pytest documentation: https://docs.pytest.org/ — free official documentation.
+- OpenAPI Specification: https://spec.openapis.org/oas/latest.html — free specification.
+
+## Day 4: NestJS modules, dependency injection and DTO validation
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** TypeScript, Node.js, HTTP semantics, classes, decorators and basic SQL.  
+**Tools:** Node.js LTS, NestJS CLI, TypeScript, PostgreSQL or test database, Jest and Supertest.
+
+### Learning outcomes
+1. Explain NestJS modules, controllers, providers and dependency injection.
+2. Define DTOs and validate incoming requests with a validation pipe.
+3. Separate transport, application and persistence responsibilities.
+4. Implement a REST resource with predictable errors.
+5. Test HTTP behaviour and dependency boundaries.
+
+### 1. NestJS architecture
+A module groups related controllers and providers. A controller handles HTTP routing and delegates work. A provider is a class managed by the dependency-injection container. A service typically contains application logic. A repository or data-access provider handles persistence.
+
+Modules should express boundaries in the application. Avoid a single giant module or controller that owns every resource and business rule.
+
+### 2. DTO validation
+A Data Transfer Object describes the shape of data crossing an application boundary. NestJS can use class-validator decorators with a ValidationPipe to validate incoming DTO instances. Enable transformation and whitelisting deliberately; reject or strip unexpected fields according to the API's security policy.
+
+Validation is not a replacement for database constraints. Two requests can pass validation concurrently and still conflict during persistence, so uniqueness and referential integrity belong in the database as well.
+
+### 3. Worked controller/service split
+A CoursesController can expose POST /courses and GET /courses/:id. It delegates to CoursesService. The service checks business rules and uses a repository provider. The controller maps the result to a response DTO and lets a central exception filter or framework exception map errors to HTTP status codes.
+
+### 4. Dependency injection
+Constructor injection makes dependencies explicit:
+    constructor(private readonly coursesService: CoursesService) {}
+
+The module registers providers and imports/exports them as required. Avoid manually constructing a service with hidden dependencies inside a controller; that bypasses the container and complicates tests.
+
+### 5. Guided lab
+1. Generate a NestJS module, controller and service for courses.
+2. Define CreateCourseDto with required title, year and description fields.
+3. Enable a global ValidationPipe with a documented whitelist/forbid policy.
+4. Implement create and retrieve endpoints.
+5. Add a repository abstraction and persistence adapter.
+6. Add a central exception mapping strategy.
+7. Write unit tests for service rules and end-to-end tests with Supertest for HTTP validation, not-found and successful creation.
+
+### 6. Independent practice
+Add an enrolment module with learner/course relations, role-based authorization and duplicate-request handling. Add a unique database constraint and test concurrent duplicate requests. Verify that a learner cannot access another learner's private records and that an instructor cannot silently change an enrolment's owner.
+
+### 7. Knowledge check
+1. What is a NestJS provider?  
+   **Answer:** A class or value managed by the dependency-injection container and made available to other components.
+2. What belongs in a controller?  
+   **Answer:** HTTP routing and transport mapping; business rules belong in services/domain logic.
+3. Why use DTO validation and database constraints together?  
+   **Answer:** DTO validation checks request shape; database constraints protect integrity under concurrency and all write paths.
+4. What is the purpose of a module?  
+   **Answer:** To organise controllers and providers into a coherent feature boundary.
+5. Why are end-to-end tests useful?  
+   **Answer:** They verify the real HTTP pipeline, routing, validation, dependency wiring and persistence integration.
+
+### 8. Mastery evidence
+Submit a runnable NestJS service, module diagram, DTOs, validation configuration, persistence adapter, unit tests and end-to-end tests. Include a negative test for invalid input and an authorization test for a forbidden operation.
+
+### 9. References
+- NestJS official documentation: https://docs.nestjs.com/ — free official documentation.
+- NestJS validation: https://docs.nestjs.com/techniques/validation — free official documentation.
+- NestJS providers and dependency injection: https://docs.nestjs.com/providers — free official documentation.
+- Jest documentation: https://jestjs.io/docs/getting-started — free official documentation.
+- Supertest: https://github.com/ladjs/supertest — open-source HTTP testing library; inspect current licence.
 
 ## Day 5: Authentication and OAuth 2.0
 
