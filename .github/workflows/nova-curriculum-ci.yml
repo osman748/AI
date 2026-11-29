@@ -1,0 +1,24 @@
+name: Nova curriculum quality
+
+on:
+  push:
+    paths:
+      - "lessons/**"
+      - "scripts/audit-curriculum.mjs"
+      - ".github/workflows/nova-curriculum-ci.yml"
+  pull_request:
+    paths:
+      - "lessons/**"
+      - "scripts/audit-curriculum.mjs"
+      - ".github/workflows/nova-curriculum-ci.yml"
+
+jobs:
+  curriculum-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate the seven-year curriculum structure and report teaching gaps
+        run: node scripts/audit-curriculum.mjs
