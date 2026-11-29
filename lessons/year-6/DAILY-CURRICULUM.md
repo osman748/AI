@@ -261,180 +261,322 @@ C++ Core Guidelines concurrency guidance; cppreference atomics and containers; G
 ### Module 2 — Day 1: Move semantics and borrowing
 
 **Learning outcomes**
-- Explain the central ideas in move semantics and borrowing and relate them to rust ownership and async runtime.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+- Explain ownership transfer, moves, Copy, shared borrowing and exclusive mutable borrowing.
+- Predict whether common Rust expressions compile and identify the violated borrowing rule.
+- Design function signatures that communicate whether data is consumed, inspected or modified.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Move semantics and borrowing. Connect the result to the module's wider engineering objective: Trace moves, copies, borrowing and mutable aliasing; predict compiler acceptance for small examples.
+**Lesson: ownership as a compile-time resource discipline**
+
+Rust associates each value with an owner. When the owner leaves scope, the value is dropped. For most non-Copy types, assignment or passing by value moves ownership; the previous binding can no longer be used. Types such as integers implement Copy, so assignment copies their bits instead. Clone is an explicit potentially expensive duplication and should not be confused with a move.
+
+A reference borrows a value without taking ownership. Many immutable references (&T) may coexist, or one mutable reference (&mut T) may exist for a borrow scope, but mutable and immutable aliases cannot overlap in a way that permits conflicting access. These rules prevent many use-after-free and data-race patterns before a program runs. Borrow checking does not replace runtime validation: array bounds, network errors and logical invariants still need handling.
+
+**Worked example**
+~~~rust
+fn byte_count(text: &String) -> usize {
+    text.len()                 // shared borrow; caller keeps ownership
+}
+
+fn append_mark(text: &mut String) {
+    text.push('!')             // exclusive mutable borrow
+}
+
+fn main() {
+    let mut message = String::from("Nova");
+    let n = byte_count(&message);
+    append_mark(&mut message);
+    println!("{n}: {message}");
+
+    let owned = message;       // move
+    println!("{owned}");
+    // println!("{message}");  // rejected: value was moved
+}
+~~~
+The function parameters show intent: &String reads without consuming, &mut String modifies exclusively, and passing message by value transfers ownership. Prefer &str for many read-only string interfaces because it accepts string slices as well as borrowed String values.
 
 **Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+1. Create a Cargo project and run the example with cargo run.
+2. Uncomment the moved-value line and record the compiler diagnostic.
+3. Write two functions: one consumes a Vec<i32>, and one borrows a slice &[i32]. Explain why the caller can reuse the vector only in the borrowing case.
+4. Create a scope with two immutable references, then try to add a mutable reference while both are used. Move the last use of the immutable references and observe non-lexical lifetime analysis.
+5. Compare String, &str, Vec<T> and &[T] by ownership, mutability and typical API use.
 
 **Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Implement summarize(values: &[i32]) returning minimum, maximum and mean. Handle an empty slice without panicking. Add a second function that consumes a vector and returns it sorted. Explain why the first API is more reusable for callers that own arrays, vectors or slices.
 
 **Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+1. What is moved when a non-Copy value is assigned to another binding?
+2. Why is Clone not equivalent to Copy?
+3. State the shared/exclusive borrowing rule.
+4. Why is a slice parameter often more flexible than &Vec<T>?
 
 **Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Submit the Cargo project, successful output, one intentionally failing example with its compiler explanation, at least five unit tests (including empty and singleton input), and a 200-word API design note. Include rustc --version and exact run instructions.
 
 **Suggested open resources**
-The Rust Book; Tokio tutorial and API documentation; Rust standard library docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+The Rust Book chapters on ownership and references/borrowing; Rust by Example ownership; standard library documentation for String, Vec and slices. Record the toolchain version.
 
 ---
 
 ### Module 2 — Day 2: Lifetimes and trait objects
 
 **Learning outcomes**
-- Explain the central ideas in lifetimes and trait objects and relate them to rust ownership and async runtime.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+- Interpret lifetime annotations as relationships between references rather than runtime timers.
+- Explain why Rust rejects dangling references and how elision rules simplify common signatures.
+- Use traits and dyn Trait for runtime polymorphism, and compare trait objects with generics.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Lifetimes and trait objects. Connect the result to the module's wider engineering objective: Read lifetime annotations and trait-object examples; explain what a lifetime does and does not guarantee.
+**Lesson: references must not outlive their referents**
+
+A lifetime describes how long a reference is valid relative to other references. The compiler checks that a borrowed value remains alive for every use of the reference. An annotation such as 'a names a relationship; it does not extend storage duration, keep an object alive, or specify seconds. Lifetime elision lets the compiler infer common patterns, such as a method returning a reference tied to &self.
+
+A trait defines shared behaviour. A generic function constrained by a trait is usually statically dispatched: the compiler knows the concrete type at compilation and can often inline calls. A trait object such as &dyn Display or Box<dyn Draw> uses dynamic dispatch through a vtable. Trait objects are useful when a collection or API must hold different concrete implementors behind one interface. Trade-offs include indirection, dynamic dispatch and object-safety restrictions.
+
+**Worked example**
+~~~rust
+use std::fmt::Display;
+
+fn longer<'a>(left: &'a str, right: &'a str) -> &'a str {
+    if left.len() >= right.len() { left } else { right }
+}
+
+trait Report {
+    fn render(&self) -> String;
+}
+
+struct Score(u32);
+impl Report for Score {
+    fn render(&self) -> String { format!("score={}", self.0) }
+}
+
+fn print_report(item: &dyn Report) {
+    println!("{}", item.render());
+}
+
+fn main() {
+    let a = String::from("Nova");
+    let b = String::from("Learning");
+    println!("{}", longer(&a, &b));
+    let score = Score(95);
+    print_report(&score);
+    let label: &dyn Display = &score.0;
+    println!("{label}");
+}
+~~~
+The shared lifetime on longer says the returned slice is valid for the overlap of the two input borrows. It does not promise the result lives as long as either owned String. The Report trait object accepts any borrowed value implementing the trait.
 
 **Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+1. Change longer to return a reference to a locally created String; inspect why the compiler rejects it.
+2. Implement Report for two unrelated structs and store references to both in a Vec<&dyn Report>.
+3. Implement a generic render_all<T: Report> version and compare it with a trait-object version.
+4. Add a lifetime parameter to a struct holding a borrowed label, then create it from a local string and test valid and invalid scopes.
+5. Explain the difference between Box<dyn Trait>, &dyn Trait and a generic type parameter.
 
 **Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Build a notification renderer with Email, SMS and InApp message types. Use a trait-object collection to render heterogeneous messages, then implement a generic function that renders a homogeneous slice. Add tests for empty collections and mixed message types. Document where dynamic dispatch improves extensibility and where generics provide stronger compile-time information.
 
 **Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+1. Does a lifetime annotation keep a value alive?
+2. What relationship does the output lifetime of longer express?
+3. What is dynamic dispatch and what role does a vtable play?
+4. Give one reason to choose generics over dyn Trait.
 
 **Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Submit diagrams for the lifetime relationship, both renderer implementations, tests, one rejected dangling-reference example with explanation, and a short comparison of static and dynamic dispatch.
 
 **Suggested open resources**
-The Rust Book; Tokio tutorial and API documentation; Rust standard library docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+The Rust Book chapters on references, lifetimes and trait objects; Rust Reference sections on trait objects and lifetime elision; standard library trait documentation.
 
 ---
 
 ### Module 2 — Day 3: Tokio tasks and scheduling
 
 **Learning outcomes**
-- Explain the central ideas in tokio tasks and scheduling and relate them to rust ownership and async runtime.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+- Distinguish a future from a running task and explain how an async runtime polls futures.
+- Use Tokio tasks, timers and asynchronous I/O without blocking executor threads.
+- Explain cooperative scheduling, task spawning, joining and error propagation.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Tokio tasks and scheduling. Connect the result to the module's wider engineering objective: Build async tasks with Tokio; distinguish async I/O from blocking work and understand cooperative scheduling.
+**Lesson: asynchronous concurrency is not automatic parallelism**
+
+An async function returns a future: a value representing work that may not yet be complete. A runtime polls futures; when a future cannot make progress it returns Pending and arranges for the runtime to wake it when progress may be possible. A Tokio task is a future managed by the runtime. Multiple tasks can make progress concurrently, but they do not necessarily execute simultaneously on separate CPU cores.
+
+An await point allows a task to yield while waiting. Calling a blocking operation such as thread sleep or performing long CPU work directly inside an async task can occupy a runtime worker and delay unrelated tasks. Use asynchronous APIs for I/O, and move unavoidable blocking work to spawn_blocking or a dedicated worker pool. A spawned task returns a join handle; awaiting it observes completion and possible task failure.
+
+**Worked example**
+~~~rust
+use tokio::time::{sleep, Duration};
+
+async fn learner_task(name: &'static str, delay: u64) -> String {
+    sleep(Duration::from_millis(delay)).await;
+    format!("{name} finished")
+}
+
+#[tokio::main]
+async fn main() {
+    let a = tokio::spawn(learner_task("lesson-index", 40));
+    let b = tokio::spawn(learner_task("resource-check", 10));
+
+    let (a_result, b_result) = tokio::join!(a, b);
+    println!("{}", a_result.expect("task A panicked"));
+    println!("{}", b_result.expect("task B panicked"));
+}
+~~~
+Both tasks are scheduled independently. Their completion order can differ from creation order. Timers demonstrate waiting without blocking a thread; this example does not demonstrate CPU parallelism.
 
 **Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+1. Create a Cargo project with Tokio macros, rt-multi-thread and time features; run the example.
+2. Add timestamped log output and observe that the shorter timer completes first.
+3. Replace one timer with an asynchronous HTTP request using a maintained HTTP client; handle non-success status codes explicitly.
+4. Deliberately panic inside one task and inspect JoinError; distinguish task panic from an application-level Result error.
+5. Add a CPU-heavy loop and compare running it directly versus using spawn_blocking. Record that measurements depend on the machine.
 
 **Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Implement a concurrent URL checker for supplied test endpoints. Limit in-flight tasks with a semaphore, apply a timeout, collect status/latency results, and preserve distinct errors for DNS, timeout and non-success responses. Use only endpoints you own or are authorized to test.
 
 **Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+1. What does a future return when it cannot currently make progress?
+2. Does tokio::spawn guarantee a new operating-system thread?
+3. Why is blocking sleep harmful inside an async task?
+4. What does a JoinHandle report if its task panics?
 
 **Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Submit the URL checker, dependency versions, tests using local/mock endpoints, a task lifecycle diagram, and a note explaining concurrency limits and failure handling. Do not publish measurements without the hardware, workload and method.
 
 **Suggested open resources**
-The Rust Book; Tokio tutorial and API documentation; Rust standard library docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+Tokio tutorial and API documentation; Rust async book; Tokio guides on tasks, cooperative scheduling and spawn_blocking. Check the current Tokio version and feature flags.
 
 ---
 
 ### Module 2 — Day 4: Backpressure, cancellation and errors
 
 **Learning outcomes**
-- Explain the central ideas in backpressure, cancellation and errors and relate them to rust ownership and async runtime.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+- Explain backpressure and why bounded queues protect memory and downstream services.
+- Implement cancellation-aware async work with timeouts and task coordination.
+- Propagate errors without silently discarding failures or leaking resources.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Backpressure, cancellation and errors. Connect the result to the module's wider engineering objective: Implement bounded channels, cancellation and error propagation; explain backpressure and resource cleanup.
+**Lesson: overload must be controlled, not hidden**
+
+Backpressure is the mechanism by which a slower consumer limits how quickly producers can submit work. An unbounded queue can turn a temporary throughput mismatch into unbounded memory growth. A bounded Tokio channel makes capacity explicit: send().await waits when the queue is full, while try_send reports that capacity is unavailable immediately. The correct choice depends on whether the producer should wait, reject, retry or shed load.
+
+Cancellation means stopping work that is no longer needed, such as when a client disconnects or a deadline expires. Dropping a future can cancel many async operations, but cancellation safety is operation-specific: code must not assume every partially completed operation can be safely restarted. Use timeouts, cancellation tokens or task aborts deliberately, and ensure cleanup and partial side effects are understood. Errors should preserve context and distinguish expected failures from programming defects.
+
+**Worked example**
+~~~rust
+use tokio::sync::mpsc;
+use tokio::time::{timeout, Duration};
+
+#[tokio::main]
+async fn main() {
+    let (tx, mut rx) = mpsc::channel::<u32>(2);
+
+    let producer = tokio::spawn(async move {
+        for item in 1..=5 {
+            if tx.send(item).await.is_err() {
+                return Err("consumer closed");
+            }
+        }
+        Ok::<(), &str>(())
+    });
+
+    let consumer = tokio::spawn(async move {
+        while let Some(item) = timeout(Duration::from_secs(1), rx.recv())
+            .await
+            .map_err(|_| "consumer timed out")?
+        {
+            println!("processed {item}");
+        }
+        Ok::<(), &str>(())
+    });
+
+    producer.await.expect("producer task failed").expect("send failed");
+    consumer.await.expect("consumer task failed").expect("receive failed");
+}
+~~~
+The channel can hold at most two queued values; a producer attempting to send more must wait until the receiver makes room. The timeout bounds how long the consumer waits for the next item. A production service should also define shutdown signalling, task supervision and what happens to work already accepted.
 
 **Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+1. Reduce channel capacity to one and add a delay to the consumer; observe producer waiting.
+2. Close the receiver early and verify that the producer handles send failure.
+3. Wrap an operation in a timeout and distinguish timeout from an underlying operation error.
+4. Add graceful shutdown: stop accepting new work, drain accepted work up to a deadline, then report unfinished items.
+5. Add structured tracing fields for request ID, queue wait and processing duration. Avoid logging secrets or personal data.
 
 **Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Build a bounded job processor with configurable queue capacity and worker count. Include a shutdown signal, per-job deadline, retry policy for one explicitly retryable error, and a dead-letter result for exhausted jobs. Test queue saturation, consumer shutdown, timeout and duplicate delivery. Explain whether jobs are at-most-once, at-least-once or effectively-once under your assumptions.
 
 **Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+1. What resource risk does an unbounded channel create?
+2. What should a producer do when a bounded channel is full?
+3. Why is cancellation safety operation-specific?
+4. Why must retries be limited to operations whose side effects are safe to repeat?
 
 **Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Submit code, tests for saturation and shutdown, a state diagram, and a failure matrix listing error, retryability, timeout and user-visible outcome. Document any data-loss window and avoid claiming exactly-once processing without a defined protocol.
 
 **Suggested open resources**
-The Rust Book; Tokio tutorial and API documentation; Rust standard library docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+Tokio synchronization, timeout, cancellation and graceful-shutdown guides; Rust error-handling documentation; tracing crate documentation.
 
 ---
 
 ### Module 2 — Day 5: HTTP streaming service
 
 **Learning outcomes**
-- Explain the central ideas in http streaming service and relate them to rust ownership and async runtime.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+- Design an HTTP endpoint that streams data incrementally rather than buffering an entire payload in memory.
+- Apply request validation, content-type handling, timeouts, bounded concurrency and client-disconnect handling.
+- Test normal, oversized, interrupted and malformed requests using local fixtures.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: HTTP streaming service. Connect the result to the module's wider engineering objective: Build a bounded HTTP file-streaming service with integration tests and latency measurements.
+**Lesson: streaming controls memory and latency**
+
+A buffered handler may read an entire upload into memory before processing it. For large files or many concurrent clients, memory use can approach the sum of all in-flight payload sizes. Streaming processes chunks as they arrive, so memory is bounded by buffers and downstream flow control. A streaming service must still enforce maximum body size, authentication/authorization, content-type policy, deadlines and storage limits. Streaming does not mean accepting unlimited input.
+
+HTTP status codes communicate outcomes: use 400 for malformed input, 401/403 for authentication/authorization failures, 413 for a payload exceeding the configured limit, 415 for unsupported media type, and appropriate 5xx responses for server-side failures. Once response headers or body bytes have been sent, the server may no longer be able to replace the response with a different status; define how mid-stream failures are represented and logged.
+
+**Worked example: bounded chunk processing**
+~~~rust
+use axum::{body::Body, http::StatusCode, response::IntoResponse};
+use futures_util::StreamExt;
+
+async fn inspect_stream(body: Body) -> impl IntoResponse {
+    let mut stream = body.into_data_stream();
+    let mut total: usize = 0;
+    const MAX_BYTES: usize = 2 * 1024 * 1024;
+
+    while let Some(next) = stream.next().await {
+        let chunk = match next {
+            Ok(chunk) => chunk,
+            Err(_) => return StatusCode::BAD_REQUEST,
+        };
+        total += chunk.len();
+        if total > MAX_BYTES {
+            return StatusCode::PAYLOAD_TOO_LARGE;
+        }
+        // Process or persist this chunk before requesting more.
+    }
+    StatusCode::NO_CONTENT
+}
+~~~
+This simplified handler demonstrates incremental consumption and a byte limit. A production implementation should use checked arithmetic, authenticate before accepting expensive work, validate the expected format, stream to a private temporary object or multipart storage flow, clean up partial uploads on failure, and return a structured response. It intentionally does not persist received bytes.
 
 **Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+1. Create an Axum service with a health route and streaming POST route; bind only to localhost during development.
+2. Send a small payload and confirm the server consumes multiple chunks without first collecting the full body.
+3. Send payloads just below and above the configured limit; verify expected status codes.
+4. Simulate a client disconnect and slow sender; apply a request deadline and ensure partial resources are cleaned up.
+5. Add an integration test using a temporary local file and record peak memory only if measured with a stated tool and method.
 
 **Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Extend the service to stream a file into a private object-storage adapter. Keep metadata in a separate database record, use a generated object key rather than a user-supplied path, and enforce per-user authorization on download. Add checksum verification and a cleanup job for abandoned partial uploads. Do not expose storage credentials or return permanent public URLs for private content.
 
 **Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+1. How does streaming reduce peak memory use?
+2. Why is a maximum body size still required?
+3. What happens to status-code control after response bytes have been sent?
+4. Which resources must be cleaned up after a client disconnects?
 
 **Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Submit the service, integration tests for success/413/malformed/disconnected cases, a data-flow diagram, security checklist, and a capacity estimate based on declared chunk size and concurrent stream count. Include exact run commands and identify untested production concerns.
 
 **Suggested open resources**
-The Rust Book; Tokio tutorial and API documentation; Rust standard library docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+Axum and Hyper documentation; Tokio async I/O and cancellation guides; HTTP Semantics (RFC 9110); OWASP File Upload Cheat Sheet. Check versions and security guidance before deployment.
 
 ---
 
