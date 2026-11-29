@@ -14,18 +14,30 @@ Nova is an independent, multi-disciplinary learning and research platform. Compu
 - Short knowledge checks with immediate feedback.
 - Browser-local learning journal/assignment draft.
 - Curated resource catalogue.
-- Research record template with citation-evidence categories.
-- External Scite link.
+- Research centre with live scholarly search through the Crossref REST API and Semantic Scholar Academic Graph API.
+- Research result records display available metadata, abstracts, DOI/record links, provider citation counts and open-access PDF links when supplied by Semantic Scholar.
+- Learners can save a critical research note and a manually selected evidence assessment (supporting, contrasting, mentioning, methodological/contextual or not assessed).
+
+## Free research-source integration
+- **Crossref REST API:** public metadata search; no sign-up required. It provides DOI and publisher-deposited bibliographic metadata, and some records include abstracts and citation counts.
+- **Semantic Scholar Academic Graph API:** public paper search with abstracts, author metadata, citation counts and open-access PDF links where available. API availability and rate limits apply; an API key may be required for higher-volume use.
+- Neither service should be treated as a Scite-equivalent citation-context classifier. A citation count does not show whether a paper supports or contradicts another paper. Nova therefore requires a researcher to read the relevant passage and record the reason for their classification.
+- Search requests are made from the browser to the providers. If a provider changes CORS policy, rate limits or API terms, a server-side proxy may be needed.
+- Research notes are saved in browser local storage only; they are not shared across devices or accounts.
+
+Official documentation:
+- Crossref REST API: https://www.crossref.org/documentation/retrieve-metadata/rest-api/
+- Semantic Scholar API: https://api.semanticscholar.org/api-docs/
 
 ## Important limitations
-This is an MVP frontend prototype. Demo progress and notes use browser local storage and are not shared across devices or users. There is no production authentication, server-side database, secure file upload, email service, payment processing, LMS-grade assessment engine, certificate verification or direct Scite API integration yet. The Scite link opens its external platform; it does not authenticate or retrieve citation data automatically.
+This remains an MVP frontend prototype. Demo progress and notes use browser local storage and are not shared across devices or users. There is no production authentication, server-side database, secure file upload, email service, payment processing, LMS-grade assessment engine, certificate verification or shared research library. The scholarly integrations retrieve provider metadata; they do not fetch and analyse full-text papers or automatically determine citation intent.
 
 ## Next engineering milestones
 1. Add backend API, PostgreSQL schema and migrations.
 2. Implement secure authentication, role-based access and enrolment.
-3. Persist lessons, quizzes, assignment submissions, grading and audit events server-side.
+3. Persist lessons, quizzes, assignment submissions, grading, research notes and audit events server-side.
 4. Add instructor authoring workflow and learner analytics.
-5. Integrate a permitted Scite API or approved connector after credentials and terms are confirmed.
+5. Add server-side scholarly API proxy, caching, rate limiting and source provenance.
 6. Add tests, accessibility checks, backups, privacy controls and deployment configuration.
 
 ## Content integrity
