@@ -83,7 +83,7 @@ export default function LessonBody({ content = '' }) {
     flushList();
     paragraph.push(trimmed);
   }
-  flushParagraph(); flushList();
+  flushParagraph(); flushList(); flushTable();
   if (inCode) flushCode();
   return <div className="lesson-markdown">{blocks}</div>;
 }
