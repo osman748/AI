@@ -416,4 +416,423 @@ Rubric: correctness 35%, tests 20%, analysis 20%, documentation 15%, oral defens
 - [ ] Explicit limitations, security/privacy considerations and resource costs.
 - [ ] Oral explanation of design decisions without relying on generated answers.
 
+**Academic integrity:** cite all borrowed code, datasets and documentation. AI assistance may support explanation and boilerplate, but you must understand, test and defend the core logic. Do not fabricate benchmarks or claim a tool was run when it was not.## Day 2: Stack frames and method calls
+
+**Study time:** 90–120 minutes  
+**Prerequisites:** Day 1's source-to-bytecode pipeline, Java methods, parameters, return values and basic recursion.  
+**Tools:** JDK 17+, terminal, editor and `javap`.
+
+### Learning outcomes
+You will be able to:
+1. Explain a method invocation using the JVM frame model.
+2. Distinguish a method's local variables, operand stack and runtime constant-pool references at a conceptual level.
+3. Trace nested calls and recursive calls without confusing caller and callee state.
+4. Identify a base case and recursive case and predict recursion depth.
+5. Diagnose a `StackOverflowError` and distinguish it from heap exhaustion.
+
+### 1. Why a frame model matters
+A method call needs a place to keep the method's current execution state. The JVM specification models this with a *frame* associated with each method invocation. A frame contains a local-variable array, an operand stack and a reference to the run-time constant pool of the current class. A frame is created when a method is invoked and discarded when that invocation completes normally or abruptly.
+
+Do not confuse the abstract JVM frame with a fixed-size physical stack record. The JVM specification defines observable execution semantics; a particular runtime may optimise, inline or otherwise represent calls internally.
+
+### 2. Local variables and operand stack
+For an instance method, local variable slot 0 conventionally holds `this`; parameter values occupy subsequent local-variable slots according to JVM rules. A static method has no `this` parameter. The operand stack is used by bytecode instructions to hold intermediate values while an expression is evaluated.
+
+Consider:
+
+```java
+static int combine(int a, int b) {
+    int total = a + b;
+    return total * 2;
+}
+```
+
+At a conceptual level, the method receives two integer parameters, loads them, adds them, stores the sum in a local variable, loads that value, multiplies it by two and returns the result. Use `javap -c -v` to inspect the concrete instruction sequence produced by your compiler. The exact bytecode offsets and constant-pool indexes are not the concept to memorise.
+
+### 3. Worked example: nested calls
+Create:
+
+```java
+public class FrameTrace {
+    static int addOne(int value) {
+        return value + 1;
+    }
+
+    static int twice(int value) {
+        return value * 2;
+    }
+
+    static int calculate(int input) {
+        int first = addOne(input);
+        int second = twice(first);
+        return second;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(calculate(4));
+    }
+}
+```
+
+The expected output is `10`. Trace the calls in this order:
+1. `main` invokes `calculate(4)`.
+2. `calculate` invokes `addOne(4)), which returns 5.
+3. `calculate` stores 5 in `first` and invokes `twice(5)).
+4. `twice` returns 10.
+5. `calculate` returns 10 to `main`, which prints it.
+
+Draw a table with columns **active method**, **argument**, **local result**, and **next action**. Add a row each time execution enters or leaves a method. This prevents a common error: treating a callee's local variable as though it overwrites the caller's local variable with the same name.
+
+### 4. Worked example: recursion and base cases
+A recursive method must make progress toward a base case:
+
+```java
+static long factorial(int n) {
+    if (n < 0) {
+        throw new IllegalArgumentException("n must be non-negative");
+    }
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+```
+
+For `factorial(4)`, the calls descend as 4 → 3 → 2 → 1. The base case returns 1. Results then unwind: 2 × 1 = 2; 3 × 2 = 6; 4 × 6 = 24. The call depth is proportional to n for this implementation. Large n can exhaust available call-stack resources even when the mathematical result would fit in a different representation. Here, `long` also overflows for sufficiently large factorials; stack capacity and numeric range are separate limits.
+
+### 5. Guided lab
+1. Compile both examples and run them.
+2. Use `javap -c -v FrameTrace` and identify the invocation instructions.
+3. Add a third nested method call. Update your call trace before executing.
+4. Change `factorial(4)` to `factorial(6)`; predict the result and verify it.
+5. Add a print statement before and after the recursive call. Explain why the output appears in two phases: descent and unwinding.
+6. Deliberately remove the base case in a separate test method. Run it only with a small input and observe the resulting error. Restore the base case immediately.
+
+**Safety note:** Do not run an unbounded recursive method on a shared or production process. Use a disposable local process and a small input.
+
+### 6. Independent practice
+Implement:
+- a recursive sum from 1 through n;
+- an iterative version of the same computation;
+- a method that calculates the maximum recursion depth reached for a controlled input.
+
+For each, test n = 0, 1, 5 and a larger value appropriate for your environment. State the time complexity, auxiliary space complexity and the input constraints. Do not claim that recursion is always slower or always clearer; justify the choice for this problem.
+
+### 7. Knowledge check
+1. What three major components are represented in a JVM frame?  
+   **Answer:** Local-variable array, operand stack and a reference to the current class's run-time constant pool.
+2. Does a recursive call overwrite the caller's local variables?  
+   **Answer:** No. Each active invocation has its own frame and local execution state.
+3. Why does a recursive method need a base case?  
+   **Answer:** It defines a terminating condition; without progress toward it, calls may continue until resources are exhausted.
+4. Is `StackOverflowError` the same as integer overflow?  
+   **Answer:** No. Stack overflow concerns call-stack capacity; integer overflow concerns a numeric type's representable range.
+5. Does the JVM specification require a specific physical stack-frame byte layout?  
+   **Answer:** No. It specifies the abstract frame semantics, while implementations may optimise representation.
+
+### 8. Mastery evidence
+Submit the source code, outputs, a call-frame trace for the nested example, a recursion descent/unwind trace, and a comparison of recursive and iterative solutions. Your explanation must identify the base case, progress measure, time complexity and auxiliary-space implications.
+
+### 9. References
+- Oracle, *Java Virtual Machine Specification*, Java SE 17, §2.6 (Frames): https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-2.html#jvms-2.6 — free specification text.
+- Oracle, *Java Virtual Machine Specification*, §2.5.2 (Java Virtual Machine Stacks): https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-2.html#jvms-2.5.2 — free specification text.
+- Oracle, *Java Language Specification*, §15.12 (Method Invocation Expressions): https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.12 — free specification text.
+- Dev.java, *Methods*: https://dev.java/learn/classes-objects/methods/ — free learning material; pair it with the JVM specification for runtime semantics.
+
+## Day 3: Heap objects and references
+
+**Lesson focus**  
+Distinguish object identity, references, fields, arrays and allocation. Explain reachability and why reference variables do not contain whole objects.
+
+**Practical session**  
+Create object graphs and mutate shared references in Java.
+
+**Exercise / evidence**  
+Lab: predict output for aliasing and null references.
+
+**Check for understanding**
+1. Define the central mechanism in your own words.
+2. Identify one failure mode or limitation.
+3. Explain what evidence would demonstrate that your implementation works.
+
+## Day 4: Object layout and instance overhead
+
+**Lesson focus**  
+Explore headers, alignment, padding and compressed references as JVM implementation details, not Java language guarantees. Introduce JOL for measurement.
+
+**Practical session**  
+Inspect object layouts with Java Object Layout (JOL) where available; compare fields and padding.
+
+**Exercise / evidence**  
+Deliverable: layout report with JVM/version recorded.
+
+**Check for understanding**
+1. Define the central mechanism in your own words.
+2. Identify one failure mode or limitation.
+3. Explain what evidence would demonstrate that your implementation works.
+
+## Day 5: Virtual dispatch and V-tables
+
+**Lesson focus**  
+Explain overriding, dynamic dispatch, interfaces and conceptual method tables; clarify V-tables are implementation models, not mandated JVM structures.
+
+**Practical session**  
+Implement inheritance and interface dispatch; compare overload resolution with override dispatch.
+
+**Exercise / evidence**  
+Assessment: trace a polymorphic call and justify selected method.
+
+**Check for understanding**
+1. Define the central mechanism in your own words.
+2. Identify one failure mode or limitation.
+3. Explain what evidence would demonstrate that your implementation works.
+
+## Day 6: Asymptotic analysis foundations
+
+**Lesson focus**  
+Define input size, O, Ω and Θ; distinguish upper/lower/tight bounds and worst/average/best cases.
+
+**Practical session**  
+Count operations in loops and nested loops; plot growth with a small table.
+
+**Exercise / evidence**  
+Exercise: classify six code fragments and state assumptions.
+
+**Check for understanding**
+1. Define the central mechanism in your own words.
+2. Identify one failure mode or limitation.
+3. Explain what evidence would demonstrate that your implementation works.
+
+## Day 7: Balanced search-tree invariants
+
+**Lesson focus**  
+Review BST ordering, height, balance factor and why skewed trees degrade to linear height.
+
+**Practical session**  
+Implement BST insertion/search and measure height for sorted versus shuffled input.
+
+**Exercise / evidence**  
+Deliverable: tests demonstrating skewed-tree degeneration.
+
+**Check for understanding**
+1. Define the central mechanism in your own words.
+2. Identify one failure mode or limitation.
+3. Explain what evidence would demonstrate that your implementation works.
+
+## Day 8: AVL rotations
+
+**Lesson focus**  
+Explain balance factors and LL, RR, LR and RL rotations; preserve BST ordering during rotations.
+
+**Practical session**  
+Implement AVL insertion and rebalance after each insertion.
+
+**Exercise / evidence**  
+Lab: rotation traces and unit tests for invariants.
+
+**Check for understanding**
+1. Define the central mechanism in your own words.
+2. Identify one failure mode or limitation.
+3. Explain what evidence would demonstrate that your implementation works.
+
+## Day 9: Red-black trees
+
+**Lesson focus**  
+State root/red-parent/black-height invariants and how recoloring/rotations maintain logarithmic height.
+
+**Practical session**  
+Insert sequences into a red-black tree using a visual trace or implementation; validate invariants.
+
+**Exercise / evidence**  
+Assessment: explain one recoloring case and one rotation case.
+
+**Check for understanding**
+1. Define the central mechanism in your own words.
+2. Identify one failure mode or limitation.
+3. Explain what evidence would demonstrate that your implementation works.
+
+## Day 10: Algorithmic bounds in production
+
+**Lesson focus**  
+Compare tree, hash-map and sorted-array operations; discuss amortized cost, cache locality and workload effects.
+
+**Practical session**  
+Benchmark search/insert workloads across structures; control input size and repeat runs.
+
+**Exercise / evidence**  
+Deliverable: benchmark note with caveats, not unsupported universal claims.
+
+**Check for understanding**
+1. Define the central mechanism in your own words.
+2. Identify one failure mode or limitation.
+3. Explain what evidence would demonstrate that your implementation works.
+
+## Day 11: C toolchain and memory model
+
+**Lesson focus**  
+Introduce preprocessing, compilation, assembly, linking, stack/heap/static storage and object lifetime. Distinguish C abstract machine from OS implementation.
+
+**Practical session**  
+Compile a multi-file C program with warnings and inspect symbols using nm/objdump if installed.
+
+**Exercise / evidence**  
+Exercise: identify storage duration and lifetime for declarations.
+
+**Check for understanding**
+1. Define the central mechanism in your own words.
+2. Identify one failure mode or limitation.
+3. Explain what evidence would demonstrate that your implementation works.
+
+## Day 12: Pointers and address semantics
+
+**Lesson focus**  
+Understand pointer types, address-of/dereference, arrays versus pointers, pointer arithmetic and const correctness.
+
+**Practical session**  
+Write safe pointer traversal over arrays; use compiler warnings and boundary tests.
+
+**Exercise / evidence**  
+Lab: annotate pointer values and valid object bounds.
+
+**Check for understanding**
+1. Define the central mechanism in your own words.
+2. Identify one failure mode or limitation.
+3. Explain what evidence would demonstrate that your implementation works.
+
+## Day 13: Dynamic allocation: malloc/calloc/realloc/free
+
+**Lesson focus**  
+Explain allocation success/failure, ownership, lifetime, leaks, double-free and use-after-free. Establish a single-owner discipline.
+
+**Practical session**  
+Implement a dynamic vector with init/push/free and explicit error paths.
+
+**Exercise / evidence**  
+Assessment: test empty, growth, allocation failure path and cleanup.
+
+**Check for understanding**
+1. Define the central mechanism in your own words.
+2. Identify one failure mode or limitation.
+3. Explain what evidence would demonstrate that your implementation works.
+
+## Day 14: Structs, layout and ownership
+
+**Lesson focus**  
+Study struct fields, padding, nested structs, pointers in structs and ownership contracts.
+
+**Practical session**  
+Create a linked list with documented ownership and destructor/free routine.
+
+**Exercise / evidence**  
+Deliverable: memory ownership diagram and tests.
+
+**Check for understanding**
+1. Define the central mechanism in your own words.
+2. Identify one failure mode or limitation.
+3. Explain what evidence would demonstrate that your implementation works.
+
+## Day 15: Valgrind and memory debugging
+
+**Lesson focus**  
+Use Memcheck concepts: definitely lost, indirectly lost, invalid read/write, uninitialized values. Tool availability varies by OS.
+
+**Practical session**  
+Run a deliberately faulty program, interpret Valgrind output, fix each defect and rerun.
+
+**Exercise / evidence**  
+Lab report: before/after diagnostics and command used.
+
+**Check for understanding**
+1. Define the central mechanism in your own words.
+2. Identify one failure mode or limitation.
+3. Explain what evidence would demonstrate that your implementation works.
+
+## Day 16: PostgreSQL relational foundations
+
+**Lesson focus**  
+Model tables, primary/foreign keys, constraints, data types and normalization basics. Connect schema design to integrity.
+
+**Practical session**  
+Create a small course-registration schema with keys and constraints.
+
+**Exercise / evidence**  
+Deliverable: schema SQL plus sample rows.
+
+**Check for understanding**
+1. Define the central mechanism in your own words.
+2. Identify one failure mode or limitation.
+3. Explain what evidence would demonstrate that your implementation works.
+
+## Day 17: Transactions and ACID
+
+**Lesson focus**  
+Explain atomicity, consistency, isolation and durability; commit/rollback; show why application-level error handling matters.
+
+**Practical session**  
+Use BEGIN, UPDATE, ROLLBACK and COMMIT in two terminal sessions.
+
+**Exercise / evidence**  
+Exercise: demonstrate an aborted transaction leaves no partial update.
+
+**Check for understanding**
+1. Define the central mechanism in your own words.
+2. Identify one failure mode or limitation.
+3. Explain what evidence would demonstrate that your implementation works.
+
+## Day 18: Isolation and concurrent updates
+
+**Lesson focus**  
+Introduce dirty reads, non-repeatable reads, phantom reads and PostgreSQL isolation levels; avoid implying all anomalies occur at every level.
+
+**Practical session**  
+Run two-session experiments at READ COMMITTED and REPEATABLE READ.
+
+**Exercise / evidence**  
+Deliverable: observation table with exact commands and outcomes.
+
+**Check for understanding**
+1. Define the central mechanism in your own words.
+2. Identify one failure mode or limitation.
+3. Explain what evidence would demonstrate that your implementation works.
+
+## Day 19: Integrated memory-to-database service
+
+**Lesson focus**  
+Connect a small C or Java program to a PostgreSQL-backed workflow conceptually; prioritize input validation, resource cleanup and transaction boundaries.
+
+**Practical session**  
+Build a small CLI registration service or equivalent SQL workflow with tests.
+
+**Exercise / evidence**  
+Assessment: code review for memory/resource cleanup and database integrity.
+
+**Check for understanding**
+1. Define the central mechanism in your own words.
+2. Identify one failure mode or limitation.
+3. Explain what evidence would demonstrate that your implementation works.
+
+## Day 20: Capstone and oral defense
+
+**Lesson focus**  
+Integrate JVM object model, tree performance, C allocation/debugging and PostgreSQL transaction design. Explain trade-offs and limitations.
+
+**Practical session**  
+Submit a compact repository: source, tests, benchmark, SQL schema, README and diagrams.
+
+**Exercise / evidence**  
+Rubric: correctness 35%, tests 20%, analysis 20%, documentation 15%, oral defense 10%.
+
+**Check for understanding**
+1. Define the central mechanism in your own words.
+2. Identify one failure mode or limitation.
+3. Explain what evidence would demonstrate that your implementation works.
+
+
+## Final assessment and submission checklist
+- [ ] Source code and reproducible setup instructions.
+- [ ] Tests or worked calculations for the central algorithms.
+- [ ] A short technical report with diagrams and observed results.
+- [ ] Explicit limitations, security/privacy considerations and resource costs.
+- [ ] Oral explanation of design decisions without relying on generated answers.
+
 **Academic integrity:** cite all borrowed code, datasets and documentation. AI assistance may support explanation and boilerplate, but you must understand, test and defend the core logic. Do not fabricate benchmarks or claim a tool was run when it was not.
