@@ -900,21 +900,136 @@ Submit the component, explicit state model, cancellation/stale-response handling
 - React Testing Library: https://testing-library.com/docs/react-testing-library/intro/ — free official documentation.
 - Testing Library async utilities: https://testing-library.com/docs/dom-testing-library/api-async/ — free official documentation.
 
-## Day 13: Next.js rendering models
+## Day 13: Next.js rendering models, routing and data boundaries
 
-**Lesson:** Server/client components, routing, data fetching and cache boundaries.
+**Study time:** 100–130 minutes  
+**Prerequisites:** React components, async data fetching, HTTP caching and TypeScript.  
+**Tools:** Node.js LTS, current supported Next.js release, editor, browser and test framework.
 
-**Practical and evidence:** Build a small server-rendered page with one client interaction.
+### Learning outcomes
+1. Distinguish server and client components in the App Router model.
+2. Choose a rendering strategy based on data freshness, interactivity and caching needs.
+3. Implement route segments and dynamic parameters.
+4. Keep secrets and privileged data access on the server.
+5. Explain cache boundaries and revalidation behaviour.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 1. Server and client components
+In the Next.js App Router, components are server components by default. They can fetch data on the server and keep server-only dependencies away from the browser bundle. Client components are required for browser APIs, event handlers, local interactive state and effects. A client component can be nested inside a server component; the reverse boundary must be handled through serialisable props and composition.
 
-## Day 14: Responsive design and WCAG
+Do not mark an entire application as client-side without a reason. Keep the interactive boundary as small as practical, but do not force server-only logic into a client component.
 
-**Lesson:** Semantic HTML, keyboard access, contrast, focus order and responsive layouts.
+### 2. Rendering and data fetching
+A page may be rendered on the server for each request, generated at build time, or cached/revalidated according to the framework version and configuration. Defaults can change between Next.js releases, so read the documentation for the installed version and configure cache behaviour explicitly.
 
-**Practical and evidence:** Audit one page with keyboard and accessibility checks.
+Data freshness is a product requirement. A public course description may be cacheable; a learner's private grades must be scoped to the authenticated user and must not leak through shared caches.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 3. Worked route design
+A route such as /courses/[courseId] can render a public course page. The server component fetches public course metadata and lessons. A nested client component may handle enrolment interaction. The enrolment request still goes to a server endpoint that authenticates the learner and checks permission; hiding a button is not authorization.
+
+### 4. Server/client security boundary
+Never expose secret API keys or privileged database credentials through NEXT_PUBLIC variables or client bundles. Server-only modules should own privileged access. Validate route parameters and untrusted input. Use authenticated server-side data access for private student records and apply object-level authorization.
+
+### 5. Guided lab
+1. Create a Next.js App Router project.
+2. Build a dynamic course route and server-render its public metadata.
+3. Add a small client component for an interactive search or enrolment control.
+4. Add a server-side data access module.
+5. Add an authenticated route for private learner progress.
+6. Inspect the production build output to identify client/server bundles.
+7. Test that private data is never rendered for an unauthenticated or wrong-owner request.
+8. Configure and test cache/revalidation for public and private data separately.
+
+### 6. Independent practice
+Build a course detail page with public metadata, private learner progress and an interactive lesson navigation component. Define which components execute on the server, which require the browser and how data crosses the boundary. Test stale public data, private cache isolation and unauthorized access.
+
+### 7. Knowledge check
+1. When is a client component required?  
+   **Answer:** When using browser-only APIs, event handlers, interactive state or effects.
+2. Why keep server-only data access on the server?  
+   **Answer:** To prevent secrets and privileged operations from entering the client bundle.
+3. Can a hidden enrolment button secure an API endpoint?  
+   **Answer:** No. Authorization must be enforced on the server.
+4. Why must private data have explicit cache handling?  
+   **Answer:** Shared caching can leak one learner's data to another.
+5. Are framework caching defaults guaranteed to remain the same across versions?  
+   **Answer:** No. Verify the documentation for the installed Next.js version and configure intended behaviour.
+
+### 8. Mastery evidence
+Submit the Next.js project, route/component diagram, server/client boundary explanation, cache policy, production build inspection and tests for private-data isolation.
+
+### 9. References
+- Next.js App Router documentation: https://nextjs.org/docs/app — free official documentation.
+- Next.js Server and Client Components: https://nextjs.org/docs/app/getting-started/server-and-client-components — free official documentation.
+- Next.js data fetching and caching: https://nextjs.org/docs/app/building-your-application/data-fetching — free official documentation; verify current version behaviour.
+- React documentation: https://react.dev/learn — free official documentation.
+
+## Day 14: Responsive design, semantic HTML and WCAG accessibility
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** HTML, CSS, React component architecture and browser developer tools.  
+**Tools:** Browser, keyboard-only testing, screen reader where available, Lighthouse/axe and responsive viewport tools.
+
+### Learning outcomes
+1. Use semantic HTML to communicate structure and control purpose.
+2. Implement keyboard-accessible navigation, forms and dialogs.
+3. Explain focus order, visible focus and accessible names.
+4. Evaluate colour contrast and non-colour status indicators.
+5. Test responsive layouts and identify common WCAG 2.2 failures.
+
+### 1. Accessibility is an engineering requirement
+Accessibility is not a visual polish stage. It affects semantic structure, keyboard interaction, focus management, labels, error feedback and responsive behaviour. A page that looks correct with a mouse may still be unusable with a keyboard or screen reader.
+
+Use native HTML controls when possible. A button already supports keyboard activation and focus semantics; a clickable div requires extra work and often remains incomplete.
+
+### 2. Semantic structure and names
+Use headings in a meaningful hierarchy, landmarks such as header/nav/main/footer, labels for form controls and buttons with clear accessible names. Images need alternative text based on their purpose: informative images need useful descriptions; decorative images should be ignored by assistive technology.
+
+Do not use placeholder text as the only label. Placeholders disappear and may have poor contrast.
+
+### 3. Keyboard and focus
+All interactive controls must be reachable with a keyboard and have visible focus. Avoid positive tabindex values that create a confusing custom order. When opening a modal dialog, move focus inside, keep keyboard navigation within it, support Escape where appropriate, and restore focus to the trigger when it closes.
+
+For asynchronous updates, announce important status messages with suitable live regions. Do not move focus unnecessarily after every small update.
+
+### 4. Contrast and responsive design
+Check text contrast against WCAG requirements for the relevant text size and use case. Do not convey success, error or selection by colour alone; combine colour with text, icon or shape. Responsive layouts should reflow at narrow widths without horizontal scrolling for ordinary content, except where two-dimensional layout is essential.
+
+### 5. Guided audit
+1. Choose a course page or form.
+2. Navigate the entire page using only Tab, Shift+Tab, Enter, Space and arrow keys where appropriate.
+3. Confirm visible focus and logical order.
+4. Inspect headings, landmarks, form labels and accessible names.
+5. Run an automated axe/Lighthouse scan and classify each finding.
+6. Test at narrow mobile widths and 200% zoom.
+7. Check contrast for text, controls, focus indicators and status colours.
+8. Test one screen-reader workflow if a screen reader is available.
+
+Automated scanners detect only a subset of accessibility problems. Manual keyboard and assistive-technology testing remain necessary.
+
+### 6. Independent practice
+Remediate an inaccessible enrolment form and lesson-navigation menu. Submit before/after evidence, a keyboard test script, contrast measurements, responsive screenshots and a list of issues that require human judgement.
+
+### 7. Knowledge check
+1. Why use a native button instead of a clickable div?  
+   **Answer:** Native buttons provide built-in keyboard, focus and accessibility semantics.
+2. What is a visible focus indicator for?  
+   **Answer:** It shows keyboard users which control will receive the next interaction.
+3. Can colour alone communicate an error?  
+   **Answer:** No. Add text or another non-colour indicator.
+4. Does an automated accessibility scan prove WCAG conformance?  
+   **Answer:** No. Automated tools detect only a subset of issues.
+5. Why should a dialog restore focus when closed?  
+   **Answer:** It returns the user to the context that opened the dialog and preserves keyboard navigation.
+
+### 8. Mastery evidence
+Submit an accessibility audit, remediation commit, keyboard test results, contrast measurements, responsive checks and a short explanation of remaining manual-test limitations.
+
+### 9. References
+- W3C Web Content Accessibility Guidelines (WCAG) 2.2: https://www.w3.org/TR/WCAG22/ — free W3C Recommendation.
+- WAI-ARIA Authoring Practices Guide: https://www.w3.org/WAI/ARIA/apg/ — free W3C guidance.
+- MDN Accessibility: https://developer.mozilla.org/en-US/docs/Web/Accessibility — free reference.
+- axe-core: https://github.com/dequelabs/axe-core — open-source automated testing library; inspect current licence.
+- WebAIM contrast checker: https://webaim.org/resources/contrastchecker/ — free tool.
 
 ## Day 15: Testing full-stack applications
 
