@@ -1493,6 +1493,21 @@ Present the architecture, demonstrate one learner workflow, show the CI pipeline
 - How are secrets and private student records protected?
 - How can another engineer reproduce and roll back the deployment?
 
+### 8. Independent extension
+Add one production-quality improvement that was not required in the guided build, such as optimistic concurrency for course updates, a transactional outbox, an accessibility improvement or a measurable observability dashboard. State the problem, acceptance criteria and test evidence. Do not add a new cloud dependency merely for novelty.
+
+### 9. Knowledge check
+1. What is the purpose of GitOps?  
+   **Answer:** To use version-controlled desired state and automated reconciliation as the deployment source of truth.
+2. Why should secrets not be committed in manifests?  
+   **Answer:** Git history is durable and widely replicated; secret values require dedicated access control and rotation.
+3. What does a readiness check protect?  
+   **Answer:** It prevents traffic from being sent to an instance that is not ready to serve requests.
+4. Why is rollback more than reverting a container image?  
+   **Answer:** Database migrations, event schemas and external side effects may not be backward-compatible.
+5. What is the difference between delivery and deployment?  
+   **Answer:** Continuous delivery keeps changes releasable; continuous deployment automatically releases qualifying changes to production.
+
 ### 8. Mastery evidence
 Submit source repository, versioned API contract, database migrations, tests, container configuration, CI pipeline, deployment manifests, event design, runbooks, threat model, cost assumptions and oral-defense notes. Include exact reproduction steps and known limitations.
 
