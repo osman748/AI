@@ -770,37 +770,181 @@ Submit source code, unit tests, an invariant-checking function, diagrams for bal
 - Princeton Algorithms, BSTs: https://algs4.cs.princeton.edu/32bst/ — free educational materials; check reuse terms.
 - OpenDSA, Binary Search Trees: https://opendsa-server.cs.vt.edu/ — free interactive materials.
 
-## Day 8: AVL rotations
+## Day 8: AVL trees and rotation proofs
 
-**Lesson focus**  
-Explain balance factors and LL, RR, LR and RL rotations; preserve BST ordering during rotations.
+**Study time:** 110–140 minutes  
+**Prerequisites:** BST invariants, recursion, tree height and asymptotic analysis.  
+**Tools:** JDK 17+, editor, terminal and unit-test framework.
 
-**Practical session**  
-Implement AVL insertion and rebalance after each insertion.
+### Learning outcomes
+1. Define AVL balance factor and the height invariant.
+2. Recognise LL, RR, LR and RL imbalance patterns.
+3. Perform single and double rotations while preserving in-order key order.
+4. Implement insertion rebalancing and validate every node's balance.
+5. Explain why AVL search, insertion and deletion remain logarithmic in tree size.
 
-**Exercise / evidence**  
-Lab: rotation traces and unit tests for invariants.
+### 1. Why AVL trees?
+An ordinary BST can become a chain when keys arrive in sorted order. An AVL tree is a self-balancing BST: for every node, the heights of its left and right subtrees differ by at most one. This local invariant constrains the global height to O(log n), keeping search, insertion and deletion efficient.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+Define height consistently. In this lesson use height(empty) = −1 and height(leaf) = 0. Define balance factor:
+[
+BF(v)=height(v.left)-height(v.right)
+]
+A node is balanced when BF is −1, 0 or +1.
 
-## Day 9: Red-black trees
+### 2. Rotations preserve ordering
+A rotation changes parent-child relationships without changing the in-order key sequence. This is the crucial reason it preserves the BST ordering invariant.
 
-**Lesson focus**  
-State root/red-parent/black-height invariants and how recoloring/rotations maintain logarithmic height.
+**Right rotation (LL case):** Let y be the unbalanced node and x = y.left. Move x.right to become y.left, then make y the right child of x. The in-order sequence remains unchanged.
 
-**Practical session**  
-Insert sequences into a red-black tree using a visual trace or implementation; validate invariants.
+**Left rotation (RR case):** Symmetrically, let x = y.right. Move x.left to become x.right, then make x the left child of y.
 
-**Exercise / evidence**  
-Assessment: explain one recoloring case and one rotation case.
+**LR case:** First left-rotate the left child, then right-rotate the unbalanced node.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+**RL case:** First right-rotate the right child, then left-rotate the unbalanced node.
+
+### 3. Worked traces
+Use a fresh tree for each case:
+- LL: insert 30, 20, 10. The root becomes 20 after a right rotation.
+- RR: insert 10, 20, 30. The root becomes 20 after a left rotation.
+- LR: insert 30, 10, 20. Rotate left at 10, then right at 30.
+- RL: insert 10, 30, 20. Rotate right at 30, then left at 10.
+
+For each trace, draw the tree before and after, calculate the balance factor of affected nodes, and verify the sorted in-order sequence is unchanged. Do not memorise only the four names: derive which child subtree is too tall and which direction moves the middle key to the root.
+
+### 4. Height updates
+When a rotation changes child pointers, update the height of the node moved down before updating the node moved up. Otherwise later balance factors use stale values. A common implementation defect is to compute the new root's height before its child has been recalculated.
+
+### 5. Guided implementation
+Implement:
+- `height(node)`;
+- `balanceFactor(node)`;
+- `rotateLeft(node)`;
+- `rotateRight(node)`;
+- `rebalance(node)`;
+- recursive insertion.
+
+After inserting into a subtree, update its height, calculate its balance factor and select the appropriate single or double rotation. Return the new subtree root to the caller. Ensure the tree's public root is replaced with the returned root.
+
+### 6. Guided validation
+Build a recursive validator that returns:
+- whether every key respects inherited lower/upper bounds;
+- computed subtree height;
+- whether every node has |BF| ≤ 1;
+- node count.
+
+Run it after every insertion in test builds. Test all four rotation patterns, duplicate-key policy, ascending sequences, descending sequences, alternating low/high sequences, and random sequences with fixed seeds. Compare the AVL in-order traversal with a sorted reference collection.
+
+### 7. Independent practice
+Insert at least 10,000 ordered keys into your AVL implementation. Record maximum height and compare it with an ordinary BST built from the same sequence. Add deletion only after insertion and rotation tests are stable; deletion may require rebalancing at multiple ancestors, so it deserves separate test coverage.
+
+### 8. Knowledge check
+1. What is the AVL balance-factor condition?  
+   **Answer:** For every node, the left and right subtree heights differ by at most one; with our convention BF is −1, 0 or +1.
+2. Which rotation repairs a left-left insertion imbalance?  
+   **Answer:** A single right rotation.
+3. Which operations form an LR repair?  
+   **Answer:** Left rotation at the left child, then right rotation at the unbalanced node.
+4. Why do rotations preserve BST order?  
+   **Answer:** They rearrange links while preserving the relative in-order sequence of keys.
+5. Why must heights be updated in a particular order?  
+   **Answer:** The moved-down node's new height is needed to calculate the moved-up node's correct height and balance factor.
+
+### 9. Mastery evidence
+Submit implementation, diagrams for all four rotations, a proof sketch that each rotation preserves in-order ordering, tests that validate every node after each insertion, and a comparison against an unbalanced BST on ordered input.
+
+### 10. References
+- Open Data Structures, balanced binary search trees: https://opendatastructures.org/ — free online textbook; use the AVL/balanced-tree sections.
+- Cornell CS 2110, AVL trees lecture material: https://www.cs.cornell.edu/courses/cs2110/ — free course materials; locate the AVL lecture for the current offering.
+- University of San Francisco Data Structure Visualizations: https://www.cs.usfca.edu/~galles/visualization/AVLtree.html — free interactive visualisation; useful for checking rotation traces, not a substitute for implementation.
+- MIT OCW 6.006: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ — free course materials on data structures and algorithm analysis.
+
+## Day 9: Red-black trees and colour invariants
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** BST ordering, tree rotations, recursion and AVL balance concepts.  
+**Tools:** JDK 17+, editor, terminal and unit-test framework.
+
+### Learning outcomes
+1. State the five conventional red-black tree properties.
+2. Explain how colour and black-height constraints limit tree height.
+3. Trace insertion repair using recolouring and rotations.
+4. Explain why red-black trees permit a looser balance than AVL trees.
+5. Validate structural invariants with automated tests.
+
+### 1. Red-black properties
+A red-black tree is a BST whose nodes carry a colour. A common formulation uses:
+1. Every node is red or black.
+2. The root is black.
+3. Every NIL (sentinel leaf) is black.
+4. A red node has black children; no red node has a red child.
+5. Every path from a node to descendant NIL leaves contains the same number of black nodes (black-height).
+
+Implementations differ in representation: some use explicit sentinel NIL nodes; others use null references with conceptual black leaves. State which model your implementation uses and apply the invariants consistently.
+
+### 2. Why the constraints imply logarithmic height
+The equal-black-height property prevents one root-to-leaf path from accumulating arbitrarily more black nodes than another. The red-parent rule prevents adjacent red nodes, so between black nodes there can be at most one red node. These constraints imply the tree height is O(log n), although red-black trees are not as tightly height-balanced as AVL trees.
+
+This is a structural guarantee, not a promise that every path has exactly the same number of nodes.
+
+### 3. Worked insertion reasoning
+Consider inserting a red node using ordinary BST insertion. The new node is red so it does not immediately increase black-height on any path. If its parent is black, the red-parent property is preserved. If its parent is red, a violation occurs and repair depends on the uncle:
+- **Red uncle:** recolour parent and uncle black, grandparent red, then continue upward.
+- **Black uncle, inner configuration:** rotate at the parent to convert to an outer configuration.
+- **Black uncle, outer configuration:** rotate at the grandparent and recolour parent/grandparent.
+
+Finally ensure the root is black. Work through the cases with diagrams; do not skip the uncle's colour because it determines the repair.
+
+### 4. Worked trace
+Start with an empty tree and insert 10, 20, 30. The initial BST insertion creates a right-leaning red chain. This produces a red-parent violation. The repair rotates left at 10 and recolours so that 20 becomes the black root with 10 and 30 as red children. Draw NIL leaves and verify black-height on all paths.
+
+Then insert 15 and 25. Identify parent and uncle for each insertion, determine whether recolouring or rotation is required, and check the five properties after each step.
+
+### 5. Guided implementation
+Implement an insertion-only red-black tree before attempting deletion. Include:
+- node colour;
+- BST insertion;
+- parent pointers or an explicitly documented alternative;
+- uncle and grandparent helpers;
+- left and right rotations;
+- insertion fix-up;
+- root-black enforcement;
+- invariant validator.
+
+Do not mix algorithms from different red-black variants. A bottom-up CLRS-style parent-pointer implementation and a left-leaning red-black implementation have different repair rules; choose one source and follow it consistently.
+
+### 6. Guided validation
+Your validator must check BST ordering, root colour, NIL convention, no red-red edge and equal black-height. Generate ascending, descending, alternating and seeded-random insertion sequences. Run validation after every insertion, not only at the end. Compare in-order output to a sorted reference set and test duplicates according to your policy.
+
+### 7. Independent practice
+Implement a visual tree printer that shows key and colour. Capture a trace for at least:
+- red-uncle recolouring;
+- inner rotation followed by outer rotation;
+- outer rotation;
+- a sequence that causes repair to propagate upward.
+
+Compare the height and rotation/recolour counts of your red-black and AVL implementations on the same deterministic datasets. Explain why one may be preferable for a workload with frequent updates and another for lookup-heavy workloads, without asserting a universal winner.
+
+### 8. Knowledge check
+1. Can a red node have a red child?  
+   **Answer:** No; that would violate the red-parent property.
+2. What does equal black-height require?  
+   **Answer:** Every path from a node to a descendant NIL leaf contains the same number of black nodes.
+3. What happens when a newly inserted red node has a black parent?  
+   **Answer:** The red-parent property remains valid; no insertion repair is needed at that point.
+4. Why does a red uncle lead to recolouring?  
+   **Answer:** Recolouring moves the possible violation upward while preserving the local black-height relationships.
+5. Must red-black trees and AVL trees have identical heights?  
+   **Answer:** No. Both guarantee logarithmic height but enforce different balance constraints.
+
+### 9. Mastery evidence
+Submit code, invariant checker, diagrams and step-by-step traces for the four insertion repair patterns, tests over ordered and random input, and a comparison with AVL trees. Your validator must fail when you deliberately inject each of the five invariant violations.
+
+### 10. References
+- CLRS, *Introduction to Algorithms*, red-black trees chapter — standard textbook; typically paid, library access may be available.
+- Open Data Structures, balanced search trees: https://opendatastructures.org/ — free online textbook; compare the presented balanced-tree variant carefully.
+- Princeton Algorithms, balanced search trees: https://algs4.cs.princeton.edu/33balanced/ — free educational material.
+- Linux kernel documentation, red-black trees: https://docs.kernel.org/core-api/rbtree.html — free implementation-oriented documentation; Linux uses its own API and conventions.
 
 ## Day 10: Algorithmic bounds in production
 
