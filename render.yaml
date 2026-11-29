@@ -20,7 +20,7 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: FRONTEND_ORIGIN
-        value: https://nova-web.onrender.com
+        value: https://nova-web-qqwc.onrender.com
       - key: TRUST_PROXY
         value: "1"
 
@@ -32,5 +32,4 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_NOVA_API_URL
-        value: https://nova-api.onrender.com
-
+        value: https://nova-api-nnq6.onrender.com
