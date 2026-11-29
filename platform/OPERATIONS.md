@@ -22,6 +22,10 @@ The Render free tier is suitable for a small pilot only: services may sleep when
 - `FRONTEND_ORIGIN`: exact deployed frontend origin, with no trailing slash; add localhost only for a separate development environment.
 - `TRUST_PROXY=1`: enable only when the API is behind Render's trusted proxy.
 - `SEMANTIC_SCHOLAR_API_KEY`: optional; Crossref discovery works without it.
+- `API_PUBLIC_URL=https://nova-api-nnq6.onrender.com`: used in verification emails.
+- `RESEND_API_KEY`: Resend API key for verification and password recovery messages.
+- `EMAIL_FROM`: sender address on a domain verified with Resend.
+- `REQUIRE_EMAIL_VERIFICATION=1`: enable mandatory email verification after the sender and API key are configured. Leave unset/0 until email delivery has been tested.
 
 ### Render frontend
 
@@ -66,7 +70,7 @@ Implemented:
 - Public certificate verification without exposing learner account credentials.
 
 Still required before a public production launch:
-- Email verification and password reset. These require an email delivery provider, a verified sender/domain and protected API credentials. No email provider credentials have been configured for this deployment.
+- Email verification and password reset endpoints and token storage are implemented. Delivery requires a Resend API key, verified sender/domain and protected Render environment variables. No email provider credentials have been configured for this deployment, so mandatory verification remains disabled until the administrator configures and tests delivery.
 - MFA and refresh-token/session rotation.
 - Security review of instructor permissions and course ownership; current instructor role is global, not scoped to individual courses.
 - Automated dependency vulnerability triage and penetration testing.
