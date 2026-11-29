@@ -844,21 +844,165 @@ Submit the grammar, parser source, AST definitions, printed ASTs for at least fi
 - ANTLR documentation: https://www.antlr.org/ — free tool and documentation.
 - Aho, Lam, Sethi and Ullman, Compilers: Principles, Techniques, and Tools — standard textbook; typically paid.
 
-## Day 11: Semantic analysis and symbol tables
+## Day 11: Semantic analysis, scopes and symbol tables
 
-**Lesson:** Scopes, bindings, type checking and semantic errors.
+**Study time:** 110–140 minutes  
+**Prerequisites:** Lexing, parsing, ASTs, functions, variable scope and basic type concepts.  
+**Tools:** Python 3.11+ or Java 17+, editor, terminal and unit-test framework.
 
-**Practical and evidence:** Add symbol table and undeclared-variable checks.
+### Learning outcomes
+1. Distinguish syntactic validity from semantic validity.
+2. Explain lexical scope, declaration, binding and shadowing.
+3. Design a symbol table for nested scopes.
+4. Perform name resolution and detect undeclared or duplicate declarations.
+5. Explain how semantic analysis annotates an AST for later compilation.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 1. Syntax versus semantics
+A parser can accept a structurally valid program that is still meaningless under the language rules. For example, an expression may refer to an undeclared variable, call a function with the wrong number of arguments, or add values of incompatible types. These are semantic errors, not lexical errors.
 
-## Day 12: Type systems: static and dynamic
+Semantic analysis checks relationships that require context beyond the grammar. It often resolves identifiers, checks types, verifies function calls and annotates AST nodes with binding/type information.
 
-**Lesson:** Type judgments, runtime checks, gradual typing and trade-offs.
+### 2. Scope and binding
+A declaration introduces a name in some scope. A binding associates that name with a variable, function, type or other entity. Lexical scope means the visibility of a name is determined by the program's textual structure, not by the runtime call path.
 
-**Practical and evidence:** Compare same operations in Python and TypeScript.
+Nested scopes can shadow outer names. A language must define whether redeclaration in the same scope is allowed, whether inner declarations can shadow outer ones and how references are resolved. These are language-design rules, not universal facts shared by every language.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 3. Worked example: nested scopes
+Consider:
+- outer scope declares x as integer;
+- inner block declares y as string;
+- inner block also declares a new x as Boolean.
+
+Inside the inner block, x refers to the Boolean declaration and y refers to the string declaration. After leaving the inner block, the inner x and y are no longer visible; x again refers to the outer integer declaration. Draw a scope tree and annotate every identifier use with the declaration it resolves to.
+
+### 4. Symbol-table model
+A simple symbol table can map names to entries containing declaration kind, type, source location and other attributes. For nested scopes, use a stack of tables or a tree of environments with parent links. Name lookup checks the current scope, then walks outward until a declaration is found or the global scope is exhausted.
+
+A compiler should distinguish:
+- declaration insertion;
+- lookup;
+- duplicate declaration detection in the current scope;
+- shadowing of an outer declaration;
+- scope entry and exit.
+
+Do not implement lookup as a single global dictionary if the language has nested lexical scopes.
+
+### 5. Worked semantic checks
+For an AST containing a variable reference:
+1. Extract the identifier name.
+2. Search the current environment and parent environments.
+3. If no binding exists, report an undeclared-name error at the identifier's source span.
+4. If found, attach the binding or resolved declaration to the AST node.
+5. Return the declared type for later type checking.
+
+For a function call, resolve the function name, verify the argument count and compare argument types with parameter types according to the language's conversion rules.
+
+### 6. Guided lab
+1. Add block statements to the Day 10 expression language.
+2. Implement enterScope and exitScope operations.
+3. Add variable declarations and identifier expressions.
+4. Detect use-before-declaration and undeclared variables.
+5. Define whether same-scope redeclaration is an error.
+6. Demonstrate legal shadowing and verify that leaving a block restores the outer binding.
+7. Attach source locations to errors and test nested-scope cases.
+
+### 7. Independent practice
+Extend the language with function declarations and calls. Add symbol entries for functions, parameters and return types. Detect duplicate function declarations, unknown functions, wrong argument counts and invalid returns. Include at least one nested-scope program that is valid and three semantically invalid programs with precise diagnostics.
+
+### 8. Knowledge check
+1. Can a program be syntactically valid but semantically invalid?  
+   **Answer:** Yes. A variable may be undeclared even though the token sequence parses correctly.
+2. What is shadowing?  
+   **Answer:** A declaration in an inner scope hides an outer declaration with the same name within the inner scope.
+3. Why is one global dictionary insufficient for nested lexical scopes?  
+   **Answer:** It cannot accurately represent visibility, scope exit and shadowing.
+4. What should a symbol-table entry contain?  
+   **Answer:** At minimum the name's declaration/binding and relevant attributes such as kind, type and source location.
+5. Why attach resolved bindings to AST nodes?  
+   **Answer:** Later phases can use the resolved declaration directly rather than repeating name lookup.
+
+### 9. Mastery evidence
+Submit scope-tree diagrams, symbol-table implementation, valid and invalid program tests, AST binding annotations and semantic diagnostics with source positions. Explain the language's shadowing and redeclaration rules.
+
+### 10. References
+- Crafting Interpreters, resolving and binding: https://craftinginterpreters.com/resolving-and-binding.html — free online book.
+- LLVM Kaleidoscope tutorial, code generation and semantic context: https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/ — free official documentation.
+- Aho, Lam, Sethi and Ullman, Compilers: Principles, Techniques, and Tools — standard textbook; typically paid.
+- *Engineering a Compiler* by Cooper and Torczon — standard textbook; typically paid.
+
+## Day 12: Type systems, static and dynamic checking
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** ASTs, symbol tables, functions, values and basic programming in Python and TypeScript.  
+**Tools:** Python 3.11+, TypeScript 5+, Node.js, editor and type checker.
+
+### Learning outcomes
+1. Distinguish static type checking from dynamic runtime checks.
+2. Read and construct simple type judgments.
+3. Explain type soundness at an introductory level and distinguish it from program correctness.
+4. Compare Python's dynamic typing with TypeScript's static analysis and JavaScript runtime.
+5. Explain gradual typing, type inference and the limits of static guarantees.
+
+### 1. What is a type system?
+A type system assigns categories to expressions and defines which operations are valid for those categories. A typing judgment is often written Γ ⊢ e : T, meaning under environment Γ, expression e has type T. The environment maps names to types.
+
+A type system can reject some programs before execution or insert/check runtime constraints. Static checking happens before the program runs; dynamic checking occurs during execution. Languages can combine both approaches.
+
+### 2. Worked comparison: same operation
+Python:
+    def add_one(value):
+        return value + 1
+
+TypeScript:
+    function addOne(value: number): number {
+      return value + 1;
+    }
+
+Python accepts the function definition without a static declaration of the parameter type. Calling add_one("x") raises a TypeError at runtime. TypeScript's checker rejects addOne("x") when the program is type-checked, but TypeScript annotations are erased from ordinary JavaScript output. They do not automatically validate untrusted runtime JSON or network input.
+
+### 3. Static checking is not runtime validation
+A TypeScript value received from JSON should begin as unknown or be validated against a runtime schema. A compile-time annotation does not prove that external data has the declared shape. Similarly, Python type annotations help tools such as mypy or Pyright but Python does not enforce them automatically at runtime.
+
+A reliable system uses static analysis to catch developer mistakes and runtime validation at trust boundaries.
+
+### 4. Type inference
+Some languages infer types from expressions and declarations. Type inference can reduce annotation burden while preserving static checking. In TypeScript, the compiler often infers local variable and return types, but explicit annotations can improve API contracts and diagnostics. In Python, annotations can be combined with static type checkers, but inference and enforcement depend on the tool configuration.
+
+### 5. Type soundness intuition
+A sound type system aims to ensure that well-typed programs do not encounter certain classes of type errors under the language's formal semantics. This is not the same as proving that a program is free of all bugs, exceptions, security flaws or incorrect business logic. A program can be well-typed and still calculate the wrong answer.
+
+### 6. Guided lab
+1. Write a Python function with annotations and run it with both valid and invalid values.
+2. Run mypy or Pyright and observe what static checking reports.
+3. Write the equivalent TypeScript function and run the TypeScript compiler.
+4. Pass untrusted JSON into a TypeScript function typed as unknown; add runtime validation before using it.
+5. Compare compile-time diagnostics with runtime exceptions.
+6. Record which guarantees come from the language, compiler configuration and runtime validation library.
+
+### 7. Independent practice
+Build a small data-validation module in Python and TypeScript. It must parse a user record with name, age and email fields. Use static types for internal program structure and runtime validation for untrusted input. Test missing fields, wrong types, boundary values and malformed email strings. Explain why the type checker alone cannot validate data received over HTTP.
+
+### 8. Knowledge check
+1. When does static type checking occur?  
+   **Answer:** Before program execution, as part of compilation or static analysis.
+2. Does TypeScript's number annotation automatically validate JSON at runtime?  
+   **Answer:** No. Type annotations are erased; runtime input must be validated explicitly.
+3. Are Python annotations automatically enforced by the interpreter?  
+   **Answer:** No. Static tools can use them, but runtime enforcement requires additional code or libraries.
+4. Does a well-typed program have no bugs?  
+   **Answer:** No. Type systems address certain classes of errors, not all correctness or security properties.
+5. What does Γ ⊢ e : T mean?  
+   **Answer:** Under typing environment Γ, expression e has type T.
+
+### 9. Mastery evidence
+Submit Python and TypeScript implementations, static-checker output, runtime validation tests, and a comparison table of guarantees and limitations. Include an example of a well-typed but logically incorrect program.
+
+### 10. References
+- TypeScript Handbook, everyday types: https://www.typescriptlang.org/docs/handbook/2/everyday-types.html — free official documentation.
+- Python typing documentation: https://docs.python.org/3/library/typing.html — free official documentation.
+- mypy documentation: https://mypy.readthedocs.io/ — free official documentation.
+- Pyright documentation: https://microsoft.github.io/pyright/ — free official documentation.
+- Pierce, Types and Programming Languages — standard theoretical textbook; typically paid.
 
 ## Day 13: Rust ownership
 
