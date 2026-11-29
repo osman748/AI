@@ -1,0 +1,46 @@
+name: Nova platform CI
+
+on:
+  push:
+    paths:
+      - "platform/app/**"
+      - "platform/api/**"
+      - ".github/workflows/nova-platform-ci.yml"
+  pull_request:
+    paths:
+      - "platform/app/**"
+      - "platform/api/**"
+      - ".github/workflows/nova-platform-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: platform/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build
+
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: platform/api
+    env:
+      DATABASE_URL: postgresql://nova:nova_test_password@localhost:5432/nova
+      JWT_SECRET: ci-only-not-a-production-secret-123456789
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx prisma validate
+      - run: npm run db:generate
+      - run: npm run build
