@@ -1191,21 +1191,154 @@ Submit Dockerfile, Compose configuration, .dockerignore, image-size/build notes,
 - OCI Image Specification: https://github.com/opencontainers/image-spec — open specification; inspect licence.
 - OWASP Docker Security Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html — free security guidance.
 
-## Day 17: Kubernetes fundamentals
+## Day 17: Kubernetes workloads, services and operational health
 
-**Lesson:** Pods, deployments, services, config/secrets and health probes.
+**Study time:** 110–140 minutes  
+**Prerequisites:** Docker images, containers, networking, environment variables and HTTP health endpoints.  
+**Tools:** kubectl, kind or minikube, container runtime and Kubernetes documentation.
 
-**Practical and evidence:** Deploy the container locally using kind or minikube if available.
+### Learning outcomes
+1. Explain the roles of Pods, Deployments, Services and ConfigMaps.
+2. Distinguish readiness, liveness and startup probes.
+3. Configure resource requests and limits.
+4. Manage configuration and secrets without committing credentials.
+5. Diagnose a failed rollout using Kubernetes status and logs.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 1. Kubernetes objects
+A Pod is the smallest deployable unit and may contain one or more tightly coupled containers. A Deployment manages a desired number of replica Pods and supports rollout/rollback. A Service provides a stable network abstraction for a set of Pods. ConfigMaps store non-sensitive configuration; Secrets are intended for sensitive values but still require secure cluster configuration, access control and encryption-at-rest considerations.
+
+Do not assume a Kubernetes Secret is automatically encrypted simply because it is represented as a Secret object. Protect API access, RBAC and storage encryption, and never commit real credentials in manifests.
+
+### 2. Health probes
+- Startup probe gives a slow-starting application time to initialise.
+- Readiness probe indicates whether a Pod should receive traffic.
+- Liveness probe indicates whether the process should be restarted.
+
+A readiness failure should normally remove the Pod from service endpoints without restarting it. A liveness probe that is too aggressive can create restart loops during normal load or dependency outages. Probe the application state that matters, not merely whether a TCP port is open.
+
+### 3. Worked deployment model
+A Deployment requests three replicas of a Nova API container. A ClusterIP Service selects Pods by labels and routes internal traffic. A readiness probe checks the API's readiness endpoint. A resource request informs scheduling; a limit constrains resource use. A rolling update gradually replaces old Pods according to the Deployment strategy.
+
+The database should usually be a managed stateful service or a deliberately designed StatefulSet/storage arrangement, not an ephemeral Pod filesystem.
+
+### 4. Guided lab with kind/minikube
+1. Build a local API image and load it into the local cluster.
+2. Create a Deployment with labels, replicas, requests and limits.
+3. Create a Service and verify DNS/network access from another Pod.
+4. Add readiness, liveness and startup probes as appropriate.
+5. Add a ConfigMap for non-secret configuration.
+6. Use a local-only placeholder Secret; do not use production credentials.
+7. Perform a rolling update and observe rollout status.
+8. Deliberately break the readiness path and inspect endpoints and Pod events.
+9. Roll back the Deployment and document the recovery.
+
+### 5. Independent practice
+Deploy a two-service application with an API and worker. Define service discovery, health checks, resource budgets, graceful termination and configuration. Add a Pod disruption or rollout scenario and explain how the application handles in-flight work. Do not provision a paid cloud cluster without explicit budget approval.
+
+### 6. Knowledge check
+1. What does a Deployment manage?  
+   **Answer:** Desired replicas and rollout state for Pods.
+2. What is the difference between readiness and liveness?  
+   **Answer:** Readiness controls whether traffic should be sent; liveness determines whether the container should be restarted.
+3. Are Kubernetes Secrets automatically safe from cluster administrators?  
+   **Answer:** No. RBAC, API access, encryption at rest and operational controls are still required.
+4. Why set resource requests?  
+   **Answer:** They inform scheduling and resource planning.
+5. Why should a database not rely on a Pod's ephemeral filesystem?  
+   **Answer:** Pod replacement can lose ephemeral data; persistent storage and backups must be designed separately.
+
+### 7. Mastery evidence
+Submit manifests, rollout history, readiness/liveness failure experiment, service discovery test, resource configuration and a security note for configuration/secrets. Include commands and cluster version.
+
+### 8. References
+- Kubernetes documentation: https://kubernetes.io/docs/ — free official documentation.
+- Deployments: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/ — free official documentation.
+- Services: https://kubernetes.io/docs/concepts/services-networking/service/ — free official documentation.
+- Probes: https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/ — free official documentation.
+- kind: https://kind.sigs.k8s.io/ — free local cluster tool documentation.
 
 ## Day 18: Terraform and infrastructure as code
 
-**Lesson:** Providers, resources, state, plan/apply, modules and secret handling.
+**Study time:** 100–130 minutes  
+**Prerequisites:** Cloud resource concepts, command line, version control, networking and secret-management basics.  
+**Tools:** Terraform CLI or OpenTofu, local provider or plan-only workflow, Git and editor. No paid cloud deployment is required.
 
-**Practical and evidence:** Write a local-safe configuration and inspect plan; no cloud apply without budget approval.
+### Learning outcomes
+1. Explain declarative infrastructure as code.
+2. Distinguish providers, resources, data sources, variables, outputs and modules.
+3. Interpret plan and apply safely.
+4. Explain state and why it contains sensitive infrastructure information.
+5. Use modules and version constraints to improve repeatability.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 1. Declarative infrastructure
+Infrastructure as code describes desired resources in configuration. A provider translates configuration into API operations for a platform. Resources represent managed objects; data sources read existing information. Terraform compares configuration with state and observed provider data to produce a plan.
+
+The plan is an intended set of changes, not a guarantee that the apply will succeed. External changes, permissions, quotas and provider behaviour can affect execution.
+
+### 2. State is sensitive
+State maps configuration resources to real infrastructure objects and may contain passwords, connection strings or other sensitive attributes. Protect state with access control, encryption, locking and backups. Do not commit production state files to a public repository. Marking a value sensitive affects display behaviour; it does not automatically remove the value from state.
+
+### 3. Worked local-safe configuration
+    terraform {
+      required_version = ">= 1.6.0"
+    }
+
+    variable "service_name" {
+      type    = string
+      default = "nova-api-lab"
+    }
+
+    output "planned_service_name" {
+      value = var.service_name
+    }
+
+This configuration creates no cloud resources. It demonstrates version constraints, a typed variable and an output. A real provider/resource example should be tested with a local provider, mock or plan-only configuration before any paid apply.
+
+### 4. Plan/apply workflow
+1. Format configuration.
+2. Initialise providers and modules.
+3. Validate syntax and configuration.
+4. Review the plan.
+5. Obtain explicit approval for cost-bearing or destructive changes.
+6. Apply the reviewed plan.
+7. Verify the real infrastructure and record outputs safely.
+8. Destroy only disposable lab resources after confirming the target.
+
+Never run an apply against a production account without an approved change plan and budget.
+
+### 5. Guided lab
+1. Create a Terraform/OpenTofu project with a typed variable and output.
+2. Run fmt, init and validate.
+3. Inspect plan output and confirm no cloud resource is created.
+4. Add a local-only resource or mock provider if available.
+5. Add a reusable module with input validation.
+6. Store a sample secret through a safe local mechanism and verify it is not printed or committed.
+7. Demonstrate state backup and recovery using disposable local state.
+
+### 6. Independent practice
+Design a reusable module interface for a web service, database and private network. Define variables, outputs, dependencies, tags and budget assumptions. Produce a plan-only review and identify resources that could incur cost or destroy data. Do not apply to a paid cloud account.
+
+### 7. Knowledge check
+1. What is a provider?  
+   **Answer:** A plugin that manages resources through a platform or service API.
+2. What does terraform plan show?  
+   **Answer:** The proposed changes Terraform intends to make based on configuration, state and provider observations.
+3. Why is state sensitive?  
+   **Answer:** It can contain infrastructure identifiers and secret values.
+4. Does sensitive=true guarantee a secret is absent from state?  
+   **Answer:** No. It primarily controls display; state protection is still required.
+5. When should apply be run?  
+   **Answer:** After reviewing the plan and obtaining the required approval, especially for paid or destructive changes.
+
+### 8. Mastery evidence
+Submit a versioned IaC repository, module interface, validated plan, state-protection design, cost/destruction review and a written statement that no paid infrastructure was applied.
+
+### 9. References
+- Terraform documentation: https://developer.hashicorp.com/terraform/docs — free official documentation.
+- Terraform language: https://developer.hashicorp.com/terraform/language — free official documentation.
+- Terraform state: https://developer.hashicorp.com/terraform/language/state — free official documentation.
+- OpenTofu documentation: https://opentofu.org/docs/ — free open-source project documentation.
+- OWASP Secrets Management Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html — free security guidance.
 
 ## Day 19: Kafka event streams
 
