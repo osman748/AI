@@ -762,21 +762,143 @@ Submit gateway configuration, resilience policy, fault-injection test results, m
 - Google SRE Book, addressing cascading failures: https://sre.google/sre-book/addressing-cascading-failures/ — free online book.
 - RFC 9110, HTTP Semantics: https://www.rfc-editor.org/rfc/rfc9110 — free IETF standard.
 
-## Day 11: React component architecture
+## Day 11: React component architecture, state and accessibility
 
-**Lesson:** Components, props, state, rendering and composition.
+**Study time:** 100–130 minutes  
+**Prerequisites:** JavaScript/TypeScript, HTML/CSS, HTTP APIs and component-based UI basics.  
+**Tools:** Node.js LTS, React, Vite, browser developer tools, React Testing Library and accessibility checker.
 
-**Practical and evidence:** Build accessible reusable components for a dashboard.
+### Learning outcomes
+1. Decompose a page into cohesive reusable components.
+2. Distinguish props, local state and shared application state.
+3. Use composition and controlled components appropriately.
+4. Implement accessible forms and interactive controls.
+5. Test user-visible behaviour rather than implementation details.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 1. Components and composition
+A React component describes a part of the user interface. Components receive inputs through props and may maintain local state. Composition combines smaller components to form larger views. Prefer clear responsibilities and explicit data flow over giant components that own routing, network access, validation and every UI element.
 
-## Day 12: Async data and UI states
+A component should have a reason to change. Separate data fetching, domain state and presentation when that improves testability and reuse. Avoid abstraction for its own sake: a one-off wrapper that hides rather than clarifies behaviour adds complexity.
 
-**Lesson:** Promises, loading/error/empty states, cancellation and stale response handling.
+### 2. Props and state
+Props are read-only inputs from a parent. State represents data that changes over time and affects rendering. Updating state schedules a render; mutating an object in place without creating a new state value can prevent React from detecting the intended change.
 
-**Practical and evidence:** Implement a data-fetch component with explicit states.
+Keep state as close as practical to the components that need it. Lift state when multiple components must coordinate. Avoid duplicating the same source of truth in several components or in both React state and unrelated browser storage without a deliberate synchronization policy.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 3. Worked example: controlled form
+A controlled input receives its current value from React state and reports changes through an event handler. Validation can be derived from state, but the server must validate again because client-side validation is not a security boundary. For a course form, keep title and year as controlled values, display field-level errors and disable submission while the request is in flight.
+
+### 4. Accessibility is part of component design
+Use semantic HTML first. Associate labels with inputs, preserve keyboard navigation, show visible focus, provide meaningful button text and announce important asynchronous status changes. Do not use a clickable div where a button is appropriate. Ensure colour is not the only way to convey status and test with keyboard-only interaction.
+
+### 5. Guided lab
+1. Build a dashboard from Header, Navigation, CourseCard, ProgressSummary and CourseList components.
+2. Pass course data through props and keep selected course state in the appropriate parent.
+3. Implement a controlled search input and empty state.
+4. Build an accessible enrolment confirmation dialog or inline flow.
+5. Add loading, error and success feedback with semantic status regions.
+6. Test keyboard navigation, focus order, labels and screen-reader names.
+7. Write React Testing Library tests that interact with the page as a user would.
+
+### 6. Independent practice
+Build an assignment submission form with character count, required fields, validation messages and pending/success/error states. Preserve user input after a failed network request. Ensure errors are announced and focus moves to an appropriate location. Add tests for empty input, long input, server failure and successful submission.
+
+### 7. Knowledge check
+1. What is the difference between props and state?  
+   **Answer:** Props are read-only inputs from a parent; state is component-managed data that changes over time.
+2. Why avoid mutating state objects directly?  
+   **Answer:** React relies on state updates and identity changes to determine when to render; in-place mutation can hide changes.
+3. Why is client-side validation insufficient for security?  
+   **Answer:** A client can be modified or bypassed; the server must enforce the authoritative rules.
+4. Why prefer semantic buttons over clickable divs?  
+   **Answer:** Buttons provide built-in keyboard, focus and accessibility semantics.
+5. What should an async form preserve after failure?  
+   **Answer:** User input and enough context to correct or retry the submission.
+
+### 8. Mastery evidence
+Submit the component tree, state/data-flow diagram, accessible dashboard, tests, keyboard test notes and an explanation of component boundaries and state ownership.
+
+### 9. References
+- React official documentation: https://react.dev/learn — free official learning material.
+- React Testing Library: https://testing-library.com/docs/react-testing-library/intro/ — free official documentation.
+- WAI-ARIA Authoring Practices: https://www.w3.org/WAI/ARIA/apg/ — free W3C guidance.
+- WCAG 2.2: https://www.w3.org/TR/WCAG22/ — free W3C Recommendation.
+- MDN HTML forms guide: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms — free reference.
+
+## Day 12: Asynchronous UI data, cancellation and stale responses
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** React state/effects, JavaScript promises, fetch, HTTP errors and component lifecycle.  
+**Tools:** React, Vite, browser developer tools, mock API and React Testing Library.
+
+### Learning outcomes
+1. Model loading, success, empty and error states explicitly.
+2. Handle promise resolution and rejection correctly.
+3. Cancel or ignore obsolete requests when component inputs change.
+4. Prevent stale responses from overwriting newer state.
+5. Design retry and error-recovery behaviour.
+
+### 1. The async state machine
+A data-fetching component should distinguish at least:
+- idle: no request has started;
+- loading: request is pending;
+- success: data has arrived;
+- empty: request succeeded but returned no records;
+- error: request failed.
+
+A single boolean such as isLoading cannot describe all of these states without contradictory combinations. A discriminated state object or reducer can make invalid combinations harder to represent.
+
+### 2. Worked race condition
+A learner selects course A, starting request A. Before it finishes, they select course B, starting request B. If B returns first and A returns later, a naive implementation may overwrite the current screen with A's stale response.
+
+The component should cancel request A with AbortController where supported, or track a request identity and ignore results that are no longer current. Cancellation is best-effort: a request may already have completed on the server, so cancellation does not undo a server-side operation.
+
+### 3. Worked fetch flow
+A robust fetch flow:
+1. create an AbortController;
+2. set loading state;
+3. call fetch with the signal;
+4. check response.ok because HTTP 4xx/5xx do not automatically reject the promise;
+5. parse and validate the response body;
+6. update success or empty state;
+7. handle abort separately from a genuine error;
+8. clean up the controller when the input changes or component unmounts.
+
+Do not show a success state before validating the response shape. Network availability does not guarantee that the server returned the expected JSON.
+
+### 4. Guided lab
+1. Create a component that loads courses from a mock API.
+2. Render loading, empty, error and success states.
+3. Add retry after an error.
+4. Add AbortController cleanup when the selected programme changes.
+5. Simulate slow responses and return them out of order.
+6. Verify stale responses do not replace the latest selected course.
+7. Test malformed JSON and an HTTP 500 response separately.
+
+### 5. Independent practice
+Build a paginated assignment list with filters. When filters change, cancel or supersede the previous request. Preserve the current page only when appropriate; reset it when a new filter invalidates the old page. Add tests for rapid filter changes, out-of-order responses, abort, server error, empty page and malformed payload.
+
+### 6. Knowledge check
+1. Does fetch reject automatically for HTTP 404?  
+   **Answer:** No. Check response.ok and handle the status explicitly.
+2. What causes a stale-response bug?  
+   **Answer:** An older request completes after a newer request and overwrites the newer state.
+3. What does AbortController do?  
+   **Answer:** It provides a signal that can cancel supported asynchronous operations such as fetch.
+4. Does cancelling a client request undo a server-side write?  
+   **Answer:** No. The server may already have processed it.
+5. Why validate the JSON shape after parsing?  
+   **Answer:** A successful HTTP response can still contain malformed or unexpected data.
+
+### 7. Mastery evidence
+Submit the component, explicit state model, cancellation/stale-response handling, mock API, tests for all states and a short explanation of race-condition prevention.
+
+### 8. References
+- React, synchronising with effects: https://react.dev/learn/synchronizing-with-effects — free official documentation.
+- MDN Fetch API: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API — free reference.
+- MDN AbortController: https://developer.mozilla.org/en-US/docs/Web/API/AbortController — free reference.
+- React Testing Library: https://testing-library.com/docs/react-testing-library/intro/ — free official documentation.
+- Testing Library async utilities: https://testing-library.com/docs/dom-testing-library/api-async/ — free official documentation.
 
 ## Day 13: Next.js rendering models
 
