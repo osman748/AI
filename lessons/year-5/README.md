@@ -1031,21 +1031,165 @@ Submit an accessibility audit, remediation commit, keyboard test results, contra
 - axe-core: https://github.com/dequelabs/axe-core — open-source automated testing library; inspect current licence.
 - WebAIM contrast checker: https://webaim.org/resources/contrastchecker/ — free tool.
 
-## Day 15: Testing full-stack applications
+## Day 15: Full-stack testing strategy and test automation
 
-**Lesson:** Unit, integration, API contract and end-to-end testing.
+**Study time:** 100–130 minutes  
+**Prerequisites:** React, REST APIs, database transactions, authentication and CI basics.  
+**Tools:** Vitest/Jest, React Testing Library, API test client, PostgreSQL test database and Playwright.
 
-**Practical and evidence:** Create a test pyramid for the sample application.
+### Learning outcomes
+1. Distinguish unit, integration, contract and end-to-end tests.
+2. Select test scope based on risk and failure mode.
+3. Isolate external dependencies without hiding important integration defects.
+4. Test authentication, authorization and object ownership.
+5. Build a reliable CI test pipeline with reproducible test data.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 1. Testing layers
+- Unit tests check a small unit such as a pure function or service rule.
+- Integration tests verify interactions between components such as repository and database.
+- Contract tests verify that client/server interfaces remain compatible.
+- End-to-end tests exercise a user workflow through the real application boundary.
+- Performance and security tests address different non-functional risks.
 
-## Day 16: Docker containers
+A test pyramid is a heuristic: many fast focused tests, fewer integration tests and a smaller number of high-value end-to-end tests. Do not treat the exact proportions as a law.
 
-**Lesson:** Images, layers, containers, volumes, networks and multi-stage builds.
+### 2. What to test
+Test behaviour and invariants rather than private implementation details. For an enrolment workflow, useful cases include:
+- a valid learner enrols once;
+- duplicate enrolment is handled consistently;
+- unauthenticated access is rejected;
+- a learner cannot enrol another user;
+- a nonexistent course returns the documented error;
+- concurrent requests do not create duplicate records.
 
-**Practical and evidence:** Containerize the API and database for local development.
+A test that only checks that a button was clicked does not prove the server persisted the enrolment correctly.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 3. Test doubles and isolation
+Mocks and fakes help isolate a unit, but excessive mocking can produce tests that pass while real components fail together. Use a real test database for persistence integration, a contract test for API shape and end-to-end tests for critical user flows. Make the test environment deterministic and do not run tests against production data.
+
+### 4. Worked test strategy
+For a course API:
+- unit: test validation and business rules;
+- integration: test repository constraints and transaction rollback against PostgreSQL;
+- contract: validate request/response against OpenAPI;
+- end-to-end: register, sign in, enrol, open a lesson and submit an assignment;
+- security: test IDOR, role escalation and unauthenticated access.
+
+Each test should state the risk it addresses and the evidence it produces.
+
+### 5. Guided lab
+1. Write unit tests for a pure domain service.
+2. Add repository integration tests using a disposable test database or Testcontainers.
+3. Add API tests for success, validation error, authentication and authorization.
+4. Add one Playwright user workflow.
+5. Run tests in CI with fixed dependencies and seeded test data.
+6. Capture screenshots or traces for failing browser tests.
+7. Ensure tests clean up data and do not depend on execution order.
+
+### 6. Independent practice
+Design a test plan for assignment submission and grading. Include ownership checks, score boundaries, duplicate submissions, due dates, transaction failures and instructor permissions. Identify which cases belong in unit, integration, contract and end-to-end tests. Implement the highest-risk cases first.
+
+### 7. Knowledge check
+1. What does a unit test isolate?  
+   **Answer:** A small unit of behaviour, often a function or service rule.
+2. Why test against a real database in integration tests?  
+   **Answer:** To catch SQL, constraint, transaction and ORM integration defects that mocks may hide.
+3. What does a contract test verify?  
+   **Answer:** That service interactions conform to an agreed request/response interface.
+4. Does a passing UI test prove data persistence?  
+   **Answer:** Not unless the test verifies the persisted result through the relevant application boundary.
+5. Why keep end-to-end tests limited and focused?  
+   **Answer:** They are slower and more failure-prone; use them for critical user journeys.
+
+### 8. Mastery evidence
+Submit a test pyramid, risk-to-test mapping, unit/integration/contract/e2e suites, CI output and a short analysis of coverage gaps. Include one example where a mock would have missed a real integration defect.
+
+### 9. References
+- Martin Fowler, Test Pyramid: https://martinfowler.com/articles/practical-test-pyramid.html — free engineering article.
+- Playwright documentation: https://playwright.dev/docs/intro — free official documentation.
+- React Testing Library: https://testing-library.com/docs/react-testing-library/intro/ — free documentation.
+- Testcontainers: https://testcontainers.com/ — free project documentation.
+- OpenAPI Specification: https://spec.openapis.org/oas/latest.html — free specification.
+
+## Day 16: Docker images, containers, volumes and reproducible builds
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Linux process basics, command line, HTTP services, databases and environment variables.  
+**Tools:** Docker Engine/Desktop or a compatible OCI container runtime, Docker Compose and terminal.
+
+### Learning outcomes
+1. Distinguish an image from a running container.
+2. Explain image layers, build context and container process isolation.
+3. Persist database data with volumes.
+4. Connect services through container networks.
+5. Build a multi-stage image and run services with least privilege.
+
+### 1. Image and container
+A container image is an immutable, layered filesystem plus metadata describing how to run a process. A container is a runtime instance of an image with its own process namespace, filesystem view, network configuration and resource limits. Containers share the host kernel; they are not full virtual machines.
+
+A container should normally run one primary service process and use logs to stdout/stderr. Do not store persistent database data only in the writable container layer.
+
+### 2. Dockerfile and build context
+The build context is the set of files sent to the builder. A small context reduces build time and accidental inclusion of secrets. Use .dockerignore to exclude node_modules, build artefacts, local databases, .env files and private keys.
+
+A Dockerfile defines build steps. Layer order affects cache reuse. Copy dependency manifests before application source when that allows dependency installation to be reused across code changes.
+
+### 3. Worked example: multi-stage Node API
+    FROM node:22-alpine AS build
+    WORKDIR /app
+    COPY package*.json ./
+    RUN npm ci
+    COPY . .
+    RUN npm run build
+
+    FROM node:22-alpine AS runtime
+    WORKDIR /app
+    ENV NODE_ENV=production
+    COPY package*.json ./
+    RUN npm ci --omit=dev
+    COPY --from=build /app/dist ./dist
+    USER node
+    CMD ["node", "dist/server.js"]
+
+This is an illustrative pattern; adapt the entry point and native dependencies to the project. Pin production images by digest where supply-chain reproducibility requires it, scan dependencies and avoid embedding secrets in build arguments or image layers.
+
+### 4. Volumes and networks
+A named volume persists data outside the container's writable layer. A container can be removed and recreated while the volume remains. Container networks provide service discovery; Compose services can reach each other by service name. Do not publish a database port to the public internet merely because another container needs access.
+
+### 5. Guided lab
+1. Containerize a small API.
+2. Add PostgreSQL as a Compose service with a named volume.
+3. Connect the API using the service DNS name and environment variables.
+4. Add a health check and wait for database readiness before migrations.
+5. Recreate the API container and verify data persists in the database volume.
+6. Inspect image layers and reduce the build context with .dockerignore.
+7. Run as a non-root user and verify file permissions.
+8. Scan the image and document base-image and dependency versions.
+
+### 6. Independent practice
+Create a Compose project with API, database and optional Redis. Use a private internal network for database/cache and publish only the API port. Add health checks, resource limits, named volumes, environment variable documentation and a migration command. Demonstrate backup/restore of the database volume and explain why a volume is not itself a backup.
+
+### 7. Knowledge check
+1. What is the difference between an image and a container?  
+   **Answer:** An image is a packaged template; a container is a running instance.
+2. Why use a named volume for PostgreSQL?  
+   **Answer:** It keeps database files across container replacement.
+3. Do containers include their own kernel?  
+   **Answer:** No. They share the host kernel while isolating processes and other resources.
+4. Why use multi-stage builds?  
+   **Answer:** To separate build dependencies from the smaller runtime image.
+5. Is a persistent volume a backup?  
+   **Answer:** No. It can be lost or corrupted with the host; backups require separate copies and restore tests.
+
+### 8. Mastery evidence
+Submit Dockerfile, Compose configuration, .dockerignore, image-size/build notes, non-root runtime proof, volume persistence test, backup/restore evidence and a network exposure diagram. Ensure no secrets are committed or embedded.
+
+### 9. References
+- Docker documentation: https://docs.docker.com/ — free official documentation.
+- Dockerfile reference: https://docs.docker.com/reference/dockerfile/ — free official documentation.
+- Docker Compose documentation: https://docs.docker.com/compose/ — free official documentation.
+- OCI Image Specification: https://github.com/opencontainers/image-spec — open specification; inspect licence.
+- OWASP Docker Security Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html — free security guidance.
 
 ## Day 17: Kubernetes fundamentals
 
