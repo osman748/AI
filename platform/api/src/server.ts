@@ -183,7 +183,7 @@ app.get("/api/courses", asyncRoute(async (_req, res) => {
     where: { published: true },
     orderBy: { year: "asc" },
     include: {
-      lessons: { where: { published: true }, orderBy: { position: "asc" }, select: { id: true, title: true, summary: true, position: true } },
+      lessons: { where: { published: true }, orderBy: { position: "asc" }, select: { id: true, title: true, summary: true, body: true, position: true } },
       _count: { select: { lessons: true, enrollments: true } }
     }
   });
@@ -191,7 +191,7 @@ app.get("/api/courses", asyncRoute(async (_req, res) => {
 }));
 
 app.get("/api/courses/:courseId", asyncRoute(async (req, res) => {
-  const course = await prisma.course.findFirst({ where: { OR: [{ id: req.params.courseId }, { slug: req.params.courseId }], published: true }, include: { lessons: { where: { published: true }, orderBy: { position: "asc" }, select: { id: true, title: true, summary: true, position: true } }, assignments: { where: { published: true }, select: { id: true, title: true, instructions: true, maxPoints: true, dueAt: true } } } });
+  const course = await prisma.course.findFirst({ where: { OR: [{ id: req.params.courseId }, { slug: req.params.courseId }], published: true }, include: { lessons: { where: { published: true }, orderBy: { position: "asc" }, select: { id: true, title: true, summary: true, body: true, position: true } }, assignments: { where: { published: true }, select: { id: true, title: true, instructions: true, maxPoints: true, dueAt: true } } } });
   if (!course) return res.status(404).json({ error: "Course not found." });
   return res.json({ course });
 }));
