@@ -349,21 +349,177 @@ Submit an NFA definition, ε-closure calculations, full subset-construction tabl
 - JFLAP: https://www.jflap.org/ — free automata construction/simulation tool.
 - OpenDSA, NFAs and subset construction: https://opendsa-server.cs.vt.edu/ — free interactive materials.
 
-## Day 5: Regular expressions and regular languages
+## Day 5: Regular expressions, regular languages and closure
 
-**Lesson:** Regex-language equivalence and closure properties.
+**Study time:** 100–130 minutes  
+**Prerequisites:** DFA/NFA definitions, language operations, concatenation and Kleene star.  
+**Tools:** JFLAP, a regular-expression tester with a documented engine, and Python 3.11+.
 
-**Practical and evidence:** Construct an automaton and regex for a simple language.
+### Learning outcomes
+1. Interpret regular expressions as descriptions of languages.
+2. Translate between a simple regular expression and a finite automaton.
+3. Apply union, concatenation and Kleene star to language descriptions.
+4. Explain closure of regular languages under common operations.
+5. Distinguish formal-language regular expressions from practical regex engine features such as backreferences.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 1. Formal regular expressions
+Over an alphabet Σ, regular expressions are built recursively:
+- ∅ denotes the empty language;
+- ε denotes the language containing the empty string;
+- each symbol a ∈ Σ denotes the language {a};
+- if R and S are expressions, then R ∪ S, RS and R* denote union, concatenation and Kleene star.
 
-## Day 6: Context-free grammars
+Parentheses control grouping. Precedence is commonly star, concatenation, then union. State the convention being used because practical regex engines may use syntax that differs from the formal definition.
 
-**Lesson:** Variables, terminals, productions, derivations and parse trees.
+### 2. Worked example: strings ending in 01
+Over Σ = {0,1}, the expression (0 ∪ 1)*01 denotes all binary strings ending in 01. The starred part can produce any binary prefix, including ε, and the final concatenation requires 01. Thus 01, 001, 101 and 1101 are members; ε, 0, 10 and 011 are not.
 
-**Practical and evidence:** Write a grammar for balanced parentheses and trace a derivation.
+In a practical regex engine, a whole-string pattern such as ^(0|1)*01$ may express the same intent, but anchor and newline semantics depend on the engine and flags. Do not silently assume all regex libraries implement exactly the formal regular-expression model.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 3. Translate a DFA into an expression
+A finite automaton and a formal regular expression describe exactly the regular languages. One constructive conversion method is state elimination:
+1. Add a new start state with an ε-edge to the old start.
+2. Add a new final state with ε-edges from every old accepting state.
+3. Eliminate intermediate states one at a time, updating labels with union, concatenation and star.
+4. When only the new start and final remain, the edge label describes the language.
+
+State elimination can produce very large expressions depending on elimination order. The goal is correctness, not necessarily a short expression.
+
+### 4. Closure properties
+Regular languages are closed under union, intersection, complement (relative to a fixed alphabet), concatenation, Kleene star, reversal and difference. Closure means that applying the operation to regular languages produces another regular language.
+
+For complement, make the DFA complete before swapping accepting and rejecting states. If transitions are missing, simply swapping the current final-state set may not produce the correct complement.
+
+### 5. Worked closure argument: complement
+Let a complete DFA M recognise L. Construct M' with the same states, alphabet, transitions and start state, but accepting set Q \ F. Every input string ends in exactly one state. M' accepts precisely when M rejects. Therefore M' recognises Σ* \ L, proving closure under complement.
+
+### 6. Guided lab
+1. Write a formal regex for binary strings ending in 01.
+2. Build a DFA for the same language.
+3. Compare acceptance on a test suite including ε and short boundary strings.
+4. Construct a complete DFA for strings containing at least one 1, then complement it to obtain strings containing no 1.
+5. Use state elimination on a small DFA and record each updated edge label.
+6. Compare the formal expression with a practical regex implementation and document engine-specific syntax.
+
+### 7. Independent practice
+For each language below, provide a formal regex and an equivalent DFA:
+- strings over {a,b} containing at least one a;
+- strings over {0,1} with an even number of 1s;
+- strings over {0,1} ending in 00 or 11.
+
+Then prove one closure property by constructing an automaton. Include counterexamples to any closure claim you believe is false; do not confuse formal regular expressions with all features of a modern backtracking regex engine.
+
+### 8. Knowledge check
+1. What language does R* always contain?  
+   **Answer:** It always contains ε, representing zero repetitions.
+2. What does (0 ∪ 1)*01 describe?  
+   **Answer:** All binary strings ending in 01.
+3. Why must a DFA be complete before complementing by swapping final states?  
+   **Answer:** Every input must have a defined final state so acceptance and rejection are exact complements.
+4. Are formal regular expressions equivalent in expressive power to DFAs?  
+   **Answer:** Yes; both describe exactly the regular languages.
+5. Do practical regex backreferences necessarily describe regular languages?  
+   **Answer:** No. Backreferences add expressive power beyond formal regular expressions.
+
+### 9. Mastery evidence
+Submit three regex/DFA pairs, state-elimination trace, a complement construction, closure proof, and an engine comparison that identifies the exact regex dialect and flags used.
+
+### 10. References
+- MIT OCW 18.404J Theory of Computation: https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/ — free course materials.
+- Sipser, Introduction to the Theory of Computation, regular languages chapter — standard textbook; typically paid.
+- Python re documentation: https://docs.python.org/3/library/re.html — free official documentation; this describes Python's practical regex dialect, not the formal theory by itself.
+- JFLAP: https://www.jflap.org/ — free automata and regular-expression tool; inspect current licence.
+
+## Day 6: Context-free grammars, derivations and parse trees
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Sets, strings, formal languages, regular languages and recursive definitions.  
+**Tools:** Paper, grammar notation, Python 3.11+ and a parser visualiser if available.
+
+### Learning outcomes
+1. Define a context-free grammar (CFG) as a four-tuple (V, Σ, R, S).
+2. Distinguish terminals, non-terminals, productions and the start symbol.
+3. Derive strings using leftmost and rightmost derivations.
+4. Construct parse trees and identify ambiguous grammars.
+5. Explain why some languages, such as balanced parentheses, are not regular but are context-free.
+
+### 1. CFG definition
+A context-free grammar is G = (V, Σ, R, S):
+- V is a finite set of non-terminal variables;
+- Σ is a finite set of terminals, disjoint from V;
+- R is a finite set of productions A → α, where A ∈ V and α ∈ (V ∪ Σ)*;
+- S ∈ V is the start symbol.
+
+A derivation repeatedly replaces one non-terminal using a production. The language L(G) contains exactly the terminal-only strings derivable from S.
+
+### 2. Worked example: balanced parentheses
+Consider the grammar:
+
+    S → (S)S | ε
+
+This grammar generates balanced-parenthesis strings, including ε, (), (()), ()(), and (()()). It does not generate )( or ((). The recursive production wraps a balanced string in a pair of parentheses and then appends another balanced string. The ε production supplies the base case.
+
+### 3. Worked derivation
+Derive ()():
+- S ⇒ (S)S
+- ⇒ ()S, by replacing the inner S with ε
+- ⇒ ()(S)S
+- ⇒ ()()S, by replacing the inner S with ε
+- ⇒ ()(), by replacing the final S with ε
+
+Each step replaces exactly one non-terminal with the right-hand side of a production. Parentheses in the derived string are terminals, not grammar variables.
+
+### 4. Parse tree
+A parse tree makes the hierarchical structure explicit. The root is S. Internal variable nodes expand according to productions; leaves are terminals or ε. Reading terminal leaves from left to right yields the derived string (ignore ε leaves). Two different parse trees for the same string indicate ambiguity in the grammar.
+
+### 5. Worked example: arithmetic expressions
+A deliberately ambiguous grammar is:
+
+    E → E+E | E*E | (E) | id
+
+The string id + id * id can be parsed as (id + id) * id or id + (id * id). The grammar does not encode precedence or associativity, so it is ambiguous.
+
+A common unambiguous grammar separates precedence levels:
+
+    E → E+T | T
+    T → T*F | F
+    F → (E) | id
+
+Multiplication is represented lower in the derivation hierarchy than addition, giving it higher precedence. Left recursion encodes left associativity in this grammar.
+
+### 6. Guided lab
+1. Write the balanced-parenthesis grammar and derive (), (()) and ()().
+2. Attempt to derive )( and record where no production can produce the required prefix.
+3. Draw parse trees for id + id * id under the ambiguous grammar.
+4. Draw both parses and explain why the grammar is ambiguous.
+5. Replace it with the precedence grammar and derive the expression again.
+6. Implement a small recogniser or use a parser tool; state whether it supports CFGs, PEGs or another formalism.
+
+### 7. Independent practice
+Design a CFG for comma-separated identifiers with optional whitespace, and another for arithmetic expressions with parentheses, addition and multiplication. For each, state terminals and non-terminals, give productions, derive three valid strings, show three invalid strings and explain why, and identify ambiguity or prove the intended precedence structure.
+
+For balanced parentheses, explain informally why a finite automaton cannot remember an unbounded nesting depth, while a pushdown automaton can use a stack. This motivates the distinction between regular and context-free languages.
+
+### 8. Knowledge check
+1. What is the difference between a terminal and a non-terminal?  
+   **Answer:** Terminals appear in the generated strings; non-terminals are variables expanded by productions.
+2. What does a CFG production replace?  
+   **Answer:** One non-terminal with a string of terminals and/or non-terminals.
+3. What is a parse tree?  
+   **Answer:** A tree representation of the grammar expansions that produce a string.
+4. What makes a grammar ambiguous?  
+   **Answer:** At least one string in its language has more than one distinct parse tree (equivalently, more than one leftmost/rightmost derivation).
+5. Why is balanced parentheses a useful example beyond regular languages?  
+   **Answer:** Arbitrarily nested pairs require unbounded memory; a stack-based model can track nesting depth.
+
+### 9. Mastery evidence
+Submit the grammar four-tuple, leftmost and rightmost derivations, parse trees, an ambiguity demonstration and a revised unambiguous expression grammar. Include a short explanation of why a stack is useful for nested structures.
+
+### 10. References
+- MIT OCW 18.404J Theory of Computation: https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/ — free course materials.
+- Sipser, Introduction to the Theory of Computation, context-free languages chapter — standard textbook; typically paid.
+- Cornell computer science course materials: https://www.cs.cornell.edu/courses/ — free course materials vary by offering.
+- Crafting Interpreters, parsing chapters: https://craftinginterpreters.com/ — free online book; verify licence before redistributing.
 
 ## Day 7: Ambiguity and parsing
 
