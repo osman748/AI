@@ -22,7 +22,10 @@ function makeWorker() {
       }
     };
   `;
-  return new Worker(URL.createObjectURL(new Blob([source], { type: 'text/javascript' })));
+  const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
+  const worker = new Worker(url);
+  URL.revokeObjectURL(url);
+  return worker;
 }
 
 export default function PythonLab({ onPass = () => {}, onEdit = () => {} }) {
