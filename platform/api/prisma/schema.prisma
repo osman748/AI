@@ -37,6 +37,7 @@ model User {
   id             String       @id @default(cuid())
   name           String
   email          String       @unique
+  emailVerifiedAt DateTime?
   passwordHash   String
   role           UserRole     @default(LEARNER)
   createdAt      DateTime     @default(now())
@@ -50,6 +51,7 @@ model User {
   auditEvents    AuditEvent[] @relation("ActorEvents")
   fileAssets     FileAsset[]
   certificates   Certificate[]
+  authTokens     AuthToken[]
 }
 
 model Course {
@@ -249,4 +251,16 @@ model Certificate {
   course            Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
   @@unique([userId, courseId])
   @@index([userId, issuedAt])
+}
+
+model AuthToken {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  type      String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, type, expiresAt])
 }
