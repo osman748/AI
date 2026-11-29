@@ -47,5 +47,9 @@ Replace the email with the exact account address. Verify the account owner befor
 - Optional `SEMANTIC_SCHOLAR_API_KEY` is configured only in the backend environment. Never put this key in the frontend bundle.
 - Set `TRUST_PROXY=1` only when the API is actually behind a trusted reverse proxy/load balancer.
 
+## Acceptance checks
+
+See [manual deployment smoke-test checklist](tests/manual-smoke.md) for registration, role isolation, enrolment, lesson progress, quizzes, assignment grading and research persistence checks. These checks are documented but have not yet been executed against a live deployment.
+
 ## Current scope limitations
 This is an initial backend foundation, not a finished production LMS. The quiz engine currently supports single-answer multiple-choice assessments only; timed exams, question banks, randomized variants, manual rubric grading and accessibility review remain outstanding. Email verification, password reset, refresh-token rotation, MFA, secure file storage, payment/certificates, full admin UI, comprehensive automated tests and final production deployment remain to be implemented. The seed creates course shells and short starter lesson descriptions only; it does not replace the full published curriculum workbooks.
