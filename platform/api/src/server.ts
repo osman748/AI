@@ -36,6 +36,30 @@ async function audit(req: AuthRequest, action: string, entity: string, entityId?
 
 app.get("/api/health", (_req, res) => res.json({ status: "ok", service: "nova-api" }));
 
+const researchLimiter = rateLimit({ windowMs: 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false });
+app.get("/api/research/search", researchLimiter, asyncRoute(async (req, res) => {
+  const parsed = z.object({ q: z.string().trim().min(2).max(300), source: z.enum(["both", "crossref", "semantic"]).default("both") }).safeParse(req.query);
+  if (!parsed.success) return res.status(400).json({ error: "Provide a search query between 2 and 300 characters." });
+  const { q, source } = parsed.data;
+  const jobs: Promise<{ provider: string; items: unknown[] }>[] = [];
+  if (source !== "semantic") jobs.push(fetch("https://api.crossref.org/works?query=" + encodeURIComponent(q) + "&rows=8", { headers: { "User-Agent": "NovaLearningPlatform/0.1 (scholarly discovery)" } }).then(async r => {
+    if (!r.ok) throw new Error("Crossref HTTP " + r.status);
+    const j = await r.json() as any;
+    return { provider: "Crossref", items: (j.message?.items || []).map((x: any) => ({ id: "cr:" + (x.DOI || x.URL), provider: "Crossref", title: x.title?.[0] || "Untitled", authors: (x.author || []).slice(0, 5).map((a: any) => [a.given, a.family].filter(Boolean).join(" ")).join(", "), year: x.published?.["date-parts"]?.[0]?.[0] || x.created?.["date-parts"]?.[0]?.[0] || null, doi: x.DOI || null, url: x.URL || null, abstract: (x.abstract || "").replace(/<[^>]*>/g, " ").slice(0, 700), citations: x["is-referenced-by-count"] ?? null, pdf: null })) };
+  }));
+  if (source !== "crossref") jobs.push(fetch("https://api.semanticscholar.org/graph/v1/paper/search?query=" + encodeURIComponent(q) + "&limit=8&fields=title,year,authors,abstract,url,externalIds,citationCount,openAccessPdf", { headers: process.env.SEMANTIC_SCHOLAR_API_KEY ? { "x-api-key": process.env.SEMANTIC_SCHOLAR_API_KEY } : {} }).then(async r => {
+    if (!r.ok) throw new Error("Semantic Scholar HTTP " + r.status);
+    const j = await r.json() as any;
+    return { provider: "Semantic Scholar", items: (j.data || []).map((x: any) => ({ id: "s2:" + x.paperId, provider: "Semantic Scholar", title: x.title || "Untitled", authors: (x.authors || []).slice(0, 5).map((a: any) => a.name).join(", "), year: x.year || null, doi: x.externalIds?.DOI || null, url: x.url || null, abstract: (x.abstract || "").slice(0, 700), citations: x.citationCount ?? null, pdf: x.openAccessPdf?.url || null })) };
+  }));
+  const settled = await Promise.allSettled(jobs);
+  const successful = settled.filter((x): x is PromiseFulfilledResult<{ provider: string; items: unknown[] }> => x.status === "fulfilled");
+  const failed = settled.filter(x => x.status === "rejected");
+  const items = successful.flatMap(x => x.value.items);
+  if (!items.length) return res.status(502).json({ error: "Scholarly providers are temporarily unavailable.", providers: failed.map(x => String(x.reason)) });
+  return res.json({ items, providers: successful.map(x => x.value.provider), warnings: failed.map(x => String(x.reason)) });
+}));
+
 app.post("/api/auth/register", asyncRoute(async (req, res) => {
   const parsed = registerSchema.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Invalid registration details.", details: parsed.error.flatten() });
