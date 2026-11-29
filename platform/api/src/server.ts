@@ -20,18 +20,18 @@ app.use(cors({ origin: (origin, cb) => !origin || allowedOrigins.includes(origin
 app.use(express.json({ limit: "1mb" }));
 app.use("/api/auth", rateLimit({ windowMs: 15 * 60 * 1000, limit: 12, standardHeaders: true, legacyHeaders: false }));
 
-const asyncRoute = (fn: (req: AuthRequest, res: express.Response) => Promise<unknown>) =>
-  (req: AuthRequest, res: express.Response, next: express.NextFunction) => Promise.resolve(fn(req, res)).catch(next);
+const asyncRoute = (fn: (req: AuthRequest, res: express.Response) => Promise<unknown>): express.RequestHandler =>
+  (req, res, next) => { void Promise.resolve(fn(req as AuthRequest, res)).catch(next); };
 const registerSchema = z.object({ name: z.string().trim().min(2).max(80), email: z.string().trim().email().max(254), password: z.string().min(12).max(128) });
 const loginSchema = z.object({ email: z.string().email(), password: z.string().min(1).max(128) });
 const safeUser = (u: { id: string; name: string; email: string; role: UserRole }) => ({ id: u.id, name: u.name, email: u.email, role: u.role });
 function issueToken(user: { id: string; name: string; email: string; role: UserRole }) {
   const secret = process.env.JWT_SECRET;
   if (!secret || secret.length < 32) throw new Error("Set JWT_SECRET to a random value of at least 32 characters.");
-  return jwt.sign(safeUser(user), secret, { expiresIn: process.env.JWT_EXPIRES_IN || "12h" });
+  return jwt.sign(safeUser(user), secret, { expiresIn: (process.env.JWT_EXPIRES_IN || "12h") as jwt.SignOptions["expiresIn"] });
 }
 async function audit(req: AuthRequest, action: string, entity: string, entityId?: string, metadata?: Prisma.InputJsonValue) {
-  await prisma.auditEvent.create({ data: { actorId: req.user?.id, action, entity, entityId, metadata, ipAddress: req.ip } });
+  await prisma.auditEvent.create({ data: { actorId: req.user?.id, action, entity, entityId, metadata, ipAddress: req.ip ?? null } });
 }
 
 app.get("/api/health", (_req, res) => res.json({ status: "ok", service: "nova-api" }));
