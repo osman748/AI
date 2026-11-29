@@ -608,21 +608,159 @@ Submit cache key design, code, invalidation tests, outage test, load-test result
 - Valkey documentation: https://valkey.io/ — open-source Redis-compatible project documentation; verify compatibility and licence.
 - AWS caching best practices: https://aws.amazon.com/caching/best-practices/ — free vendor guidance; treat as design advice, not a neutral standard.
 
-## Day 9: gRPC and service contracts
+## Day 9: gRPC, Protocol Buffers and service contracts
 
-**Lesson:** Protobuf schemas, unary/streaming RPC, deadlines and error propagation.
+**Study time:** 100–130 minutes  
+**Prerequisites:** HTTP APIs, service boundaries, serialization and client-server programming.  
+**Tools:** Protocol Buffers compiler, gRPC libraries for one supported language pair, local client/server and test framework.
 
-**Practical and evidence:** Define a protobuf service and call it from a client.
+### Learning outcomes
+1. Explain how gRPC uses Protocol Buffers to define service contracts.
+2. Distinguish unary, server-streaming, client-streaming and bidirectional-streaming RPC.
+3. Define message schemas and service methods.
+4. Handle deadlines, cancellation, status codes and schema evolution.
+5. Compare gRPC with REST/JSON for an explicit workload.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 1. Contract-first RPC
+gRPC defines service methods in a protocol contract, commonly a .proto file. Protocol Buffers describe messages and generate language-specific code. This gives clients and servers a shared schema, but it also creates compatibility responsibilities when fields and methods evolve.
 
-## Day 10: API gateway and resilience
+A service contract should define request/response messages, method semantics, authentication metadata, deadlines, error mapping and compatibility policy. Do not treat the generated code as the full application contract; business rules and authorization still need implementation.
 
-**Lesson:** Routing, rate limiting, retries, circuit breakers, timeouts and observability.
+### 2. RPC patterns
+- Unary: one request and one response.
+- Server streaming: one request and a stream of responses.
+- Client streaming: a stream of requests and one response.
+- Bidirectional streaming: both sides exchange streams.
 
-**Practical and evidence:** Design gateway policy and test a failing downstream service.
+Streaming can reduce buffering and support long-running exchanges, but it introduces flow-control, cancellation, backpressure and partial-failure considerations.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 3. Worked schema
+    syntax = "proto3";
+    package nova.course.v1;
+
+    message GetCourseRequest {
+      string course_id = 1;
+    }
+
+    message Course {
+      string id = 1;
+      string title = 2;
+      int32 year = 3;
+    }
+
+    service CourseService {
+      rpc GetCourse(GetCourseRequest) returns (Course);
+    }
+
+Field numbers are part of the wire format. Do not reuse a field number after removing a field; reserve deleted field numbers/names according to Protobuf evolution guidance. Add fields compatibly and consider old clients and new servers, and vice versa.
+
+### 4. Deadlines and cancellation
+A client should set a deadline so calls do not wait forever. The server should propagate cancellation to downstream work where possible. A timeout does not prove that the server performed no side effect: the operation may have committed before the response was lost. Use idempotency or operation identifiers for retriable writes.
+
+### 5. Guided lab
+1. Define CourseService and message types in a .proto file.
+2. Generate client/server code for two languages if available.
+3. Implement unary GetCourse with authorization.
+4. Add a server-streaming method for course lessons.
+5. Set deadlines and handle cancellation.
+6. Add tests for not found, unauthenticated, deadline exceeded and stream cancellation.
+7. Evolve the schema by adding an optional field; demonstrate compatibility with an older client where feasible.
+
+### 6. Independent practice
+Design a streaming progress-report service. Define whether messages are snapshots or deltas, how ordering is represented, how reconnection works and how clients recover after interruption. Add bounded buffering and backpressure. Compare this design with a paginated REST endpoint and explain when streaming is justified.
+
+### 7. Knowledge check
+1. What is unary RPC?  
+   **Answer:** One request produces one response.
+2. Why are Protobuf field numbers important?  
+   **Answer:** They identify fields in the wire encoding and must not be casually reused.
+3. Why should clients set deadlines?  
+   **Answer:** To bound waiting and resource use when dependencies stall.
+4. Does a deadline expiry prove a write did not happen?  
+   **Answer:** No. The server may have committed before the response was lost.
+5. What must streaming designs handle beyond message schemas?  
+   **Answer:** Flow control, cancellation, backpressure, ordering and reconnection semantics.
+
+### 8. Mastery evidence
+Submit .proto definitions, generated client/server code, tests for errors/deadlines/cancellation, a schema-evolution note and a REST-versus-gRPC decision record.
+
+### 9. References
+- gRPC documentation: https://grpc.io/docs/ — free official documentation.
+- Protocol Buffers language guide: https://protobuf.dev/programming-guides/proto3/ — free official documentation.
+- gRPC deadlines guide: https://grpc.io/docs/guides/deadlines/ — free official guidance.
+- Protocol Buffers compatibility guidance: https://protobuf.dev/programming-guides/proto3/#updating — free official documentation.
+
+## Day 10: API gateways, resilience and observability
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** REST/gRPC APIs, authentication, caching, HTTP status codes and distributed-systems basics.  
+**Tools:** Local gateway or reverse proxy, two small services, metrics endpoint and load/fault test tool.
+
+### Learning outcomes
+1. Explain an API gateway's responsibilities and limits.
+2. Configure routing, TLS termination, authentication enforcement and rate limits.
+3. Apply timeouts, retries, circuit breakers and bulkheads deliberately.
+4. Explain why retries can amplify failures and duplicate side effects.
+5. Instrument requests with logs, metrics and distributed traces.
+
+### 1. Gateway responsibilities
+An API gateway can provide a common entry point for routing, TLS termination, request size limits, rate limiting, authentication integration and observability. It should not become a hidden monolith containing every business rule. Services must still enforce authorization for their resources; a gateway check alone cannot safely protect object-level access.
+
+### 2. Resilience patterns
+- Timeout: bounds how long a caller waits.
+- Retry: repeats a failed operation under a defined policy.
+- Circuit breaker: temporarily stops calls to a failing dependency.
+- Bulkhead: isolates resource pools so one failing dependency does not exhaust all capacity.
+- Rate limit: bounds request volume for a client or resource.
+
+Retries should be limited, use backoff and jitter, and be applied only when the operation is safe to repeat or has idempotency protection. Retrying every error can worsen an outage.
+
+### 3. Worked failure scenario
+A gateway calls a downstream course service. The service becomes slow and requests queue. Without a timeout, gateway workers remain occupied. A retry policy then sends more requests, increasing load and worsening the outage.
+
+A better policy sets an end-to-end deadline, uses a small retry budget for transient errors, applies jittered backoff, opens a circuit after repeated failures and returns a documented degraded response. The service should also have bounded queues and resource limits.
+
+### 4. Observability signals
+- Logs record structured events and useful context without secrets.
+- Metrics aggregate behaviour over time, such as request rate, error rate, latency percentiles and saturation.
+- Traces show a request's path across service boundaries and help locate latency contributors.
+
+Use correlation/trace IDs across services. Do not put passwords, access tokens, private student content or unnecessary personal data into logs or trace attributes.
+
+### 5. Guided lab
+1. Run a gateway in front of a course API and a simulated downstream service.
+2. Configure route matching and a request size limit.
+3. Add per-client rate limiting.
+4. Set timeouts and a retry policy for safe GET requests.
+5. Simulate downstream latency and HTTP 5xx failures.
+6. Add a circuit breaker and observe open/half-open/closed states.
+7. Emit structured logs, request counters, latency histograms and trace IDs.
+8. Verify that retries do not duplicate a non-idempotent POST operation.
+
+### 6. Independent practice
+Design gateway policies for a learning platform with public catalogue reads, authenticated learner progress, instructor grading and file upload. Define different rate limits and request-size limits. Add an outage plan for the database, cache and identity provider. Document which protections belong at the gateway and which must remain in each service.
+
+### 7. Knowledge check
+1. Why is a gateway not a replacement for service authorization?  
+   **Answer:** Services must still enforce resource-level permissions; a gateway may not know ownership or domain context.
+2. Why can retries worsen an outage?  
+   **Answer:** They increase load on an already failing dependency.
+3. When is a retry safe?  
+   **Answer:** For idempotent operations or operations protected by a reliable idempotency mechanism, and under a bounded policy.
+4. What is a circuit breaker?  
+   **Answer:** A mechanism that temporarily stops calls to a failing dependency and later probes recovery.
+5. What are the three main observability signals?  
+   **Answer:** Logs, metrics and distributed traces.
+
+### 8. Mastery evidence
+Submit gateway configuration, resilience policy, fault-injection test results, metrics/log/trace examples with sensitive data removed, and a design note covering retry safety and service-level authorization.
+
+### 9. References
+- Envoy documentation: https://www.envoyproxy.io/docs/envoy/latest/ — free official documentation.
+- NGINX documentation: https://nginx.org/en/docs/ — free official documentation.
+- OpenTelemetry documentation: https://opentelemetry.io/docs/ — free official documentation.
+- Google SRE Book, addressing cascading failures: https://sre.google/sre-book/addressing-cascading-failures/ — free online book.
+- RFC 9110, HTTP Semantics: https://www.rfc-editor.org/rfc/rfc9110 — free IETF standard.
 
 ## Day 11: React component architecture
 
