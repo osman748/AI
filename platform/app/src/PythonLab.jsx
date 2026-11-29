@@ -49,8 +49,8 @@ export default function PythonLab({ onPass = () => {}, onEdit = () => {} }) {
     timerRef.current = setTimeout(() => {
       worker.terminate();
       setRunning(false);
-      setStatus('Execution stopped after 8 seconds. Check for an infinite loop or retry.');
-    }, 8000);
+      setStatus('Execution stopped after 30 seconds. Check for an infinite loop or retry.');
+    }, 30000);
     worker.onmessage = ({ data }) => {
       clearTimeout(timerRef.current);
       setRunning(false);
