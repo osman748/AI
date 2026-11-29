@@ -98,7 +98,12 @@ function CourseAuthoring({courses}){
  const [courseId,setCourseId]=useState('');
  const [remoteCourses,setRemoteCourses]=useState([]);
  const [kind,setKind]=useState('lesson');
- useEffect(()=>{fetch(api+'/api/courses').then(async r=>{if(!r.ok)throw Error('Could not load programmes');const j=await r.json();setRemoteCourses(j.courses||[]);}).catch(e=>setNotice(e.message));},[]);
+ const [courseTitle,setCourseTitle]=useState('');
+ const [courseDescription,setCourseDescription]=useState('');
+ const [courseYear,setCourseYear]=useState('1');
+ const [courseSlug,setCourseSlug]=useState('');
+ const loadCourses=async()=>{const r=await fetch(api+'/api/instructor/courses',{headers:{Authorization:'Bearer '+localStorage.getItem('nova_token')}});const j=await r.json();if(!r.ok)throw Error(j.error||'Could not load programmes');setRemoteCourses(j.courses||[]);};
+ useEffect(()=>{loadCourses().catch(e=>setNotice(e.message));},[]);
  const [title,setTitle]=useState('');
  const [description,setDescription]=useState('');
  const [body,setBody]=useState('');
@@ -112,6 +117,13 @@ function CourseAuthoring({courses}){
  const [busy,setBusy]=useState(false);
  const [notice,setNotice]=useState('');
  const token=localStorage.getItem('nova_token');
+ const createCourse=async()=>{
+  const slug=(courseSlug||courseTitle).toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  if(!courseTitle.trim()||courseDescription.trim().length<10||slug.length<3){setNotice('Enter a course title, a description of at least 10 characters and a valid slug.');return;}
+  setBusy(true);setNotice('');
+  try{const r=await fetch(api+'/api/instructor/courses',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({title:courseTitle,description:courseDescription,year:Number(courseYear),slug,published:false})});const j=await r.json();if(!r.ok)throw Error(j.error||'Could not create programme.');await loadCourses();setCourseId(j.course.id);setCourseTitle('');setCourseDescription('');setCourseSlug('');setNotice('Programme created as an unpublished draft. Add lessons and assessments below.');}
+  catch(e){setNotice(e.message||'Request failed.');}finally{setBusy(false);}
+ };
  const submit=async()=>{
   if(!courseId||!title.trim()){setNotice('Choose a programme and enter a title.');return;}
   const headers={'Content-Type':'application/json',Authorization:'Bearer '+token};
@@ -128,7 +140,15 @@ function CourseAuthoring({courses}){
   catch(e){setNotice(e.message||'Request failed.');}
   finally{setBusy(false);}
  };
- return <div className="authoring-form">
+ return <div>
+  <div className="authoring-form" style={{marginBottom:18}}>
+   <label>New programme title<input value={courseTitle} onChange={e=>setCourseTitle(e.target.value)} placeholder="e.g. Foundations of Data Science"/></label>
+   <label>Year<select value={courseYear} onChange={e=>setCourseYear(e.target.value)}>{[1,2,3,4,5,6,7].map(y=><option key={y} value={y}>Year {y}</option>)}</select></label>
+   <label>Programme slug<input value={courseSlug} onChange={e=>setCourseSlug(e.target.value)} placeholder="Optional; generated from title"/></label>
+   <label>Programme description<textarea value={courseDescription} onChange={e=>setCourseDescription(e.target.value)} placeholder="Describe scope, outcomes and prerequisites"/></label>
+   <button className="primary" onClick={createCourse} disabled={busy||!courseTitle.trim()}>Create programme draft</button>
+  </div>
+  <div className="authoring-form">
   <label>Programme<select value={courseId} onChange={e=>setCourseId(e.target.value)}><option value="">Choose a programme…</option>{remoteCourses.map(c=><option key={c.id} value={c.id}>Year {c.year} — {c.title}</option>)}</select></label>
   <label>Content type<select value={kind} onChange={e=>setKind(e.target.value)}><option value="lesson">Lesson</option><option value="quiz">Multiple-choice quiz</option><option value="assignment">Assignment</option></select></label>
   <label>Title<input value={title} onChange={e=>setTitle(e.target.value)} placeholder="Content title"/></label>
@@ -138,6 +158,7 @@ function CourseAuthoring({courses}){
   <label className="publish-toggle"><input type="checkbox" checked={published} onChange={e=>setPublished(e.target.checked)}/> Publish immediately</label>
   <button className="primary" onClick={submit} disabled={busy||!courseId||!title.trim()}>{busy?'Saving…':'Create '+kind}</button>
   {notice&&<p className="feedback" role="status">{notice}</p>}
+  </div>
  </div>;
 }
 
