@@ -1,0 +1,68 @@
+import "dotenv/config";
+import { PrismaClient } from "@prisma/client";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const prisma = new PrismaClient();
+const here = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(here, "../../..");
+const courses = [
+  { year: 1, slug: "year-1-programming-foundations", files: ["lessons/year-1/README.md"], mode: "day" },
+  { year: 2, slug: "year-2-programming-data-structures", files: ["lessons/year-2/README.md"], mode: "day" },
+  { year: 3, slug: "year-3-operating-systems-networks", files: ["lessons/year-3/README.md"], mode: "day" },
+  { year: 4, slug: "year-4-computation-language-engineering", files: ["lessons/year-4/README.md"], mode: "day" },
+  { year: 5, slug: "year-5-application-cloud-engineering", files: ["lessons/year-5/README.md"], mode: "day" },
+  { year: 6, slug: "year-6-advanced-systems-ai-security", files: ["lessons/year-6/README.md"], mode: "section" },
+  { year: 7, slug: "year-7-specialisation-research", files: ["lessons/year-7/track-a.md","lessons/year-7/track-b.md","lessons/year-7/track-c1.md","lessons/year-7/track-c2.md","lessons/year-7/track-c3.md"], mode: "section" }
+];
+
+function extractSections(markdown, mode, prefix = "") {
+  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+  const sections = [];
+  let current = null;
+  const isHeading = mode === "day"
+    ? /^##\s+Day\s+\d+\s*:/i
+    : /^##\s+(?:(?:Module|Quarter|Track|Specialisation|Specialization|Capstone|Research)\b|\d+\.)/i;
+  for (const line of lines) {
+    if (isHeading.test(line)) {
+      if (current && current.body.trim()) sections.push(current);
+      current = { title: prefix + line.replace(/^##\s+/, "").trim(), body: line + "\n" };
+    } else if (current) {
+      current.body += line + "\n";
+    }
+  }
+  if (current && current.body.trim()) sections.push(current);
+  return sections;
+}
+
+async function main() {
+  let total = 0;
+  for (const spec of courses) {
+    const course = await prisma.course.findUnique({ where: { slug: spec.slug } });
+    if (!course) throw new Error(`Missing seeded course: ${spec.slug}`);
+    let sections = [];
+    for (const relative of spec.files) {
+      const markdown = await readFile(path.join(repoRoot, relative), "utf8");
+      const prefix = spec.year === 7 ? `${path.basename(relative, ".md").toUpperCase()} · ` : "";
+      sections.push(...extractSections(markdown, spec.mode, prefix));
+    }
+    if (!sections.length) {
+      console.warn(`No importable instructional sections found for year ${spec.year}; existing records left intact.`);
+      continue;
+    }
+    for (let i = 0; i < sections.length; i++) {
+      const section = sections[i];
+      await prisma.lesson.upsert({
+        where: { courseId_position: { courseId: course.id, position: i + 1 } },
+        update: { title: section.title, summary: section.body.split("\n").find(x => x.trim() && !x.startsWith("#"))?.slice(0, 500) || section.title, body: section.body, published: true },
+        create: { courseId: course.id, title: section.title, summary: section.body.split("\n").find(x => x.trim() && !x.startsWith("#"))?.slice(0, 500) || section.title, body: section.body, position: i + 1, published: true }
+      });
+    }
+    total += sections.length;
+    console.log(`Imported ${sections.length} instructional sections for year ${spec.year}.`);
+  }
+  console.log(`Curriculum import complete: ${total} detailed sections across seven years.`);
+}
+
+main().catch(error => { console.error(error); process.exitCode = 1; }).finally(async () => prisma.$disconnect());
