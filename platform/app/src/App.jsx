@@ -124,6 +124,12 @@ function CourseAuthoring({courses}){
   try{const r=await fetch(api+'/api/instructor/courses',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({title:courseTitle,description:courseDescription,year:Number(courseYear),slug,published:false})});const j=await r.json();if(!r.ok)throw Error(j.error||'Could not create programme.');await loadCourses();setCourseId(j.course.id);setCourseTitle('');setCourseDescription('');setCourseSlug('');setNotice('Programme created as an unpublished draft. Add lessons and assessments below.');}
   catch(e){setNotice(e.message||'Request failed.');}finally{setBusy(false);}
  };
+ const publishCourse=async()=>{
+  if(!courseId){setNotice('Choose a programme first.');return;}
+  setBusy(true);setNotice('');
+  try{const r=await fetch(api+'/api/instructor/courses/'+courseId,{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({published:true})});const j=await r.json();if(!r.ok)throw Error(j.error||'Could not publish programme.');await loadCourses();setNotice('Programme published.');}
+  catch(e){setNotice(e.message||'Request failed.');}finally{setBusy(false);}
+ };
  const submit=async()=>{
   if(!courseId||!title.trim()){setNotice('Choose a programme and enter a title.');return;}
   const headers={'Content-Type':'application/json',Authorization:'Bearer '+token};
@@ -150,6 +156,7 @@ function CourseAuthoring({courses}){
   </div>
   <div className="authoring-form">
   <label>Programme<select value={courseId} onChange={e=>setCourseId(e.target.value)}><option value="">Choose a programme…</option>{remoteCourses.map(c=><option key={c.id} value={c.id}>Year {c.year} — {c.title}</option>)}</select></label>
+  <button className="secondary" onClick={publishCourse} disabled={busy||!courseId}>Publish selected programme</button>
   <label>Content type<select value={kind} onChange={e=>setKind(e.target.value)}><option value="lesson">Lesson</option><option value="quiz">Multiple-choice quiz</option><option value="assignment">Assignment</option></select></label>
   <label>Title<input value={title} onChange={e=>setTitle(e.target.value)} placeholder="Content title"/></label>
   {kind==='lesson'&&<><label>Lesson summary<textarea value={description} onChange={e=>setDescription(e.target.value)} placeholder="Learning objectives and short summary"/></label><label>Lesson body<textarea value={body} onChange={e=>setBody(e.target.value)} placeholder="Write lesson notes, examples and activities…"/></label></>}
