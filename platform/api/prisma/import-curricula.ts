@@ -4,7 +4,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-// Curriculum markdown is part of the deployed application content; import it on every API release.\nconst prisma = new PrismaClient();
+// Curriculum markdown is part of the deployed application content; import it on every API release.
+const prisma = new PrismaClient();
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "../../..");
 const courses = [
