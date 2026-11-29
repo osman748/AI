@@ -77,6 +77,9 @@ try {
     questions: [{ prompt: "Which value is correct?", options: ["A", "B"], correctAnswer: "A", explanation: "A is correct.", points: 2 }]
   }});
   await request(`/api/instructor/courses/${courseId}`, { method: "PATCH", token: instructorToken, body: { published: true } });
+  const catalogue = await request("/api/courses");
+  const listedCourse = catalogue.courses?.find(course => course.id === courseId);
+  assert(listedCourse?.lessons?.some(item => item.title === "Integration lesson"), "Published programme and its lessons are missing from the public catalogue.");
   await request(`/api/courses/${courseId}/enroll`, { method: "POST", token: learnerToken });
   const publishedQuizzes = await request(`/api/courses/${courseId}/quizzes`, { token: learnerToken });
   assert(publishedQuizzes.quizzes?.length === 1, "Learner cannot see the published quiz.");
