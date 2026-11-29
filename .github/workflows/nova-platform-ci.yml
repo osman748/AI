@@ -76,13 +76,15 @@ jobs:
           node --input-type=module <<'NODE'
           const targets = [
             { name: "Nova API readiness", url: `${process.env.NOVA_API_URL}/api/health/ready`, check: async r => { const j = await r.json(); return j.status === "ready" && j.database === "connected"; } },
-            { name: "Nova web frontend", url: process.env.NOVA_WEB_URL, check: async r => { const t = await r.text(); return t.includes('<div id="root">') || t.includes('<div id="app">') || t.includes('Nova'); } }
+            { name: "Nova web frontend", url: process.env.NOVA_WEB_URL, check: async r => { const t = await r.text(); return t.includes('<div id="root">') || t.includes('<div id="app">') || t.includes('Nova'); } },
+            { name: "Nova learner dashboard route", url: `${process.env.NOVA_API_URL}/api/me/dashboard`, check: async r => r.status === 401 },
+            { name: "Nova private file function", url: "https://br-royal-credit-bdpabqd1-novafiles.compute.c-8.us-east-2.aws.neon.tech/download/smoke-check", headers: { origin: "https://nova-web-qqwc.onrender.com" }, check: async r => r.status === 401 }
           ];
           for (const target of targets) {
             let ok = false, last = "";
             for (let attempt = 1; attempt <= 24; attempt++) {
               try {
-                const response = await fetch(target.url, { signal: AbortSignal.timeout(20000), headers: { "cache-control": "no-cache" } });
+                const response = await fetch(target.url, { signal: AbortSignal.timeout(20000), headers: { "cache-control": "no-cache", ...(target.headers || {}) } });
                 if (response.ok && await target.check(response)) { ok = true; console.log(`PASS: ${target.name} (HTTP ${response.status}, attempt ${attempt})`); break; }
                 last = `HTTP ${response.status}`;
               } catch (error) { last = error.message; }
