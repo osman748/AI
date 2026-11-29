@@ -8,7 +8,7 @@ Express + TypeScript API, PostgreSQL and Prisma. This is the first persistent ba
 3. Start PostgreSQL: `docker compose up -d db`.
 4. Install and prepare: `npm install && npm run db:generate && npm run db:dev -- --name initial`.
 5. Seed the seven curriculum course shells: `npm run db:seed`.
-6. Run the API: `npm run dev`. Health check: `GET http://localhost:4000/api/health`.
+6. Run the API: `npm run dev`. Liveness: `GET http://localhost:4000/api/health`; database readiness: `GET http://localhost:4000/api/health/ready`.
 
 For a one-command container deployment, set `POSTGRES_PASSWORD`, `JWT_SECRET` and `FRONTEND_ORIGIN`, then run `docker compose up --build -d`. The API container applies committed Prisma migrations at startup. Create and commit a migration before first deployment; do not use `prisma db push` for production.
 
