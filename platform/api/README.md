@@ -15,9 +15,13 @@ For a one-command container deployment, set `POSTGRES_PASSWORD`, `JWT_SECRET` an
 ## Implemented API
 - `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
 - `GET /api/courses`, `GET /api/courses/:courseId`, `POST /api/courses/:courseId/enroll`
-- `GET /api/me/courses`, `GET /api/lessons/:lessonId`, `POST /api/lessons/:lessonId/complete`
+- `POST /api/instructor/courses`, `PATCH /api/instructor/courses/:courseId`
+- `POST /api/instructor/courses/:courseId/lessons`, `POST /api/instructor/courses/:courseId/assignments`
+- `GET /api/me/courses`, `GET /api/me/progress`, `GET /api/lessons/:lessonId`
+- `POST|DELETE /api/courses/:courseId/lessons/:position/complete` (completion progress)
 - `POST /api/assignments/:assignmentId/submissions`, `GET /api/me/submissions`
 - `GET /api/instructor/submissions`, `POST /api/instructor/submissions/:submissionId/grade`
+- `GET /api/research/search?q=...` (Crossref and Semantic Scholar server-side proxy; optional Semantic Scholar key remains server-side)
 - `GET /api/research-notes`, `POST /api/research-notes`, `DELETE /api/research-notes/:noteId`
 
 ## Security baseline
@@ -27,6 +31,8 @@ For a one-command container deployment, set `POSTGRES_PASSWORD`, `JWT_SECRET` an
 - Audit events record enrolment, lesson completion, submission, grading and research-note changes.
 - No user file upload or public assignment attachment endpoint is enabled yet. Do not store learner uploads on an ephemeral application filesystem.
 - Set a strong unique JWT secret, enforce HTTPS at the hosting edge, use managed database backups, restrict database network access, rotate credentials and configure log retention before production use.
+- Optional `SEMANTIC_SCHOLAR_API_KEY` is configured only in the backend environment. Never put this key in the frontend bundle.
+- Set `TRUST_PROXY=1` only when the API is actually behind a trusted reverse proxy/load balancer.
 
 ## Current scope limitations
-This is an initial backend foundation, not a finished production LMS. Instructor course/lesson authoring, quiz engine, email verification, password reset, refresh-token rotation, MFA, file storage, payment/certificates, admin UI, comprehensive tests and frontend API wiring remain to be implemented. The seed creates course shells and short starter lesson descriptions only; it does not replace the full published curriculum workbooks.
+This is an initial backend foundation, not a finished production LMS. Quiz authoring/attempt engine, email verification, password reset, refresh-token rotation, MFA, secure file storage, payment/certificates, full admin UI, comprehensive automated tests and final production deployment remain to be implemented. The seed creates course shells and short starter lesson descriptions only; it does not replace the full published curriculum workbooks.
