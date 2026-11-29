@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -36,6 +36,28 @@ async function audit(req: AuthRequest, action: string, entity: string, entityId?
   await prisma.auditEvent.create({ data: { actorId: req.user?.id, action, entity, entityId, metadata, ipAddress: req.ip ?? null } });
 }
 
+const emailConfigured = () => Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM && process.env.FRONTEND_ORIGIN);
+const hashAuthToken = (token: string) => createHash("sha256").update(token).digest("hex");
+async function deliverAuthEmail(to: string, subject: string, link: string, action: string) {
+  if (!emailConfigured()) throw new Error("Email delivery is not configured. Set RESEND_API_KEY, EMAIL_FROM and FRONTEND_ORIGIN.");
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: process.env.EMAIL_FROM,
+      to: [to],
+      subject,
+      html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto"><h2>Nova account security</h2><p>Use the link below to ${action}. It expires automatically and can be used only once.</p><p><a href="${link}">Continue to Nova</a></p><p>If you did not request this, ignore this email.</p></div>`
+    })
+  });
+  if (!response.ok) throw new Error("Email provider rejected the message (HTTP " + response.status + ").");
+}
+async function createAuthToken(userId: string, type: "EMAIL_VERIFICATION" | "PASSWORD_RESET", ttlMs: number) {
+  const token = randomUUID() + randomUUID();
+  await prisma.authToken.create({ data: { userId, type, tokenHash: hashAuthToken(token), expiresAt: new Date(Date.now() + ttlMs) } });
+  return token;
+}
+
 app.get("/api/health", (_req, res) => res.json({ status: "ok", service: "nova-api" }));
 app.get("/api/health/ready", asyncRoute(async (_req, res) => {
   await prisma.$queryRaw`SELECT 1`;
@@ -69,12 +91,20 @@ app.get("/api/research/search", researchLimiter, asyncRoute(async (req, res) => 
 app.post("/api/auth/register", asyncRoute(async (req, res) => {
   const parsed = registerSchema.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Invalid registration details.", details: parsed.error.flatten() });
+  const requireVerification = process.env.REQUIRE_EMAIL_VERIFICATION === "1";
+  if (requireVerification && !emailConfigured()) return res.status(503).json({ error: "Email verification is enabled but email delivery is not configured. Contact the Nova administrator." });
   const email = parsed.data.email.toLowerCase();
   const exists = await prisma.user.findUnique({ where: { email } });
   if (exists) return res.status(409).json({ error: "An account with this email already exists." });
   const passwordHash = await bcrypt.hash(parsed.data.password, 12);
-  const user = await prisma.user.create({ data: { name: parsed.data.name, email, passwordHash, role: "LEARNER" } });
+  const user = await prisma.user.create({ data: { name: parsed.data.name, email, passwordHash, role: "LEARNER", emailVerifiedAt: requireVerification ? null : new Date() } });
   await prisma.auditEvent.create({ data: { actorId: user.id, action: "REGISTER", entity: "User", entityId: user.id, ipAddress: req.ip } });
+  if (requireVerification) {
+    const token = await createAuthToken(user.id, "EMAIL_VERIFICATION", 24 * 60 * 60 * 1000);
+    const link = `${process.env.FRONTEND_ORIGIN!.replace(/\/$/, "")}/api/auth/verify-email?token=${encodeURIComponent(token)}`;
+    await deliverAuthEmail(email, "Verify your Nova account", link, "verify your email address");
+    return res.status(201).json({ user: safeUser(user), verificationRequired: true });
+  }
   return res.status(201).json({ user: safeUser(user), token: issueToken(user) });
 }));
 
@@ -83,7 +113,61 @@ app.post("/api/auth/login", asyncRoute(async (req, res) => {
   if (!parsed.success) return res.status(400).json({ error: "Enter a valid email and password." });
   const user = await prisma.user.findUnique({ where: { email: parsed.data.email.toLowerCase() } });
   if (!user || !(await bcrypt.compare(parsed.data.password, user.passwordHash))) return res.status(401).json({ error: "Email or password is incorrect." });
+  if (process.env.REQUIRE_EMAIL_VERIFICATION === "1" && !user.emailVerifiedAt) return res.status(403).json({ error: "Verify your email address before signing in." });
   return res.json({ user: safeUser(user), token: issueToken(user) });
+}));
+
+app.get("/api/auth/verify-email", asyncRoute(async (req, res) => {
+  const parsed = z.object({ token: z.string().min(20).max(200) }).safeParse(req.query);
+  if (!parsed.success) return res.status(400).send("Invalid verification link.");
+  const record = await prisma.authToken.findUnique({ where: { tokenHash: hashAuthToken(parsed.data.token) } });
+  if (!record || record.type !== "EMAIL_VERIFICATION" || record.usedAt || record.expiresAt <= new Date()) return res.status(400).send("This verification link is invalid or has expired. Request a new one from Nova.");
+  await prisma.$transaction([
+    prisma.user.update({ where: { id: record.userId }, data: { emailVerifiedAt: new Date() } }),
+    prisma.authToken.update({ where: { id: record.id }, data: { usedAt: new Date() } })
+  ]);
+  return res.status(200).type("html").send("<!doctype html><html><head><meta charset=\"utf-8\"><title>Nova email verified</title></head><body style=\"font-family:Arial,sans-serif;max-width:560px;margin:4rem auto;padding:1rem\"><h1>Email verified</h1><p>Your Nova email address has been verified. You can now return to Nova and sign in.</p><a href=\"" + (process.env.FRONTEND_ORIGIN || "https://nova-web-qqwc.onrender.com") + "\">Open Nova</a></body></html>");
+}));
+
+app.post("/api/auth/resend-verification", asyncRoute(async (req, res) => {
+  const parsed = z.object({ email: z.string().trim().email().max(254) }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Enter a valid email address." });
+  if (!emailConfigured()) return res.status(503).json({ error: "Email delivery is not configured. Contact the Nova administrator." });
+  const user = await prisma.user.findUnique({ where: { email: parsed.data.email.toLowerCase() } });
+  if (user && !user.emailVerifiedAt) {
+    const token = await createAuthToken(user.id, "EMAIL_VERIFICATION", 24 * 60 * 60 * 1000);
+    const link = `${process.env.FRONTEND_ORIGIN!.replace(/\/$/, "")}/api/auth/verify-email?token=${encodeURIComponent(token)}`;
+    await deliverAuthEmail(user.email, "Verify your Nova account", link, "verify your email address");
+  }
+  return res.json({ message: "If the account exists and needs verification, a new link has been sent." });
+}));
+
+app.post("/api/auth/forgot-password", asyncRoute(async (req, res) => {
+  const parsed = z.object({ email: z.string().trim().email().max(254) }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Enter a valid email address." });
+  if (!emailConfigured()) return res.status(503).json({ error: "Password recovery email is not configured. Contact the Nova administrator." });
+  const user = await prisma.user.findUnique({ where: { email: parsed.data.email.toLowerCase() } });
+  if (user) {
+    const token = await createAuthToken(user.id, "PASSWORD_RESET", 60 * 60 * 1000);
+    const link = `${process.env.FRONTEND_ORIGIN!.replace(/\/$/, "")}/?resetToken=${encodeURIComponent(token)}`;
+    await deliverAuthEmail(user.email, "Reset your Nova password", link, "reset your password");
+  }
+  return res.json({ message: "If the account exists, a password reset link has been sent." });
+}));
+
+app.post("/api/auth/reset-password", asyncRoute(async (req, res) => {
+  const parsed = z.object({ token: z.string().min(20).max(200), password: z.string().min(12).max(128) }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Provide a valid reset token and a password of at least 12 characters." });
+  const record = await prisma.authToken.findUnique({ where: { tokenHash: hashAuthToken(parsed.data.token) } });
+  if (!record || record.type !== "PASSWORD_RESET" || record.usedAt || record.expiresAt <= new Date()) return res.status(400).json({ error: "This password reset link is invalid or has expired." });
+  const passwordHash = await bcrypt.hash(parsed.data.password, 12);
+  await prisma.$transaction([
+    prisma.user.update({ where: { id: record.userId }, data: { passwordHash } }),
+    prisma.authToken.update({ where: { id: record.id }, data: { usedAt: new Date() } }),
+    prisma.authToken.updateMany({ where: { userId: record.userId, type: "PASSWORD_RESET", usedAt: null }, data: { usedAt: new Date() } })
+  ]);
+  await prisma.auditEvent.create({ data: { actorId: record.userId, action: "PASSWORD_RESET", entity: "User", entityId: record.userId } });
+  return res.json({ message: "Password updated. Sign in with your new password." });
 }));
 
 app.get("/api/auth/me", authenticate, asyncRoute(async (req, res) => {
