@@ -11,9 +11,9 @@ export const authenticate: RequestHandler = (req, res, next) => {
     const secret = process.env.JWT_SECRET;
     if (!secret || secret.length < 32) throw new Error("JWT_SECRET is not configured safely.");
     const payload = jwt.verify(header.slice(7), secret) as AuthUser;
-    void prisma.user.findUnique({ where: { id: payload.id }, select: { id: true, name: true, email: true, role: true } })
+    void prisma.user.findUnique({ where: { id: payload.id }, select: { id: true, name: true, email: true, role: true, sessionVersion: true } })
       .then(user => {
-        if (!user) return res.status(401).json({ error: "Account is no longer active." });
+        if (!user || (payload.sessionVersion ?? 0) !== user.sessionVersion) return res.status(401).json({ error: "Session expired. Please sign in again." });
         authReq.user = user;
         next();
       })
