@@ -360,35 +360,218 @@ Submit a heap graph for each program state, a trace table, the program and tests
 
 ## Day 4: Object layout and instance overhead
 
-**Lesson focus**  
-Explore headers, alignment, padding and compressed references as JVM implementation details, not Java language guarantees. Introduce JOL for measurement.
+**Study time:** 90–120 minutes  
+**Prerequisites:** Java classes, fields, references, object identity and the distinction between language guarantees and runtime implementation details.  
+**Tools:** JDK 17+, Maven or Gradle, Java Object Layout (JOL) if available. A written layout model is an acceptable alternative when external downloads are unavailable.
 
-**Practical session**  
-Inspect object layouts with Java Object Layout (JOL) where available; compare fields and padding.
+### Learning outcomes
+1. Explain why object layout is partly implementation-dependent.
+2. Distinguish object headers, instance fields, alignment and padding.
+3. Explain the purpose of compressed ordinary object pointers without treating them as universal.
+4. Use a measurement tool to compare object layouts on a recorded JVM.
+5. Separate measured results from assumptions and portable Java guarantees.
 
-**Exercise / evidence**  
-Deliverable: layout report with JVM/version recorded.
+### 1. Why layout matters
+A Java object is not merely the fields listed in its source declaration. A JVM implementation needs runtime metadata and an object representation. A typical HotSpot object may include a mark word, a class pointer, instance fields and alignment padding. Arrays also carry length information. Exact details depend on JVM implementation, architecture, configuration, object type and runtime version.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+The Java language does not promise a fixed header size, field order, reference width or object size. Treat any diagram or byte count as a measurement of a particular runtime configuration, not as a universal property of Java.
+
+### 2. Header, fields and alignment
+A conceptual instance layout may contain:
+- **Object header:** runtime metadata used for identity-related state, locking/GC information and class metadata association.
+- **Instance fields:** primitive values and reference fields declared by the class and inherited classes.
+- **Padding:** unused bytes added to satisfy alignment constraints or object-size rules.
+
+A field's declared type alone is not enough to infer the final offset. The VM may reorder fields, compress references or use different alignment rules. Never hard-code observed offsets into application logic.
+
+### 3. Worked example: compare two classes
+```java
+class CompactRecord {
+    int count;
+    boolean active;
+}
+
+class ReferenceRecord {
+    Object first;
+    Object second;
+    long sequence;
+}
+```
+
+Before measuring, make a hypothesis:
+- Which class has more declared payload bytes?
+- How might reference width affect `ReferenceRecord`?
+- Could padding make the final object size larger than the sum of field widths?
+
+Do not assume the answer from source order. The runtime's actual layout is the evidence.
+
+### 4. Guided measurement with JOL
+Add JOL to a local Maven or Gradle project using the current official JOL documentation. Then inspect:
+
+```java
+import org.openjdk.jol.info.ClassLayout;
+
+public class LayoutStudy {
+    public static void main(String[] args) {
+        System.out.println(ClassLayout.parseClass(CompactRecord.class).toPrintable());
+        System.out.println(ClassLayout.parseClass(ReferenceRecord.class).toPrintable());
+    }
+}
+```
+
+Run with the same JDK and JVM flags for each measurement. Record:
+1. JDK vendor and exact version;
+2. JVM implementation and architecture;
+3. command-line flags affecting object pointers or alignment;
+4. JOL version;
+5. output and date.
+
+If JOL cannot be installed, document the expected conceptual components and state clearly that no runtime measurement was performed.
+
+### 5. Interpret the result
+For each class, identify the header region, fields, padding and total instance size reported by the tool. Explain why two adjacent fields may not appear in source declaration order. If compressed references are enabled, describe how a narrower encoded reference can reduce footprint under a particular heap configuration; do not claim that every Java reference is always 4 bytes.
+
+### 6. Independent practice
+Design three class variants:
+- a primitive-only record;
+- a record with several object references;
+- a record with mixed primitive and reference fields.
+
+Measure each under one documented configuration. Then, if your environment permits, change one JVM option that affects object layout and compare. Do not change multiple variables at once. Explain whether the difference is material for a real workload; a small object-size difference does not automatically justify redesign.
+
+### 7. Knowledge check
+1. Does the Java language specify a universal object-header size?  
+   **Answer:** No. Object layout is an implementation detail.
+2. What is padding used for?  
+   **Answer:** To satisfy alignment or layout constraints; it can increase the allocated size beyond the sum of field widths.
+3. Does source field order guarantee physical field order?  
+   **Answer:** No.
+4. What must accompany a trustworthy object-size measurement?  
+   **Answer:** JVM vendor/version, architecture, relevant flags, tool version and reproducible method.
+5. Is a smaller object always a faster application?  
+   **Answer:** No. Performance depends on allocation rate, access patterns, cache behaviour, GC, workload and other factors.
+
+### 8. Mastery evidence
+Submit the three class definitions, raw layout output or an explicitly labelled conceptual alternative, configuration record, annotated diagrams and a one-page interpretation. Separate facts guaranteed by Java specifications from observations specific to your measured JVM.
+
+### 9. References
+- OpenJDK JOL project and documentation: https://github.com/openjdk/jol — open-source project; inspect the current license and build instructions before redistribution.
+- Oracle, *Java Virtual Machine Specification*, §2.7 (Representation of Objects): https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-2.html#jvms-2.7 — free specification text; describes the abstract runtime model, not one vendor's concrete object layout.
+- OpenJDK HotSpot documentation: https://openjdk.org/groups/hotspot/ — free technical material; implementation-specific.
+- Java Object Layout examples: https://github.com/openjdk/jol/tree/master/jol-samples — source examples; verify version compatibility before running.
 
 ## Day 5: Virtual dispatch and V-tables
 
-**Lesson focus**  
-Explain overriding, dynamic dispatch, interfaces and conceptual method tables; clarify V-tables are implementation models, not mandated JVM structures.
+**Study time:** 90–120 minutes  
+**Prerequisites:** Java classes, inheritance, interfaces, method overloading and overriding.  
+**Tools:** JDK 17+, terminal and editor.
 
-**Practical session**  
-Implement inheritance and interface dispatch; compare overload resolution with override dispatch.
+### Learning outcomes
+1. Distinguish compile-time overload resolution from runtime method dispatch.
+2. Explain overriding, dynamic dispatch and interface-based polymorphism.
+3. Trace which implementation is selected from a variable's declared type and an object's runtime class.
+4. Explain why a V-table is a useful implementation model but not a Java language requirement.
+5. Design a small polymorphic API using composition or interfaces where appropriate.
 
-**Exercise / evidence**  
-Assessment: trace a polymorphic call and justify selected method.
+### 1. Two different decisions
+Java makes more than one method-selection decision:
+- **Overloading** chooses among methods with the same name but different parameter lists using compile-time types and overload-resolution rules.
+- **Overriding** allows a subclass to provide an implementation of an inherited instance method. For a virtual invocation, the runtime object class determines which overriding implementation is selected.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+A variable's declared type controls which members are available to the compiler. The runtime object's class controls the overriding implementation used for a virtual method invocation. These are related but different questions.
+
+### 2. Worked example: overriding
+```java
+class Notification {
+    String send() { return "generic"; }
+}
+
+class EmailNotification extends Notification {
+    @Override
+    String send() { return "email"; }
+}
+
+class SmsNotification extends Notification {
+    @Override
+    String send() { return "sms"; }
+}
+
+public class DispatchTrace {
+    static void deliver(Notification item) {
+        System.out.println(item.send());
+    }
+
+    public static void main(String[] args) {
+        Notification first = new EmailNotification();
+        Notification second = new SmsNotification();
+        deliver(first);
+        deliver(second);
+    }
+}
+```
+
+Expected output:
+```text
+email
+sms
+```
+
+The parameter type in `deliver` is `Notification`, so the compiler verifies that `send()` is a valid method. At runtime, the first object is an `EmailNotification` and the second is an `SmsNotification`, so their overriding methods execute.
+
+### 3. Worked example: overloading is different
+```java
+static String describe(Notification item) { return "notification"; }
+static String describe(EmailNotification item) { return "email"; }
+
+Notification value = new EmailNotification();
+System.out.println(describe(value));
+```
+
+The call selects `describe(Notification)` because overload resolution uses the compile-time type of `value`. This does not contradict runtime overriding: overload selection and virtual dispatch are separate stages.
+
+### 4. V-table as a mental model
+Many object-oriented runtimes use dispatch tables or related metadata to locate method implementations efficiently. A V-table is a useful conceptual model: a class has a table of method targets, and a virtual call uses the runtime class's dispatch information. However, the Java language specification does not require every JVM to implement dispatch with a literal C++-style V-table. JIT compilers may inline calls, devirtualize calls when safe, or use other implementation strategies.
+
+Use the model to reason about behaviour, not to assert a particular memory layout.
+
+### 5. Guided lab
+1. Compile and run `DispatchTrace`.
+2. Add a third subclass and override `send`.
+3. Add an overloaded `describe` method for the base class and one subclass.
+4. Predict each output before running. For every call, write down the declared type, runtime class, compile-time overload selected and runtime override executed.
+5. Use `javap -c -v` to locate invocation instructions. Explain the role of the invocation form at a high level; do not infer a universal physical dispatch table from one disassembly.
+6. Add an interface `Deliverable` and implement it in two unrelated classes. Refactor the client to depend on the interface.
+
+### 6. Independent practice
+Build a payment-notification example with at least three implementations. Include:
+- one interface or abstract base contract;
+- at least one overridden method;
+- one overloaded helper;
+- a client method that depends on the abstraction;
+- tests that prove each runtime implementation behaves as expected.
+
+Then compare inheritance with composition. State when a shared interface is useful and when a large inheritance hierarchy would make the design harder to maintain.
+
+### 7. Knowledge check
+1. Which type determines overload resolution?  
+   **Answer:** The compile-time types of the expressions and the language's overload-resolution rules.
+2. Which class determines the overriding implementation for a virtual call?  
+   **Answer:** The runtime class of the receiver object.
+3. Does a V-table have to exist as a literal table in every JVM?  
+   **Answer:** No. It is a conceptual implementation model.
+4. Can a variable declared as a base type refer to a subclass instance?  
+   **Answer:** Yes, subject to the type system; this is a common use of polymorphism.
+5. Does method overriding change which overload the compiler selected?  
+   **Answer:** No. Overload resolution and runtime overriding are distinct decisions.
+
+### 8. Mastery evidence
+Submit the runnable source, tests, a call-selection table for at least six calls and a short explanation separating declared type, runtime class, overload resolution and overriding. Include one design trade-off between inheritance and composition.
+
+### 9. References
+- Oracle, *Java Language Specification*, §8.4.8 (Overriding): https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.4.8 — free specification text.
+- Oracle, *Java Language Specification*, §15.12 (Method Invocation Expressions): https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.12 — free specification text.
+- Oracle, *Java Virtual Machine Specification*, §6.5 (`invokevirtual`, `invokeinterface`): https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-6.html — free specification text; bytecode instruction reference.
+- Dev.java, *Inheritance and Polymorphism*: https://dev.java/learn/inheritance/ — free learning material.
 
 ## Day 6: Asymptotic analysis foundations
 
