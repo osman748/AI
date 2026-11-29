@@ -1163,21 +1163,169 @@ Submit the trait implementations, generic and dynamic-dispatch examples, lifetim
 - Rust Reference, trait objects: https://doc.rust-lang.org/reference/types/trait-object.html — free language reference.
 - Rustonomicon, advanced lifetimes and trait objects: https://doc.rust-lang.org/nomicon/ — free advanced reference.
 
-## Day 15: TypeScript type system
+## Day 15: TypeScript type system, narrowing and API contracts
 
-**Lesson:** Structural typing, unions, narrowing, generics and strict mode.
+**Study time:** 100–130 minutes  
+**Prerequisites:** JavaScript functions/objects, static versus dynamic typing and basic HTTP/JSON.  
+**Tools:** Node.js LTS, TypeScript 5+, editor, terminal and a test framework.
 
-**Practical and evidence:** Create typed API models and narrow untrusted input.
+### Learning outcomes
+1. Explain TypeScript's structural type system.
+2. Model data with interfaces, type aliases, unions and generics.
+3. Narrow union types safely using discriminants and control-flow analysis.
+4. Use strict compiler options to catch common errors.
+5. Validate untrusted runtime data rather than trusting erased compile-time annotations.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 1. Structural typing
+TypeScript primarily uses structural compatibility: a value is compatible with a type when it has the required members with compatible types. This differs from nominal systems where declared type names are central to compatibility. Structural typing makes interfaces flexible but can allow values to flow between types that happen to share the same shape.
 
-## Day 16: Compiler intermediate representation
+### 2. Worked example: discriminated union
+    type Result<T> =
+      | { ok: true; value: T }
+      | { ok: false; error: string };
 
-**Lesson:** AST-to-IR transformation, control-flow graph and basic blocks.
+    function describe<T>(result: Result<T>): string {
+      if (result.ok) {
+        return "Success";
+      }
+      return result.error;
+    }
 
-**Practical and evidence:** Translate arithmetic and conditional expressions into three-address code.
+The literal property ok is a discriminant. Inside the true branch, TypeScript narrows the union to the success member; in the false branch it narrows to the error member. Narrowing is based on control flow and type guards.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 3. Generics
+A generic function or type abstracts over a type parameter:
+    function first<T>(items: readonly T[]): T | undefined {
+      return items[0];
+    }
+
+The function works for arrays of different element types while preserving the element type in its result. The readonly parameter communicates that the function does not mutate the array through this reference; it does not make every object stored in the array deeply immutable.
+
+### 4. Strict mode and nullability
+Enable strict compiler options, including strictNullChecks. A value that may be undefined should be represented as a union such as T | undefined. Avoid using non-null assertions merely to silence the compiler; prove the value exists with a check or validate the external data.
+
+### 5. Runtime validation boundary
+TypeScript types are erased from emitted JavaScript. A response from fetch or JSON.parse is untrusted runtime data. Treat it as unknown and validate its shape before using it. A type assertion changes the compiler's view but does not check the object at runtime.
+
+### 6. Guided lab
+1. Create a strict TypeScript project.
+2. Model a course record and a learner-enrolment union.
+3. Write a generic paginated-response type.
+4. Implement a type guard for a discriminated result.
+5. Fetch or parse a sample JSON object as unknown and validate required fields.
+6. Deliberately remove a required property and verify the validator rejects it.
+7. Add tests for missing fields, null values, unexpected union variants and boundary data.
+
+### 7. Independent practice
+Build typed request/response models for a learning-platform endpoint. Include a success/error discriminated union, generic pagination, readonly inputs and a runtime validator. Explain which guarantees come from the compiler and which from the validator. Test malformed and adversarial JSON.
+
+### 8. Knowledge check
+1. What is structural typing?  
+   **Answer:** Compatibility is based primarily on the required shape of members.
+2. What does a discriminated union enable?  
+   **Answer:** Control-flow narrowing based on a shared literal property.
+3. Do TypeScript annotations validate network JSON at runtime?  
+   **Answer:** No. They are erased; runtime validation is required.
+4. What does strictNullChecks help detect?  
+   **Answer:** Potential null and undefined values that must be handled.
+5. Does readonly make nested objects deeply immutable?  
+   **Answer:** No. It restricts mutation through that type/reference according to TypeScript's shallow typing rules.
+
+### 9. Mastery evidence
+Submit a strict TypeScript project, API type definitions, generic examples, runtime validator, tests for malformed inputs and a written explanation of compile-time versus runtime guarantees.
+
+### 10. References
+- TypeScript Handbook, everyday types: https://www.typescriptlang.org/docs/handbook/2/everyday-types.html — free official documentation.
+- TypeScript Handbook, narrowing: https://www.typescriptlang.org/docs/handbook/2/narrowing.html — free official documentation.
+- TypeScript Handbook, generics: https://www.typescriptlang.org/docs/handbook/2/generics.html — free official documentation.
+- TypeScript compiler options: https://www.typescriptlang.org/tsconfig — free official reference.
+
+## Day 16: Compiler intermediate representation and control-flow graphs
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** ASTs, parsing, semantic analysis, basic assembly concepts and control flow.  
+**Tools:** Python 3.11+ or Java 17+, editor, terminal and a graph visualiser.
+
+### Learning outcomes
+1. Explain why compilers transform ASTs into an intermediate representation (IR).
+2. Translate arithmetic expressions into three-address instructions.
+3. Represent branches and loops using basic blocks and control-flow graphs.
+4. Identify definitions, uses and temporary values in IR.
+5. Explain how IR enables analysis and optimisation independently of source syntax and target machine code.
+
+### 1. Why an intermediate representation?
+An AST captures source-level structure, while machine code is target-specific. An IR provides a middle layer that is easier to analyse and transform. A compiler may have several IR levels, from high-level operations to low-level instructions. No single IR is required by all compilers.
+
+### 2. Three-address code
+A simple three-address instruction has at most one operator and a small number of operands, for example:
+    t1 = b * c
+    t2 = a + t1
+    result = t2
+
+For source expression a + b * c, multiplication is emitted first because the AST encodes precedence. Temporary names make data dependencies explicit.
+
+### 3. Basic blocks
+A basic block is a maximal straight-line sequence of instructions with one entry and one exit, containing no internal control-flow branch targets. A control-flow graph (CFG) has basic blocks as nodes and possible transfers of control as directed edges.
+
+Conditional branches create multiple outgoing edges. A join point receives control from multiple predecessors. Loops create back edges. These graph structures support data-flow analysis and optimisation.
+
+### 4. Worked example: conditional
+For:
+    if (x < 0) {
+      y = -x;
+    } else {
+      y = x;
+    }
+
+One possible IR:
+    B0:
+      t1 = x < 0
+      if t1 goto B1 else B2
+    B1:
+      y = 0 - x
+      goto B3
+    B2:
+      y = x
+    B3:
+      return y
+
+Draw the CFG edges B0→B1, B0→B2, B1→B3 and B2→B3. The join block B3 has two predecessors. Different IRs may represent the same control flow differently, for example using SSA phi nodes at the join.
+
+### 5. Static single assignment intuition
+In static single assignment (SSA) form, each variable is assigned exactly once. Different definitions receive different versions. At a control-flow join, a phi function selects the value corresponding to the predecessor path. SSA makes data dependencies explicit and simplifies many optimisations.
+
+### 6. Guided lab
+1. Reuse the Day 10 AST for arithmetic expressions.
+2. Emit three-address instructions for arithmetic expressions.
+3. Add if/else statements and labels.
+4. Add while loops and explicit back edges.
+5. Construct basic blocks and a control-flow graph.
+6. Verify that each branch target exists and every block has a valid terminator.
+7. Optionally convert a small example to SSA form and explain each phi node.
+
+### 7. Independent practice
+Translate a program that computes the maximum of three numbers and loops through an array into three-address code and a CFG. Annotate each block's predecessors and successors, variable definitions and uses, and branch conditions. Include one data-flow fact such as which variables are live at each block boundary.
+
+### 8. Knowledge check
+1. Why use an IR between AST and machine code?  
+   **Answer:** It separates source-language concerns from target-specific code generation and enables reusable analysis/optimisation.
+2. What is a basic block?  
+   **Answer:** A maximal straight-line instruction sequence with one entry and one exit.
+3. What does a CFG edge represent?  
+   **Answer:** A possible transfer of control from one basic block to another.
+4. What is the SSA property?  
+   **Answer:** Each variable version is assigned exactly once.
+5. Why might a phi node be needed?  
+   **Answer:** To select the value defined along the predecessor path that reaches a control-flow join.
+
+### 9. Mastery evidence
+Submit AST-to-IR translation, basic-block partition, CFG diagram, branch/loop representation, definition-use annotations and an explanation of SSA and phi nodes.
+
+### 10. References
+- LLVM Language Reference, LLVM IR: https://llvm.org/docs/LangRef.html — free official documentation.
+- LLVM Kaleidoscope tutorial, code generation: https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/LangImpl03.html — free official documentation.
+- Cornell CS 6120, advanced compiler course notes: https://www.cs.cornell.edu/courses/cs6120/ — free course materials.
+- Muchnick, Advanced Compiler Design and Implementation — standard reference; typically paid.
 
 ## Day 17: CUDA execution model
 
