@@ -37,6 +37,7 @@ async function audit(req: AuthRequest, action: string, entity: string, entityId?
 }
 
 const emailConfigured = () => Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM && process.env.FRONTEND_ORIGIN);
+const apiPublicUrl = () => (process.env.API_PUBLIC_URL || "https://nova-api-nnq6.onrender.com").replace(/\/$/, "");
 const hashAuthToken = (token: string) => createHash("sha256").update(token).digest("hex");
 async function deliverAuthEmail(to: string, subject: string, link: string, action: string) {
   if (!emailConfigured()) throw new Error("Email delivery is not configured. Set RESEND_API_KEY, EMAIL_FROM and FRONTEND_ORIGIN.");
@@ -101,7 +102,7 @@ app.post("/api/auth/register", asyncRoute(async (req, res) => {
   await prisma.auditEvent.create({ data: { actorId: user.id, action: "REGISTER", entity: "User", entityId: user.id, ipAddress: req.ip } });
   if (requireVerification) {
     const token = await createAuthToken(user.id, "EMAIL_VERIFICATION", 24 * 60 * 60 * 1000);
-    const link = `${process.env.FRONTEND_ORIGIN!.replace(/\/$/, "")}/api/auth/verify-email?token=${encodeURIComponent(token)}`;
+    const link = `${apiPublicUrl()}/api/auth/verify-email?token=${encodeURIComponent(token)}`;
     await deliverAuthEmail(email, "Verify your Nova account", link, "verify your email address");
     return res.status(201).json({ user: safeUser(user), verificationRequired: true });
   }
