@@ -1475,22 +1475,181 @@ Submit CPU reference and GPU implementation, correctness tests, race analysis, p
 - NVIDIA Nsight Systems documentation: https://docs.nvidia.com/nsight-systems/ — free official profiler documentation.
 - CUDA Best Practices Guide: https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/ — free official guidance.
 
-## Day 19: Research proposal and reproducibility
+## Day 19: Research proposal, reproducibility and responsible evaluation
 
-**Lesson:** Question, related work, methods, ethics, evaluation and limitations.
+**Study time:** 110–140 minutes  
+**Prerequisites:** Automata, grammars, parsing, type systems, compiler IR and parallel programming fundamentals.  
+**Tools:** Word processor or Markdown editor, reference manager, Git, test framework and a reproducible experiment environment.
 
-**Practical and evidence:** Write a two-page proposal and reproducible experiment plan.
+### Learning outcomes
+1. Formulate a focused research or engineering question.
+2. Distinguish a research question, hypothesis, method and evaluation metric.
+3. Conduct a targeted related-work review with traceable sources.
+4. Design a reproducible experiment and record its environment.
+5. Identify ethical, safety, privacy, licensing and resource risks.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 1. From topic to research question
+A broad topic such as compiler optimisation is not yet a research question. A useful question specifies the system, workload, comparison and outcome. For example: “On a fixed set of arithmetic and control-flow programs, how does optimisation X affect compile time and generated instruction count compared with baseline Y under compiler version Z?”
 
-## Day 20: Capstone and defense
+The question should be answerable with available data and resources. Avoid questions that assume the desired result or use vague terms such as better, faster or more efficient without measurable definitions.
 
-**Lesson:** Integrate automata/compiler/type/parallel concepts; distinguish measured results from hypotheses.
+### 2. Hypothesis and method
+A hypothesis predicts an observable outcome. The method defines the implementation, dataset, baseline, variables, controls and measurement procedure. A fair experiment changes one independent variable at a time where possible and records confounding factors. If the method cannot distinguish the hypothesis from alternative explanations, redesign it before collecting results.
 
-**Practical and evidence:** Submit parser/compiler prototype or formal computation project, tests and oral defense.
+### 3. Related work and evidence
+Search primary papers, standards, technical reports and official documentation. Record complete bibliographic details, DOI or stable URL, publication year, access model and the exact claim supported. Distinguish peer-reviewed findings from vendor documentation, blog posts and unreviewed preprints. A citation is not evidence unless the cited source actually supports the claim.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 4. Reproducibility plan
+A reproducible computational study should record:
+- source repository and exact commit;
+- compiler/interpreter and dependency versions;
+- operating system, hardware and relevant configuration;
+- dataset source, licence, version and preprocessing;
+- commands and random seeds;
+- measurement boundaries and repetitions;
+- raw results and analysis scripts;
+- known limitations and steps another person needs to reproduce the result.
 
+Use version control and avoid placing secrets, private data or licensed datasets in a public repository.
+
+### 5. Worked proposal structure
+A concise proposal can contain:
+1. Title and abstract.
+2. Problem statement and motivation.
+3. Research question and hypothesis.
+4. Related work and gap.
+5. Proposed method and baseline.
+6. Dataset/workload and measures.
+7. Threats to validity and limitations.
+8. Ethical, privacy, safety and licence considerations.
+9. Timeline, compute requirements and risk plan.
+10. References.
+
+### 6. Guided lab
+Choose one question related to the Year 4 compiler or formal-language work. Write a two-page proposal and create a repository containing:
+- README with objective and reproduction steps;
+- environment or dependency lock file;
+- minimal test dataset or a documented public dataset source;
+- experiment script;
+- test suite;
+- results directory with raw and processed data;
+- limitations and licence notes.
+
+Have a peer attempt to reproduce one result using only the README. Record every missing instruction they encounter.
+
+### 7. Independent practice
+Prepare a reproducibility package for the Day 18 CUDA or Day 10 parser experiment. Include at least one baseline, a justified evaluation metric, multiple runs where appropriate, raw output and a discussion of measurement uncertainty. If you lack GPU hardware, propose a valid CPU-only or simulation alternative and label it honestly.
+
+### 8. Knowledge check
+1. What distinguishes a research question from a broad topic?  
+   **Answer:** A research question is focused and answerable using a defined method and evidence.
+2. Why is a baseline necessary?  
+   **Answer:** It provides a comparison point for interpreting the effect of the proposed method.
+3. What is a threat to validity?  
+   **Answer:** A factor that may undermine the interpretation or generalisability of the results.
+4. Does citing a paper prove that it supports your statement?  
+   **Answer:** No. The source must be checked and the exact claim must match the evidence.
+5. What makes an experiment reproducible?  
+   **Answer:** Traceable code, data, environment, parameters, commands and analysis sufficient for another person to repeat it.
+
+### 9. Mastery evidence
+Submit the proposal, annotated bibliography, research question/hypothesis, method, baseline, evaluation plan, risk/ethics assessment and a repository that another student can use to reproduce at least one result.
+
+### 10. References
+- ACM, artifact review and badging: https://www.acm.org/publications/policies/artifact-review-and-badging-current — guidance for reproducible computing artifacts.
+- ACM Code of Ethics: https://www.acm.org/code-of-ethics — professional ethics reference.
+- FAIR principles: https://www.go-fair.org/fair-principles/ — data stewardship guidance; FAIR does not itself grant reuse permission.
+- Zenodo: https://zenodo.org/ — research artifact repository; check dataset/software licence and privacy constraints before upload.
+- MIT OCW research and technical course materials: https://ocw.mit.edu/ — free learning materials; check each resource's licence.
+
+## Day 20: Capstone integration and oral defense
+
+**Study time:** 2–4 study sessions plus a 15–20 minute defense  
+**Prerequisites:** Completion of the Year 4 lessons or an approved equivalent portfolio.  
+**Tools:** Git repository, compiler/parser project or formal computation project, test framework, diagrams and presentation notes.
+
+### Learning outcomes
+1. Integrate concepts from formal languages, automata, grammars, parsing, semantic analysis, types and parallel computing.
+2. Produce a working artefact with reproducible build and test instructions.
+3. Justify design decisions using formal reasoning and measured evidence.
+4. Identify limitations, failure modes, security and ethical considerations.
+5. Defend the work orally and respond to technical questions.
+
+### 1. Choose a capstone pathway
+Choose one pathway and define its scope:
+- **Compiler pathway:** build a small language with lexer, parser, AST, semantic checks and interpreter or code generator.
+- **Formal methods pathway:** define a protocol or language, model it with automata/grammar, prove selected properties and test implementation traces.
+- **Parallel computing pathway:** implement a CPU baseline and parallel kernel, prove index/data ownership, profile the workload and analyse performance.
+- **Type-safe systems pathway:** implement a typed API or data-processing system with static contracts and runtime validation at trust boundaries.
+
+The capstone must demonstrate the core concepts rather than merely assemble copied tutorial code.
+
+### 2. Required artefact
+Your repository should contain:
+- problem statement and learning objectives;
+- architecture and component diagrams;
+- source code and dependency/version information;
+- build/run instructions;
+- automated tests and expected outputs;
+- at least one worked example or trace;
+- design decisions and alternatives considered;
+- limitations, risks and future work;
+- licence and third-party attribution;
+- reproducibility instructions.
+
+### 3. Worked example: compiler capstone scope
+A realistic small compiler can support integer literals, variables, arithmetic, if/else and while loops. It can:
+1. tokenise source text with source positions;
+2. parse tokens into an AST;
+3. resolve names and reject undeclared variables;
+4. check basic types;
+5. interpret the AST or emit three-address IR;
+6. run tests for valid and invalid programs.
+
+Do not claim to implement a full production language. Document the subset and unsupported constructs.
+
+### 4. Testing and evidence
+Include unit tests for lexer, parser, semantic analysis and execution; integration tests for complete programs; negative tests for malformed input; and regression tests for previously fixed bugs. For parallel projects, include correctness checks against a serial reference and a reproducible benchmark. For formal projects, include definitions, proofs and counterexamples.
+
+### 5. Oral defense
+Prepare a 15–20 minute defense:
+- 2 minutes: problem and motivation;
+- 3 minutes: formal model or architecture;
+- 5 minutes: demonstration;
+- 4 minutes: test and evaluation evidence;
+- 3 minutes: limitations and risks;
+- remaining time: questions.
+
+Be prepared to explain one important design decision, one bug you found, one limitation, one alternative you rejected and how your results could be reproduced.
+
+### 6. Assessment rubric
+| Criterion | Weight | Evidence |
+|---|---:|---|
+| Technical correctness | 25% | Tests, proofs, behaviour and edge cases |
+| Conceptual understanding | 20% | Accurate explanation and oral defense |
+| Design and implementation | 20% | Architecture, code quality and justified trade-offs |
+| Evaluation and reproducibility | 20% | Baselines, methods, raw evidence and reproduction |
+| Ethics, documentation and communication | 15% | Attribution, risks, limitations and clear report |
+
+A project cannot receive a passing result if it is not reproducible or if its core technical claim is unsupported, even if the demonstration appears polished.
+
+### 7. Independent reflection
+After the defense, write a one-page reflection identifying:
+- the strongest evidence supporting your main claim;
+- the weakest assumption in your method;
+- what you would change with another two weeks;
+- which parts are original and which are adapted from references;
+- what you learned about the limits of your implementation.
+
+### 8. Mastery evidence
+Submit the repository, tagged release or commit, test report, technical report, architecture diagrams, reproducibility package, oral-defense recording or assessor notes, and reflection. The assessor should be able to build and test the artefact without relying on your personal machine.
+
+### 9. References
+- ACM artifact review and badging: https://www.acm.org/publications/policies/artifact-review-and-badging-current — reproducibility guidance.
+- ACM Code of Ethics: https://www.acm.org/code-of-ethics — professional practice.
+- GitHub documentation, repositories and releases: https://docs.github.com/ — free official documentation.
+- Zenodo: https://zenodo.org/ — research artifact archiving; verify privacy and licence requirements.
+- MIT OCW: https://ocw.mit.edu/ — free course materials; check resource-specific licences.
 
 ## Final assessment
 Submit source, tests, architecture/API diagrams, setup instructions, security notes, cost assumptions and an oral defense. Never deploy paid cloud resources without explicit budget approval.
