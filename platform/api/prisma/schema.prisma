@@ -1,0 +1,168 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  LEARNER
+  INSTRUCTOR
+  ADMIN
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  COMPLETED
+  WITHDRAWN
+}
+
+enum SubmissionStatus {
+  SUBMITTED
+  GRADED
+  RETURNED
+}
+
+enum CitationAssessment {
+  SUPPORTING
+  CONTRASTING
+  MENTIONING
+  METHODOLOGICAL
+  NOT_ASSESSED
+}
+
+model User {
+  id             String       @id @default(cuid())
+  name           String
+  email          String       @unique
+  passwordHash   String
+  role           UserRole     @default(LEARNER)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  enrollments    Enrollment[]
+  lessonProgress LessonProgress[]
+  submissions    Submission[] @relation("LearnerSubmissions")
+  gradedWork     Submission[] @relation("GraderSubmissions")
+  researchNotes  ResearchNote[]
+  auditEvents    AuditEvent[] @relation("ActorEvents")
+}
+
+model Course {
+  id          String       @id @default(cuid())
+  slug        String       @unique
+  year        Int
+  title       String
+  description String
+  published   Boolean      @default(false)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  lessons     Lesson[]
+  assignments Assignment[]
+  enrollments Enrollment[]
+}
+
+model Lesson {
+  id          String           @id @default(cuid())
+  courseId    String
+  course      Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title       String
+  summary     String
+  body        String           @default("")
+  position    Int
+  published   Boolean          @default(false)
+  progress    LessonProgress[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  @@unique([courseId, position])
+  @@index([courseId, published])
+}
+
+model Enrollment {
+  id        String           @id @default(cuid())
+  userId    String
+  courseId  String
+  status    EnrollmentStatus @default(ACTIVE)
+  enrolledAt DateTime        @default(now())
+  completedAt DateTime?
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course    Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  @@unique([userId, courseId])
+  @@index([userId, status])
+}
+
+model LessonProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  lessonId    String
+  completed   Boolean  @default(false)
+  completedAt DateTime?
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  @@unique([userId, lessonId])
+}
+
+model Assignment {
+  id          String       @id @default(cuid())
+  courseId    String
+  course      Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title       String
+  instructions String
+  maxPoints   Int          @default(100)
+  dueAt       DateTime?
+  published   Boolean      @default(false)
+  submissions Submission[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Submission {
+  id           String           @id @default(cuid())
+  assignmentId String
+  learnerId    String
+  content      String
+  status       SubmissionStatus @default(SUBMITTED)
+  score        Float?
+  feedback     String?
+  gradedById   String?
+  submittedAt  DateTime         @default(now())
+  gradedAt     DateTime?
+  assignment   Assignment       @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  learner      User             @relation("LearnerSubmissions", fields: [learnerId], references: [id], onDelete: Cascade)
+  grader       User?            @relation("GraderSubmissions", fields: [gradedById], references: [id])
+  @@index([learnerId, submittedAt])
+  @@index([assignmentId, status])
+}
+
+model ResearchNote {
+  id            String              @id @default(cuid())
+  userId        String
+  title         String
+  provider      String?
+  doi           String?
+  sourceUrl     String?
+  publicationYear Int?
+  assessment    CitationAssessment  @default(NOT_ASSESSED)
+  criticalNote  String              @default("")
+  citationPassage String            @default("")
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  user          User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, updatedAt])
+}
+
+model AuditEvent {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  entity    String
+  entityId  String?
+  metadata  Json?
+  ipAddress String?
+  createdAt DateTime @default(now())
+  actor     User?    @relation("ActorEvents", fields: [actorId], references: [id], onDelete: SetNull)
+  @@index([actorId, createdAt])
+  @@index([entity, entityId])
+}
