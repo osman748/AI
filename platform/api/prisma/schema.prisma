@@ -48,6 +48,7 @@ model User {
   researchNotes  ResearchNote[]
   quizAttempts   QuizAttempt[]
   auditEvents    AuditEvent[] @relation("ActorEvents")
+  fileAssets     FileAsset[]
 }
 
 model Course {
@@ -221,4 +222,17 @@ model QuizAnswer {
   attempt         QuizAttempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
   question        QuizQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
   @@unique([attemptId, questionId])
+}
+
+
+model FileAsset {
+  id          String   @id @default(cuid())
+  ownerId     String
+  objectKey   String   @unique
+  fileName    String
+  contentType String
+  sizeBytes   Int
+  createdAt   DateTime @default(now())
+  owner       User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  @@index([ownerId, createdAt])
 }
