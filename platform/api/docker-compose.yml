@@ -25,6 +25,8 @@ services:
       DATABASE_URL: postgresql://nova:${POSTGRES_PASSWORD:-nova_dev_password}@db:5432/nova?schema=public
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in your environment}
       FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:5173}
+      SEMANTIC_SCHOLAR_API_KEY: ${SEMANTIC_SCHOLAR_API_KEY:-}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
     ports:
       - "4000:4000"
 volumes:
