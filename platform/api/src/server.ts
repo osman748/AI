@@ -137,7 +137,7 @@ app.post("/api/auth/resend-verification", asyncRoute(async (req, res) => {
   const user = await prisma.user.findUnique({ where: { email: parsed.data.email.toLowerCase() } });
   if (user && !user.emailVerifiedAt) {
     const token = await createAuthToken(user.id, "EMAIL_VERIFICATION", 24 * 60 * 60 * 1000);
-    const link = `${process.env.FRONTEND_ORIGIN!.replace(/\/$/, "")}/api/auth/verify-email?token=${encodeURIComponent(token)}`;
+    const link = `${apiPublicUrl()}/api/auth/verify-email?token=${encodeURIComponent(token)}`;
     await deliverAuthEmail(user.email, "Verify your Nova account", link, "verify your email address");
   }
   return res.json({ message: "If the account exists and needs verification, a new link has been sent." });
