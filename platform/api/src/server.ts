@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { randomUUID } from "node:crypto";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -335,6 +336,38 @@ app.post("/api/instructor/submissions/:submissionId/grade", authenticate, allowR
   const submission = await prisma.submission.update({ where: { id: existing.id }, data: { score: parsed.data.score, feedback: parsed.data.feedback, status: "GRADED", gradedById: req.user!.id, gradedAt: new Date() } });
   await audit(req, "SUBMISSION_GRADED", "Submission", submission.id, { score: parsed.data.score });
   return res.json({ submission });
+}));
+
+const allowedFileTypes = ["application/pdf", "text/plain", "text/csv", "image/jpeg", "image/png", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"] as const;
+app.post("/api/files", authenticate, asyncRoute(async (req, res) => {
+  const parsed = z.object({
+    fileName: z.string().trim().min(1).max(255),
+    contentType: z.enum(allowedFileTypes),
+    sizeBytes: z.number().int().min(1).max(20 * 1024 * 1024)
+  }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Use a PDF, text, CSV, JPG, PNG, DOCX or XLSX file up to 20 MB." });
+  const safeName = parsed.data.fileName.replace(/[^a-zA-Z0-9._-]+/g, "_").slice(0, 120) || "attachment";
+  const objectKey = `uploads/${req.user!.id}/${randomUUID()}-${safeName}`;
+  const asset = await prisma.fileAsset.create({ data: { ownerId: req.user!.id, objectKey, fileName: parsed.data.fileName, contentType: parsed.data.contentType, sizeBytes: parsed.data.sizeBytes } });
+  await audit(req, "FILE_ASSET_CREATED", "FileAsset", asset.id, { contentType: asset.contentType, sizeBytes: asset.sizeBytes });
+  return res.status(201).json({ asset: { id: asset.id, fileName: asset.fileName, contentType: asset.contentType, sizeBytes: asset.sizeBytes, createdAt: asset.createdAt } });
+}));
+
+app.get("/api/files", authenticate, asyncRoute(async (req, res) => {
+  const assets = await prisma.fileAsset.findMany({
+    where: { ownerId: req.user!.id },
+    select: { id: true, fileName: true, contentType: true, sizeBytes: true, createdAt: true },
+    orderBy: { createdAt: "desc" },
+    take: 100
+  });
+  return res.json({ assets });
+}));
+
+app.get("/api/files/:fileId", authenticate, asyncRoute(async (req, res) => {
+  const asset = await prisma.fileAsset.findUnique({ where: { id: req.params.fileId } });
+  if (!asset) return res.status(404).json({ error: "File not found." });
+  if (asset.ownerId !== req.user!.id && req.user!.role !== "ADMIN") return res.status(403).json({ error: "You cannot access this file." });
+  return res.json({ asset: { id: asset.id, objectKey: asset.objectKey, fileName: asset.fileName, contentType: asset.contentType, sizeBytes: asset.sizeBytes } });
 }));
 
 app.get("/api/research-notes", authenticate, asyncRoute(async (req, res) => {
