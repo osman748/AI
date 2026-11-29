@@ -1705,43 +1705,257 @@ Before moving on, explain:
 
 **Reference check date:** 29 November 2026. Official Python references are free to read. MIT OCW materials are provided under course-specific terms; verify the license of an individual item before copying or redistributing it. The OpenStax URL is a collection landing page, not a pinpoint chapter citation.
 
-## Day 5: CPython execution and memory model
+## Day 5: CPython execution, names and memory model
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+**Study time:** 90–120 minutes  
+**Prerequisites:** Python expressions, assignment, functions, lists and dictionaries.  
+**Tools:** Python 3.11+, terminal or an interactive notebook, editor and debugger.
 
-### Lesson notes
-Describe source parsing/bytecode execution at a high level, object references, frames, call stack and heap-managed objects. Avoid treating one CPython version's internals as a language guarantee.
+### Learning outcomes
+1. Distinguish Python names from the objects to which they are bound.
+2. Explain object identity, type and value.
+3. Trace function calls using local namespaces and a conceptual call stack.
+4. Distinguish rebinding from mutation and predict aliasing behaviour.
+5. Explain CPython bytecode as an implementation detail rather than a Python language guarantee.
 
-### Guided practical
-Use id(), type() and a simple call stack trace to observe references; compare rebinding and mutation.
+### 1. Names are bindings, not boxes
+In Python, assignment binds a name to an object. It does not mean that the name is a permanently typed storage box containing a raw value. An object has an identity, a type and a value. The built-in `id()` returns an identity value that is unique and constant during that object's lifetime; in CPython it is commonly related to a memory address, but portable Python code must not rely on that representation.
 
-### Independent exercise and evidence
-Annotate a short program showing names, objects and function frames.
+Run:
+```python
+a = [1, 2]
+b = a
+print(a is b)
+print(a == b)
+```
+Both are true: the names refer to the same list, and the lists have equal values.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+Now run:
+```python
+b = [1, 2]
+print(a is b)
+print(a == b)
+```
+The values compare equal, but the objects are distinct. `is` tests identity; `==` tests equality as defined by the objects' comparison behaviour.
 
-## Day 6: Conditionals and branch invariants
+### 2. Rebinding versus mutation
+```python
+items = [10, 20]
+alias = items
+alias.append(30)
+print(items)          # [10, 20, 30]
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+alias = ["new list"]
+print(items)          # [10, 20, 30]
+```
+The append mutates the shared list, so both names observe the changed object. The later assignment rebinds only `alias`; it does not replace the object bound to `items`.
 
-### Lesson notes
-Use if/elif/else, comparison and Boolean operators; design mutually exclusive branches and boundary conditions.
+This distinction explains many surprising bugs with mutable default arguments, shared dictionaries and lists passed into functions.
 
-### Guided practical
-Implement grade classification and a leap-year predicate with explicit boundaries.
+### 3. Worked example: function parameters
+```python
+def add_item(values, item):
+    values.append(item)
 
-### Independent exercise and evidence
-Create test cases for boundaries, invalid inputs and ordinary values.
+def replace_list(values):
+    values = ["replacement"]
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+data = ["a"]
+add_item(data, "b")
+replace_list(data)
+print(data)
+```
+Output is `['a', 'b']`. The first function mutates the object referenced by its local parameter. The second rebinds its local name and does not change the caller's binding. Python's argument passing is often described as object sharing or call-by-object-reference; it is not call-by-reference in the sense of allowing assignment to the parameter name to rebind the caller's variable.
+
+### 4. Function frames and namespaces
+When a function is called, Python creates a new local namespace for that invocation. The function's parameters and local names live in that namespace. Nested calls create nested execution contexts. When a function returns, its local namespace may become unreachable unless objects are still referenced elsewhere.
+
+Use:
+```python
+def outer(value):
+    label = "outer"
+    def inner(extra):
+        return value + extra
+    return inner(5)
+
+print(outer(7))
+```
+Trace the call: `outer(7)` binds `value`; `inner(5)` reads the enclosing `value` through lexical scope and returns 12. Explain the closure relationship rather than assuming all local names are copied into a single global namespace.
+
+### 5. CPython bytecode: observe, do not overgeneralise
+CPython compiles source into bytecode for its virtual machine. You can inspect it with:
+```python
+import dis
+
+def area(length, width):
+    return length * width
+
+dis.dis(area)
+```
+Instruction names and bytecode format change between Python releases. The Python language specifies program behaviour, not the exact CPython bytecode sequence. Record `python --version` with your observations. Do not build application logic that depends on opcode names or memory addresses.
+
+### 6. Guided lab
+1. Create two names referring to the same list. Mutate through one and inspect through the other.
+2. Create a second list with equal values. Compare `is` and `==`.
+3. Write a function that mutates a dictionary and another that rebinds its parameter. Predict output before execution.
+4. Add nested functions and use `locals()` and `globals()` to inspect namespaces; explain why introspection output is a snapshot, not a substitute for understanding scope.
+5. Use `dis.dis` on two short functions. Compare their bytecode on your Python version and record the version.
+6. Use a debugger or print tracing to follow function entry, local variables and return values.
+
+### 7. Independent practice
+Write a function that receives a list of records and returns a filtered result without unexpectedly mutating the caller's list. Add a second version that deliberately mutates in place. Document the contract for each. Test:
+- empty input;
+- one record;
+- duplicate values;
+- nested mutable values;
+- caller retaining an alias to the original object.
+
+### 8. Knowledge check
+1. What does assignment do in Python?  
+   **Answer:** It binds a name to an object; it does not necessarily copy the object.
+2. What is the difference between `is` and `==`?  
+   **Answer:** `is` tests identity; `==` tests equality.
+3. Why does mutating a list parameter affect the caller's list?  
+   **Answer:** The caller and parameter can refer to the same mutable object.
+4. Why does rebinding a parameter not rebind the caller's variable?  
+   **Answer:** The assignment changes the local name binding in the function's namespace.
+5. Is CPython bytecode a stable Python language contract?  
+   **Answer:** No. It is an implementation detail that can change between CPython versions.
+
+### 9. Mastery evidence
+Submit the source and outputs, a name/object graph before and after each operation, a call trace for the nested function, CPython version and disassembly excerpt, and a written comparison of mutation and rebinding.
+
+### 10. References
+- Python tutorial, *Names and Objects*: https://docs.python.org/3/tutorial/classes.html — free official documentation; see the sections on namespaces and objects.
+- Python data model: https://docs.python.org/3/reference/datamodel.html — free official language reference.
+- `dis` module documentation: https://docs.python.org/3/library/dis.html — free official CPython bytecode inspection reference.
+- Python execution model: https://docs.python.org/3/reference/executionmodel.html — free official language reference.
+
+## Day 6: Conditionals, Boolean reasoning and branch invariants
+
+**Study time:** 90–120 minutes  
+**Prerequisites:** Boolean values, comparisons, logical operators, input/output and functions.  
+**Tools:** Python 3.11+, editor, terminal and pytest.
+
+### Learning outcomes
+1. Evaluate compound Boolean expressions using precedence and truth tables.
+2. Design mutually exclusive and exhaustive conditional branches.
+3. Identify boundary conditions and invalid inputs.
+4. Express a branch invariant and test it with representative cases.
+5. Use guard clauses to make validation and control flow easier to reason about.
+
+### 1. Conditions are Boolean expressions
+An `if` statement evaluates a condition and selects a suite. Python's Boolean operators are `and`, `or` and `not`. Their precedence is not the same as arithmetic operators; use parentheses when grouping matters. Python also has truth-value testing for non-Boolean objects, but explicit comparisons often make business rules easier to read.
+
+Example:
+```python
+age = 19
+has_id = True
+eligible = age >= 18 and has_id
+print(eligible)
+```
+The result is true only when both conditions are true.
+
+### 2. Worked example: leap-year predicate
+The Gregorian leap-year rule is:
+- divisible by 400; or
+- divisible by 4 and not divisible by 100.
+
+```python
+def is_leap_year(year):
+    if not isinstance(year, int) or isinstance(year, bool):
+        raise TypeError("year must be an integer")
+    if year < 1:
+        raise ValueError("year must be positive")
+    return year % 400 == 0 or (year % 4 == 0 and year % 100 != 0)
+```
+
+Trace the expression for 2000, 1900, 2024 and 2023:
+- 2000 is divisible by 400, so true.
+- 1900 is divisible by 100 but not 400, so false.
+- 2024 is divisible by 4 and not 100, so true.
+- 2023 is not divisible by 4, so false.
+
+The explicit parentheses make the intended grouping clear. In Python, `bool` is a subclass of `int`, which is why the type check explicitly rejects booleans if the domain requires a genuine year number.
+
+### 3. Worked example: grade classification
+Suppose a course defines marks from 0 through 100:
+- A: 80–100
+- B: 70–79
+- C: 60–69
+- D: 50–59
+- F: 0–49
+
+```python
+def grade(mark):
+    if not isinstance(mark, (int, float)) or isinstance(mark, bool):
+        raise TypeError("mark must be numeric")
+    if not 0 <= mark <= 100:
+        raise ValueError("mark must be between 0 and 100")
+    if mark >= 80:
+        return "A"
+    elif mark >= 70:
+        return "B"
+    elif mark >= 60:
+        return "C"
+    elif mark >= 50:
+        return "D"
+    else:
+        return "F"
+```
+
+The order matters: after the range check, a mark of 85 enters the first branch and never reaches the later branches. The ranges are exhaustive and non-overlapping under the descending threshold design. If the institution uses a different grading policy, encode that published policy rather than assuming these thresholds are universal.
+
+### 4. Branch invariants
+An invariant is a property that should hold at a particular point in the program. Before classifying a mark, the range check establishes the invariant 0 ≤ mark ≤ 100. The subsequent branches can rely on that precondition. Guard clauses make invalid states fail early and keep the main decision tree focused.
+
+For each conditional, ask:
+- Are all valid inputs covered?
+- Can two branches match the same input?
+- What happens at each boundary?
+- What happens for invalid types and values?
+- Is the rule stated in a way that can be tested?
+
+### 5. Guided truth-table exercise
+Construct truth tables for:
+- `A and B`;
+- `A or B`;
+- `not A`;
+- `A and not B`;
+- `(A or B) and C`.
+
+Use all combinations of true and false. Then compare the table to Python output for all combinations. This reveals precedence errors and tests the implementation against a complete finite input space.
+
+### 6. Guided lab
+1. Implement `is_leap_year` and test the four worked years.
+2. Implement `grade` and test 0, 49, 50, 59, 60, 69, 70, 79, 80 and 100.
+3. Test −1 and 101; verify that they raise the expected exception.
+4. Test strings, `None` and booleans; verify that type validation is deliberate.
+5. Refactor one deeply nested conditional into guard clauses and compare readability without changing behaviour.
+
+### 7. Independent practice
+Design an admission eligibility function using three published conditions of your choice. Write a decision table before writing code. Include boundary and invalid-input cases. Implement the function, then use pytest parameterisation to cover every row in your table. Explain any assumption that is not explicitly part of the policy.
+
+### 8. Knowledge check
+1. Why are parentheses useful in compound conditions?  
+   **Answer:** They make grouping explicit and prevent precedence misunderstandings.
+2. What does it mean for branches to be exhaustive?  
+   **Answer:** Every valid input in the stated domain is handled by one branch.
+3. Why validate the range before grade thresholds?  
+   **Answer:** It establishes the valid input domain so later branches can rely on it.
+4. Why reject `True` when the function expects an integer year?  
+   **Answer:** In Python, bool is a subclass of int; domain validation may need to distinguish logical values from numeric years.
+5. What is a branch invariant?  
+   **Answer:** A property established or assumed at a decision point that helps reason about the correctness of subsequent code.
+
+### 9. Mastery evidence
+Submit both functions, truth tables, a decision table, pytest tests for all boundaries and invalid inputs, and a short explanation of branch exhaustiveness and invariants.
+
+### 10. References
+- Python tutorial, *More Control Flow Tools*: https://docs.python.org/3/tutorial/controlflow.html — free official documentation.
+- Python expression reference, Boolean operations: https://docs.python.org/3/reference/expressions.html#boolean-operations — free official language reference.
+- pytest documentation, parametrization: https://docs.pytest.org/en/stable/how-to/parametrize.html — free official project documentation.
+- Python built-in exceptions: https://docs.python.org/3/library/exceptions.html — free official documentation.
 
 ## Day 7: Loops and loop invariants
 
