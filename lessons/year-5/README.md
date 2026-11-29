@@ -994,6 +994,9 @@ For asynchronous updates, announce important status messages with suitable live 
 ### 4. Contrast and responsive design
 Check text contrast against WCAG requirements for the relevant text size and use case. Do not convey success, error or selection by colour alone; combine colour with text, icon or shape. Responsive layouts should reflow at narrow widths without horizontal scrolling for ordinary content, except where two-dimensional layout is essential.
 
+### 4. Worked example: accessible course enrolment form
+A learner form has a text field for course search, a course selection control and an Enrol button. Use a visible label associated with the search input, a fieldset/legend for related choices, and a native button. When submission fails, show a textual error next to the relevant field and announce the update through an appropriate live region. Keep keyboard focus on a predictable control; do not rely only on a red border to communicate failure. On a narrow screen, let controls wrap to a single column without hiding labels or requiring horizontal scrolling.
+
 ### 5. Guided audit
 1. Choose a course page or form.
 2. Navigate the entire page using only Tab, Shift+Tab, Enter, Space and arrow keys where appropriate.
@@ -1493,7 +1496,7 @@ Present the architecture, demonstrate one learner workflow, show the CI pipeline
 - How are secrets and private student records protected?
 - How can another engineer reproduce and roll back the deployment?
 
-### 8. Independent extension
+### 8. Independent practice and extension
 Add one production-quality improvement that was not required in the guided build, such as optimistic concurrency for course updates, a transactional outbox, an accessibility improvement or a measurable observability dashboard. State the problem, acceptance criteria and test evidence. Do not add a new cloud dependency merely for novelty.
 
 ### 9. Knowledge check
