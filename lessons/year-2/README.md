@@ -7,35 +7,118 @@ Explain JVM execution and object behavior; analyze tree complexity; implement ba
 
 ## Day 1: JVM execution model
 
-**Lesson focus**  
-Trace source code through compilation, class loading, bytecode verification and execution. Distinguish JDK, JRE and JVM; inspect bytecode with javap.
+**Study time:** 90–120 minutes  
+**Prerequisites:** Basic Java syntax, variables, methods and the command line.  
+**Tools:** JDK 17 or later, terminal, text editor, and `javap` (included with the JDK). No paid service is required.
 
-**Practical session**  
-Compile a small Java program and inspect its bytecode. Explain why bytecode is not the same as machine code.
+### Learning outcomes
+By the end of this lesson, you should be able to:
+1. Distinguish the JDK, JVM and Java class-file format.
+2. Trace source code through compilation, class loading, verification, linking and execution.
+3. Explain what bytecode instructions represent and why bytecode is not native machine code.
+4. Use `javac` and `javap -c -v` to inspect a compiled class.
+5. Explain, at a high level, how interpretation and just-in-time compilation can both contribute to execution.
 
-**Exercise / evidence**  
-Deliverable: annotated execution trace.
+### 1. The problem the JVM solves
+A compiled native program is commonly built for a particular instruction-set architecture and operating-system ABI. A Java compiler instead translates Java source into a platform-neutral class-file format. A compatible Java Virtual Machine implementation on the target platform loads and executes that bytecode. This is a major portability mechanism, but it does not mean every Java program behaves identically on every machine: native libraries, file paths, encodings, available resources and JVM versions can still matter.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+Keep three terms separate:
+- **JDK (Java Development Kit):** development tools and a runtime environment, including tools such as `javac` and `javap`.
+- **JVM (Java Virtual Machine):** the abstract machine and runtime implementation that loads and executes class files.
+- **JRE (Java Runtime Environment):** the runtime components needed to run Java applications. Modern distributions package and name runtime components differently; do not assume every vendor provides a separately downloadable JRE.
 
-## Day 2: Stack frames and method calls
+### 2. The execution pipeline
+A useful mental model is:
 
-**Lesson focus**  
-Model local variables, operand stack, frame creation/return and recursion. Explain stack overflow without claiming every JVM uses identical physical layouts.
+1. **Source:** a developer writes `.java` files.
+2. **Compilation:** `javac` checks Java language rules and emits `.class` files.
+3. **Loading:** a class loader locates class definitions and creates runtime representations.
+4. **Verification and linking:** the JVM checks class-file structure and bytecode safety constraints, resolves symbolic references as required, and prepares class state.
+5. **Initialization:** static initialization runs when the class is actively initialized.
+6. **Execution:** the JVM executes bytecode. Implementations may interpret instructions, compile hot code to native machine code, or use other optimizations.
 
-**Practical session**  
-Trace nested calls and recursion; estimate frame growth conceptually.
+These are conceptual stages, not a promise that every implementation performs every internal operation in one simple linear pass. Class loading and resolution can be lazy, and JIT compilation is an implementation strategy rather than a Java language guarantee.
 
-**Exercise / evidence**  
-Exercise: draw frame snapshots for a recursive factorial.
+### 3. Worked example: compile, run, inspect
+Create `ExecutionTrace.java`:
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+```java
+public class ExecutionTrace {
+    static int twice(int value) {
+        return value * 2;
+    }
+
+    public static void main(String[] args) {
+        int input = 21;
+        int result = twice(input);
+        System.out.println("Result: " + result);
+    }
+}
+```
+
+Compile and run:
+
+```sh
+javac ExecutionTrace.java
+java ExecutionTrace
+```
+
+Expected output:
+
+```text
+Result: 42
+```
+
+Inspect the bytecode:
+
+```sh
+javap -c -v ExecutionTrace
+```
+
+Find the `main` method and the call to `twice`. You should see instructions that load constants or local variables, invoke a method, store a result and call `println`. The exact offsets, constant-pool indexes and instruction sequence can differ between compiler versions. Explain the operation each instruction performs rather than memorising numeric offsets.
+
+### 4. Understand the method call
+When `main` calls `twice(21)`, the JVM's abstract execution model creates a frame for the invoked method. Its local-variable area receives the argument value; the method computes the product and returns an integer. The caller then continues with the returned value. The frame model helps reason about method calls, but do not equate it too literally with a guaranteed physical memory layout in a particular JVM.
+
+### 5. Guided investigation
+Work through these prompts in order:
+1. Run `java -version` and `javac -version`. Record vendor and version.
+2. Compile the example. List the files created and explain why the `.class` file is not a native executable for one CPU.
+3. Run `javap -c ExecutionTrace`. Locate the invocation of `twice`.
+4. Change the input to 30. Predict the output before running the program.
+5. Add a second method that returns the square of its input. Inspect the new method's bytecode.
+6. Compile with `javac -g` and compare debug information with a build made without `-g`. Explain what debug metadata is for.
+
+**Hint:** Start by identifying the method boundaries in the disassembly. Then trace values from the caller's local variables into the callee and back through the return instruction.
+
+### 6. Independent practice
+Create a class with:
+- a method that converts Celsius to Fahrenheit;
+- a method that computes a rectangle's area;
+- a `main` method that calls both methods with at least two test inputs.
+
+Submit the source, exact compile/run commands, expected and actual output, and a short annotated `javap -c` excerpt. Include one test that would fail if you accidentally used addition instead of multiplication for area.
+
+### 7. Knowledge check
+1. Which tool normally translates Java source into class files?  
+   **Answer:** `javac`. The JVM executes the resulting class-file bytecode.
+2. Is bytecode the same as native CPU machine code?  
+   **Answer:** No. Bytecode is defined by the JVM class-file instruction set; a JVM implementation interprets it or compiles it for the host as appropriate.
+3. Does the Java language specification require a particular JIT compiler?  
+   **Answer:** No. JIT compilation is a common JVM implementation technique, not a required Java-language feature.
+4. Why can a Java program still have platform-dependent behaviour?  
+   **Answer:** It may depend on native libraries, OS interfaces, file systems, encodings, hardware resources or implementation details beyond the portable language and class-file contract.
+
+**Common misconception:** “Write once, run anywhere” means no environment differences exist. The accurate claim is narrower: compatible JVMs provide a common execution contract for class files, while external dependencies and platform assumptions still need testing.
+
+### 8. Mastery evidence
+A satisfactory submission contains a reproducible build, correct output for at least three inputs, a bytecode trace that identifies the method invocation and return, and a paragraph distinguishing the JDK, JVM and class-file format. A successful run alone is not enough; the explanation and trace are part of the evidence.
+
+### 9. References
+- Oracle, *The Java Virtual Machine Specification*, Java SE 17, Chapter 2 (The Structure of the JVM) and Chapter 5 (Loading, Linking, and Initializing): https://docs.oracle.com/javase/specs/jvms/se17/html/ — free to read; specification text, not a step-by-step tutorial.
+- Oracle, *The Java Language Specification*, Java SE 17, Chapter 12 (Execution): https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html — free to read.
+- OpenJDK, `javap` tool documentation: https://docs.oracle.com/en/java/javase/17/docs/specs/man/javap.html — free to read; command reference.
+- Dev.java learning material: https://dev.java/learn/ — free learning material; use the relevant language and runtime sections.
 
 ## Day 3: Heap objects and references
 
