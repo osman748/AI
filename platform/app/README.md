@@ -4,8 +4,10 @@ Nova is an independent, multi-disciplinary learning and research platform. Compu
 
 ## Run locally
 - Install Node.js 20 or newer.
+- Copy `.env.example` to `.env` and set `VITE_NOVA_API_URL` to the API origin (default local API: `http://localhost:4000`).
 - Run `npm install`.
 - Run `npm run dev`.
+- Start and seed the API separately; follow `../api/README.md`.
 
 ## Current prototype capabilities
 - Seven-year Computer Science course catalogue seeded from Nova's supplied curriculum summaries.
