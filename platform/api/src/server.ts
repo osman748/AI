@@ -102,6 +102,11 @@ app.get("/api/courses/:courseId", asyncRoute(async (req, res) => {
   return res.json({ course });
 }));
 
+app.get("/api/instructor/courses", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (_req, res) => {
+  const courses = await prisma.course.findMany({ orderBy: { year: "asc" }, include: { _count: { select: { lessons: true, enrollments: true, assignments: true, quizzes: true } } } });
+  return res.json({ courses });
+}));
+
 app.post("/api/instructor/courses", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
   const parsed = z.object({ slug: z.string().trim().min(3).max(100).regex(/^[a-z0-9-]+$/), year: z.number().int().min(1).max(7), title: z.string().trim().min(3).max(180), description: z.string().trim().min(10).max(3000), published: z.boolean().default(false) }).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Invalid course details.", details: parsed.error.flatten() });
