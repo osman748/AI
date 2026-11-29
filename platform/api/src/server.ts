@@ -55,7 +55,7 @@ app.get("/api/research/search", researchLimiter, asyncRoute(async (req, res) => 
   }));
   const settled = await Promise.allSettled(jobs);
   const successful = settled.filter((x): x is PromiseFulfilledResult<{ provider: string; items: unknown[] }> => x.status === "fulfilled");
-  const failed = settled.filter(x => x.status === "rejected");
+  const failed = settled.filter((x): x is PromiseRejectedResult => x.status === "rejected");
   const items = successful.flatMap(x => x.value.items);
   if (!items.length) return res.status(502).json({ error: "Scholarly providers are temporarily unavailable.", providers: failed.map(x => String(x.reason)) });
   return res.json({ items, providers: successful.map(x => x.value.provider), warnings: failed.map(x => String(x.reason)) });
@@ -171,7 +171,7 @@ app.delete("/api/courses/:courseId/lessons/:position/complete", authenticate, as
 }));
 
 app.get("/api/me/courses", authenticate, asyncRoute(async (req, res) => {
-  const enrollments = await prisma.enrollment.findMany({ where: { userId: req.user!.id }, include: { course: { include: { lessons: { where: { published: true }, select: { id: true } } } } }, orderBy: { enrolledAt: "desc" } });
+  const enrollments = await prisma.enrollment.findMany({ where: { userId: req.user!.id, status: { not: "WITHDRAWN" } }, include: { course: { include: { lessons: { where: { published: true }, select: { id: true } } } } }, orderBy: { enrolledAt: "desc" } });
   return res.json({ enrollments });
 }));
 
