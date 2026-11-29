@@ -137,7 +137,9 @@ app.post("/api/instructor/courses/:courseId/lessons", authenticate, allowRoles("
 app.post("/api/instructor/courses/:courseId/assignments", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
   const parsed = z.object({ title: z.string().trim().min(3).max(180), instructions: z.string().trim().min(10).max(20000), maxPoints: z.number().int().min(1).max(10000).default(100), dueAt: z.string().datetime().optional(), published: z.boolean().default(false) }).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Invalid assignment details.", details: parsed.error.flatten() });
-  const assignment = await prisma.assignment.create({ data: { ...parsed.data, dueAt: parsed.data.dueAt ? new Date(parsed.data.dueAt) : null, courseId: req.params.courseId } });
+  const course = await prisma.course.findUnique({ where: { id: req.params.courseId }, select: { id: true } });
+  if (!course) return res.status(404).json({ error: "Course not found." });
+  const assignment = await prisma.assignment.create({ data: { ...parsed.data, dueAt: parsed.data.dueAt ? new Date(parsed.data.dueAt) : null, courseId: course.id } });
   await audit(req, "ASSIGNMENT_CREATED", "Assignment", assignment.id);
   return res.status(201).json({ assignment });
 }));
@@ -153,6 +155,31 @@ app.post("/api/courses/:courseId/enroll", authenticate, asyncRoute(async (req, r
 app.get("/api/me/progress", authenticate, asyncRoute(async (req, res) => {
   const progress = await prisma.lessonProgress.findMany({ where: { userId: req.user!.id }, include: { lesson: { include: { course: { select: { slug: true, year: true } } } } }, orderBy: { updatedAt: "desc" } });
   return res.json({ progress });
+}));
+
+app.get("/api/me/dashboard", authenticate, asyncRoute(async (req, res) => {
+  const userId = req.user!.id;
+  const [enrollments, progress, submissions, quizAttempts] = await Promise.all([
+    prisma.enrollment.findMany({
+      where: { userId, status: { not: "WITHDRAWN" } },
+      include: { course: { include: { lessons: { where: { published: true }, select: { id: true, title: true, position: true } }, _count: { select: { assignments: { where: { published: true } }, quizzes: { where: { published: true } } } } } },
+      orderBy: { enrolledAt: "desc" }
+    }),
+    prisma.lessonProgress.findMany({ where: { userId, completed: true }, include: { lesson: { select: { id: true, title: true, courseId: true, course: { select: { title: true, year: true } } } } }, orderBy: { updatedAt: "desc" } }),
+    prisma.submission.findMany({ where: { learnerId: userId }, include: { assignment: { select: { title: true, maxPoints: true, course: { select: { title: true, year: true } } } } }, orderBy: { submittedAt: "desc" }, take: 20 }),
+    prisma.quizAttempt.findMany({ where: { userId }, include: { quiz: { select: { title: true, course: { select: { title: true, year: true } } } } }, orderBy: { submittedAt: "desc" }, take: 20 })
+  ]);
+  const completedLessonIds = new Set(progress.map(p => p.lessonId));
+  const courseProgress = enrollments.map(e => ({
+    courseId: e.course.id,
+    title: e.course.title,
+    year: e.course.year,
+    slug: e.course.slug,
+    totalLessons: e.course.lessons.length,
+    completedLessons: e.course.lessons.filter(l => completedLessonIds.has(l.id)).length,
+    assessments: e.course._count.assignments + e.course._count.quizzes
+  }));
+  return res.json({ courseProgress, progress, submissions, quizAttempts });
 }));
 
 app.post("/api/courses/:courseId/lessons/:position/complete", authenticate, asyncRoute(async (req, res) => {
@@ -209,8 +236,10 @@ app.post("/api/instructor/courses/:courseId/quizzes", authenticate, allowRoles("
   const questionSchema = z.object({ prompt: z.string().trim().min(5).max(2000), options: z.array(z.string().trim().min(1).max(500)).min(2).max(8), correctAnswer: z.string().min(1).max(500), explanation: z.string().max(2000).default(""), points: z.number().int().min(1).max(100).default(1) });
   const parsed = z.object({ title: z.string().trim().min(3).max(180), description: z.string().max(2000).default(""), published: z.boolean().default(false), maxAttempts: z.number().int().min(1).max(100).nullable().optional(), questions: z.array(questionSchema).min(1).max(50) }).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Invalid quiz details.", details: parsed.error.flatten() });
+  const course = await prisma.course.findUnique({ where: { id: req.params.courseId }, select: { id: true } });
+  if (!course) return res.status(404).json({ error: "Course not found." });
   for (const q of parsed.data.questions) if (!q.options.includes(q.correctAnswer)) return res.status(400).json({ error: "Each correct answer must exactly match one of its options." });
-  const quiz = await prisma.quiz.create({ data: { course: { connect: { id: req.params.courseId } }, title: parsed.data.title, description: parsed.data.description, published: parsed.data.published, maxAttempts: parsed.data.maxAttempts, questions: { create: parsed.data.questions.map((q, i) => ({ ...q, position: i + 1 })) } }, include: { questions: { select: { id: true, prompt: true, options: true, explanation: true, points: true, position: true } } } });
+  const quiz = await prisma.quiz.create({ data: { course: { connect: { id: course.id } }, title: parsed.data.title, description: parsed.data.description, published: parsed.data.published, maxAttempts: parsed.data.maxAttempts, questions: { create: parsed.data.questions.map((q, i) => ({ ...q, position: i + 1 })) } }, include: { questions: { select: { id: true, prompt: true, options: true, explanation: true, points: true, position: true } } } });
   await audit(req, "QUIZ_CREATED", "Quiz", quiz.id);
   return res.status(201).json({ quiz });
 }));
@@ -248,7 +277,14 @@ app.post("/api/quizzes/:quizId/attempts", authenticate, asyncRoute(async (req, r
 }));
 
 app.get("/api/me/quiz-attempts", authenticate, asyncRoute(async (req, res) => {
-  const attempts = await prisma.quizAttempt.findMany({ where: { userId: req.user!.id }, include: { quiz: { select: { title: true } } }, orderBy: { submittedAt: "desc" } });
+  const attempts = await prisma.quizAttempt.findMany({
+    where: { userId: req.user!.id },
+    include: {
+      quiz: { select: { title: true, course: { select: { id: true, title: true, slug: true, year: true } } } },
+      answers: { include: { question: { select: { prompt: true, explanation: true, points: true, position: true } } } }
+    },
+    orderBy: { submittedAt: "desc" }
+  });
   return res.json({ attempts });
 }));
 
@@ -270,7 +306,11 @@ app.post("/api/assignments/:assignmentId/submissions", authenticate, asyncRoute(
 }));
 
 app.get("/api/me/submissions", authenticate, asyncRoute(async (req, res) => {
-  const submissions = await prisma.submission.findMany({ where: { learnerId: req.user!.id }, include: { assignment: { select: { title: true, maxPoints: true } } }, orderBy: { submittedAt: "desc" } });
+  const submissions = await prisma.submission.findMany({
+    where: { learnerId: req.user!.id },
+    include: { assignment: { select: { title: true, maxPoints: true, course: { select: { title: true, year: true } } } } },
+    orderBy: { submittedAt: "desc" }
+  });
   return res.json({ submissions });
 }));
 
