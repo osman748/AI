@@ -690,19 +690,159 @@ Submit the PDA definition, transition diagram, complete stack traces for accepte
 
 ## Day 9: Compiler pipeline and lexical analysis
 
-**Lesson:** Source text, tokens, lexemes, regular expressions and lexical errors.
+**Study time:** 110–140 minutes  
+**Prerequisites:** Regular expressions, finite automata, context-free grammars and basic programming.  
+**Tools:** Python 3.11+ or Java 17+, editor, terminal and unit-test framework.
 
-**Practical and evidence:** Build a tokenizer for a small expression language.
+### Learning outcomes
+1. Explain the major compiler stages and the role of a lexer.
+2. Distinguish a token type, lexeme, literal value and source location.
+3. Tokenise identifiers, numbers, operators, punctuation and keywords.
+4. Apply longest-match and rule-priority policies deliberately.
+5. Detect and report lexical errors with useful source positions.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 1. Compiler pipeline
+A typical compiler pipeline includes lexical analysis (source characters to tokens), parsing (tokens to syntactic structure), semantic analysis (names, types and language rules), intermediate representation construction, optimisation, and code generation/linking. Real compilers may combine or reorder phases, but the conceptual separation makes errors easier to locate. A lexer does not normally decide whether an expression is type-correct; it identifies tokens such as identifiers, numbers and operators.
 
-## Day 10: Parsing and syntax trees
+### 2. Token, lexeme and literal value
+For source text such as count = 42, a lexer might emit:
+- IDENTIFIER with lexeme count;
+- EQUAL with lexeme =;
+- NUMBER with lexeme 42 and numeric literal value 42.
 
-**Lesson:** Recursive descent, FIRST/FOLLOW intuition and AST construction.
+The token type is the syntactic category. The lexeme is the exact source substring. The literal value is the interpreted value when the token represents a literal. Source location (line and column or byte offset) supports diagnostics.
 
-**Practical and evidence:** Implement parser for arithmetic expressions.
+### 3. Longest match and rule priority
+Suppose the language has operators = and ==. At input ==, a lexer should normally choose the longest valid operator token, not emit two equals tokens. This is the maximal-munch or longest-match principle. If keywords are also identifier-shaped, first scan the identifier lexeme and then check whether it is a reserved word, or define an explicit priority rule.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+Ambiguous token specifications need an explicit policy. A lexer that silently chooses whichever regular expression happens to be checked first can produce confusing results.
+
+### 4. Worked example: token specification
+For a small arithmetic language:
+- NUMBER: one or more decimal digits, optionally followed by a decimal point and one or more digits;
+- IDENTIFIER: letter or underscore followed by letters, digits or underscores;
+- PLUS, MINUS, STAR, SLASH;
+- LEFT_PAREN, RIGHT_PAREN;
+- WHITESPACE: spaces, tabs and line breaks, normally skipped while updating source position.
+
+Specify whether decimal forms such as .5, 5. or exponent notation are allowed. A language definition must decide rather than letting the implementation accidentally define the grammar.
+
+### 5. Guided tokenizer
+Implement a scanner that walks the source from left to right:
+1. Skip whitespace while updating line and column.
+2. Recognise the longest operator.
+3. Scan a number according to the numeric-literal grammar.
+4. Scan an identifier, then classify reserved keywords.
+5. Emit punctuation tokens.
+6. If no rule matches, report a lexical error with the unexpected character and source position.
+
+Do not silently discard unknown characters. Keep the original lexeme so later diagnostics can point to the source.
+
+### 6. Guided lab
+Tokenise these sample programs: total = 12 + 3 * value; if (count >= 10) count = count - 1; and 2.5 + 0.75. Add comments only if you have specified comment syntax. Test multi-character operators before their prefixes, keyword/identifier boundaries (if versus iffy), whitespace, newlines, malformed numbers and unknown symbols.
+
+### 7. Independent practice
+Extend the lexer with strings and escape sequences. Specify whether strings may span lines and how invalid escapes are handled. Add source spans and tests for unterminated strings, escaped quotes, empty strings and Unicode characters. Document whether columns count Unicode code points, UTF-16 code units or bytes.
+
+### 8. Knowledge check
+1. What is a lexeme?  
+   **Answer:** The exact source substring matched for a token.
+2. Why is longest-match useful?  
+   **Answer:** It ensures a multi-character operator such as == is recognised as one token rather than two shorter tokens.
+3. Should a lexer silently ignore an unknown character?  
+   **Answer:** No. It should report a lexical error with source location.
+4. Does lexical analysis usually perform type checking?  
+   **Answer:** No. Type and semantic rules are handled in later compiler phases.
+5. Why retain source positions in tokens?  
+   **Answer:** They allow parser and semantic diagnostics to identify the relevant source location.
+
+### 9. Mastery evidence
+Submit token definitions, lexer implementation, token streams for the sample programs, source-position tests, malformed-input diagnostics and a short explanation of longest-match and rule priority.
+
+### 10. References
+- Crafting Interpreters, scanning: https://craftinginterpreters.com/scanning.html — free online book; check licence before redistribution.
+- LLVM Kaleidoscope tutorial, lexer: https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/LangImpl01.html — free official documentation.
+- ANTLR documentation: https://www.antlr.org/ — free tool and documentation; inspect current licence.
+- Aho, Lam, Sethi and Ullman, Compilers: Principles, Techniques, and Tools — standard textbook; typically paid.
+
+## Day 10: Parsing, recursive descent and abstract syntax trees
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Day 9 tokens, CFGs, precedence and associativity.  
+**Tools:** Python 3.11+ or Java 17+, editor, terminal and unit-test framework.
+
+### Learning outcomes
+1. Explain parsing as recognition of token sequences according to a grammar.
+2. Implement recursive-descent functions for a layered expression grammar.
+3. Construct an abstract syntax tree (AST).
+4. Use lookahead and grammar structure to handle precedence and associativity.
+5. Detect syntax errors and report their token positions.
+
+### 1. Parser responsibilities
+A parser consumes tokens and checks whether their sequence conforms to the language grammar. It may build a concrete parse tree or a more compact AST. The lexer recognises tokens; the parser recognises their grammatical arrangement. Semantic analysis later checks issues such as whether a variable is declared or whether types are compatible.
+
+### 2. Grammar for expressions
+Use the precedence grammar:
+- expression → term (("+" | "-") term)*
+- term → unary (("*" | "/") unary)*
+- unary → ("-" | "+") unary | primary
+- primary → NUMBER | IDENTIFIER | "(" expression ")"
+
+This grammar gives multiplication and division higher precedence than addition and subtraction. The repeated operator groups are folded from left to right to encode left associativity.
+
+### 3. Worked parse: 2 + 3 * 4
+The parser starts at expression:
+1. Parse the first term as number 2.
+2. See +, so parse another term.
+3. That term parses 3 as unary/primary, then consumes * and parses 4.
+4. Construct Multiply(3,4).
+5. Construct Add(2,Multiply(3,4)).
+
+The AST shape encodes 2 + (3 * 4). Evaluation produces 14. For (2+3)*4, the parentheses force the inner Add node to be built first, and the root is Multiply(Add(2,3),4), producing 20.
+
+### 4. Recursive-descent design
+Each grammar rule becomes a function: parseExpression calls parseTerm; parseTerm calls parseUnary; parseUnary handles prefix operators or delegates to parsePrimary; parsePrimary handles literals, identifiers and parenthesised expressions. Use helper functions such as match, consume and peek. A consume operation should fail with a structured syntax error if the expected token is absent. Avoid advancing past end-of-input without a deliberate EOF token or sentinel.
+
+### 5. AST representation
+Use explicit node types such as Number(value), Variable(name), Unary(operator, operand) and Binary(operator, left, right). Do not store source text alone and later try to re-parse it. An AST should preserve the semantic structure needed by interpretation or code generation. Source spans can be attached to nodes to improve diagnostics.
+
+### 6. Guided lab
+1. Reuse the Day 9 lexer.
+2. Implement the expression grammar with recursive-descent functions.
+3. Construct AST nodes rather than calculating values during parsing.
+4. Add a separate evaluator that recursively visits the AST.
+5. Test 2+3*4, (2+3)*4, 10-3-2, -4*5 and nested parentheses.
+6. Test malformed input: missing operand, extra operator, unmatched parenthesis, unexpected token and empty input.
+7. Confirm that parser errors report the correct token and location.
+
+### 7. FIRST/FOLLOW intuition
+FIRST(A) is the set of terminals that can begin strings derived from grammar symbol A. FOLLOW(A) is the set of terminals that can appear immediately after A in a sentential form. These sets help determine whether a predictive parser can choose one production using a limited lookahead. If two alternatives have overlapping FIRST sets, a simple LL(1) parser may not be able to choose without more grammar transformation or lookahead.
+
+For the expression grammar, a primary begins with NUMBER, IDENTIFIER or left parenthesis; unary may also begin with + or -. This helps determine which parser branch to select from the next token.
+
+### 8. Independent practice
+Extend the parser with function calls, comma-separated arguments and comparison operators. Add a static syntax tree printer. Define the grammar before implementation and test nested calls, empty argument lists, missing commas and precedence interactions. Explain how the parser handles lookahead and where it reports an error.
+
+### 9. Knowledge check
+1. What is the parser's input in this architecture?  
+   **Answer:** A token stream from the lexer.
+2. Why separate parsing from evaluation?  
+   **Answer:** Parsing constructs syntax; evaluation gives that structure meaning. Separation improves testing and supports later compiler stages.
+3. Why is multiplication nested under term?  
+   **Answer:** The grammar gives multiplication higher precedence than addition.
+4. What does an AST omit compared with a concrete parse tree?  
+   **Answer:** Often punctuation and grammar-only nodes that are not needed for later semantic processing.
+5. What is the purpose of FIRST/FOLLOW sets?  
+   **Answer:** They help determine which productions can be selected based on upcoming input tokens in predictive parsing.
+
+### 10. Mastery evidence
+Submit the grammar, parser source, AST definitions, printed ASTs for at least five expressions, evaluator tests, malformed-input diagnostics and an explanation of precedence, associativity and parser lookahead.
+
+### 11. References
+- Crafting Interpreters, parsing expressions: https://craftinginterpreters.com/parsing-expressions.html — free online book.
+- LLVM Kaleidoscope tutorial, parser and AST: https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/LangImpl02.html — free official documentation.
+- ANTLR documentation: https://www.antlr.org/ — free tool and documentation.
+- Aho, Lam, Sethi and Ullman, Compilers: Principles, Techniques, and Tools — standard textbook; typically paid.
 
 ## Day 11: Semantic analysis and symbol tables
 
