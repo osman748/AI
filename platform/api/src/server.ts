@@ -128,7 +128,7 @@ app.get("/api/auth/verify-email", asyncRoute(async (req, res) => {
     prisma.user.update({ where: { id: record.userId }, data: { emailVerifiedAt: new Date() } }),
     prisma.authToken.update({ where: { id: record.id }, data: { usedAt: new Date() } })
   ]);
-  return res.status(200).type("html").send("<!doctype html><html><head><meta charset=\"utf-8\"><title>Nova email verified</title></head><body style=\"font-family:Arial,sans-serif;max-width:560px;margin:4rem auto;padding:1rem\"><h1>Email verified</h1><p>Your Nova email address has been verified. You can now return to Nova and sign in.</p><a href=\"" + (process.env.FRONTEND_ORIGIN || "https://nova-web-qqwc.onrender.com") + "\">Open Nova</a></body></html>");
+  return res.status(200).type("html").send("<!doctype html><html><head><meta charset=\"utf-8\"><title>Nova email verified</title></head><body style=\"font-family:Arial,sans-serif;max-width:560px;margin:4rem auto;padding:1rem\"><h1>Email verified</h1><p>Your Nova email address has been verified. You can now return to Nova and sign in.</p><a href=\"" + frontendPublicUrl() + "\">Open Nova</a></body></html>");
 }));
 
 app.post("/api/auth/resend-verification", asyncRoute(async (req, res) => {
