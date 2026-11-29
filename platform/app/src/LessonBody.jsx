@@ -38,8 +38,8 @@ export default function LessonBody({ content = '' }) {
   };
   const flushTable = () => {
     if (!tableRows.length) return;
-    const cells = row => row.trim().replace(/^\\|/, '').replace(/\\|$/, '').split('|').map(cell => cell.trim());
-    const rows = tableRows.filter(row => !/^\\|?\\s*:?-{3,}/.test(row));
+    const cells = row => row.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(cell => cell.trim());
+    const rows = tableRows.filter(row => !/^\|?\s*:?-{3,}/.test(row));
     const parsed = rows.map(cells);
     const headers = parsed[0] || [];
     blocks.push(<div className="lesson-table-wrap" key={blocks.length}><table className="lesson-table"><thead><tr>{headers.map((cell, i) => <th key={i}>{inline(cell)}</th>)}</tr></thead><tbody>{parsed.slice(1).map((row, ri) => <tr key={ri}>{headers.map((_, ci) => <td key={ci}>{inline(row[ci] || '')}</td>)}</tr>)}</tbody></table></div>);
