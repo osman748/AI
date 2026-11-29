@@ -122,19 +122,116 @@ A satisfactory submission contains a reproducible build, correct output for at l
 
 ## Day 3: Heap objects and references
 
-**Lesson focus**  
-Distinguish object identity, references, fields, arrays and allocation. Explain reachability and why reference variables do not contain whole objects.
+**Study time:** 90–120 minutes  
+**Prerequisites:** Java variables, classes, fields, constructors, method calls and the JVM frame model.  
+**Tools:** JDK 17+, editor, terminal and (optionally) Java Object Layout or a heap visualizer.
 
-**Practical session**  
-Create object graphs and mutate shared references in Java.
+### Learning outcomes
+1. Distinguish a reference variable from the object it may refer to.
+2. Explain object identity, aliasing, field mutation and `null`.
+3. Draw a heap object graph for a small Java program.
+4. Predict how two references to the same object observe a mutation.
+5. Explain reachability and why garbage collection is not a substitute for resource management.
 
-**Exercise / evidence**  
-Lab: predict output for aliasing and null references.
+### 1. Variables, references and objects
+A Java variable of a class type holds a reference value, not the complete object. An object has identity and state. A reference can identify an object, or it can be `null`. Two different variables can hold references to the same object; this is called aliasing. Changing the object's mutable state through one alias is visible when the object is later read through another alias.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+The Java language specification describes reference values and object creation; the JVM specification describes runtime structures. Avoid overclaiming that a reference is always a raw memory address. The language does not require a particular object layout or pointer representation.
+
+### 2. Worked example: aliasing
+```java
+class Counter {
+    int value;
+}
+
+public class Aliasing {
+    public static void main(String[] args) {
+        Counter first = new Counter();
+        first.value = 3;
+
+        Counter second = first;
+        second.value = 9;
+
+        System.out.println(first.value);
+        System.out.println(first == second);
+    }
+}
+```
+
+Expected output:
+```text
+9
+true
+```
+
+Reasoning:
+1. `new Counter()` creates one object and returns a reference to it.
+2. `first` stores that reference.
+3. Assigning `first` to `second` copies the reference value; it does not clone the object.
+4. Both variables now refer to the same object.
+5. The mutation through `second` changes the one object's `value` field, so reading through `first` produces 9.
+6. For reference operands, `==` tests whether the references identify the same object, not whether two distinct objects have equal field values.
+
+### 3. Distinguish identity from equality
+Consider two separate `Counter` instances whose `value` fields are both 9. They may contain equivalent state while still being different objects. The `==` operator tests reference identity. A class may implement `equals` to define logical equality, but the default `Object.equals` behaviour is identity-based. When overriding `equals`, also implement `hashCode` consistently.
+
+### 4. Worked example: null and defensive checks
+```java
+static int readValue(Counter counter) {
+    if (counter == null) {
+        throw new IllegalArgumentException("counter is required");
+    }
+    return counter.value;
+}
+```
+
+The check makes the method's precondition explicit. Without it, dereferencing a null reference causes a `NullPointerException`. A null check does not make every input valid: the object may still contain an out-of-range value or violate a business invariant. Validate the actual contract, not merely the reference.
+
+### 5. Heap graph exercise
+Draw boxes for objects and arrows for references. For the aliasing program, draw two variable labels pointing to one Counter object. Then change the program to create a second object and assign its field the same value. Draw the two-object graph and predict:
+- the result of `first == second`;
+- the result of comparing their field values;
+- what changes when one field is mutated.
+
+Use a table of **statement**, **reference bindings**, **object state** and **predicted output**. This is a more reliable method than guessing based on variable names.
+
+### 6. Guided lab
+1. Create two `Student` objects with the same name and identifier.
+2. Compare them with `==`; then implement a considered `equals` method and compare again.
+3. Add both objects to a `HashSet`. If equality is value-based, implement `hashCode` consistently and test membership.
+4. Create a third reference that points to the first object, mutate through the third reference and observe through the first.
+5. Assign one reference to `null`. Explain why the other alias still keeps the object reachable.
+6. Remove every strong reference to a test object and explain why garbage collection timing is not deterministic and should not be used as a correctness signal.
+
+### 7. Independent practice
+Implement a small mutable `ShoppingCart` class. Demonstrate:
+- two references aliasing the same cart;
+- two independent carts with equal item contents;
+- a safe method that rejects a null item;
+- a value-based equality decision, or a reason the cart should retain identity semantics.
+
+Include unit tests for aliasing, independent state, null handling and equality/hash-code consistency.
+
+### 8. Knowledge check
+1. Does assigning one object reference variable to another copy the object?  
+   **Answer:** No. It copies the reference value; both variables can refer to the same object.
+2. What does `==` test for two class-type references?  
+   **Answer:** Whether they refer to the same object, or are both null.
+3. Can two different objects be logically equal?  
+   **Answer:** Yes, if their class defines equality that way; identity and logical equality are distinct.
+4. If one alias is set to null, does that automatically make the object collectible?  
+   **Answer:** No. Other reachable references may still identify the object.
+5. Does garbage collection guarantee immediate cleanup of an external file or socket?  
+   **Answer:** No. Use explicit resource management such as try-with-resources for closeable resources.
+
+### 9. Mastery evidence
+Submit a heap graph for each program state, a trace table, the program and tests, and a short explanation distinguishing reference assignment, identity, logical equality and reachability. Include the JDK version and reproducible commands.
+
+### 10. References
+- Oracle, *Java Language Specification*, §4.3 (Reference Types and Values): https://docs.oracle.com/javase/specs/jls/se17/html/jls-4.html#jls-4.3 — free specification text.
+- Oracle, *Java Language Specification*, §15.21.3 (Reference Equality Operators): https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.21.3 — free specification text.
+- Oracle, *Java Language Specification*, §12.6 (Execution of Finalizers): https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html#jls-12.6 — historical finalization semantics; do not use finalizers for resource management.
+- Dev.java, *Objects and Classes*: https://dev.java/learn/classes-objects/ — free learning material.
 
 ## Day 4: Object layout and instance overhead
 
