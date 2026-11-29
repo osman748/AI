@@ -1327,21 +1327,153 @@ Submit AST-to-IR translation, basic-block partition, CFG diagram, branch/loop re
 - Cornell CS 6120, advanced compiler course notes: https://www.cs.cornell.edu/courses/cs6120/ — free course materials.
 - Muchnick, Advanced Compiler Design and Implementation — standard reference; typically paid.
 
-## Day 17: CUDA execution model
+## Day 17: CUDA execution model and GPU programming
 
-**Lesson:** Host/device, threads, blocks, grids, memory hierarchy and launch configuration.
+**Study time:** 110–140 minutes  
+**Prerequisites:** C/C++ basics, arrays, functions, parallelism and memory hierarchy.  
+**Tools:** NVIDIA CUDA Toolkit and a CUDA-capable GPU where available. If hardware is unavailable, complete the mapping calculations and use a CPU simulator; label simulated results clearly.
 
-**Practical and evidence:** Map vector addition indices to thread/block coordinates.
+### Learning outcomes
+1. Distinguish host and device execution and memory.
+2. Explain CUDA threads, blocks, grids and kernel launches.
+3. Calculate global thread indices from block and thread coordinates.
+4. Explain the purpose of the memory hierarchy and thread cooperation.
+5. Implement and validate a simple vector-add kernel.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 1. Host and device
+In CUDA's programming model, the host is the CPU and the device is the GPU. Host code allocates or manages device memory, transfers data as required and launches kernels. A kernel is a function executed by many GPU threads. The host and device have distinct execution and memory considerations; data movement can be a significant fraction of total runtime.
 
-## Day 18: Parallel correctness and performance
+CUDA APIs and hardware capabilities vary by toolkit and GPU generation. Record the toolkit version, driver version and GPU model in every experiment.
 
-**Lesson:** Race conditions, memory transfer overhead, coalescing and profiling.
+### 2. Grid, block and thread
+A kernel launch specifies a grid of thread blocks. Each block contains threads that can cooperate through block-level shared memory and synchronisation. Threads have built-in indices:
+- threadIdx identifies a thread within its block;
+- blockIdx identifies the block within the grid;
+- blockDim gives the block dimensions;
+- gridDim gives the grid dimensions.
 
-**Practical and evidence:** Analyze a simple kernel for correctness and bottlenecks.
+For a one-dimensional launch, the global index is blockIdx.x * blockDim.x + threadIdx.x. A common error is to omit the block offset and have every block process the same initial indices.
 
-**Check:** Explain the design choice, identify one failure mode and state how you tested it.
+### 3. Worked example: vector addition
+    __global__ void add(const float* a, const float* b,
+                        float* c, int n) {
+        int i = blockIdx.x * blockDim.x + threadIdx.x;
+        if (i < n) {
+            c[i] = a[i] + b[i];
+        }
+    }
+
+If n is 1,000 and blockDim.x is 256, the grid needs ceil(1000/256) = 4 blocks. The final block has threads whose global indices exceed 999; the bounds check prevents out-of-range access. Without the check, threads in the final block may access invalid memory.
+
+### 4. Launch configuration
+A launch might use:
+    int threads = 256;
+    int blocks = (n + threads - 1) / threads;
+    add<<<blocks, threads>>>(deviceA, deviceB, deviceC, n);
+
+The expression rounds up the number of blocks. Choosing a block size is a hardware/workload tuning decision; 256 is a common teaching example, not a universal optimum. Check launch errors and synchronise at appropriate points when collecting results or debugging.
+
+### 5. Memory hierarchy
+CUDA devices expose several memory spaces with different scope and performance characteristics:
+- registers are private to a thread;
+- shared memory is visible to threads in a block;
+- global memory is accessible across the device and typically has higher latency;
+- constant and texture/read-only caches serve specialised access patterns.
+
+The exact hierarchy, capacity and behaviour depend on GPU architecture. Do not assume that shared memory is always faster: synchronisation, bank conflicts and occupancy can outweigh benefits for some workloads.
+
+### 6. Guided lab
+1. Implement vector addition using a kernel.
+2. Calculate block count for n = 1, 1000 and 1003 with block size 256.
+3. Draw the index ranges assigned to each block.
+4. Test n = 0, n smaller than a block, n exactly divisible by a block and n requiring a partial final block.
+5. Compare every GPU output element with a CPU reference.
+6. Check kernel launch and execution errors; do not report success merely because the host program exits.
+7. If no GPU is available, implement the index mapping in a CPU program and mark performance measurements as unavailable.
+
+### 7. Independent practice
+Implement element-wise vector scaling and a simple reduction. For the reduction, explain why threads must cooperate and how partial results are combined. Do not assume a global synchronisation point exists inside an ordinary kernel; use supported synchronisation and multi-kernel strategies. Test non-power-of-two input sizes and compare with a CPU reference.
+
+### 8. Knowledge check
+1. What does a CUDA kernel launch create?  
+   **Answer:** A grid of thread blocks that execute the kernel.
+2. How is a 1D global thread index calculated?  
+   **Answer:** blockIdx.x * blockDim.x + threadIdx.x.
+3. Why is a bounds check needed?  
+   **Answer:** The final block may contain more threads than remaining input elements.
+4. What is shared memory's scope?  
+   **Answer:** Threads within the same block can access it.
+5. Is 256 threads per block always optimal?  
+   **Answer:** No. Optimal configuration depends on architecture, register/shared-memory use and workload.
+
+### 9. Mastery evidence
+Submit kernel source, launch configuration, index calculations, tests for edge sizes, CPU/GPU comparison and environment details. If no GPU was available, clearly separate functional simulation from hardware execution evidence.
+
+### 10. References
+- NVIDIA CUDA C++ Programming Guide: https://docs.nvidia.com/cuda/cuda-c-programming-guide/ — free official documentation.
+- NVIDIA CUDA Samples: https://github.com/NVIDIA/cuda-samples — source examples; inspect current licence.
+- NVIDIA CUDA Toolkit documentation: https://docs.nvidia.com/cuda/ — free official documentation.
+- Programming Massively Parallel Processors by Kirk and Hwu — standard textbook; typically paid.
+
+## Day 18: Parallel correctness, memory races and performance analysis
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** CUDA execution model, threads, memory hierarchy, data races and basic algorithm analysis.  
+**Tools:** CUDA-capable GPU, CUDA Toolkit, Nsight Systems/Compute if available; CPU-only learners can analyse provided traces and write correctness proofs.
+
+### Learning outcomes
+1. Distinguish a data race from a race-free but incorrectly synchronised algorithm.
+2. Explain why independent output ownership simplifies kernel correctness.
+3. Identify global-memory coalescing and transfer overhead as performance factors.
+4. Use profiling evidence to distinguish compute, memory and launch bottlenecks.
+5. Compare a parallel implementation against a correct serial reference.
+
+### 1. Correctness before performance
+A parallel program must define which thread owns each output element and whether threads communicate. If two threads write the same location without a correct synchronisation/atomic protocol, the result may be nondeterministic. If a thread reads data before another thread has produced it, the kernel may use stale or uninitialised values.
+
+A simple vector-add kernel is easier to reason about because each global index maps to exactly one output element. A reduction or histogram is harder because many threads contribute to shared results.
+
+### 2. Worked race example: shared counter
+If every thread executes counter++ on one shared global integer, the operation is a read-modify-write and concurrent updates can be lost. Use an appropriate atomic operation or a reduction strategy. Atomics can provide correctness but may serialize contended updates and reduce throughput.
+
+### 3. Memory coalescing
+When neighbouring threads access neighbouring addresses, the hardware can often combine accesses into fewer memory transactions. Strided or scattered access can require more transactions and reduce effective bandwidth. The exact transaction rules depend on GPU architecture and access size/alignment; use profiler evidence rather than memorising a single universal number.
+
+### 4. Transfer and launch overhead
+For small arrays, copying input to the GPU, launching a kernel and copying output back can cost more than a CPU loop. A fair comparison must include or separately report transfer time and kernel-only time. Keep data on the device across multiple operations when the workload permits. Report which timing boundary you measured.
+
+### 5. Guided experiment
+1. Benchmark CPU vector addition and GPU vector addition at several sizes.
+2. Report allocation, host-to-device transfer, kernel and device-to-host transfer separately.
+3. Repeat runs and report median plus spread.
+4. Compare a coalesced access pattern with a deliberately strided pattern.
+5. Use Nsight Compute or an equivalent profiler to inspect memory throughput, occupancy and kernel duration if available.
+6. Verify output against a CPU reference for every benchmark input.
+7. Record GPU model, driver, toolkit, power state and clock behaviour where available.
+
+### 6. Independent practice
+Implement a histogram for integer values in a bounded range. First create a correct CPU reference. Then implement a GPU version with a clear strategy for concurrent updates (for example, atomics or per-block partial histograms). Test skewed distributions, uniform distributions, empty input and values at range boundaries. Explain the contention trade-off and compare results without claiming one method is universally faster.
+
+### 7. Knowledge check
+1. Why is counter++ unsafe as an unsynchronised shared update?  
+   **Answer:** It is a read-modify-write operation; concurrent updates can race and be lost.
+2. What is memory coalescing?  
+   **Answer:** Combining nearby thread memory accesses into fewer memory transactions.
+3. Why can a GPU lose to a CPU for a small workload?  
+   **Answer:** Transfer and launch overhead may exceed the parallel computation savings.
+4. What should a performance comparison report?  
+   **Answer:** Workload, hardware/software environment, timing boundaries, repetitions, correctness checks and variability.
+5. Does a faster benchmark prove the algorithm is correct?  
+   **Answer:** No. Correctness must be tested and reasoned about separately from performance.
+
+### 8. Mastery evidence
+Submit CPU reference and GPU implementation, correctness tests, race analysis, profiler output, timing breakdown and an interpretation of bottlenecks. Separate measured results from hypotheses.
+
+### 9. References
+- NVIDIA CUDA C++ Programming Guide: https://docs.nvidia.com/cuda/cuda-c-programming-guide/ — free official documentation.
+- NVIDIA Nsight Compute documentation: https://docs.nvidia.com/nsight-compute/ — free official profiler documentation.
+- NVIDIA Nsight Systems documentation: https://docs.nvidia.com/nsight-systems/ — free official profiler documentation.
+- CUDA Best Practices Guide: https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/ — free official guidance.
 
 ## Day 19: Research proposal and reproducibility
 
