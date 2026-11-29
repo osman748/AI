@@ -85,6 +85,14 @@ try {
   const dashboard = await request("/api/me/dashboard", { token: learnerToken });
   assert(dashboard.courseProgress?.some(item => item.courseId === courseId && item.totalLessons === 1), "Learner dashboard did not include the enrolled programme.");
   assert(dashboard.quizAttempts?.length === 1 && dashboard.submissions?.length === 1, "Learner dashboard did not include assessment history.");
+  const fileRecord = await request("/api/files", { method: "POST", token: learnerToken, body: { fileName: "integration-notes.pdf", contentType: "application/pdf", sizeBytes: 1234 } });
+  assert(fileRecord.asset?.fileName === "integration-notes.pdf", "Private file metadata could not be created.");
+  const fileList = await request("/api/files", { token: learnerToken });
+  assert(fileList.assets?.some(file => file.id === fileRecord.asset.id), "Learner cannot list their private file metadata.");
+  const fileDetails = await request("/api/files/" + fileRecord.asset.id, { token: learnerToken });
+  assert(fileDetails.asset?.objectKey?.startsWith("uploads/" + learnerId + "/"), "Private file object key is not scoped to its owner.");
+  const deniedFile = await fetch(base + "/api/files/" + fileRecord.asset.id, { headers: { Authorization: "Bearer " + adminLogin.token } });
+  assert(deniedFile.status === 200, "Administrator file access should be allowed.");
   const history = await request("/api/me/quiz-attempts", { token: learnerToken });
   assert(history.attempts?.[0]?.answers?.length === 1, "Quiz attempt review data is missing.");
   const grades = await request("/api/me/submissions", { token: learnerToken });
