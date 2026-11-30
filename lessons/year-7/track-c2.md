@@ -395,38 +395,253 @@ Submit node graph, topic/message inspection, source, QoS explanation, simulation
 - ROS 2 design: https://design.ros2.org/ — free architecture documents.
 - Open Robotics: https://www.openrobotics.org/ — project and community resources.
 
-## Day 7: Robotics data pipelines
+## Day 7: Robotics data pipelines, sensor fusion and observability
 
-**Concepts:** Coordinate frames, timestamps, sensor messages and lifecycle.
+**Study time:** 110–140 minutes  
+**Prerequisites:** ROS 2 nodes/topics, timestamps, queues, basic linear algebra and sensor data types.  
+**Tools:** ROS 2 simulator, bag recording/playback, Python or C++ and plotting tools.
 
-**Practical / evidence:** Model sensor fusion message flow.
+### Learning outcomes
+1. Design a sensor-data pipeline with explicit message types and timestamps.
+2. Explain why timestamps, frame IDs and units matter in robotics.
+3. Record and replay a ROS 2 data stream for reproducible debugging.
+4. Identify stale data, dropped messages and mismatched coordinate frames.
+5. Describe sensor fusion at a conceptual level and state the assumptions of a simple estimator.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 1. From sensor to decision
+Robotics pipelines combine measurements from cameras, inertial sensors, encoders, range sensors and other devices. A message should carry not only a value but also its timestamp, coordinate frame and quality/context metadata. Combining measurements without checking time alignment or coordinate frames can produce plausible but incorrect estimates.
 
-## Day 8: IoT security
+### 2. Worked example: moving average
+For sensor samples x1, x2 and x3, a three-sample moving average is:
+`y = (x1 + x2 + x3) / 3`.
 
-**Concepts:** Secure boot, update signing, identity, secrets and network segmentation.
+If samples are 20, 22 and 21, the average is 21. This smooths some high-frequency noise but introduces delay and can hide rapid changes. It is not a substitute for a validated estimator or safety limit.
 
-**Practical / evidence:** Threat-model an IoT device and update flow.
+### 3. Guided lab: record and replay
+1. Use a simulated sensor publisher.
+2. Record the relevant topics with ROS 2 bag.
+3. Inspect message timestamps and frequency.
+4. Stop the publisher and replay the bag.
+5. Compare live and replayed output.
+6. Introduce delayed messages in the simulator and identify stale data.
+7. Plot values against timestamps and note dropped or duplicated samples.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 4. Sensor fusion concepts
+Sensor fusion combines complementary measurements. A simple complementary filter may combine a fast but drifting gyroscope estimate with a slower but stable accelerometer estimate. A Kalman filter formalizes estimation using a state model, observation model and uncertainty covariance. Do not use a filter without understanding assumptions about noise, timing and model validity.
 
-## Day 9: Testing and hardware abstraction
+### 5. Independent practice
+Build a simulated pipeline with two sensors that publish values at different rates. Synchronize or approximate synchronization using timestamps, report stale measurements and plot the resulting estimate. State how missing or out-of-order messages are handled.
 
-**Concepts:** Host simulation, unit tests, hardware-in-loop concepts and fault injection.
+### 6. Knowledge check
+1. Why include timestamps?  
+   **Answer:** To reason about measurement time, delay, ordering and synchronization.
+2. What does a coordinate frame identify?  
+   **Answer:** The reference frame in which a position, vector or orientation is expressed.
+3. Does a moving average eliminate all noise?  
+   **Answer:** No. It smooths some variation but introduces lag and has limitations.
+4. What is a ROS 2 bag useful for?  
+   **Answer:** Recording and replaying message streams for debugging and reproducibility.
+5. Why can mismatched coordinate frames be dangerous?  
+   **Answer:** Values may be interpreted in the wrong reference frame and lead to incorrect motion or state estimates.
 
-**Practical / evidence:** Test driver behavior in native simulation.
+### 7. Mastery evidence
+Submit a recorded bag, message schema, frequency/timestamp analysis, plots and a report of stale/out-of-order handling. Identify the simulated nature of the experiment.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 8. References
+- ROS 2 bag tutorials: https://docs.ros.org/en/rolling/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data.html — free documentation.
+- ROS 2 message filters: https://docs.ros.org/en/rolling/p/message_filters/ — free API documentation.
+- ROS 2 tf2: https://docs.ros.org/en/rolling/Concepts/Intermediate/About-Tf2.html — free coordinate-frame documentation.
+- Kalman, *A New Approach to Linear Filtering and Prediction Problems*: https://doi.org/10.1115/1.3662552 — foundational paper; access may vary.
+- Open Robotics tutorials: https://docs.ros.org/ — free documentation.
 
-## Day 10: Embedded systems capstone
+## Day 8: IoT security, device identity and secure updates
 
-**Concepts:** Integrate RTOS, sensor abstraction, communication and safety documentation.
+**Study time:** 110–140 minutes  
+**Prerequisites:** Embedded architecture, networking, TLS concepts, device-tree/driver boundaries and basic threat modelling.  
+**Tools:** Local simulator, test certificates, MQTT broker in an isolated network and a sample firmware image. Do not test public IoT devices.
 
-**Practical / evidence:** Demo in simulation or approved hardware; submit timing/security report.
+### Learning outcomes
+1. Identify assets, trust boundaries and attack surfaces in an IoT system.
+2. Explain device identity, mutual authentication and secure communication.
+3. Describe secure boot, signed firmware updates and rollback protection.
+4. Apply least privilege and secret-storage principles to an embedded design.
+5. Create a threat model and security test plan for a simulated device.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 1. IoT threat model
+An IoT device may be physically accessible, deployed for years and connected through networks with limited monitoring. Assets include firmware integrity, device credentials, sensor data, user privacy and control commands. Threats include credential extraction, unauthorized updates, insecure provisioning, exposed debug interfaces, replayed commands and insecure cloud APIs.
 
+A secure design starts with assets and trust boundaries rather than a checklist of products.
 
-## Track assessment
-Submit source, test evidence, architecture diagrams, reproducibility notes, cost/safety considerations and an oral defense.
+### 2. Worked architecture
+A device has a unique identity credential, establishes a mutually authenticated TLS connection to a broker, publishes sensor readings and accepts only authorized commands. Firmware updates are signed by a trusted release key; the bootloader verifies the signature before installation. A version counter or protected rollback policy prevents downgrade to a known-vulnerable image.
+
+TLS protects transport, but it does not by itself prove that firmware is trustworthy or that the device's private key is safely stored.
+
+### 3. Guided lab
+1. Draw the device, provisioning station, broker and update server trust boundaries.
+2. Create test-only certificates for a local broker.
+3. Configure a simulated device client to authenticate.
+4. Reject an unauthenticated client.
+5. Create a dummy firmware manifest with version and checksum.
+6. Verify a test signature using a public key and reject a modified image.
+7. Document where a production device would store its private key and why ordinary flash storage may be insufficient.
+
+### 4. Independent practice
+Write a threat model using STRIDE or another documented method. For each threat, identify affected asset, precondition, impact, mitigation and verification test. Include secure provisioning, key rotation, debug-port policy, update rollback, physical access and data minimization.
+
+### 5. Knowledge check
+1. Does TLS alone guarantee firmware integrity?  
+   **Answer:** No. Firmware authenticity requires a verified signing and boot/update chain.
+2. Why use unique device credentials?  
+   **Answer:** A compromise of one device should not automatically compromise an entire fleet.
+3. What is rollback protection?  
+   **Answer:** A control that prevents installing an older vulnerable firmware version when policy forbids it.
+4. What is least privilege?  
+   **Answer:** Giving each component only the permissions necessary for its function.
+5. Why include physical access in an IoT threat model?  
+   **Answer:** Devices may be accessible to attackers who can inspect, reset or tamper with hardware.
+
+### 6. Mastery evidence
+Submit architecture and trust-boundary diagrams, threat table, local authentication test, signature verification test and a secure-update design. Use only test keys and a simulated device.
+
+### 7. References
+- NISTIR 8259A, IoT Device Cybersecurity Capability Core Baseline: https://csrc.nist.gov/pubs/ir/8259/a/final — free official guidance.
+- NIST SP 800-213, IoT Device Cybersecurity Guidance: https://csrc.nist.gov/pubs/sp/800/213/final — free official guidance.
+- OWASP Internet of Things project: https://owasp.org/www-project-internet-of-things/ — free security guidance.
+- Zephyr security documentation: https://docs.zephyrproject.org/latest/security/index.html — free documentation.
+- RFC 8446, TLS 1.3: https://www.rfc-editor.org/rfc/rfc8446 — free protocol specification.
+
+## Day 9: Embedded testing, hardware abstraction and fault injection
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Drivers, RTOS scheduling, ROS 2/simulation and IoT security fundamentals.  
+**Tools:** Host unit-test framework, simulator, hardware-in-the-loop setup if available, logic analyzer only on low-voltage safe signals.
+
+### Learning outcomes
+1. Distinguish host unit tests, simulator tests, hardware-in-the-loop and system acceptance tests.
+2. Use a hardware abstraction layer to test logic independently from peripherals.
+3. Design tests for timeouts, sensor faults, queue overflow and reset behaviour.
+4. Apply bounded fault injection in a simulator.
+5. Record test coverage and limitations without overstating physical validation.
+
+### 1. Test layers
+- **Unit tests:** verify pure functions and state transitions on the host.
+- **Driver tests:** validate API behaviour using mocks or fakes.
+- **Simulation:** exercise RTOS tasks and device behaviour in a virtual target.
+- **Hardware-in-the-loop:** run software against real hardware interfaces in a controlled rig.
+- **System acceptance:** verify requirements under representative operating conditions.
+
+Passing host tests does not prove electrical compatibility or timing on the real board. Each layer answers a different question.
+
+### 2. Worked example: sensor abstraction
+Define an interface that returns either a valid reading or a structured error (disconnected, timeout, out-of-range). The application logic consumes this interface. A mock implementation can return a sequence of normal and failing readings so tests verify recovery without a physical sensor.
+
+### 3. Guided lab
+1. Extract a pure sensor conversion function from the driver.
+2. Test valid, boundary and invalid raw values on the host.
+3. Add a mock sensor that times out after a configurable number of reads.
+4. Test application behaviour when a sample is missing.
+5. Run the same state machine in the simulator.
+6. If hardware is available, repeat with a low-voltage sensor board and record board revision, power and wiring.
+7. Compare host, simulation and hardware results.
+
+### 4. Fault injection
+Inject one fault at a time: sensor disconnect, stale timestamp, queue full, delayed message, communication CRC error or reset during a non-critical update. Define the expected safe state before running the test. Do not inject faults into safety-critical or live control systems.
+
+### 5. Independent practice
+Create a verification matrix mapping each system requirement to test level, method, expected result, observed result and evidence. Include at least one negative test for each driver and a recovery test after a simulated fault.
+
+### 6. Knowledge check
+1. What does a host unit test validate?  
+   **Answer:** Logic that can be exercised independently of the physical target.
+2. Does simulation prove electrical correctness?  
+   **Answer:** No. Physical hardware and electrical verification are still required.
+3. Why inject one fault at a time?  
+   **Answer:** It makes cause and effect easier to isolate.
+4. What is a hardware abstraction layer?  
+   **Answer:** A software boundary that separates application logic from device-specific details.
+5. Why record board revision?  
+   **Answer:** Hardware revisions can change pin mappings, peripherals and electrical behaviour.
+
+### 7. Mastery evidence
+Submit test matrix, host tests, simulator logs, fault-injection cases and hardware evidence if available. Explicitly label tests not performed.
+
+### 8. References
+- Zephyr testing documentation: https://docs.zephyrproject.org/latest/develop/test/index.html — free documentation.
+- Zephyr Twister: https://docs.zephyrproject.org/latest/develop/test/twister.html — free test-runner documentation.
+- Unity C test framework: https://github.com/ThrowTheSwitch/Unity — open-source project; inspect licence.
+- Ceedling: https://github.com/ThrowTheSwitch/Ceedling — open-source C build/test tool; inspect licence.
+- NASA Systems Engineering Handbook: https://www.nasa.gov/reference/systems-engineering-handbook/ — free engineering reference.
+
+## Day 10: Embedded systems capstone and technical defense
+
+**Study time:** 2–3 project days plus a 20–30 minute defense  
+**Prerequisites:** Days 1–9 of this track.  
+**Tools:** Zephyr or another documented RTOS, simulator or low-voltage development board, Git and test tools.
+
+### Capstone brief
+Build a simulated embedded monitoring system that samples a sensor, processes data under timing constraints, communicates status and handles faults safely. Physical hardware is optional. The project must not control mains voltage, vehicles, medical devices or safety-critical equipment.
+
+### Learning outcomes
+You will demonstrate that you can:
+1. define measurable hardware and timing requirements;
+2. select an MCU or simulator target based on documented constraints;
+3. implement a driver abstraction and RTOS task structure;
+4. manage synchronization, queues and deadlines;
+5. model device identity and secure update behaviour;
+6. test fault conditions and document evidence;
+7. defend limitations and next verification steps.
+
+### 1. Required deliverables
+- system requirements and architecture diagram;
+- MCU/board selection and pin/peripheral map;
+- RTOS task and timing model;
+- driver abstraction and application source;
+- host and simulation tests;
+- fault-injection results;
+- security threat model;
+- build configuration and memory report;
+- reproducible repository and setup instructions;
+- limitations and oral defense.
+
+### 2. Suggested project
+A room-monitoring device can:
+- read simulated temperature/humidity;
+- reject stale or out-of-range samples;
+- update a display/status topic;
+- record summary telemetry;
+- handle sensor disconnection;
+- authenticate to a local test broker;
+- accept only signed test firmware metadata.
+
+Keep all actuators simulated. If a physical board is used, restrict the experiment to documented low-voltage peripherals.
+
+### 3. Assessment rubric
+| Criterion | Weight | Evidence |
+|---|---:|---|
+| Requirements and hardware reasoning | 15% | Measurable specification and board analysis |
+| RTOS and concurrency design | 20% | Task model, queues and timing |
+| Driver and abstraction quality | 15% | Hardware boundary and tests |
+| Security and fault handling | 20% | Threat model and fault response |
+| Verification and reproducibility | 20% | Test matrix, logs and clean build |
+| Technical defense | 10% | Clear reasoning and limitations |
+
+### 4. Defense questions
+- Which requirements drive the hardware selection?
+- What is the worst-case timing assumption?
+- How does the system behave when a sensor stops publishing?
+- Which task owns each shared resource?
+- What prevents a stale or unauthorized command from being applied?
+- Which tests were simulated and which used real hardware?
+- What remains unverified before any real deployment?
+
+### 5. Mastery evidence
+Submit source, build logs, task diagram, memory report, tests, fault matrix, threat model and defense. A simulation-only project must be labelled as such. Do not claim certification or safety validation.
+
+### 6. References
+- Zephyr Project documentation: https://docs.zephyrproject.org/latest/ — free official documentation.
+- ROS 2 documentation: https://docs.ros.org/ — free documentation.
+- NIST IoT cybersecurity program: https://www.nist.gov/itl/applied-cybersecurity/nist-cybersecurity-iot-program — free guidance.
+- Arm documentation: https://developer.arm.com/documentation — free technical documentation.
+- Git documentation: https://git-scm.com/doc — free official documentation.
+
