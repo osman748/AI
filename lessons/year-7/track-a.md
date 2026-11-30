@@ -518,22 +518,153 @@ Submit a dated cost workbook, workload assumptions, provider calculator referenc
 - FinOps Foundation framework: https://www.finops.org/framework/ — free community framework.
 - Cloud provider pricing pages and service terms — verify current region-specific charges before any real deployment.
 
-## Day 9: OPA and zero-trust policy
+## Day 9: OPA policy-as-code and zero-trust database access
 
-**Concepts:** Policy-as-code, identity, encryption, admission controls and least privilege.
+**Study time:** 110–140 minutes  
+**Prerequisites:** Identity and access management, Kubernetes, API authorization, database privileges and policy evaluation.  
+**Tools:** Open Policy Agent (OPA), Rego, conftest or an OPA test harness, local manifests and sample policy input. No production policy changes are required.
 
-**Practical / evidence:** Write OPA policy tests and negative cases.
+### Learning outcomes
+1. Explain policy-as-code and the role of a policy decision point.
+2. Write Rego policies for identity, role, tenant and resource attributes.
+3. Distinguish policy decision from policy enforcement.
+4. Test allow and deny cases, including missing or malformed attributes.
+5. Explain zero-trust principles and why network location alone is not a trust signal.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 1. Policy decision and enforcement
+OPA is a general-purpose policy engine. An application or platform provides input data, OPA evaluates policy and returns a decision. The caller must enforce that decision correctly. A policy that returns deny is ineffective if the application ignores it or defaults to allow when the policy service is unavailable.
 
-## Day 10: Multi-region database platform capstone
+A policy input may include subject, action, resource, tenant and environment attributes. Minimise sensitive data passed into the policy engine and protect policy distribution and decision logs.
 
-**Concepts:** Integrate tenancy, high availability, backup, GitOps, security and alerting; do not deploy costly resources without approval.
+### 2. Worked access policy
+A learner requests access to a submission. The policy should allow read only if the authenticated subject is the submission owner and tenant IDs match. An instructor may read submissions only for courses assigned to that instructor. An admin exception must be explicit and auditable. A missing tenant ID or missing subject must result in deny, not an implicit allow.
 
-**Practical / evidence:** Architecture binder, recovery proof, cost estimate and threat model.
+The policy engine does not prove that the input attributes are true. The application must authenticate the principal and load authoritative resource ownership before evaluating the policy.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 3. Zero-trust principles
+Zero trust avoids implicit trust based only on network location or device presence. Each request should be authenticated, authorised with least privilege and evaluated in context. Database access should use narrowly scoped identities; service-to-service traffic should be authenticated; secrets should rotate; privileged operations should be logged and reviewed.
 
+Zero trust is an architecture approach, not a single product or a claim that every request must traverse one specific network appliance.
+
+### 4. Guided lab
+1. Define JSON policy input with subject, action, resource and tenant.
+2. Write a Rego policy for learner-owned submission reads.
+3. Add instructor/course and admin cases.
+4. Add explicit deny cases for missing identity, tenant mismatch and wrong owner.
+5. Write unit tests for every allow and deny branch.
+6. Evaluate sample Kubernetes admission or API authorization inputs using OPA/conftest.
+7. Simulate policy-engine unavailability and document fail-open versus fail-closed choice for each action.
+8. Review policy logs for sensitive data leakage.
+
+### 5. Independent practice
+Design policy-as-code for a multi-tenant database platform. Cover read, write, backup, schema migration and administrative operations. Define policy ownership, review/approval, versioning, test coverage, rollback and emergency access. Explain why row-level authorization still needs enforcement close to the data and why OPA cannot replace database constraints.
+
+### 6. Knowledge check
+1. What is the difference between policy decision and enforcement?  
+   **Answer:** The policy engine evaluates and returns a decision; the application/platform must enforce it.
+2. Why should missing identity attributes default to deny?  
+   **Answer:** Missing context cannot establish permission; default allow creates privilege escalation risk.
+3. Does OPA authenticate a user by itself?  
+   **Answer:** No. The caller must supply trusted, authenticated identity context.
+4. Is a private network location sufficient proof of trust?  
+   **Answer:** No. Zero-trust design evaluates identity, context and least privilege.
+5. Why test deny paths as carefully as allow paths?  
+   **Answer:** Authorization failures often arise from missing, malformed or inconsistent context.
+
+### 7. Mastery evidence
+Submit Rego policies, test cases for every allow/deny rule, integration decision flow, failure-mode analysis, policy change/rollback procedure and a short zero-trust threat model.
+
+### 8. References
+- Open Policy Agent documentation: https://www.openpolicyagent.org/docs/latest/ — free official documentation.
+- Rego language reference: https://www.openpolicyagent.org/docs/latest/policy-language/ — free official documentation.
+- OPA policy testing: https://www.openpolicyagent.org/docs/latest/policy-testing/ — free official documentation.
+- NIST SP 800-207, Zero Trust Architecture: https://csrc.nist.gov/pubs/sp/800/207/final — free government standard.
+- OWASP Authorization Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html — free security guidance.
+
+## Day 10: Multi-region database platform capstone and defense
+
+**Study time:** 2–4 study sessions plus a 15–20 minute technical defense  
+**Prerequisites:** Completion of Track A Days 1–9 or an approved equivalent portfolio.  
+**Tools:** Architecture diagrams, SQL and IaC repositories, local/sandbox environment, test plans and cost model. Do not deploy billable infrastructure without explicit budget approval.
+
+### Learning outcomes
+1. Integrate database architecture, tenant isolation, high availability, backup/recovery, GitOps and security policy.
+2. Produce an architecture with explicit RPO/RTO and cost assumptions.
+3. Demonstrate a recovery procedure using a sandbox or a validated tabletop exercise.
+4. Defend least-privilege, multi-region and operational decisions.
+5. Distinguish implemented evidence from proposed architecture and simulation.
+
+### 1. Capstone brief
+Design a multi-region database platform for a learning provider serving multiple institutions. The platform must support course catalogue reads, learner enrolment, assignment submissions, instructor grading and reporting. It must protect tenant data, recover from a regional failure and provide a cost model.
+
+The goal is not to deploy a production Oracle cluster. A credible design plus local/sandbox evidence is acceptable when enterprise licences or hardware are unavailable. Label every simulated component.
+
+### 2. Required architecture pack
+Include:
+- context and deployment diagrams;
+- CDB/PDB or alternative tenancy model;
+- user/role/privilege matrix;
+- primary/standby or backup/recovery design;
+- RPO/RTO assumptions and failure-domain analysis;
+- backup/restore runbook;
+- GitOps/IaC structure and state protection;
+- OPA/authorization policy tests;
+- monitoring, alerting and incident response;
+- dated cloud/licensing cost estimate;
+- threat model and data classification.
+
+### 3. Worked scenario: regional outage
+A primary region becomes unavailable during active learner submissions. The incident commander confirms the failure scope, checks standby lag and the declared RPO, and authorises failover according to the runbook. The database role changes, the application endpoint is redirected, and the team validates authentication, tenant isolation, enrolment writes and submission reads before reopening traffic. The team records any transactions outside the recovery point and coordinates application reconciliation.
+
+A successful database role transition alone is not proof that the full learning service is healthy.
+
+### 4. Guided capstone workshop
+1. Define the workload, service objectives and data sensitivity.
+2. Choose tenancy and deployment topology with a documented alternative.
+3. Build the role/privilege and policy model.
+4. Write backup and recovery procedures with measurable targets.
+5. Create a plan-only IaC/GitOps repository.
+6. Execute at least one local database backup/restore drill where possible.
+7. Run policy tests for cross-tenant and least-privilege cases.
+8. Complete a dated cost model and risk register.
+9. Conduct a peer review and resolve at least one issue.
+10. Prepare a defense based on diagrams, commands and test evidence.
+
+### 5. Independent practice
+Choose one failure not covered by the guided scenario—logical corruption, credential compromise, network partition, backup-key loss or accidental deletion. Extend the architecture and runbook to address it. Provide detection, decision owner, recovery steps, data validation and residual risk.
+
+### 6. Assessment rubric
+| Criterion | Weight | Evidence |
+|---|---:|---|
+| Database architecture and tenancy | 20% | Topology, data model and isolation controls |
+| Availability and recovery | 20% | RPO/RTO, runbook and recovery evidence |
+| Security and policy | 20% | Least privilege, OPA tests and threat model |
+| Infrastructure and cost | 15% | IaC/GitOps plan, state security and dated estimate |
+| Technical defense and reproducibility | 25% | Reproduction steps, evidence and oral defense |
+
+A project cannot pass if cross-tenant access is possible, recovery claims are unsupported or costs/licensing assumptions are omitted.
+
+### 7. Knowledge check and oral defense prompts
+1. Why is a multi-region standby not a substitute for backups?  
+   **Answer:** Replication can copy logical corruption or accidental deletion; independent backups support different recovery scenarios.
+2. What determines the acceptable failover point?  
+   **Answer:** The business RPO, standby lag, consistency requirements and authorised incident decision.
+3. Why must tenant isolation be tested at both application and database boundaries?  
+   **Answer:** One missing filter or privilege can expose another tenant's records.
+4. What is the difference between a tabletop recovery exercise and a live recovery drill?  
+   **Answer:** A tabletop validates decisions and procedures without executing recovery; a live drill tests the actual technical process in a controlled environment.
+5. Why include licensing and cost in the architecture defense?  
+   **Answer:** A technically possible design may be legally unavailable or financially unsustainable.
+
+### 8. Mastery evidence
+Submit the architecture binder, policy tests, cost model, risk register, recovery runbook, lab transcript or tabletop record, reproducibility notes and oral-defense assessment. Explicitly label which components were implemented, simulated or only proposed.
+
+### 9. References
+- Oracle Maximum Availability Architecture: https://www.oracle.com/database/technologies/high-availability/maa.html — free official architecture guidance.
+- Oracle Database Backup and Recovery documentation: https://docs.oracle.com/en/database/oracle/oracle-database/ — free official documentation.
+- NIST SP 800-34 Rev. 1, Contingency Planning Guide: https://csrc.nist.gov/pubs/sp/800/34/r1/final — free government guidance.
+- NIST SP 800-207, Zero Trust Architecture: https://csrc.nist.gov/pubs/sp/800/207/final — free government standard.
+- FinOps Foundation framework: https://www.finops.org/framework/ — free community framework.
 
 ## Track assessment
 Submit source, test evidence, architecture diagrams, reproducibility notes, cost/safety considerations and an oral defense.
