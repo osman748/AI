@@ -29,7 +29,7 @@ test("learner can use interactive digital-logic and calculus workspaces", async 
   await expect(page.getByRole("heading", { name: "Boolean algebra and truth tables" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Boolean gate simulator" })).toBeVisible();
   await page.getByLabel("Logic gate").selectOption("XOR");
-  await page.getByRole("button", { name: "0 · LOW" }).first().click();
+  await page.locator(".logic-input button").first().click();
   await expect(page.locator(".logic-output")).toContainText("1 · HIGH");
   await page.getByRole("button", { name: /Calculus I for computing/ }).click();
   await expect(page.getByRole("heading", { name: "Polynomial and derivative workspace" })).toBeVisible();
