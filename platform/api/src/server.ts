@@ -646,7 +646,7 @@ app.put("/api/files/:fileId/content", authenticate, express.raw({ type: "applica
     const uploaded = await fetch(presignStorageObject("PUT", asset.objectKey, 60), {
       method: "PUT",
       headers: { "Content-Type": asset.contentType },
-      body: req.body
+      body: new Uint8Array(req.body)
     });
     if (!uploaded.ok) return res.status(502).json({ error: "Private object storage rejected the upload." });
     const check = await fetch(presignStorageObject("HEAD", asset.objectKey, 60), { method: "HEAD" });
