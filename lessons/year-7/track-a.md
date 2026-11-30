@@ -214,29 +214,188 @@ Submit SQL, dataset-generation script, baseline and revised plans, representativ
 - Oracle Optimizer blog: https://blogs.oracle.com/optimizer/ — free technical guidance; verify version applicability.
 - Use only diagnostics included in the chosen edition or appropriately licensed; do not assume every diagnostic pack feature is available.
 
-## Day 4: High availability: RAC and Data Guard
+## Day 4: High availability — RAC, Data Guard, RPO and RTO
 
-**Concepts:** Compare clustered instances, replication, failover, RPO/RTO and split-brain concerns.
+**Study time:** 120–150 minutes  
+**Prerequisites:** Oracle instance/database architecture, storage, networking, transactions and failure-domain concepts.  
+**Tools:** Oracle architecture documentation, diagramming tool and optional permitted lab environment. Do not provision paid cloud or licensed infrastructure without explicit approval.
 
-**Practical / evidence:** Draw RAC/Data Guard topology and failure modes.
+### Learning outcomes
+1. Distinguish instance high availability, database disaster recovery and application resilience.
+2. Explain the roles of Oracle RAC and Data Guard at a conceptual level.
+3. Define recovery point objective (RPO) and recovery time objective (RTO).
+4. Identify failure domains and split-brain risks.
+5. Design a failover/failback runbook with measurable validation steps.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 1. Availability is a system property
+High availability is not achieved by adding one replica. The design must consider application, network, compute, storage, database, identity, DNS and operational failure modes. Define service-level objectives before choosing a technology.
 
-## Day 5: Oracle multitenant lab
+RPO is the maximum tolerable data-loss window measured in time. RTO is the target time to restore service. They are business requirements, not properties automatically guaranteed by a database product. A design must prove it can meet the targets under defined failure scenarios.
 
-**Concepts:** Plan container database, pluggable databases, tablespaces, quotas and resource isolation. Oracle licensing and container image terms must be checked.
+### 2. RAC and Data Guard are different tools
+Oracle RAC allows multiple instances to access a shared database architecture with cluster coordination. It addresses certain instance/node availability and scalability scenarios, but it does not by itself protect against every site-level disaster or logical corruption.
 
-**Practical / evidence:** Create a local permitted development container only after confirming current terms.
+Data Guard maintains standby database copies and supports role transitions such as switchover and failover. Protection mode, transport/apply lag, network capacity and operational policy determine potential data loss and recovery time. Exact options and licensing vary by Oracle edition/release.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 3. Worked failure-domain design
+A primary database runs in site A and a standby in site B. The application connects through a service endpoint that can be redirected after a controlled role transition. A site-A failure triggers a decision: if the standby is sufficiently current and the business RTO requires recovery, an authorised operator performs failover according to the runbook. After recovery, the team verifies database role, data consistency, application connectivity, job processing and monitoring before declaring service restored.
 
-## Day 6: RMAN backup and recovery
+The design must also prevent both sites from accepting conflicting writes. Fencing, quorum/role controls and clear authority are essential; “both sides are alive” is not a safe failover policy.
 
-**Concepts:** Understand backup sets, archived redo, restore/recover and point-in-time recovery.
+### 4. Guided topology exercise
+1. Draw primary, standby, application, network and monitoring components.
+2. Mark site, zone, node and storage failure domains.
+3. Define RPO/RTO and the assumptions behind them.
+4. Compare synchronous and asynchronous redo transport at a conceptual level.
+5. Identify split-brain, network partition, lag and operator-error scenarios.
+6. Define who authorises failover and how the former primary is fenced.
+7. Define failback/reinstatement steps and evidence required.
 
-**Practical / evidence:** Write a recovery runbook and perform a sandbox recovery drill.
+### 5. Independent practice
+Write a failure matrix for node loss, site loss, network partition, storage corruption, accidental deletion and credential compromise. For each, state detection signal, decision owner, recovery action, expected RPO/RTO, validation and rollback. Explain which failures RAC may address, which require Data Guard/backup, and which need application-level resilience.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 6. Knowledge check
+1. What does RPO measure?  
+   **Answer:** The maximum tolerable data-loss interval.
+2. What does RTO measure?  
+   **Answer:** The target time to restore service.
+3. Does RAC replace disaster recovery planning?  
+   **Answer:** No. It addresses certain cluster/instance availability cases, not all site-level or logical failures.
+4. What is split brain?  
+   **Answer:** Multiple partitions or nodes act as authoritative writers when they should not, risking conflicting state.
+5. Why test failback as well as failover?  
+   **Answer:** Returning to the intended topology is a separate operational procedure with its own data-consistency and risk checks.
+
+### 7. Mastery evidence
+Submit architecture/failure-domain diagrams, RPO/RTO justification, failure matrix, failover and failback runbooks, operator authorization model and a tabletop exercise record.
+
+### 8. References
+- Oracle Data Guard Concepts and Administration: https://docs.oracle.com/en/database/oracle/oracle-database/ — free official documentation; choose the exact release.
+- Oracle Real Application Clusters documentation: https://docs.oracle.com/en/database/oracle/oracle-database/ — free official documentation.
+- Oracle Maximum Availability Architecture: https://www.oracle.com/database/technologies/high-availability/maa.html — free official architecture guidance.
+- NIST contingency planning guidance: https://csrc.nist.gov/pubs/sp/800/34/r1/final — free government guidance.
+
+## Day 5: Oracle multitenant architecture and controlled lab
+
+**Study time:** 120–150 minutes  
+**Prerequisites:** Oracle schemas, privileges, tablespaces, instance/database architecture and storage basics.  
+**Tools:** A permitted Oracle Free/local environment or an approved institutional lab. Verify current Oracle licensing, edition limits, image terms and platform compatibility before installation.
+
+### Learning outcomes
+1. Explain container databases (CDBs) and pluggable databases (PDBs).
+2. Distinguish common users and local users.
+3. Describe tablespace, service and resource-isolation considerations.
+4. Perform a controlled PDB lifecycle exercise in an approved sandbox.
+5. Document edition, licensing and operational constraints accurately.
+
+### 1. Multitenant model
+In Oracle's multitenant architecture, a container database hosts pluggable databases. A PDB provides a logical database boundary for application data and metadata while sharing parts of the instance infrastructure. A CDB includes a root container and may include a seed used to create PDBs. Common and local users have different scope and privileges.
+
+This architecture can simplify consolidation and lifecycle management, but it does not mean PDBs are equivalent to independent physical servers or that all isolation risks disappear.
+
+### 2. Worked design
+An institution hosts separate PDBs for development and production-like testing. A common administrative user performs controlled CDB-level tasks, while application users are local to their PDB and receive only required object privileges. Each PDB has documented services, resource controls, backup/recovery policy and lifecycle ownership. The production PDB is not exposed through the same credentials or endpoints as a student lab.
+
+### 3. Guided sandbox lab
+Only after confirming a permitted environment:
+1. Record Oracle version, edition, deployment model and applicable licence/usage terms.
+2. Inspect CDB/PDB status using supported views and documented commands.
+3. Create a disposable PDB only if the edition and environment allow it.
+4. Create a local user and grant the minimum required privileges.
+5. Connect through a PDB-specific service and verify current container.
+6. Create a sample table and test isolation from another PDB.
+7. Close/open the PDB and verify service availability.
+8. Remove the disposable PDB using documented safe procedures and verify cleanup.
+
+If a permitted Oracle environment is unavailable, complete the topology/privilege design and use a non-Oracle relational database to practise general schema isolation. Clearly label that as a conceptual comparison, not an Oracle hands-on lab.
+
+### 4. Independent practice
+Design a CDB/PDB layout for development, testing, reporting and production. Define common/local users, services, tablespaces, resource controls, backup strategy and upgrade path. Identify which operations require CDB-level privilege and which should be delegated within a PDB.
+
+### 5. Knowledge check
+1. What is a PDB?  
+   **Answer:** A pluggable database hosted within a container database.
+2. What is the CDB root used for?  
+   **Answer:** Container-wide metadata and common administration functions, according to the Oracle version/architecture.
+3. Are common and local users interchangeable?  
+   **Answer:** No. Their scope and visibility differ.
+4. Does PDB separation eliminate all cross-tenant risk?  
+   **Answer:** No. Shared infrastructure, privileged administrators, network access and configuration still require controls.
+5. What must be checked before installing an Oracle lab image?  
+   **Answer:** Current licensing, edition restrictions, image terms and platform compatibility.
+
+### 6. Mastery evidence
+Submit a CDB/PDB topology, user/privilege matrix, service map, resource-isolation plan, exact environment/version record and lab evidence or a clearly labelled conceptual alternative.
+
+### 7. References
+- Oracle Multitenant Administrator's Guide: https://docs.oracle.com/en/database/oracle/oracle-database/ — free official documentation; use the target release.
+- Oracle Database Licensing Information User Manual: https://docs.oracle.com/en/database/oracle/oracle-database/ — free official licensing reference; verify current edition/terms.
+- Oracle Database Free: https://www.oracle.com/database/free/ — official product page; terms and limits can change.
+- Oracle Database Security Guide: https://docs.oracle.com/en/database/oracle/oracle-database/ — free official documentation.
+
+## Day 6: RMAN backup, restore and recovery drills
+
+**Study time:** 120–150 minutes  
+**Prerequisites:** Database files, redo/undo concepts, transactions, storage and recovery objectives.  
+**Tools:** Approved disposable Oracle sandbox with RMAN access, isolated backup destination and a recovery runbook. Do not practise destructive recovery on production.
+
+### Learning outcomes
+1. Distinguish backup, restore and recover.
+2. Explain full/incremental backups, archived redo and recovery windows.
+3. Design a backup strategy around RPO/RTO and retention.
+4. Perform a controlled restore/recovery drill in a disposable environment.
+5. Verify backups through restore tests rather than relying on job-success messages.
+
+### 1. Backup is not recovery
+A backup is a copy of data needed to reconstruct a database. Restore copies required files back to a target location. Recovery applies redo (and other required information) to make restored files consistent at a desired point. A successful backup job does not prove the database can be recovered; restore/recovery tests are required.
+
+### 2. RMAN concepts
+Recovery Manager (RMAN) manages Oracle backup and recovery operations. It can create backup sets and image copies, manage archived redo, validate backup contents and support point-in-time recovery. Exact commands and options depend on database version, configuration and privileges.
+
+A backup plan must define control-file/spfile protection, data-file backups, archived redo retention, encryption/key management, off-host copies, retention policy and restore testing. Keep backup credentials and encryption keys separate from the database host where possible.
+
+### 3. Worked recovery scenario
+A developer accidentally drops a table at 14:10. The team confirms the incident time, identifies the required recovery objective and checks available backups/archived redo. If supported and authorised, a point-in-time recovery strategy may restore the relevant database or use a separate auxiliary/flashback approach to recover the object. The operator validates recovered data, records the recovery point and coordinates application reconciliation.
+
+Do not immediately restore the entire production database without assessing scope; that can destroy valid transactions committed after the target time.
+
+### 4. Guided lab
+In a disposable environment:
+1. Record database version and current backup configuration.
+2. Create a small test schema and known rows.
+3. Perform a documented RMAN backup.
+4. Insert additional rows and force log switches as appropriate.
+5. Simulate a controlled data loss in the sandbox.
+6. Restore and recover to the planned target.
+7. Verify row counts and checksums against expected values.
+8. Record elapsed recovery time and data-loss window.
+9. Confirm the backup and encryption material remain accessible from a separate location.
+
+If RMAN access is unavailable, produce a detailed runbook and perform an equivalent restore drill on a non-production database, explicitly stating that it is not an Oracle RMAN execution.
+
+### 5. Independent practice
+Design backup and recovery for a multi-tenant learning platform with a stated RPO of 15 minutes and RTO of 2 hours. Define backup frequency, archived redo protection, offsite copy, encryption, retention, restore test cadence and operator responsibilities. Estimate storage cost and identify the risk if encryption keys are lost.
+
+### 6. Knowledge check
+1. What is the difference between restore and recover?  
+   **Answer:** Restore copies backup files to the target; recover applies redo/changes to reach a consistent target point.
+2. Does a successful backup job prove recoverability?  
+   **Answer:** No. Restore/recovery drills are required.
+3. Why protect archived redo?  
+   **Answer:** It supports recovery beyond the last data-file backup and reduces potential data loss.
+4. Why store backups away from the primary host/site?  
+   **Answer:** To reduce correlated loss from host, site, ransomware or operator failures.
+5. Why must recovery time be measured?  
+   **Answer:** The RTO is an operational objective that must be demonstrated, not assumed.
+
+### 7. Mastery evidence
+Submit backup policy, RMAN scripts or clearly labelled alternative runbook, restore/recovery transcript, integrity checks, measured RPO/RTO, key-management plan and a post-drill review.
+
+### 8. References
+- Oracle Backup and Recovery User's Guide: https://docs.oracle.com/en/database/oracle/oracle-database/ — free official documentation; select exact release.
+- Oracle RMAN Reference: https://docs.oracle.com/en/database/oracle/oracle-database/ — free official command reference.
+- NIST contingency planning guide: https://csrc.nist.gov/pubs/sp/800/34/r1/final — free government guidance.
+- CISA ransomware guidance: https://www.cisa.gov/stopransomware — free security guidance.
 
 ## Day 7: Terraform, Argo CD and Istio
 
