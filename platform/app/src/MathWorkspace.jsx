@@ -32,7 +32,7 @@ export default function MathWorkspace() {
       x: 30 + (point.x + 5) * 54,
       y: 170 - ((point.y - min) / span) * 140
     }));
-    return { path: points.map((point, index) => (index ? 'L' : 'M') + point.x.toFixed(2) + ' ' + point.y.toFixed(2)).join(' '), min, max };
+    return { path: points.map((point, index) => (index ? 'L' : 'M') + point.x.toFixed(2) + ' ' + point.y.toFixed(2)).join(' '), min, max, hasZero: min <= 0 && max >= 0, zeroY: 170 - ((0 - min) / span) * 140 };
   }, [parsed]);
   const format = value => Number(value.toFixed(5)).toString();
 
@@ -54,7 +54,7 @@ export default function MathWorkspace() {
     </div>}
     {plot && <div className="math-plot">
       <svg viewBox="0 0 600 200" role="img" aria-label="Polynomial graph from x equals minus five to five">
-        <line x1="30" y1="100" x2="570" y2="100" stroke="currentColor" opacity=".35"/>
+        {plot.hasZero && <line x1="30" y1={plot.zeroY} x2="570" y2={plot.zeroY} stroke="currentColor" opacity=".35"/>}
         <line x1="300" y1="20" x2="300" y2="180" stroke="currentColor" opacity=".35"/>
         <path d={plot.path} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
