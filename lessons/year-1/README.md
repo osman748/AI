@@ -296,6 +296,10 @@ Choose the best answer for each question. Try to answer before revealing the exp
 - Syntax errors prevent parsing; runtime errors occur during execution.
 - A reliable beginner workflow is predict → run → inspect → explain → test again.
 
+### Mastery evidence
+
+Submit the two small programs, a trace of one expression evaluation, an explanation of one syntax or runtime error you corrected, and test output for normal and boundary inputs. A learner should be able to explain why each result is correct, not merely show that the program ran.
+
 ## 11. References and further study
 
 The following resources are selected for this lesson's exact topics. Access and licensing are not interchangeable: free-to-read does not automatically mean open-licensed.
@@ -1148,7 +1152,7 @@ For each requirement, write a Boolean expression before writing Python.
 
 For each one, test all meaningful edge cases. In particular, test values exactly on a threshold: 100, 50, 0 and 40.
 
-## 9. Independent practical lab
+## 9. Independent practice — practical lab
 
 Write a Python function called `classify_temperature(celsius)` that returns:
 
@@ -2348,196 +2352,1146 @@ Submit the aggregation program, unit tests, examples of set operations, a brief 
 - Python `collections.Counter` and `defaultdict`: https://docs.python.org/3/library/collections.html — free official documentation.
 - Python data model, `__hash__` and `__eq__`: https://docs.python.org/3/reference/datamodel.html#object.__hash__ — free official language reference.
 
-## Day 11: Iteration protocol: iter and next
+## Day 11: Python's iteration protocol — iterators, iter and next
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+**Study time:** 90–120 minutes  
+**Prerequisites:** Python functions, loops, lists, dictionaries, exceptions and object references.  
+**Tools:** Python 3.11+, terminal, editor and optional pytest.
 
-### Lesson notes
-Explain iterable versus iterator, iter(obj), next(it), StopIteration and single-pass iterator state.
+### Learning outcomes
+By the end of this lesson, you should be able to:
+1. Distinguish an iterable from an iterator.
+2. Explain the roles of `iter()`, `next()` and `StopIteration`.
+3. Trace how a `for` loop consumes an iterator.
+4. Implement a small custom iterator with a well-defined state invariant.
+5. Explain why iterators are usually one-pass and how that differs from a reusable collection.
 
-### Guided practical
-Build a custom iterator class implementing __iter__ and __next__ with a finite sequence.
+### 1. The problem iteration solves
+A loop needs a consistent way to obtain the next value from many different kinds of data. A list, file object, dictionary view and generator can all be used in a `for` loop even though their internal structures differ. Python provides an iteration protocol so the loop does not need to know how each object stores its data.
 
-### Independent exercise and evidence
-Demonstrate iterator exhaustion and explain why a second pass differs.
+An **iterable** is an object from which an iterator can be obtained, commonly by implementing `__iter__`. An **iterator** produces values one at a time and remembers its current position. It implements `__next__`; when no values remain, it raises `StopIteration`.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+### 2. What a for loop does
+Conceptually, this code:
 
-## Day 12: Generators and lazy evaluation
+```python
+for value in [10, 20, 30]:
+    print(value)
+```
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+behaves like:
 
-### Lesson notes
-Explain yield, generator state, lazy evaluation, memory trade-offs and generator expressions.
+```python
+items = iter([10, 20, 30])
+while True:
+    try:
+        value = next(items)
+    except StopIteration:
+        break
+    print(value)
+```
 
-### Guided practical
-Convert a list-producing pipeline into a generator pipeline and measure items consumed.
+The loop calls `iter` once, repeatedly calls `next`, and stops when `StopIteration` is raised. It does not repeatedly index the list. This protocol is why the same syntax works with streams and lazy data sources.
 
-### Independent exercise and evidence
-Compare memory/work behavior for eager and lazy processing.
+### 3. Worked example: inspect an iterator
+```python
+numbers = [4, 7, 9]
+cursor = iter(numbers)
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+print(next(cursor))  # 4
+print(next(cursor))  # 7
+print(next(cursor))  # 9
+# next(cursor) now raises StopIteration
+```
+
+The list is reusable: calling `iter(numbers)` again creates a new iterator starting at the beginning. The iterator `cursor` is stateful and has already consumed three values. Calling `list(cursor)` now produces an empty list.
+
+### 4. Worked example: a custom iterator
+```python
+class Countdown:
+    def __init__(self, start):
+        self.current = start
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.current < 1:
+            raise StopIteration
+        value = self.current
+        self.current -= 1
+        return value
+
+print(list(Countdown(3)))  # [3, 2, 1]
+```
+
+The invariant is: `current` is the next value to produce. Each successful call returns the current value and decreases it by one. Once it falls below one, every subsequent call raises `StopIteration`. Returning `self` from `__iter__` makes this object both iterable and its own iterator; it is therefore one-pass.
+
+### 5. Guided practice
+1. Create a list and call `iter` on it.
+2. Call `next` twice and record the returned values.
+3. Create a second iterator from the same list and show that it starts at the beginning.
+4. Exhaust the first iterator and catch `StopIteration`.
+5. Modify Countdown to count down by two. State the invariant and test start values 0, 1, 2 and 7.
+6. Use `for` to consume the custom iterator and explain why you should not manually catch `StopIteration` inside an ordinary loop body.
+
+### 6. Independent practice
+Implement `TakeFirst(iterable, limit)` as an iterator that yields at most `limit` values from another iterable. Validate that the limit is a non-negative integer. Test:
+- empty input;
+- limit zero;
+- limit smaller than input length;
+- limit larger than input length;
+- a one-pass iterator as input.
+
+Do not convert the entire input to a list. Your implementation should consume values lazily and must not request an extra value after reaching the limit.
+
+### 7. Knowledge check
+1. What is the difference between an iterable and an iterator?  
+   **Answer:** An iterable can produce an iterator; an iterator produces successive values and maintains consumption state.
+2. What does `iter(x)` do?  
+   **Answer:** It obtains an iterator from x by using the iteration protocol.
+3. What signals that an iterator is exhausted?  
+   **Answer:** `next()` raises `StopIteration`.
+4. Why does a list iterator usually not restart after exhaustion?  
+   **Answer:** It is a stateful iterator that has advanced past the final element; request a new iterator from the list to start again.
+5. Why is laziness useful?  
+   **Answer:** It can avoid materializing all values in memory and can process streams incrementally.
+
+### 8. Mastery evidence
+Submit the custom iterator, unit tests, a trace of iterator state after each call and a short explanation of iterable, iterator, `StopIteration` and one-pass consumption. Include the exact Python version and test command.
+
+### 9. References
+- Python documentation, *Iterator Types*: https://docs.python.org/3/library/stdtypes.html#iterator-types — free official documentation.
+- Python documentation, *Iterator Protocol*: https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator — free official documentation.
+- Python language reference, *The for statement*: https://docs.python.org/3/reference/compound_stmts.html#the-for-statement — free specification.
+- Python tutorial, *Looping Techniques*: https://docs.python.org/3/tutorial/datastructures.html#looping-techniques — free official tutorial.
+
+## Day 12: Generators, yield and lazy evaluation
+
+**Study time:** 90–120 minutes  
+**Prerequisites:** Day 11's iteration protocol, functions, loops, exceptions and basic memory reasoning.  
+**Tools:** Python 3.11+, terminal and editor.
+
+### Learning outcomes
+1. Explain how a generator function differs from an ordinary function.
+2. Use `yield` to produce a sequence lazily.
+3. Trace generator suspension and resumption.
+4. Use generator expressions and generator pipelines.
+5. Identify cases where lazy evaluation saves memory and cases where it complicates debugging or repeated access.
+
+### 1. From iterator classes to generators
+A custom iterator requires explicit state and a `__next__` method. A generator function lets Python manage much of that state. When a function contains `yield`, calling it returns a generator iterator. The function body does not run to completion immediately; execution pauses at each `yield` and resumes when the consumer requests the next value.
+
+A generator is one-pass. Once exhausted, it does not automatically restart. If values must be traversed repeatedly, create a new generator or materialize a collection when the data size makes that appropriate.
+
+### 2. Worked example: generator state
+```python
+def count_up_to(limit):
+    current = 1
+    while current <= limit:
+        yield current
+        current += 1
+
+numbers = count_up_to(3)
+print(next(numbers))  # 1
+print(next(numbers))  # 2
+print(list(numbers))  # [3]
+```
+
+The first call to `next` starts the function and runs until `yield current`. The local variable `current` is preserved while suspended. The next call resumes after the yield, increments the value and reaches the next yield. After the final value, the function returns and the generator raises `StopIteration`.
+
+### 3. Generator expressions and pipelines
+A list comprehension creates a list immediately:
+
+```python
+squares = [n * n for n in range(1_000_000)]
+```
+
+A generator expression produces values on demand:
+
+```python
+squares = (n * n for n in range(1_000_000))
+```
+
+A pipeline can combine transformations without building intermediate lists:
+
+```python
+values = (n for n in range(20))
+evens = (n for n in values if n % 2 == 0)
+squares = (n * n for n in evens)
+print(list(squares))
+```
+
+The final `list` consumes the pipeline. Until then, the intermediate generator expressions retain only the state needed to continue iteration rather than storing every result.
+
+### 4. Worked example: stream a file
+```python
+def nonempty_lines(path):
+    with open(path, encoding="utf-8") as source:
+        for line in source:
+            cleaned = line.strip()
+            if cleaned:
+                yield cleaned
+
+for line in nonempty_lines("notes.txt"):
+    print(line)
+```
+
+The generator opens the file when iteration begins and yields one cleaned line at a time. The context manager closes the file when iteration finishes normally or the generator is closed. If a consumer stops early, explicitly close the generator or use a context-managed pattern for resources where deterministic cleanup matters.
+
+### 5. Guided lab
+1. Write a generator for the first n positive integers.
+2. Write a generator that yields only even values from an iterable.
+3. Chain a filter and transform using generator expressions.
+4. Compare a list comprehension and generator expression with a small input; inspect their types and consumption behaviour.
+5. Use `next` to consume part of a generator, then use a loop to consume the remainder.
+6. Attempt to iterate the exhausted generator again and explain the result.
+
+### 6. Independent practice
+Implement a log-processing pipeline that:
+- reads a text file line by line;
+- skips blank lines;
+- yields only lines containing a chosen severity label;
+- extracts a timestamp and message;
+- counts matching lines without storing every line in a list.
+
+Test an empty file, a file with blank lines and a malformed record. Document what happens if parsing fails halfway through. Do not claim that generators make every program faster; measure memory and runtime for the workload you care about.
+
+### 7. Knowledge check
+1. What does calling a generator function return?  
+   **Answer:** A generator iterator; the function body executes as values are requested.
+2. What does `yield` do?  
+   **Answer:** It produces a value and suspends the generator, preserving local state for resumption.
+3. Can an exhausted generator be restarted by calling `iter` on it?  
+   **Answer:** No. Create a new generator by calling the generator function again.
+4. When does a generator expression compute each value?  
+   **Answer:** When the consumer requests it.
+5. Is lazy evaluation always faster?  
+   **Answer:** No. It can reduce memory use but may add per-item overhead or make repeated traversal impossible without recreation.
+
+### 8. Mastery evidence
+Submit three generators, tests for partial and full consumption, a file-processing pipeline and a brief comparison of eager versus lazy memory behaviour. State how resource cleanup is guaranteed.
+
+### 9. References
+- Python tutorial, *Generators*: https://docs.python.org/3/tutorial/classes.html#generators — free official tutorial.
+- Python language reference, *Yield expressions*: https://docs.python.org/3/reference/expressions.html#yield-expressions — free specification.
+- PEP 255, *Simple Generators*: https://peps.python.org/pep-0255/ — free Python Enhancement Proposal.
+- Python documentation, *Generator-iterator methods*: https://docs.python.org/3/reference/expressions.html#generator-iterator-methods — free official reference.
 
 ## Day 13: Exceptions, debugging and pytest
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+**Study time:** 100–130 minutes  
+**Prerequisites:** Python functions, control flow, files, data structures and basic command-line use.  
+**Tools:** Python 3.11+, terminal, editor and pytest.
 
-### Lesson notes
-Use try/except/else/finally, raise, assertions, tracebacks and test isolation. Introduce pytest test functions and parametrization.
+### Learning outcomes
+1. Distinguish syntax errors, runtime exceptions and incorrect program results.
+2. Use try/except/else/finally without hiding unexpected failures.
+3. Raise meaningful exceptions when a function's contract is violated.
+4. Debug with tracebacks, breakpoints and minimal reproducible examples.
+5. Write automated tests with pytest, including boundary and failure cases.
 
-### Guided practical
-Test the grade and leap-year functions; reproduce and fix a deliberate exception bug.
+### 1. Errors are evidence
+A syntax error prevents Python from parsing the program. A runtime exception occurs while executing valid syntax, such as dividing by zero or opening a missing file. A logical error produces a result that is wrong even though the program runs without raising an exception.
 
-### Independent exercise and evidence
-Provide tests, test output and a concise debugging record.
+Different failures require different responses. Read the traceback from the final exception line upward to locate the call path. The last line names the exception and often explains the immediate cause; earlier frames show how execution reached it.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+### 2. Exception handling and contracts
+Use exceptions for exceptional conditions and make function contracts explicit:
 
-## Day 14: Object-oriented foundations
+```python
+def average(values):
+    if not values:
+        raise ValueError("values must not be empty")
+    return sum(values) / len(values)
+```
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+The caller can decide how to respond:
 
-### Lesson notes
-Explain classes, instances, attributes, methods, __init__, self and encapsulation as interface design.
+```python
+try:
+    result = average([])
+except ValueError as error:
+    print(f"Cannot calculate average: {error}")
+else:
+    print(result)
+```
 
-### Guided practical
-Model a simple bank account or course enrolment object with validated state transitions.
+Avoid a broad `except Exception:` that silently continues. It can hide programming defects and corrupt later results. Catch the narrow exception you can handle meaningfully. Use `finally` for cleanup that must occur regardless of success or failure; for files, prefer a `with` statement.
 
-### Independent exercise and evidence
-Write class tests including invalid operations and invariants.
+### 3. Worked example: identify a bug from a traceback
+```python
+def total_price(prices):
+    total = 0
+    for price in prices:
+        total += price
+    return total / len(prices)
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+print(total_price([]))
+```
+
+The traceback ends with `ZeroDivisionError` because `len(prices)` is zero. The bug is not fixed by printing zero unconditionally; first define the function's contract. Should an empty price list be invalid? Should the function return zero? Either can be valid if specified. For this lesson, choose invalid input and raise `ValueError`.
+
+### 4. Debug systematically
+1. Reproduce the failure with the smallest input.
+2. Read the complete traceback.
+3. Identify the first line in your own code that violates an assumption.
+4. Inspect variable values immediately before the failure.
+5. Form one hypothesis and test it.
+6. Add a regression test so the same defect is caught later.
+
+Use `breakpoint()` or your editor's debugger to inspect state. Avoid changing several things at once; otherwise you will not know which change fixed the problem.
+
+### 5. Guided lab: pytest
+Create `test_average.py`:
+
+```python
+import pytest
+from app import average
+
+def test_average_of_positive_values():
+    assert average([2, 4, 6]) == 4
+
+def test_average_accepts_negative_values():
+    assert average([-2, 2]) == 0
+
+def test_average_rejects_empty_input():
+    with pytest.raises(ValueError, match="not be empty"):
+        average([])
+```
+
+Run:
+
+```sh
+python -m pip install pytest
+python -m pytest -q
+```
+
+The test suite checks normal values, a boundary case and a documented error condition. A test that merely repeats the implementation logic can repeat the same bug; choose expected values independently.
+
+### 6. Independent practice
+Write a function that parses a line containing a product code and integer quantity. Define rules for:
+- missing fields;
+- extra fields;
+- non-integer quantity;
+- negative quantity;
+- valid zero quantity.
+
+Write at least six pytest tests, including one test for each invalid case. Add a regression test for any bug you discover. Keep input parsing separate from business logic so each can be tested independently.
+
+### 7. Knowledge check
+1. What is the difference between a syntax error and a logical error?  
+   **Answer:** A syntax error prevents parsing; a logical error allows execution but produces incorrect behaviour.
+2. Why avoid silently catching every exception?  
+   **Answer:** It can hide defects and leave the program in an invalid state.
+3. What does `pytest.raises` verify?  
+   **Answer:** That the code under test raises the expected exception.
+4. What is a regression test?  
+   **Answer:** A test that protects against reintroducing a previously fixed defect.
+5. What is the first step in debugging?  
+   **Answer:** Reproduce the failure reliably, ideally with a minimal example.
+
+### 8. Mastery evidence
+Submit the implementation, pytest suite, exact test command and output, one annotated traceback and a debugging note describing the hypothesis tested. Your suite must cover valid inputs, boundaries and invalid inputs.
+
+### 9. References
+- Python tutorial, *Errors and Exceptions*: https://docs.python.org/3/tutorial/errors.html — free official tutorial.
+- Python documentation, *Built-in Exceptions*: https://docs.python.org/3/library/exceptions.html — free official reference.
+- pytest documentation, *Getting Started*: https://docs.pytest.org/en/stable/getting-started.html — free documentation.
+- Python debugger documentation, `pdb`: https://docs.python.org/3/library/pdb.html — free official documentation.
+- Python style guide, PEP 8: https://peps.python.org/pep-0008/ — free standard.
+
+## Day 14: Object-oriented foundations — classes, state and invariants
+
+**Study time:** 100–120 minutes  
+**Prerequisites:** Python functions, dictionaries, lists, exceptions and basic data modelling.  
+**Tools:** Python 3.11+, terminal, editor and pytest.
+
+### Learning outcomes
+1. Distinguish a class from an instance and an attribute from a local variable.
+2. Explain the purpose of `self` and the instance method call model.
+3. Define object invariants and protect them through methods.
+4. Distinguish mutable instance state from class-level attributes.
+5. Test object behaviour rather than relying only on printed output.
+
+### 1. Why classes?
+A class defines a type of object: the data it carries and the operations that make sense for that data. An instance is one concrete object created from the class. Classes are useful when data and behaviour belong together and when the program needs multiple independent instances that obey the same rules.
+
+Do not create a class for every noun in a problem. A simple function and dictionary may be clearer for a small transformation. Use a class when the object has meaningful state, invariants or a lifecycle.
+
+### 2. Worked example: a bank account model
+```python
+class BankAccount:
+    def __init__(self, owner, opening_balance=0):
+        if not owner.strip():
+            raise ValueError("owner is required")
+        if opening_balance < 0:
+            raise ValueError("opening balance cannot be negative")
+        self.owner = owner
+        self._balance = opening_balance
+
+    @property
+    def balance(self):
+        return self._balance
+
+    def deposit(self, amount):
+        if amount <= 0:
+            raise ValueError("deposit must be positive")
+        self._balance += amount
+
+    def withdraw(self, amount):
+        if amount <= 0:
+            raise ValueError("withdrawal must be positive")
+        if amount > self._balance:
+            raise ValueError("insufficient funds")
+        self._balance -= amount
+```
+
+The invariant is that balance never becomes negative through the public operations. The constructor establishes a valid initial state; deposit and withdraw preserve the invariant. The underscore in `_balance` signals internal-use convention, not strict privacy. Python does not make this attribute inaccessible.
+
+### 3. Understand self and instance state
+When you call `account.deposit(10)`, Python binds the instance to the method's first parameter, conventionally named `self`. Two BankAccount instances have separate `_balance` attributes. If you instead define a mutable list at class scope, all instances may share that same list; this is a common bug.
+
+### 4. Guided practice
+1. Create two accounts with different opening balances.
+2. Deposit into one account and prove the other account is unchanged.
+3. Attempt a negative deposit and an overdrawn withdrawal.
+4. Verify that invalid operations raise the documented exception and leave the original balance unchanged.
+5. Add a method that transfers money between two accounts. Decide how to ensure both accounts are updated only if the transfer is valid.
+6. Write down the class invariant and identify which methods can change the state.
+
+### 5. Independent practice
+Model a library Book and Loan system. Define:
+- book identifier and title;
+- whether the book is currently loaned;
+- a borrow operation that rejects an already-loaned book;
+- a return operation that rejects a book that is not loaned.
+
+Write tests for normal transitions, invalid transitions and two independent books. Keep the model independent of console input and file storage.
+
+### 6. Knowledge check
+1. What is a class?  
+   **Answer:** A definition of the data and behaviour for instances of a type.
+2. What is an instance?  
+   **Answer:** A concrete object created from a class.
+3. Why is `self` used?  
+   **Answer:** It refers to the instance on which an instance method is operating.
+4. What is an invariant?  
+   **Answer:** A condition that must remain true for every valid object state.
+5. Does a leading underscore enforce privacy in Python?  
+   **Answer:** No. It is a convention indicating that an attribute is intended for internal use.
+
+### 7. Mastery evidence
+Submit the class, tests for at least six valid and invalid state transitions, a written invariant and a short explanation of instance versus class attributes. Demonstrate that failed operations do not corrupt object state.
+
+### 8. References
+- Python tutorial, *Classes*: https://docs.python.org/3/tutorial/classes.html — free official tutorial.
+- Python documentation, *Data model*: https://docs.python.org/3/reference/datamodel.html — free language reference.
+- Python documentation, *unittest*: https://docs.python.org/3/library/unittest.html — free standard-library testing reference.
+- pytest documentation: https://docs.pytest.org/en/stable/ — free testing documentation.
 
 ## Day 15: Composition, inheritance and polymorphism
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+**Study time:** 100–120 minutes  
+**Prerequisites:** Day 14 classes and instance methods, functions, exceptions and basic interface design.  
+**Tools:** Python 3.11+, terminal, editor and pytest.
 
-### Lesson notes
-Compare composition and inheritance; explain overriding, dynamic dispatch and substitutability at an introductory level.
+### Learning outcomes
+1. Explain inheritance as an “is-a” relationship and composition as a “has-a” relationship.
+2. Override a method while preserving a documented base-class contract.
+3. Use polymorphism to write code that depends on behaviour rather than concrete class names.
+4. Recognize fragile base-class and deep-inheritance designs.
+5. Choose composition or inheritance with a reasoned trade-off.
 
-### Guided practical
-Create a base notification interface and two implementations; prefer composition when behavior varies independently.
+### 1. Inheritance and composition
+Inheritance allows a subclass to reuse and specialize behaviour from a base class. It is appropriate when the subtype can safely be used wherever the base type is expected. Composition builds an object from other objects and delegates work to them. It is often more flexible because components can be replaced without creating a large inheritance tree.
 
-### Independent exercise and evidence
-Draw a class relationship diagram and justify one composition/inheritance decision.
+The Liskov substitution principle is a useful design test: code that works with the base type should continue to behave correctly when given a valid subtype. A subclass that strengthens preconditions or breaks promised postconditions may violate the contract.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+### 2. Worked example: polymorphic notifications
+```python
+class Notifier:
+    def send(self, message):
+        raise NotImplementedError
 
-## Day 16: Abstract data structures and algorithmic thinking
+class ConsoleNotifier(Notifier):
+    def send(self, message):
+        return f"console: {message}"
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+class RecordingNotifier(Notifier):
+    def __init__(self):
+        self.messages = []
 
-### Lesson notes
-Introduce stack, queue, map and set as abstract data types; distinguish interface from implementation; estimate simple operation costs.
+    def send(self, message):
+        self.messages.append(message)
+        return "recorded"
 
-### Guided practical
-Implement stack and queue using Python lists or collections.deque and test operation sequences.
+def announce(notifier, message):
+    return notifier.send(message)
+```
 
-### Independent exercise and evidence
-State invariants and compare implementation trade-offs.
+The `announce` function does not need to know which concrete notifier it receives. Both objects provide the same behaviour contract. This is polymorphism: the same operation can produce different implementation behaviour depending on the object.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+### 3. Worked example: composition
+```python
+class Formatter:
+    def format(self, message):
+        return message.strip().upper()
 
-## Day 17: Calculus I for computing: functions and limits
+class NotificationService:
+    def __init__(self, notifier, formatter):
+        self.notifier = notifier
+        self.formatter = formatter
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+    def announce(self, message):
+        clean = self.formatter.format(message)
+        return self.notifier.send(clean)
+```
 
-### Lesson notes
-Review functions, domain/range, graphs, limits and continuity; connect limits to local behavior and numerical approximation.
+The service has a formatter and a notifier. It does not inherit from either. Tests can inject a fake notifier or a different formatter without changing the service's inheritance hierarchy.
 
-### Guided practical
-Estimate limits numerically with Python tables and sketch simple functions.
+### 4. Guided comparison
+Implement two designs for a report exporter:
+- inheritance: CSVExporter and JSONExporter inherit from Exporter;
+- composition: ReportService receives a serializer object.
 
-### Independent exercise and evidence
-Explain a limit using both numeric evidence and the formal idea.
+Compare how each design handles adding a third output format, testing, configuration and shared behaviour. Do not assume one design is always superior; explain the coupling introduced by each.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+### 5. Independent practice
+Build a small payment-processing model using a PaymentMethod behaviour contract. Implement two safe test-only methods (for example, a recording method and a mock wallet); do not connect to a real payment service. Use composition to inject the selected method into a Checkout service. Test successful and failed results without exposing secrets or making network requests.
 
-## Day 18: Derivatives and optimization
+### 6. Knowledge check
+1. What relationship is commonly modelled by inheritance?  
+   **Answer:** An “is-a” subtype relationship where the subclass preserves the base contract.
+2. What relationship is commonly modelled by composition?  
+   **Answer:** A “has-a” relationship in which one object contains or delegates to another.
+3. What is polymorphism?  
+   **Answer:** Different concrete objects can be used through a shared behaviour contract.
+4. Why can deep inheritance become fragile?  
+   **Answer:** Behaviour and state become tightly coupled across a hierarchy, making changes and reasoning harder.
+5. Does composition remove all coupling?  
+   **Answer:** No. It changes where coupling occurs; interfaces and clear contracts are still needed.
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+### 7. Mastery evidence
+Submit both exporter designs, the composed notification or checkout service, automated tests and a decision note explaining which design you would maintain and why. Include one example of a subtype that would violate the base contract and how you would redesign it.
 
-### Lesson notes
-Define derivative as limit of difference quotient, apply power/product/chain rules and interpret slope/rate of change.
+### 8. References
+- Python tutorial, *Inheritance*: https://docs.python.org/3/tutorial/classes.html#inheritance — free official tutorial.
+- Python typing documentation, *Protocols*: https://docs.python.org/3/library/typing.html#typing.Protocol — free official reference.
+- Liskov and Wing, *A Behavioral Notion of Subtyping*: https://doi.org/10.1145/197320.197383 — research paper; access may vary.
+- Python documentation, *abc*: https://docs.python.org/3/library/abc.html — free standard-library reference.
 
-### Guided practical
-Differentiate simple functions by hand; use numerical finite differences to check results.
+## Day 16: Abstract data types and algorithmic problem solving
 
-### Independent exercise and evidence
-Solve a basic optimization problem and compare analytic/numeric answers.
+**Study time:** 100–130 minutes  
+**Prerequisites:** Lists, dictionaries, sets, classes, loops, functions and Big-O intuition.  
+**Tools:** Python 3.11+, terminal, editor and pytest.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+### Learning outcomes
+1. Define an abstract data type by its operations and behavioural contract.
+2. Distinguish an abstract data type from one concrete implementation.
+3. Choose list, stack, queue, set or dictionary based on required operations.
+4. Analyze simple time and space costs using input size.
+5. Test an implementation against its contract rather than its internal representation.
+
+### 1. Abstract data types
+An abstract data type (ADT) describes what operations are available and what they mean, without prescribing the internal representation. A stack supports push, pop and peek with last-in, first-out semantics. A queue supports enqueue and dequeue with first-in, first-out semantics. A set supports membership without duplicates. Multiple data structures can implement the same ADT with different performance trade-offs.
+
+This distinction helps separate program requirements from implementation choices.
+
+### 2. Worked example: stack
+```python
+class Stack:
+    def __init__(self):
+        self._items = []
+
+    def push(self, value):
+        self._items.append(value)
+
+    def pop(self):
+        if not self._items:
+            raise IndexError("pop from empty stack")
+        return self._items.pop()
+
+    def peek(self):
+        if not self._items:
+            raise IndexError("peek from empty stack")
+        return self._items[-1]
+
+    def is_empty(self):
+        return not self._items
+```
+
+The list is a concrete implementation; the stack is the ADT. The contract says the most recently pushed item is the next popped item. The empty-stack behaviour is explicitly defined with an exception.
+
+### 3. Complexity reasoning
+For a Python list used as a stack, append and pop at the end are amortized O(1). Removing the first element with `pop(0)` is O(n) because later elements must shift. A deque is a better queue implementation because append and popleft are approximately O(1) at either end.
+
+Big-O describes growth as input size increases; it does not tell you exact wall-clock time. Constant factors, memory allocation, cache behaviour and the input distribution also matter.
+
+### 4. Guided practice
+1. Implement a queue using `collections.deque`.
+2. Write tests for empty queue, one element, several elements and FIFO order.
+3. Implement a balanced-bracket checker using a stack.
+4. Trace the stack contents for `{[()]}` and for `{[(])}`.
+5. Compare list front-removal with deque popleft for increasing input sizes using `timeit`. Record machine and Python version; do not treat one noisy measurement as a universal performance law.
+
+### 5. Independent practice
+Design a simple task scheduler with a FIFO queue and a set of completed task IDs. Define operations, duplicate handling and empty behaviour. Provide tests and a short complexity table for enqueue, dequeue, membership and completion marking. Explain why the chosen structures fit the required operations.
+
+### 6. Knowledge check
+1. What does an ADT specify?  
+   **Answer:** The operations and their semantics, not a particular internal representation.
+2. What ordering does a stack use?  
+   **Answer:** Last-in, first-out.
+3. What ordering does a queue use?  
+   **Answer:** First-in, first-out.
+4. Why is `list.pop(0)` generally costly?  
+   **Answer:** Remaining elements need to shift to fill the gap.
+5. Does Big-O give exact runtime in seconds?  
+   **Answer:** No. It describes asymptotic growth and ignores many constant and hardware factors.
+
+### 7. Mastery evidence
+Submit stack and queue implementations, balanced-bracket checker, unit tests, a complexity table and a short data-structure choice rationale. Tests must verify behaviour, not inspect private list contents.
+
+### 8. References
+- Python tutorial, *Data Structures*: https://docs.python.org/3/tutorial/datastructures.html — free official tutorial.
+- Python documentation, `collections.deque`: https://docs.python.org/3/library/collections.html#collections.deque — free standard-library reference.
+- Open Data Structures: https://opendatastructures.org/ — free open textbook.
+- MIT OpenCourseWare, Introduction to Algorithms: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ — free course materials; check the syllabus and lecture coverage.
+
+## Day 17: Calculus I for computing — functions, limits and continuity
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Algebra, functions, graph interpretation, inequalities and basic coordinate geometry.  
+**Tools:** Paper or a mathematical notebook, calculator or Python for numerical checks, and a graphing tool such as Desmos (optional).
+
+### Learning outcomes
+1. Define a function, domain, range and limit using precise notation.
+2. Estimate a limit numerically and interpret it graphically.
+3. Distinguish a function value from a limiting value.
+4. Explain continuity at a point using the three required conditions.
+5. Apply limits to reason about rates, numerical stability and algorithmic behaviour.
+
+### 1. Functions as models
+A function assigns each input in its domain exactly one output. For a function `f(x)`, the domain is the set of allowed inputs and the range is the set of outputs produced. A formula alone does not fully define a function unless its domain is understood.
+
+For example, `f(x) = 1/x` is not defined at x = 0. A graph may show a curve approaching a vertical asymptote, but the function has no value at that input.
+
+### 2. What a limit means
+The notation `lim(x→a) f(x) = L` means that values of f(x) can be made arbitrarily close to L by taking x sufficiently close to a (but not necessarily equal to a). A limit describes nearby behaviour. It does not automatically equal f(a), and f(a) may be undefined.
+
+### 3. Worked example: a removable discontinuity
+For x ≠ 1, define:
+
+`f(x) = (x² − 1)/(x − 1)`
+
+Factor the numerator:
+`x² − 1 = (x − 1)(x + 1)`.
+
+For x ≠ 1, simplify:
+`f(x) = x + 1`.
+
+As x approaches 1, f(x) approaches 2. Thus the limit is 2 even though the original expression is undefined at x = 1. If we separately define f(1) = 2, the resulting function is continuous at 1. If we define f(1) = 5, the limit remains 2 but the function is not continuous there.
+
+### 4. Numerical investigation
+Evaluate the expression for x = 0.9, 0.99, 1.01 and 1.1. Compare the original expression with the simplified expression. Explain why floating-point arithmetic may produce small rounding differences and why direct substitution into the original expression at x = 1 causes division by zero.
+
+A numerical table supports intuition but does not prove a limit. Mathematical proof requires a valid argument using the definition or established limit laws.
+
+### 5. Continuity
+A function is continuous at x = a when:
+1. f(a) is defined;
+2. the limit as x approaches a exists;
+3. the limit equals f(a).
+
+All three conditions matter. A graph with a hole fails the first condition; a jump fails the second; a point defined at a different height fails the third.
+
+### 6. Guided practice
+1. Find the domain of `g(x) = sqrt(x − 2)`.
+2. Evaluate `lim(x→3) (x² − 9)/(x − 3)` by factoring.
+3. Explain whether the limit and function value are the same at x = 3 for the simplified extension.
+4. Sketch a function with a jump discontinuity and identify which continuity condition fails.
+5. Use a graphing tool to inspect `sin(x)/x` near zero. State the known limit and distinguish the graph evidence from the proof.
+
+### 7. Independent practice
+Create a one-page mathematical note with three examples:
+- a continuous function;
+- a removable discontinuity;
+- a jump or infinite discontinuity.
+
+For each, state the domain, function value at the point (if defined), left-hand limit, right-hand limit and continuity conclusion. Include one computing example, such as a ratio that becomes numerically unstable near a particular input.
+
+### 8. Knowledge check
+1. Must x equal a for a limit to be evaluated?  
+   **Answer:** No. A limit concerns values near a, not necessarily the value at a.
+2. Can a limit exist when f(a) is undefined?  
+   **Answer:** Yes, as in a removable discontinuity.
+3. What are the three continuity conditions?  
+   **Answer:** f(a) exists, the limit exists, and the limit equals f(a).
+4. Does a numerical table prove a limit?  
+   **Answer:** No. It provides evidence and intuition, not a mathematical proof.
+5. What does the domain describe?  
+   **Answer:** The allowed inputs for which the function is defined.
+
+### 9. Mastery evidence
+Submit the worked limit derivations, numerical table, three continuity sketches and a written explanation distinguishing function value, limit and continuity. Show each algebraic step and state all domain restrictions.
+
+### 10. References
+- OpenStax, *Calculus Volume 1*, Chapter 2 (Limits): https://openstax.org/details/books/calculus-volume-1 — free online textbook; check the book's CC BY licence details for reuse.
+- Paul’s Online Math Notes, Calculus I: https://tutorial.math.lamar.edu/Classes/CalcI/CalcI.aspx — free instructional notes.
+- MIT OpenCourseWare, Single Variable Calculus: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/ — free course materials.
+- Python documentation, floating-point arithmetic: https://docs.python.org/3/tutorial/floatingpoint.html — free technical reference for numerical limitations.
+
+## Day 18: Derivatives, rates of change and optimization
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Day 17 limits, algebraic manipulation, coordinate geometry and basic function graphs.  
+**Tools:** Paper or math notebook, calculator/Python and optional graphing tool.
+
+### Learning outcomes
+1. Interpret a derivative as an instantaneous rate of change and tangent slope.
+2. Calculate simple derivatives using the power, sum and constant-multiple rules.
+3. Use the product and chain rules in introductory examples.
+4. Identify critical points and use derivative signs to classify local extrema.
+5. Formulate a simple optimization problem with a domain and verify that the candidate is meaningful.
+
+### 1. From average to instantaneous change
+For a function f, the average rate of change from x to x+h is:
+
+`[f(x+h) − f(x)] / h`.
+
+The derivative is the limit of this average rate as h approaches zero, when the limit exists:
+
+`f'(x) = lim(h→0) [f(x+h) − f(x)] / h`.
+
+Geometrically, it is the slope of the tangent line at x. In an applied setting, it may represent speed, marginal cost or sensitivity.
+
+### 2. Worked example from first principles
+Let f(x) = x². Then:
+
+`[f(x+h) − f(x)] / h = [(x+h)² − x²]/h`
+
+Expand:
+`= [x² + 2xh + h² − x²]/h`
+
+Simplify for h ≠ 0:
+`= 2x + h`.
+
+Take the limit as h approaches zero:
+`f'(x) = 2x`.
+
+At x = 3, the instantaneous slope is 6. The derivative is a new function describing the slope at each input.
+
+### 3. Basic derivative rules
+For differentiable functions:
+- constant: derivative of c is 0;
+- power: derivative of xⁿ is n xⁿ⁻¹;
+- constant multiple: derivative of c f is c f';
+- sum: derivative of f+g is f'+g';
+- product: (fg)' = f'g + fg';
+- chain: derivative of f(g(x)) is f'(g(x))g'(x).
+
+The chain rule is especially important in computing because nested transformations are common. Practice identifying the outer and inner functions before differentiating.
+
+### 4. Worked example: a simple optimization
+A rectangle has perimeter 20 units. Let width be x and length be 10 − x. Its area is:
+
+`A(x) = x(10 − x) = 10x − x²`, with 0 < x < 10.
+
+Differentiate:
+`A'(x) = 10 − 2x`.
+
+Set the derivative to zero:
+`10 − 2x = 0`, so x = 5.
+
+The second derivative is `A''(x) = −2`, which is negative, so the stationary point is a local maximum. The rectangle is 5 by 5 and has area 25 square units. The domain matters: widths outside 0–10 are not physically valid.
+
+### 5. Guided practice
+1. Differentiate `f(x)=3x⁴−2x²+7`.
+2. Find the derivative of `g(x)=(2x+1)³` using the chain rule.
+3. Find the slope of `x²+3x` at x = 2.
+4. A quantity has cost `C(q)=q²+4q+20`. Find marginal cost and evaluate it at q = 5.
+5. For `A(x)=12x−x²`, find the stationary point and classify it.
+6. Explain why checking the domain and endpoints is important in a constrained optimization problem.
+
+### 6. Independent practice
+A rectangular enclosure uses 40 metres of fencing for three sides, with a wall forming the fourth side. Let x be the width perpendicular to the wall. Express area as a function of x, state the feasible domain, differentiate, find the maximum and verify the result using a graph or numerical table. Submit the algebraic derivation and a short interpretation of the units.
+
+### 7. Knowledge check
+1. What does a derivative represent?  
+   **Answer:** An instantaneous rate of change; geometrically, the tangent slope where the derivative exists.
+2. What is the derivative of x⁵?  
+   **Answer:** 5x⁴.
+3. When is the chain rule used?  
+   **Answer:** When differentiating a composition of functions.
+4. Does a zero derivative always mean a maximum?  
+   **Answer:** No. It may be a minimum, a stationary inflection or another critical situation.
+5. Why must an optimization problem state its domain?  
+   **Answer:** It defines feasible inputs and determines whether a stationary point is valid or whether an endpoint may be optimal.
+
+### 8. Mastery evidence
+Submit derivatives with intermediate steps, one optimization model with a domain, derivative-sign or second-derivative analysis, and a numerical/graphical check. Explain the meaning and units of the derivative in one applied example.
+
+### 9. References
+- OpenStax, *Calculus Volume 1*, Chapter 3 (Derivatives): https://openstax.org/details/books/calculus-volume-1 — free online textbook; verify CC BY reuse terms.
+- Paul’s Online Math Notes, Derivatives: https://tutorial.math.lamar.edu/Classes/CalcI/CalcI.aspx — free instructional notes.
+- MIT OpenCourseWare, Single Variable Calculus: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/ — free course materials.
+- Khan Academy, Differential Calculus: https://www.khanacademy.org/math/differential-calculus — free learning materials; account may be useful for tracking.
 
 ## Day 19: Discrete structures and digital logic synthesis
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+**Study time:** 110–140 minutes  
+**Prerequisites:** Boolean algebra, truth tables, sets, functions, binary numbers and basic algebra.  
+**Tools:** Paper, logic simulator such as Logisim Evolution (optional), and a Python truth-table checker.
 
-### Lesson notes
-Connect binary numbers, Boolean expressions, logic gates, truth tables and NAND universality. Introduce combinational circuits and Nand2Tetris simulator workflow.
+### Learning outcomes
+1. Represent Boolean functions with expressions and truth tables.
+2. Apply identity, complement, absorption and De Morgan's laws.
+3. Convert a truth table into a sum-of-products expression.
+4. Simplify a Boolean expression and verify equivalence exhaustively for a small number of inputs.
+5. Map a Boolean expression to AND, OR and NOT gates and estimate gate count.
 
-### Guided practical
-Build NOT, AND, OR and XOR from NAND gates; verify with truth tables or the hardware simulator.
+### 1. Boolean functions and combinational logic
+A Boolean variable has one of two values: false/true or 0/1. A Boolean function maps one or more Boolean inputs to one Boolean output. A combinational circuit implements such a function using logic gates; its output depends on the current inputs, not stored state.
 
-### Independent exercise and evidence
-Submit gate diagrams, truth tables and simulator verification.
+Digital design begins with a precise truth table. The table defines the desired behaviour before choosing a circuit implementation.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+### 2. Core identities
+Useful identities include:
+- identity: A AND 1 = A; A OR 0 = A;
+- domination: A AND 0 = 0; A OR 1 = 1;
+- complement: A AND NOT A = 0; A OR NOT A = 1;
+- idempotence: A AND A = A; A OR A = A;
+- absorption: A OR (A AND B) = A;
+- De Morgan: NOT(A AND B) = NOT A OR NOT B.
 
-## Day 20: Integrated Year 1 capstone and examination
+Parentheses matter. AND and OR are different operations and should not be treated as ordinary arithmetic multiplication and addition without clearly stating the Boolean algebra context.
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+### 3. Worked example: derive a function from a truth table
+Suppose output F is 1 when exactly one of A and B is 1:
 
-### Lesson notes
-Integrate Python data processing, custom iteration, OOP design, discrete reasoning and a simple NAND-based circuit. Review reproducibility and academic integrity.
+| A | B | F |
+|---:|---:|---:|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
 
-### Guided practical
-Build a command-line data summarizer with tests and documentation; separately implement a small combinational circuit in the simulator.
+The sum-of-products form takes one minterm for each row where F=1:
+`F = (NOT A AND B) OR (A AND NOT B)`.
 
-### Independent exercise and evidence
-Rubric: correctness 30%, reasoning 20%, tests 20%, design 15%, documentation and oral explanation 15%.
+This is XOR. Verify:
+- A=0, B=1: first term is 1, so F=1;
+- A=1, B=0: second term is 1, so F=1;
+- equal inputs: both terms are 0, so F=0.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+### 4. Simplification and equivalence
+A simplified expression may use fewer gates or less depth. Simplification is not just visual tidiness: hardware cost, propagation delay, fan-out and technology mapping matter. For small functions, exhaustive truth-table evaluation is an effective correctness check. For larger systems, use formal equivalence tools or systematic methods such as Karnaugh maps and Boolean minimization.
 
+### 5. Guided lab
+1. Write a Python function for a three-input Boolean expression.
+2. Enumerate all eight input combinations with `itertools.product`.
+3. Compare two candidate expressions for equivalence.
+4. Build the XOR example in a logic simulator using AND, OR and NOT gates.
+5. Replace the network with an XOR gate and compare gate count and logical depth.
+6. Test all four input combinations and record the outputs.
+
+### 6. Independent practice
+Design a simple two-bit access-control function:
+- inputs A and B represent two independent permission bits;
+- output should be 1 if at least one permission bit is set, except when a separate inhibit input I is 1;
+- define the full truth table for A, B and I;
+- derive a sum-of-products expression;
+- simplify it using Boolean identities;
+- implement and verify the circuit.
+
+State the intended meaning of every input. Do not claim a hardware security property merely because a Boolean circuit implements the table; real access-control systems need a correct threat model and system-level design.
+
+### 7. Knowledge check
+1. What does a truth table specify?  
+   **Answer:** The output of a Boolean function for every possible input combination.
+2. What does De Morgan's law say for NOT(A AND B)?  
+   **Answer:** NOT A OR NOT B.
+3. What is a minterm?  
+   **Answer:** An AND term containing each input variable in either complemented or uncomplemented form, corresponding to one truth-table row.
+4. Why verify equivalent expressions?  
+   **Answer:** To ensure simplification has not changed the specified function.
+5. Does fewer gates always mean a faster circuit?  
+   **Answer:** Not necessarily; gate delay, depth, fan-out and physical implementation also matter.
+
+### 8. Mastery evidence
+Submit the complete truth table, derivation, simplified expression, Python equivalence test and circuit diagram. Include a table comparing gate count and logic depth for the two implementations and explain why these are only simplified cost measures.
+
+### 9. References
+- Mano and Ciletti, *Digital Design* — textbook; paid access may apply.
+- All About Circuits, Digital Textbook: https://www.allaboutcircuits.com/textbook/digital/ — free online instructional material; check reuse terms.
+- Logisim Evolution: https://github.com/logisim-evolution/logisim-evolution — open-source logic simulator; inspect its licence before redistribution.
+- Python documentation, `itertools.product`: https://docs.python.org/3/library/itertools.html#itertools.product — free official reference.
+- Neso Academy, Digital Electronics: https://www.youtube.com/@nesoacademy — free videos; supplement with worked problem solving.
+
+## Day 20: Integrated Year 1 capstone — a tested data summariser and NAND logic design
+
+**Study time:** 3–4 hours, which may be split across several sessions.  
+**Prerequisites:** Python functions, collections, iteration, exceptions, pytest basics, classes/composition, Boolean algebra, binary representation and truth tables (Days 1–19).  
+**Tools:** Python 3.11+, pytest, a text editor or browser Python environment, paper, and Logisim Evolution or another logic simulator. The software task and digital-logic task are separate deliverables; do not pretend a Python simulation is a physical CPU.
+
+### 1. The engineering problem
+
+A small learning centre receives assessment records. Staff need a reproducible summary showing the number of valid records, the mean score, the highest score and the number of learners who meet a pass threshold. A second requirement is to design a simple hardware-style permission circuit that enables an output only when at least one permission input is active and an inhibit input is inactive.
+
+These tasks bring together two different ways of specifying computation:
+
+- **Software:** define data, algorithms, interfaces, error behaviour and tests.
+- **Digital logic:** define inputs and outputs with a truth table, derive a Boolean expression, and verify the circuit for every input combination.
+
+The common engineering discipline is the same: specify behaviour before implementation, make assumptions explicit, and test edge cases.
+
+### 2. Learning outcomes and acceptance criteria
+
+By the end, you should be able to:
+
+1. Design a small Python program with clear functions and a cohesive data model.
+2. Process a collection using iteration and aggregation without mutating the input accidentally.
+3. reject malformed records with useful errors rather than silently calculating misleading results.
+4. Write deterministic unit tests for normal cases, boundaries and invalid input.
+5. derive a three-input Boolean function from a written requirement and truth table.
+6. simplify and implement the function, then verify all eight possible input combinations.
+7. document assumptions, limitations, test evidence and reproducible run instructions.
+
+**Software acceptance criteria:** valid scores are numeric, finite and between 0 and 100 inclusive; the input collection is not modified; an empty collection is rejected with a clear exception; the mean is calculated from valid records; the pass threshold is configurable; output ordering and rounding are documented.
+
+**Logic acceptance criteria:** let A and B be permission bits and I be an inhibit bit. The output F is 1 exactly when at least one permission bit is 1 and inhibit is 0. The circuit must match the truth table for all eight rows.
+
+### 3. Plan the data model before coding
+
+A record contains a learner identifier and a score. A simple representation is a dictionary:
+
+`{"learner_id": "L-001", "score": 78.5}`
+
+The identifier is a string because it is a label, not a quantity. The score is a number because arithmetic is required. Do not use the learner's name or other personal information in a public demonstration dataset.
+
+Define the behaviour of the summariser:
+
+- input: an iterable of record mappings and a pass mark;
+- validation: every record has a non-empty learner identifier and a finite numeric score in the inclusive interval [0, 100];
+- output: a new summary mapping containing count, mean, minimum, maximum and pass count;
+- failure: raise `ValueError` for an empty dataset or invalid score and `KeyError` for a missing required field.
+
+A deliberate limitation: this small program does not persist records, authenticate users, handle concurrent updates or provide a production-grade privacy model. It is a local educational exercise.
+
+### 4. Worked example A — calculate an aggregate by hand
+
+Consider scores 60, 75 and 90, with a pass mark of 70.
+
+1. Count: there are 3 scores.
+2. Sum: 60 + 75 + 90 = 225.
+3. Mean: 225 / 3 = 75.
+4. Minimum: 60.
+5. Maximum: 90.
+6. Pass count: 75 and 90 meet or exceed 70, so the count is 2.
+
+The result is count = 3, mean = 75, minimum = 60, maximum = 90, pass_count = 2. Notice that the pass mark affects pass_count but does not change the mean.
+
+### 5. Worked example B — implement the algorithm
+
+Create `summariser.py`:
+
+```python
+from math import isfinite
+from collections.abc import Iterable, Mapping
+
+def summarise(records: Iterable[Mapping], pass_mark: float = 50.0) -> dict:
+    if not isinstance(pass_mark, (int, float)) or not isfinite(pass_mark):
+        raise ValueError("pass_mark must be a finite number")
+    if not 0 <= pass_mark <= 100:
+        raise ValueError("pass_mark must be between 0 and 100")
+
+    scores = []
+    for index, record in enumerate(records):
+        if "learner_id" not in record:
+            raise KeyError(f"record {index} is missing learner_id")
+        if not str(record["learner_id"]).strip():
+            raise ValueError(f"record {index} has an empty learner_id")
+        if "score" not in record:
+            raise KeyError(f"record {index} is missing score")
+
+        score = record["score"]
+        if isinstance(score, bool) or not isinstance(score, (int, float)):
+            raise ValueError(f"record {index} score must be numeric")
+        if not isfinite(score) or not 0 <= score <= 100:
+            raise ValueError(f"record {index} score must be finite and in [0, 100]")
+        scores.append(float(score))
+
+    if not scores:
+        raise ValueError("at least one assessment record is required")
+
+    return {
+        "count": len(scores),
+        "mean": sum(scores) / len(scores),
+        "minimum": min(scores),
+        "maximum": max(scores),
+        "pass_count": sum(score >= pass_mark for score in scores),
+    }
+```
+
+Trace the loop for the three-score example. Each iteration validates one record and appends one numeric score. The final aggregate operations each traverse the scores list; this is still linear time overall because the number of passes is a fixed constant. The time complexity is O(n), and the additional space complexity is O(n) because the implementation stores the validated scores. A streaming version could reduce extra space to O(1), but would need to maintain count, sum, minimum, maximum and pass count as it iterates.
+
+The function deliberately rejects booleans even though Python treats `bool` as a subclass of `int`. A value of `True` should not silently become a score of 1.
+
+### 6. Guided practice — test the behaviour
+
+Create `test_summariser.py`:
+
+```python
+import pytest
+from summariser import summarise
+
+def test_summary_for_three_records():
+    records = [
+        {"learner_id": "L-1", "score": 60},
+        {"learner_id": "L-2", "score": 75},
+        {"learner_id": "L-3", "score": 90},
+    ]
+    result = summarise(records, pass_mark=70)
+    assert result == {
+        "count": 3, "mean": 75.0, "minimum": 60.0,
+        "maximum": 90.0, "pass_count": 2,
+    }
+
+def test_input_is_not_modified():
+    records = [{"learner_id": "L-1", "score": 80}]
+    before = [record.copy() for record in records]
+    summarise(records)
+    assert records == before
+
+def test_empty_input_is_rejected():
+    with pytest.raises(ValueError, match="at least one"):
+        summarise([])
+
+@pytest.mark.parametrize("score", [-1, 101, float("nan"), float("inf"), True, "80"])
+def test_invalid_scores_are_rejected(score):
+    with pytest.raises(ValueError):
+        summarise([{"learner_id": "L-1", "score": score}])
+```
+
+Run `python -m pytest -q`. If pytest is not installed, install it in a virtual environment using `python -m pip install pytest`. Do not install packages globally on a shared or managed machine without permission.
+
+**Progressive hints if a test fails:**
+1. Read the first failing assertion; do not change several functions at once.
+2. Check whether the input is being mutated or whether the result uses the wrong key.
+3. For a boundary failure, inspect the inclusive comparisons at 0 and 100.
+4. For a NaN failure, remember that NaN does not behave like an ordinary finite number; use `math.isfinite`.
+5. Re-run the full suite after the smallest correction.
+
+### 7. Independent practice and software challenges
+
+- **Introductory:** add a `median` field. Sort a copy of the score list, not the caller's list. Explain the even- and odd-length cases.
+- **Intermediate:** accept a generator expression as input and show that your function consumes it only once. Explain why an iterable is not necessarily a reusable collection.
+- **Challenge:** implement a streaming summariser that uses O(1) auxiliary space. Add a variance or standard-deviation measure and state whether you calculate population or sample variance. Test a one-record dataset and avoid division by zero.
+- **Design review:** explain when a dataclass would be clearer than dictionaries and when a custom iterator or generator would be useful.
+
+### 8. Digital logic — derive the permission circuit
+
+The requirement is: output is enabled if A or B is active, unless I is active. The Boolean expression is:
+
+`F = (A OR B) AND NOT I`
+
+Construct the complete truth table:
+
+| A | B | I | F |
+|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 0 |
+| 0 | 1 | 0 | 1 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 1 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 0 |
+
+The sum-of-products expression from the rows where F=1 is:
+
+`F = (NOT A AND B AND NOT I) OR (A AND NOT B AND NOT I) OR (A AND B AND NOT I)`
+
+Factor the common term `NOT I`:
+
+`F = NOT I AND ((NOT A AND B) OR (A AND NOT B) OR (A AND B))`
+
+The bracketed expression is equivalent to `A OR B`, so the simplified result is the original expression. Verify the simplification with a truth table rather than relying only on visual intuition.
+
+**Guided simulator lab:**
+1. Place two-input OR, one-input NOT and two-input AND gates.
+2. Connect A and B to OR; connect I to NOT; connect both outputs to AND.
+3. Add three input switches and one output indicator.
+4. Exercise all eight rows in the table and record the output.
+5. Build the unfactored sum-of-products circuit if time permits; compare gate count and logical depth.
+6. Save a screenshot or native circuit file and label the inputs.
+
+### 9. Knowledge check with explanations
+
+1. **Why validate a score before aggregation?**  
+   **Correct answer:** Invalid values can make a mathematically correct aggregation meaningless. For example, a score of 140 or NaN should not be silently accepted. Validation makes the input contract explicit.
+
+2. **Why does the function reject `True` as a score?**  
+   **Correct answer:** Python's `bool` is a subclass of `int`, but a Boolean flag is not a meaningful assessment score. The explicit type guard prevents this surprising coercion.
+
+3. **What is the time complexity of the provided implementation?**  
+   **Correct answer:** O(n). It performs a fixed number of linear passes over n records. A fixed number of O(n) passes remains O(n).
+
+4. **Why is a generator useful for a large input?**  
+   **Correct answer:** It can produce records lazily without storing the entire source collection. The current implementation still stores validated scores, so it is not yet O(1) space; the streaming challenge removes that list.
+
+5. **What does the inhibit input do in the logic circuit?**  
+   **Correct answer:** When I=1, NOT I=0, so the AND gate forces F=0 regardless of A and B.
+
+6. **How many input combinations must be checked for three Boolean inputs?**  
+   **Correct answer:** (2^3=8). Every input bit has two possible values, so exhaustive checking is practical.
+
+7. **Does passing unit tests prove a program is free of defects?**  
+   **Correct answer:** No. Tests provide evidence for specified cases. Unspecified behaviours, incorrect requirements and untested edge cases may still contain defects.
+
+**Retry and remediation:** For any missed item, write the relevant rule in your own words, create a new example not shown above, and answer the question again without looking at the solution. Then add a test or truth-table row that would catch the misconception.
+
+### 10. Final portfolio and assessment rubric
+
+Submit:
+- source code and tests;
+- a README with Python version, setup, run and test commands;
+- sample input and output using synthetic learner IDs;
+- a short complexity analysis;
+- the full truth table, simplified expression and simulator file or labelled circuit image;
+- a reflection describing one bug, how you isolated it and what evidence shows the fix works.
+
+| Criterion | Weight | Evidence |
+|---|---:|---|
+| Correctness and edge-case handling | 30% | Program output and passing tests |
+| Reasoning and algorithm analysis | 20% | Trace, complexity and design explanation |
+| Verification | 20% | Test suite and all eight circuit cases |
+| Design quality | 15% | Clear interfaces, validation and circuit structure |
+| Documentation and reflection | 15% | Reproducible README and engineering reflection |
+
+A suggested pass threshold is 70%, with no critical correctness or integrity failure. A learner who misses the threshold should revise the failed criterion and resubmit the relevant evidence; a single aggregate score must not hide a serious safety, data-integrity or correctness problem.
+
+### 11. Reflection and next steps
+
+Answer in your own words:
+- Which assumption in your program would be most dangerous if it were wrong?
+- What is the difference between evidence that a program ran and evidence that it behaved correctly?
+- Which part of the digital-logic design was easiest to get wrong, and how did exhaustive testing help?
+- What would need to change before this software could safely process real student records?
+
+### 12. References and access notes
+
+- Python documentation, *Data model* and *Built-in types*: https://docs.python.org/3/reference/datamodel.html and https://docs.python.org/3/library/stdtypes.html — free official documentation; documentation is not automatically a blanket licence to republish.
+- Python documentation, *math.isfinite*: https://docs.python.org/3/library/math.html#math.isfinite — free official API reference.
+- pytest documentation, *Getting started* and *Parametrizing fixtures and test functions*: https://docs.pytest.org/en/stable/getting-started.html and https://docs.pytest.org/en/stable/how-to/parametrize.html — free documentation; pytest is open-source (MIT licence).
+- OpenStax, *Calculus Volume 1*, Chapter 3 (for the Year 1 calculus review): https://openstax.org/details/books/calculus-volume-1 — free-to-read; verify the book's stated CC BY licence and attribution requirements before adapting content.
+- All About Circuits, *Digital Circuits*: https://www.allaboutcircuits.com/textbook/digital/ — free-to-read instructional material; check the site's reuse terms before copying.
+- Logisim Evolution source repository and licence: https://github.com/logisim-evolution/logisim-evolution — open-source simulator; check the current release and licence before redistribution.
+- Nand2Tetris, *The Elements of Computing Systems* and course materials: https://www.nand2tetris.org/ — course resources are available online; verify the current access and reuse terms for each item.
+
+**Integrity and privacy:** use synthetic records only. Do not upload real learner data to a public notebook or third-party coding service. Cite external code and explain any AI assistance. This exercise is not a production student-records system or a professional hardware safety certification.
 
 ## Year 1 assessment plan
 - **Weekly formative checks:** short recall questions and code tracing after every five lessons.

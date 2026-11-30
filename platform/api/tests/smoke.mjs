@@ -69,6 +69,9 @@ try {
   const lesson = await request(`/api/instructor/courses/${courseId}/lessons`, { method: "POST", token: instructorToken, body: {
     title: "Integration lesson", summary: "A valid lesson summary for testing.", body: "Test lesson body.", published: true
   }});
+  const secondLesson = await request(`/api/instructor/courses/${courseId}/lessons`, { method: "POST", token: instructorToken, body: {
+    title: "Second integration lesson", summary: "A second published lesson for certificate evidence coverage.", body: "Second test lesson body.", published: true
+  }});
   const assignment = await request(`/api/instructor/courses/${courseId}/assignments`, { method: "POST", token: instructorToken, body: {
     title: "Integration assignment", instructions: "Write a short response to validate submission and grading.", maxPoints: 10, published: true
   }});
@@ -81,6 +84,33 @@ try {
   const listedCourse = catalogue.courses?.find(course => course.id === courseId);
   assert(listedCourse?.lessons?.some(item => item.title === "Integration lesson"), "Published programme and its lessons are missing from the public catalogue.");
   await request(`/api/courses/${courseId}/enroll`, { method: "POST", token: learnerToken });
+  const evidence = await request(`/api/lessons/${lesson.lesson.id}/evidence`, { method: "POST", token: learnerToken, body: { kind: "PRACTICAL", content: "Implemented the required exercise, tested the edge cases and documented the observed output." } });
+  const duplicateEvidence = await request(`/api/lessons/${lesson.lesson.id}/evidence`, { method: "POST", token: learnerToken, body: { kind: "PROOF", content: "A second accepted artifact for the same lesson must not count as evidence for another lesson." } });
+  const learnerEvidence = await request("/api/me/evidence", { token: learnerToken });
+  assert(learnerEvidence.evidence?.some(item => item.id === evidence.evidence.id && item.status === "SUBMITTED"), "Lesson evidence was not persisted to the learner account.");
+  const prematureCertificate = await fetch(base + `/api/courses/${courseId}/certificate`, { method: "POST", headers: { authorization: "Bearer " + learnerToken } });
+  assert(prematureCertificate.status === 409, "A learner must not receive a course certificate before instructor-accepted lesson evidence exists.");
+  const outsiderEvidence = await fetch(base + "/api/lessons/" + lesson.lesson.id + "/evidence", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + outsider.token }, body: JSON.stringify({ kind: "REFLECTION", content: "This should be denied because the learner is not enrolled in this course." }) });
+  assert(outsiderEvidence.status === 403, "An un-enrolled learner must not submit evidence.");
+  const instructorEvidence = await request("/api/instructor/evidence", { token: instructorToken });
+  assert(instructorEvidence.evidence?.some(item => item.id === evidence.evidence.id), "Instructor evidence inbox did not include the learner submission.");
+  const preReviewProgress = await request(`/api/courses/${courseId}/lessons/1/complete`, { method: "POST", token: learnerToken });
+  assert(preReviewProgress.progress?.completed === true, "Lesson study progress did not persist before evidence review.");
+  const secondLessonProgress = await request(`/api/courses/${courseId}/lessons/2/complete`, { method: "POST", token: learnerToken });
+  assert(secondLessonProgress.progress?.completed === true, "Second lesson study progress did not persist.");
+  const certificateBeforeReview = await fetch(base + `/api/courses/${courseId}/certificate`, { method: "POST", headers: { Authorization: `Bearer ${learnerToken}` } });
+  const certificateBeforeReviewBody = await certificateBeforeReview.json();
+  assert(certificateBeforeReview.status === 409 && /Instructor-accepted evidence/.test(certificateBeforeReviewBody.error || ""), "A certificate must be blocked until lesson evidence is accepted by an instructor.");
+  await request("/api/instructor/evidence/" + evidence.evidence.id + "/review", { method: "PATCH", token: instructorToken, body: { status: "ACCEPTED", score: 95, feedback: "Strong practical evidence; tests and reasoning are clear." } });
+  const reviewedEvidence = await request("/api/me/evidence", { token: learnerToken });
+  assert(reviewedEvidence.evidence?.some(item => item.id === evidence.evidence.id && item.status === "ACCEPTED" && item.score === 95), "Learner cannot retrieve instructor review and score.");
+  const duplicateReview = await request("/api/instructor/evidence/" + duplicateEvidence.evidence.id + "/review", { method: "PATCH", token: instructorToken, body: { status: "ACCEPTED", score: 96, feedback: "Second artifact for the same lesson is also valid." } });
+  assert(duplicateReview.evidence?.status === "ACCEPTED", "Second evidence review did not persist.");
+  const duplicateOnlyCertificate = await fetch(base + `/api/courses/${courseId}/certificate`, { method: "POST", headers: { Authorization: `Bearer ${learnerToken}` } });
+  const duplicateOnlyBody = await duplicateOnlyCertificate.json();
+  assert(duplicateOnlyCertificate.status === 409 && duplicateOnlyBody.acceptedEvidenceLessons === 1 && duplicateOnlyBody.totalLessons === 2, "Multiple accepted artifacts for one lesson must not satisfy evidence requirements for a different lesson.");
+  const secondLessonEvidence = await request(`/api/lessons/${secondLesson.lesson.id}/evidence`, { method: "POST", token: learnerToken, body: { kind: "PRACTICAL", content: "Implemented the second lesson task, included a reproducible test and explained the result." } });
+  await request("/api/instructor/evidence/" + secondLessonEvidence.evidence.id + "/review", { method: "PATCH", token: instructorToken, body: { status: "ACCEPTED", score: 90, feedback: "Second lesson evidence meets the stated criteria." } });
   const publishedQuizzes = await request(`/api/courses/${courseId}/quizzes`, { token: learnerToken });
   assert(publishedQuizzes.quizzes?.length === 1, "Learner cannot see the published quiz.");
   const question = publishedQuizzes.quizzes[0].questions[0];
@@ -89,8 +119,9 @@ try {
   const submission = await request(`/api/assignments/${assignment.assignment.id}/submissions`, { method: "POST", token: learnerToken, body: { content: "Integration test response." } });
   await request(`/api/instructor/submissions/${submission.submission.id}/grade`, { method: "POST", token: instructorToken, body: { score: 9, feedback: "Good test submission." } });
   const dashboard = await request("/api/me/dashboard", { token: learnerToken });
-  assert(dashboard.courseProgress?.some(item => item.courseId === courseId && item.totalLessons === 1), "Learner dashboard did not include the enrolled programme.");
+  assert(dashboard.courseProgress?.some(item => item.courseId === courseId && item.totalLessons === 2 && item.acceptedEvidenceLessons === 2), "Learner dashboard did not include the enrolled programme.");
   assert(dashboard.quizAttempts?.length === 1 && dashboard.submissions?.length === 1, "Learner dashboard did not include assessment history.");
+  assert(dashboard.evidence?.some(item => item.id === evidence.evidence.id && item.status === "ACCEPTED"), "Learner dashboard did not include reviewed lesson evidence.");
   await prisma.user.update({ where: { id: instructorId }, data: { role: "ADMIN" } });
   const adminLogin = await request("/api/auth/login", { method: "POST", body: { email: instructorEmail, password } });
   const fileRecord = await request("/api/files", { method: "POST", token: learnerToken, body: { fileName: "integration-notes.pdf", contentType: "application/pdf", sizeBytes: 1234 } });
@@ -119,7 +150,7 @@ try {
   assert(changedRole.user?.role === "INSTRUCTOR", "Administrator role management did not update the account.");
   const audit = await request("/api/admin/audit-events?limit=50", { token: adminLogin.token });
   assert(audit.events?.some(event => event.action === "USER_ROLE_CHANGED"), "Administrator audit log is missing the role change.");
-  console.log("PASS: registration, instructor promotion, programme/lesson/quiz/assignment authoring, publishing, enrolment, quiz scoring/history, assignment submission/grading/feedback, learner dashboard and lesson progress.");
+  console.log("PASS: registration, roles, course/lesson/quiz/assignment authoring, publishing, enrolment, quiz scoring/history, assignment grading, persistent lesson evidence, instructor review, learner dashboard and lesson progress.");
 } catch (error) {
   console.error(error);
   console.error(serverOutput);

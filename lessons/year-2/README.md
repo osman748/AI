@@ -1161,156 +1161,861 @@ Submit all source files, build commands, successful output, a deliberate linker-
 - GNU Binutils documentation: https://sourceware.org/binutils/docs/ — free official tool documentation.
 - Linux man-pages, `elf(5)`: https://man7.org/linux/man-pages/man5/elf.5.html — free manual page; ELF-specific.
 
-## Day 12: Pointers and address semantics
+## Day 12: C pointers, addresses and object lifetime
 
-**Lesson focus**  
-Understand pointer types, address-of/dereference, arrays versus pointers, pointer arithmetic and const correctness.
+**Study time:** 100–130 minutes  
+**Prerequisites:** C syntax, variables, functions, integer types, arrays and command-line compilation.  
+**Tools:** C17 compiler (GCC or Clang), debugger and terminal.
 
-**Practical session**  
-Write safe pointer traversal over arrays; use compiler warnings and boundary tests.
+### Learning outcomes
+1. Explain the relationship between an object, its address and a pointer.
+2. Use address-of and dereference operators safely.
+3. Distinguish a null pointer, a valid pointer and a dangling pointer.
+4. Explain array-to-pointer conversion and pointer arithmetic within an array object.
+5. Diagnose common pointer errors using compiler warnings and sanitizers.
 
-**Exercise / evidence**  
-Lab: annotate pointer values and valid object bounds.
+### 1. Addresses and pointer values
+An object in C has a type, lifetime and storage location. The address-of operator `&` produces a pointer to an object. The dereference operator `*` accesses the object designated by a valid pointer. A pointer is not an integer that may be freely incremented or dereferenced: pointer arithmetic is constrained by the array object (or one-past position) to which it relates.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+A pointer can be null, point to a live object of a compatible type, or be invalid/dangling. Only the first two cases have defined uses, and a null pointer must not be dereferenced.
 
-## Day 13: Dynamic allocation: malloc/calloc/realloc/free
+### 2. Worked example
+```c
+#include <stdio.h>
 
-**Lesson focus**  
-Explain allocation success/failure, ownership, lifetime, leaks, double-free and use-after-free. Establish a single-owner discipline.
+int main(void) {
+    int score = 42;
+    int *pointer = &score;
 
-**Practical session**  
-Implement a dynamic vector with init/push/free and explicit error paths.
+    printf("score = %d\n", score);
+    printf("address stored in pointer = %p\n", (void *)pointer);
+    printf("value through pointer = %d\n", *pointer);
 
-**Exercise / evidence**  
-Assessment: test empty, growth, allocation failure path and cleanup.
+    *pointer = 57;
+    printf("updated score = %d\n", score);
+    return 0;
+}
+```
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+The pointer stores the address of `score`. Dereferencing it reads or writes the same object. The cast to `void *` is used for the `%p` format specifier. The printed address is an implementation-dependent representation; do not expect a fixed address across runs.
 
-## Day 14: Structs, layout and ownership
+### 3. Pointer arithmetic and arrays
+For an array `int values[4]`, the expression `values` is converted in most expressions to a pointer to its first element. If `int *p = values;`, then `p + 1` points to the next element, not the next byte. The compiler scales the arithmetic by `sizeof(int)`.
 
-**Lesson focus**  
-Study struct fields, padding, nested structs, pointers in structs and ownership contracts.
+A pointer one past the final element may be formed and compared, but it must not be dereferenced. Moving farther outside the array or dereferencing the one-past pointer is undefined behaviour.
 
-**Practical session**  
-Create a linked list with documented ownership and destructor/free routine.
+### 4. Worked trace
+```c
+int values[] = {10, 20, 30};
+int *p = values;
+printf("%d\n", *p);       // 10
+printf("%d\n", *(p + 1)); // 20
+printf("%td\n", (p + 2) - p); // 2 elements
+```
 
-**Exercise / evidence**  
-Deliverable: memory ownership diagram and tests.
+Pointer subtraction is defined for pointers into the same array object (or one past it) and produces an element difference of type `ptrdiff_t`. It is not a byte count.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+### 5. Guided lab
+1. Compile with `-std=c17 -Wall -Wextra -Wpedantic -Wconversion`.
+2. Print an array's elements using indexing and pointer iteration; compare the results.
+3. Write a function that accepts `int *values` and a length. Explain why the pointer alone does not carry the array length.
+4. Pass a null pointer and a zero length to a function with a clearly defined contract. Validate before dereferencing.
+5. Compile a separate unsafe example that dereferences a null pointer only under a debugger or sanitizer demonstration environment; do not include it in the final program.
 
-## Day 15: Valgrind and memory debugging
+### 6. Independent practice
+Implement a function that finds the maximum value in an integer array using pointer traversal. Define behaviour for an empty array and null pointer. Write tests for one element, duplicates, negative values, mixed values and invalid input. Explain how the pointer advances and why every dereference remains within the array.
 
-**Lesson focus**  
-Use Memcheck concepts: definitely lost, indirectly lost, invalid read/write, uninitialized values. Tool availability varies by OS.
+### 7. Knowledge check
+1. What does `&score` produce?  
+   **Answer:** A pointer to the object `score`.
+2. What does `*pointer` mean when pointer is valid?  
+   **Answer:** The object designated by pointer.
+3. May a one-past pointer be dereferenced?  
+   **Answer:** No. It may be formed for comparison or iteration termination but not dereferenced.
+4. Does a pointer contain the array length?  
+   **Answer:** No. The length must be passed or otherwise known.
+5. Is a dangling pointer safe because it still contains an address?  
+   **Answer:** No. The pointed-to object's lifetime has ended, so using the pointer to access it is undefined behaviour.
 
-**Practical session**  
-Run a deliberately faulty program, interpret Valgrind output, fix each defect and rerun.
+### 8. Mastery evidence
+Submit source, warning-clean compile command, tests and a memory diagram showing objects and pointer relationships. Identify every pointer's target and lifetime in your explanation.
 
-**Exercise / evidence**  
-Lab report: before/after diagnostics and command used.
+### 9. References
+- ISO C draft N1570, §6.5.3.2 (Address and indirection operators) and §6.5.6 (Additive operators): https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf — free committee draft; not the final ISO publication.
+- GNU C manual: https://www.gnu.org/software/c-intro-and-ref/manual/ — free documentation.
+- cppreference, C pointer: https://en.cppreference.com/w/c/language/pointer — free reference.
+- SEI CERT C Coding Standard, pointer and memory rules: https://wiki.sei.cmu.edu/confluence/display/c/ — free secure-coding guidance.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+## Day 13: Dynamic memory allocation — malloc, calloc, realloc and free
 
-## Day 16: PostgreSQL relational foundations
+**Study time:** 100–130 minutes  
+**Prerequisites:** Day 12 pointers, arrays, structs, functions and the distinction between automatic and allocated storage duration.  
+**Tools:** GCC or Clang, AddressSanitizer and Valgrind where available.
 
-**Lesson focus**  
-Model tables, primary/foreign keys, constraints, data types and normalization basics. Connect schema design to integrity.
+### Learning outcomes
+1. Explain why dynamic allocation is used when size or lifetime is not known at compile time.
+2. Use `malloc`, `calloc`, `realloc` and `free` with correct size calculations.
+3. Handle allocation failure without losing the original allocation.
+4. Identify memory leaks, double frees, use-after-free and out-of-bounds access.
+5. Apply a single-owner discipline to allocated memory.
 
-**Practical session**  
-Create a small course-registration schema with keys and constraints.
+### 1. Dynamic allocation
+The standard library provides allocation functions:
+- `malloc(size)` allocates a block of at least the requested size; its contents are indeterminate.
+- `calloc(count, size)` allocates an array and initializes all bits to zero.
+- `realloc(ptr, new_size)` changes the size of an allocation, possibly moving it.
+- `free(ptr)` releases a previously allocated block; freeing null is a no-op.
 
-**Exercise / evidence**  
-Deliverable: schema SQL plus sample rows.
+Allocation may fail, in which case malloc/calloc return a null pointer. Never assume memory allocation succeeds.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+### 2. Worked example: allocate an array
+```c
+#include <stdio.h>
+#include <stdlib.h>
 
-## Day 17: Transactions and ACID
+int main(void) {
+    size_t count = 5;
+    int *values = malloc(count * sizeof *values);
+    if (values == NULL) {
+        fprintf(stderr, "allocation failed\n");
+        return 1;
+    }
 
-**Lesson focus**  
-Explain atomicity, consistency, isolation and durability; commit/rollback; show why application-level error handling matters.
+    for (size_t i = 0; i < count; i++) {
+        values[i] = (int)(i * 10);
+    }
 
-**Practical session**  
-Use BEGIN, UPDATE, ROLLBACK and COMMIT in two terminal sessions.
+    for (size_t i = 0; i < count; i++) {
+        printf("%d\n", values[i]);
+    }
 
-**Exercise / evidence**  
-Exercise: demonstrate an aborted transaction leaves no partial update.
+    free(values);
+    values = NULL;
+    return 0;
+}
+```
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+Using `sizeof *values` ties the allocation size to the pointed-to type. The program checks failure and releases the allocation exactly once. Setting the pointer to null after free is a useful local discipline, but it does not invalidate other aliases that may still point to the freed block.
 
-## Day 18: Isolation and concurrent updates
+### 3. Reallocation safely
+Do not overwrite the only pointer to an allocation before checking whether `realloc` succeeded. Use a temporary:
 
-**Lesson focus**  
-Introduce dirty reads, non-repeatable reads, phantom reads and PostgreSQL isolation levels; avoid implying all anomalies occur at every level.
+```c
+int *temporary = realloc(values, new_count * sizeof *values);
+if (temporary == NULL) {
+    /* values still owns the original allocation */
+    free(values);
+    return 1;
+}
+values = temporary;
+```
 
-**Practical session**  
-Run two-session experiments at READ COMMITTED and REPEATABLE READ.
+If `realloc` succeeds, the old allocation is no longer usable; use the returned pointer. If it fails for a non-zero requested size, the original allocation remains valid. Handle zero-size requests explicitly because their semantics have portability nuances.
 
-**Exercise / evidence**  
-Deliverable: observation table with exact commands and outcomes.
+Also check multiplication overflow when calculating `count * sizeof *values` for untrusted or very large counts.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+### 4. Common memory defects
+- **Leak:** allocated memory becomes unreachable without being freed.
+- **Double free:** the same allocation is released more than once.
+- **Use after free:** code accesses an object after its allocated lifetime ends.
+- **Out of bounds:** code accesses outside the allocated object.
+- **Uninitialized read:** code reads indeterminate data from malloc storage.
+
+These defects can cause crashes, data corruption and security vulnerabilities. Undefined behaviour means the C standard does not define the program's result; it is not merely a predictable crash.
+
+### 5. Guided lab
+1. Allocate an array of 10 integers, populate it and free it.
+2. Use `calloc` and compare the initial values with malloc storage (do not read uninitialized malloc memory).
+3. Expand the array with `realloc`, preserving the first 10 values.
+4. Add failure handling using a temporary pointer.
+5. Run AddressSanitizer with `-fsanitize=address -fno-omit-frame-pointer -g`.
+6. Introduce a deliberate leak in a separate test program and observe the tool report; remove it before submission.
+
+### 6. Independent practice
+Implement a dynamic integer vector with fields `data`, `length` and `capacity`. Provide init, push, get and destroy functions. Define invariants:
+- length is no greater than capacity;
+- data is null exactly when capacity is zero (if you choose this representation);
+- capacity growth does not lose existing values;
+- destroy releases ownership and resets the structure.
+
+Test empty, one-element, repeated growth, allocation-size overflow handling and destruction. Document who owns the allocation and whether copying the struct would create an unsafe alias.
+
+### 7. Knowledge check
+1. Does malloc initialize the allocated bytes to zero?  
+   **Answer:** No. The contents are indeterminate.
+2. What does calloc do differently?  
+   **Answer:** It allocates an array and initializes the allocated bytes to all-bits-zero.
+3. Why use a temporary for realloc?  
+   **Answer:** If realloc fails, the original pointer remains valid; assigning directly could lose the only pointer.
+4. What is a use-after-free?  
+   **Answer:** Accessing an allocated object after its lifetime has ended.
+5. Can setting one pointer to NULL fix all aliases after free?  
+   **Answer:** No. Other pointers may still dangle.
+
+### 8. Mastery evidence
+Submit the dynamic vector, tests, sanitizer output and ownership diagram. Explain the allocation failure path and show that all allocated memory is released on every successful and error path.
+
+### 9. References
+- ISO C draft N1570, §7.22.3 (Memory management functions): https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf — free committee draft.
+- GNU C Library manual, *Memory Allocation*: https://www.gnu.org/software/libc/manual/html_node/Memory-Allocation.html — free documentation.
+- AddressSanitizer documentation: https://clang.llvm.org/docs/AddressSanitizer.html — free tool documentation.
+- Valgrind Quick Start: https://valgrind.org/docs/manual/quick-start.html — free tool documentation.
+
+## Day 14: C structs, layout, padding and ownership
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** C structs, pointers, arrays, dynamic allocation and integer types.  
+**Tools:** C17 compiler, debugger, `sizeof`, `offsetof` and optional compiler record-layout output.
+
+### Learning outcomes
+1. Define a struct and access its members using dot and arrow operators.
+2. Explain padding and alignment without assuming a universal struct layout.
+3. Use `sizeof` and `offsetof` to inspect the current implementation.
+4. Distinguish a struct value copy from a deep copy of pointed-to data.
+5. Design an explicit ownership and destruction contract for a struct containing allocated memory.
+
+### 1. Structs group related fields
+A struct is an aggregate type whose members are stored as part of one object. It can make related data easier to pass between functions and document. A struct may contain pointers, but copying the struct copies pointer values; it does not automatically copy the objects those pointers designate.
+
+### 2. Worked example: value and pointer access
+```c
+#include <stdio.h>
+
+struct Point {
+    int x;
+    int y;
+};
+
+int main(void) {
+    struct Point origin = { .x = 0, .y = 0 };
+    struct Point *p = &origin;
+
+    origin.x = 3;
+    p->y = 4;
+    printf("(%d, %d)\n", origin.x, origin.y);
+}
+```
+
+The dot operator accesses a member through a struct value. The arrow operator accesses a member through a pointer and is equivalent to `(*p).y`. The output is `(3, 4)`.
+
+### 3. Padding and alignment
+A compiler may insert padding between members or at the end of a struct so that members satisfy alignment requirements. Consequently, `sizeof(struct)` can be larger than the sum of the member sizes. The exact layout depends on implementation and ABI; do not serialize a raw struct byte-for-byte as a portable file or network format.
+
+Inspect the current compiler's layout:
+
+```c
+#include <stddef.h>
+#include <stdio.h>
+
+struct Sample {
+    char flag;
+    int count;
+    short code;
+};
+
+int main(void) {
+    printf("size=%zu\n", sizeof(struct Sample));
+    printf("flag=%zu count=%zu code=%zu\n",
+        offsetof(struct Sample, flag),
+        offsetof(struct Sample, count),
+        offsetof(struct Sample, code));
+}
+```
+
+The output is evidence about this compiler, target and ABI. It is not a universal promise for all machines.
+
+### 4. Shallow copy versus deep copy
+Consider a struct with `char *name`. Assigning one struct to another copies the pointer value, so both structs refer to the same character array. If both objects believe they own the memory, destruction may double-free it. If one frees it, the other becomes dangling.
+
+Choose one ownership model:
+- borrowed pointer with documented lifetime;
+- uniquely owned allocation with a destroy function and explicit move/transfer operation;
+- shared ownership managed by a separate reference-counting design.
+
+C does not automatically enforce these ownership contracts.
+
+### 5. Guided lab
+1. Define a `Student` struct with an ID, fixed-size name array and score.
+2. Inspect its size and member offsets.
+3. Create a second version with a dynamically allocated name pointer.
+4. Copy the struct and draw the pointer graph.
+5. Implement a clone function that allocates a separate name copy and a destroy function that frees only owned data.
+6. Test clone independence by changing one name without changing the other.
+
+### 6. Independent practice
+Design a `Buffer` struct with pointer, length and capacity. Implement init, append, clone and destroy. State whether copying by assignment is allowed. If it is not safe, document that the caller must use clone or transfer ownership. Add tests for empty buffer, growth, clone independence and repeated destroy.
+
+### 7. Knowledge check
+1. What does assignment of a struct containing a pointer copy?  
+   **Answer:** The member values, including the pointer value; it does not deep-copy the pointed-to object.
+2. Why can sizeof(struct) exceed the sum of member sizes?  
+   **Answer:** Padding may be inserted to satisfy alignment.
+3. Is struct layout a portable serialization format?  
+   **Answer:** No. Layout and padding depend on implementation and ABI.
+4. What does the arrow operator do?  
+   **Answer:** It accesses a member through a pointer to a struct.
+5. Why must ownership be documented for pointer members?  
+   **Answer:** To prevent leaks, double frees and use-after-free errors.
+
+### 8. Mastery evidence
+Submit source, layout output from your compiler, ownership diagrams, clone/destroy tests and a short portability note. Explain which properties are guaranteed by the C language and which are implementation observations.
+
+### 9. References
+- ISO C draft N1570, §6.7.2.1 (Structure and union specifiers): https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf — free committee draft.
+- cppreference, C struct: https://en.cppreference.com/w/c/language/struct — free reference.
+- GNU C manual, structures: https://www.gnu.org/software/c-intro-and-ref/manual/ — free documentation.
+- SEI CERT C Coding Standard: https://wiki.sei.cmu.edu/confluence/display/c/ — free secure-coding guidance.
+
+## Day 15: Valgrind, sanitizers and systematic memory debugging
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** C pointers, dynamic allocation, structs, compilation and the memory ownership model.  
+**Tools:** GCC or Clang, Valgrind Memcheck on supported Linux systems, AddressSanitizer and a debugger.
+
+### Learning outcomes
+1. Distinguish invalid reads/writes, leaks, uninitialized reads and invalid frees.
+2. Compile a diagnostic build with symbols and useful warnings.
+3. Use Valgrind Memcheck or AddressSanitizer to identify a defect.
+4. Trace a report to the responsible allocation and access site.
+5. Build a minimal regression test and verify the fix.
+
+### 1. Debugging memory errors
+A program can compile and produce plausible output while still accessing invalid memory. The defect may surface much later because undefined behaviour does not have a predictable result. Memory tools instrument or observe execution to detect classes of defects that ordinary output checks may miss.
+
+A diagnostic build should preserve useful information:
+`cc -std=c17 -Wall -Wextra -Wpedantic -g -O0 program.c -o program`
+
+For AddressSanitizer:
+`cc -std=c17 -Wall -Wextra -Wpedantic -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer program.c -o program-asan`
+
+### 2. Worked example: out-of-bounds access
+```c
+#include <stdlib.h>
+
+int main(void) {
+    int *values = malloc(3 * sizeof *values);
+    if (!values) return 1;
+    values[0] = 10;
+    values[1] = 20;
+    values[2] = 30;
+    int bad = values[3]; /* invalid: valid indexes are 0, 1, 2 */
+    free(values);
+    return bad;
+}
+```
+
+The access at index 3 is one element beyond the allocated array. A sanitizer build may report a heap-buffer-overflow and identify the source line. Fix the index or correct the loop bound; do not suppress the diagnostic.
+
+### 3. Worked example: use-after-free
+```c
+int *value = malloc(sizeof *value);
+if (!value) return 1;
+*value = 12;
+free(value);
+value = NULL;
+/* Any other alias to the allocation would still be dangling. */
+```
+
+Setting `value` to NULL prevents later accidental use through that particular variable, but aliases must also be managed. The real fix is a clear ownership contract that prevents references from outliving the allocation.
+
+### 4. Guided lab
+1. Run the safe dynamic-vector program from Day 13 under Memcheck or AddressSanitizer.
+2. Create separate minimal programs for a leak, out-of-bounds read, use-after-free and double free.
+3. Run each diagnostic build and save the relevant report.
+4. Fix one defect at a time.
+5. Re-run the same test and confirm the diagnostic is gone.
+6. Add a regression test for the boundary that exposed the defect.
+
+Do not run intentionally unsafe binaries on important data or production systems.
+
+### 5. Interpret reports
+Read the first invalid access report and the allocation stack. A report often contains both where memory was allocated and where the invalid operation occurred. Distinguish a direct leak from an indirect leak. Some allocations remain reachable at process exit; tool summaries should be interpreted rather than reduced to one headline number.
+
+### 6. Independent practice
+Take a small C program that owns a dynamic array and add a test harness covering empty input, capacity growth, invalid indexes and cleanup. Run both a normal build and a diagnostic build. Submit a table listing defect, evidence, root cause, fix and regression test.
+
+### 7. Knowledge check
+1. What does AddressSanitizer help detect?  
+   **Answer:** Memory errors such as out-of-bounds accesses and use-after-free during an instrumented execution.
+2. What does Valgrind Memcheck report?  
+   **Answer:** Several memory-access and allocation errors, including invalid reads/writes and leaks.
+3. Does a clean sanitizer run prove a program is defect-free?  
+   **Answer:** No. Only executed paths are checked, and tools detect specific classes of errors.
+4. Why compile with debug symbols?  
+   **Answer:** They help tools map machine instructions and stack traces back to source locations.
+5. Why create a regression test?  
+   **Answer:** To ensure the same defect is not reintroduced.
+
+### 8. Mastery evidence
+Submit source, diagnostic commands, sanitized reports for the deliberate defects, corrected code and regression tests. Explain one limitation of the tool and why static reasoning about ownership remains necessary.
+
+### 9. References
+- Valgrind User Manual, Memcheck: https://valgrind.org/docs/manual/mc-manual.html — free tool documentation.
+- Clang AddressSanitizer: https://clang.llvm.org/docs/AddressSanitizer.html — free tool documentation.
+- Clang UndefinedBehaviorSanitizer: https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html — free tool documentation.
+- SEI CERT C Coding Standard: https://wiki.sei.cmu.edu/confluence/display/c/ — free secure-coding guidance.
+
+## Day 16: PostgreSQL relational foundations, keys and constraints
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** Tables, records, data types, SQL basics and application-level data modelling.  
+**Tools:** PostgreSQL 16+, psql or pgAdmin, and a local database. A free local installation is sufficient; a hosted service is optional.
+
+### Learning outcomes
+1. Model entities and relationships using relational tables.
+2. Choose primary keys, foreign keys and appropriate data types.
+3. Apply NOT NULL, UNIQUE, CHECK and referential constraints.
+4. Write joins and aggregate queries over related tables.
+5. Explain why integrity belongs in the database as well as the application.
+
+### 1. Relational model
+A relation is represented in practice as a table with rows and columns. A primary key identifies each row. A foreign key enforces a relationship to another table. Constraints encode rules that should remain true even when data is written by different application services or direct SQL clients.
+
+A database is not merely a place to store JSON. A relational schema makes relationships and integrity requirements explicit.
+
+### 2. Worked schema: students and courses
+```sql
+CREATE TABLE students (
+    student_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    email TEXT NOT NULL UNIQUE,
+    display_name TEXT NOT NULL CHECK (length(trim(display_name)) >= 2)
+);
+
+CREATE TABLE courses (
+    course_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    course_code TEXT NOT NULL UNIQUE,
+    title TEXT NOT NULL
+);
+
+CREATE TABLE enrollments (
+    student_id BIGINT NOT NULL REFERENCES students(student_id) ON DELETE CASCADE,
+    course_id BIGINT NOT NULL REFERENCES courses(course_id) ON DELETE RESTRICT,
+    enrolled_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (student_id, course_id)
+);
+```
+
+The enrollment table models a many-to-many relationship. Its composite primary key prevents the same student from enrolling in the same course twice. The foreign keys prevent orphan enrolment records.
+
+### 3. Insert and query data
+```sql
+INSERT INTO students (email, display_name)
+VALUES ('learner@example.test', 'Nova Learner');
+
+INSERT INTO courses (course_code, title)
+VALUES ('CS201', 'Data Structures');
+
+INSERT INTO enrollments (student_id, course_id)
+SELECT s.student_id, c.course_id
+FROM students s CROSS JOIN courses c
+WHERE s.email = 'learner@example.test'
+  AND c.course_code = 'CS201';
+
+SELECT s.display_name, c.course_code, c.title, e.enrolled_at
+FROM enrollments e
+JOIN students s USING (student_id)
+JOIN courses c USING (course_id);
+```
+
+The `JOIN` combines related rows through keys. A join condition should be explicit; accidental cross joins can multiply row counts.
+
+### 4. Guided lab
+1. Create the schema in a disposable local database.
+2. Insert two students and three courses.
+3. Create several enrolments.
+4. Attempt a duplicate enrolment and observe the primary-key violation.
+5. Attempt an enrolment for a nonexistent student and observe the foreign-key violation.
+6. Add a CHECK constraint for a valid course status.
+7. Query enrolments by student and count learners per course.
+
+### 5. Independent practice
+Design a normalized schema for assignments and submissions. Identify entities, primary keys, foreign keys, uniqueness rules and deletion behaviour. Explain why an assignment submission should reference a learner and assignment rather than duplicate all their details in every row. Write a query that lists each assignment with its submission count, including assignments with zero submissions.
+
+### 6. Knowledge check
+1. What does a primary key guarantee?  
+   **Answer:** A unique, non-null identifier for each row.
+2. What does a foreign key enforce?  
+   **Answer:** Referential integrity between related tables.
+3. Why use a composite key in enrollments?  
+   **Answer:** To prevent duplicate pairs of student and course.
+4. What is the purpose of a CHECK constraint?  
+   **Answer:** To enforce a predicate over inserted or updated values.
+5. Why use a LEFT JOIN for assignments and submissions?  
+   **Answer:** It retains assignments even when no matching submission exists.
+
+### 7. Mastery evidence
+Submit schema DDL, test inserts including invalid cases, at least four queries and an ER diagram. Explain the key constraints and deletion semantics in plain language.
+
+### 8. References
+- PostgreSQL 16 documentation, *SQL*: https://www.postgresql.org/docs/16/sql.html — free official documentation.
+- PostgreSQL 16, *Constraints*: https://www.postgresql.org/docs/16/ddl-constraints.html — free official documentation.
+- PostgreSQL Tutorial: https://www.postgresql.org/docs/16/tutorial.html — free official tutorial.
+- *Database Design — 2nd Edition*, BCcampus: https://opentextbc.ca/dbdesign01/ — free open textbook; verify licence on the book page.
+
+## Day 17: Transactions, ACID and failure handling
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** Day 16 relational schema, SQL INSERT/UPDATE/DELETE and basic concurrency concepts.  
+**Tools:** PostgreSQL 16+, psql and two terminal sessions.
+
+### Learning outcomes
+1. Explain atomicity, consistency, isolation and durability.
+2. Group related SQL statements into a transaction.
+3. Use COMMIT and ROLLBACK to preserve business invariants.
+4. Demonstrate a lost update or conflicting write with two sessions.
+5. Explain why transaction boundaries belong around a complete business operation.
+
+### 1. Why transactions?
+A business operation often changes several rows. A course enrolment might create an enrollment row and reserve a limited seat. If one update succeeds and another fails, the database may be left in an invalid state. A transaction groups the operations so they succeed together or are rolled back together.
+
+ACID describes four important properties:
+- **Atomicity:** all-or-nothing transaction effects.
+- **Consistency:** a committed transaction preserves declared constraints and application invariants.
+- **Isolation:** concurrent transactions are controlled according to the selected isolation level.
+- **Durability:** committed changes survive failures according to the database's durability configuration.
+
+### 2. Worked example: transfer between accounts
+```sql
+BEGIN;
+
+UPDATE accounts
+SET balance = balance - 25
+WHERE account_id = 1 AND balance >= 25;
+
+-- The application must verify exactly one row was updated.
+UPDATE accounts
+SET balance = balance + 25
+WHERE account_id = 2;
+
+COMMIT;
+```
+
+This illustrates the shape of a transfer, but a production-safe implementation must check both affected-row counts and handle errors. If the debit affects zero rows, the application should roll back rather than credit the destination. Use a stored procedure or application transaction that checks each step.
+
+### 3. Worked transaction with rollback
+In psql:
+```sql
+BEGIN;
+UPDATE accounts SET balance = balance - 25 WHERE account_id = 1;
+SELECT account_id, balance FROM accounts;
+ROLLBACK;
+SELECT account_id, balance FROM accounts;
+```
+
+The second query shows that the uncommitted change was undone. Other sessions do not see the uncommitted update under PostgreSQL's normal isolation model.
+
+### 4. Guided lab: two sessions
+1. Create two accounts and insert starting balances.
+2. Open two psql sessions.
+3. In session A, begin a transaction and update account 1 without committing.
+4. In session B, read account 1 and observe the isolation behaviour.
+5. Commit session A and repeat the read.
+6. Try a transfer where the source balance is insufficient; verify that no partial transfer remains.
+7. Record the commands and results.
+
+### 5. Independent practice
+Implement an order-placement transaction that creates an order and decrements inventory. Prevent inventory from becoming negative. Test two concurrent attempts to buy the final item. Your solution should allow at most one successful purchase. Explain the row lock or conditional update that enforces the invariant.
+
+### 6. Knowledge check
+1. What does atomicity mean?  
+   **Answer:** A transaction's changes are committed together or rolled back together.
+2. Does consistency mean every possible business rule is automatically known by PostgreSQL?  
+   **Answer:** No. Constraints and transaction logic must encode the required invariants.
+3. What does rollback do?  
+   **Answer:** It aborts the current transaction and discards its uncommitted changes.
+4. Why check affected-row counts?  
+   **Answer:** A statement may match zero rows without raising an error, even when the business operation requires exactly one.
+5. Does a successful COMMIT guarantee durability under every possible hardware failure?  
+   **Answer:** Durability depends on database configuration and storage guarantees; correct production settings matter.
+
+### 7. Mastery evidence
+Submit transaction scripts, two-session trace, invalid-transfer tests and the inventory concurrency test. Explain how your design prevents partial updates and preserves the non-negative inventory invariant.
+
+### 8. References
+- PostgreSQL 16 documentation, *Transactions*: https://www.postgresql.org/docs/16/tutorial-transactions.html — free official tutorial.
+- PostgreSQL 16, *Explicit Locking*: https://www.postgresql.org/docs/16/explicit-locking.html — free official documentation.
+- PostgreSQL 16, *MVCC Introduction*: https://www.postgresql.org/docs/16/mvcc-intro.html — free official documentation.
+- PostgreSQL 16, *INSERT ... ON CONFLICT*: https://www.postgresql.org/docs/16/sql-insert.html — free official reference.
+
+## Day 18: Transaction isolation, locks and concurrent updates
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** ACID, transactions, PostgreSQL SQL, primary/foreign keys and concurrent client sessions.  
+**Tools:** PostgreSQL 16+, psql or a database client with two independent sessions.
+
+### Learning outcomes
+1. Explain dirty reads, non-repeatable reads, phantom reads and serialization anomalies.
+2. Describe PostgreSQL's default READ COMMITTED behaviour.
+3. Use row-level locks and conditional updates to protect a business invariant.
+4. Recognize deadlock conditions and interpret a deadlock error.
+5. Choose an isolation strategy based on correctness requirements and measured contention.
+
+### 1. Why isolation matters
+Two transactions may read and update the same data at the same time. Without an isolation model, one operation may overwrite another or observe a combination of values that never existed as a valid business state. Isolation defines which concurrent effects are visible.
+
+PostgreSQL uses multiversion concurrency control (MVCC). Under READ COMMITTED, each statement sees a snapshot of committed data as of the start of that statement. A later statement in the same transaction can see commits that were not visible to an earlier statement. This is different from REPEATABLE READ, which provides a stable transaction snapshot, and SERIALIZABLE, which detects executions that cannot be explained by a serial ordering and may abort one transaction.
+
+### 2. Anomaly vocabulary
+- **Dirty read:** observing another transaction's uncommitted data. PostgreSQL does not allow this under its supported isolation levels.
+- **Non-repeatable read:** the same row read twice yields a different committed value because another transaction changed it.
+- **Phantom:** repeating a predicate query returns a different set of rows because another transaction inserted or deleted matching rows.
+- **Lost update:** one transaction's write overwrites another's intended update.
+- **Write skew:** transactions update different rows based on a shared predicate, jointly violating an invariant.
+
+The exact anomaly behaviour depends on the isolation level and database implementation.
+
+### 3. Worked example: lost update pattern
+Suppose two sessions read a counter value of 10, each adds 1 in application code, then both write 11. The final value is 11 rather than 12. The update was not expressed as an atomic database operation.
+
+A safer statement is:
+```sql
+UPDATE counters
+SET value = value + 1
+WHERE counter_id = 1;
+```
+The database applies the arithmetic update to the row under its concurrency controls. For more complex invariants, use a transaction and an appropriate lock or isolation level.
+
+### 4. Guided lab: row locks
+1. Create a `seats` table with one row and one available seat.
+2. In session A, begin a transaction and select the row `FOR UPDATE`.
+3. In session B, attempt to select the same row `FOR UPDATE`; observe that it waits.
+4. In session A, decrement the seat count and commit.
+5. Observe session B resume and re-read the current row.
+6. Repeat with a conditional update:
+```sql
+UPDATE seats
+SET available = available - 1
+WHERE event_id = 1 AND available > 0
+RETURNING available;
+```
+7. Run two clients concurrently and verify that the number of successful reservations never exceeds capacity.
+
+### 5. Deadlocks
+A deadlock occurs when transactions wait in a cycle. For example, transaction A locks row 1 and requests row 2, while transaction B locks row 2 and requests row 1. PostgreSQL detects deadlocks and aborts one transaction. Applications must be prepared to retry safe transactions after a deadlock or serialization failure.
+
+A common prevention strategy is to acquire locks in a consistent order. Keep transactions short and avoid waiting for user input or remote network calls while holding database locks.
+
+### 6. Independent practice
+Build a concurrent inventory reservation test with two clients and a limited stock count. Compare:
+- a read-then-write implementation;
+- an atomic conditional update;
+- a SELECT FOR UPDATE transaction;
+- SERIALIZABLE isolation with retry handling.
+
+Record correctness, number of aborted/retried transactions and latency under a repeatable workload. Do not infer performance from a single run.
+
+### 7. Knowledge check
+1. What is PostgreSQL's default isolation level?  
+   **Answer:** READ COMMITTED.
+2. Does PostgreSQL permit dirty reads?  
+   **Answer:** No. READ UNCOMMITTED is treated as READ COMMITTED.
+3. What does SELECT FOR UPDATE do?  
+   **Answer:** It locks selected rows against conflicting updates/locking operations until the transaction ends.
+4. What happens when PostgreSQL detects a deadlock?  
+   **Answer:** It aborts one transaction to break the wait cycle.
+5. Why can SERIALIZABLE transactions still fail?  
+   **Answer:** PostgreSQL may abort a transaction when it detects a serialization anomaly; the application must safely retry.
+
+### 8. Mastery evidence
+Submit a two-session trace, inventory test, deadlock demonstration or controlled explanation, and a comparison of isolation choices. Show that no test run allows more reservations than available inventory.
+
+### 9. References
+- PostgreSQL 16, *Transaction Isolation*: https://www.postgresql.org/docs/16/transaction-iso.html — free official documentation.
+- PostgreSQL 16, *Explicit Locking*: https://www.postgresql.org/docs/16/explicit-locking.html — free official documentation.
+- PostgreSQL 16, *MVCC*: https://www.postgresql.org/docs/16/mvcc.html — free official documentation.
+- Berenson et al., *A Critique of ANSI SQL Isolation Levels*: https://www.microsoft.com/en-us/research/publication/a-critique-of-ansi-sql-isolation-levels/ — research paper; free author-hosted copy.
 
 ## Day 19: Integrated memory-to-database service
 
-**Lesson focus**  
-Connect a small C or Java program to a PostgreSQL-backed workflow conceptually; prioritize input validation, resource cleanup and transaction boundaries.
+**Study time:** 120–150 minutes  
+**Prerequisites:** C pointers and allocation, structs, PostgreSQL schema design, transactions, isolation and basic network programming.  
+**Tools:** C17 compiler, PostgreSQL 16+, libpq development headers, Make or CMake, and sanitizers.
 
-**Practical session**  
-Build a small CLI registration service or equivalent SQL workflow with tests.
+### Learning outcomes
+1. Design a small C service that validates input, manages memory and persists records in PostgreSQL.
+2. Separate parsing, domain logic, database access and transport concerns.
+3. Use parameterized SQL rather than string concatenation.
+4. Handle allocation, database and transaction failures without leaking resources.
+5. Test end-to-end behaviour and document ownership across module boundaries.
 
-**Exercise / evidence**  
-Assessment: code review for memory/resource cleanup and database integrity.
+### 1. Architecture
+Build a small inventory or reading-list service. Keep the baseline deliberately bounded:
+- input layer parses a request;
+- domain layer validates the operation;
+- repository layer executes parameterized SQL;
+- PostgreSQL enforces keys and constraints;
+- output layer serializes the result.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+Do not combine all code in one main function. Define ownership for strings and buffers passed between layers.
 
-## Day 20: Capstone and oral defense
+### 2. Worked example: parameterized SQL
+With libpq, use `PQexecParams` rather than constructing SQL by concatenating user input. The SQL statement contains placeholders and values are passed separately. This prevents input such as quotes or SQL fragments from changing the query structure.
 
-**Lesson focus**  
-Integrate JVM object model, tree performance, C allocation/debugging and PostgreSQL transaction design. Explain trade-offs and limitations.
+Illustrative call:
+```c
+const char *values[] = { item_name };
+PGresult *result = PQexecParams(
+    connection,
+    "INSERT INTO items(name) VALUES($1) RETURNING item_id",
+    1, NULL, values, NULL, NULL, 0
+);
+if (PQresultStatus(result) != PGRES_TUPLES_OK) {
+    /* report a safe error; inspect PQerrorMessage for diagnostics */
+}
+PQclear(result);
+```
 
-**Practical session**  
-Submit a compact repository: source, tests, benchmark, SQL schema, README and diagrams.
+This snippet omits connection setup, input validation and full error cleanup. In your implementation every `PGresult` must be cleared and every connection closed on all paths.
 
-**Exercise / evidence**  
-Rubric: correctness 35%, tests 20%, analysis 20%, documentation 15%, oral defense 10%.
+### 3. Transaction and resource lifecycle
+A database transaction must not be left open after an error. Use a single cleanup path or carefully structured helper functions. A typical operation is:
+1. validate request;
+2. begin transaction;
+3. execute parameterized statement;
+4. verify result and affected row count;
+5. commit;
+6. on any failure, roll back;
+7. release result and connection resources.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+Avoid returning from multiple branches while leaking a result object or leaving a transaction active.
 
+### 4. Guided lab
+1. Create a local PostgreSQL database and the item table.
+2. Build a C program that connects using environment-provided connection settings. Do not hard-code passwords in source or commit them.
+3. Insert a record with PQexecParams.
+4. Read it back and print a stable representation.
+5. Attempt a duplicate or invalid insert and handle the database error.
+6. Add a transaction that creates an item and an audit row together.
+7. Run AddressSanitizer and Valgrind where available.
+8. Test a failed connection and confirm the program exits cleanly without leaking memory.
 
-## Final assessment and submission checklist
-- [ ] Source code and reproducible setup instructions.
-- [ ] Tests or worked calculations for the central algorithms.
-- [ ] A short technical report with diagrams and observed results.
-- [ ] Explicit limitations, security/privacy considerations and resource costs.
-- [ ] Oral explanation of design decisions without relying on generated answers.
+### 5. Independent practice
+Extend the service with an inventory quantity update. Use a transaction and a conditional update that prevents negative stock. Add an integration test that sends two concurrent reservations for the last item and verifies exactly one succeeds. Use a test database and clean up test records after each run.
 
-**Academic integrity:** cite all borrowed code, datasets and documentation. AI assistance may support explanation and boilerplate, but you must understand, test and defend the core logic. Do not fabricate benchmarks or claim a tool was run when it was not.
+### 6. Knowledge check
+1. Why use PQexecParams?  
+   **Answer:** It separates SQL structure from parameter values and helps prevent SQL injection.
+2. Who owns the PGresult returned by libpq?  
+   **Answer:** The caller must release it with PQclear.
+3. Why use one cleanup path?  
+   **Answer:** It reduces the chance of leaks and incomplete transaction cleanup.
+4. Why store credentials outside source code?  
+   **Answer:** To reduce secret exposure and allow secure environment-specific configuration.
+5. What must the inventory transaction guarantee?  
+   **Answer:** The quantity cannot become negative, even under concurrent requests.
+
+### 7. Mastery evidence
+Submit schema, C source, build instructions, tests, sanitizer report, SQL trace with sensitive values redacted and a module/ownership diagram. Demonstrate parameterized input and concurrent inventory correctness.
+
+### 8. References
+- PostgreSQL libpq documentation: https://www.postgresql.org/docs/16/libpq.html — free official documentation.
+- PostgreSQL, *PQexecParams*: https://www.postgresql.org/docs/16/libpq-exec.html — free official reference.
+- SEI CERT C Coding Standard: https://wiki.sei.cmu.edu/confluence/display/c/ — free secure-coding guidance.
+- AddressSanitizer: https://clang.llvm.org/docs/AddressSanitizer.html — free tool documentation.
+- PostgreSQL Tutorial: https://www.postgresql.org/docs/16/tutorial.html — free official tutorial.
+
+## Day 20: Year 2 capstone and technical defense
+
+**Study time:** 2–3 project days plus a 20–30 minute defense  
+**Prerequisites:** All Year 2 lessons: JVM, object model, algorithms, C memory management, diagnostics and relational databases.  
+**Tools:** JDK 17+, C17 compiler, PostgreSQL 16+, Git, test frameworks and a presentation/diagram tool.
+
+### Capstone brief
+Build a small, testable data-management service that combines a Java-facing API or command-line client, a C component that performs a well-defined memory-sensitive operation, and a PostgreSQL persistence layer. The system must have a clear reason for each language boundary. If an FFI boundary is unnecessary, justify a simpler design rather than adding complexity for appearance.
+
+### Learning outcomes
+You will demonstrate that you can:
+1. analyze requirements and define measurable acceptance criteria;
+2. explain JVM execution, object references and polymorphic design;
+3. select data structures using complexity and workload evidence;
+4. write C code with explicit ownership and safe allocation;
+5. use diagnostic tools to identify and fix memory errors;
+6. model relational data and preserve invariants under transactions;
+7. test concurrency and communicate limitations.
+
+### 1. Required deliverables
+- problem statement, user stories and non-goals;
+- architecture and data-flow diagrams;
+- Java and C source with documented module contracts;
+- database schema, constraints and migrations;
+- parameterized database operations;
+- unit and integration tests;
+- C compiler warnings and sanitizer/Valgrind evidence;
+- concurrency test for one stated invariant;
+- performance note with workload and environment;
+- reproducible build and setup instructions;
+- final report and oral defense.
+
+### 2. Suggested project
+A small library inventory service is suitable:
+- Java layer handles a typed command or API request;
+- C library validates or transforms a bounded data buffer;
+- PostgreSQL stores books, loans and audit records;
+- transactions ensure that a book cannot be loaned twice;
+- automated tests cover invalid input, memory boundaries and concurrent loan attempts.
+
+The architecture is illustrative. A simpler single-language solution may be accepted if the assignment's goal is algorithmic and database reasoning rather than FFI; explain the design choice.
+
+### 3. Milestones
+1. Define the invariants and acceptance tests.
+2. Design schema and API contracts.
+3. Implement and test the Java domain model.
+4. Implement C data handling with explicit ownership.
+5. Integrate PostgreSQL with parameterized statements and transactions.
+6. Run memory diagnostics and correct defects.
+7. Test concurrent updates and failure handling.
+8. Measure one performance question using a reproducible workload.
+9. Rebuild from a clean checkout and prepare the defense.
+
+### Worked example: preserve the no-double-loan invariant
+
+Assume two clients try to loan the same book at nearly the same time. A client-side check such as “is this book currently available?” is not sufficient: both clients can read the available state before either writes. The database must enforce the invariant. One approach is a transaction that locks the relevant book row, checks availability, inserts the loan and updates status before commit. A unique/partial constraint can provide an additional guard depending on schema design. The exact isolation and locking strategy should be tested under concurrent transactions, not inferred from a single successful run.
+
+### Guided practice
+1. Write the invariant in one sentence: a book may have at most one active loan.
+2. Translate it into schema constraints and a transaction boundary.
+3. Write two concurrent test workers that attempt to loan the same book.
+4. Verify exactly one succeeds and the other receives a controlled conflict response.
+5. Run the C component with empty input, maximum-size input and allocation-failure simulation.
+6. Use sanitizers or Valgrind to inspect memory behaviour.
+7. Rebuild the project from a clean checkout and compare output with the documented expected result.
+
+### Independent practice
+Choose a different domain such as equipment reservations or course-seat allocation. Define its invariant, design the Java/C/database boundary only where justified, and write a concurrency test that would fail if the invariant were not enforced. Compare a pessimistic locking approach with a constraint-driven approach and explain the workload assumptions behind your choice.
+
+### Knowledge check
+1. Why is an application-level availability check insufficient for concurrent loans? **Answer:** Two transactions can both observe availability before either commits; the invariant must be protected atomically by the database.
+2. What does a unique constraint provide? **Answer:** A database-enforced rule preventing duplicate key combinations, independent of which application code issued the write.
+3. Why check C allocation results? **Answer:** Allocation can fail; dereferencing a null pointer after failure is undefined behaviour.
+4. Why use parameterized SQL? **Answer:** It separates values from SQL syntax and prevents injection through untrusted values.
+5. What is the difference between a successful unit test and a concurrency test? **Answer:** A unit test may exercise one execution path; a concurrency test checks behaviour under overlapping operations and scheduling interleavings.
+
+### 4. Assessment rubric
+| Criterion | Weight | Evidence |
+|---|---:|---|
+| Requirements and architecture | 15% | Scope, diagrams and justified boundaries |
+| Java and algorithmic correctness | 15% | Source, tests and complexity analysis |
+| C memory safety | 20% | Ownership contracts and diagnostic evidence |
+| Database design and integrity | 20% | Schema, constraints and transaction tests |
+| Testing and reproducibility | 15% | Clean build, integration tests and test data |
+| Technical communication | 15% | Report, limitations and oral defense |
+
+### 5. Oral defense questions
+- Which object owns each allocated buffer and how is that ownership transferred?
+- What happens when malloc or a database operation fails?
+- Why did you choose the data structure used for the main operation?
+- Which database constraint protects the key invariant?
+- How did you test concurrent requests?
+- What evidence shows the memory bug is fixed?
+- What is the most important limitation of your implementation?
+
+### 6. Mastery evidence
+Submit a tagged repository commit, build transcript, tests, schema, sanitizer reports, concurrency trace, performance note and defense recording or assessor notes. Do not fabricate benchmark or diagnostic output. Mark any extension that was not completed.
+
+### 7. References
+- Java Virtual Machine Specification: https://docs.oracle.com/javase/specs/jvms/se17/html/ — free specification.
+- ISO C draft N1570: https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf — free committee draft.
+- PostgreSQL 16 documentation: https://www.postgresql.org/docs/16/ — free official documentation.
+- Valgrind manual: https://valgrind.org/docs/manual/ — free tool documentation.
+- Git documentation: https://git-scm.com/doc — free official documentation.
+

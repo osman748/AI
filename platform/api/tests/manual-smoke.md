@@ -60,9 +60,18 @@ After granting a trusted test account the instructor role through the documented
 3. Submit a quiz with correct and incorrect answers; verify score, total points and attempt limit.
 4. Submit an assignment as a learner.
 5. Grade it as an instructor and confirm the learner sees the grade and feedback.
-6. Confirm audit events are written for enrolment, lesson progress, quiz attempts, submissions and grading.
+6. Submit lesson evidence and have an instructor accept it using section 6 below; confirm a certificate request is rejected until every published lesson has instructor-accepted evidence.
+7. Confirm audit events are written for enrolment, lesson progress, quiz attempts, evidence, submissions and grading.
 
-## 6. Research
+## 6. Lesson evidence and instructor review
+
+1. As an enrolled learner, submit a `PRACTICAL`, `PROOF` or `REFLECTION` item to `POST /api/lessons/:lessonId/evidence` with at least 20 characters.
+2. Confirm the response is persisted and appears in `GET /api/me/evidence` after signing out and back in.
+3. Confirm an un-enrolled learner receives HTTP 403 and a learner cannot call instructor evidence routes.
+4. As an instructor, inspect `GET /api/instructor/evidence`, then review an item using `PATCH /api/instructor/evidence/:evidenceId/review` with `ACCEPTED`, `RETURNED` or `REVIEWED`, feedback and optional score.
+5. Confirm the learner sees the review status, feedback and score in the classroom. An accepted artifact is instructor-accepted evidence, not an automatic course-level mastery or degree award.
+
+## 7. Research
 
 - Search Crossref only, Semantic Scholar only, then both.
 - Confirm a Semantic Scholar failure does not suppress successful Crossref results.

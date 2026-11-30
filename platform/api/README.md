@@ -41,7 +41,8 @@ Replace the email with the exact account address. Verify the account owner befor
 - Passwords are hashed with bcrypt (12 rounds); registration cannot self-assign instructor/admin roles.
 - JWT-protected routes and role checks protect learner/instructor operations.
 - Helmet, CORS allow-list, JSON body size cap, authentication rate limiting and Zod input validation are enabled.
-- Audit events record enrolment, lesson completion, submission, grading and research-note changes.
+- Audit events record enrolment, lesson completion, lesson-evidence submission/review, assignment submission/grading and research-note changes.
+- Lesson evidence is stored against the learner and lesson in PostgreSQL. Instructor acceptance is recorded separately from study completion; no lesson is automatically certified as mastered merely because it was opened or marked studied.
 - No user file upload or public assignment attachment endpoint is enabled yet. Do not store learner uploads on an ephemeral application filesystem.
 - Set a strong unique JWT secret, enforce HTTPS at the hosting edge, use managed database backups, restrict database network access, rotate credentials and configure log retention before production use.
 - Optional `SEMANTIC_SCHOLAR_API_KEY` is configured only in the backend environment. Never put this key in the frontend bundle.
@@ -52,4 +53,4 @@ Replace the email with the exact account address. Verify the account owner befor
 See [manual deployment smoke-test checklist](tests/manual-smoke.md) for registration, role isolation, enrolment, lesson progress, quizzes, assignment grading and research persistence checks. These checks are documented but have not yet been executed against a live deployment.
 
 ## Current scope limitations
-This is an initial backend foundation, not a finished production LMS. The quiz engine currently supports single-answer multiple-choice assessments only; timed exams, question banks, randomized variants, manual rubric grading and accessibility review remain outstanding. Email verification, password reset, refresh-token rotation, MFA, secure file storage, payment/certificates, full admin UI, comprehensive automated tests and final production deployment remain to be implemented. The seed creates course shells and short starter lesson descriptions only; it does not replace the full published curriculum workbooks.
+This is an initial backend foundation, not a finished production LMS. The quiz engine currently supports single-answer multiple-choice assessments only; timed exams, question banks, randomized variants and rubric-based assignment grading remain outstanding. Lesson evidence now supports instructor feedback and acceptance, but discipline-specific automated mastery rules, richer rubrics and a complete accessibility review remain outstanding. Email verification, password reset, refresh-token rotation, MFA, secure file storage, payment/certificates, full admin UI, comprehensive automated tests and final production deployment remain to be implemented. The seed creates course shells and short starter lesson descriptions only; it does not replace the full published curriculum workbooks.
