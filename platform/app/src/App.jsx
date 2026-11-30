@@ -82,6 +82,47 @@ function App(){
  const course=courses.find(c=>c.id===selected)||courses[0];
  const activeLessonRecord=course.lessons[activeLesson];
  const activeLessonId=activeLessonRecord?.[3];
+ useEffect(()=>{
+  setLessonAssessment(null);setLessonAttempt(null);setLessonAnswers({});setEvidenceMessage('');
+  if(!account||!activeLessonId)return;
+  let cancelled=false;
+  const token=localStorage.getItem('nova_token');
+  setLessonAssessmentBusy(true);
+  fetch(apiBase+'/api/lessons/'+activeLessonId+'/assessment',{headers:{Authorization:'Bearer '+token}})
+   .then(async r=>{const j=await r.json();if(!r.ok)throw Error(j.error||'Could not load lesson assessment.');return j;})
+   .then(j=>{if(!cancelled)setLessonAssessment(j);})
+   .catch(e=>{if(!cancelled)setEvidenceMessage(e.message);})
+   .finally(()=>{if(!cancelled)setLessonAssessmentBusy(false);});
+  return ()=>{cancelled=true;};
+ },[account?.id,activeLessonId,apiBase]);
+ const submitLessonAssessment=async()=>{
+  if(!lessonAssessment?.assessment||!activeLessonId)return;
+  const quiz=lessonAssessment.assessment;
+  const answers=quiz.questions.map(q=>({questionId:q.id,answer:lessonAnswers[q.id]||''}));
+  if(answers.some(a=>!a.answer)){setEvidenceMessage('Answer every question before submitting.');return;}
+  setLessonAssessmentBusy(true);setEvidenceMessage('');
+  try{
+   const r=await fetch(apiBase+'/api/quizzes/'+quiz.id+'/attempts',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+localStorage.getItem('nova_token')},body:JSON.stringify({answers})});
+   const j=await r.json();if(!r.ok)throw Error(j.error||'Assessment submission failed.');
+   setLessonAttempt(j.attempt);setLessonAssessment(p=>({...p,mastery:j.mastery}));
+   setEvidenceMessage(j.mastery?'Assessment passed. Lesson mastery achieved.':j.passed?'Assessment passed. Practical evidence or instructor review is still required for mastery.':'Assessment submitted. Review the explanations and try again.');
+   await syncLearnerData(localStorage.getItem('nova_token'));
+  }catch(e){setEvidenceMessage(e.message||'Could not submit assessment.');}
+  finally{setLessonAssessmentBusy(false);}
+ };
+ const submitLessonEvidence=async()=>{
+  if(!activeLessonId||!evidenceDescription.trim()){setEvidenceMessage('Describe the practical work before submitting.');return;}
+  setEvidenceBusy(true);setEvidenceMessage('');
+  try{
+   const kind=course.id==='y1'&&activeLesson===0?'CODE_LAB':'PROJECT';
+   const r=await fetch(apiBase+'/api/lessons/'+activeLessonId+'/evidence',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+localStorage.getItem('nova_token')},body:JSON.stringify({kind,description:evidenceDescription,artifactText:evidenceArtifact||undefined})});
+   const j=await r.json();if(!r.ok)throw Error(j.error||'Evidence submission failed.');
+   setEvidenceMessage(j.message||'Evidence submitted for review.');setEvidenceDescription('');setEvidenceArtifact('');
+   const refresh=await fetch(apiBase+'/api/lessons/'+activeLessonId+'/assessment',{headers:{Authorization:'Bearer '+localStorage.getItem('nova_token')}});
+   if(refresh.ok)setLessonAssessment(await refresh.json());
+  }catch(e){setEvidenceMessage(e.message||'Could not submit evidence.');}
+  finally{setEvidenceBusy(false);}
+ };
  const completedCount=Object.values(done).filter(Boolean).length;
  const totalLessons=courses.reduce((n,c)=>n+c.lessons.length,0);
  const overall=Math.round(completedCount/totalLessons*100);
