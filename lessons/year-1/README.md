@@ -319,6 +319,9 @@ The following resources are selected for this lesson's exact topics. Access and 
 
 **Study method:** Read the relevant Python Tutorial sections, run every example, then complete the independent exercises without copying the solutions. The external courses supplement Nova's instruction; they do not replace the guided lesson and assessment here.
 
+## Mastery evidence
+Submit the temperature converter and rectangle calculator, the exact commands used to run them, predicted and actual outputs for at least three test inputs, and one annotated example of a syntax or runtime error you corrected. Your explanation must distinguish source code, interpreter execution and the values produced. A program that merely runs once is not sufficient evidence; include boundary tests and explain the result.
+
 ## Day 2: Names, assignment and LEGB scope
 
 **Estimated study time:** 75–100 minutes  
@@ -1273,6 +1276,9 @@ Before moving on, explain:
    Free-to-read mathematics textbook collection; use the logic chapter in a suitable edition for supplementary propositions and truth tables. Confirm the exact edition and license before reproducing material.
 
 **Reference check date:** 29 November 2026. The Python documentation links identify specific reference sections. The OpenStax link is a collection landing page rather than a pinpoint chapter link, so it is supplementary discovery, not the core lesson reference. Free access does not automatically grant redistribution rights.
+
+## Independent practice
+Write a small eligibility checker for a fictional learning portal. It must combine at least three Boolean conditions, explain whether OR is inclusive, and include tests for every input combination. Then rewrite one compound condition using De Morgan's law and verify that both expressions produce identical results for all combinations. Submit the truth table, code, tests and a short explanation of the most likely logic mistake.
 
 ## Day 4: Predicates, quantifiers and logical reasoning
 
@@ -3231,6 +3237,9 @@ Submit the complete truth table, derivation, simplified expression, Python equiv
 **Study time:** 3–4 hours, which may be split across several sessions.  
 **Prerequisites:** Python functions, collections, iteration, exceptions, pytest basics, classes/composition, Boolean algebra, binary representation and truth tables (Days 1–19).  
 **Tools:** Python 3.11+, pytest, a text editor or browser Python environment, paper, and Logisim Evolution or another logic simulator. The software task and digital-logic task are separate deliverables; do not pretend a Python simulation is a physical CPU.
+
+## Learning outcomes
+By the end of this capstone, you will deliver a tested Python data-processing program and a verified combinational logic design. You will demonstrate requirements analysis, decomposition, defensive input validation, automated testing, truth-table derivation and reproducible technical communication.
 
 ### 1. The engineering problem
 
