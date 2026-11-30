@@ -397,21 +397,126 @@ Submit backup policy, RMAN scripts or clearly labelled alternative runbook, rest
 - NIST contingency planning guide: https://csrc.nist.gov/pubs/sp/800/34/r1/final — free government guidance.
 - CISA ransomware guidance: https://www.cisa.gov/stopransomware — free security guidance.
 
-## Day 7: Terraform, Argo CD and Istio
+## Day 7: Terraform, Argo CD and Istio — declarative platform operations
 
-**Concepts:** Model infrastructure state, declarative deployment, reconciliation, service routing and mesh policy.
+**Study time:** 120–150 minutes  
+**Prerequisites:** Containers, Kubernetes, networking, identity, version control and infrastructure-as-code concepts.  
+**Tools:** Terraform or OpenTofu, local Kubernetes (kind/minikube), Argo CD and Istio documentation. No paid cloud deployment is required.
 
-**Practical / evidence:** Build a local GitOps workflow with non-production cluster.
+### Learning outcomes
+1. Explain the difference between infrastructure provisioning and application reconciliation.
+2. Model a local Kubernetes environment with declarative configuration.
+3. Explain GitOps desired state, reconciliation and drift.
+4. Describe service-mesh sidecars, traffic policy and mutual TLS at a conceptual level.
+5. Protect state, secrets and deployment permissions.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 1. Infrastructure versus application state
+Terraform/OpenTofu provisions infrastructure resources through providers and maintains state describing managed objects. A GitOps controller such as Argo CD continuously compares desired Kubernetes manifests in Git with the live cluster and reconciles drift. These tools solve related but different problems; avoid having two controllers fight over the same resource fields.
 
-## Day 8: FinOps and cloud cost controls
+### 2. Argo CD reconciliation
+An application definition points to a repository path, revision and destination cluster/namespace. Argo CD renders manifests, compares them with live state and reports sync/health status. Automated sync and pruning are powerful and can delete resources; use protected branches, review gates and namespace boundaries. Rollback strategy must account for database migrations and stateful resources.
 
-**Concepts:** Estimate compute/storage/network cost, budgets, quotas, egress and multi-region overhead.
+### 3. Istio service mesh
+A service mesh can provide traffic management, telemetry and service-to-service security through data-plane proxies and a control plane. Mutual TLS can authenticate workloads and encrypt traffic between participating proxies. A mesh does not replace application authorization, secure database credentials or end-user identity checks. Additional proxies and control-plane components add resource and operational overhead.
 
-**Practical / evidence:** Produce a cost model with explicit provider assumptions.
+### 4. Worked local platform
+A local kind cluster runs a course API and a worker. Terraform/OpenTofu creates the local cluster prerequisites or supporting resources where supported. Argo CD reconciles Kubernetes manifests from a Git repository. Istio is enabled only for the namespace under study. A test request flows from gateway to API to worker service; telemetry and mTLS status are observed. No public cloud resources are created.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 5. Guided lab
+1. Create a local cluster and record its version.
+2. Store manifests in a version-controlled repository.
+3. Install Argo CD using official instructions and restrict access to the local environment.
+4. Register a test application and observe initial sync.
+5. Change a manifest in Git and observe reconciliation.
+6. Introduce a manual drift and verify the controller's response.
+7. Enable Istio for a disposable namespace and inspect traffic policy.
+8. Test mTLS between two sample services.
+9. Remove the lab safely and verify no paid cloud resources remain.
+
+### 6. Independent practice
+Design a production promotion flow for a database-backed API. Define who can merge, who can approve production sync, how secrets are injected, how schema migrations are ordered and how rollback handles irreversible data changes. Identify where Terraform state and GitOps manifests are stored and who can access them.
+
+### 7. Knowledge check
+1. What is Terraform/OpenTofu primarily responsible for?  
+   **Answer:** Provisioning and managing infrastructure resources through declarative configuration and state.
+2. What does Argo CD reconcile?  
+   **Answer:** The live Kubernetes state toward the desired state declared in Git.
+3. Why can automatic pruning be dangerous?  
+   **Answer:** Removing a manifest may delete live resources, including stateful objects if not protected.
+4. Does mTLS replace application authorization?  
+   **Answer:** No. It authenticates/encrypts workload connections but does not decide every user/domain permission.
+5. Why should two controllers not own the same fields?  
+   **Answer:** They may continuously overwrite each other's changes and cause configuration drift.
+
+### 8. Mastery evidence
+Submit local cluster configuration, GitOps repository, sync/drift evidence, service-mesh diagram, mTLS test, access-control policy and cleanup proof. Include no cloud billable resources.
+
+### 9. References
+- Terraform documentation: https://developer.hashicorp.com/terraform/docs — free official documentation.
+- OpenTofu documentation: https://opentofu.org/docs/ — free project documentation.
+- Argo CD documentation: https://argo-cd.readthedocs.io/ — free official documentation.
+- Istio documentation: https://istio.io/latest/docs/ — free official documentation.
+- OpenGitOps principles: https://opengitops.dev/ — free project guidance.
+
+## Day 8: FinOps, cloud economics and cost controls
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** Compute/storage/network basics, cloud deployment models, database capacity and spreadsheet arithmetic.  
+**Tools:** Spreadsheet, public cloud pricing calculators and documented sample workload. Do not create billable resources for this exercise.
+
+### Learning outcomes
+1. Identify the main cost dimensions of a cloud database platform.
+2. Build a transparent cost model with explicit workload and provider assumptions.
+3. Explain the effects of egress, multi-region replication, storage growth and backups.
+4. Design budgets, quotas, alerts and resource ownership.
+5. Evaluate cost alongside availability, security and performance requirements.
+
+### 1. Cost is a workload model
+Cloud cost depends on resource type, region, runtime, capacity, storage, network traffic, backup retention, support and pricing model. A database estimate must include compute hours, storage growth, IOPS/throughput where billed, backup storage, replication and egress. A multi-region design can multiply storage and network charges.
+
+A calculator result is only as accurate as its assumptions. Record pricing date, region, currency, service tier, committed-use discount assumptions and expected usage.
+
+### 2. Worked model
+Assume a teaching platform with 1,000 monthly active learners, 20 study days per month and 3 API hours of peak database-heavy use each day. Estimate average and peak connections, storage growth, backup retention, read/write ratio and data transfer. Create low/base/high scenarios rather than one precise-looking number. Show which assumptions dominate the estimate and which are uncertain.
+
+Do not invent exact provider prices in the lesson; retrieve current prices from the chosen provider calculator and preserve the calculation date.
+
+### 3. Cost controls
+Use budgets, alerts, quotas, autoscaling limits, scheduled shutdown for disposable environments, tagging/labels and resource ownership. A budget alert does not automatically stop spend unless an enforcement mechanism is configured. Avoid relying on a free-tier label without checking limits and overage behaviour.
+
+### 4. Guided lab
+1. Select one provider and region, but do not provision resources.
+2. Define a workload with learner counts, request rate, storage growth and retention.
+3. Estimate database compute, storage, backups, network and monitoring.
+4. Model a multi-region failover replica and quantify incremental costs.
+5. Add low/base/high demand scenarios.
+6. Identify budget alert thresholds and a response owner.
+7. Record free-tier limits, egress assumptions and possible overage charges.
+
+### 5. Independent practice
+Prepare a cost review for a proposed database platform with a primary region, disaster-recovery region, daily backups and 30-day retention. Compare a single-region design with a two-region design. Explain what availability/RPO improvement the additional cost buys and what it does not guarantee.
+
+### 6. Knowledge check
+1. Why include egress in a cloud database estimate?  
+   **Answer:** Data leaving a region/provider or crossing certain network boundaries may incur charges.
+2. Does a budget alert automatically stop resource spend?  
+   **Answer:** Not unless a separate enforcement/automation action is configured.
+3. Why model low/base/high demand?  
+   **Answer:** It exposes sensitivity to uncertain workload assumptions.
+4. What does a second region add besides availability?  
+   **Answer:** Additional compute/storage, replication traffic, operational complexity and potentially egress costs.
+5. Why record pricing date and region?  
+   **Answer:** Prices and service availability vary by provider, region and time.
+
+### 7. Mastery evidence
+Submit a dated cost workbook, workload assumptions, provider calculator references, scenario comparison, budget/alert plan and a short memo explaining cost versus resilience trade-offs. No paid resources should be created.
+
+### 8. References
+- AWS Pricing Calculator: https://calculator.aws/ — free estimation tool; estimates are not a bill guarantee.
+- Azure Pricing Calculator: https://azure.microsoft.com/pricing/calculator/ — free estimation tool.
+- Google Cloud Pricing Calculator: https://cloud.google.com/products/calculator — free estimation tool.
+- FinOps Foundation framework: https://www.finops.org/framework/ — free community framework.
+- Cloud provider pricing pages and service terms — verify current region-specific charges before any real deployment.
 
 ## Day 9: OPA and zero-trust policy
 
