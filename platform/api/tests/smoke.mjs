@@ -84,6 +84,8 @@ try {
   const evidence = await request(`/api/lessons/${lesson.lesson.id}/evidence`, { method: "POST", token: learnerToken, body: { kind: "PRACTICAL", content: "Implemented the required exercise, tested the edge cases and documented the observed output." } });
   const learnerEvidence = await request("/api/me/evidence", { token: learnerToken });
   assert(learnerEvidence.evidence?.some(item => item.id === evidence.evidence.id && item.status === "SUBMITTED"), "Lesson evidence was not persisted to the learner account.");
+  const prematureCertificate = await fetch(base + `/api/courses/${courseId}/certificate`, { method: "POST", headers: { authorization: "Bearer " + learnerToken } });
+  assert(prematureCertificate.status === 409, "A learner must not receive a course certificate before instructor-accepted lesson evidence exists.");
   const outsiderEvidence = await fetch(base + "/api/lessons/" + lesson.lesson.id + "/evidence", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + outsider.token }, body: JSON.stringify({ kind: "REFLECTION", content: "This should be denied because the learner is not enrolled in this course." }) });
   assert(outsiderEvidence.status === 403, "An un-enrolled learner must not submit evidence.");
   const instructorEvidence = await request("/api/instructor/evidence", { token: instructorToken });
