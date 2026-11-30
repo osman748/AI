@@ -3585,6 +3585,163 @@ Submit alert rules or calculations, test time series, alert messages and runbook
 
 ---
 
+### Module 14 — Day 3: Telemetry instrumentation, metric types and cardinality
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** SLIs, SLOs, error budgets and basic time-series concepts.  
+**Tools:** Prometheus client library or OpenTelemetry metrics SDK, a local service and Prometheus or a text-based simulation.
+
+#### Learning outcomes
+- Distinguish counters, gauges, histograms and summaries.
+- Select metric types that correctly represent service behaviour.
+- Define labels without creating unbounded cardinality.
+- Instrument request rate, error ratio and latency.
+- Validate metrics against a known workload.
+
+#### 1. Metrics are measurements, not logs
+A metric is a numerical measurement recorded over time. A counter is monotonically increasing except for process reset and is suitable for totals such as requests. A gauge can rise or fall and is suitable for current queue depth or in-flight requests. A histogram accumulates observations into configured buckets and supports aggregations across instances. A summary may calculate quantiles locally, but quantiles from separate instances generally cannot be combined meaningfully.
+
+Choose a metric according to the question. Do not use a gauge for a cumulative event total or a counter for a value that legitimately decreases.
+
+#### 2. Worked example: request latency
+A service receives 1,000 requests in a minute; 970 succeed and 30 fail. The error ratio is 30/1,000 = 0.03, or 3%. Suppose latency observations are 40, 50, 60, 70 and 280 ms. The mean is 100 ms, but the 280 ms observation shows why a mean alone hides tail behaviour. A histogram with buckets around 50, 100, 200 and 300 ms gives an aggregated view of the distribution. A percentile estimated from bucket counts is approximate; bucket boundaries determine its precision.
+
+#### 3. Cardinality and label design
+Labels such as method, route template and status class are often bounded. Labels such as user ID, email address, request ID or arbitrary URL are unbounded and can create millions of time series. Never put personal identifiers or secrets into metric labels. Prefer a route template such as `/courses/{courseId}` over a concrete path containing every course ID.
+
+#### 4. Guided studio
+1. Instrument a local endpoint with request count, response status and latency.
+2. Use a counter for requests and a histogram for duration.
+3. Label by bounded method, route template and status class.
+4. Generate a controlled mix of successful, failing and slow requests.
+5. Compare observed totals with the generator's known counts.
+6. Inspect the number of distinct time series and explain which labels cause cardinality growth.
+7. Add a test that detects a missing metric update on an error path.
+
+#### 5. Independent practice
+Instrument a lesson-submission API. Define metrics for accepted submissions, validation failures, processing duration and queue depth. Provide a metric dictionary with name, type, unit, labels, meaning, owner and cardinality estimate. Explain which measurements can support an SLI and which are only diagnostic.
+
+#### 6. Knowledge check
+1. Which metric type represents a cumulative request total? **Answer:** Counter; use a rate over time when measuring request rate.
+2. Which type represents current queue depth? **Answer:** Gauge, because it can increase and decrease.
+3. Why use a histogram for latency? **Answer:** It retains bucketed distribution information that can be aggregated across instances.
+4. Why avoid user IDs as metric labels? **Answer:** They create unbounded cardinality and may expose personal information.
+5. Does a histogram bucket provide an exact percentile? **Answer:** Not necessarily; quantile precision depends on bucket boundaries and estimation.
+
+#### 7. Mastery evidence
+Submit instrumentation code, metric dictionary, generated workload, expected-versus-observed counts, cardinality analysis and tests.
+
+#### 8. References
+- Prometheus metric types: https://prometheus.io/docs/concepts/metric_types/ — free official documentation.
+- Prometheus instrumentation practices: https://prometheus.io/docs/practices/instrumentation/ — free official guidance.
+- OpenTelemetry metrics: https://opentelemetry.io/docs/concepts/signals/metrics/ — free documentation.
+- OpenTelemetry semantic conventions: https://opentelemetry.io/docs/specs/semconv/ — free specification.
+
+---
+
+### Module 14 — Day 4: Distributed tracing, context propagation and correlation
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** HTTP APIs, service boundaries, metrics, logs and basic distributed-systems concepts.  
+**Tools:** OpenTelemetry SDK, a local two-service application and an OpenTelemetry Collector or local trace viewer.
+
+#### Learning outcomes
+- Explain traces, spans, trace IDs and span context.
+- Propagate context across synchronous service calls.
+- Distinguish parent-child spans from links.
+- Correlate traces with logs and metrics without leaking sensitive data.
+- Diagnose latency across a multi-service request.
+
+#### 1. Why traces are different
+A metric summarizes behaviour across many requests; a log records an event; a trace follows one request across component boundaries. A span records an operation with a start time, duration, attributes, status and relationships. A trace groups related spans under a trace identifier. Context propagation carries the trace context across process or network boundaries so downstream work can join the same trace.
+
+Tracing is diagnostic evidence, not a guarantee that every request is sampled or that every dependency is instrumented.
+
+#### 2. Worked example: a slow lesson request
+A browser request passes through an API gateway (12 ms), course service (18 ms), database query (240 ms) and object metadata lookup (15 ms). The total observed path is approximately 285 ms plus network and queueing overhead. A trace shows the database span dominates the measured duration. Optimizing the React component would not address the dominant delay. If spans are nested, do not simply add every duration: child work may be included within a parent span.
+
+#### 3. Context propagation and sampling
+W3C Trace Context defines headers such as `traceparent` for propagating trace identity. Use supported SDK instrumentation rather than manually inventing header formats. Sampling reduces overhead and storage volume; head sampling decides early, while tail sampling can consider completed trace properties but requires buffering and collector capacity. Never put bearer tokens, passwords, personal records or raw learner submissions in span attributes.
+
+#### 4. Guided studio
+1. Create a small API that calls a second local service.
+2. Instrument inbound and outbound operations.
+3. Verify the trace ID remains consistent across the HTTP boundary.
+4. Add spans for a database-like operation and a controlled delay.
+5. Introduce one slow operation and locate it in the trace.
+6. Correlate a structured log with the trace ID.
+7. Inspect what happens when a downstream service fails or context is missing.
+
+#### 5. Independent practice
+Instrument a multi-step assessment submission flow. Draw the span tree for validation, database write, file metadata and notification dispatch. Define which attributes are safe to record, choose a sampling policy and explain what evidence would be lost when traces are sampled.
+
+#### 6. Knowledge check
+1. What is a span? **Answer:** A timed operation within a trace, with attributes, status and relationships.
+2. What does context propagation accomplish? **Answer:** It carries trace identity across process or network boundaries.
+3. Why must a child span not always be added to its parent duration? **Answer:** Child work may be nested within and already included in the parent interval.
+4. What is tail sampling? **Answer:** A policy that makes sampling decisions after observing more or all of a trace.
+5. Which data should never be placed in span attributes? **Answer:** Secrets, credentials and unnecessary personal or sensitive content.
+
+#### 7. Mastery evidence
+Submit the trace, span-tree diagram, latency diagnosis, correlated log example, sampling rationale and privacy review.
+
+#### 8. References
+- OpenTelemetry tracing concepts: https://opentelemetry.io/docs/concepts/signals/traces/ — free documentation.
+- W3C Trace Context: https://www.w3.org/TR/trace-context/ — free web standard.
+- OpenTelemetry Collector: https://opentelemetry.io/docs/collector/ — free documentation.
+- Google SRE Book, Distributed Systems Monitoring: https://sre.google/sre-book/monitoring-distributed-systems/ — free online book.
+
+---
+
+### Module 14 — Day 5: Observability and SLO capstone — instrument, diagnose and defend
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Module 14 Days 1–4, service-level indicators, error budgets, alert design, metrics and distributed tracing.  
+**Tools:** A local sample API, metrics and trace instrumentation, a spreadsheet or notebook and a short incident scenario.
+
+#### Learning outcomes
+- Combine metrics, logs and traces to investigate a user-visible reliability problem.
+- Calculate an SLI and determine SLO compliance for a defined window.
+- Design one actionable alert tied to user impact.
+- Explain observability coverage and its limitations.
+- Defend a reliability recommendation using reproducible evidence.
+
+#### 1. Capstone scenario
+A learning platform reports that some learners cannot submit quizzes during a busy study period. The API remains reachable, but submission success falls and latency rises. Your task is to determine what the evidence supports, identify the likely bottleneck and propose a measurable corrective action. Do not assume that a successful health check means the complete learner journey is healthy.
+
+#### 2. Worked analysis
+In a sample window there are 2,000 eligible submission requests, of which 1,940 succeed within the defined latency objective. The success SLI is 1,940/2,000 = 97%. If the target is 99%, the window is below target. A trace sample shows database write spans account for most slow requests; a queue-depth gauge also rises. This evidence supports investigating database contention and queueing, but it does not by itself prove the root cause. Check database metrics, lock waits, query plans and retry behaviour before making a final claim.
+
+#### 3. Guided studio
+1. Write the SLI definition, eligible-request rule and measurement window.
+2. Calculate success ratio and latency objective compliance.
+3. Inspect metric time series and identify the start of degradation.
+4. Follow a representative slow trace and correlate logs.
+5. Form two competing hypotheses and specify evidence that would distinguish them.
+6. Define an alert with user impact, threshold, duration, owner and runbook.
+7. Propose a change and state how you would verify it improved the SLI without causing regressions.
+
+#### 4. Independent practice
+Repeat the investigation using a different failure: a dependency intermittently times out while the API process remains healthy. Include a service map, SLI calculation, error-budget impact, trace evidence, alert rule and rollback plan. Mark synthetic evidence as synthetic; do not invent measurements from a real production system.
+
+#### 5. Knowledge check
+1. Why define eligible requests? **Answer:** To make the SLI denominator reproducible and prevent misleading comparisons.
+2. Can a trace prove root cause on its own? **Answer:** No; it provides a timed view that must be combined with other evidence and tested hypotheses.
+3. What makes an alert actionable? **Answer:** It signals user impact, has an owner and directs responders to a useful runbook.
+4. What is an observability gap? **Answer:** A missing measurement or context that prevents a question about system behaviour from being answered reliably.
+5. Why include a rollback plan? **Answer:** It limits the impact if a proposed reliability change worsens service behaviour.
+
+#### 6. Mastery evidence and rubric
+Submit the SLI/SLO definitions, calculations, metrics and trace screenshots or exports, correlated logs with sensitive values removed, two hypotheses, alert/runbook, proposed change and rollback plan. Assessment: correctness of measurements 25%; diagnostic reasoning 25%; observability design 20%; alert/runbook quality 15%; reproducibility and limitations 15%. A report that claims a root cause without evidence must be revised even if the numerical calculations are correct.
+
+#### 7. References
+- Google SRE Workbook, Alerting on SLOs: https://sre.google/workbook/alerting-on-slos/ — free online book.
+- Prometheus documentation: https://prometheus.io/docs/introduction/overview/ — free documentation.
+- OpenTelemetry documentation: https://opentelemetry.io/docs/ — free documentation.
+- Grafana documentation: https://grafana.com/docs/ — free documentation; product features and service tiers vary.
+
+---
+
 ### Module 15 — Day 1: Failure modes and dependency mapping
 
 **Learning outcomes**
