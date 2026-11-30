@@ -133,11 +133,11 @@ try {
   assert(outsiderFileAccess.status === 403, "A different learner must not access another learner's private file.");
   assert(fileDetails.asset?.objectKey?.startsWith("uploads/" + learnerId + "/"), "Private file object key is not scoped to its owner.");
   const uploadIntent = await fetch(base + "/api/files/" + fileRecord.asset.id + "/upload-url", { method: "POST", headers: { Authorization: "Bearer " + learnerToken } });
-  assert(uploadIntent.status === 503, "Upload URL generation should fail closed when storage credentials are absent in CI.");
+  assert(uploadIntent.status === 404, "Browser-facing signed upload URL endpoint must not be exposed.");
   const outsiderUploadIntent = await fetch(base + "/api/files/" + fileRecord.asset.id + "/upload-url", { method: "POST", headers: { Authorization: "Bearer " + outsider.token } });
-  assert(outsiderUploadIntent.status === 403, "A different learner must not obtain a private upload URL.");
+  assert(outsiderUploadIntent.status === 404, "Browser-facing signed upload URL endpoint must not be exposed.");
   const outsiderDownloadIntent = await fetch(base + "/api/files/" + fileRecord.asset.id + "/download-url", { headers: { Authorization: "Bearer " + outsider.token } });
-  assert(outsiderDownloadIntent.status === 403, "A different learner must not obtain a private download URL.");
+  assert(outsiderDownloadIntent.status === 404, "Browser-facing signed download URL endpoint must not be exposed.");
   const uploadBytes = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { method: "PUT", headers: { Authorization: "Bearer " + learnerToken, "content-type": "application/octet-stream" }, body: Buffer.alloc(1234, "x") });
   assert(uploadBytes.status === 503, "Private file proxy must fail closed when storage credentials are absent in CI.");
   const outsiderUploadBytes = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { method: "PUT", headers: { Authorization: "Bearer " + outsider.token, "content-type": "application/octet-stream" }, body: Buffer.alloc(1234, "x") });
