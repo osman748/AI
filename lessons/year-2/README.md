@@ -1737,60 +1737,262 @@ Submit transaction scripts, two-session trace, invalid-transfer tests and the in
 - PostgreSQL 16, *MVCC Introduction*: https://www.postgresql.org/docs/16/mvcc-intro.html — free official documentation.
 - PostgreSQL 16, *INSERT ... ON CONFLICT*: https://www.postgresql.org/docs/16/sql-insert.html — free official reference.
 
-## Day 18: Isolation and concurrent updates
+## Day 18: Transaction isolation, locks and concurrent updates
 
-**Lesson focus**  
-Introduce dirty reads, non-repeatable reads, phantom reads and PostgreSQL isolation levels; avoid implying all anomalies occur at every level.
+**Study time:** 100–130 minutes  
+**Prerequisites:** ACID, transactions, PostgreSQL SQL, primary/foreign keys and concurrent client sessions.  
+**Tools:** PostgreSQL 16+, psql or a database client with two independent sessions.
 
-**Practical session**  
-Run two-session experiments at READ COMMITTED and REPEATABLE READ.
+### Learning outcomes
+1. Explain dirty reads, non-repeatable reads, phantom reads and serialization anomalies.
+2. Describe PostgreSQL's default READ COMMITTED behaviour.
+3. Use row-level locks and conditional updates to protect a business invariant.
+4. Recognize deadlock conditions and interpret a deadlock error.
+5. Choose an isolation strategy based on correctness requirements and measured contention.
 
-**Exercise / evidence**  
-Deliverable: observation table with exact commands and outcomes.
+### 1. Why isolation matters
+Two transactions may read and update the same data at the same time. Without an isolation model, one operation may overwrite another or observe a combination of values that never existed as a valid business state. Isolation defines which concurrent effects are visible.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+PostgreSQL uses multiversion concurrency control (MVCC). Under READ COMMITTED, each statement sees a snapshot of committed data as of the start of that statement. A later statement in the same transaction can see commits that were not visible to an earlier statement. This is different from REPEATABLE READ, which provides a stable transaction snapshot, and SERIALIZABLE, which detects executions that cannot be explained by a serial ordering and may abort one transaction.
+
+### 2. Anomaly vocabulary
+- **Dirty read:** observing another transaction's uncommitted data. PostgreSQL does not allow this under its supported isolation levels.
+- **Non-repeatable read:** the same row read twice yields a different committed value because another transaction changed it.
+- **Phantom:** repeating a predicate query returns a different set of rows because another transaction inserted or deleted matching rows.
+- **Lost update:** one transaction's write overwrites another's intended update.
+- **Write skew:** transactions update different rows based on a shared predicate, jointly violating an invariant.
+
+The exact anomaly behaviour depends on the isolation level and database implementation.
+
+### 3. Worked example: lost update pattern
+Suppose two sessions read a counter value of 10, each adds 1 in application code, then both write 11. The final value is 11 rather than 12. The update was not expressed as an atomic database operation.
+
+A safer statement is:
+```sql
+UPDATE counters
+SET value = value + 1
+WHERE counter_id = 1;
+```
+The database applies the arithmetic update to the row under its concurrency controls. For more complex invariants, use a transaction and an appropriate lock or isolation level.
+
+### 4. Guided lab: row locks
+1. Create a `seats` table with one row and one available seat.
+2. In session A, begin a transaction and select the row `FOR UPDATE`.
+3. In session B, attempt to select the same row `FOR UPDATE`; observe that it waits.
+4. In session A, decrement the seat count and commit.
+5. Observe session B resume and re-read the current row.
+6. Repeat with a conditional update:
+```sql
+UPDATE seats
+SET available = available - 1
+WHERE event_id = 1 AND available > 0
+RETURNING available;
+```
+7. Run two clients concurrently and verify that the number of successful reservations never exceeds capacity.
+
+### 5. Deadlocks
+A deadlock occurs when transactions wait in a cycle. For example, transaction A locks row 1 and requests row 2, while transaction B locks row 2 and requests row 1. PostgreSQL detects deadlocks and aborts one transaction. Applications must be prepared to retry safe transactions after a deadlock or serialization failure.
+
+A common prevention strategy is to acquire locks in a consistent order. Keep transactions short and avoid waiting for user input or remote network calls while holding database locks.
+
+### 6. Independent practice
+Build a concurrent inventory reservation test with two clients and a limited stock count. Compare:
+- a read-then-write implementation;
+- an atomic conditional update;
+- a SELECT FOR UPDATE transaction;
+- SERIALIZABLE isolation with retry handling.
+
+Record correctness, number of aborted/retried transactions and latency under a repeatable workload. Do not infer performance from a single run.
+
+### 7. Knowledge check
+1. What is PostgreSQL's default isolation level?  
+   **Answer:** READ COMMITTED.
+2. Does PostgreSQL permit dirty reads?  
+   **Answer:** No. READ UNCOMMITTED is treated as READ COMMITTED.
+3. What does SELECT FOR UPDATE do?  
+   **Answer:** It locks selected rows against conflicting updates/locking operations until the transaction ends.
+4. What happens when PostgreSQL detects a deadlock?  
+   **Answer:** It aborts one transaction to break the wait cycle.
+5. Why can SERIALIZABLE transactions still fail?  
+   **Answer:** PostgreSQL may abort a transaction when it detects a serialization anomaly; the application must safely retry.
+
+### 8. Mastery evidence
+Submit a two-session trace, inventory test, deadlock demonstration or controlled explanation, and a comparison of isolation choices. Show that no test run allows more reservations than available inventory.
+
+### 9. References
+- PostgreSQL 16, *Transaction Isolation*: https://www.postgresql.org/docs/16/transaction-iso.html — free official documentation.
+- PostgreSQL 16, *Explicit Locking*: https://www.postgresql.org/docs/16/explicit-locking.html — free official documentation.
+- PostgreSQL 16, *MVCC*: https://www.postgresql.org/docs/16/mvcc.html — free official documentation.
+- Berenson et al., *A Critique of ANSI SQL Isolation Levels*: https://www.microsoft.com/en-us/research/publication/a-critique-of-ansi-sql-isolation-levels/ — research paper; free author-hosted copy.
 
 ## Day 19: Integrated memory-to-database service
 
-**Lesson focus**  
-Connect a small C or Java program to a PostgreSQL-backed workflow conceptually; prioritize input validation, resource cleanup and transaction boundaries.
+**Study time:** 120–150 minutes  
+**Prerequisites:** C pointers and allocation, structs, PostgreSQL schema design, transactions, isolation and basic network programming.  
+**Tools:** C17 compiler, PostgreSQL 16+, libpq development headers, Make or CMake, and sanitizers.
 
-**Practical session**  
-Build a small CLI registration service or equivalent SQL workflow with tests.
+### Learning outcomes
+1. Design a small C service that validates input, manages memory and persists records in PostgreSQL.
+2. Separate parsing, domain logic, database access and transport concerns.
+3. Use parameterized SQL rather than string concatenation.
+4. Handle allocation, database and transaction failures without leaking resources.
+5. Test end-to-end behaviour and document ownership across module boundaries.
 
-**Exercise / evidence**  
-Assessment: code review for memory/resource cleanup and database integrity.
+### 1. Architecture
+Build a small inventory or reading-list service. Keep the baseline deliberately bounded:
+- input layer parses a request;
+- domain layer validates the operation;
+- repository layer executes parameterized SQL;
+- PostgreSQL enforces keys and constraints;
+- output layer serializes the result.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+Do not combine all code in one main function. Define ownership for strings and buffers passed between layers.
 
-## Day 20: Capstone and oral defense
+### 2. Worked example: parameterized SQL
+With libpq, use `PQexecParams` rather than constructing SQL by concatenating user input. The SQL statement contains placeholders and values are passed separately. This prevents input such as quotes or SQL fragments from changing the query structure.
 
-**Lesson focus**  
-Integrate JVM object model, tree performance, C allocation/debugging and PostgreSQL transaction design. Explain trade-offs and limitations.
+Illustrative call:
+```c
+const char *values[] = { item_name };
+PGresult *result = PQexecParams(
+    connection,
+    "INSERT INTO items(name) VALUES($1) RETURNING item_id",
+    1, NULL, values, NULL, NULL, 0
+);
+if (PQresultStatus(result) != PGRES_TUPLES_OK) {
+    /* report a safe error; inspect PQerrorMessage for diagnostics */
+}
+PQclear(result);
+```
 
-**Practical session**  
-Submit a compact repository: source, tests, benchmark, SQL schema, README and diagrams.
+This snippet omits connection setup, input validation and full error cleanup. In your implementation every `PGresult` must be cleared and every connection closed on all paths.
 
-**Exercise / evidence**  
-Rubric: correctness 35%, tests 20%, analysis 20%, documentation 15%, oral defense 10%.
+### 3. Transaction and resource lifecycle
+A database transaction must not be left open after an error. Use a single cleanup path or carefully structured helper functions. A typical operation is:
+1. validate request;
+2. begin transaction;
+3. execute parameterized statement;
+4. verify result and affected row count;
+5. commit;
+6. on any failure, roll back;
+7. release result and connection resources.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+Avoid returning from multiple branches while leaking a result object or leaving a transaction active.
 
+### 4. Guided lab
+1. Create a local PostgreSQL database and the item table.
+2. Build a C program that connects using environment-provided connection settings. Do not hard-code passwords in source or commit them.
+3. Insert a record with PQexecParams.
+4. Read it back and print a stable representation.
+5. Attempt a duplicate or invalid insert and handle the database error.
+6. Add a transaction that creates an item and an audit row together.
+7. Run AddressSanitizer and Valgrind where available.
+8. Test a failed connection and confirm the program exits cleanly without leaking memory.
 
-## Final assessment and submission checklist
-- [ ] Source code and reproducible setup instructions.
-- [ ] Tests or worked calculations for the central algorithms.
-- [ ] A short technical report with diagrams and observed results.
-- [ ] Explicit limitations, security/privacy considerations and resource costs.
-- [ ] Oral explanation of design decisions without relying on generated answers.
+### 5. Independent practice
+Extend the service with an inventory quantity update. Use a transaction and a conditional update that prevents negative stock. Add an integration test that sends two concurrent reservations for the last item and verifies exactly one succeeds. Use a test database and clean up test records after each run.
 
-**Academic integrity:** cite all borrowed code, datasets and documentation. AI assistance may support explanation and boilerplate, but you must understand, test and defend the core logic. Do not fabricate benchmarks or claim a tool was run when it was not.
+### 6. Knowledge check
+1. Why use PQexecParams?  
+   **Answer:** It separates SQL structure from parameter values and helps prevent SQL injection.
+2. Who owns the PGresult returned by libpq?  
+   **Answer:** The caller must release it with PQclear.
+3. Why use one cleanup path?  
+   **Answer:** It reduces the chance of leaks and incomplete transaction cleanup.
+4. Why store credentials outside source code?  
+   **Answer:** To reduce secret exposure and allow secure environment-specific configuration.
+5. What must the inventory transaction guarantee?  
+   **Answer:** The quantity cannot become negative, even under concurrent requests.
+
+### 7. Mastery evidence
+Submit schema, C source, build instructions, tests, sanitizer report, SQL trace with sensitive values redacted and a module/ownership diagram. Demonstrate parameterized input and concurrent inventory correctness.
+
+### 8. References
+- PostgreSQL libpq documentation: https://www.postgresql.org/docs/16/libpq.html — free official documentation.
+- PostgreSQL, *PQexecParams*: https://www.postgresql.org/docs/16/libpq-exec.html — free official reference.
+- SEI CERT C Coding Standard: https://wiki.sei.cmu.edu/confluence/display/c/ — free secure-coding guidance.
+- AddressSanitizer: https://clang.llvm.org/docs/AddressSanitizer.html — free tool documentation.
+- PostgreSQL Tutorial: https://www.postgresql.org/docs/16/tutorial.html — free official tutorial.
+
+## Day 20: Year 2 capstone and technical defense
+
+**Study time:** 2–3 project days plus a 20–30 minute defense  
+**Prerequisites:** All Year 2 lessons: JVM, object model, algorithms, C memory management, diagnostics and relational databases.  
+**Tools:** JDK 17+, C17 compiler, PostgreSQL 16+, Git, test frameworks and a presentation/diagram tool.
+
+### Capstone brief
+Build a small, testable data-management service that combines a Java-facing API or command-line client, a C component that performs a well-defined memory-sensitive operation, and a PostgreSQL persistence layer. The system must have a clear reason for each language boundary. If an FFI boundary is unnecessary, justify a simpler design rather than adding complexity for appearance.
+
+### Learning outcomes
+You will demonstrate that you can:
+1. analyze requirements and define measurable acceptance criteria;
+2. explain JVM execution, object references and polymorphic design;
+3. select data structures using complexity and workload evidence;
+4. write C code with explicit ownership and safe allocation;
+5. use diagnostic tools to identify and fix memory errors;
+6. model relational data and preserve invariants under transactions;
+7. test concurrency and communicate limitations.
+
+### 1. Required deliverables
+- problem statement, user stories and non-goals;
+- architecture and data-flow diagrams;
+- Java and C source with documented module contracts;
+- database schema, constraints and migrations;
+- parameterized database operations;
+- unit and integration tests;
+- C compiler warnings and sanitizer/Valgrind evidence;
+- concurrency test for one stated invariant;
+- performance note with workload and environment;
+- reproducible build and setup instructions;
+- final report and oral defense.
+
+### 2. Suggested project
+A small library inventory service is suitable:
+- Java layer handles a typed command or API request;
+- C library validates or transforms a bounded data buffer;
+- PostgreSQL stores books, loans and audit records;
+- transactions ensure that a book cannot be loaned twice;
+- automated tests cover invalid input, memory boundaries and concurrent loan attempts.
+
+The architecture is illustrative. A simpler single-language solution may be accepted if the assignment's goal is algorithmic and database reasoning rather than FFI; explain the design choice.
+
+### 3. Milestones
+1. Define the invariants and acceptance tests.
+2. Design schema and API contracts.
+3. Implement and test the Java domain model.
+4. Implement C data handling with explicit ownership.
+5. Integrate PostgreSQL with parameterized statements and transactions.
+6. Run memory diagnostics and correct defects.
+7. Test concurrent updates and failure handling.
+8. Measure one performance question using a reproducible workload.
+9. Rebuild from a clean checkout and prepare the defense.
+
+### 4. Assessment rubric
+| Criterion | Weight | Evidence |
+|---|---:|---|
+| Requirements and architecture | 15% | Scope, diagrams and justified boundaries |
+| Java and algorithmic correctness | 15% | Source, tests and complexity analysis |
+| C memory safety | 20% | Ownership contracts and diagnostic evidence |
+| Database design and integrity | 20% | Schema, constraints and transaction tests |
+| Testing and reproducibility | 15% | Clean build, integration tests and test data |
+| Technical communication | 15% | Report, limitations and oral defense |
+
+### 5. Oral defense questions
+- Which object owns each allocated buffer and how is that ownership transferred?
+- What happens when malloc or a database operation fails?
+- Why did you choose the data structure used for the main operation?
+- Which database constraint protects the key invariant?
+- How did you test concurrent requests?
+- What evidence shows the memory bug is fixed?
+- What is the most important limitation of your implementation?
+
+### 6. Mastery evidence
+Submit a tagged repository commit, build transcript, tests, schema, sanitizer reports, concurrency trace, performance note and defense recording or assessor notes. Do not fabricate benchmark or diagnostic output. Mark any extension that was not completed.
+
+### 7. References
+- Java Virtual Machine Specification: https://docs.oracle.com/javase/specs/jvms/se17/html/ — free specification.
+- ISO C draft N1570: https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf — free committee draft.
+- PostgreSQL 16 documentation: https://www.postgresql.org/docs/16/ — free official documentation.
+- Valgrind manual: https://valgrind.org/docs/manual/ — free tool documentation.
+- Git documentation: https://git-scm.com/doc — free official documentation.
+
