@@ -2697,62 +2697,264 @@ Submit the implementation, pytest suite, exact test command and output, one anno
 - Python debugger documentation, `pdb`: https://docs.python.org/3/library/pdb.html — free official documentation.
 - Python style guide, PEP 8: https://peps.python.org/pep-0008/ — free standard.
 
-## Day 14: Object-oriented foundations
+## Day 14: Object-oriented foundations — classes, state and invariants
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+**Study time:** 100–120 minutes  
+**Prerequisites:** Python functions, dictionaries, lists, exceptions and basic data modelling.  
+**Tools:** Python 3.11+, terminal, editor and pytest.
 
-### Lesson notes
-Explain classes, instances, attributes, methods, __init__, self and encapsulation as interface design.
+### Learning outcomes
+1. Distinguish a class from an instance and an attribute from a local variable.
+2. Explain the purpose of `self` and the instance method call model.
+3. Define object invariants and protect them through methods.
+4. Distinguish mutable instance state from class-level attributes.
+5. Test object behaviour rather than relying only on printed output.
 
-### Guided practical
-Model a simple bank account or course enrolment object with validated state transitions.
+### 1. Why classes?
+A class defines a type of object: the data it carries and the operations that make sense for that data. An instance is one concrete object created from the class. Classes are useful when data and behaviour belong together and when the program needs multiple independent instances that obey the same rules.
 
-### Independent exercise and evidence
-Write class tests including invalid operations and invariants.
+Do not create a class for every noun in a problem. A simple function and dictionary may be clearer for a small transformation. Use a class when the object has meaningful state, invariants or a lifecycle.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+### 2. Worked example: a bank account model
+```python
+class BankAccount:
+    def __init__(self, owner, opening_balance=0):
+        if not owner.strip():
+            raise ValueError("owner is required")
+        if opening_balance < 0:
+            raise ValueError("opening balance cannot be negative")
+        self.owner = owner
+        self._balance = opening_balance
+
+    @property
+    def balance(self):
+        return self._balance
+
+    def deposit(self, amount):
+        if amount <= 0:
+            raise ValueError("deposit must be positive")
+        self._balance += amount
+
+    def withdraw(self, amount):
+        if amount <= 0:
+            raise ValueError("withdrawal must be positive")
+        if amount > self._balance:
+            raise ValueError("insufficient funds")
+        self._balance -= amount
+```
+
+The invariant is that balance never becomes negative through the public operations. The constructor establishes a valid initial state; deposit and withdraw preserve the invariant. The underscore in `_balance` signals internal-use convention, not strict privacy. Python does not make this attribute inaccessible.
+
+### 3. Understand self and instance state
+When you call `account.deposit(10)`, Python binds the instance to the method's first parameter, conventionally named `self`. Two BankAccount instances have separate `_balance` attributes. If you instead define a mutable list at class scope, all instances may share that same list; this is a common bug.
+
+### 4. Guided practice
+1. Create two accounts with different opening balances.
+2. Deposit into one account and prove the other account is unchanged.
+3. Attempt a negative deposit and an overdrawn withdrawal.
+4. Verify that invalid operations raise the documented exception and leave the original balance unchanged.
+5. Add a method that transfers money between two accounts. Decide how to ensure both accounts are updated only if the transfer is valid.
+6. Write down the class invariant and identify which methods can change the state.
+
+### 5. Independent practice
+Model a library Book and Loan system. Define:
+- book identifier and title;
+- whether the book is currently loaned;
+- a borrow operation that rejects an already-loaned book;
+- a return operation that rejects a book that is not loaned.
+
+Write tests for normal transitions, invalid transitions and two independent books. Keep the model independent of console input and file storage.
+
+### 6. Knowledge check
+1. What is a class?  
+   **Answer:** A definition of the data and behaviour for instances of a type.
+2. What is an instance?  
+   **Answer:** A concrete object created from a class.
+3. Why is `self` used?  
+   **Answer:** It refers to the instance on which an instance method is operating.
+4. What is an invariant?  
+   **Answer:** A condition that must remain true for every valid object state.
+5. Does a leading underscore enforce privacy in Python?  
+   **Answer:** No. It is a convention indicating that an attribute is intended for internal use.
+
+### 7. Mastery evidence
+Submit the class, tests for at least six valid and invalid state transitions, a written invariant and a short explanation of instance versus class attributes. Demonstrate that failed operations do not corrupt object state.
+
+### 8. References
+- Python tutorial, *Classes*: https://docs.python.org/3/tutorial/classes.html — free official tutorial.
+- Python documentation, *Data model*: https://docs.python.org/3/reference/datamodel.html — free language reference.
+- Python documentation, *unittest*: https://docs.python.org/3/library/unittest.html — free standard-library testing reference.
+- pytest documentation: https://docs.pytest.org/en/stable/ — free testing documentation.
 
 ## Day 15: Composition, inheritance and polymorphism
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+**Study time:** 100–120 minutes  
+**Prerequisites:** Day 14 classes and instance methods, functions, exceptions and basic interface design.  
+**Tools:** Python 3.11+, terminal, editor and pytest.
 
-### Lesson notes
-Compare composition and inheritance; explain overriding, dynamic dispatch and substitutability at an introductory level.
+### Learning outcomes
+1. Explain inheritance as an “is-a” relationship and composition as a “has-a” relationship.
+2. Override a method while preserving a documented base-class contract.
+3. Use polymorphism to write code that depends on behaviour rather than concrete class names.
+4. Recognize fragile base-class and deep-inheritance designs.
+5. Choose composition or inheritance with a reasoned trade-off.
 
-### Guided practical
-Create a base notification interface and two implementations; prefer composition when behavior varies independently.
+### 1. Inheritance and composition
+Inheritance allows a subclass to reuse and specialize behaviour from a base class. It is appropriate when the subtype can safely be used wherever the base type is expected. Composition builds an object from other objects and delegates work to them. It is often more flexible because components can be replaced without creating a large inheritance tree.
 
-### Independent exercise and evidence
-Draw a class relationship diagram and justify one composition/inheritance decision.
+The Liskov substitution principle is a useful design test: code that works with the base type should continue to behave correctly when given a valid subtype. A subclass that strengthens preconditions or breaks promised postconditions may violate the contract.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+### 2. Worked example: polymorphic notifications
+```python
+class Notifier:
+    def send(self, message):
+        raise NotImplementedError
 
-## Day 16: Abstract data structures and algorithmic thinking
+class ConsoleNotifier(Notifier):
+    def send(self, message):
+        return f"console: {message}"
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+class RecordingNotifier(Notifier):
+    def __init__(self):
+        self.messages = []
 
-### Lesson notes
-Introduce stack, queue, map and set as abstract data types; distinguish interface from implementation; estimate simple operation costs.
+    def send(self, message):
+        self.messages.append(message)
+        return "recorded"
 
-### Guided practical
-Implement stack and queue using Python lists or collections.deque and test operation sequences.
+def announce(notifier, message):
+    return notifier.send(message)
+```
 
-### Independent exercise and evidence
-State invariants and compare implementation trade-offs.
+The `announce` function does not need to know which concrete notifier it receives. Both objects provide the same behaviour contract. This is polymorphism: the same operation can produce different implementation behaviour depending on the object.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+### 3. Worked example: composition
+```python
+class Formatter:
+    def format(self, message):
+        return message.strip().upper()
+
+class NotificationService:
+    def __init__(self, notifier, formatter):
+        self.notifier = notifier
+        self.formatter = formatter
+
+    def announce(self, message):
+        clean = self.formatter.format(message)
+        return self.notifier.send(clean)
+```
+
+The service has a formatter and a notifier. It does not inherit from either. Tests can inject a fake notifier or a different formatter without changing the service's inheritance hierarchy.
+
+### 4. Guided comparison
+Implement two designs for a report exporter:
+- inheritance: CSVExporter and JSONExporter inherit from Exporter;
+- composition: ReportService receives a serializer object.
+
+Compare how each design handles adding a third output format, testing, configuration and shared behaviour. Do not assume one design is always superior; explain the coupling introduced by each.
+
+### 5. Independent practice
+Build a small payment-processing model using a PaymentMethod behaviour contract. Implement two safe test-only methods (for example, a recording method and a mock wallet); do not connect to a real payment service. Use composition to inject the selected method into a Checkout service. Test successful and failed results without exposing secrets or making network requests.
+
+### 6. Knowledge check
+1. What relationship is commonly modelled by inheritance?  
+   **Answer:** An “is-a” subtype relationship where the subclass preserves the base contract.
+2. What relationship is commonly modelled by composition?  
+   **Answer:** A “has-a” relationship in which one object contains or delegates to another.
+3. What is polymorphism?  
+   **Answer:** Different concrete objects can be used through a shared behaviour contract.
+4. Why can deep inheritance become fragile?  
+   **Answer:** Behaviour and state become tightly coupled across a hierarchy, making changes and reasoning harder.
+5. Does composition remove all coupling?  
+   **Answer:** No. It changes where coupling occurs; interfaces and clear contracts are still needed.
+
+### 7. Mastery evidence
+Submit both exporter designs, the composed notification or checkout service, automated tests and a decision note explaining which design you would maintain and why. Include one example of a subtype that would violate the base contract and how you would redesign it.
+
+### 8. References
+- Python tutorial, *Inheritance*: https://docs.python.org/3/tutorial/classes.html#inheritance — free official tutorial.
+- Python typing documentation, *Protocols*: https://docs.python.org/3/library/typing.html#typing.Protocol — free official reference.
+- Liskov and Wing, *A Behavioral Notion of Subtyping*: https://doi.org/10.1145/197320.197383 — research paper; access may vary.
+- Python documentation, *abc*: https://docs.python.org/3/library/abc.html — free standard-library reference.
+
+## Day 16: Abstract data types and algorithmic problem solving
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** Lists, dictionaries, sets, classes, loops, functions and Big-O intuition.  
+**Tools:** Python 3.11+, terminal, editor and pytest.
+
+### Learning outcomes
+1. Define an abstract data type by its operations and behavioural contract.
+2. Distinguish an abstract data type from one concrete implementation.
+3. Choose list, stack, queue, set or dictionary based on required operations.
+4. Analyze simple time and space costs using input size.
+5. Test an implementation against its contract rather than its internal representation.
+
+### 1. Abstract data types
+An abstract data type (ADT) describes what operations are available and what they mean, without prescribing the internal representation. A stack supports push, pop and peek with last-in, first-out semantics. A queue supports enqueue and dequeue with first-in, first-out semantics. A set supports membership without duplicates. Multiple data structures can implement the same ADT with different performance trade-offs.
+
+This distinction helps separate program requirements from implementation choices.
+
+### 2. Worked example: stack
+```python
+class Stack:
+    def __init__(self):
+        self._items = []
+
+    def push(self, value):
+        self._items.append(value)
+
+    def pop(self):
+        if not self._items:
+            raise IndexError("pop from empty stack")
+        return self._items.pop()
+
+    def peek(self):
+        if not self._items:
+            raise IndexError("peek from empty stack")
+        return self._items[-1]
+
+    def is_empty(self):
+        return not self._items
+```
+
+The list is a concrete implementation; the stack is the ADT. The contract says the most recently pushed item is the next popped item. The empty-stack behaviour is explicitly defined with an exception.
+
+### 3. Complexity reasoning
+For a Python list used as a stack, append and pop at the end are amortized O(1). Removing the first element with `pop(0)` is O(n) because later elements must shift. A deque is a better queue implementation because append and popleft are approximately O(1) at either end.
+
+Big-O describes growth as input size increases; it does not tell you exact wall-clock time. Constant factors, memory allocation, cache behaviour and the input distribution also matter.
+
+### 4. Guided practice
+1. Implement a queue using `collections.deque`.
+2. Write tests for empty queue, one element, several elements and FIFO order.
+3. Implement a balanced-bracket checker using a stack.
+4. Trace the stack contents for `{[()]}` and for `{[(])}`.
+5. Compare list front-removal with deque popleft for increasing input sizes using `timeit`. Record machine and Python version; do not treat one noisy measurement as a universal performance law.
+
+### 5. Independent practice
+Design a simple task scheduler with a FIFO queue and a set of completed task IDs. Define operations, duplicate handling and empty behaviour. Provide tests and a short complexity table for enqueue, dequeue, membership and completion marking. Explain why the chosen structures fit the required operations.
+
+### 6. Knowledge check
+1. What does an ADT specify?  
+   **Answer:** The operations and their semantics, not a particular internal representation.
+2. What ordering does a stack use?  
+   **Answer:** Last-in, first-out.
+3. What ordering does a queue use?  
+   **Answer:** First-in, first-out.
+4. Why is `list.pop(0)` generally costly?  
+   **Answer:** Remaining elements need to shift to fill the gap.
+5. Does Big-O give exact runtime in seconds?  
+   **Answer:** No. It describes asymptotic growth and ignores many constant and hardware factors.
+
+### 7. Mastery evidence
+Submit stack and queue implementations, balanced-bracket checker, unit tests, a complexity table and a short data-structure choice rationale. Tests must verify behaviour, not inspect private list contents.
+
+### 8. References
+- Python tutorial, *Data Structures*: https://docs.python.org/3/tutorial/datastructures.html — free official tutorial.
+- Python documentation, `collections.deque`: https://docs.python.org/3/library/collections.html#collections.deque — free standard-library reference.
+- Open Data Structures: https://opendatastructures.org/ — free open textbook.
+- MIT OpenCourseWare, Introduction to Algorithms: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ — free course materials; check the syllabus and lecture coverage.
 
 ## Day 17: Calculus I for computing: functions and limits
 
