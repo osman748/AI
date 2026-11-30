@@ -101,6 +101,25 @@ test("learner can tokenize, parse and evaluate arithmetic expressions", async ({
   await expect(page.getByRole("alert")).toContainText("Compile error");
 });
 
+
+test("learner can train and inspect a linear regression model", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "course-y6",
+    slug: "year-6-advanced-systems",
+    year: 6,
+    title: "Advanced Systems and Machine Learning",
+    description: "Machine learning foundations.",
+    lessons: [{ id: "lesson-ml", title: "Supervised learning: linear regression and gradient descent", summary: "Fit a linear model.", body: "## Gradient descent\n\nMinimise mean squared error." }]
+  }] } }));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Linear regression and gradient descent" })).toBeVisible();
+  await expect(page.locator(".math-results")).toContainText("Model: y =");
+  await expect(page.locator(".math-results")).toContainText("Initial MSE:");
+  await expect(page.locator(".math-plot svg")).toHaveAttribute("aria-label", "Training data and fitted linear regression line");
+  await page.getByLabel("Learning rate").fill("0");
+  await expect(page.getByText(/learning rate above 0/i)).toBeVisible();
+});
+
 test("assessment centre clearly requires an account", async ({ page }) => {
   await page.goto("/");
   await page.locator(".sidebar nav").getByRole("button", { name: /Assessments/ }).click();
