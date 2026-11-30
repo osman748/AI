@@ -1466,53 +1466,276 @@ Submit source, layout output from your compiler, ownership diagrams, clone/destr
 - GNU C manual, structures: https://www.gnu.org/software/c-intro-and-ref/manual/ — free documentation.
 - SEI CERT C Coding Standard: https://wiki.sei.cmu.edu/confluence/display/c/ — free secure-coding guidance.
 
-## Day 15: Valgrind and memory debugging
+## Day 15: Valgrind, sanitizers and systematic memory debugging
 
-**Lesson focus**  
-Use Memcheck concepts: definitely lost, indirectly lost, invalid read/write, uninitialized values. Tool availability varies by OS.
+**Study time:** 100–130 minutes  
+**Prerequisites:** C pointers, dynamic allocation, structs, compilation and the memory ownership model.  
+**Tools:** GCC or Clang, Valgrind Memcheck on supported Linux systems, AddressSanitizer and a debugger.
 
-**Practical session**  
-Run a deliberately faulty program, interpret Valgrind output, fix each defect and rerun.
+### Learning outcomes
+1. Distinguish invalid reads/writes, leaks, uninitialized reads and invalid frees.
+2. Compile a diagnostic build with symbols and useful warnings.
+3. Use Valgrind Memcheck or AddressSanitizer to identify a defect.
+4. Trace a report to the responsible allocation and access site.
+5. Build a minimal regression test and verify the fix.
 
-**Exercise / evidence**  
-Lab report: before/after diagnostics and command used.
+### 1. Debugging memory errors
+A program can compile and produce plausible output while still accessing invalid memory. The defect may surface much later because undefined behaviour does not have a predictable result. Memory tools instrument or observe execution to detect classes of defects that ordinary output checks may miss.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+A diagnostic build should preserve useful information:
+`cc -std=c17 -Wall -Wextra -Wpedantic -g -O0 program.c -o program`
 
-## Day 16: PostgreSQL relational foundations
+For AddressSanitizer:
+`cc -std=c17 -Wall -Wextra -Wpedantic -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer program.c -o program-asan`
 
-**Lesson focus**  
-Model tables, primary/foreign keys, constraints, data types and normalization basics. Connect schema design to integrity.
+### 2. Worked example: out-of-bounds access
+```c
+#include <stdlib.h>
 
-**Practical session**  
-Create a small course-registration schema with keys and constraints.
+int main(void) {
+    int *values = malloc(3 * sizeof *values);
+    if (!values) return 1;
+    values[0] = 10;
+    values[1] = 20;
+    values[2] = 30;
+    int bad = values[3]; /* invalid: valid indexes are 0, 1, 2 */
+    free(values);
+    return bad;
+}
+```
 
-**Exercise / evidence**  
-Deliverable: schema SQL plus sample rows.
+The access at index 3 is one element beyond the allocated array. A sanitizer build may report a heap-buffer-overflow and identify the source line. Fix the index or correct the loop bound; do not suppress the diagnostic.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+### 3. Worked example: use-after-free
+```c
+int *value = malloc(sizeof *value);
+if (!value) return 1;
+*value = 12;
+free(value);
+value = NULL;
+/* Any other alias to the allocation would still be dangling. */
+```
 
-## Day 17: Transactions and ACID
+Setting `value` to NULL prevents later accidental use through that particular variable, but aliases must also be managed. The real fix is a clear ownership contract that prevents references from outliving the allocation.
 
-**Lesson focus**  
-Explain atomicity, consistency, isolation and durability; commit/rollback; show why application-level error handling matters.
+### 4. Guided lab
+1. Run the safe dynamic-vector program from Day 13 under Memcheck or AddressSanitizer.
+2. Create separate minimal programs for a leak, out-of-bounds read, use-after-free and double free.
+3. Run each diagnostic build and save the relevant report.
+4. Fix one defect at a time.
+5. Re-run the same test and confirm the diagnostic is gone.
+6. Add a regression test for the boundary that exposed the defect.
 
-**Practical session**  
-Use BEGIN, UPDATE, ROLLBACK and COMMIT in two terminal sessions.
+Do not run intentionally unsafe binaries on important data or production systems.
 
-**Exercise / evidence**  
-Exercise: demonstrate an aborted transaction leaves no partial update.
+### 5. Interpret reports
+Read the first invalid access report and the allocation stack. A report often contains both where memory was allocated and where the invalid operation occurred. Distinguish a direct leak from an indirect leak. Some allocations remain reachable at process exit; tool summaries should be interpreted rather than reduced to one headline number.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+### 6. Independent practice
+Take a small C program that owns a dynamic array and add a test harness covering empty input, capacity growth, invalid indexes and cleanup. Run both a normal build and a diagnostic build. Submit a table listing defect, evidence, root cause, fix and regression test.
+
+### 7. Knowledge check
+1. What does AddressSanitizer help detect?  
+   **Answer:** Memory errors such as out-of-bounds accesses and use-after-free during an instrumented execution.
+2. What does Valgrind Memcheck report?  
+   **Answer:** Several memory-access and allocation errors, including invalid reads/writes and leaks.
+3. Does a clean sanitizer run prove a program is defect-free?  
+   **Answer:** No. Only executed paths are checked, and tools detect specific classes of errors.
+4. Why compile with debug symbols?  
+   **Answer:** They help tools map machine instructions and stack traces back to source locations.
+5. Why create a regression test?  
+   **Answer:** To ensure the same defect is not reintroduced.
+
+### 8. Mastery evidence
+Submit source, diagnostic commands, sanitized reports for the deliberate defects, corrected code and regression tests. Explain one limitation of the tool and why static reasoning about ownership remains necessary.
+
+### 9. References
+- Valgrind User Manual, Memcheck: https://valgrind.org/docs/manual/mc-manual.html — free tool documentation.
+- Clang AddressSanitizer: https://clang.llvm.org/docs/AddressSanitizer.html — free tool documentation.
+- Clang UndefinedBehaviorSanitizer: https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html — free tool documentation.
+- SEI CERT C Coding Standard: https://wiki.sei.cmu.edu/confluence/display/c/ — free secure-coding guidance.
+
+## Day 16: PostgreSQL relational foundations, keys and constraints
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** Tables, records, data types, SQL basics and application-level data modelling.  
+**Tools:** PostgreSQL 16+, psql or pgAdmin, and a local database. A free local installation is sufficient; a hosted service is optional.
+
+### Learning outcomes
+1. Model entities and relationships using relational tables.
+2. Choose primary keys, foreign keys and appropriate data types.
+3. Apply NOT NULL, UNIQUE, CHECK and referential constraints.
+4. Write joins and aggregate queries over related tables.
+5. Explain why integrity belongs in the database as well as the application.
+
+### 1. Relational model
+A relation is represented in practice as a table with rows and columns. A primary key identifies each row. A foreign key enforces a relationship to another table. Constraints encode rules that should remain true even when data is written by different application services or direct SQL clients.
+
+A database is not merely a place to store JSON. A relational schema makes relationships and integrity requirements explicit.
+
+### 2. Worked schema: students and courses
+```sql
+CREATE TABLE students (
+    student_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    email TEXT NOT NULL UNIQUE,
+    display_name TEXT NOT NULL CHECK (length(trim(display_name)) >= 2)
+);
+
+CREATE TABLE courses (
+    course_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    course_code TEXT NOT NULL UNIQUE,
+    title TEXT NOT NULL
+);
+
+CREATE TABLE enrollments (
+    student_id BIGINT NOT NULL REFERENCES students(student_id) ON DELETE CASCADE,
+    course_id BIGINT NOT NULL REFERENCES courses(course_id) ON DELETE RESTRICT,
+    enrolled_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (student_id, course_id)
+);
+```
+
+The enrollment table models a many-to-many relationship. Its composite primary key prevents the same student from enrolling in the same course twice. The foreign keys prevent orphan enrolment records.
+
+### 3. Insert and query data
+```sql
+INSERT INTO students (email, display_name)
+VALUES ('learner@example.test', 'Nova Learner');
+
+INSERT INTO courses (course_code, title)
+VALUES ('CS201', 'Data Structures');
+
+INSERT INTO enrollments (student_id, course_id)
+SELECT s.student_id, c.course_id
+FROM students s CROSS JOIN courses c
+WHERE s.email = 'learner@example.test'
+  AND c.course_code = 'CS201';
+
+SELECT s.display_name, c.course_code, c.title, e.enrolled_at
+FROM enrollments e
+JOIN students s USING (student_id)
+JOIN courses c USING (course_id);
+```
+
+The `JOIN` combines related rows through keys. A join condition should be explicit; accidental cross joins can multiply row counts.
+
+### 4. Guided lab
+1. Create the schema in a disposable local database.
+2. Insert two students and three courses.
+3. Create several enrolments.
+4. Attempt a duplicate enrolment and observe the primary-key violation.
+5. Attempt an enrolment for a nonexistent student and observe the foreign-key violation.
+6. Add a CHECK constraint for a valid course status.
+7. Query enrolments by student and count learners per course.
+
+### 5. Independent practice
+Design a normalized schema for assignments and submissions. Identify entities, primary keys, foreign keys, uniqueness rules and deletion behaviour. Explain why an assignment submission should reference a learner and assignment rather than duplicate all their details in every row. Write a query that lists each assignment with its submission count, including assignments with zero submissions.
+
+### 6. Knowledge check
+1. What does a primary key guarantee?  
+   **Answer:** A unique, non-null identifier for each row.
+2. What does a foreign key enforce?  
+   **Answer:** Referential integrity between related tables.
+3. Why use a composite key in enrollments?  
+   **Answer:** To prevent duplicate pairs of student and course.
+4. What is the purpose of a CHECK constraint?  
+   **Answer:** To enforce a predicate over inserted or updated values.
+5. Why use a LEFT JOIN for assignments and submissions?  
+   **Answer:** It retains assignments even when no matching submission exists.
+
+### 7. Mastery evidence
+Submit schema DDL, test inserts including invalid cases, at least four queries and an ER diagram. Explain the key constraints and deletion semantics in plain language.
+
+### 8. References
+- PostgreSQL 16 documentation, *SQL*: https://www.postgresql.org/docs/16/sql.html — free official documentation.
+- PostgreSQL 16, *Constraints*: https://www.postgresql.org/docs/16/ddl-constraints.html — free official documentation.
+- PostgreSQL Tutorial: https://www.postgresql.org/docs/16/tutorial.html — free official tutorial.
+- *Database Design — 2nd Edition*, BCcampus: https://opentextbc.ca/dbdesign01/ — free open textbook; verify licence on the book page.
+
+## Day 17: Transactions, ACID and failure handling
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** Day 16 relational schema, SQL INSERT/UPDATE/DELETE and basic concurrency concepts.  
+**Tools:** PostgreSQL 16+, psql and two terminal sessions.
+
+### Learning outcomes
+1. Explain atomicity, consistency, isolation and durability.
+2. Group related SQL statements into a transaction.
+3. Use COMMIT and ROLLBACK to preserve business invariants.
+4. Demonstrate a lost update or conflicting write with two sessions.
+5. Explain why transaction boundaries belong around a complete business operation.
+
+### 1. Why transactions?
+A business operation often changes several rows. A course enrolment might create an enrollment row and reserve a limited seat. If one update succeeds and another fails, the database may be left in an invalid state. A transaction groups the operations so they succeed together or are rolled back together.
+
+ACID describes four important properties:
+- **Atomicity:** all-or-nothing transaction effects.
+- **Consistency:** a committed transaction preserves declared constraints and application invariants.
+- **Isolation:** concurrent transactions are controlled according to the selected isolation level.
+- **Durability:** committed changes survive failures according to the database's durability configuration.
+
+### 2. Worked example: transfer between accounts
+```sql
+BEGIN;
+
+UPDATE accounts
+SET balance = balance - 25
+WHERE account_id = 1 AND balance >= 25;
+
+-- The application must verify exactly one row was updated.
+UPDATE accounts
+SET balance = balance + 25
+WHERE account_id = 2;
+
+COMMIT;
+```
+
+This illustrates the shape of a transfer, but a production-safe implementation must check both affected-row counts and handle errors. If the debit affects zero rows, the application should roll back rather than credit the destination. Use a stored procedure or application transaction that checks each step.
+
+### 3. Worked transaction with rollback
+In psql:
+```sql
+BEGIN;
+UPDATE accounts SET balance = balance - 25 WHERE account_id = 1;
+SELECT account_id, balance FROM accounts;
+ROLLBACK;
+SELECT account_id, balance FROM accounts;
+```
+
+The second query shows that the uncommitted change was undone. Other sessions do not see the uncommitted update under PostgreSQL's normal isolation model.
+
+### 4. Guided lab: two sessions
+1. Create two accounts and insert starting balances.
+2. Open two psql sessions.
+3. In session A, begin a transaction and update account 1 without committing.
+4. In session B, read account 1 and observe the isolation behaviour.
+5. Commit session A and repeat the read.
+6. Try a transfer where the source balance is insufficient; verify that no partial transfer remains.
+7. Record the commands and results.
+
+### 5. Independent practice
+Implement an order-placement transaction that creates an order and decrements inventory. Prevent inventory from becoming negative. Test two concurrent attempts to buy the final item. Your solution should allow at most one successful purchase. Explain the row lock or conditional update that enforces the invariant.
+
+### 6. Knowledge check
+1. What does atomicity mean?  
+   **Answer:** A transaction's changes are committed together or rolled back together.
+2. Does consistency mean every possible business rule is automatically known by PostgreSQL?  
+   **Answer:** No. Constraints and transaction logic must encode the required invariants.
+3. What does rollback do?  
+   **Answer:** It aborts the current transaction and discards its uncommitted changes.
+4. Why check affected-row counts?  
+   **Answer:** A statement may match zero rows without raising an error, even when the business operation requires exactly one.
+5. Does a successful COMMIT guarantee durability under every possible hardware failure?  
+   **Answer:** Durability depends on database configuration and storage guarantees; correct production settings matter.
+
+### 7. Mastery evidence
+Submit transaction scripts, two-session trace, invalid-transfer tests and the inventory concurrency test. Explain how your design prevents partial updates and preserves the non-negative inventory invariant.
+
+### 8. References
+- PostgreSQL 16 documentation, *Transactions*: https://www.postgresql.org/docs/16/tutorial-transactions.html — free official tutorial.
+- PostgreSQL 16, *Explicit Locking*: https://www.postgresql.org/docs/16/explicit-locking.html — free official documentation.
+- PostgreSQL 16, *MVCC Introduction*: https://www.postgresql.org/docs/16/mvcc-intro.html — free official documentation.
+- PostgreSQL 16, *INSERT ... ON CONFLICT*: https://www.postgresql.org/docs/16/sql-insert.html — free official reference.
 
 ## Day 18: Isolation and concurrent updates
 
