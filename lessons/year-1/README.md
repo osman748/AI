@@ -2348,62 +2348,354 @@ Submit the aggregation program, unit tests, examples of set operations, a brief 
 - Python `collections.Counter` and `defaultdict`: https://docs.python.org/3/library/collections.html — free official documentation.
 - Python data model, `__hash__` and `__eq__`: https://docs.python.org/3/reference/datamodel.html#object.__hash__ — free official language reference.
 
-## Day 11: Iteration protocol: iter and next
+## Day 11: Python's iteration protocol — iterators, iter and next
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+**Study time:** 90–120 minutes  
+**Prerequisites:** Python functions, loops, lists, dictionaries, exceptions and object references.  
+**Tools:** Python 3.11+, terminal, editor and optional pytest.
 
-### Lesson notes
-Explain iterable versus iterator, iter(obj), next(it), StopIteration and single-pass iterator state.
+### Learning outcomes
+By the end of this lesson, you should be able to:
+1. Distinguish an iterable from an iterator.
+2. Explain the roles of `iter()`, `next()` and `StopIteration`.
+3. Trace how a `for` loop consumes an iterator.
+4. Implement a small custom iterator with a well-defined state invariant.
+5. Explain why iterators are usually one-pass and how that differs from a reusable collection.
 
-### Guided practical
-Build a custom iterator class implementing __iter__ and __next__ with a finite sequence.
+### 1. The problem iteration solves
+A loop needs a consistent way to obtain the next value from many different kinds of data. A list, file object, dictionary view and generator can all be used in a `for` loop even though their internal structures differ. Python provides an iteration protocol so the loop does not need to know how each object stores its data.
 
-### Independent exercise and evidence
-Demonstrate iterator exhaustion and explain why a second pass differs.
+An **iterable** is an object from which an iterator can be obtained, commonly by implementing `__iter__`. An **iterator** produces values one at a time and remembers its current position. It implements `__next__`; when no values remain, it raises `StopIteration`.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+### 2. What a for loop does
+Conceptually, this code:
 
-## Day 12: Generators and lazy evaluation
+```python
+for value in [10, 20, 30]:
+    print(value)
+```
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+behaves like:
 
-### Lesson notes
-Explain yield, generator state, lazy evaluation, memory trade-offs and generator expressions.
+```python
+items = iter([10, 20, 30])
+while True:
+    try:
+        value = next(items)
+    except StopIteration:
+        break
+    print(value)
+```
 
-### Guided practical
-Convert a list-producing pipeline into a generator pipeline and measure items consumed.
+The loop calls `iter` once, repeatedly calls `next`, and stops when `StopIteration` is raised. It does not repeatedly index the list. This protocol is why the same syntax works with streams and lazy data sources.
 
-### Independent exercise and evidence
-Compare memory/work behavior for eager and lazy processing.
+### 3. Worked example: inspect an iterator
+```python
+numbers = [4, 7, 9]
+cursor = iter(numbers)
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+print(next(cursor))  # 4
+print(next(cursor))  # 7
+print(next(cursor))  # 9
+# next(cursor) now raises StopIteration
+```
+
+The list is reusable: calling `iter(numbers)` again creates a new iterator starting at the beginning. The iterator `cursor` is stateful and has already consumed three values. Calling `list(cursor)` now produces an empty list.
+
+### 4. Worked example: a custom iterator
+```python
+class Countdown:
+    def __init__(self, start):
+        self.current = start
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.current < 1:
+            raise StopIteration
+        value = self.current
+        self.current -= 1
+        return value
+
+print(list(Countdown(3)))  # [3, 2, 1]
+```
+
+The invariant is: `current` is the next value to produce. Each successful call returns the current value and decreases it by one. Once it falls below one, every subsequent call raises `StopIteration`. Returning `self` from `__iter__` makes this object both iterable and its own iterator; it is therefore one-pass.
+
+### 5. Guided practice
+1. Create a list and call `iter` on it.
+2. Call `next` twice and record the returned values.
+3. Create a second iterator from the same list and show that it starts at the beginning.
+4. Exhaust the first iterator and catch `StopIteration`.
+5. Modify Countdown to count down by two. State the invariant and test start values 0, 1, 2 and 7.
+6. Use `for` to consume the custom iterator and explain why you should not manually catch `StopIteration` inside an ordinary loop body.
+
+### 6. Independent practice
+Implement `TakeFirst(iterable, limit)` as an iterator that yields at most `limit` values from another iterable. Validate that the limit is a non-negative integer. Test:
+- empty input;
+- limit zero;
+- limit smaller than input length;
+- limit larger than input length;
+- a one-pass iterator as input.
+
+Do not convert the entire input to a list. Your implementation should consume values lazily and must not request an extra value after reaching the limit.
+
+### 7. Knowledge check
+1. What is the difference between an iterable and an iterator?  
+   **Answer:** An iterable can produce an iterator; an iterator produces successive values and maintains consumption state.
+2. What does `iter(x)` do?  
+   **Answer:** It obtains an iterator from x by using the iteration protocol.
+3. What signals that an iterator is exhausted?  
+   **Answer:** `next()` raises `StopIteration`.
+4. Why does a list iterator usually not restart after exhaustion?  
+   **Answer:** It is a stateful iterator that has advanced past the final element; request a new iterator from the list to start again.
+5. Why is laziness useful?  
+   **Answer:** It can avoid materializing all values in memory and can process streams incrementally.
+
+### 8. Mastery evidence
+Submit the custom iterator, unit tests, a trace of iterator state after each call and a short explanation of iterable, iterator, `StopIteration` and one-pass consumption. Include the exact Python version and test command.
+
+### 9. References
+- Python documentation, *Iterator Types*: https://docs.python.org/3/library/stdtypes.html#iterator-types — free official documentation.
+- Python documentation, *Iterator Protocol*: https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator — free official documentation.
+- Python language reference, *The for statement*: https://docs.python.org/3/reference/compound_stmts.html#the-for-statement — free specification.
+- Python tutorial, *Looping Techniques*: https://docs.python.org/3/tutorial/datastructures.html#looping-techniques — free official tutorial.
+
+## Day 12: Generators, yield and lazy evaluation
+
+**Study time:** 90–120 minutes  
+**Prerequisites:** Day 11's iteration protocol, functions, loops, exceptions and basic memory reasoning.  
+**Tools:** Python 3.11+, terminal and editor.
+
+### Learning outcomes
+1. Explain how a generator function differs from an ordinary function.
+2. Use `yield` to produce a sequence lazily.
+3. Trace generator suspension and resumption.
+4. Use generator expressions and generator pipelines.
+5. Identify cases where lazy evaluation saves memory and cases where it complicates debugging or repeated access.
+
+### 1. From iterator classes to generators
+A custom iterator requires explicit state and a `__next__` method. A generator function lets Python manage much of that state. When a function contains `yield`, calling it returns a generator iterator. The function body does not run to completion immediately; execution pauses at each `yield` and resumes when the consumer requests the next value.
+
+A generator is one-pass. Once exhausted, it does not automatically restart. If values must be traversed repeatedly, create a new generator or materialize a collection when the data size makes that appropriate.
+
+### 2. Worked example: generator state
+```python
+def count_up_to(limit):
+    current = 1
+    while current <= limit:
+        yield current
+        current += 1
+
+numbers = count_up_to(3)
+print(next(numbers))  # 1
+print(next(numbers))  # 2
+print(list(numbers))  # [3]
+```
+
+The first call to `next` starts the function and runs until `yield current`. The local variable `current` is preserved while suspended. The next call resumes after the yield, increments the value and reaches the next yield. After the final value, the function returns and the generator raises `StopIteration`.
+
+### 3. Generator expressions and pipelines
+A list comprehension creates a list immediately:
+
+```python
+squares = [n * n for n in range(1_000_000)]
+```
+
+A generator expression produces values on demand:
+
+```python
+squares = (n * n for n in range(1_000_000))
+```
+
+A pipeline can combine transformations without building intermediate lists:
+
+```python
+values = (n for n in range(20))
+evens = (n for n in values if n % 2 == 0)
+squares = (n * n for n in evens)
+print(list(squares))
+```
+
+The final `list` consumes the pipeline. Until then, the intermediate generator expressions retain only the state needed to continue iteration rather than storing every result.
+
+### 4. Worked example: stream a file
+```python
+def nonempty_lines(path):
+    with open(path, encoding="utf-8") as source:
+        for line in source:
+            cleaned = line.strip()
+            if cleaned:
+                yield cleaned
+
+for line in nonempty_lines("notes.txt"):
+    print(line)
+```
+
+The generator opens the file when iteration begins and yields one cleaned line at a time. The context manager closes the file when iteration finishes normally or the generator is closed. If a consumer stops early, explicitly close the generator or use a context-managed pattern for resources where deterministic cleanup matters.
+
+### 5. Guided lab
+1. Write a generator for the first n positive integers.
+2. Write a generator that yields only even values from an iterable.
+3. Chain a filter and transform using generator expressions.
+4. Compare a list comprehension and generator expression with a small input; inspect their types and consumption behaviour.
+5. Use `next` to consume part of a generator, then use a loop to consume the remainder.
+6. Attempt to iterate the exhausted generator again and explain the result.
+
+### 6. Independent practice
+Implement a log-processing pipeline that:
+- reads a text file line by line;
+- skips blank lines;
+- yields only lines containing a chosen severity label;
+- extracts a timestamp and message;
+- counts matching lines without storing every line in a list.
+
+Test an empty file, a file with blank lines and a malformed record. Document what happens if parsing fails halfway through. Do not claim that generators make every program faster; measure memory and runtime for the workload you care about.
+
+### 7. Knowledge check
+1. What does calling a generator function return?  
+   **Answer:** A generator iterator; the function body executes as values are requested.
+2. What does `yield` do?  
+   **Answer:** It produces a value and suspends the generator, preserving local state for resumption.
+3. Can an exhausted generator be restarted by calling `iter` on it?  
+   **Answer:** No. Create a new generator by calling the generator function again.
+4. When does a generator expression compute each value?  
+   **Answer:** When the consumer requests it.
+5. Is lazy evaluation always faster?  
+   **Answer:** No. It can reduce memory use but may add per-item overhead or make repeated traversal impossible without recreation.
+
+### 8. Mastery evidence
+Submit three generators, tests for partial and full consumption, a file-processing pipeline and a brief comparison of eager versus lazy memory behaviour. State how resource cleanup is guaranteed.
+
+### 9. References
+- Python tutorial, *Generators*: https://docs.python.org/3/tutorial/classes.html#generators — free official tutorial.
+- Python language reference, *Yield expressions*: https://docs.python.org/3/reference/expressions.html#yield-expressions — free specification.
+- PEP 255, *Simple Generators*: https://peps.python.org/pep-0255/ — free Python Enhancement Proposal.
+- Python documentation, *Generator-iterator methods*: https://docs.python.org/3/reference/expressions.html#generator-iterator-methods — free official reference.
 
 ## Day 13: Exceptions, debugging and pytest
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+**Study time:** 100–130 minutes  
+**Prerequisites:** Python functions, control flow, files, data structures and basic command-line use.  
+**Tools:** Python 3.11+, terminal, editor and pytest.
 
-### Lesson notes
-Use try/except/else/finally, raise, assertions, tracebacks and test isolation. Introduce pytest test functions and parametrization.
+### Learning outcomes
+1. Distinguish syntax errors, runtime exceptions and incorrect program results.
+2. Use try/except/else/finally without hiding unexpected failures.
+3. Raise meaningful exceptions when a function's contract is violated.
+4. Debug with tracebacks, breakpoints and minimal reproducible examples.
+5. Write automated tests with pytest, including boundary and failure cases.
 
-### Guided practical
-Test the grade and leap-year functions; reproduce and fix a deliberate exception bug.
+### 1. Errors are evidence
+A syntax error prevents Python from parsing the program. A runtime exception occurs while executing valid syntax, such as dividing by zero or opening a missing file. A logical error produces a result that is wrong even though the program runs without raising an exception.
 
-### Independent exercise and evidence
-Provide tests, test output and a concise debugging record.
+Different failures require different responses. Read the traceback from the final exception line upward to locate the call path. The last line names the exception and often explains the immediate cause; earlier frames show how execution reached it.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+### 2. Exception handling and contracts
+Use exceptions for exceptional conditions and make function contracts explicit:
+
+```python
+def average(values):
+    if not values:
+        raise ValueError("values must not be empty")
+    return sum(values) / len(values)
+```
+
+The caller can decide how to respond:
+
+```python
+try:
+    result = average([])
+except ValueError as error:
+    print(f"Cannot calculate average: {error}")
+else:
+    print(result)
+```
+
+Avoid a broad `except Exception:` that silently continues. It can hide programming defects and corrupt later results. Catch the narrow exception you can handle meaningfully. Use `finally` for cleanup that must occur regardless of success or failure; for files, prefer a `with` statement.
+
+### 3. Worked example: identify a bug from a traceback
+```python
+def total_price(prices):
+    total = 0
+    for price in prices:
+        total += price
+    return total / len(prices)
+
+print(total_price([]))
+```
+
+The traceback ends with `ZeroDivisionError` because `len(prices)` is zero. The bug is not fixed by printing zero unconditionally; first define the function's contract. Should an empty price list be invalid? Should the function return zero? Either can be valid if specified. For this lesson, choose invalid input and raise `ValueError`.
+
+### 4. Debug systematically
+1. Reproduce the failure with the smallest input.
+2. Read the complete traceback.
+3. Identify the first line in your own code that violates an assumption.
+4. Inspect variable values immediately before the failure.
+5. Form one hypothesis and test it.
+6. Add a regression test so the same defect is caught later.
+
+Use `breakpoint()` or your editor's debugger to inspect state. Avoid changing several things at once; otherwise you will not know which change fixed the problem.
+
+### 5. Guided lab: pytest
+Create `test_average.py`:
+
+```python
+import pytest
+from app import average
+
+def test_average_of_positive_values():
+    assert average([2, 4, 6]) == 4
+
+def test_average_accepts_negative_values():
+    assert average([-2, 2]) == 0
+
+def test_average_rejects_empty_input():
+    with pytest.raises(ValueError, match="not be empty"):
+        average([])
+```
+
+Run:
+
+```sh
+python -m pip install pytest
+python -m pytest -q
+```
+
+The test suite checks normal values, a boundary case and a documented error condition. A test that merely repeats the implementation logic can repeat the same bug; choose expected values independently.
+
+### 6. Independent practice
+Write a function that parses a line containing a product code and integer quantity. Define rules for:
+- missing fields;
+- extra fields;
+- non-integer quantity;
+- negative quantity;
+- valid zero quantity.
+
+Write at least six pytest tests, including one test for each invalid case. Add a regression test for any bug you discover. Keep input parsing separate from business logic so each can be tested independently.
+
+### 7. Knowledge check
+1. What is the difference between a syntax error and a logical error?  
+   **Answer:** A syntax error prevents parsing; a logical error allows execution but produces incorrect behaviour.
+2. Why avoid silently catching every exception?  
+   **Answer:** It can hide defects and leave the program in an invalid state.
+3. What does `pytest.raises` verify?  
+   **Answer:** That the code under test raises the expected exception.
+4. What is a regression test?  
+   **Answer:** A test that protects against reintroducing a previously fixed defect.
+5. What is the first step in debugging?  
+   **Answer:** Reproduce the failure reliably, ideally with a minimal example.
+
+### 8. Mastery evidence
+Submit the implementation, pytest suite, exact test command and output, one annotated traceback and a debugging note describing the hypothesis tested. Your suite must cover valid inputs, boundaries and invalid inputs.
+
+### 9. References
+- Python tutorial, *Errors and Exceptions*: https://docs.python.org/3/tutorial/errors.html — free official tutorial.
+- Python documentation, *Built-in Exceptions*: https://docs.python.org/3/library/exceptions.html — free official reference.
+- pytest documentation, *Getting Started*: https://docs.pytest.org/en/stable/getting-started.html — free documentation.
+- Python debugger documentation, `pdb`: https://docs.python.org/3/library/pdb.html — free official documentation.
+- Python style guide, PEP 8: https://peps.python.org/pep-0008/ — free standard.
 
 ## Day 14: Object-oriented foundations
 
