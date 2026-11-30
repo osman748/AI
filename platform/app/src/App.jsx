@@ -37,6 +37,14 @@ function App(){
  const [quizAnswer,setQuizAnswer]=useState('');
  const [quizResult,setQuizResult]=useState('');
  const [labPassed,setLabPassed]=useState(false);
+ const [lessonAssessment,setLessonAssessment]=useState(null);
+ const [lessonAnswers,setLessonAnswers]=useState({});
+ const [lessonAttempt,setLessonAttempt]=useState(null);
+ const [lessonAssessmentBusy,setLessonAssessmentBusy]=useState(false);
+ const [evidenceDescription,setEvidenceDescription]=useState('');
+ const [evidenceArtifact,setEvidenceArtifact]=useState('');
+ const [evidenceBusy,setEvidenceBusy]=useState(false);
+ const [evidenceMessage,setEvidenceMessage]=useState('');
  const [assignment,setAssignment]=useState(()=>readStore('nova_assignment',''));
  const [submitted,setSubmitted]=useState(false);
  const [resourceTitle,setResourceTitle]=useState('');
@@ -49,7 +57,7 @@ function App(){
  const [authError,setAuthError]=useState('');
  const [authBusy,setAuthBusy]=useState(false);
  const [resetToken,setResetToken]=useState(()=>new URLSearchParams(window.location.search).get('resetToken')||'');
- useEffect(()=>{fetch(apiBase+'/api/courses').then(async response=>{if(!response.ok)return null;return response.json();}).then(data=>{if(!data?.courses)return;setCourses(current=>{const existing=new Map(current.map(course=>[course.slug||courseSlugs[course.id],course]));const remote=data.courses.map(row=>{const slug=row.slug;const prior=existing.get(slug);const lessonRows=(row.lessons||[]).map(lesson=>[lesson.title,lesson.summary,lesson.body||'']);return prior?{...prior,title:row.title,desc:row.description,slug,lessons:lessonRows.length?lessonRows:prior.lessons}:{id:courseIdsBySlug[slug]||slug,slug,year:'Year '+row.year,title:row.title,tag:'Programme',desc:row.description,topics:[],lessons:lessonRows};});return remote.sort((a,b)=>Number(String(a.year).replace(/\D/g,''))-Number(String(b.year).replace(/\D/g,'')));});}).catch(()=>{});},[]);
+ useEffect(()=>{fetch(apiBase+'/api/courses').then(async response=>{if(!response.ok)return null;return response.json();}).then(data=>{if(!data?.courses)return;setCourses(current=>{const existing=new Map(current.map(course=>[course.slug||courseSlugs[course.id],course]));const remote=data.courses.map(row=>{const slug=row.slug;const prior=existing.get(slug);const lessonRows=(row.lessons||[]).map(lesson=>[lesson.title,lesson.summary,lesson.body||'',lesson.id,lesson.requiresPracticalEvidence,lesson.masteryThreshold]);return prior?{...prior,title:row.title,desc:row.description,slug,lessons:lessonRows.length?lessonRows:prior.lessons}:{id:courseIdsBySlug[slug]||slug,slug,year:'Year '+row.year,title:row.title,tag:'Programme',desc:row.description,topics:[],lessons:lessonRows};});return remote.sort((a,b)=>Number(String(a.year).replace(/\D/g,''))-Number(String(b.year).replace(/\D/g,'')));});}).catch(()=>{});},[]);
  useEffect(()=>{if(resetToken){setAuthMode('reset');setPage('account');}},[]);
  const [learnerDashboard,setLearnerDashboard]=useState({courseProgress:[],submissions:[],quizAttempts:[]});
  useEffect(()=>localStorage.setItem('nova_done',JSON.stringify(done)),[done]);
@@ -70,8 +78,10 @@ function App(){
   if(authMode==='reset'){setAuthMode('login');setResetToken('');setAuthForm(p=>({...p,password:''}));setAuthError(data.message||'Password updated. Sign in with your new password.');return;}
   localStorage.setItem('nova_token',data.token);localStorage.setItem('nova_user',JSON.stringify(data.user));setAccount(data.user);setRole(data.user.role==='INSTRUCTOR'||data.user.role==='ADMIN'?'instructor':'learner');await syncLearnerData(data.token);setPage('overview');setNotice('Connected to your Nova account.');
  }catch(e){setAuthError(e.message||'Authentication failed.');}finally{setAuthBusy(false);}};
- const signOut=()=>{localStorage.removeItem('nova_token');localStorage.removeItem('nova_user');setAccount(null);setRole('learner');setDone({});setEnrolled(['y1','y2','y3']);setNotice('Signed out. Personal account data is no longer shown.');};
+ const signOut=()=>{localStorage.removeItem('nova_token');localStorage.removeItem('nova_user');setAccount(null);setRole('learner');setDone({});setEnrolled(['y1','y2','y3']);setNotice('Signed out. Personal account data is no longer shown.');setLessonAssessment(null);setLessonAttempt(null);};
  const course=courses.find(c=>c.id===selected)||courses[0];
+ const activeLessonRecord=course.lessons[activeLesson];
+ const activeLessonId=activeLessonRecord?.[3];
  const completedCount=Object.values(done).filter(Boolean).length;
  const totalLessons=courses.reduce((n,c)=>n+c.lessons.length,0);
  const overall=Math.round(completedCount/totalLessons*100);
