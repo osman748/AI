@@ -548,9 +548,8 @@ Deferred rendering stores intermediate surface attributes in buffers and perform
 
 Virtualized geometry systems reduce manual level-of-detail work by managing geometry detail dynamically. Temporal upscaling reconstructs higher-resolution output using information across frames; it can introduce artifacts such as ghosting or disocclusion errors.
 
-### Worked example: estimate a frame budget
-
-At 60 frames per second, the total frame budget is approximately 1,000/60 = 16.67 ms. If CPU submission takes 3 ms, GPU work takes 11 ms and synchronization stalls take 4 ms, the critical path may exceed the budget depending on overlap. The measured frame time is not always the simple sum because CPU and GPU can execute asynchronously. Use a GPU capture or timestamp queries to identify where the pipeline actually waits.
+### Worked example
+A scene uses 2 million visible triangles and a material with several expensive shader operations. A frame capture shows GPU time dominated by a lighting pass rather than CPU draw submission. Reducing the render resolution improves frame time substantially, suggesting a pixel/fragment bottleneck; reducing mesh detail alone has little effect. This is a measured hypothesis for one scene, not a universal Unreal Engine performance rule.
 
 ### 3. Guided lab
 1. Open a small official Unreal sample project.
@@ -632,28 +631,22 @@ Render a textured object with:
 
 If using WebGPU, include adapter/device fallback and device-loss handling. If using Vulkan, include validation layers and explicit synchronization.
 
-### Worked example: resource lifetime across frames
 
-Suppose a texture is uploaded into a GPU image and then sampled by a draw command. The upload command must complete and the image must be transitioned to a layout suitable for sampling before the draw reads it. The application must also keep the image, view and sampler alive until all submitted work that references them has completed. Destroying a resource immediately after command submission is unsafe because submission is asynchronous; use the API's synchronization primitives and lifetime rules.
+### Worked example
+A simulated room monitor samples temperature every 100 ms. A sensor timeout causes the application to mark the reading stale, publish a fault status and keep the display in a defined safe state. The test harness injects the timeout and verifies that no actuator command is issued. The evidence includes the test trace, task timing and the explicit statement that this was simulation, not safety certification.
 
 ### Guided practice
-1. Create a small scene with one vertex buffer, one index buffer and one texture.
-2. Draw the resource-lifetime graph from creation through upload, use and destruction.
-3. Add validation layers or browser diagnostics.
-4. Trigger a resize or device-loss event and handle recreation or graceful failure.
-5. Capture one frame and inspect pipeline state and resource bindings.
-6. Measure frame time before and after one change.
-7. Rebuild from a clean checkout and confirm the same output.
+Implement one complete sensor-to-status path in the simulator. Add tests for valid sample, out-of-range sample, timeout and queue overflow. Record task periods, queue capacity, build target and observed timing. Review the result against the requirements before adding optional hardware.
 
 ### Independent practice
-Add a second textured object and compare per-object draw calls with a batched or instanced approach. Measure CPU submission time, GPU frame time and memory use. Explain whether the change improves the measured bottleneck and what trade-off it introduces.
+Add one fault-recovery behaviour, such as sensor reconnection or stale-message recovery. Define the expected state transition, implement it and add tests. Update the architecture and verification matrix.
 
 ### Knowledge check
-1. Why can a resource not always be destroyed immediately after command submission? **Answer:** GPU work is asynchronous and may still reference it.
-2. What does a layout transition communicate in Vulkan? **Answer:** It establishes the intended use of an image and participates in synchronization and access rules.
-3. What is the purpose of validation layers? **Answer:** They detect many API misuse patterns during development; they do not prove rendering correctness.
-4. Why measure CPU and GPU time separately? **Answer:** The pipeline overlaps work, and the limiting stage may not be the CPU.
-5. What is device loss? **Answer:** A GPU/device execution failure that requires the application to handle invalidated work/resources according to the API.
+1. Why use simulation first? **Answer:** It allows safe repeatable testing without exposing physical equipment to unverified firmware.
+2. Does a simulator prove electrical correctness? **Answer:** No; physical and electrical verification are separate.
+3. Why define a safe state? **Answer:** It makes failure behaviour explicit and testable.
+4. What is a timing requirement? **Answer:** A measurable deadline or period that the system must meet under stated assumptions.
+5. Can this project certify a medical or safety-critical device? **Answer:** No; it is an educational prototype only.
 
 ### 3. Assessment rubric
 | Criterion | Weight | Evidence |

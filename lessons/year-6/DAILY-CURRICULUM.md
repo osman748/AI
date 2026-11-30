@@ -2867,13 +2867,13 @@ Submit STRIDE matrix, mitigation mapping, test cases and residual-risk summary.
 - Add a repeatable security check to a local CI pipeline.
 
 #### 1. SAST and dependency risk
-
-#### Worked example
-A small service imports a direct HTTP client package and a transitive JSON parser. The scanner reports a vulnerable parser version. First confirm the package and version in the generated SBOM, then check whether the vulnerable parser code path is reachable from the service's input handling. Upgrade to a fixed compatible version, rebuild from the lockfile, regenerate the SBOM and rerun both the scanner and regression tests. The before/after report should identify the exact dependency change; do not infer that a scanner warning proves exploitability.
 SAST analyzes source or compiled representations without executing the program. It can detect patterns such as unsafe input handling, weak cryptography or injection sinks, but false positives and false negatives occur. Dependency scanning compares package versions against known vulnerability databases. A vulnerable package is not necessarily exploitable in every deployment; assess usage and reachability while planning remediation.
 
 #### 2. SBOM
 An SBOM inventories software components and metadata such as package name, version, supplier and relationships. It supports vulnerability response and supply-chain transparency. An SBOM is only as complete as the build and package discovery process that generated it.
+
+#### Worked example
+A local Node service depends on package X version 1.2.0. The scanner reports a known issue affecting versions below 1.2.4. Verify the lockfile and generated SBOM both contain 1.2.0, then inspect whether the affected module is present in the deployed artifact and whether the vulnerable function is reachable. Upgrade, test, regenerate the SBOM and compare component inventories. A scanner result is a triage lead, not proof of exploitability.
 
 #### 3. Guided studio
 1. Select a small local application.
@@ -2920,13 +2920,13 @@ Submit SAST/dependency reports, SBOM, triage decisions and CI configuration.
 - Create a safe release gate for a toy application.
 
 #### 1. DAST
-
-#### Worked example
-Build a harmless local API image and calculate its SHA-256 digest. Sign the digest with a test signing key, then verify the signature using the separately trusted public key. If the artifact changes by one byte, the digest no longer matches and signature verification must fail. A valid signature proves the signed digest was produced by the corresponding key; it does not prove the code is safe or that the key was uncompromised.
 DAST tests a running application from the outside. It can identify observable issues such as missing security headers, weak session behaviour or input-handling weaknesses. It cannot see every code path and may not understand application-specific authorization rules. Only scan systems you own or have explicit authorization to test.
 
 #### 2. Artifact signing
 A build artifact can be hashed and signed so a verifier can detect modification and establish which signing identity produced the signature. Signing does not prove that the source code is safe; it provides integrity and provenance evidence under a trusted key-management process.
+
+#### Worked example
+A local API exposes GET /api/records/17. Learner A creates record 17; learner B then requests it. A correct object-level authorization check returns a non-disclosing 403 or 404. Login alone must not grant access to another learner's record. Record test identities and responses without storing bearer tokens.
 
 #### 3. Guided studio
 1. Start a local test application.
@@ -3023,13 +3023,13 @@ Submit findings register, fix, regression test, rescans, SBOM and release decisi
 - Identify why containers share the host kernel and are not equivalent to full virtual machines.
 
 #### 1. Namespaces
-
-#### Worked example
-Run two disposable containers with separate PID namespaces. Each may see its own process tree beginning at PID 1 even though both share the host kernel. Then apply a CPU quota to one container and run the same CPU-bound workload in both. Compare throttling and completion time. The namespace isolates a view of resources; the cgroup accounts for and controls resource consumption. Neither creates a separate kernel.
 Namespaces provide isolated views of selected system resources. A PID namespace changes process visibility; a network namespace has separate network interfaces/routes; a mount namespace changes mount visibility; a user namespace maps user/group IDs. Namespaces help create container isolation but do not alone provide a complete security boundary.
 
 #### 2. Cgroups
 Control groups organize processes and account for or limit resources such as CPU, memory and I/O. Resource limits help contain noisy workloads and denial-of-service risk. They must be configured with awareness of the workload and host capacity.
+
+#### Worked example
+Run a rootless test container and compare /proc/self/ns/pid identifiers inside and outside it. Different namespace identifiers demonstrate different PID views. Inspect /proc/self/cgroup and the memory controller limit. This demonstrates isolation and accounting; it does not prove the container has a separate kernel.
 
 #### 3. Guided lab
 1. Inspect namespace links for a process under `/proc/<pid>/ns`.
@@ -3075,13 +3075,13 @@ Submit namespace inspection, cgroup limit experiment and isolation comparison re
 - Verify that prohibited operations fail as expected.
 
 #### 1. Capabilities
-
-#### Worked example
-A telemetry container needs to read a configuration file and open an outbound TCP connection, but it does not need raw packet access or kernel administration. Drop CAP_NET_RAW and CAP_SYS_ADMIN, apply a seccomp profile that blocks an unnecessary syscall, and use an AppArmor profile to deny access to a protected host path. Verify that ordinary telemetry still works while the prohibited operations fail. A failed command is evidence only for the tested environment and policy.
 Linux capabilities split traditional root privileges into distinct permissions. A container should not receive capabilities it does not need. Dropping unnecessary capabilities reduces the impact of a compromise.
 
 #### 2. Seccomp and AppArmor
 Seccomp can restrict which system calls a process may invoke. AppArmor applies mandatory access control using profiles that constrain file and other resource access. These controls complement namespaces and cgroups; they do not replace application-level authorization.
+
+#### Worked example
+A read-only document converter needs to read an input file and write to one output directory. It does not need mount operations or kernel-module loading. Run it rootless with a read-only root filesystem, dropped capabilities and one writable output mount. Verify normal conversion succeeds while writes elsewhere and a prohibited syscall are denied.
 
 #### 3. Guided lab
 1. Inspect the default capability set for a rootless container.
@@ -3177,13 +3177,13 @@ Submit manifests, RBAC matrix, `auth can-i` results and negative tests.
 - Identify CNI and cluster assumptions that affect policy enforcement.
 
 #### 1. Pod security
-
-#### Worked example
-Two pods initially communicate on TCP port 8080. Apply a default-deny ingress policy to the destination namespace, then allow traffic only from pods labelled app=frontend. A request from the frontend should succeed while a request from an unrelated pod should fail. Confirm the cluster's CNI enforces NetworkPolicy; an accepted manifest alone does not prove packet filtering is active.
 Kubernetes Pod Security Standards define Baseline and Restricted profiles. A secure workload typically runs as non-root, drops unnecessary capabilities, uses a read-only root filesystem where possible, restricts privilege escalation and sets resource limits. Compatibility depends on the application and runtime.
 
 #### 2. Network policy
 NetworkPolicy defines allowed pod traffic based on selectors, namespaces, ports and directions. Policies are enforced only when the cluster network plugin supports them. A manifest being accepted by the API server does not prove the CNI enforces it.
+
+#### Worked example
+Namespace classroom contains web, api and database pods. A default-deny ingress policy applies to database pods, then a second policy permits TCP 5432 only from pods labelled app=api. Test web-to-database (denied), api-to-database (allowed) and unrelated namespace (denied). This result is valid only if the installed CNI enforces NetworkPolicy.
 
 #### 3. Guided lab
 1. Deploy two test pods in a namespace.
@@ -3229,10 +3229,10 @@ Submit pod manifest, network policies, connectivity tests, CNI record and harden
 - Produce a repeatable workload-hardening review.
 
 #### 1. Security controls need verification
+A configuration file is not evidence that a control works. A negative test deliberately attempts an action that should be denied. Examples include reading a protected file, creating a privileged pod, calling a forbidden API endpoint or opening a disallowed network connection. Tests must run in a disposable cluster and avoid real secrets.
 
 #### Worked example
-A learner token calls an instructor grading endpoint. The expected result is 403, and the audit log should record the denied action without storing the token. An unauthenticated request should return 401. A container attempting to read a denied host path should fail. These are negative tests: they verify prohibited operations are blocked, rather than merely checking that the service starts.
-A configuration file is not evidence that a control works. A negative test deliberately attempts an action that should be denied. Examples include reading a protected file, creating a privileged pod, calling a forbidden API endpoint or opening a disallowed network connection. Tests must run in a disposable cluster and avoid real secrets.
+A pod uses runAsNonRoot, readOnlyRootFilesystem and drops all capabilities. A negative test attempts to write under the root filesystem and must fail, while writing to the explicitly mounted temporary directory succeeds. A second test attempts privileged pod creation with the workload service account and must be denied by RBAC/admission policy.
 
 #### 2. Guided studio
 1. Build a control matrix covering identity, RBAC, capabilities, seccomp, filesystem, resources and network.
@@ -3277,13 +3277,13 @@ Submit control matrix, negative test results, logs, exception register and repro
 - Configure a local test service with a certificate and verify client behaviour.
 
 #### 1. Security properties
-
-#### Worked example
-A client connects to a local HTTPS service whose certificate is issued by a test CA. When the client trusts that CA and the certificate SAN matches api.test.local, validation succeeds. When the client connects using an IP address not listed in the SAN, hostname verification fails even if the certificate chains to the trusted CA. Trust-chain validation and endpoint identity validation are separate requirements.
 Confidentiality prevents unauthorized disclosure; integrity detects unauthorized modification; authentication establishes identity; availability concerns timely access. TLS provides a protocol for authenticated key establishment and protected communication when correctly configured. It does not secure data at rest or fix application authorization defects.
 
 #### 2. TLS handshake concept
 A TLS 1.3 handshake negotiates cryptographic parameters, authenticates the server using certificates (and optionally the client), establishes shared secrets and derives traffic keys. The certificate binds a public key to an identity under a trust model. Clients must validate the chain, validity and hostname; accepting any certificate defeats authentication.
+
+#### Worked example
+A client connects to https://localhost:8443 using a test CA. With the CA trusted and a certificate SAN containing localhost, hostname and chain validation succeed. Connecting to https://127.0.0.1:8443 fails if the certificate lacks that IP SAN. Encryption without correct identity validation is insufficient.
 
 #### 3. Guided lab
 1. Generate a local test CA and server certificate for localhost.
@@ -3429,10 +3429,10 @@ Submit source, round-trip test, tamper tests, format description and nonce/key l
 - Plan for expiry, revocation and trust-store updates.
 
 #### 1. Mutual authentication
+In ordinary HTTPS, the client commonly validates the server certificate. In mTLS, the server also requests and validates a client certificate. This can authenticate a service or workload, but authorization still needs to map certificate identity to permitted actions.
 
 #### Worked example
-A local service requires a client certificate issued by a test CA. Client A presents a valid certificate whose identity is mapped to the read-only role; Client B presents an untrusted certificate and is rejected during the TLS handshake. Rotate Client A's certificate by trusting the new CA during a controlled overlap, deploying the replacement, verifying successful authentication, then retiring the old trust path. Never copy private keys into the repository.
-In ordinary HTTPS, the client commonly validates the server certificate. In mTLS, the server also requests and validates a client certificate. This can authenticate a service or workload, but authorization still needs to map certificate identity to permitted actions.
+A local service trusts CA-A and accepts client certificate C1. Issue C2 from the same test CA, deploy C2 to the client, verify requests still succeed, then remove C1 from the permitted identity set. Test that C1 is rejected after the transition. Production rotation must account for overlap, revocation and distributed rollout.
 
 #### 2. Guided lab
 1. Create a disposable local CA.
@@ -3929,10 +3929,10 @@ Submit overload experiment, queue/concurrency configuration, before/after metric
 - Restore the system to a known state after an experiment.
 
 #### 1. Controlled chaos
+Fault injection tests whether a system behaves as designed when a dependency fails. Start in a local environment, change one fault at a time, limit blast radius and define abort thresholds. A chaos experiment without a hypothesis and rollback plan is simply uncontrolled disruption.
 
 #### Worked example
-A test dependency normally responds in 20 ms. Inject a fixed 300 ms delay for 5% of requests in a disposable environment and record p50/p95 latency, timeout rate and queue depth before and during the experiment. State the hypothesis before running it: for example, bounded timeouts should prevent queue growth from becoming unbounded. Stop the experiment if resource limits or error thresholds are exceeded, then remove the fault and verify recovery.
-Fault injection tests whether a system behaves as designed when a dependency fails. Start in a local environment, change one fault at a time, limit blast radius and define abort thresholds. A chaos experiment without a hypothesis and rollback plan is simply uncontrolled disruption.
+Hypothesis: if the profile service adds 500 ms latency, lesson reads remain below a 300 ms p95 target because the lesson API does not synchronously call profile for every request. Inject the delay locally and run a fixed load. If lesson latency rises, investigate a hidden synchronous dependency or shared resource. Stop if error rate exceeds the predeclared limit.
 
 #### 2. Guided studio
 1. Define a hypothesis about one dependency failure.
@@ -4220,10 +4220,10 @@ Submit combined capacity model, sensitivity plots, bottleneck analysis and recom
 - Defend an architecture without pretending estimates are exact forecasts.
 
 #### 1. Scenario discipline
+A “100-million-user” system is not a single workload number. Define registered users, daily active users, peak concurrent sessions, request distribution, geographic spread, retention and media usage. A scenario model should show ranges and assumptions, not one precise answer.
 
 #### Worked example
-Assume 100 million registered accounts, 2% peak concurrent activity and an average of one API request per active user every 30 seconds. Peak active users are 2 million; the first-order request rate is about 2,000,000/30 = 66,667 requests per second before retries, background jobs or fan-out. This is a scenario input, not a forecast. Vary concurrency, request mix and cache-hit rate, then show how the estimated database read/write rate changes.
-A “100-million-user” system is not a single workload number. Define registered users, daily active users, peak concurrent sessions, request distribution, geographic spread, retention and media usage. A scenario model should show ranges and assumptions, not one precise answer.
+Assume 100 million registered accounts, 10 million daily active learners, 5% peak concurrency among daily active users and 20 requests per active session per hour. Peak concurrent sessions are 500,000. Average request rate during that peak hour is (500,000×20)/3,600 ≈ 2,778 requests/second before burst factors and endpoint mix. This is a scenario, not a forecast; vary the assumptions.
 
 #### 2. Guided workbook
 1. Define user activity assumptions.
@@ -4319,13 +4319,13 @@ Submit cache implementation, invalidation tests, outage behaviour and latency/hi
 - Test behaviour during cache and database outages.
 
 #### 1. Hot keys
-
-#### Worked example
-A popular course summary expires while 100 requests arrive simultaneously. Without coordination, all 100 cache misses may trigger database reads. With per-key single-flight refresh, one request fetches the new value while the other 99 await or receive a bounded stale value. Add TTL jitter across many keys to reduce synchronized expiry. A distributed lock needs lease expiry, ownership tokens and fencing or another stale-writer defence; a lock alone does not guarantee correctness.
 A hot key receives disproportionate traffic. A single cached object may become a bottleneck due to serialization, network or shard concentration. Strategies include local caching, replication, key partitioning and request coalescing. Each introduces consistency and invalidation trade-offs.
 
 #### 2. Stampede mitigation
 When a popular key expires, many clients may fetch the same object concurrently. Request coalescing allows one fetch to serve multiple waiting requests. TTL jitter spreads expirations. Stale-while-revalidate can serve a known-stale value while one worker refreshes it, if the product tolerates staleness.
+
+#### Worked example
+A popular course page expires at noon. Without request coalescing, 2,000 simultaneous misses may each query the database. With single-flight per key, one request refreshes the value and others await it. TTL jitter spreads expiry times across keys. Measure database QPS and p95 before and after.
 
 #### 3. Guided lab
 1. Create a cache key with high request concentration.
@@ -4470,10 +4470,10 @@ Submit replication experiment, lag measurements, consistency contract and failov
 - Present a data architecture decision with measured evidence.
 
 #### 1. Design by workload
+A cache helps repeated reads; an index helps selective queries; partitioning organizes large datasets; replication provides availability/read scaling. They solve different problems and can interact. Adding all of them without a workload model increases complexity.
 
 #### Worked example
-A course catalogue receives 900 reads and 100 writes per second. A cache may reduce repeated reads, while the database remains authoritative for enrolment and payment-like state. It is unsafe to apply the same stale-read policy to both: a slightly stale catalogue description may be acceptable, but an enrolment capacity check may require a transactionally consistent write path. The ADR should record the read/write ratio, freshness target, invalidation mechanism and failure behaviour.
-A cache helps repeated reads; an index helps selective queries; partitioning organizes large datasets; replication provides availability/read scaling. They solve different problems and can interact. Adding all of them without a workload model increases complexity.
+Lesson descriptions change infrequently and tolerate 30 seconds of staleness, while quiz submissions must be durable and immediately visible to the submitting learner. Cache descriptions with invalidation, but write quiz attempts transactionally to the primary database and read the learner's recent attempt from the primary. Different data needs different consistency contracts.
 
 #### 2. Guided studio
 1. Select one bottleneck from previous experiments.
@@ -4616,13 +4616,13 @@ Submit topic configuration, partition/consumer trace, lag observation and partit
 - Implement a transactional outbox pattern.
 
 #### 1. Delivery semantics
-
-#### Worked example
-A learner submits an assignment. The database transaction inserts the submission and an outbox row describing SubmissionCreated. A separate publisher reads unsent outbox rows and publishes the event, marking it sent only after the broker acknowledges it. If the publisher crashes after broker acknowledgement but before updating the row, the event may be published again. The consumer therefore needs an idempotency key or deduplication record. The outbox prevents the database-write/message-publish dual-write gap; it does not create magical exactly-once delivery.
 At-most-once may lose messages but avoids redelivery after a committed position. At-least-once may redeliver messages and requires idempotent processing. “Exactly once” is context-specific and does not automatically cover external side effects such as sending email or writing to another database.
 
 #### 2. Dual-write problem
 If an application commits a database row and separately publishes an event, either operation can succeed while the other fails. The outbox pattern writes the business change and an outbox row in the same database transaction. A separate publisher reads the outbox and sends events, marking them delivered. Consumers remain idempotent because publishing may be retried.
+
+#### Worked example
+The assignment service inserts submission 501 and an outbox event in one PostgreSQL transaction. The publisher sends event E501, then crashes before marking the outbox row sent. On restart it publishes E501 again. The consumer stores E501 in a unique processed-event table in the same transaction as its state update, so the duplicate becomes a no-op. This is at-least-once delivery with idempotent effect.
 
 #### 3. Guided lab
 1. Create an assignment-submission table and outbox table.
@@ -4716,10 +4716,10 @@ Submit stream code, synthetic event log, window calculations, late-event tests a
 - Defend trade-offs against synchronous service calls.
 
 #### 1. Architecture review
+Event-driven systems decouple producers and consumers in time, but they add operational complexity: schema evolution, replay, duplicate handling, lag, poison messages and eventual consistency. Use events when independent consumers or asynchronous work justify the cost.
 
 #### Worked example
-A consumer processes an event, updates a projection and crashes before committing its broker offset. On restart the same event is delivered again. If the projection update is not idempotent, a count may be incremented twice. Use an event ID with a unique constraint or an idempotent upsert, then test replay. Record the retention and schema-compatibility assumptions that make replay possible.
-Event-driven systems decouple producers and consumers in time, but they add operational complexity: schema evolution, replay, duplicate handling, lag, poison messages and eventual consistency. Use events when independent consumers or asynchronous work justify the cost.
+A LessonCompleted event is consumed by notification and analytics services. If analytics is down for 20 minutes, notifications continue while analytics lag grows. The dashboard exposes lag and a replay process rebuilds analytics from retained events. The source database remains authoritative; the analytics view is eventually consistent.
 
 #### 2. Guided studio
 1. Integrate a producer, broker and two consumers.
@@ -4963,10 +4963,10 @@ Submit schema, consumer transaction, duplicate/replay tests and event ordering p
 - Defend event-ledger design decisions and known limits.
 
 #### 1. Operational indicators
+Monitor records in/out, consumer lag, processing latency, error rate, rebalance count, dead-letter volume and broker storage. A low lag does not prove correct processing; business invariants and data reconciliation are also needed.
 
 #### Worked example
-A consumer group has 20,000 records of lag and is processing 2,000 records per second while new traffic is paused. The ideal drain time is 10 seconds, but real drain time depends on partition distribution, processing latency and broker I/O. The runbook should check per-partition lag, error rate, rebalance events and dead-letter volume before scaling consumers; adding consumers beyond the partition count may not increase parallelism.
-Monitor records in/out, consumer lag, processing latency, error rate, rebalance count, dead-letter volume and broker storage. A low lag does not prove correct processing; business invariants and data reconciliation are also needed.
+A consumer-lag alert fires at 50,000 records. The runbook checks whether incoming traffic increased, consumer throughput fell, a hot partition emerged or repeated failures blocked a partition. Capture lag by partition, error counts and deployment version before scaling. Scaling helps only if enough partitions and downstream capacity exist.
 
 #### 2. Guided studio
 1. Create a dashboard for the local pipeline.
@@ -5161,9 +5161,6 @@ Submit synthetic schema, data classification, access policy, privacy assessment 
 - Review architecture decisions for security, privacy and operability.
 
 #### 1. ADR structure
-
-#### Worked example
-An ADR proposes replacing synchronous email delivery with an event-driven notification service. Compare synchronous delivery (simpler consistency and immediate error handling) with asynchronous delivery (better request latency isolation but eventual delivery, retries and duplicate handling). Record decision drivers, alternatives, consequences, rollback and the evidence that would cause the team to revisit the decision. An ADR documents a decision; it does not replace testing.
 An ADR should include title, status, context, decision, alternatives considered, consequences and links to evidence. It records why a choice was made at a particular time. It is not a substitute for implementation documentation or a full design specification.
 
 #### 2. Ten required ADR topics
@@ -5180,6 +5177,9 @@ Write one ADR each for:
 10. consistency model for learner progress and analytics.
 
 For each, include at least two alternatives and one operational consequence.
+
+#### Worked example
+ADR-004 chooses learner ID as the partition key for progress events because ordering per learner matters. Alternatives include course ID, which may create hot partitions, and random keys, which distribute load but lose per-learner ordering. The decision records expected skew, partition count, migration implications and an ordering test.
 
 #### 3. Guided peer review
 Exchange ADRs with a peer. Ask:
@@ -5231,9 +5231,6 @@ You will demonstrate that you can:
 7. defend decisions and identify unverified assumptions.
 
 #### 1. Required design binder
-
-#### Worked example
-A vertical slice accepts a learner's query, authenticates the request, retrieves a bounded set of indexed documents, calls a model adapter, records an audit event and returns a response. Trace one request end to end: identify the authorization check, retrieval boundary, model-provider timeout, data-retention rule and observable failure. A successful local demo proves only that this path worked under the tested conditions; it does not prove 100-million-user capacity or production resilience.
 - context and container diagrams;
 - 10 ADRs;
 - data model and consistency contracts;
@@ -5245,26 +5242,24 @@ A vertical slice accepts a learner's query, authenticates the request, retrieves
 - test strategy and runnable vertical slice;
 - risk register and unresolved questions.
 
-#### 2. Vertical slice
-Implement one end-to-end user journey, such as learner submits an assignment, object stored, database transaction committed, event published, notification consumer processes it and metrics/traces record the path. Include duplicate handling and one simulated dependency failure.
+#### Worked example
+A learner submits an assignment. The API validates enrolment, writes the submission and an outbox row in one database transaction, then returns a submission ID. A publisher emits the event; a notification consumer processes it idempotently. A trace links API, database and broker spans. A simulated broker outage delays notification but does not lose the committed submission. This validates one high-risk path without claiming production-scale capacity.
 
-#### Guided studio
-1. Select one high-risk vertical slice from the architecture.
-2. Draw the request/data-flow path and identify trust boundaries.
-3. Run unit and integration tests for the path.
-4. Inject one dependency timeout and one invalid authorization attempt.
-5. Capture trace, metrics and audit evidence.
-6. Record observed behaviour and compare it with the stated SLO and security assumptions.
+#### Guided practice
+Implement the vertical slice with one API endpoint, test database, outbox publisher and fake notification consumer. Add tests for duplicate event delivery and broker unavailability. Record trace and metrics output.
 
 #### Independent practice
-Choose a second vertical slice and produce an ADR for one major design choice. Include at least two alternatives, expected load, security implications, failure behaviour, rollback plan and one experiment that could falsify your preferred option.
+Add a second failure scenario, such as database failover or object-storage timeout. Define recovery behaviour and the user-visible contract.
 
 #### Knowledge check
-1. Does a local vertical slice prove production scalability? **Answer:** No; it proves only the tested behaviour under the measured local conditions.
-2. Why include a trust-boundary diagram? **Answer:** It shows where identity, data or control crosses between components with different assumptions.
-3. What does an ADR preserve? **Answer:** Context, decision, alternatives and consequences so future reviewers can understand the rationale.
-4. Why inject a failure during the defense? **Answer:** It tests whether the architecture's failure behaviour matches the documented design.
-5. What makes evidence reproducible? **Answer:** Versioned source, exact environment and commands, known inputs and recorded outputs.
+1. Why commit an outbox row with the business record? **Answer:** It prevents a committed business action from losing its event intent.
+2. What does idempotent consumption protect against? **Answer:** Duplicate delivery and replay causing repeated side effects.
+3. Which part is eventually consistent? **Answer:** The asynchronous notification/analytics side effect, not the committed source record.
+4. Why include trace IDs? **Answer:** To correlate work across service boundaries.
+5. Does this vertical slice prove 100-million-user capacity? **Answer:** No; capacity requires separate representative load tests and operational evidence.
+
+#### 2. Vertical slice
+Implement one end-to-end user journey, such as learner submits an assignment, object stored, database transaction committed, event published, notification consumer processes it and metrics/traces record the path. Include duplicate handling and one simulated dependency failure.
 
 #### 3. Assessment rubric
 | Criterion | Weight | Evidence |

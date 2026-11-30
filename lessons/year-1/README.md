@@ -296,10 +296,6 @@ Choose the best answer for each question. Try to answer before revealing the exp
 - Syntax errors prevent parsing; runtime errors occur during execution.
 - A reliable beginner workflow is predict → run → inspect → explain → test again.
 
-### Mastery evidence
-
-Submit the two small programs, a trace of one expression evaluation, an explanation of one syntax or runtime error you corrected, and test output for normal and boundary inputs. A learner should be able to explain why each result is correct, not merely show that the program ran.
-
 ## 11. References and further study
 
 The following resources are selected for this lesson's exact topics. Access and licensing are not interchangeable: free-to-read does not automatically mean open-licensed.
@@ -322,6 +318,9 @@ The following resources are selected for this lesson's exact topics. Access and 
    Access: free official documentation.
 
 **Study method:** Read the relevant Python Tutorial sections, run every example, then complete the independent exercises without copying the solutions. The external courses supplement Nova's instruction; they do not replace the guided lesson and assessment here.
+
+## Mastery evidence
+Submit the temperature converter and rectangle calculator, the exact commands used to run them, predicted and actual outputs for at least three test inputs, and one annotated example of a syntax or runtime error you corrected. Your explanation must distinguish source code, interpreter execution and the values produced. A program that merely runs once is not sufficient evidence; include boundary tests and explain the result.
 
 ## Day 2: Names, assignment and LEGB scope
 
@@ -1152,7 +1151,7 @@ For each requirement, write a Boolean expression before writing Python.
 
 For each one, test all meaningful edge cases. In particular, test values exactly on a threshold: 100, 50, 0 and 40.
 
-## 9. Independent practice — practical lab
+## 9. Independent practical lab
 
 Write a Python function called `classify_temperature(celsius)` that returns:
 
@@ -1277,6 +1276,9 @@ Before moving on, explain:
    Free-to-read mathematics textbook collection; use the logic chapter in a suitable edition for supplementary propositions and truth tables. Confirm the exact edition and license before reproducing material.
 
 **Reference check date:** 29 November 2026. The Python documentation links identify specific reference sections. The OpenStax link is a collection landing page rather than a pinpoint chapter link, so it is supplementary discovery, not the core lesson reference. Free access does not automatically grant redistribution rights.
+
+## Independent practice
+Write a small eligibility checker for a fictional learning portal. It must combine at least three Boolean conditions, explain whether OR is inclusive, and include tests for every input combination. Then rewrite one compound condition using De Morgan's law and verify that both expressions produce identical results for all combinations. Submit the truth table, code, tests and a short explanation of the most likely logic mistake.
 
 ## Day 4: Predicates, quantifiers and logical reasoning
 
@@ -3236,6 +3238,9 @@ Submit the complete truth table, derivation, simplified expression, Python equiv
 **Prerequisites:** Python functions, collections, iteration, exceptions, pytest basics, classes/composition, Boolean algebra, binary representation and truth tables (Days 1–19).  
 **Tools:** Python 3.11+, pytest, a text editor or browser Python environment, paper, and Logisim Evolution or another logic simulator. The software task and digital-logic task are separate deliverables; do not pretend a Python simulation is a physical CPU.
 
+## Learning outcomes
+By the end of this capstone, you will deliver a tested Python data-processing program and a verified combinational logic design. You will demonstrate requirements analysis, decomposition, defensive input validation, automated testing, truth-table derivation and reproducible technical communication.
+
 ### 1. The engineering problem
 
 A small learning centre receives assessment records. Staff need a reproducible summary showing the number of valid records, the mean score, the highest score and the number of learners who meet a pass threshold. A second requirement is to design a simple hardware-style permission circuit that enables an output only when at least one permission input is active and an inhibit input is inactive.
@@ -3247,7 +3252,7 @@ These tasks bring together two different ways of specifying computation:
 
 The common engineering discipline is the same: specify behaviour before implementation, make assumptions explicit, and test edge cases.
 
-### 2. Learning outcomes and acceptance criteria
+### 2. Capstone outcomes and acceptance criteria
 
 By the end, you should be able to:
 
@@ -3384,7 +3389,7 @@ Run `python -m pytest -q`. If pytest is not installed, install it in a virtual e
 4. For a NaN failure, remember that NaN does not behave like an ordinary finite number; use `math.isfinite`.
 5. Re-run the full suite after the smallest correction.
 
-### 7. Independent practice and software challenges
+### 7. Independent practice — software challenges
 
 - **Introductory:** add a `median` field. Sort a copy of the score list, not the caller's list. Explain the even- and odd-length cases.
 - **Intermediate:** accept a generator expression as input and show that your function consumes it only once. Explain why an iterable is not necessarily a reusable collection.
