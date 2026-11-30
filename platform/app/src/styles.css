@@ -89,3 +89,7 @@
 .ast-children{display:flex;gap:12px;align-items:flex-start}
 .ast-child{display:flex;flex-direction:column;align-items:center}
 .ast-number{font-variant-numeric:tabular-nums}
+
+
+.ml-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+@media(max-width:640px){.ml-controls{grid-template-columns:1fr}}
