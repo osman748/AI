@@ -90,6 +90,11 @@ try {
   assert(outsiderEvidence.status === 403, "An un-enrolled learner must not submit evidence.");
   const instructorEvidence = await request("/api/instructor/evidence", { token: instructorToken });
   assert(instructorEvidence.evidence?.some(item => item.id === evidence.evidence.id), "Instructor evidence inbox did not include the learner submission.");
+  const preReviewProgress = await request(`/api/courses/${courseId}/lessons/1/complete`, { method: "POST", token: learnerToken });
+  assert(preReviewProgress.progress?.completed === true, "Lesson study progress did not persist before evidence review.");
+  const certificateBeforeReview = await fetch(base + `/api/courses/${courseId}/certificate`, { method: "POST", headers: { Authorization: `Bearer ${learnerToken}` } });
+  const certificateBeforeReviewBody = await certificateBeforeReview.json();
+  assert(certificateBeforeReview.status === 409 && /Instructor-accepted evidence/.test(certificateBeforeReviewBody.error || ""), "A certificate must be blocked until lesson evidence is accepted by an instructor.");
   await request("/api/instructor/evidence/" + evidence.evidence.id + "/review", { method: "PATCH", token: instructorToken, body: { status: "ACCEPTED", score: 95, feedback: "Strong practical evidence; tests and reasoning are clear." } });
   const reviewedEvidence = await request("/api/me/evidence", { token: learnerToken });
   assert(reviewedEvidence.evidence?.some(item => item.id === evidence.evidence.id && item.status === "ACCEPTED" && item.score === 95), "Learner cannot retrieve instructor review and score.");
