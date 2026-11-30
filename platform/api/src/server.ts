@@ -63,7 +63,12 @@ async function verifyPrivateStorage() {
       body: new Uint8Array(expected),
       signal: AbortSignal.timeout(10000)
     });
-    if (!put.ok) throw new Error("Storage write check returned HTTP " + put.status);
+    if (!put.ok) {
+      const detail = await put.text();
+      const code = detail.match(/<Code>(.*?)<\\/Code>/)?.[1] || "unknown";
+      const message = detail.match(/<Message>(.*?)<\\/Message>/)?.[1] || "no message";
+      throw new Error("Storage write check returned HTTP " + put.status + " (" + code + "): " + message);
+    }
     uploaded = true;
     const head = await fetch(presignStorageObject("HEAD", objectKey, 60), { method: "HEAD", signal: AbortSignal.timeout(10000) });
     if (!head.ok || Number(head.headers.get("content-length") || 0) !== expected.length) throw new Error("Storage HEAD check failed.");
