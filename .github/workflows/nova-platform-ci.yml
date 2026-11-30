@@ -83,7 +83,7 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           const targets = [
-            { name: "Nova API readiness", url: `${process.env.NOVA_API_URL}/api/health/ready`, check: async r => { if (!r.ok) return false; const j = await r.json(); return j.status === "ready" && j.database === "connected" && j.features?.privateStorageConfigured === true; } },
+            { name: "Nova API readiness", url: `${process.env.NOVA_API_URL}/api/health/ready`, check: async r => { if (!r.ok) return false; const j = await r.json(); return j.status === "ready" && j.database === "connected" && j.features?.privateStorageConfigured === true && j.features?.privateStorageVerified === true; } },
             { name: "Nova web frontend", url: process.env.NOVA_WEB_URL, check: async r => { if (!r.ok) return false; const t = await r.text(); return t.includes('<div id="root">') || t.includes('<div id="app">') || t.includes('Nova'); } },
             { name: "Nova published programme catalogue", url: `${process.env.NOVA_API_URL}/api/courses`, check: async r => { if (!r.ok) return false; const j = await r.json(); return Array.isArray(j.courses) && j.courses.length >= 7; } },
             { name: "Nova learner dashboard route", url: `${process.env.NOVA_API_URL}/api/me/dashboard`, check: async r => r.status === 401 }
