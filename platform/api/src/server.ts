@@ -1,5 +1,6 @@
 import "dotenv/config";
-import { createHash, createHmac, randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
+import { DeleteObjectCommand, GetObjectCommand, HeadObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -12,41 +13,8 @@ import { prisma } from "./db.js";
 import { authenticate, allowRoles } from "./middleware.js";
 import type { AuthRequest } from "./types.js";
 
-function awsEncode(value: string) {
-  return encodeURIComponent(value).replace(/[!'()*]/g, character => "%" + character.charCodeAt(0).toString(16).toUpperCase());
-}
-
-function presignStorageObject(method: "PUT" | "GET" | "HEAD" | "DELETE", objectKey: string, expiresSeconds = 900) {
-  const endpoint = process.env.AWS_ENDPOINT_URL_S3?.replace(/\/+$/, "");
-  const accessKeyId = process.env.AWS_ACCESS_KEY_ID;
-  const secretAccessKey = process.env.AWS_SECRET_ACCESS_KEY;
-  const region = process.env.AWS_REGION || "us-east-2";
-  const bucket = process.env.NOVA_STORAGE_BUCKET || "nova-se";
-  if (!endpoint || !accessKeyId || !secretAccessKey) throw new Error("Private file storage is not configured.");
-  const host = new URL(endpoint).host;
-  const canonicalUri = "/" + awsEncode(bucket) + "/" + objectKey.split("/").map(awsEncode).join("/");
-  const now = new Date();
-  const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, "");
-  const dateStamp = amzDate.slice(0, 8);
-  const scope = dateStamp + "/" + region + "/s3/aws4_request";
-  const params: Record<string, string> = {
-    "X-Amz-Algorithm": "AWS4-HMAC-SHA256",
-    "X-Amz-Credential": accessKeyId + "/" + scope,
-    "X-Amz-Date": amzDate,
-    "X-Amz-Expires": String(expiresSeconds),
-    "X-Amz-SignedHeaders": "host"
-  };
-  const canonicalQuery = Object.keys(params).sort().map(key => awsEncode(key) + "=" + awsEncode(params[key])).join("&");
-  const canonicalRequest = [method, canonicalUri, canonicalQuery, "host:" + host, "host", "UNSIGNED-PAYLOAD"].join("\n");
-  const stringToSign = ["AWS4-HMAC-SHA256", amzDate, scope, createHash("sha256").update(canonicalRequest).digest("hex")].join("\n");
-  const hmac = (key: Buffer | string, value: string) => createHmac("sha256", key).update(value).digest();
-  const dateKey = hmac("AWS4" + secretAccessKey, dateStamp);
-  const regionKey = hmac(dateKey, region);
-  const serviceKey = hmac(regionKey, "s3");
-  const signingKey = hmac(serviceKey, "aws4_request");
-  const signature = createHmac("sha256", signingKey).update(stringToSign).digest("hex");
-  return endpoint + canonicalUri + "?" + canonicalQuery + "&X-Amz-Signature=" + signature;
-}
+const storageBucket = process.env.NOVA_STORAGE_BUCKET || "nova-se";
+const s3 = new S3Client({ forcePathStyle: true });
 
 let privateStorageVerified = false;
 
@@ -57,38 +25,26 @@ async function verifyPrivateStorage() {
   const expected = Buffer.from("Nova private object storage verification");
   let uploaded = false;
   try {
-    const put = await fetch(presignStorageObject("PUT", objectKey, 60), {
-      method: "PUT",
-      headers: { "Content-Type": "text/plain" },
-      body: new Uint8Array(expected),
-      signal: AbortSignal.timeout(10000)
-    });
-    if (!put.ok) {
-      const detail = await put.text();
-      const code = detail.match(/<Code>(.*?)<\/Code>/)?.[1] || "unknown";
-      const message = detail.match(/<Message>(.*?)<\/Message>/)?.[1] || "no message";
-      throw new Error("Storage write check returned HTTP " + put.status + " (" + code + "): " + message);
-    }
+    await s3.send(new PutObjectCommand({ Bucket: storageBucket, Key: objectKey, Body: expected, ContentType: "text/plain" }));
     uploaded = true;
-    const head = await fetch(presignStorageObject("HEAD", objectKey, 60), { method: "HEAD", signal: AbortSignal.timeout(10000) });
-    if (!head.ok || Number(head.headers.get("content-length") || 0) !== expected.length) throw new Error("Storage HEAD check failed.");
-    const get = await fetch(presignStorageObject("GET", objectKey, 60), { signal: AbortSignal.timeout(10000) });
-    if (!get.ok) throw new Error("Storage read check returned HTTP " + get.status);
-    const actual = Buffer.from(await get.arrayBuffer());
+    const head = await s3.send(new HeadObjectCommand({ Bucket: storageBucket, Key: objectKey }));
+    if (head.ContentLength !== expected.length) throw new Error("Storage HEAD check returned an unexpected object size.");
+    const get = await s3.send(new GetObjectCommand({ Bucket: storageBucket, Key: objectKey }));
+    const actual = Buffer.from(await get.Body?.transformToByteArray() ?? []);
     if (!actual.equals(expected)) throw new Error("Storage read-back content did not match.");
-    const removed = await fetch(presignStorageObject("DELETE", objectKey, 60), { method: "DELETE", signal: AbortSignal.timeout(10000) });
-    if (!removed.ok) throw new Error("Storage cleanup returned HTTP " + removed.status);
+    await s3.send(new DeleteObjectCommand({ Bucket: storageBucket, Key: objectKey }));
     uploaded = false;
     privateStorageVerified = true;
     console.log("Private object storage verification passed (write, head, read, delete).");
     return true;
   } catch (error) {
     privateStorageVerified = false;
-    console.error("Private object storage verification failed:", error instanceof Error ? error.message : "unknown error");
+    const detail = error instanceof Error ? error.message : "unknown error";
+    console.error("Private object storage verification failed:", detail);
     return false;
   } finally {
     if (uploaded) {
-      try { await fetch(presignStorageObject("DELETE", objectKey, 60), { method: "DELETE", signal: AbortSignal.timeout(5000) }); }
+      try { await s3.send(new DeleteObjectCommand({ Bucket: storageBucket, Key: objectKey })); }
       catch { console.error("Private storage health-check cleanup failed."); }
     }
   }
@@ -677,15 +633,10 @@ app.put("/api/files/:fileId/content", authenticate, express.raw({ type: "applica
     return res.status(400).json({ error: "Uploaded bytes must match the registered file size and remain within 20 MB." });
   }
   try {
-    const uploaded = await fetch(presignStorageObject("PUT", asset.objectKey, 60), {
-      method: "PUT",
-      headers: { "Content-Type": asset.contentType },
-      body: new Uint8Array(req.body)
-    });
-    if (!uploaded.ok) return res.status(502).json({ error: "Private object storage rejected the upload." });
-    const check = await fetch(presignStorageObject("HEAD", asset.objectKey, 60), { method: "HEAD" });
-    const actualSize = Number(check.headers.get("content-length") || 0);
-    if (!check.ok || actualSize !== asset.sizeBytes) return res.status(502).json({ error: "Storage did not confirm the uploaded object size." });
+    await s3.send(new PutObjectCommand({ Bucket: storageBucket, Key: asset.objectKey, Body: new Uint8Array(req.body), ContentType: asset.contentType }));
+    const check = await s3.send(new HeadObjectCommand({ Bucket: storageBucket, Key: asset.objectKey }));
+    const actualSize = check.ContentLength ?? 0;
+    if (actualSize !== asset.sizeBytes) return res.status(502).json({ error: "Storage did not confirm the uploaded object size." });
     await audit(req, "FILE_ASSET_UPLOADED", "FileAsset", asset.id, { sizeBytes: actualSize });
     return res.status(201).json({ uploaded: true, asset: { id: asset.id, fileName: asset.fileName, contentType: asset.contentType, sizeBytes: actualSize } });
   } catch (error) {
@@ -698,9 +649,8 @@ app.get("/api/files/:fileId/content", authenticate, asyncRoute(async (req, res) 
   if (!asset) return res.status(404).json({ error: "File not found." });
   if (asset.ownerId !== req.user!.id && req.user!.role !== "ADMIN") return res.status(403).json({ error: "You cannot download this file." });
   try {
-    const downloaded = await fetch(presignStorageObject("GET", asset.objectKey, 60));
-    if (!downloaded.ok) return res.status(downloaded.status === 404 ? 404 : 502).json({ error: "Private storage could not return this file." });
-    const bytes = Buffer.from(await downloaded.arrayBuffer());
+    const downloaded = await s3.send(new GetObjectCommand({ Bucket: storageBucket, Key: asset.objectKey }));
+    const bytes = Buffer.from(await downloaded.Body?.transformToByteArray() ?? []);
     if (bytes.length !== asset.sizeBytes) return res.status(502).json({ error: "Stored file size does not match its registered metadata." });
     const safeName = asset.fileName.replace(/[^a-zA-Z0-9._-]+/g, "_").slice(0, 120) || "download";
     res.setHeader("Content-Type", asset.contentType);
@@ -717,8 +667,7 @@ app.delete("/api/files/:fileId", authenticate, asyncRoute(async (req, res) => {
   if (!asset) return res.status(404).json({ error: "File not found." });
   if (asset.ownerId !== req.user!.id && req.user!.role !== "ADMIN") return res.status(403).json({ error: "You cannot delete this file." });
   try {
-    const removed = await fetch(presignStorageObject("DELETE", asset.objectKey, 60), { method: "DELETE" });
-    if (!removed.ok) return res.status(502).json({ error: "Private storage rejected the file deletion." });
+    await s3.send(new DeleteObjectCommand({ Bucket: storageBucket, Key: asset.objectKey }));
     await prisma.fileAsset.delete({ where: { id: asset.id } });
     await audit(req, "FILE_ASSET_DELETED", "FileAsset", asset.id);
     return res.status(204).send();
