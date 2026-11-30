@@ -132,6 +132,10 @@ function CourseAuthoring({courses}){
  const [explanation,setExplanation]=useState('');
  const [points,setPoints]=useState(1);
  const [maxPoints,setMaxPoints]=useState(100);
+ const [lessonId,setLessonId]=useState('');
+ const [passingScore,setPassingScore]=useState(80);
+ const [requiresPracticalEvidence,setRequiresPracticalEvidence]=useState(false);
+ const [masteryThreshold,setMasteryThreshold]=useState(80);
  const [published,setPublished]=useState(false);
  const [busy,setBusy]=useState(false);
  const [notice,setNotice]=useState('');
@@ -153,12 +157,12 @@ function CourseAuthoring({courses}){
   if(!courseId||!title.trim()){setNotice('Choose a programme and enter a title.');return;}
   const headers={'Content-Type':'application/json',Authorization:'Bearer '+token};
   let path='',payload={};
-  if(kind==='lesson'){path='/api/instructor/courses/'+courseId+'/lessons';payload={title,summary:description,body,published};}
+  if(kind==='lesson'){path='/api/instructor/courses/'+courseId+'/lessons';payload={title,summary:description,body,published,requiresPracticalEvidence,masteryThreshold};}
   if(kind==='assignment'){path='/api/instructor/courses/'+courseId+'/assignments';payload={title,instructions:description,maxPoints:Number(maxPoints),published};}
   if(kind==='quiz'){
    const choices=options.split(',').map(x=>x.trim()).filter(Boolean);
    path='/api/instructor/courses/'+courseId+'/quizzes';
-   payload={title,description,published,questions:[{prompt:question,options:choices,correctAnswer:correct,explanation,points:Number(points)}]};
+   payload={title,description,published,lessonId:lessonId||undefined,passingScore:Number(passingScore),questions:[{prompt:question,options:choices,correctAnswer:correct,explanation,points:Number(points)}]};
   }
   setBusy(true);setNotice('');
   try{const r=await fetch(api+path,{method:'POST',headers,body:JSON.stringify(payload)});const j=await r.json();if(!r.ok)throw Error(j.error||'Could not create content.');setNotice('Created successfully'+(published?' and published.':'.'));setTitle('');setDescription('');setBody('');setQuestion('');setCorrect('');setExplanation('');}
@@ -178,9 +182,9 @@ function CourseAuthoring({courses}){
   <button className="secondary" onClick={publishCourse} disabled={busy||!courseId}>Publish selected programme</button>
   <label>Content type<select value={kind} onChange={e=>setKind(e.target.value)}><option value="lesson">Lesson</option><option value="quiz">Multiple-choice quiz</option><option value="assignment">Assignment</option></select></label>
   <label>Title<input value={title} onChange={e=>setTitle(e.target.value)} placeholder="Content title"/></label>
-  {kind==='lesson'&&<><label>Lesson summary<textarea value={description} onChange={e=>setDescription(e.target.value)} placeholder="Learning objectives and short summary"/></label><label>Lesson body<textarea value={body} onChange={e=>setBody(e.target.value)} placeholder="Write lesson notes, examples and activities…"/></label></>}
+  {kind==='lesson'&&<><label>Lesson summary<textarea value={description} onChange={e=>setDescription(e.target.value)} placeholder="Learning objectives and short summary"/></label><label>Lesson body<textarea value={body} onChange={e=>setBody(e.target.value)} placeholder="Write lesson notes, examples and activities…"/></label><label className="publish-toggle"><input type="checkbox" checked={requiresPracticalEvidence} onChange={e=>setRequiresPracticalEvidence(e.target.checked)}/> Require practical evidence before mastery</label><label>Mastery threshold (%)<input type="number" min="50" max="100" value={masteryThreshold} onChange={e=>setMasteryThreshold(e.target.value)}/></label></>}
   {kind==='assignment'&&<><label>Instructions<textarea value={description} onChange={e=>setDescription(e.target.value)} placeholder="Explain the task, deliverables and submission requirements"/></label><label>Maximum points<input type="number" min="1" max="10000" value={maxPoints} onChange={e=>setMaxPoints(e.target.value)}/></label></>}
-  {kind==='quiz'&&<><label>Description<textarea value={description} onChange={e=>setDescription(e.target.value)}/></label><label>Question<textarea value={question} onChange={e=>setQuestion(e.target.value)} placeholder="Enter a question"/></label><label>Answer options<input value={options} onChange={e=>setOptions(e.target.value)} placeholder="Separate options with commas"/></label><label>Correct answer<input value={correct} onChange={e=>setCorrect(e.target.value)} placeholder="Must exactly match one option"/></label><label>Explanation<textarea value={explanation} onChange={e=>setExplanation(e.target.value)}/></label><label>Points<input type="number" min="1" max="100" value={points} onChange={e=>setPoints(e.target.value)}/></label></>}
+  {kind==='quiz'&&<><label>Description<textarea value={description} onChange={e=>setDescription(e.target.value)}/></label><label>Attach to lesson<select value={lessonId} onChange={e=>setLessonId(e.target.value)}><option value="">Course-level quiz (not a lesson mastery assessment)</option>{(remoteCourses.find(c=>c.id===courseId)?.lessons||[]).map(l=><option key={l.id} value={l.id}>Lesson {l.position}: {l.title}</option>)}</select></label><label>Passing threshold (%)<input type="number" min="50" max="100" value={passingScore} onChange={e=>setPassingScore(e.target.value)}/></label><label>Question<textarea value={question} onChange={e=>setQuestion(e.target.value)} placeholder="Enter a topic-specific question"/></label><label>Answer options<input value={options} onChange={e=>setOptions(e.target.value)} placeholder="Separate options with commas"/></label><label>Correct answer<input value={correct} onChange={e=>setCorrect(e.target.value)} placeholder="Must exactly match one option"/></label><label>Explanation<textarea value={explanation} onChange={e=>setExplanation(e.target.value)}/></label><label>Points<input type="number" min="1" max="100" value={points} onChange={e=>setPoints(e.target.value)}/></label></>}
   <label className="publish-toggle"><input type="checkbox" checked={published} onChange={e=>setPublished(e.target.checked)}/> Publish immediately</label>
   <button className="primary" onClick={submit} disabled={busy||!courseId||!title.trim()}>{busy?'Saving…':'Create '+kind}</button>
   {notice&&<p className="feedback" role="status">{notice}</p>}
