@@ -607,18 +607,6 @@ app.get("/api/files/:fileId", authenticate, asyncRoute(async (req, res) => {
   return res.json({ asset: { id: asset.id, objectKey: asset.objectKey, fileName: asset.fileName, contentType: asset.contentType, sizeBytes: asset.sizeBytes } });
 }));
 
-app.post("/api/files/:fileId/upload-url", authenticate, asyncRoute(async (req, res) => {
-  const asset = await prisma.fileAsset.findUnique({ where: { id: req.params.fileId } });
-  if (!asset) return res.status(404).json({ error: "File not found." });
-  if (asset.ownerId !== req.user!.id && req.user!.role !== "ADMIN") return res.status(403).json({ error: "You cannot upload to this file." });
-  try {
-    const uploadUrl = presignStorageObject("PUT", asset.objectKey, 900);
-    return res.json({ uploadUrl, method: "PUT", headers: { "Content-Type": asset.contentType }, expiresInSeconds: 900 });
-  } catch (error) {
-    return res.status(503).json({ error: error instanceof Error ? error.message : "Private file storage is unavailable." });
-  }
-}));
-
 app.post("/api/files/:fileId/confirm", authenticate, asyncRoute(async (req, res) => {
   const asset = await prisma.fileAsset.findUnique({ where: { id: req.params.fileId } });
   if (!asset) return res.status(404).json({ error: "File not found." });
@@ -673,17 +661,6 @@ app.get("/api/files/:fileId/content", authenticate, asyncRoute(async (req, res) 
     res.setHeader("Content-Length", String(bytes.length));
     res.setHeader("Content-Disposition", "attachment; filename=\"" + safeName + "\"; filename*=UTF-8''" + encodeURIComponent(asset.fileName));
     return res.status(200).send(bytes);
-  } catch (error) {
-    return res.status(503).json({ error: error instanceof Error ? error.message : "Private file storage is unavailable." });
-  }
-}));
-
-app.get("/api/files/:fileId/download-url", authenticate, asyncRoute(async (req, res) => {
-  const asset = await prisma.fileAsset.findUnique({ where: { id: req.params.fileId } });
-  if (!asset) return res.status(404).json({ error: "File not found." });
-  if (asset.ownerId !== req.user!.id && req.user!.role !== "ADMIN") return res.status(403).json({ error: "You cannot download this file." });
-  try {
-    return res.json({ downloadUrl: presignStorageObject("GET", asset.objectKey, 900), expiresInSeconds: 900 });
   } catch (error) {
     return res.status(503).json({ error: error instanceof Error ? error.message : "Private file storage is unavailable." });
   }
