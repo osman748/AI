@@ -14,7 +14,14 @@ import { authenticate, allowRoles } from "./middleware.js";
 import type { AuthRequest } from "./types.js";
 
 const storageBucket = process.env.NOVA_STORAGE_BUCKET || "nova-se";
-const s3 = new S3Client({ forcePathStyle: true });
+const s3 = new S3Client({
+  endpoint: process.env.AWS_ENDPOINT_URL_S3,
+  region: process.env.AWS_REGION || "us-east-2",
+  forcePathStyle: true,
+  credentials: process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY
+    ? { accessKeyId: process.env.AWS_ACCESS_KEY_ID, secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY }
+    : undefined
+});
 
 let privateStorageVerified = false;
 
@@ -39,8 +46,14 @@ async function verifyPrivateStorage() {
     return true;
   } catch (error) {
     privateStorageVerified = false;
-    const detail = error instanceof Error ? error.message : "unknown error";
-    console.error("Private object storage verification failed:", detail);
+    const detail = error as { name?: string; message?: string; Code?: string; $metadata?: { httpStatusCode?: number; requestId?: string } };
+    console.error("Private object storage verification failed:", {
+      name: detail.name || "unknown",
+      code: detail.Code || detail.name || "unknown",
+      status: detail.$metadata?.httpStatusCode || null,
+      requestId: detail.$metadata?.requestId || null,
+      message: detail.message || "unknown error"
+    });
     return false;
   } finally {
     if (uploaded) {
