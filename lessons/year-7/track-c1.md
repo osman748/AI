@@ -2,74 +2,69 @@
 
 **Specialist studio option.** Choose one track, not all. Labs are educational and require permitted software/hardware; graphics and cloud workloads depend on device capabilities.
 
-## Day 1: Security research lab setup, authorization and ethics
+## Day 1: Safe security research lab, authorisation and evidence handling
 
 **Study time:** 100–130 minutes  
-**Prerequisites:** Linux command line, basic C or Python, networking fundamentals and file permissions.  
-**Tools:** A dedicated local VM or disposable container, snapshots, non-sensitive sample files, static analysis tools and Git. No public-target testing is permitted in this track.
+**Prerequisites:** Linux command line, networking basics, file permissions and professional ethics.  
+**Tools:** Disposable VM, hypervisor, snapshot support, local-only virtual network, checksums and evidence notebook.
 
 ### Learning outcomes
-1. Distinguish authorized security testing from unauthorized access.
-2. Build an isolated lab with snapshots and no sensitive host mounts.
-3. Define scope, rules of engagement and stop conditions before testing.
-4. Record evidence without collecting unnecessary personal information.
-5. Explain responsible vulnerability disclosure and safe handling of research artifacts.
+1. Define written authorisation, scope, rules of engagement and stop conditions.
+2. Build an isolated lab that cannot reach public or institutional systems.
+3. Explain snapshots, non-routable networks and safe sample handling.
+4. Preserve evidence provenance and chain-of-custody metadata.
+5. Distinguish defensive security research from unauthorised access.
 
-### 1. Authorization is a technical prerequisite
-A tool's availability does not grant permission to use it against a system. Security research must have an explicit owner-approved scope, permitted methods, time window, rate limits, data-handling rules and emergency contact. Public IP addresses and internet-facing services are not automatically fair game.
+### 1. Authorisation and scope
+Security testing is permitted only against assets for which the researcher has explicit authority. Scope identifies the target systems, permitted methods, time window, data handling, contact and emergency stop process. A public IP address, downloadable binary or CTF-style appearance does not itself grant permission to test a system.
 
-This track uses intentionally vulnerable local programs, synthetic binaries, capture files and CTF-style exercises. Do not test school, employer, government, commercial or third-party systems without explicit written authorization.
+Define the target as a local intentionally vulnerable VM or purpose-built toy binary. Do not scan or exploit third-party infrastructure, public IP ranges, university networks or cloud services without written approval.
 
-### 2. Isolate the environment
-Use a disposable VM with a snapshot taken before each experiment. Prefer host-only networking or a disconnected network for malware-like samples. Avoid shared folders, clipboard integration, USB passthrough and host credentials. If a tool needs network access for package installation, perform installation before loading any untrusted sample, then disconnect.
+### 2. Isolation model
+A safe lab uses disposable virtual machines, snapshots and a host-only or otherwise non-routable network. Disable shared folders, clipboard and drag-and-drop unless required and understood. Use synthetic data. Keep analysis samples in a dedicated directory with restricted permissions. Do not run unknown binaries on a personal host or production machine.
 
-A container is useful but is not equivalent to a VM security boundary in every threat model. Never run an unknown executable on your everyday workstation.
+A VM snapshot is a recovery mechanism, not a guarantee of containment. Keep the hypervisor and host patched, avoid bridging the lab to production networks and shut down the environment when finished.
 
-### 3. Rules of engagement
-Write a one-page scope document containing:
-- systems and assets explicitly in scope;
-- systems explicitly out of scope;
-- permitted tests and prohibited actions;
-- data that may be accessed and retained;
-- rate limits and test window;
-- stop conditions;
-- reporting channel and disclosure timeline.
+### 3. Evidence provenance
+Record sample filename, SHA-256 hash, source, acquisition date, authorisation/scope ID, tool versions, VM image/version and every analysis action. Store screenshots, logs and notes with timestamps. Never alter the original sample; make a working copy and record its hash.
 
-If scope is unclear, stop and ask the system owner. Do not infer permission from a bug bounty logo or an exposed endpoint.
+### 4. Worked lab setup
+Create one analysis VM and one isolated target VM. Assign private host-only addresses, verify neither can route to the public internet, take clean snapshots and create a synthetic test file. Demonstrate that a snapshot rollback restores the expected state. Record the VM network settings and the exact commands used to verify isolation.
 
-### 4. Guided lab
-1. Create a clean VM snapshot and record OS version.
-2. Create a non-admin test account.
-3. Create a working directory containing only synthetic sample files.
-4. Disable host credential mounts and shared folders.
-5. Configure isolated networking and verify that the test machine cannot reach unrelated networks.
-6. Record the scope and stop conditions in a README.
-7. Restore the snapshot and verify that the environment returns to its known baseline.
+### 5. Guided lab
+1. Write a one-page rules-of-engagement document for a local toy target.
+2. Create a disposable VM and a host-only network.
+3. Disable unnecessary host integration features.
+4. Take a clean snapshot and record its identifier.
+5. Create a synthetic sample and calculate its SHA-256 hash.
+6. Copy the sample to the working directory and verify the hash matches.
+7. Perform a harmless inspection and record tool/version/output.
+8. Revert the snapshot and verify the lab returns to its baseline.
 
-### 5. Independent practice
-Create a research notebook template with date, authorization reference, scope, tool versions, sample hashes, commands, observations, evidence location and cleanup status. Use dummy data. Explain why screenshots and packet captures may contain secrets or personal information and how you will redact them.
+### 6. Independent practice
+Prepare a security research plan for a deliberately vulnerable training application. Define scope, allowed actions, prohibited actions, data handling, evidence retention, contact and stop conditions. Identify at least five ways the lab could accidentally escape its intended boundary and how each is mitigated.
 
-### 6. Knowledge check
-1. Does a publicly reachable server imply permission to test it?  
-   **Answer:** No. Explicit authorization and scope are required.
-2. Why take a VM snapshot?  
-   **Answer:** It provides a known rollback point after experiments.
-3. Is a container always a sufficient isolation boundary for unknown malware?  
-   **Answer:** No. Isolation guarantees depend on the host and threat model; a disposable VM is preferable for this course.
-4. What belongs in rules of engagement?  
-   **Answer:** Scope, permitted methods, timing, limits, stop conditions, data handling and reporting.
-5. When should a researcher stop?  
-   **Answer:** When scope is unclear, unexpected sensitive data is exposed, system stability is threatened or a stop condition is reached.
+### 7. Knowledge check
+1. Does public accessibility imply permission to test?  
+   **Answer:** No. Explicit authorisation and scope are required.
+2. What does a host-only network achieve?  
+   **Answer:** It limits VM communication to the host/host-only network rather than routing onto public or production networks.
+3. Why hash the original sample?  
+   **Answer:** To identify it and detect unintended modification.
+4. Is a VM snapshot a complete security boundary?  
+   **Answer:** No. Host/hypervisor vulnerabilities and unsafe integration settings remain risks.
+5. What is a stop condition?  
+   **Answer:** A defined event that requires testing to pause or terminate, such as unexpected access to out-of-scope data or system instability.
 
-### 7. Mastery evidence
-Submit a lab diagram, isolation checklist, scope document, sample-handling procedure and restoration evidence. Do not include real credentials, personal data or third-party target details.
+### 8. Mastery evidence
+Submit scope/rules-of-engagement document, lab network diagram, VM configuration, snapshot evidence, sample hash, tool inventory and evidence-handling log.
 
-### 8. References
-- NIST SP 800-115, *Technical Guide to Information Security Testing and Assessment*: https://csrc.nist.gov/pubs/sp/800/115/final — free official guidance.
-- NIST SP 800-53, security and privacy controls: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final — free official publication.
+### 9. References
+- NIST SP 800-115, Technical Guide to Information Security Testing: https://csrc.nist.gov/pubs/sp/800/115/final — free government guidance.
+- NIST SP 800-61, Computer Security Incident Handling Guide: https://csrc.nist.gov/pubs/sp/800/61/r2/final — free government guidance.
 - OWASP Web Security Testing Guide: https://owasp.org/www-project-web-security-testing-guide/ — free project guidance.
-- FIRST, vulnerability disclosure resources: https://www.first.org/global/sigs/vulnerability-coordination/ — free coordination guidance.
-- CISA vulnerability disclosure policy guidance: https://www.cisa.gov/vulnerability-disclosure-policy-template — free template; applicability varies.
+- MITRE ATT&CK: https://attack.mitre.org/ — knowledge base for defensive analysis; not authorisation to test.
+- VirtualBox documentation: https://www.virtualbox.org/wiki/Documentation — free official documentation.
 
 ## Day 2: Executable formats, file metadata and static triage
 
@@ -160,66 +155,65 @@ Submit hashes, command transcript, annotated ELF header and segment summary, dep
 ## Day 3: Ghidra navigation, disassembly and control-flow reasoning
 
 **Study time:** 110–140 minutes  
-**Prerequisites:** C functions, pointers, assembly basics, ELF format and the isolated environment.  
-**Tools:** Ghidra, a harmless self-compiled program and a debugger/disassembler. Use only binaries you own or have permission to analyze.
+**Prerequisites:** C functions, calling conventions, executable formats, registers and stack-frame concepts.  
+**Tools:** Ghidra, a purpose-built benign toy binary, debugger and isolated analysis VM.
 
 ### Learning outcomes
-1. Import an ELF file into Ghidra and identify architecture and entry points.
-2. Distinguish disassembly from decompilation.
-3. Navigate functions, cross-references, strings and control-flow graphs.
-4. Relate a small C function to its assembly-level operations.
-5. Record uncertainty when reconstructing source-level intent from machine code.
+1. Navigate a disassembler/decompiler project and record tool version.
+2. Identify function boundaries, cross-references and control-flow blocks.
+3. Explain how calling conventions pass arguments and return values.
+4. Distinguish disassembly from decompilation and source-level truth.
+5. Annotate a toy binary with evidence-backed function hypotheses.
 
-### 1. Disassembly versus decompilation
-Disassembly translates machine instructions into assembly mnemonics. Decompilation attempts to reconstruct higher-level structures and types. It is an approximation: compiler optimizations, inlining, stripped symbols and undefined behaviour can make the original source difficult or impossible to recover exactly.
+### 1. Disassembly and decompilation
+Disassembly maps machine-code bytes to assembly instructions. Decompilation attempts to reconstruct higher-level pseudocode. The result is an approximation: variable names, types, source structure and control flow may be inferred incorrectly, especially after optimisation or obfuscation.
 
-A decompiler's variable names and types are inferred. Treat them as hypotheses, not original source facts.
+Treat decompiler output as a hypothesis generator. Verify important claims against instruction bytes, calling convention, cross-references and controlled execution of the benign target.
 
-### 2. Worked example
-Compile a harmless function:
-```c
-int classify(int value) {
-    if (value < 0) return -1;
-    if (value == 0) return 0;
-    return 1;
-}
-```
+### 2. Functions and control flow
+A function may have a prologue/epilogue, register saves, stack allocation, branches and calls, but optimised code can omit or transform familiar patterns. A control-flow graph represents basic blocks and possible branches. Cross-references show where an address is referenced from code or data; they do not automatically explain the purpose.
 
-Build with debug and optimized variants. Import each into Ghidra, locate `classify`, inspect the control-flow graph and compare the decompiled output. Optimization may combine branches or remove obvious operations. The two binaries may implement the same function with different instruction sequences.
+### 3. Calling conventions
+Calling conventions specify how arguments, return values, stack alignment and caller/callee-saved registers are handled. They vary by architecture, operating system and ABI. Record the target architecture and ABI before interpreting register use. Do not assume x86-64 System V rules apply to Windows x64 or ARM64.
 
-### 3. Guided lab
-1. Import the debug binary and confirm the architecture and compiler metadata.
-2. Run analysis with default safe options.
-3. Locate `main` and `classify`.
-4. Rename inferred variables based on evidence from the source you wrote.
-5. Inspect call references and the control-flow graph.
-6. Repeat with an optimized and stripped binary.
-7. Record what became harder to infer and why.
+### 4. Worked toy program
+Compile a benign program with two functions: one validates an integer range and another formats a message. Inspect the assembly/decompiler view. Trace the call from main to the helper, identify the argument location and return path according to the selected ABI, then compare the decompiler's inferred variables with the original source. Repeat with optimisation enabled and explain the differences.
 
-### 4. Independent practice
-Analyze a second self-compiled program containing a loop, a switch and a call to a helper function. Produce a function map and explain three control-flow decisions in assembly terms. Compare the decompiler's output with the original source and list at least two differences caused by compilation.
+### 5. Guided lab
+1. Import the toy binary into Ghidra and record project/tool version.
+2. Confirm architecture, endianness and executable entry point.
+3. Analyse functions and inspect the symbol tree.
+4. Identify main and the two helper functions.
+5. Build a control-flow graph for the validation function.
+6. Follow cross-references to a constant string.
+7. Compare disassembly and decompiler output.
+8. Compile with optimisation and compare function boundaries/register allocation.
+9. Annotate every conclusion with an address and evidence source.
 
-### 5. Knowledge check
-1. What does a disassembler produce?  
-   **Answer:** Assembly instructions corresponding to machine code.
-2. What does a decompiler attempt?  
-   **Answer:** To reconstruct higher-level program structures from machine code.
-3. Are inferred variable names original source names?  
-   **Answer:** Not necessarily; they are often analyst-generated or inferred.
-4. Why compare debug and optimized builds?  
-   **Answer:** Optimization changes code structure and can obscure source-level constructs.
-5. What is a cross-reference?  
-   **Answer:** A reference showing where a symbol, address or data item is used or accessed.
+### 6. Independent practice
+Analyse a second benign binary built from a small open-source program. Produce a function map, call graph and one annotated control-flow graph. Identify one place where decompiler output is misleading and explain the correct machine-level behaviour. Do not attempt to bypass licensing, DRM or access controls.
 
-### 6. Mastery evidence
-Submit the source and build commands, Ghidra project notes, annotated control-flow graph, selected assembly excerpt and a comparison with decompiled output. State which conclusions are directly observed and which are inferred.
+### 7. Knowledge check
+1. Is decompiler pseudocode identical to original source?  
+   **Answer:** No. It is an approximation inferred from machine code.
+2. What does a cross-reference show?  
+   **Answer:** A location that references an address; the semantic meaning still needs analysis.
+3. Why identify the ABI first?  
+   **Answer:** Argument/return registers and stack rules vary by platform.
+4. What is a basic block?  
+   **Answer:** A straight-line instruction sequence with a single entry and exit.
+5. Why compare optimised and unoptimised builds?  
+   **Answer:** Optimisation changes code shape and reveals which source-level patterns are not preserved literally.
 
-### 7. References
-- Ghidra documentation: https://ghidra-sre.org/ — free tool and documentation; inspect the current licence.
-- Ghidra beginner resources: https://github.com/NationalSecurityAgency/ghidra — official open-source repository.
-- GNU objdump documentation: https://sourceware.org/binutils/docs/binutils/objdump.html — free reference.
-- Intel Software Developer Manuals: https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html — free architecture reference.
-- Arm documentation: https://developer.arm.com/documentation — free documentation access varies by document.
+### 8. Mastery evidence
+Submit the toy source/build configuration, Ghidra project notes, architecture/ABI identification, function/call graph, annotated control-flow graph and evidence-backed explanation of one decompiler discrepancy.
+
+### 9. References
+- Ghidra documentation: https://ghidra-sre.org/ — free official project resources; inspect current licence.
+- Ghidra beginner resources: https://github.com/NationalSecurityAgency/ghidra — source and documentation; inspect licence.
+- System V ABI specifications: https://refspecs.linuxfoundation.org/ — free ABI references.
+- Microsoft x64 calling convention: https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention — free official documentation.
+- Compiler Explorer: https://godbolt.org/ — useful for comparing compiler output; do not upload proprietary code.
 
 ## Day 4: Dynamic analysis in an isolated laboratory
 
@@ -290,80 +284,75 @@ Submit source, debug build, strace transcript, GDB notes and a comparison betwee
 - Linux man-pages: https://man7.org/linux/man-pages/ — free system-call references.
 - NIST SP 800-86, *Guide to Integrating Forensic Techniques into Incident Response*: https://csrc.nist.gov/pubs/sp/800/86/final — free official guidance.
 
-## Day 5: Vulnerability classes, secure coding and root-cause analysis
+## Day 5: Memory-safety vulnerability classes and defensive mitigations
 
 **Study time:** 110–140 minutes  
-**Prerequisites:** C memory safety, pointers, dynamic allocation, input validation and basic threat modelling.  
-**Tools:** Local toy programs, compiler warnings, AddressSanitizer, static analysis and unit tests. All examples must remain local and non-deployable.
+**Prerequisites:** C memory model, pointers, stack/heap, integer types, compiler warnings and sanitizers.  
+**Tools:** Compiler with AddressSanitizer/UndefinedBehaviorSanitizer, static analyser and intentionally vulnerable local training code.
 
 ### Learning outcomes
-1. Distinguish a vulnerability class from a specific exploit.
-2. Explain common memory-safety and input-validation defects.
-3. Identify root causes in small intentionally vulnerable programs.
-4. Correct defects using bounds checks, safer APIs and explicit invariants.
-5. Write regression tests and describe residual risk.
+1. Identify common memory-safety and input-validation defect classes.
+2. Explain out-of-bounds access, use-after-free, integer overflow and unsafe parsing.
+3. Use compiler warnings and sanitizers to detect defects in toy programs.
+4. Apply safer APIs, bounds checks and ownership patterns.
+5. Write a remediation report without weaponising the defect.
 
-### 1. Vulnerability class versus exploit
-A vulnerability is a weakness that can violate a security property. An exploit is a technique that triggers or abuses a vulnerability. This lesson focuses on understanding and fixing root causes in toy code, not developing payloads against real software.
+### 1. Defect classes
+Examples include:
+- out-of-bounds read/write: accessing memory outside an object's valid extent;
+- use-after-free: using an object after its lifetime has ended;
+- double free: releasing the same allocation more than once;
+- integer overflow: arithmetic exceeds the representable range and may invalidate size/bounds calculations;
+- format-string misuse: treating untrusted input as a format specification;
+- unsafe deserialisation: accepting data without validating structure, lengths and resource limits.
 
-Examples:
-- out-of-bounds access;
-- use-after-free;
-- integer overflow leading to undersized allocation;
-- format-string misuse;
-- path traversal caused by unsafe path construction;
-- missing authorization checks.
+These classes can cause crashes, information exposure or control-flow compromise. This lesson focuses on detection and remediation in purpose-built local examples.
 
-### 2. Worked example: unsafe string copy
-```c
-#include <stdio.h>
-#include <string.h>
+### 2. Worked defensive example: bounds validation
+A function receives a byte buffer and a declared length. Before reading an element at index i, verify that i is within the actual allocated buffer length, not merely within a user-supplied length field. Validate conversion and arithmetic before computing offset + size, because the addition itself can overflow.
 
-void greet(const char *name) {
-    char message[16];
-    snprintf(message, sizeof message, "Hi %.10s", name);
-    puts(message);
-}
-```
+Prefer APIs that carry buffer length and use safe abstractions. A check that occurs after an unsafe read is too late.
 
-This corrected example bounds the formatted output. A vulnerable version that copies an unbounded input into a fixed-size array can write beyond the object. The root cause is a mismatch between input length and destination capacity. Do not rely on input being short because it appears short in a manual test.
-
-### 3. Integer and allocation-size reasoning
-Suppose a program allocates `count * sizeof(struct Item)`. If count is attacker-controlled and multiplication overflows size_t, the allocation may be smaller than the number of elements the program later writes. Validate count and check multiplication before allocation. The safe rule is to prove the requested size is representable before multiplying.
+### 3. Sanitizers and warnings
+AddressSanitizer detects many out-of-bounds and use-after-free errors during instrumented execution. UndefinedBehaviorSanitizer detects selected forms of undefined behaviour. Static analysers inspect code without executing every path. Each tool has blind spots; a clean run does not prove the absence of defects.
 
 ### 4. Guided lab
-1. Review a set of small toy functions containing one defect each.
-2. Identify the violated invariant and the source line.
-3. Compile with warnings and AddressSanitizer.
-4. Write a minimal test that demonstrates the defect without a payload or external target.
-5. Fix the root cause.
-6. Add a regression test and re-run the diagnostic build.
-7. Record whether the fix changes the API contract.
+1. Use a small intentionally vulnerable training program with a known memory error.
+2. Compile with strong warnings and sanitizers.
+3. Run only in the disposable local VM with synthetic input.
+4. Capture the sanitizer report and identify the source location.
+5. Explain the violated memory/lifetime/bounds rule.
+6. Patch the code using explicit length checks or safe ownership.
+7. Add regression tests for boundary, empty, maximum and malformed input.
+8. Re-run sanitizers and tests.
+9. Record compiler version and flags.
+
+Do not develop a remote exploit, bypass a real service or test the defect against third-party software.
 
 ### 5. Independent practice
-Create a secure-code review checklist for a C parser that reads a length-prefixed message. Cover bounds, integer overflow, allocation failure, input truncation, ownership, error cleanup and authorization. Review your own toy parser and produce findings with severity rationale and remediation. Do not write exploit payloads for public services.
+Review a small C parser that reads a length-prefixed record. Identify how malformed lengths, integer conversions and allocation failures should be handled. Produce a defensive patch, tests and a threat model. Avoid including exploit payloads or instructions for attacking real systems.
 
 ### 6. Knowledge check
-1. Is every bug a security vulnerability?  
-   **Answer:** No. A bug becomes security-relevant when it can violate a security property or be reached in a harmful context.
-2. What is the root cause of a buffer overflow?  
-   **Answer:** An access writes or reads outside the bounds of the intended object, often due to missing length validation.
-3. Why check multiplication before allocation?  
-   **Answer:** Integer overflow can make the allocated size smaller than intended.
-4. What is a regression test?  
-   **Answer:** A test that ensures a previously fixed defect does not return.
-5. Why is patching the symptom insufficient?  
-   **Answer:** The underlying invariant violation may remain reachable through another path.
+1. What is use-after-free?  
+   **Answer:** Accessing an object after its lifetime/allocation has ended.
+2. Why validate arithmetic before computing buffer offsets?  
+   **Answer:** The offset calculation can overflow and invalidate a later bounds check.
+3. Does a clean sanitizer run prove code is memory-safe?  
+   **Answer:** No. Sanitizers detect classes of errors on executed paths.
+4. Why test boundary lengths?  
+   **Answer:** Off-by-one and overflow defects often appear at zero, maximum and just-over-maximum values.
+5. What is the objective of this lab?  
+   **Answer:** Identify and remediate a defect in a controlled toy program, not weaponise it.
 
 ### 7. Mastery evidence
-Submit defect analysis, safe corrected code, tests, sanitizer output and a concise secure-code review. Clearly distinguish the root cause, impact, preconditions and residual limitations.
+Submit vulnerable and corrected source, compiler flags, sanitizer output, root-cause explanation, regression tests and a remediation-focused report.
 
 ### 8. References
-- SEI CERT C Coding Standard: https://wiki.sei.cmu.edu/confluence/display/c/ — free secure-coding guidance.
-- CWE database: https://cwe.mitre.org/ — free weakness taxonomy and examples.
-- OWASP Secure Coding Practices: https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/ — free guidance.
-- Clang AddressSanitizer: https://clang.llvm.org/docs/AddressSanitizer.html — free tool documentation.
-- NIST Secure Software Development Framework (SSDF): https://csrc.nist.gov/Projects/ssdf — free guidance.
+- SEI CERT C Coding Standard: https://wiki.sei.cmu.edu/confluence/display/c — free secure coding guidance.
+- Clang AddressSanitizer: https://clang.llvm.org/docs/AddressSanitizer.html — free official documentation.
+- Clang UndefinedBehaviorSanitizer: https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html — free official documentation.
+- CWE database: https://cwe.mitre.org/ — free weakness taxonomy.
+- OWASP Input Validation Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html — free defensive guidance.
 
 ## Day 6: Fuzz testing, sanitizers and property-based validation
 
@@ -430,272 +419,261 @@ Submit harness, corpus, flags, bounded run log, minimized test cases, fixes and 
 - Hypothesis documentation: https://hypothesis.readthedocs.io/ — free Python property-based testing documentation.
 - AddressSanitizer: https://clang.llvm.org/docs/AddressSanitizer.html — free tool documentation.
 
-## Day 7: CTF reverse engineering — safe challenge methodology
-
-**Study time:** 110–140 minutes  
-**Prerequisites:** ELF, Ghidra, debugger, C control flow, memory-safety concepts and authorization rules.  
-**Tools:** Offline CTF challenge binaries explicitly provided for training, Ghidra, GDB and a disposable VM.
-
-### Learning outcomes
-1. Establish the scope and provenance of a reverse-engineering challenge.
-2. Form hypotheses from strings, symbols, control flow and input validation.
-3. Trace a program's decision logic using static and dynamic evidence.
-4. Explain a challenge solution without publishing a reusable attack against a real target.
-5. Write a reproducible technical note with hashes, commands and uncertainty.
-
-### 1. Challenge methodology
-A reverse-engineering challenge is a bounded exercise with an explicit goal and supplied artifact. Start by reading the challenge rules and checking the sample hash. Identify file type, architecture and protections before opening the decompiler. Build a hypothesis about the program's input and state transitions, then test it with controlled inputs.
-
-Do not scan external infrastructure, attack challenge organizers or reuse challenge techniques against systems outside the explicit scope.
-
-### 2. Worked reasoning example
-Suppose a toy program accepts a four-character code and prints either "accepted" or "rejected". Static inspection reveals a comparison function and a branch to the accepted message. Rather than guessing from strings, trace the input path:
-1. locate input-reading function;
-2. identify length validation;
-3. follow the comparison call;
-4. inspect the branch condition;
-5. verify the behaviour with the supplied test harness.
-
-The conclusion should be supported by the code path, not merely by a string found in the binary.
-
-### 3. Guided lab
-1. Import an offline beginner CTF binary supplied by the course.
-2. Record hash, architecture and protections.
-3. Locate main, input handling and validation branches.
-4. Annotate a control-flow graph.
-5. Use the debugger with a harmless test input to confirm a hypothesis.
-6. Write a report explaining the program's logic and the evidence for each conclusion.
-7. Restore the VM snapshot.
-
-### 4. Independent practice
-Analyze a second benign challenge with a different control-flow structure. Submit a function map, pseudocode, a trace of the decision path and a reproducibility note. Do not include weaponized payloads or instructions for attacking a public service.
-
-### 5. Knowledge check
-1. Why verify challenge scope before analysis?  
-   **Answer:** The supplied artifact and rules define what is authorized.
-2. Does finding a password-like string prove it is used?  
-   **Answer:** No. It may be unused data or a decoy.
-3. What is a control-flow graph?  
-   **Answer:** A representation of basic blocks and possible control transfers.
-4. Why combine static and dynamic evidence?  
-   **Answer:** Static analysis suggests possible paths; controlled execution tests specific hypotheses.
-5. What makes a reverse-engineering report reproducible?  
-   **Answer:** Sample hash, tool versions, exact inputs, commands and evidence.
-
-### 6. Mastery evidence
-Submit a safe challenge report, control-flow diagram, evidence table and a short defense of the reasoning. Clearly separate observed facts from inferred intent.
-
-### 7. References
-- picoCTF practice platform: https://picoctf.org/ — free educational challenges; follow platform rules.
-- pwn.college: https://pwn.college/ — free educational systems/security curriculum; use only its provided environment.
-- Ghidra documentation: https://ghidra-sre.org/ — free tool documentation.
-- NIST SP 800-115: https://csrc.nist.gov/pubs/sp/800/115/final — free testing guidance.
-
-## Day 8: Exploit mitigations and defense-in-depth
-
-**Study time:** 110–140 minutes  
-**Prerequisites:** C memory safety, executable formats, process memory and vulnerability root-cause analysis.  
-**Tools:** Linux compiler toolchain, readelf, compiler hardening options and self-built toy programs.
-
-### Learning outcomes
-1. Explain the purpose of stack canaries, ASLR, NX/DEP, PIE, RELRO and control-flow protections.
-2. Identify which protections are enabled in a self-built binary.
-3. Explain why mitigations reduce exploitability but do not repair the underlying bug.
-4. Compare hardened and unhardened builds using metadata and benign tests.
-5. Recommend layered defensive controls and secure development practices.
-
-### 1. Mitigations are layers
-Memory-safety defects should be fixed at source. Runtime mitigations add defense in depth:
-- **Stack canaries** can detect some stack corruption before a function returns.
-- **ASLR** randomizes locations of memory regions, increasing uncertainty for attackers.
-- **NX/DEP** marks memory regions non-executable where supported.
-- **PIE** allows the main executable to be relocated, supporting address randomization.
-- **RELRO** hardens relocation-related data.
-- **Control-flow integrity** restricts certain unexpected control transfers.
-
-The exact mechanisms and guarantees depend on OS, compiler, linker, architecture and runtime configuration.
-
-### 2. Worked comparison
-Build a harmless program twice:
-```sh
-cc -O2 -Wall -Wextra -fstack-protector-strong -D_FORTIFY_SOURCE=2 -fPIE -pie sample.c -Wl,-z,relro,-z,now -o hardened
-cc -O0 -g sample.c -o baseline
-```
-Inspect both with:
-```sh
-readelf -h -l -d hardened
-readelf -h -l -d baseline
-```
-Record PIE type, GNU_STACK permissions, dynamic flags and other visible hardening indicators. Toolchain defaults may already enable some protections; record the actual compiler and linker versions.
-
-### 3. Guided lab
-1. Compile the baseline and hardened versions of a safe program.
-2. Inspect ELF metadata and compare enabled protections.
-3. Use a deliberately safe input to verify both binaries behave the same.
-4. Review compiler warnings and static-analysis findings.
-5. Remove the defect at source and show that hardening is not a substitute for correction.
-6. Document which protections are not visible or not applicable to the chosen platform.
-
-### 4. Independent practice
-Prepare a hardening checklist for a small C service. Include compiler flags, dependency updates, least privilege, sandboxing, input validation, fuzz testing, code review and runtime monitoring. For each control, state the threat it mitigates and the risk it does not address.
-
-### 5. Knowledge check
-1. Does ASLR fix an out-of-bounds write?  
-   **Answer:** No. It changes address predictability; the source defect remains.
-2. What does NX/DEP aim to prevent?  
-   **Answer:** Execution of code from memory regions marked non-executable.
-3. What does PIE enable?  
-   **Answer:** Relocation of the main executable, supporting address randomization.
-4. Are compiler hardening flags identical across all toolchains?  
-   **Answer:** No. Availability and defaults vary.
-5. What is defense in depth?  
-   **Answer:** Multiple complementary controls so that failure of one control does not automatically cause total compromise.
-
-### 6. Mastery evidence
-Submit build commands, compiler/linker versions, ELF inspection output, comparison table and a layered hardening plan. Explain at least two residual risks.
-
-### 7. References
-- GCC instrumentation options: https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html — free official documentation.
-- GNU ld options: https://sourceware.org/binutils/docs/ld/Options.html — free reference.
-- Linux kernel documentation, self-protection: https://docs.kernel.org/security/self-protection.html — free technical documentation.
-- NIST Secure Software Development Framework: https://csrc.nist.gov/Projects/ssdf — free guidance.
-- OWASP Secure Coding Practices: https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/ — free guidance.
-
-## Day 9: Malware-analysis reporting, evidence handling and communication
+## Day 7: Authorized CTF reverse engineering and challenge methodology
 
 **Study time:** 100–130 minutes  
-**Prerequisites:** Safe lab setup, static triage, dynamic analysis, threat modelling and evidence documentation.  
-**Tools:** Synthetic or instructor-provided benign analysis artifacts, isolated VM, hashes, report template and optional YARA for a harmless test string.
+**Prerequisites:** Static triage, Ghidra navigation, debugger basics and safe-lab rules.  
+**Tools:** Offline beginner CTF challenge or purpose-built toy binary, Ghidra, debugger and analysis notebook.
 
 ### Learning outcomes
-1. Structure a malware-analysis report for technical and non-technical readers.
-2. Preserve artifact identity and evidence provenance.
-3. Distinguish observed behaviour, indicators, hypotheses and attribution.
-4. Explain why static indicators and sandbox observations have false-positive/false-negative limitations.
-5. Recommend containment and defensive follow-up without distributing harmful samples.
+1. Apply a repeatable static-to-dynamic analysis workflow to an authorised toy challenge.
+2. Identify input parsing, validation branches and state transitions.
+3. Form and test hypotheses using evidence rather than guesswork.
+4. Document challenge scope and avoid transferring techniques to real targets.
+5. Produce a reproducible write-up with hashes, tool versions and reasoning.
 
-### 1. Evidence before attribution
-A report should state what was analyzed, how it was obtained, its cryptographic hash, environment and exact test conditions. An observed file write is a fact; the intent behind that write is an inference. A domain string in a binary is an indicator to investigate, not proof that the program contacted that domain.
+### 1. Challenge methodology
+A reverse-engineering challenge provides a bounded artefact and a defined objective. Start by reading the challenge rules and verifying the file source/hash. Triage metadata, identify architecture, inspect strings/imports and map functions. Form hypotheses about input validation, then test them in the isolated environment. Keep notes on observations, interpretations and confidence.
 
-Attribution to a person or group requires strong, independent evidence. Similar strings, compiler artifacts or shared infrastructure alone are insufficient.
+Do not assume that a CTF challenge authorises attacks against the challenge hosting platform or other participants. The permitted target is the provided local artefact unless the rules explicitly state otherwise.
 
-### 2. Worked report structure
-Use these sections:
-- executive summary and scope;
-- sample identification and hashes;
-- environment and tools;
-- static observations;
-- dynamic observations and exact inputs;
-- indicators and confidence;
-- impact hypothesis;
-- defensive recommendations;
-- limitations and unanswered questions;
-- evidence handling and cleanup.
-
-Mark each claim as **observed**, **inferred** or **unknown**. Include confidence rationale.
+### 2. Worked toy challenge
+Use a purpose-built program that accepts a short numeric input and returns one of several messages. Inspect the comparison logic in the disassembly, map the relevant branches and use the debugger to observe how two harmless test inputs follow different paths. Explain which branch conditions you observed and which behaviours remain untested.
 
 ### 3. Guided lab
-Use a benign instructor-provided sample with known behaviour:
-1. Calculate its hash.
-2. Inspect file type and imports.
-3. Run it only in the isolated lab if the exercise explicitly authorizes execution.
-4. Record file/process changes using approved monitoring tools.
-5. Compare the observations with the instructor's expected behaviour.
-6. Draft a report without asserting malicious intent when the sample is benign.
-7. Clean the VM and verify snapshot restoration.
+1. Record challenge source, scope, hash and allowed methods.
+2. Inspect the file type and architecture.
+3. Build a function/call graph in Ghidra.
+4. Identify the input-reading function and validation function.
+5. Trace two allowed test inputs in the debugger.
+6. Compare static branch structure with dynamic observations.
+7. Write a hypothesis table with evidence and confidence.
+8. Revert the lab snapshot and reproduce the analysis.
 
 ### 4. Independent practice
-Write a two-page report on a simulated incident using synthetic logs and a harmless test program. Include an executive summary for management, a technical appendix for responders, confidence levels, containment recommendations and a list of evidence that would be required before attribution.
+Complete a second beginner offline challenge or write a small challenge binary yourself. Produce a report that another student can reproduce. Include at least one alternative hypothesis and explain why the evidence supports or rejects it. Do not publish secrets, flags or challenge solutions if the platform rules prohibit it.
 
 ### 5. Knowledge check
-1. Is a file hash proof that a file is malicious?  
-   **Answer:** No. It identifies the exact bytes; classification requires additional evidence.
-2. Why distinguish observed and inferred statements?  
-   **Answer:** It prevents hypotheses from being presented as facts.
-3. Does a sandbox run reveal every behaviour?  
-   **Answer:** No. Behaviour may depend on inputs, environment, timing or anti-analysis conditions.
-4. What is a false positive?  
-   **Answer:** A benign artifact or behaviour incorrectly classified as malicious.
-5. Why avoid unsupported attribution?  
-   **Answer:** Attribution has high evidentiary requirements and errors can cause serious harm.
+1. What should be recorded before analysing a challenge binary?  
+   **Answer:** Source/scope, authorisation, hash, architecture and tool/environment details.
+2. Why separate observations from interpretations?  
+   **Answer:** It prevents assumptions from being reported as facts.
+3. Does a challenge authorise testing its hosting service?  
+   **Answer:** Not unless the rules explicitly include that service and method.
+4. Why compare static and dynamic evidence?  
+   **Answer:** Static structure suggests possible paths; dynamic traces show what occurred for tested inputs.
+5. What makes a reverse-engineering report reproducible?  
+   **Answer:** Exact artefact identity, tool versions, steps, inputs, observations and limitations.
 
 ### 6. Mastery evidence
-Submit the report, sample hash, environment record, evidence table, confidence rationale and cleanup confirmation. Do not include live malware, credentials or personal data in the submission.
+Submit the challenge scope, hash, function map, annotated control-flow graph, debugger traces, hypothesis table, reproducible report and limitations.
 
 ### 7. References
-- NIST SP 800-86, digital forensics and incident response: https://csrc.nist.gov/pubs/sp/800/86/final — free official guidance.
-- CISA malware analysis and incident response resources: https://www.cisa.gov/resources-tools — free official resources.
-- YARA documentation: https://yara.readthedocs.io/ — free tool documentation; rule accuracy requires validation.
-- FIRST incident response resources: https://www.first.org/ — free community guidance.
-- MITRE ATT&CK: https://attack.mitre.org/ — free knowledge base; techniques are not proof of attribution.
+- picoCTF practice platform: https://picoctf.org/ — educational challenges; follow platform rules.
+- OverTheWire: https://overthewire.org/wargames/ — educational wargames; follow stated rules.
+- Ghidra documentation: https://ghidra-sre.org/ — free project resources.
+- NIST SP 800-115: https://csrc.nist.gov/pubs/sp/800/115/final — testing guidance.
 
-## Day 10: Security research capstone, disclosure and defense
+## Day 8: Exploit mitigations and defense-in-depth analysis
 
-**Study time:** 2–3 project days plus a 20–30 minute defense  
-**Prerequisites:** Days 1–9 of this track.  
-**Tools:** Isolated lab, Git, static/dynamic analysis tools and a presentation/reporting tool.
-
-### Capstone brief
-Conduct a bounded security analysis of a self-built or explicitly instructor-provided program. Identify one weakness or defensive property, reproduce it safely in the isolated environment, explain the root cause, propose and test a correction, and produce a responsible technical report. Do not attack public systems or create a reusable weaponized exploit.
+**Study time:** 110–140 minutes  
+**Prerequisites:** Memory safety, compiler flags, executable formats, operating-system protection and fuzzing.  
+**Tools:** Compiler, readelf/objdump or platform equivalent, checksec-style metadata tool and benign local sample.
 
 ### Learning outcomes
-You will demonstrate that you can:
-1. define an authorized scope and rules of engagement;
-2. preserve sample identity and reproducible evidence;
-3. use static and dynamic analysis appropriately;
-4. explain a vulnerability or hardening property at root-cause level;
-5. implement and test a defensive correction;
-6. communicate impact, uncertainty and remediation;
-7. describe responsible disclosure and evidence handling.
+1. Explain ASLR, DEP/NX, stack canaries, PIE and control-flow protections.
+2. Inspect mitigation metadata in a local binary.
+3. Explain how mitigations reduce exploitability without removing the underlying defect.
+4. Compare builds with selected protections enabled/disabled in a controlled lab.
+5. Recommend layered secure-development controls.
 
-### 1. Acceptable project choices
-- audit a self-written parser for memory-safety defects;
-- compare hardened and baseline builds;
-- analyze a supplied benign challenge binary;
-- fuzz a local parser and fix a discovered crash;
-- build a static triage and provenance report for synthetic artifacts.
+### 1. Mitigation concepts
+- ASLR randomises relevant memory locations, making addresses less predictable.
+- DEP/NX marks selected memory regions non-executable.
+- Stack canaries help detect certain stack corruption before function return.
+- PIE allows the main executable to be relocated, supporting address randomisation.
+- Control-flow integrity and related mechanisms restrict certain unexpected control transfers.
 
-### 2. Required deliverables
-- authorization and scope statement;
-- sample hash and provenance;
-- threat model and security property;
-- static analysis notes and runtime evidence if applicable;
-- root-cause analysis;
-- corrected implementation and regression tests;
-- hardening comparison;
-- report with observed/inferred/unknown labels;
-- cleanup evidence and limitations;
-- reproducible Git repository and oral defense.
+Availability and strength depend on compiler, OS, architecture, runtime and configuration. A binary's metadata does not prove that every runtime protection is active.
 
-### 3. Assessment rubric
+### 2. Mitigation is not remediation
+A stack canary may detect one class of corruption but does not make an unsafe copy correct. ASLR can increase uncertainty for an attacker but does not prevent memory disclosure. Fix the root cause, then use mitigations as additional layers.
+
+### 3. Worked comparison
+Compile a benign toy C program with and without selected hardening flags in a local VM. Inspect the ELF/PE metadata and generated code. Record which protections are indicated and which runtime settings are controlled by the operating system. Do not attempt to bypass the protections or develop a working exploit.
+
+### 4. Guided lab
+1. Build a baseline benign program.
+2. Build a hardened version using documented compiler/linker options.
+3. Compare PIE, stack-protector and non-executable-stack metadata where applicable.
+4. Inspect platform ASLR/NX configuration using documented OS tools.
+5. Explain what each mitigation can and cannot prevent.
+6. Run the safe unit tests and sanitizers on both builds.
+7. Produce a mitigation matrix linking defect class, prevention/detection and residual risk.
+
+### 5. Independent practice
+Review a small service's build configuration and deployment controls. Recommend hardening changes with evidence from compiler documentation and platform configuration. Include patching, least privilege, sandboxing, input validation, memory-safe language options and secure CI.
+
+### 6. Knowledge check
+1. What does ASLR change?  
+   **Answer:** It randomises relevant memory layout locations.
+2. Does NX fix an out-of-bounds write?  
+   **Answer:** No. It can restrict execution from selected memory regions but does not remove the defect.
+3. What does a stack canary help detect?  
+   **Answer:** Certain stack corruption patterns before a protected function returns.
+4. Does a binary flag prove a mitigation is active at runtime?  
+   **Answer:** Not by itself; runtime OS configuration and loader behaviour also matter.
+5. Why keep root-cause remediation?  
+   **Answer:** Mitigations reduce exploitability but do not make defective code correct.
+
+### 7. Mastery evidence
+Submit baseline/hardened build commands, metadata comparison, platform configuration notes, mitigation matrix and a remediation plan. No exploit payload is required or accepted as evidence.
+
+### 8. References
+- GCC instrumentation options: https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html — free official documentation.
+- Clang Control Flow Integrity: https://clang.llvm.org/docs/ControlFlowIntegrity.html — free official documentation.
+- Linux kernel self-protection: https://docs.kernel.org/security/self-protection.html — free official documentation.
+- Microsoft exploit protection: https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection — free official documentation.
+- OWASP Secure Coding Practices: https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/ — free guidance.
+
+## Day 9: Malware-analysis reporting, indicators and uncertainty
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Static/dynamic analysis, safe-lab isolation, evidence handling and security terminology.  
+**Tools:** Sanitised instructor-provided analysis report, benign simulation logs, hash tools and report template. Do not download or execute live malware for this course exercise.
+
+### Learning outcomes
+1. Distinguish an indicator of compromise from a conclusive attribution.
+2. Build a behaviour timeline from supplied defensive telemetry.
+3. Record confidence, alternative explanations and data gaps.
+4. Produce a non-executable analytical report for incident responders.
+5. Handle indicators and evidence without spreading harmful files or sensitive data.
+
+### 1. Indicators and evidence
+An indicator may be a file hash, domain, IP address, registry key, process behaviour or other observable artefact. Indicators can be shared by benign and malicious activity, become stale or be changed by adversaries. Context, provenance, time window and confidence matter.
+
+Do not treat one string, import or network connection as proof of malware or attribution. Report what was observed and what remains uncertain.
+
+### 2. Timeline analysis
+A behaviour timeline orders events by timestamp and source. Normalise time zones, record clock uncertainty and preserve original timestamps. Correlate process, file, authentication and network events only when identifiers and time context support the relationship.
+
+### 3. Worked report
+An instructor supplies a synthetic event log showing a test process reading a local file, creating a child process and attempting a connection to a reserved documentation address. The report lists event time, source log, process identifier, action and confidence. It explicitly states that the simulation does not prove a real malicious campaign or actor identity.
+
+### 4. Guided lab
+1. Receive a synthetic defensive telemetry bundle.
+2. Verify file hashes and provenance.
+3. Normalise timestamps while preserving originals.
+4. Construct a process/file/network timeline.
+5. Separate direct observations from inferred behaviour.
+6. Assign confidence and identify alternative explanations.
+7. Recommend containment and evidence-preservation steps for a hypothetical incident.
+8. Write an executive summary and technical appendix.
+
+### 5. Independent practice
+Write a report for a second synthetic scenario containing ambiguous evidence. Include what additional logs would increase confidence, what actions should be taken immediately and what should not be concluded. Avoid publishing live indicators that could expose victims or enable abuse.
+
+### 6. Knowledge check
+1. Is a hash alone proof that a file is malicious?  
+   **Answer:** No. It identifies a file but requires context and validated intelligence.
+2. Why record indicator timestamps?  
+   **Answer:** Indicators can change over time and may be relevant only within a defined observation window.
+3. What is the difference between observation and attribution?  
+   **Answer:** Observation records evidence; attribution links activity to an actor and requires much stronger corroboration.
+4. Why preserve original logs?  
+   **Answer:** They support auditability, re-analysis and evidence integrity.
+5. What should a report say when evidence is incomplete?  
+   **Answer:** State uncertainty, alternative explanations and additional data needed.
+
+### 7. Mastery evidence
+Submit evidence hashes, timeline, indicator table, confidence rationale, executive summary, technical appendix and defensive recommendations. No executable malware is required.
+
+### 8. References
+- NIST SP 800-61 incident handling: https://csrc.nist.gov/pubs/sp/800/61/r2/final — free government guidance.
+- MITRE ATT&CK: https://attack.mitre.org/ — defensive behaviour knowledge base.
+- CISA malware analysis and incident response resources: https://www.cisa.gov/resources-tools — free government guidance.
+- FIRST Traffic Light Protocol: https://www.first.org/tlp/ — sharing and handling guidance.
+- STIX 2.1 specification: https://oasis-open.github.io/cti-documentation/ — structured threat information standard.
+
+## Day 10: Security research capstone — scoped assessment and remediation
+
+**Study time:** 2–4 study sessions plus a 15–20 minute technical defense  
+**Prerequisites:** Track C1 Days 1–9 or approved equivalent.  
+**Tools:** Disposable VM, purpose-built vulnerable training application, source repository, test harness and report template. No real third-party target testing is permitted.
+
+### Learning outcomes
+1. Conduct a bounded assessment of an intentionally vulnerable local target.
+2. Combine static analysis, dynamic observation and defensive testing.
+3. Demonstrate root-cause remediation and regression testing.
+4. Produce a reproducible, evidence-based security report.
+5. Defend ethical, safety and scope decisions.
+
+### 1. Capstone brief
+Choose a purpose-built toy program or instructor-approved vulnerable application. Identify one defect class, reproduce it safely, determine root cause, implement a fix and verify the fix with regression tests and sanitizers. The objective is secure remediation, not exploit development or access to real systems.
+
+### 2. Required artefact
+Include:
+- written scope and authorisation;
+- target source/version and hash;
+- lab isolation diagram and snapshot details;
+- static/dynamic analysis notes;
+- vulnerability description and impact in the toy context;
+- root-cause explanation;
+- defensive patch and regression tests;
+- sanitizer/fuzzer evidence where appropriate;
+- residual risk and limitations;
+- reproduction instructions and tool versions.
+
+### 3. Worked example
+A toy parser trusts a length field before validating the available buffer. The researcher identifies the unsafe length arithmetic, creates a minimal local regression input, captures the sanitizer report, fixes the order of validation and adds boundary tests. The report explains the defect and remediation without including a weaponised payload or instructions for attacking a real service.
+
+### 4. Guided capstone workshop
+1. Define the authorised target and prohibited actions.
+2. Snapshot the disposable lab.
+3. Identify one defect using static inspection or a supplied finding.
+4. Reproduce the defect with a safe local test.
+5. Trace the root cause in source/debugger/sanitizer evidence.
+6. Implement the smallest safe fix.
+7. Add regression tests for normal, boundary and malformed inputs.
+8. Run compiler warnings, sanitizers and a bounded fuzz campaign.
+9. Peer-review the patch and report.
+10. Revert or archive the lab according to the evidence-retention plan.
+
+### 5. Independent practice
+Add a second defensive control, such as stricter input schema validation, resource limits, least privilege or safer parsing abstraction. State its threat model and test evidence. Do not attempt persistence, stealth, credential theft, remote exploitation or evasion of security controls.
+
+### 6. Assessment rubric
 | Criterion | Weight | Evidence |
 |---|---:|---|
-| Authorization and lab safety | 15% | Scope, isolation and cleanup |
-| Technical analysis | 20% | Static/dynamic evidence and reasoning |
-| Root-cause correctness | 20% | Defect explanation and proof |
-| Remediation and testing | 20% | Patch, regression tests and hardening |
-| Reporting and reproducibility | 15% | Evidence handling and clean rerun |
-| Oral defense | 10% | Clear explanation and limitations |
+| Scope, ethics and lab safety | 15% | Authorisation, isolation and evidence handling |
+| Technical analysis | 20% | Reproducible observations and root-cause reasoning |
+| Remediation quality | 25% | Safe patch and regression tests |
+| Validation and reproducibility | 20% | Sanitizers/fuzz tests, versions and reproduction |
+| Reporting and oral defense | 20% | Clear impact, uncertainty, limitations and defense |
 
-Any project involving out-of-scope targets, unapproved data collection or unsafe sample execution fails the safety requirement regardless of technical quality.
+A project cannot pass if it tests an unauthorised target, omits a working remediation or cannot reproduce the finding safely.
 
-### 4. Defense questions
-- What exactly was authorized and what was excluded?
-- What is directly observed versus inferred?
-- Which invariant did the defect violate?
-- How does the patch restore that invariant?
-- What do the tests prove and what do they not prove?
-- Which mitigations remain useful after the source fix?
-- How did you preserve sample identity and clean the environment?
-- What would responsible disclosure require if this were a real third-party issue?
+### 7. Knowledge check and oral defense
+1. What makes a security test authorised?  
+   **Answer:** Explicit permission, defined target scope, allowed methods and stop conditions.
+2. Why is a minimal reproducer useful?  
+   **Answer:** It isolates the defect and supports regression testing.
+3. What is the difference between a vulnerability finding and a remediation?  
+   **Answer:** The finding explains the defect and impact; remediation changes the system and verifies the fix.
+4. Why include residual risk?  
+   **Answer:** A fix may address one path while other related defects or assumptions remain.
+5. What evidence proves the fix is effective?  
+   **Answer:** Regression tests, static/dynamic validation and reproducible results within the defined scope.
 
-### 5. Mastery evidence
-Submit the repository, scope, hashes, report, corrected code, tests, tool versions, evidence and defense. The reviewer must be able to reproduce the safe demonstration from a clean lab. Do not include exploit payloads against real systems or claim external authorization that was not obtained.
+### 8. Mastery evidence
+Submit the source repository, authorisation/scope document, lab diagram, analysis report, minimal local reproducer, remediation patch, tests, sanitizer/fuzzer logs, reproducibility notes and oral-defense assessment.
 
-### 6. References
-- NIST SP 800-115: https://csrc.nist.gov/pubs/sp/800/115/final — free official testing guide.
-- NIST SSDF: https://csrc.nist.gov/Projects/ssdf — free secure development framework.
-- CISA Vulnerability Disclosure Policy Template: https://www.cisa.gov/vulnerability-disclosure-policy-template — free template.
-- OWASP Testing Guide: https://owasp.org/www-project-web-security-testing-guide/ — free guidance.
-- MITRE CWE: https://cwe.mitre.org/ — free weakness taxonomy.
+### 9. References
+- NIST SP 800-115: https://csrc.nist.gov/pubs/sp/800/115/final — free testing guidance.
+- NIST Secure Software Development Framework: https://csrc.nist.gov/pubs/sp/800/218/final — free government guidance.
+- OWASP ASVS: https://owasp.org/www-project-application-security-verification-standard/ — free security verification standard.
+- SEI CERT C Coding Standard: https://wiki.sei.cmu.edu/confluence/display/c — free secure coding guidance.
+- CWE: https://cwe.mitre.org/ — free weakness taxonomy.
 
+## Track assessment
+Submit source, test evidence, architecture diagrams, reproducibility notes, cost/safety considerations and an oral defense.
