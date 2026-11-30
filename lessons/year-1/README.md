@@ -3226,25 +3226,268 @@ Submit the complete truth table, derivation, simplified expression, Python equiv
 - Python documentation, `itertools.product`: https://docs.python.org/3/library/itertools.html#itertools.product — free official reference.
 - Neso Academy, Digital Electronics: https://www.youtube.com/@nesoacademy — free videos; supplement with worked problem solving.
 
-## Day 20: Integrated Year 1 capstone and examination
+## Day 20: Integrated Year 1 capstone — a tested data summariser and NAND logic design
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+**Study time:** 3–4 hours, which may be split across several sessions.  
+**Prerequisites:** Python functions, collections, iteration, exceptions, pytest basics, classes/composition, Boolean algebra, binary representation and truth tables (Days 1–19).  
+**Tools:** Python 3.11+, pytest, a text editor or browser Python environment, paper, and Logisim Evolution or another logic simulator. The software task and digital-logic task are separate deliverables; do not pretend a Python simulation is a physical CPU.
 
-### Lesson notes
-Integrate Python data processing, custom iteration, OOP design, discrete reasoning and a simple NAND-based circuit. Review reproducibility and academic integrity.
+### 1. The engineering problem
 
-### Guided practical
-Build a command-line data summarizer with tests and documentation; separately implement a small combinational circuit in the simulator.
+A small learning centre receives assessment records. Staff need a reproducible summary showing the number of valid records, the mean score, the highest score and the number of learners who meet a pass threshold. A second requirement is to design a simple hardware-style permission circuit that enables an output only when at least one permission input is active and an inhibit input is inactive.
 
-### Independent exercise and evidence
-Rubric: correctness 30%, reasoning 20%, tests 20%, design 15%, documentation and oral explanation 15%.
+These tasks bring together two different ways of specifying computation:
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+- **Software:** define data, algorithms, interfaces, error behaviour and tests.
+- **Digital logic:** define inputs and outputs with a truth table, derive a Boolean expression, and verify the circuit for every input combination.
 
+The common engineering discipline is the same: specify behaviour before implementation, make assumptions explicit, and test edge cases.
+
+### 2. Capstone outcomes and acceptance criteria
+
+By the end, you should be able to:
+
+1. Design a small Python program with clear functions and a cohesive data model.
+2. Process a collection using iteration and aggregation without mutating the input accidentally.
+3. reject malformed records with useful errors rather than silently calculating misleading results.
+4. Write deterministic unit tests for normal cases, boundaries and invalid input.
+5. derive a three-input Boolean function from a written requirement and truth table.
+6. simplify and implement the function, then verify all eight possible input combinations.
+7. document assumptions, limitations, test evidence and reproducible run instructions.
+
+**Software acceptance criteria:** valid scores are numeric, finite and between 0 and 100 inclusive; the input collection is not modified; an empty collection is rejected with a clear exception; the mean is calculated from valid records; the pass threshold is configurable; output ordering and rounding are documented.
+
+**Logic acceptance criteria:** let A and B be permission bits and I be an inhibit bit. The output F is 1 exactly when at least one permission bit is 1 and inhibit is 0. The circuit must match the truth table for all eight rows.
+
+### 3. Plan the data model before coding
+
+A record contains a learner identifier and a score. A simple representation is a dictionary:
+
+`{"learner_id": "L-001", "score": 78.5}`
+
+The identifier is a string because it is a label, not a quantity. The score is a number because arithmetic is required. Do not use the learner's name or other personal information in a public demonstration dataset.
+
+Define the behaviour of the summariser:
+
+- input: an iterable of record mappings and a pass mark;
+- validation: every record has a non-empty learner identifier and a finite numeric score in the inclusive interval [0, 100];
+- output: a new summary mapping containing count, mean, minimum, maximum and pass count;
+- failure: raise `ValueError` for an empty dataset or invalid score and `KeyError` for a missing required field.
+
+A deliberate limitation: this small program does not persist records, authenticate users, handle concurrent updates or provide a production-grade privacy model. It is a local educational exercise.
+
+### 4. Worked example A — calculate an aggregate by hand
+
+Consider scores 60, 75 and 90, with a pass mark of 70.
+
+1. Count: there are 3 scores.
+2. Sum: 60 + 75 + 90 = 225.
+3. Mean: 225 / 3 = 75.
+4. Minimum: 60.
+5. Maximum: 90.
+6. Pass count: 75 and 90 meet or exceed 70, so the count is 2.
+
+The result is count = 3, mean = 75, minimum = 60, maximum = 90, pass_count = 2. Notice that the pass mark affects pass_count but does not change the mean.
+
+### 5. Worked example B — implement the algorithm
+
+Create `summariser.py`:
+
+```python
+from math import isfinite
+from collections.abc import Iterable, Mapping
+
+def summarise(records: Iterable[Mapping], pass_mark: float = 50.0) -> dict:
+    if not isinstance(pass_mark, (int, float)) or not isfinite(pass_mark):
+        raise ValueError("pass_mark must be a finite number")
+    if not 0 <= pass_mark <= 100:
+        raise ValueError("pass_mark must be between 0 and 100")
+
+    scores = []
+    for index, record in enumerate(records):
+        if "learner_id" not in record:
+            raise KeyError(f"record {index} is missing learner_id")
+        if not str(record["learner_id"]).strip():
+            raise ValueError(f"record {index} has an empty learner_id")
+        if "score" not in record:
+            raise KeyError(f"record {index} is missing score")
+
+        score = record["score"]
+        if isinstance(score, bool) or not isinstance(score, (int, float)):
+            raise ValueError(f"record {index} score must be numeric")
+        if not isfinite(score) or not 0 <= score <= 100:
+            raise ValueError(f"record {index} score must be finite and in [0, 100]")
+        scores.append(float(score))
+
+    if not scores:
+        raise ValueError("at least one assessment record is required")
+
+    return {
+        "count": len(scores),
+        "mean": sum(scores) / len(scores),
+        "minimum": min(scores),
+        "maximum": max(scores),
+        "pass_count": sum(score >= pass_mark for score in scores),
+    }
+```
+
+Trace the loop for the three-score example. Each iteration validates one record and appends one numeric score. The final aggregate operations each traverse the scores list; this is still linear time overall because the number of passes is a fixed constant. The time complexity is O(n), and the additional space complexity is O(n) because the implementation stores the validated scores. A streaming version could reduce extra space to O(1), but would need to maintain count, sum, minimum, maximum and pass count as it iterates.
+
+The function deliberately rejects booleans even though Python treats `bool` as a subclass of `int`. A value of `True` should not silently become a score of 1.
+
+### 6. Guided practice — test the behaviour
+
+Create `test_summariser.py`:
+
+```python
+import pytest
+from summariser import summarise
+
+def test_summary_for_three_records():
+    records = [
+        {"learner_id": "L-1", "score": 60},
+        {"learner_id": "L-2", "score": 75},
+        {"learner_id": "L-3", "score": 90},
+    ]
+    result = summarise(records, pass_mark=70)
+    assert result == {
+        "count": 3, "mean": 75.0, "minimum": 60.0,
+        "maximum": 90.0, "pass_count": 2,
+    }
+
+def test_input_is_not_modified():
+    records = [{"learner_id": "L-1", "score": 80}]
+    before = [record.copy() for record in records]
+    summarise(records)
+    assert records == before
+
+def test_empty_input_is_rejected():
+    with pytest.raises(ValueError, match="at least one"):
+        summarise([])
+
+@pytest.mark.parametrize("score", [-1, 101, float("nan"), float("inf"), True, "80"])
+def test_invalid_scores_are_rejected(score):
+    with pytest.raises(ValueError):
+        summarise([{"learner_id": "L-1", "score": score}])
+```
+
+Run `python -m pytest -q`. If pytest is not installed, install it in a virtual environment using `python -m pip install pytest`. Do not install packages globally on a shared or managed machine without permission.
+
+**Progressive hints if a test fails:**
+1. Read the first failing assertion; do not change several functions at once.
+2. Check whether the input is being mutated or whether the result uses the wrong key.
+3. For a boundary failure, inspect the inclusive comparisons at 0 and 100.
+4. For a NaN failure, remember that NaN does not behave like an ordinary finite number; use `math.isfinite`.
+5. Re-run the full suite after the smallest correction.
+
+### 7. Independent software challenges
+
+- **Introductory:** add a `median` field. Sort a copy of the score list, not the caller's list. Explain the even- and odd-length cases.
+- **Intermediate:** accept a generator expression as input and show that your function consumes it only once. Explain why an iterable is not necessarily a reusable collection.
+- **Challenge:** implement a streaming summariser that uses O(1) auxiliary space. Add a variance or standard-deviation measure and state whether you calculate population or sample variance. Test a one-record dataset and avoid division by zero.
+- **Design review:** explain when a dataclass would be clearer than dictionaries and when a custom iterator or generator would be useful.
+
+### 8. Digital logic — derive the permission circuit
+
+The requirement is: output is enabled if A or B is active, unless I is active. The Boolean expression is:
+
+`F = (A OR B) AND NOT I`
+
+Construct the complete truth table:
+
+| A | B | I | F |
+|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 0 |
+| 0 | 1 | 0 | 1 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 1 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 0 |
+
+The sum-of-products expression from the rows where F=1 is:
+
+`F = (NOT A AND B AND NOT I) OR (A AND NOT B AND NOT I) OR (A AND B AND NOT I)`
+
+Factor the common term `NOT I`:
+
+`F = NOT I AND ((NOT A AND B) OR (A AND NOT B) OR (A AND B))`
+
+The bracketed expression is equivalent to `A OR B`, so the simplified result is the original expression. Verify the simplification with a truth table rather than relying only on visual intuition.
+
+**Guided simulator lab:**
+1. Place two-input OR, one-input NOT and two-input AND gates.
+2. Connect A and B to OR; connect I to NOT; connect both outputs to AND.
+3. Add three input switches and one output indicator.
+4. Exercise all eight rows in the table and record the output.
+5. Build the unfactored sum-of-products circuit if time permits; compare gate count and logical depth.
+6. Save a screenshot or native circuit file and label the inputs.
+
+### 9. Knowledge check with explanations
+
+1. **Why validate a score before aggregation?**  
+   **Correct answer:** Invalid values can make a mathematically correct aggregation meaningless. For example, a score of 140 or NaN should not be silently accepted. Validation makes the input contract explicit.
+
+2. **Why does the function reject `True` as a score?**  
+   **Correct answer:** Python's `bool` is a subclass of `int`, but a Boolean flag is not a meaningful assessment score. The explicit type guard prevents this surprising coercion.
+
+3. **What is the time complexity of the provided implementation?**  
+   **Correct answer:** O(n). It performs a fixed number of linear passes over n records. A fixed number of O(n) passes remains O(n).
+
+4. **Why is a generator useful for a large input?**  
+   **Correct answer:** It can produce records lazily without storing the entire source collection. The current implementation still stores validated scores, so it is not yet O(1) space; the streaming challenge removes that list.
+
+5. **What does the inhibit input do in the logic circuit?**  
+   **Correct answer:** When I=1, NOT I=0, so the AND gate forces F=0 regardless of A and B.
+
+6. **How many input combinations must be checked for three Boolean inputs?**  
+   **Correct answer:** (2^3=8). Every input bit has two possible values, so exhaustive checking is practical.
+
+7. **Does passing unit tests prove a program is free of defects?**  
+   **Correct answer:** No. Tests provide evidence for specified cases. Unspecified behaviours, incorrect requirements and untested edge cases may still contain defects.
+
+**Retry and remediation:** For any missed item, write the relevant rule in your own words, create a new example not shown above, and answer the question again without looking at the solution. Then add a test or truth-table row that would catch the misconception.
+
+### 10. Final portfolio and assessment rubric
+
+Submit:
+- source code and tests;
+- a README with Python version, setup, run and test commands;
+- sample input and output using synthetic learner IDs;
+- a short complexity analysis;
+- the full truth table, simplified expression and simulator file or labelled circuit image;
+- a reflection describing one bug, how you isolated it and what evidence shows the fix works.
+
+| Criterion | Weight | Evidence |
+|---|---:|---|
+| Correctness and edge-case handling | 30% | Program output and passing tests |
+| Reasoning and algorithm analysis | 20% | Trace, complexity and design explanation |
+| Verification | 20% | Test suite and all eight circuit cases |
+| Design quality | 15% | Clear interfaces, validation and circuit structure |
+| Documentation and reflection | 15% | Reproducible README and engineering reflection |
+
+A suggested pass threshold is 70%, with no critical correctness or integrity failure. A learner who misses the threshold should revise the failed criterion and resubmit the relevant evidence; a single aggregate score must not hide a serious safety, data-integrity or correctness problem.
+
+### 11. Reflection and next steps
+
+Answer in your own words:
+- Which assumption in your program would be most dangerous if it were wrong?
+- What is the difference between evidence that a program ran and evidence that it behaved correctly?
+- Which part of the digital-logic design was easiest to get wrong, and how did exhaustive testing help?
+- What would need to change before this software could safely process real student records?
+
+### 12. References and access notes
+
+- Python documentation, *Data model* and *Built-in types*: https://docs.python.org/3/reference/datamodel.html and https://docs.python.org/3/library/stdtypes.html — free official documentation; documentation is not automatically a blanket licence to republish.
+- Python documentation, *math.isfinite*: https://docs.python.org/3/library/math.html#math.isfinite — free official API reference.
+- pytest documentation, *Getting started* and *Parametrizing fixtures and test functions*: https://docs.pytest.org/en/stable/getting-started.html and https://docs.pytest.org/en/stable/how-to/parametrize.html — free documentation; pytest is open-source (MIT licence).
+- OpenStax, *Calculus Volume 1*, Chapter 3 (for the Year 1 calculus review): https://openstax.org/details/books/calculus-volume-1 — free-to-read; verify the book's stated CC BY licence and attribution requirements before adapting content.
+- All About Circuits, *Digital Circuits*: https://www.allaboutcircuits.com/textbook/digital/ — free-to-read instructional material; check the site's reuse terms before copying.
+- Logisim Evolution source repository and licence: https://github.com/logisim-evolution/logisim-evolution — open-source simulator; check the current release and licence before redistribution.
+- Nand2Tetris, *The Elements of Computing Systems* and course materials: https://www.nand2tetris.org/ — course resources are available online; verify the current access and reuse terms for each item.
+
+**Integrity and privacy:** use synthetic records only. Do not upload real learner data to a public notebook or third-party coding service. Cite external code and explain any AI assistance. This exercise is not a production student-records system or a professional hardware safety certification.
 
 ## Year 1 assessment plan
 - **Weekly formative checks:** short recall questions and code tracing after every five lessons.
