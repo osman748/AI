@@ -1967,6 +1967,29 @@ The architecture is illustrative. A simpler single-language solution may be acce
 8. Measure one performance question using a reproducible workload.
 9. Rebuild from a clean checkout and prepare the defense.
 
+### Worked example: preserve the no-double-loan invariant
+
+Assume two clients try to loan the same book at nearly the same time. A client-side check such as “is this book currently available?” is not sufficient: both clients can read the available state before either writes. The database must enforce the invariant. One approach is a transaction that locks the relevant book row, checks availability, inserts the loan and updates status before commit. A unique/partial constraint can provide an additional guard depending on schema design. The exact isolation and locking strategy should be tested under concurrent transactions, not inferred from a single successful run.
+
+### Guided practice
+1. Write the invariant in one sentence: a book may have at most one active loan.
+2. Translate it into schema constraints and a transaction boundary.
+3. Write two concurrent test workers that attempt to loan the same book.
+4. Verify exactly one succeeds and the other receives a controlled conflict response.
+5. Run the C component with empty input, maximum-size input and allocation-failure simulation.
+6. Use sanitizers or Valgrind to inspect memory behaviour.
+7. Rebuild the project from a clean checkout and compare output with the documented expected result.
+
+### Independent practice
+Choose a different domain such as equipment reservations or course-seat allocation. Define its invariant, design the Java/C/database boundary only where justified, and write a concurrency test that would fail if the invariant were not enforced. Compare a pessimistic locking approach with a constraint-driven approach and explain the workload assumptions behind your choice.
+
+### Knowledge check
+1. Why is an application-level availability check insufficient for concurrent loans? **Answer:** Two transactions can both observe availability before either commits; the invariant must be protected atomically by the database.
+2. What does a unique constraint provide? **Answer:** A database-enforced rule preventing duplicate key combinations, independent of which application code issued the write.
+3. Why check C allocation results? **Answer:** Allocation can fail; dereferencing a null pointer after failure is undefined behaviour.
+4. Why use parameterized SQL? **Answer:** It separates values from SQL syntax and prevents injection through untrusted values.
+5. What is the difference between a successful unit test and a concurrency test? **Answer:** A unit test may exercise one execution path; a concurrency test checks behaviour under overlapping operations and scheduling interleavings.
+
 ### 4. Assessment rubric
 | Criterion | Weight | Evidence |
 |---|---:|---|
