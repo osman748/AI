@@ -81,6 +81,16 @@ try {
   const listedCourse = catalogue.courses?.find(course => course.id === courseId);
   assert(listedCourse?.lessons?.some(item => item.title === "Integration lesson"), "Published programme and its lessons are missing from the public catalogue.");
   await request(`/api/courses/${courseId}/enroll`, { method: "POST", token: learnerToken });
+  const evidence = await request(`/api/lessons/${lesson.lesson.id}/evidence`, { method: "POST", token: learnerToken, body: { kind: "PRACTICAL", content: "Implemented the required exercise, tested the edge cases and documented the observed output." } });
+  const learnerEvidence = await request("/api/me/evidence", { token: learnerToken });
+  assert(learnerEvidence.evidence?.some(item => item.id === evidence.evidence.id && item.status === "SUBMITTED"), "Lesson evidence was not persisted to the learner account.");
+  const outsiderEvidence = await fetch(base + "/api/lessons/" + lesson.lesson.id + "/evidence", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + outsider.token }, body: JSON.stringify({ kind: "REFLECTION", content: "This should be denied because the learner is not enrolled in this course." }) });
+  assert(outsiderEvidence.status === 403, "An un-enrolled learner must not submit evidence.");
+  const instructorEvidence = await request("/api/instructor/evidence", { token: instructorToken });
+  assert(instructorEvidence.evidence?.some(item => item.id === evidence.evidence.id), "Instructor evidence inbox did not include the learner submission.");
+  await request("/api/instructor/evidence/" + evidence.evidence.id + "/review", { method: "PATCH", token: instructorToken, body: { status: "ACCEPTED", score: 95, feedback: "Strong practical evidence; tests and reasoning are clear." } });
+  const reviewedEvidence = await request("/api/me/evidence", { token: learnerToken });
+  assert(reviewedEvidence.evidence?.some(item => item.id === evidence.evidence.id && item.status === "ACCEPTED" && item.score === 95), "Learner cannot retrieve instructor review and score.");
   const publishedQuizzes = await request(`/api/courses/${courseId}/quizzes`, { token: learnerToken });
   assert(publishedQuizzes.quizzes?.length === 1, "Learner cannot see the published quiz.");
   const question = publishedQuizzes.quizzes[0].questions[0];
@@ -119,7 +129,7 @@ try {
   assert(changedRole.user?.role === "INSTRUCTOR", "Administrator role management did not update the account.");
   const audit = await request("/api/admin/audit-events?limit=50", { token: adminLogin.token });
   assert(audit.events?.some(event => event.action === "USER_ROLE_CHANGED"), "Administrator audit log is missing the role change.");
-  console.log("PASS: registration, instructor promotion, programme/lesson/quiz/assignment authoring, publishing, enrolment, quiz scoring/history, assignment submission/grading/feedback, learner dashboard and lesson progress.");
+  console.log("PASS: registration, roles, course/lesson/quiz/assignment authoring, publishing, enrolment, quiz scoring/history, assignment grading, persistent lesson evidence, instructor review, learner dashboard and lesson progress.");
 } catch (error) {
   console.error(error);
   console.error(serverOutput);
