@@ -197,7 +197,7 @@ model Quiz {
   description String         @default("")
   published   Boolean        @default(false)
   maxAttempts Int?
-  lessonId    String?
+  lessonId    String? @unique
   lesson      Lesson? @relation(fields: [lessonId], references: [id], onDelete: Cascade)
   passingScore Int @default(80)
   questions   QuizQuestion[]
