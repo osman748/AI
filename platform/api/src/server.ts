@@ -37,7 +37,7 @@ function presignStorageObject(method: "PUT" | "GET" | "HEAD" | "DELETE", objectK
     "X-Amz-SignedHeaders": "host"
   };
   const canonicalQuery = Object.keys(params).sort().map(key => awsEncode(key) + "=" + awsEncode(params[key])).join("&");
-  const canonicalRequest = [method, canonicalUri, canonicalQuery, "host:" + host + "\n", "host", "UNSIGNED-PAYLOAD"].join("\n");
+  const canonicalRequest = [method, canonicalUri, canonicalQuery, "host:" + host, "host", "UNSIGNED-PAYLOAD"].join("\n");
   const stringToSign = ["AWS4-HMAC-SHA256", amzDate, scope, createHash("sha256").update(canonicalRequest).digest("hex")].join("\n");
   const hmac = (key: Buffer | string, value: string) => createHmac("sha256", key).update(value).digest();
   const dateKey = hmac("AWS4" + secretAccessKey, dateStamp);
