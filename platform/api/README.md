@@ -24,7 +24,7 @@ For a one-command container deployment, set `POSTGRES_PASSWORD`, `JWT_SECRET` an
 - `GET /api/instructor/quizzes/:quizId/attempts`
 - `POST /api/assignments/:assignmentId/submissions`, `GET /api/me/submissions`
 - `POST /api/lessons/:lessonId/evidence`, `GET /api/me/evidence`, `GET /api/instructor/evidence`, `PATCH /api/instructor/evidence/:evidenceId/review`
-- `POST /api/files` (register private file metadata), `POST /api/files/:fileId/upload-url`, `POST /api/files/:fileId/confirm`, `GET /api/files/:fileId/download-url`, `DELETE /api/files/:fileId`
+- `POST /api/files` (register private file metadata), `GET /api/files` (list owned files), `GET /api/files/:fileId` (owned metadata), `POST /api/files/:fileId/confirm`, `PUT /api/files/:fileId/content` (authenticated upload), `GET /api/files/:fileId/content` (authenticated download), `DELETE /api/files/:fileId`
 - `GET /api/instructor/submissions`, `POST /api/instructor/submissions/:submissionId/grade`
 - `GET /api/research/search?q=...` (Crossref and Semantic Scholar server-side proxy; optional Semantic Scholar key remains server-side)
 - `GET /api/research-notes`, `POST /api/research-notes`, `DELETE /api/research-notes/:noteId`
@@ -45,16 +45,16 @@ Replace the email with the exact account address. Verify the account owner befor
 - Helmet, CORS allow-list, JSON body size cap, authentication rate limiting and Zod input validation are enabled.
 - Audit events record enrolment, lesson completion, lesson-evidence submission/review, assignment submission/grading and research-note changes.
 - Lesson evidence is stored against the learner and lesson in PostgreSQL. Instructor acceptance is recorded separately from study completion; no lesson is automatically certified as mastered merely because it was opened or marked studied.
-- Private uploads and downloads pass through authenticated API endpoints to the private Neon Object Storage bucket. The API retains the scoped storage credential and uses short-lived AWS Signature Version 4 URLs internally; browser clients never receive storage credentials or signed URLs. Uploads are size-checked and verified against the stored object before success is reported.
+- Private uploads and downloads pass through authenticated API endpoints to the private Neon Object Storage bucket using the AWS SDK for JavaScript. Browser clients never receive storage credentials or signed URLs. Uploads are size-checked and verified against the stored object before success is reported; the owner or an administrator is required to download or delete a file.
 - On each API start, a small private-storage smoke test writes, reads, verifies and deletes a temporary object. `/api/health/ready` exposes only boolean configuration/verification flags, never credentials.
-- Required API environment: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION`, and `NOVA_STORAGE_BUCKET`. The storage credential must be scoped only to `storage:read` and `storage:write`; rotate it before expiry.
+- Required API environment: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION`, and `NOVA_STORAGE_BUCKET`. Use a project/branch-scoped Neon credential with the `storage:write` scope (which grants the read/write operations required by the API); rotate it before expiry.
 - Set a strong unique JWT secret, enforce HTTPS at the hosting edge, use managed database backups, restrict database network access, rotate credentials and configure log retention before production use.
 - Optional `SEMANTIC_SCHOLAR_API_KEY` is configured only in the backend environment. Never put this key in the frontend bundle.
 - Set `TRUST_PROXY=1` only when the API is actually behind a trusted reverse proxy/load balancer.
 
 ## Acceptance checks
 
-See [manual deployment smoke-test checklist](tests/manual-smoke.md) for registration, role isolation, enrolment, lesson progress, evidence review, evidence-gated certificates, private object-storage upload/download/delete, quizzes, assignment grading and research persistence checks. Automated integration tests cover the API authorization and persistence paths; live private-storage transfer still requires a deployment-level upload/download check.
+See [manual deployment smoke-test checklist](tests/manual-smoke.md) for registration, role isolation, enrolment, lesson progress, evidence review, evidence-gated certificates, private object-storage upload/download/delete, quizzes, assignment grading and research persistence checks. Automated integration tests cover API authorization and persistence. The live private-storage startup test has passed its write/head/read/delete round-trip; a separate authenticated learner-interface upload/download acceptance test remains.
 
 ## Current scope limitations
 This is an initial backend foundation, not a finished production LMS. The quiz engine currently supports single-answer multiple-choice assessments only; timed exams, question banks, randomized variants and rubric-based assignment grading remain outstanding. Lesson evidence now supports instructor feedback and acceptance, but discipline-specific automated mastery rules, richer rubrics and a complete accessibility review remain outstanding. Email verification and password reset still require a verified production sender; refresh-token rotation and MFA remain outstanding. The current browser-based labs cover Python, Boolean gates and polynomial calculus; further discipline-specific workspaces, accessibility review and broader discipline curricula remain to be built. The seed creates course shells and short starter lesson descriptions only; it does not replace the full published curriculum workbooks.

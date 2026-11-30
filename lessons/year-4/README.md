@@ -1616,7 +1616,7 @@ Do not claim to implement a full production language. Document the subset and un
 5. Add reproducible build commands and a clean setup environment.
 6. Record baseline measurements or formal proof obligations.
 7. Conduct a peer review and resolve at least one identified defect.
-8. Freeze a tagged candidate and rehearse the defense using evidence, not slides alone.
+8. Freeze a tagged candidate and rehearse the defense using the evidence, not slides alone.
 
 ### 4. Testing and evidence
 Include unit tests for lexer, parser, semantic analysis and execution; integration tests for complete programs; negative tests for malformed input; and regression tests for previously fixed bugs. For parallel projects, include correctness checks against a serial reference and a reproducible benchmark. For formal projects, include definitions, proofs and counterexamples.

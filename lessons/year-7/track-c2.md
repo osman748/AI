@@ -616,28 +616,22 @@ A room-monitoring device can:
 
 Keep all actuators simulated. If a physical board is used, restrict the experiment to documented low-voltage peripherals.
 
-### Worked example: detect a missed sampling deadline
 
-Assume a sensor task is scheduled every 100 ms and a processing task normally consumes 12 ms per sample. If the processing task is blocked for 140 ms by an unbounded operation, at least one sampling deadline may be missed. A correct design should define whether samples are queued, dropped or coalesced, and how the missed deadline is recorded. The right policy depends on whether the application needs every sample or only the latest state. A queue that grows without bound is not a valid solution to sustained overload.
+### Worked example
+A simulated room monitor samples temperature every 100 ms. A sensor timeout causes the application to mark the reading stale, publish a fault status and keep the display in a defined safe state. The test harness injects the timeout and verifies that no actuator command is issued. The evidence includes the test trace, task timing and the explicit statement that this was simulation, not safety certification.
 
 ### Guided practice
-1. Write the timing budget for sensor read, validation, queue transfer and publication.
-2. Implement a bounded queue and choose an explicit full-queue policy.
-3. Simulate sensor disconnect and out-of-range data.
-4. Add a watchdog or health signal appropriate to the simulator/board.
-5. Inject processing delay and record deadline misses.
-6. Verify recovery after the sensor returns.
-7. Compare measured timing with the stated budget and explain measurement uncertainty.
+Implement one complete sensor-to-status path in the simulator. Add tests for valid sample, out-of-range sample, timeout and queue overflow. Record task periods, queue capacity, build target and observed timing. Review the result against the requirements before adding optional hardware.
 
 ### Independent practice
-Change the project to a battery-powered device that samples every second and transmits a summary every minute. Estimate active and sleep time, define a power-aware sampling policy, and test how missed network connectivity affects the data buffer. State which behaviours are simulated and which were measured on hardware.
+Add one fault-recovery behaviour, such as sensor reconnection or stale-message recovery. Define the expected state transition, implement it and add tests. Update the architecture and verification matrix.
 
 ### Knowledge check
-1. What is a deadline miss? **Answer:** A required task or response does not complete by its specified time.
-2. Why bound a queue? **Answer:** To prevent unbounded memory growth when production exceeds consumption.
-3. Should every sensor application drop old samples? **Answer:** No; the correct policy depends on the semantics and freshness requirements.
-4. What does a watchdog detect? **Answer:** A failure to make expected progress within a configured interval; it does not prove the whole system is correct.
-5. Why distinguish simulated from measured timing? **Answer:** A simulator may not model real hardware scheduling, interrupt latency, cache behaviour or peripheral timing.
+1. Why use simulation first? **Answer:** It allows safe repeatable testing without exposing physical equipment to unverified firmware.
+2. Does a simulator prove electrical correctness? **Answer:** No; physical and electrical verification are separate.
+3. Why define a safe state? **Answer:** It makes failure behaviour explicit and testable.
+4. What is a timing requirement? **Answer:** A measurable deadline or period that the system must meet under stated assumptions.
+5. Can this project certify a medical or safety-critical device? **Answer:** No; it is an educational prototype only.
 
 ### 3. Assessment rubric
 | Criterion | Weight | Evidence |

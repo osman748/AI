@@ -1910,6 +1910,23 @@ You will demonstrate that you can:
 - **Reproducibility:** environment versions, exact commands, seed data, expected output and commit hash.
 - **Defense:** concise explanation, demonstration and response to questions.
 
+
+### Worked example
+A complete submission for this capstone should be narrow enough to reproduce. For example, implement one end-to-end request that validates input, performs one domain operation, persists it transactionally, and returns a documented result. Demonstrate one invalid input, one injected dependency failure and one recovery path. Record exact commands, tool versions and outputs; do not substitute screenshots of an unrun design for execution evidence.
+
+### Guided practice
+Build the smallest vertical slice first. Write acceptance tests before implementation, then implement the domain operation, persistence boundary and error path. Run the tests after each layer and inspect the stored state after both success and rollback. Ask a peer to follow the README from a clean checkout and note every missing instruction.
+
+### Independent practice
+Add one additional requirement that is not in the starter example, such as a new query, a concurrency invariant or a recovery path. Update the tests, architecture diagram and documentation. Explain why the extension does not weaken the original requirements.
+
+### Knowledge check
+1. Why begin with a vertical slice? **Answer:** It validates the most important integration path before adding optional complexity.
+2. What makes a test reproducible? **Answer:** Fixed inputs, documented environment, exact commands and verifiable expected results.
+3. Why test failure paths? **Answer:** Correctness includes safe behaviour when dependencies or inputs fail.
+4. Does a successful unit test prove the whole system works? **Answer:** No; integration and end-to-end behaviour need separate evidence.
+5. Why state unimplemented work? **Answer:** It prevents a design proposal from being mistaken for a working feature.
+
 ### 2. Suggested project milestones
 1. Define requirements and acceptance tests before coding.
 2. Build the document model and tokenizer.
@@ -1921,31 +1938,6 @@ You will demonstrate that you can:
 8. Add failure tests and a distributed consistency design note.
 9. Reproduce the full project from a clean checkout.
 10. Prepare the technical defense and limitations statement.
-
-### Worked example: evaluate a tiny retrieval corpus
-
-Use three documents: D1 = “kernel scheduling process”, D2 = “TCP socket network”, D3 = “kernel memory mapping”. For query “kernel memory”, a simple inverted index maps kernel to D1 and D3, memory to D3. D3 is the only document containing both terms. A Boolean AND query therefore returns D3; an OR query returns D1 and D3. This illustrates candidate retrieval, not ranking quality. A production evaluation needs a judged query set, a defined relevance scale and metrics such as precision@k or nDCG@k.
-
-### Guided practice
-1. Create a fixed corpus of at least 20 short synthetic documents.
-2. Normalize tokens consistently and build an inverted index.
-3. Implement a deterministic query path and explain how duplicate ingestion is prevented.
-4. Write unit tests for empty queries, unknown terms, punctuation and repeated documents.
-5. Generate a judged set of at least five queries with relevance labels.
-6. Calculate precision@5 and recall for the returned results.
-7. Capture one local TCP request/response and annotate the handshake, payload and close.
-8. Simulate a slow client and cancellation; verify bounded resource use.
-
-### Independent practice
-Extend the retrieval system with a second ranking method such as TF-IDF or BM25. Compare both methods on the same fixed judgments. Include one query where the baseline performs poorly, explain why, and propose a testable improvement. Add a failure matrix for a lost node, stale replica and network partition; distinguish what your local simulator demonstrates from what a real distributed deployment would guarantee.
-
-### Knowledge check
-1. What does an inverted index map? **Answer:** A term to the documents or positions in which it occurs.
-2. Why is a judged query set required? **Answer:** Retrieval quality cannot be measured objectively without relevance judgments.
-3. What does precision@k measure? **Answer:** The fraction of the top k returned results that are relevant.
-4. Does a TCP packet capture reveal application intent automatically? **Answer:** No; it shows network events and payload metadata subject to encryption and capture location.
-5. Why bound concurrent ingestion? **Answer:** To prevent slow inputs or unbounded queues from exhausting memory, file descriptors or CPU.
-6. Does a Raft simulation prove a production cluster is fault tolerant? **Answer:** No; it proves only the behaviours and assumptions represented by the simulator and tests.
 
 ### 3. Assessment rubric
 | Criterion | Weight | Evidence |
