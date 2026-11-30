@@ -395,38 +395,265 @@ Submit texture-loader source, generated image, resource diagram, layout transiti
 - Khronos Vulkan Samples: https://github.com/KhronosGroup/Vulkan-Samples — open-source examples; inspect licence.
 - KTX specification and tools: https://www.khronos.org/ktx/ — free texture-format documentation and tooling.
 
-## Day 7: WebGPU model
+## Day 7: WebGPU programming model and browser GPU access
 
-**Concepts:** Adapter/device, bind groups, WGSL, render/compute pipelines and browser security.
+**Study time:** 110–140 minutes  
+**Prerequisites:** Graphics pipeline, shaders, buffers, command submission and JavaScript/TypeScript basics.  
+**Tools:** A modern WebGPU-capable browser, WebGPU Fundamentals tutorials and a local development server.
 
-**Practical / evidence:** Build a browser-based WebGPU triangle if supported.
+### Learning outcomes
+1. Explain the WebGPU adapter, device, queue, buffer, texture and pipeline model.
+2. Request GPU capabilities and handle unsupported environments.
+3. Create a compute or render pipeline using WGSL.
+4. Manage buffer usage flags, mapping and command submission.
+5. Compare WebGPU's validation and resource model with Vulkan at a conceptual level.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 1. WebGPU architecture
+WebGPU provides a modern API for graphics and compute in web applications. The application requests an adapter, then a device. The device creates buffers, textures, shader modules and pipelines. Commands are recorded through encoders and submitted to a queue. The browser and implementation validate operations and mediate access to the GPU.
 
-## Day 8: Real-time performance
+The API is asynchronous in important places and capability support varies by browser, operating system and device. A robust application must handle the absence of WebGPU gracefully.
 
-**Concepts:** Frame pacing, GPU profiling, batching, overdraw and memory bandwidth.
+### 2. Worked capability check
+```javascript
+if (!navigator.gpu) {
+  throw new Error("WebGPU is not available in this browser");
+}
+const adapter = await navigator.gpu.requestAdapter();
+if (!adapter) {
+  throw new Error("No compatible GPU adapter was found");
+}
+const device = await adapter.requestDevice();
+```
 
-**Practical / evidence:** Profile a simple scene and identify bottleneck.
+This checks API and adapter availability, but a real application must also handle device loss, limits, required features and errors from later resource creation.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 3. Guided lab
+1. Run a minimal WebGPU sample from a local secure context.
+2. Request an adapter and device.
+3. Inspect supported limits and features.
+4. Create a small WGSL shader module.
+5. Build a render pipeline and draw a triangle.
+6. Add a fallback message for unsupported devices.
+7. Simulate device loss where the browser supports it and explain recovery.
 
-## Day 9: Unreal Engine rendering concepts
+### 4. Compute pipeline extension
+Create a compute shader that adds two arrays of numbers. Define input/output buffers with the correct usage flags, bind them through a bind group, dispatch workgroups and read back the output. Explain workgroup size and bounds checks; a shader must not access beyond the logical array length when the dispatch size is rounded up.
 
-**Concepts:** Materials, meshes, lighting, render graph and asset pipeline.
+### 5. Independent practice
+Build a browser page that renders a triangle and runs a small compute operation. Record browser version, GPU adapter information where available, shader code, output verification and fallback behaviour. Do not expose detailed device identifiers unnecessarily in public telemetry.
 
-**Practical / evidence:** Create a small scene if engine/hardware access permits.
+### 6. Knowledge check
+1. What does requestAdapter return conceptually?  
+   **Answer:** A compatible GPU adapter or null if none is available.
+2. Why handle device loss?  
+   **Answer:** GPU devices can be reset or become unavailable; applications need a recovery strategy.
+3. What is WGSL?  
+   **Answer:** The shader language used by WebGPU.
+4. Why bounds-check compute shaders?  
+   **Answer:** Workgroup dispatch may cover more invocations than the logical data length.
+5. Is WebGPU available in every browser/device combination?  
+   **Answer:** No. Support depends on browser, OS, hardware and security context.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 7. Mastery evidence
+Submit source, WGSL shaders, rendered/compute output, capability report, error handling and browser/device version. Include a fallback demonstration.
 
-## Day 10: Graphics capstone
+### 8. References
+- W3C WebGPU specification: https://www.w3.org/TR/webgpu/ — free standard.
+- WebGPU Fundamentals: https://webgpufundamentals.org/ — free tutorials.
+- MDN WebGPU API: https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API — free documentation.
+- WGSL specification: https://www.w3.org/TR/WGSL/ — free standard.
+- Chrome WebGPU documentation: https://developer.chrome.com/docs/web-platform/webgpu — free browser documentation.
 
-**Concepts:** Integrate scene, shaders, resource management and performance analysis.
+## Day 8: Real-time graphics performance, profiling and frame budgets
 
-**Practical / evidence:** Demo renderer and submit GPU trace, architecture notes and limitations.
+**Study time:** 110–140 minutes  
+**Prerequisites:** Graphics pipeline, Vulkan/WebGPU command flow, buffers, shaders and basic performance measurement.  
+**Tools:** RenderDoc or browser GPU profiling tools, frame-time capture, a simple renderer and a repeatable test scene.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### Learning outcomes
+1. Distinguish CPU-bound and GPU-bound rendering.
+2. Calculate frame budgets for common refresh rates.
+3. Measure frame time and identify bottlenecks using a profiler.
+4. Explain overdraw, draw-call overhead, bandwidth, shader cost and synchronization stalls.
+5. Apply one optimization at a time and verify that visual correctness is preserved.
 
+### 1. Frame budgets
+At 60 frames per second, the frame interval is approximately 16.67 ms. At 120 FPS, it is approximately 8.33 ms. This is the total budget for CPU work, GPU work, synchronization and presentation under the relevant pipeline. A renderer may overlap CPU and GPU work, but stalls and queue dependencies can reduce throughput.
 
-## Track assessment
-Submit source, test evidence, architecture diagrams, reproducibility notes, cost/safety considerations and an oral defense.
+Average FPS can hide spikes. Frame-time percentiles and worst observed frames often reveal stutter more clearly.
+
+### 2. Bottleneck categories
+- **CPU-bound:** command generation, scene traversal, draw-call submission or synchronization overhead.
+- **GPU-bound:** vertex/fragment workload, compute, fill rate or bandwidth.
+- **Memory-bound:** resource traffic or cache behaviour.
+- **Synchronization-bound:** CPU/GPU waits or unnecessary queue dependencies.
+
+Do not optimize based on intuition alone. Capture a baseline first.
+
+### 3. Worked calculation
+A scene renders 60 FPS on average, but one frame takes 40 ms. That frame exceeds a 16.67 ms 60-Hz budget by about 23.33 ms. The average alone can hide the hitch. Report median, 95th percentile and 99th percentile frame time alongside average throughput.
+
+### 4. Guided profiling lab
+1. Create a fixed camera path and deterministic scene.
+2. Capture at least 1,000 frames after a warm-up period.
+3. Record frame-time distribution and GPU/CPU timings if available.
+4. Use a frame debugger to identify expensive passes or excessive draw calls.
+5. Change one factor: reduce resolution, simplify shader, reduce overdraw or batch geometry.
+6. Repeat the same capture and compare.
+7. Verify image quality and ensure no hidden test conditions changed.
+
+### 5. Independent practice
+Prepare a performance report comparing baseline and one optimized renderer. Include hardware, driver, API, resolution, scene complexity, capture duration, warm-up, frame-time percentiles and visual differences. Explain why the result may not generalize to another GPU.
+
+### 6. Knowledge check
+1. What is the 60-FPS frame budget?  
+   **Answer:** Approximately 16.67 milliseconds per frame.
+2. Does high average FPS guarantee smooth animation?  
+   **Answer:** No. Frame-time spikes can cause visible stutter.
+3. What does a GPU-bound workload indicate?  
+   **Answer:** GPU execution is the limiting factor under the measured workload.
+4. Why change one optimization at a time?  
+   **Answer:** It isolates cause and effect.
+5. Why record hardware and driver?  
+   **Answer:** Performance depends on implementation and configuration.
+
+### 7. Mastery evidence
+Submit raw frame-time data, profiling capture, baseline/optimized comparison, environment record and a written bottleneck argument. Do not claim an optimization without a repeatable measurement.
+
+### 8. References
+- RenderDoc documentation: https://renderdoc.org/docs/ — free tool documentation.
+- Vulkan profiling and tools: https://docs.vulkan.org/guide/latest/ — free guide.
+- WebGPU Fundamentals, performance: https://webgpufundamentals.org/ — free tutorials.
+- GPUOpen performance resources: https://gpuopen.com/learn/ — free AMD technical material.
+- NVIDIA Nsight Graphics documentation: https://developer.nvidia.com/nsight-graphics — tool availability and terms vary.
+
+## Day 9: Unreal Engine rendering concepts and engine-level architecture
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Graphics pipeline, shaders, materials, GPU profiling and basic C++ or visual scripting.  
+**Tools:** Unreal Engine 5 installation if hardware permits; otherwise use official documentation and a small sample project. Check current licensing and hardware requirements.
+
+### Learning outcomes
+1. Explain the relationship between meshes, materials, shaders, lights, cameras and render passes.
+2. Describe high-level concepts such as deferred rendering, forward rendering, virtualized geometry and temporal upscaling.
+3. Use profiling tools to identify an expensive scene component.
+4. Distinguish engine abstractions from the underlying GPU pipeline.
+5. Evaluate trade-offs in quality, performance and platform compatibility.
+
+### 1. Engine abstraction
+A game engine coordinates asset loading, scene representation, animation, physics, lighting, rendering and platform services. The renderer translates scene state into GPU resources and commands. An engine may hide much of the API boilerplate, but developers still need to understand materials, draw calls, shader permutations, texture memory and frame budgets.
+
+### 2. Rendering approaches
+Deferred rendering stores intermediate surface attributes in buffers and performs lighting later. Forward rendering computes lighting during geometry rendering and can be attractive for some workloads, especially when transparency or multisampling is important. Neither is universally superior.
+
+Virtualized geometry systems reduce manual level-of-detail work by managing geometry detail dynamically. Temporal upscaling reconstructs higher-resolution output using information across frames; it can introduce artifacts such as ghosting or disocclusion errors.
+
+### 3. Guided lab
+1. Open a small official Unreal sample project.
+2. Identify static mesh, material, light and camera actors.
+3. Inspect material graph and texture dependencies.
+4. Use the built-in profiling/statistics tools to record draw calls, frame time and memory.
+5. Change one material or lighting setting and capture the difference.
+6. Profile at two resolutions and explain the change in GPU load.
+7. Record engine version, renderer path and hardware.
+
+### 4. Independent practice
+Prepare a scene optimization report. Identify three expensive assets or effects, propose a change for each and test one change. Report visual quality, frame time and memory before/after. Do not claim a universal performance benefit from one scene.
+
+### 5. Knowledge check
+1. What does a material describe?  
+   **Answer:** Surface appearance and shading parameters used by the renderer.
+2. What is deferred rendering?  
+   **Answer:** A rendering approach that stores geometry/surface data before a later lighting stage.
+3. Does virtualized geometry eliminate all performance costs?  
+   **Answer:** No. It changes geometry management but does not remove shading, memory, bandwidth or scene costs.
+4. What can temporal upscaling artifacts look like?  
+   **Answer:** Ghosting, disocclusion errors or temporal instability.
+5. Why profile before optimizing?  
+   **Answer:** To identify the actual bottleneck and measure the effect of a change.
+
+### 6. Mastery evidence
+Submit scene screenshots, engine version, profiling captures, asset/material analysis and an optimization report with measured results and limitations.
+
+### 7. References
+- Unreal Engine documentation: https://dev.epicgames.com/documentation/en-us/unreal-engine — free documentation; engine terms and licensing apply.
+- Unreal Engine rendering: https://dev.epicgames.com/documentation/en-us/unreal-engine/rendering-and-shading-in-unreal-engine — free documentation.
+- Unreal Insights: https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine — free profiling documentation.
+- Epic Games learning resources: https://dev.epicgames.com/community/learning — free materials; account may be required.
+- GPUOpen: https://gpuopen.com/learn/ — free graphics/performance resources.
+
+## Day 10: Interactive graphics capstone and technical defense
+
+**Study time:** 2–3 project days plus a 20–30 minute defense  
+**Prerequisites:** Days 1–9 of this track.  
+**Tools:** Vulkan or WebGPU, a supported GPU/browser, profiling tools, Git and a presentation/reporting tool.
+
+### Capstone brief
+Build a small interactive graphics application that demonstrates a rendering pipeline, explicit resource management, shader logic, synchronization and measured performance. A simple scene with a textured object and camera controls is sufficient if the implementation is correct and reproducible. Do not prioritize visual complexity over technical correctness.
+
+### Learning outcomes
+You will demonstrate that you can:
+1. define a rendering goal and performance budget;
+2. select Vulkan or WebGPU and justify the API;
+3. implement resource creation and lifetime management;
+4. write and validate shaders;
+5. manage command submission and synchronization;
+6. load textures and configure sampling;
+7. profile the application and optimize a measured bottleneck;
+8. document limitations and defend design choices.
+
+### 1. Required deliverables
+- problem statement and acceptance criteria;
+- architecture diagram and render-pipeline description;
+- API/SDK/browser/driver versions;
+- source code and shader sources;
+- resource and synchronization diagrams;
+- texture/asset provenance and licence;
+- validation-layer or browser diagnostics;
+- frame-time data and profiling capture;
+- baseline and optimized comparison;
+- clean setup/build instructions;
+- report and oral defense.
+
+### 2. Suggested project
+Render a textured object with:
+- vertex/index buffers;
+- model/view/projection transforms;
+- vertex and fragment shaders;
+- one sampled texture;
+- camera movement;
+- depth testing;
+- a measured frame-time baseline;
+- one verified optimization.
+
+If using WebGPU, include adapter/device fallback and device-loss handling. If using Vulkan, include validation layers and explicit synchronization.
+
+### 3. Assessment rubric
+| Criterion | Weight | Evidence |
+|---|---:|---|
+| Pipeline and API reasoning | 15% | Architecture and API choice |
+| Resource management | 20% | Buffers, images and lifetimes |
+| Shader and rendering correctness | 20% | Source, output and validation |
+| Synchronization | 15% | Command flow and correctness |
+| Profiling and optimization | 15% | Reproducible performance data |
+| Reproducibility and defense | 15% | Clean build, report and oral defense |
+
+### 4. Defense questions
+- What is the render pipeline and where are vertices transformed?
+- Which resources are host-visible and which are device-local?
+- How do you know a buffer/image is no longer in use before destroying it?
+- What synchronization dependency protects the texture upload?
+- Which profiling result identified the bottleneck?
+- What trade-off did the optimization introduce?
+- Which hardware/API limitations remain?
+
+### 5. Mastery evidence
+Submit repository, setup/build commands, screenshots or short capture, shaders, validation logs, resource diagram, frame-time data, profiling capture and defense. State any feature not implemented. Do not fabricate benchmark results.
+
+### 6. References
+- Vulkan specification and guide: https://docs.vulkan.org/ — free official documentation.
+- WebGPU and WGSL specifications: https://www.w3.org/TR/webgpu/ and https://www.w3.org/TR/WGSL/ — free standards.
+- RenderDoc: https://renderdoc.org/docs/ — free tool documentation.
+- Unreal Engine documentation: https://dev.epicgames.com/documentation/en-us/unreal-engine — free docs; licensing applies.
+- Git documentation: https://git-scm.com/doc — free official documentation.
+
