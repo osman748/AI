@@ -132,6 +132,12 @@ try {
   const outsiderFileAccess = await fetch(base + "/api/files/" + fileRecord.asset.id, { headers: { Authorization: "Bearer " + outsider.token } });
   assert(outsiderFileAccess.status === 403, "A different learner must not access another learner's private file.");
   assert(fileDetails.asset?.objectKey?.startsWith("uploads/" + learnerId + "/"), "Private file object key is not scoped to its owner.");
+  const uploadIntent = await fetch(base + "/api/files/" + fileRecord.asset.id + "/upload-url", { method: "POST", headers: { Authorization: "Bearer " + learnerToken } });
+  assert(uploadIntent.status === 503, "Upload URL generation should fail closed when storage credentials are absent in CI.");
+  const outsiderUploadIntent = await fetch(base + "/api/files/" + fileRecord.asset.id + "/upload-url", { method: "POST", headers: { Authorization: "Bearer " + outsider.token } });
+  assert(outsiderUploadIntent.status === 403, "A different learner must not obtain a private upload URL.");
+  const outsiderDownloadIntent = await fetch(base + "/api/files/" + fileRecord.asset.id + "/download-url", { headers: { Authorization: "Bearer " + outsider.token } });
+  assert(outsiderDownloadIntent.status === 403, "A different learner must not obtain a private download URL.");
   const deniedFile = await fetch(base + "/api/files/" + fileRecord.asset.id, { headers: { Authorization: "Bearer " + adminLogin.token } });
   assert(deniedFile.status === 200, "Administrator file access should be allowed.");
   const history = await request("/api/me/quiz-attempts", { token: learnerToken });
