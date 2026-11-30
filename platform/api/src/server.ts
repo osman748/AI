@@ -306,7 +306,7 @@ app.patch("/api/instructor/evidence/:evidenceId/review", authenticate, allowRole
 
 app.get("/api/me/dashboard", authenticate, asyncRoute(async (req, res) => {
   const userId = req.user!.id;
-  const [enrollments, progress, submissions, quizAttempts] = await Promise.all([
+  const [enrollments, progress, submissions, quizAttempts, evidence] = await Promise.all([
     prisma.enrollment.findMany({
       where: { userId, status: { not: "WITHDRAWN" } },
       include: {
@@ -322,8 +322,10 @@ app.get("/api/me/dashboard", authenticate, asyncRoute(async (req, res) => {
     prisma.lessonProgress.findMany({ where: { userId, completed: true }, include: { lesson: { select: { id: true, title: true, courseId: true, course: { select: { title: true, year: true } } } } }, orderBy: { updatedAt: "desc" } }),
     prisma.submission.findMany({ where: { learnerId: userId }, include: { assignment: { select: { title: true, maxPoints: true, course: { select: { title: true, year: true } } } } }, orderBy: { submittedAt: "desc" }, take: 20 }),
     prisma.quizAttempt.findMany({ where: { userId }, include: { quiz: { select: { title: true, course: { select: { title: true, year: true } } } } }, orderBy: { submittedAt: "desc" }, take: 20 })
+    ,prisma.lessonEvidence.findMany({ where: { userId }, include: { lesson: { select: { id: true, title: true, course: { select: { id: true, title: true, year: true } } } }, reviewer: { select: { name: true } } }, orderBy: { submittedAt: "desc" }, take: 50 })
   ]);
   const completedLessonIds = new Set(progress.map(p => p.lessonId));
+  const acceptedEvidenceLessonIds = new Set(evidence.filter(item => item.status === "ACCEPTED").map(item => item.lessonId));
   const courseProgress = enrollments.map(e => ({
     courseId: e.course.id,
     title: e.course.title,
@@ -331,9 +333,10 @@ app.get("/api/me/dashboard", authenticate, asyncRoute(async (req, res) => {
     slug: e.course.slug,
     totalLessons: e.course.lessons.length,
     completedLessons: e.course.lessons.filter(l => completedLessonIds.has(l.id)).length,
+    acceptedEvidenceLessons: e.course.lessons.filter(l => acceptedEvidenceLessonIds.has(l.id)).length,
     assessments: e.course._count.assignments + e.course._count.quizzes
   }));
-  return res.json({ courseProgress, progress, submissions, quizAttempts });
+  return res.json({ courseProgress, progress, submissions, quizAttempts, evidence });
 }));
 
 app.post("/api/courses/:courseId/lessons/:position/complete", authenticate, asyncRoute(async (req, res) => {
