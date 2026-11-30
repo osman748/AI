@@ -39,6 +39,28 @@ test("learner can use interactive digital-logic and calculus workspaces", async 
   await expect(page.locator(".math-results")).toContainText("f′(2) = 8");
 });
 
+
+test("learner can step through sorting algorithms and compare results", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "course-y2",
+    slug: "year-2-programming-data-structures",
+    year: 2,
+    title: "Programming and Data Structures",
+    description: "Algorithms and data structures.",
+    lessons: [{ id: "lesson-sort", title: "Sorting algorithms and complexity", summary: "Compare sorting procedures.", body: "## Sorting\n\nTrace each comparison and shift." }]
+  }] } }));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Sorting algorithms and complexity" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sorting algorithm visualizer" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Array state: 7, 3, 5, 1, 8" })).toBeVisible();
+  await page.getByRole("button", { name: "Next step" }).click();
+  await expect(page.getByRole("img", { name: "Array state: 3, 7, 5, 1, 8" })).toBeVisible();
+  await page.getByLabel("Algorithm").selectOption("INSERTION");
+  await page.getByRole("button", { name: "Show result" }).click();
+  await expect(page.getByRole("img", { name: "Array state: 1, 3, 5, 7, 8" })).toBeVisible();
+  await expect(page.locator(".algorithm-metrics")).toContainText("Sorted");
+});
+
 test("assessment centre clearly requires an account", async ({ page }) => {
   await page.goto("/");
   await page.locator(".sidebar nav").getByRole("button", { name: /Assessments/ }).click();
