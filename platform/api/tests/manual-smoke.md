@@ -73,26 +73,22 @@ After granting a trusted test account the instructor role through the documented
 
 ## 7. Private object-storage upload and download
 
-With a disposable PDF named `sample.pdf`, test the full signed-upload lifecycle. The API signs short-lived S3-compatible URLs; browser clients never receive the storage credential.
+With a disposable PDF named `sample.pdf`, test the authenticated API proxy. The API holds the scoped S3 credential; browsers never receive storage credentials or signed URLs.
 
 ```sh
 SIZE=$(wc -c < sample.pdf | tr -d ' ')
 ASSET=$(curl -fsS -X POST "$API/api/files" -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{"fileName":"sample.pdf","contentType":"application/pdf","sizeBytes":'"$SIZE"'}')
 FILE_ID=$(printf '%s' "$ASSET" | jq -r '.asset.id')
-UPLOAD=$(curl -fsS -X POST "$API/api/files/$FILE_ID/upload-url" -H "Authorization: Bearer $TOKEN")
-UPLOAD_URL=$(printf '%s' "$UPLOAD" | jq -r '.uploadUrl')
-curl -fsS -X PUT "$UPLOAD_URL" -H 'Content-Type: application/pdf' --data-binary @sample.pdf
-curl -fsS -X POST "$API/api/files/$FILE_ID/confirm" -H "Authorization: Bearer $TOKEN"
-DOWNLOAD=$(curl -fsS "$API/api/files/$FILE_ID/download-url" -H "Authorization: Bearer $TOKEN")
-DOWNLOAD_URL=$(printf '%s' "$DOWNLOAD" | jq -r '.downloadUrl')
-curl -fsS "$DOWNLOAD_URL" -o downloaded.pdf
+curl -fsS -X PUT "$API/api/files/$FILE_ID/content" -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/octet-stream' --data-binary @sample.pdf
+curl -fsS "$API/api/files/$FILE_ID/content" -H "Authorization: Bearer $TOKEN" -o downloaded.pdf
 cmp sample.pdf downloaded.pdf
 curl -fsS -X DELETE "$API/api/files/$FILE_ID" -H "Authorization: Bearer $TOKEN"
 ```
 
-- Confirm an unexpired signed URL works only for its intended method/object and expires after 15 minutes.
-- Confirm another learner receives HTTP 403 for upload-url, confirm, download-url and delete operations.
-- Confirm the bucket remains private and no S3 credentials appear in API responses, browser bundles or logs.
+- Confirm another learner receives HTTP 403 for upload, download and delete.
+- Confirm files are stored in the private `nova-se` bucket, the database metadata is owner-scoped, and no S3 credentials or signed URLs appear in browser bundles or API responses.
+- Confirm an uploaded body with the wrong byte count or a body over 20 MB is rejected.
+- The API uses short-lived SigV4 URLs internally for a single object and method; the browser only communicates with the authenticated API.
 
 ## 8. Research
 
