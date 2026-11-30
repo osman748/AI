@@ -4226,369 +4226,488 @@ Submit workbook, assumptions, architecture diagram, failure scenario and oral de
 
 ---
 
-### Module 17 — Day 1: Cache patterns and consistency
+### Module 17 — Day 1: Cache patterns, invalidation and consistency
 
-**Learning outcomes**
-- Explain the central ideas in cache patterns and consistency and relate them to caching and hot-key mitigation.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Databases, HTTP services, distributed systems and latency measurement.  
+**Tools:** Local API, PostgreSQL or SQLite, Redis-compatible local cache (optional) and a load generator.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Cache patterns and consistency. Connect the result to the module's wider engineering objective: Compare cache-aside, read-through, write-through and write-back; define consistency expectations.
+#### Learning outcomes
+- Distinguish cache-aside, read-through and write-through patterns.
+- Explain TTL, eviction and invalidation.
+- Identify stale-read and cache stampede risks.
+- Implement cache keys that include authorization-relevant dimensions.
+- Measure cache hit rate and end-to-end latency.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Cache patterns
+In cache-aside, the application checks cache, reads from the database on a miss, then populates the cache. Write-through updates the cache as part of the write path. Each pattern has different failure and consistency behaviour. A cache is a derived copy, not the source of truth unless the architecture explicitly defines otherwise.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked example
+A course description is cached for 60 seconds. An instructor updates the description at time t. Without invalidation, learners may see stale content until TTL expires. If immediate visibility is required, the write path must invalidate or update the cache and handle concurrent reads.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Implement cache-aside for a read endpoint.
+2. Record hit/miss metrics.
+3. Update the source record and observe stale behaviour.
+4. Add explicit invalidation.
+5. Simulate cache outage and verify database fallback.
+6. Generate concurrent misses and observe duplicate database load.
+7. Add a bounded single-flight or request-coalescing mechanism.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Design a cache policy for course catalogue, lesson progress and assessment results. State TTL, invalidation trigger, consistency expectation and whether data can be cached across users. Ensure user-specific data cannot leak through shared cache keys.
 
-**Suggested open resources**
-Redis documentation; caching design patterns; distributed systems texts. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What is cache-aside? **Answer:** The application checks cache, loads from the source on miss and populates cache.
+2. What is a cache stampede? **Answer:** Many requests simultaneously miss and overload the backing store.
+3. Why invalidate on writes? **Answer:** To prevent stale values persisting beyond the required consistency window.
+4. Can all user data share one cache key? **Answer:** No; identity and authorization context may need to be part of the key.
+5. What does cache hit rate measure? **Answer:** The proportion of cache lookups served from cache.
 
----
+#### 6. Mastery evidence
+Submit cache implementation, invalidation tests, outage behaviour and latency/hit-rate comparison.
 
-### Module 17 — Day 2: TTL and invalidation
-
-**Learning outcomes**
-- Explain the central ideas in ttl and invalidation and relate them to caching and hot-key mitigation.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: TTL and invalidation. Connect the result to the module's wider engineering objective: Design TTL and invalidation rules; analyse stale reads and cache/database divergence.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-Redis documentation; caching design patterns; distributed systems texts. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- Redis caching patterns: https://redis.io/docs/latest/develop/use/patterns/ — free docs.
+- AWS caching best practices: https://aws.amazon.com/caching/best-practices/ — free guidance.
+- Google SRE Book, Caching: https://sre.google/sre-book/ — free book.
+- Martin Kleppmann, *Designing Data-Intensive Applications*, caching/replication chapters — book; paid access may apply.
 
 ---
 
-### Module 17 — Day 3: Thundering herd and stampede control
+### Module 17 — Day 2: Cache stampede, hot keys and distributed coordination
 
-**Learning outcomes**
-- Explain the central ideas in thundering herd and stampede control and relate them to caching and hot-key mitigation.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Cache patterns, concurrency, TTL and distributed locking concepts.  
+**Tools:** Local cache service, concurrent load generator and metrics.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Thundering herd and stampede control. Connect the result to the module's wider engineering objective: Simulate a cache stampede and apply request coalescing, jittered expiry and stale-while-revalidate.
+#### Learning outcomes
+- Explain hot keys and stampedes.
+- Apply request coalescing, TTL jitter and bounded refresh.
+- Evaluate distributed locks and their failure assumptions.
+- Prevent unbounded cache refresh work.
+- Test behaviour during cache and database outages.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Hot keys
+A hot key receives disproportionate traffic. A single cached object may become a bottleneck due to serialization, network or shard concentration. Strategies include local caching, replication, key partitioning and request coalescing. Each introduces consistency and invalidation trade-offs.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Stampede mitigation
+When a popular key expires, many clients may fetch the same object concurrently. Request coalescing allows one fetch to serve multiple waiting requests. TTL jitter spreads expirations. Stale-while-revalidate can serve a known-stale value while one worker refreshes it, if the product tolerates staleness.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided lab
+1. Create a cache key with high request concentration.
+2. Expire it under concurrent load.
+3. Measure database request burst.
+4. Add request coalescing.
+5. Add TTL jitter and compare.
+6. Test one cache node failure.
+7. Document the maximum stale period.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Design a hot-key mitigation plan for a course overview accessed by thousands of learners at once. Include freshness requirements, cache hierarchy, invalidation and overload response. Do not use a distributed lock unless you can state its lease, fencing and failure assumptions.
 
-**Suggested open resources**
-Redis documentation; caching design patterns; distributed systems texts. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What is a hot key? **Answer:** A key with disproportionately high access volume.
+2. How does TTL jitter help? **Answer:** It spreads expirations across time.
+3. What does request coalescing do? **Answer:** It combines concurrent misses into one refresh operation.
+4. Is stale-while-revalidate always safe? **Answer:** No; some data requires immediate freshness.
+5. Why are distributed locks subtle? **Answer:** Network partitions, lease expiry and stale lock holders can violate assumptions.
 
----
+#### 6. Mastery evidence
+Submit load test, before/after request rate, freshness policy and failure analysis.
 
-### Module 17 — Day 4: Consistent hashing and hot partitions
-
-**Learning outcomes**
-- Explain the central ideas in consistent hashing and hot partitions and relate them to caching and hot-key mitigation.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Consistent hashing and hot partitions. Connect the result to the module's wider engineering objective: Explain consistent hashing, virtual nodes and hot-key detection; distinguish balanced nodes from balanced keys.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-Redis documentation; caching design patterns; distributed systems texts. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- Redis caching and client-side caching: https://redis.io/docs/latest/develop/clients/client-side-caching/ — free docs.
+- AWS Builders' Library: https://aws.amazon.com/builders-library/ — free articles.
+- Martin Kleppmann, distributed locking discussion: https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html — free article.
+- Google SRE Book: https://sre.google/sre-book/ — free online book.
 
 ---
 
-### Module 17 — Day 5: Load-test mitigation strategies
+### Module 17 — Day 3: Database indexing, query plans and partitioning
 
-**Learning outcomes**
-- Explain the central ideas in load-test mitigation strategies and relate them to caching and hot-key mitigation.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** SQL, B-tree indexes, query workload and PostgreSQL basics.  
+**Tools:** PostgreSQL, EXPLAIN/EXPLAIN ANALYZE and synthetic data.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Load-test mitigation strategies. Connect the result to the module's wider engineering objective: Load-test alternative mitigations and report hit rate, tail latency, freshness and failure behaviour.
+#### Learning outcomes
+- Explain how indexes reduce search work and add write/storage cost.
+- Read a basic query plan.
+- Choose a composite index based on predicates and ordering.
+- Explain table partitioning and partition pruning.
+- Measure query behaviour before and after an index change.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Index trade-offs
+An index can accelerate reads but consumes storage and adds write/maintenance overhead. A composite index's column order matters for many access patterns. Avoid adding indexes based only on column names; inspect real queries and plans.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked query
+For:
+`SELECT * FROM submissions WHERE course_id = 42 AND created_at >= now() - interval '7 days' ORDER BY created_at DESC;`
+a composite index beginning with course_id and then created_at may support the filter and order, depending on data distribution and planner decisions. Use EXPLAIN ANALYZE to validate; do not assume an index will always be selected.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Create a large synthetic submissions table.
+2. Run EXPLAIN ANALYZE for the query.
+3. Add a candidate index.
+4. Compare plan, buffers, execution time and write overhead.
+5. Create a range-partitioned test table by month.
+6. Query one month and inspect partition pruning.
+7. Record PostgreSQL version and dataset size.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Choose three real queries from a sample application. Propose indexes and justify column order. Compare read latency, insert/update overhead and storage. Explain when partitioning helps and when it adds unnecessary complexity.
 
-**Suggested open resources**
-Redis documentation; caching design patterns; distributed systems texts. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. Why do indexes cost write performance? **Answer:** They must be updated when indexed data changes.
+2. What does EXPLAIN ANALYZE show? **Answer:** The execution plan and actual runtime statistics for the query.
+3. What is partition pruning? **Answer:** Excluding partitions that cannot match a query's constraints.
+4. Does every query benefit from an index? **Answer:** No; small tables or low-selectivity queries may favour sequential scans.
+5. Why measure write overhead? **Answer:** Read improvements may harm insert/update workloads.
 
----
+#### 6. Mastery evidence
+Submit query plans, index design, benchmark data and storage/write-cost analysis.
 
-## Module 18: Sharding and transactions
-
-### Module 18 — Day 1: Partition keys and data locality
-
-**Learning outcomes**
-- Explain the central ideas in partition keys and data locality and relate them to sharding and transactions.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Partition keys and data locality. Connect the result to the module's wider engineering objective: Choose partition keys from access patterns; compare range and hash partitioning and explain locality trade-offs.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-PostgreSQL partitioning documentation; distributed transaction references; Jepsen analyses. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- PostgreSQL indexes: https://www.postgresql.org/docs/current/indexes.html — free docs.
+- PostgreSQL EXPLAIN: https://www.postgresql.org/docs/current/using-explain.html — free docs.
+- PostgreSQL table partitioning: https://www.postgresql.org/docs/current/ddl-partitioning.html — free docs.
+- Use The Index, Luke: https://use-the-index-luke.com/ — free educational resource.
 
 ---
 
-### Module 18 — Day 2: Rebalancing and hot shards
+### Module 17 — Day 4: Replication lag, read replicas and consistency contracts
 
-**Learning outcomes**
-- Explain the central ideas in rebalancing and hot shards and relate them to sharding and transactions.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Database replication, transactions, cache consistency and distributed-system guarantees.  
+**Tools:** Local PostgreSQL primary/replica setup if available, or a deterministic simulator.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Rebalancing and hot shards. Connect the result to the module's wider engineering objective: Model shard skew, hot partitions and rebalancing; estimate data movement and operational risk.
+#### Learning outcomes
+- Explain physical/logical replication at a high level.
+- Distinguish synchronous and asynchronous replication.
+- Measure replication lag.
+- Design read-after-write behaviour when using replicas.
+- Identify stale-read and failover risks.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Replication models
+A read replica can offload read traffic from a primary. With asynchronous replication, a committed write on the primary may not yet be visible on the replica. Synchronous replication waits for configured acknowledgements but can increase write latency and reduce availability under failure.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked example
+A learner submits an assignment and immediately opens the submission list. If the list is served from a lagging replica, the new submission may appear missing. Options include reading from the primary for a short session, waiting until a replication position is reached, or returning a write token that the read path can use to ensure visibility.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided lab
+1. Set up a local primary/replica or simulate replication delay.
+2. Write a record on the primary.
+3. Read immediately from the replica.
+4. Observe lag and eventual visibility.
+5. Implement a read-your-writes strategy for the client.
+6. Simulate replica unavailability and define fallback.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Write a consistency contract for lesson progress and assignment submission. State which reads can be stale, maximum acceptable lag and how the UI communicates pending propagation. Explain the durability/availability trade-off.
 
-**Suggested open resources**
-PostgreSQL partitioning documentation; distributed transaction references; Jepsen analyses. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What is replication lag? **Answer:** Delay between a change on the primary and its visibility on a replica.
+2. Why can async replicas return stale data? **Answer:** They apply updates after the primary commits.
+3. What is read-your-writes consistency? **Answer:** A client sees its own successful writes in subsequent reads.
+4. Does synchronous replication eliminate every failure mode? **Answer:** No; configuration and failure domains still matter.
+5. Why route critical reads to primary? **Answer:** To provide current committed state when replica lag is unacceptable.
 
----
+#### 6. Mastery evidence
+Submit replication experiment, lag measurements, consistency contract and failover note.
 
-### Module 18 — Day 3: Two-phase commit
-
-**Learning outcomes**
-- Explain the central ideas in two-phase commit and relate them to sharding and transactions.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Two-phase commit. Connect the result to the module's wider engineering objective: Trace prepare and commit phases in two-phase commit; identify blocking and failure states.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-PostgreSQL partitioning documentation; distributed transaction references; Jepsen analyses. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- PostgreSQL replication: https://www.postgresql.org/docs/current/high-availability.html — free docs.
+- PostgreSQL streaming replication: https://www.postgresql.org/docs/current/warm-standby.html — free docs.
+- Kleppmann, *Designing Data-Intensive Applications*, replication chapters — book; paid access may apply.
+- Jepsen analyses: https://jepsen.io/analyses — free distributed database testing reports.
 
 ---
 
-### Module 18 — Day 4: Coordinator failure and recovery
+### Module 17 — Day 5: Data-layer architecture decision and consistency review
 
-**Learning outcomes**
-- Explain the central ideas in coordinator failure and recovery and relate them to sharding and transactions.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Cache, indexing, partitioning and replication.  
+**Tools:** Architecture diagram, benchmark data and ADR template.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Coordinator failure and recovery. Connect the result to the module's wider engineering objective: Analyse coordinator loss, participant timeouts and recovery logs; compare alternatives and consistency trade-offs.
+#### Learning outcomes
+- Compare cache, index, partition and replica strategies.
+- Select a data-layer design based on access pattern and consistency.
+- Document alternatives and consequences.
+- Define rollback and migration plans.
+- Present a data architecture decision with measured evidence.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Design by workload
+A cache helps repeated reads; an index helps selective queries; partitioning organizes large datasets; replication provides availability/read scaling. They solve different problems and can interact. Adding all of them without a workload model increases complexity.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Guided studio
+1. Select one bottleneck from previous experiments.
+2. Compare at least two data-layer solutions.
+3. Quantify expected read, write, storage and operational effects.
+4. State consistency and failure behaviour.
+5. Create an ADR with decision, alternatives, consequences and rollback.
+6. Peer-review the ADR.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Independent practice
+Produce an architecture review for a learning platform's course and progress data. Distinguish strongly consistent writes, cacheable reads and analytics workloads. State which parts need a separate read model and why.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Knowledge check
+1. What problem does a cache solve? **Answer:** Repeated access to data where reuse and acceptable staleness justify storing a copy.
+2. What problem does an index solve? **Answer:** Efficient access paths for selected query patterns.
+3. What problem does replication solve? **Answer:** Availability and read distribution, with consistency trade-offs.
+4. Why create an ADR? **Answer:** To preserve the decision, alternatives and consequences.
+5. Why plan rollback? **Answer:** Data-layer changes can affect correctness and availability.
 
-**Suggested open resources**
-PostgreSQL partitioning documentation; distributed transaction references; Jepsen analyses. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Mastery evidence
+Submit ADR, benchmark evidence, consistency contract, migration/rollback plan and oral defense.
 
----
-
-### Module 18 — Day 5: Sharded ledger design
-
-**Learning outcomes**
-- Explain the central ideas in sharded ledger design and relate them to sharding and transactions.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Sharded ledger design. Connect the result to the module's wider engineering objective: Design a sharded ledger with sequence diagrams, invariants, failure matrix and consistency analysis.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-PostgreSQL partitioning documentation; distributed transaction references; Jepsen analyses. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 6. References
+- PostgreSQL documentation: https://www.postgresql.org/docs/current/ — free.
+- Redis documentation: https://redis.io/docs/latest/ — free.
+- Google SRE Book: https://sre.google/sre-book/ — free.
+- Architecture Decision Records: https://adr.github.io/ — free guidance.
 
 ---
 
-## Module 19: Kafka topology and idempotency
+### Module 18 — Day 1: Event-driven architecture, producers and consumers
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** HTTP APIs, message queues, transactions and distributed systems.  
+**Tools:** Local Kafka-compatible broker or in-memory queue simulator, producer/consumer code and test messages.
+
+#### Learning outcomes
+- Distinguish synchronous request/response from asynchronous event-driven communication.
+- Define event, command and message.
+- Implement a producer and consumer with explicit schemas.
+- Explain ordering, delivery and consumer-group concepts.
+- Design idempotent consumers and failure handling.
+
+#### 1. Events versus commands
+A command asks a specific component to perform an action. An event records that something happened. An event should describe a past fact, such as `AssignmentSubmitted`, rather than an imperative such as `SubmitAssignment`. Consumers may react independently to the event.
+
+#### 2. Worked flow
+The assignment service commits a submission, then publishes an `AssignmentSubmitted` event. A notification service sends a message; an analytics service updates a read model. If one consumer is offline, the broker retains the event according to its retention policy. The event schema and publication reliability must be defined.
+
+#### 3. Guided lab
+1. Define a versioned JSON event schema.
+2. Implement a local producer.
+3. Implement two consumers with separate responsibilities.
+4. Record message ID, event type and timestamp.
+5. Stop one consumer and observe backlog.
+6. Restart and process retained events.
+7. Add idempotency so replay does not duplicate side effects.
+
+#### 4. Independent practice
+Design an event flow for course enrolment, lesson completion and certificate issuance. Identify event ownership, schema, consumers, ordering assumptions and privacy constraints. Do not place secrets or unnecessary personal data in events.
+
+#### 5. Knowledge check
+1. What is an event? **Answer:** A record that something happened.
+2. What is a command? **Answer:** A request for a component to perform an action.
+3. Why version event schemas? **Answer:** Producers and consumers evolve independently and need compatibility.
+4. Why make consumers idempotent? **Answer:** Messages may be redelivered or replayed.
+5. Does asynchronous messaging guarantee immediate consistency? **Answer:** No; consumers process events later.
+
+#### 6. Mastery evidence
+Submit event schema, producer/consumer source, replay test and event-flow diagram.
+
+#### 7. References
+- Apache Kafka documentation: https://kafka.apache.org/documentation/ — free docs.
+- CloudEvents specification: https://cloudevents.io/ — open standard.
+- AsyncAPI specification: https://www.asyncapi.com/docs/reference/specification/latest — free standard.
+- Google Cloud event-driven architecture overview: https://cloud.google.com/eventarc/docs — free docs; service usage may be paid.
+
+---
+
+### Module 18 — Day 2: Kafka topics, partitions, offsets and consumer groups
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Producer/consumer model, message schemas, ordering and partition keys.  
+**Tools:** Local Kafka broker, Kafka CLI tools and a small producer/consumer application.
+
+#### Learning outcomes
+- Explain topics, partitions, offsets and replication.
+- Choose a partition key based on ordering requirements.
+- Describe consumer groups and partition assignment.
+- Interpret consumer lag.
+- Explain why ordering is guaranteed only within a partition under standard Kafka semantics.
+
+#### 1. Topics and partitions
+A topic is a named stream divided into partitions. Each partition is an ordered append-only log with offsets. A consumer group shares partitions among its members. More consumers than partitions may leave some consumers idle. A key determines partition placement under the configured partitioner, supporting per-key ordering when the key is stable.
+
+#### 2. Worked example
+A topic has four partitions and a consumer group has two consumers. Each consumer can own two partitions. If the group scales to six consumers, at most four can actively own one partition each. Events with the same key are normally routed to the same partition, preserving their order within that partition.
+
+#### 3. Guided lab
+1. Create a topic with four partitions.
+2. Produce keyed events for three learner IDs.
+3. Inspect partition and offset assignments.
+4. Start two consumers in one group.
+5. Add a third consumer and observe reassignment.
+6. Inspect consumer lag.
+7. Restart a consumer and verify offset behaviour.
+
+#### 4. Independent practice
+Design a partition key for learner progress events. Explain why ordering per learner matters and how hot learners or skew could affect throughput. Compare keying by learner ID with keying by course ID.
+
+#### 5. Knowledge check
+1. What is an offset? **Answer:** A position identifying a record within a partition.
+2. Where is ordering guaranteed? **Answer:** Within a partition, not across all partitions of a topic.
+3. What does a consumer group do? **Answer:** Distributes partition consumption among group members.
+4. What is consumer lag? **Answer:** The difference between the latest available offset and the consumer's processed/committed position.
+5. Why choose a partition key carefully? **Answer:** It affects ordering, load distribution and hot partitions.
+
+#### 6. Mastery evidence
+Submit topic configuration, partition/consumer trace, lag observation and partition-key rationale.
+
+#### 7. References
+- Kafka documentation: https://kafka.apache.org/documentation/ — free.
+- Kafka consumer design: https://kafka.apache.org/documentation/#design_consumerposition — free.
+- Confluent Kafka tutorials: https://developer.confluent.io/ — free learning resources; product terms vary.
+- CloudEvents: https://cloudevents.io/ — open standard.
+
+---
+
+### Module 18 — Day 3: Delivery semantics, transactions and the outbox pattern
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Kafka offsets, database transactions, idempotency and event-driven architecture.  
+**Tools:** Local PostgreSQL, Kafka-compatible broker or deterministic simulator and application code.
+
+#### Learning outcomes
+- Distinguish at-most-once, at-least-once and effectively-once processing claims.
+- Explain duplicate delivery and offset commit timing.
+- Implement an idempotent consumer.
+- Describe the dual-write problem.
+- Implement a transactional outbox pattern.
+
+#### 1. Delivery semantics
+At-most-once may lose messages but avoids redelivery after a committed position. At-least-once may redeliver messages and requires idempotent processing. “Exactly once” is context-specific and does not automatically cover external side effects such as sending email or writing to another database.
+
+#### 2. Dual-write problem
+If an application commits a database row and separately publishes an event, either operation can succeed while the other fails. The outbox pattern writes the business change and an outbox row in the same database transaction. A separate publisher reads the outbox and sends events, marking them delivered. Consumers remain idempotent because publishing may be retried.
+
+#### 3. Guided lab
+1. Create an assignment-submission table and outbox table.
+2. In one transaction, insert submission and event record.
+3. Implement a publisher that reads pending outbox rows.
+4. Simulate a crash after publish but before marking delivered.
+5. Restart and observe duplicate publication.
+6. Make the consumer deduplicate by event ID.
+7. Verify no committed submission lacks an outbox record.
+
+#### 4. Independent practice
+Write a failure matrix for transaction commit, broker publish, acknowledgement, consumer processing and offset commit. Identify which cases produce loss or duplicates and show how your design handles them.
+
+#### 5. Knowledge check
+1. What is at-least-once delivery? **Answer:** Messages may be redelivered, so consumers must handle duplicates.
+2. What is the dual-write problem? **Answer:** Two independent writes can partially succeed, leaving database and event state inconsistent.
+3. What does the outbox pattern guarantee? **Answer:** Business data and the intent to publish are committed atomically in one database transaction.
+4. Does an outbox eliminate duplicates? **Answer:** No; publishers and consumers still need idempotency.
+5. Is exactly-once end-to-end automatic? **Answer:** No; guarantees depend on the complete system and side effects.
+
+#### 6. Mastery evidence
+Submit schema, transaction code, publisher, idempotent consumer, crash simulation and failure matrix.
+
+#### 7. References
+- Kafka delivery semantics: https://kafka.apache.org/documentation/#semantics — free docs.
+- Transactional Outbox pattern: https://microservices.io/patterns/data/transactional-outbox.html — free pattern description.
+- PostgreSQL transactions: https://www.postgresql.org/docs/current/tutorial-transactions.html — free docs.
+- CloudEvents: https://cloudevents.io/ — open standard.
+
+---
+
+### Module 18 — Day 4: Stream processing, windows and event-time semantics
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Kafka partitions, timestamps, event schemas and basic statistics.  
+**Tools:** Kafka Streams, Flink or a small Python stream simulator.
+
+#### Learning outcomes
+- Distinguish event time, processing time and ingestion time.
+- Explain tumbling, sliding and session windows.
+- Handle late and out-of-order events.
+- Define watermarks and allowed lateness conceptually.
+- Build a simple streaming aggregation and test replay behaviour.
+
+#### 1. Time semantics
+Event time is when the event occurred according to its timestamp. Processing time is when the processor handles it. Ingestion time is when the system receives it. Network delay and offline devices can make these differ. A stream processor must define which clock governs windows and how late events are handled.
+
+#### 2. Worked window
+A tumbling 1-minute window groups events by event timestamp into non-overlapping intervals. Events at 10:00:05 and 10:00:55 belong to the same minute window; an event at 10:01:02 belongs to the next. A late event may arrive after the system has emitted a result, requiring update or discard policy.
+
+#### 3. Guided lab
+1. Create synthetic events with event and arrival timestamps.
+2. Implement a tumbling count window.
+3. Add one event that arrives late.
+4. Define a watermark/allowed-lateness rule.
+5. Compare event-time and processing-time aggregates.
+6. Replay the same event log and verify deterministic output under the chosen policy.
+
+#### 4. Independent practice
+Build a stream aggregation for lesson-completion events per course per hour. Define duplicate handling, late event policy, event schema and output correction strategy. Do not count one learner's duplicate completion event twice.
+
+#### 5. Knowledge check
+1. What is event time? **Answer:** The time the event is said to have occurred.
+2. What is processing time? **Answer:** The time the processor handles the event.
+3. What is a tumbling window? **Answer:** A set of fixed, non-overlapping time intervals.
+4. Why handle late events? **Answer:** Events may arrive after their event-time window due to delays or offline sources.
+5. Why make aggregation replayable? **Answer:** To recover or recompute results from retained source events.
+
+#### 6. Mastery evidence
+Submit stream code, synthetic event log, window calculations, late-event tests and replay evidence.
+
+#### 7. References
+- Apache Flink documentation: https://nightlies.apache.org/flink/flink-docs-stable/ — free docs.
+- Kafka Streams documentation: https://kafka.apache.org/documentation/streams/ — free docs.
+- Apache Beam programming guide: https://beam.apache.org/documentation/programming-guide/ — free docs.
+- Google Dataflow windowing: https://cloud.google.com/dataflow/docs/concepts/streaming-pipelines — free docs; service usage may be paid.
+
+---
+
+### Module 18 — Day 5: Event-driven architecture review and failure defense
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Producer/consumer, partitions, outbox, delivery semantics and stream processing.  
+**Tools:** Local broker, PostgreSQL, test harness and architecture diagram.
+
+#### Learning outcomes
+- Design an event-driven workflow with explicit ownership and schemas.
+- Verify ordering, idempotency and replay behaviour.
+- Monitor consumer lag and dead-letter handling.
+- Define schema evolution and compatibility policy.
+- Defend trade-offs against synchronous service calls.
+
+#### 1. Architecture review
+Event-driven systems decouple producers and consumers in time, but they add operational complexity: schema evolution, replay, duplicate handling, lag, poison messages and eventual consistency. Use events when independent consumers or asynchronous work justify the cost.
+
+#### 2. Guided studio
+1. Integrate a producer, broker and two consumers.
+2. Use an outbox for a database-backed business event.
+3. Add idempotency keys.
+4. Add a dead-letter path for malformed events.
+5. Measure consumer lag and processing failures.
+6. Replay retained events into a fresh consumer.
+7. Document schema compatibility rules.
+
+#### 3. Independent practice
+Prepare an ADR for a course-enrolment event pipeline. Compare synchronous calls with asynchronous events. Include failure modes, ordering, duplicate processing, monitoring, privacy and operational ownership.
+
+#### 4. Knowledge check
+1. What is eventual consistency? **Answer:** Components may temporarily differ while asynchronous events are processed.
+2. Why use a dead-letter queue? **Answer:** To isolate messages that repeatedly fail normal processing for investigation.
+3. What is schema compatibility? **Answer:** Whether old/new producers and consumers can interoperate under the evolution rules.
+4. When is synchronous communication simpler? **Answer:** When the caller needs an immediate result and independent asynchronous consumers are not needed.
+5. Why measure consumer lag? **Answer:** It shows how far processing trails the incoming event stream.
+
+#### 5. Mastery evidence
+Submit architecture, ADR, test results, lag dashboard, replay evidence and schema policy.
+
+#### 6. References
+- Kafka documentation: https://kafka.apache.org/documentation/ — free.
+- AsyncAPI: https://www.asyncapi.com/docs — free specification.
+- CloudEvents: https://cloudevents.io/ — open standard.
+- Google SRE Book: https://sre.google/sre-book/ — free operational guidance.
+
+---
 
 ### Module 19 — Day 1: Topics, partitions and ordering
 
