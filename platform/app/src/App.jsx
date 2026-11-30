@@ -301,9 +301,9 @@ function SecureFiles({apiBase}){
  const [busy,setBusy]=useState(false);
  const [message,setMessage]=useState('');
  const token=localStorage.getItem('nova_token');
- const storageUrl='https://br-royal-credit-bdpabqd1-novafiles.compute.c-8.us-east-2.aws.neon.tech';
+ const headers={Authorization:'Bearer '+token};
  const load=async()=>{
-  const r=await fetch(apiBase+'/api/files',{headers:{Authorization:'Bearer '+token}});
+  const r=await fetch(apiBase+'/api/files',{headers});
   const j=await r.json();if(!r.ok)throw Error(j.error||'Could not list files.');
   setFiles(j.assets||[]);
  };
@@ -311,25 +311,43 @@ function SecureFiles({apiBase}){
  const upload=async file=>{
   if(!file)return;
   setBusy(true);setMessage('');
+  let assetId=null;
   try{
-   const created=await fetch(apiBase+'/api/files',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({fileName:file.name,contentType:file.type,sizeBytes:file.size})});
+   const created=await fetch(apiBase+'/api/files',{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify({fileName:file.name,contentType:file.type,sizeBytes:file.size})});
    const record=await created.json();if(!created.ok)throw Error(record.error||'Could not register file.');
-   const uploaded=await fetch(storageUrl+'/upload/'+record.asset.id,{method:'PUT',headers:{Authorization:'Bearer '+token,'Content-Type':file.type},body:file});
-   const result=await uploaded.json();if(!uploaded.ok)throw Error(result.error||'File upload failed.');
-   setMessage('File uploaded to private storage.');await load();
-  }catch(e){setMessage(e.message||'Upload failed.');}
-  finally{setBusy(false);}
+   assetId=record.asset.id;
+   const intent=await fetch(apiBase+'/api/files/'+assetId+'/upload-url',{method:'POST',headers});
+   const uploadInfo=await intent.json();if(!intent.ok)throw Error(uploadInfo.error||'Could not prepare private upload.');
+   const uploaded=await fetch(uploadInfo.uploadUrl,{method:uploadInfo.method,headers:uploadInfo.headers,body:file});
+   if(!uploaded.ok)throw Error('Private storage rejected the upload (HTTP '+uploaded.status+').');
+   const confirmed=await fetch(apiBase+'/api/files/'+assetId+'/confirm',{method:'POST',headers});
+   const confirmation=await confirmed.json();if(!confirmed.ok)throw Error(confirmation.error||'Could not verify uploaded file.');
+   setMessage('File uploaded and verified in private storage.');await load();
+  }catch(e){
+   if(assetId)await fetch(apiBase+'/api/files/'+assetId,{method:'DELETE',headers}).catch(()=>{});
+   setMessage(e.message||'Upload failed.');
+  }finally{setBusy(false);}
  };
  const download=async file=>{
   setBusy(true);setMessage('');
   try{
-   const r=await fetch(storageUrl+'/download/'+file.id,{headers:{Authorization:'Bearer '+token}});
-   if(!r.ok){const j=await r.json();throw Error(j.error||'Download failed.');}
+   const signed=await fetch(apiBase+'/api/files/'+file.id+'/download-url',{headers});
+   const info=await signed.json();if(!signed.ok)throw Error(info.error||'Could not prepare secure download.');
+   const r=await fetch(info.downloadUrl);if(!r.ok)throw Error('Private storage could not return this file.');
    const blob=await r.blob();const href=URL.createObjectURL(blob);const a=document.createElement('a');a.href=href;a.download=file.fileName;a.click();URL.revokeObjectURL(href);
   }catch(e){setMessage(e.message||'Download failed.');}
   finally{setBusy(false);}
  };
- return <section className="panel" style={{marginTop:18}}><div className="panel-title">Private files <span>Up to 20 MB each</span></div><p className="muted">Upload assignment documents and learning materials. Files are private to your account; supported types: PDF, TXT, CSV, JPG, PNG, DOCX and XLSX.</p><label>Choose a file<input type="file" accept=".pdf,.txt,.csv,.jpg,.jpeg,.png,.docx,.xlsx" disabled={busy} onChange={e=>upload(e.target.files?.[0])}/></label>{busy&&<p className="muted">Processing file…</p>}{message&&<p className="feedback" role="status">{message}</p>}{files.map(file=><div className="admin-course" key={file.id}><div><b>{file.fileName}</b><span>{file.contentType} · {(file.sizeBytes/1024).toFixed(1)} KB · {new Date(file.createdAt).toLocaleDateString()}</span></div><button className="secondary" onClick={()=>download(file)} disabled={busy}>Download</button></div>)}{!files.length&&!busy&&<p className="muted">No private files uploaded yet.</p>}</section>;
+ const remove=async file=>{
+  setBusy(true);setMessage('');
+  try{
+   const r=await fetch(apiBase+'/api/files/'+file.id,{method:'DELETE',headers});
+   if(!r.ok){const j=await r.json();throw Error(j.error||'Could not delete file.');}
+   setMessage('File deleted from private storage.');await load();
+  }catch(e){setMessage(e.message||'Delete failed.');}
+  finally{setBusy(false);}
+ };
+ return <section className="panel" style={{marginTop:18}}><div className="panel-title">Private files <span>Up to 20 MB each</span></div><p className="muted">Upload assignment documents and learning materials. Files are private to your account; uploads are verified in storage before they are treated as successful. Supported types: PDF, TXT, CSV, JPG, PNG, DOCX and XLSX.</p><label>Choose a file<input type="file" accept=".pdf,.txt,.csv,.jpg,.jpeg,.png,.docx,.xlsx" disabled={busy} onChange={e=>upload(e.target.files?.[0])}/></label>{busy&&<p className="muted">Processing file…</p>}{message&&<p className="feedback" role="status">{message}</p>}{files.map(file=><div className="admin-course" key={file.id}><div><b>{file.fileName}</b><span>{file.contentType} · {(file.sizeBytes/1024).toFixed(1)} KB · {new Date(file.createdAt).toLocaleDateString()}</span></div><div className="button-row"><button className="secondary" onClick={()=>download(file)} disabled={busy}>Download</button><button className="secondary" onClick={()=>remove(file)} disabled={busy}>Delete</button></div></div>)}{!files.length&&!busy&&<p className="muted">No private files uploaded yet.</p>}</section>;
 }
 
 function AdminConsole({apiBase}){
