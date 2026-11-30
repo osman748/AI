@@ -60,7 +60,8 @@ After granting a trusted test account the instructor role through the documented
 3. Submit a quiz with correct and incorrect answers; verify score, total points and attempt limit.
 4. Submit an assignment as a learner.
 5. Grade it as an instructor and confirm the learner sees the grade and feedback.
-6. Confirm audit events are written for enrolment, lesson progress, quiz attempts, submissions and grading.
+6. Submit lesson evidence and have an instructor accept it using section 6 below; confirm a certificate request is rejected until every published lesson has instructor-accepted evidence.
+7. Confirm audit events are written for enrolment, lesson progress, quiz attempts, evidence, submissions and grading.
 
 ## 6. Lesson evidence and instructor review
 
