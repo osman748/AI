@@ -732,38 +732,292 @@ Submit the capture file or a sanitised screenshot set, annotated sequence/ACK ta
 - Wireshark User's Guide, TCP analysis: https://www.wireshark.org/docs/wsug_html_chunked/ — free documentation.
 - Linux man-pages, `tcp(7)`: https://man7.org/linux/man-pages/man7/tcp.7.html — free manual page.
 
-## Day 8: Sliding windows
+## Day 8: TCP sliding windows, flow control and congestion control
 
-**Lesson**  
-Distinguish receiver flow control from congestion control; introduce receive window, congestion window and slow start.
+**Study time:** 100–130 minutes  
+**Prerequisites:** Day 7's TCP sequence and acknowledgement numbers, basic arithmetic, and the distinction between a reliable byte stream and application messages.  
+**Tools:** Python 3, a terminal, and optionally Wireshark. Use a local loopback experiment or a network you own.
 
-**Practical**  
-Analyze a simplified cwnd timeline.
+### Learning outcomes
+By the end of this lesson, you should be able to:
+1. Explain why stop-and-wait transmission wastes capacity on a path with non-trivial round-trip time.
+2. Calculate a sender's outstanding-data window from sequence numbers and acknowledgements.
+3. Distinguish receiver-advertised flow control from network congestion control.
+4. Interpret the effect of a lost segment on cumulative acknowledgements and retransmission.
+5. Explain, at a conceptual level, how congestion windows and receiver windows jointly constrain data in flight.
 
-**Evidence / check**  
-Explain why receive window is not congestion window.
+### 1. Why a window is needed
+A reliable sender could transmit one segment and wait for its acknowledgement before sending the next. This stop-and-wait approach is simple but leaves the link idle while the signal travels to the receiver and back. On a long-delay path, the sender spends much of the time waiting rather than transmitting.
 
-## Day 9: Wireshark analysis
+A sliding-window protocol permits multiple bytes to be outstanding. TCP numbers bytes, not application messages. The sender can transmit data whose sequence numbers fall within the currently permitted send window. As acknowledgements arrive, the window advances and new data can be sent.
 
-**Lesson**  
-Capture only authorized lab traffic; use display filters, stream following and capture hygiene.
+The window is not an unlimited permission to flood the network. It is constrained by the receiver's advertised receive window and by the sender's congestion-control state.
 
-**Practical**  
-Capture localhost traffic and filter by TCP port.
+### 2. Worked calculation: outstanding bytes
+Assume a simplified TCP sender has:
+- next byte sequence number to send: 10,000;
+- oldest unacknowledged byte: 8,000;
+- receiver-advertised window: 5,000 bytes;
+- congestion window: 4,000 bytes.
 
-**Evidence / check**  
-Submit sanitized capture with annotated packets.
+Bytes in flight are 10,000 − 8,000 = 2,000. The sender's usable additional allowance is constrained by the smaller of the receiver window and congestion window, minus bytes already in flight: min(5,000, 4,000) − 2,000 = 2,000 bytes. The sender may send at most 2,000 more bytes under these simplified assumptions.
 
-## Day 10: Network fault diagnosis
+Do not confuse the advertised receive window with the congestion window. The first protects receiver buffer capacity; the second is a sender-side control intended to avoid overwhelming the network.
 
-**Lesson**  
-Use layered fault isolation across link, IP, routing, transport and application.
+### 3. Worked loss example
+Suppose the receiver expects byte 2,000. It receives bytes 2,000–2,999 and then 4,000–4,999, while the segment carrying 3,000–3,999 is lost. With cumulative acknowledgements, the receiver can continue acknowledging the next byte it still expects: 3,000. Duplicate acknowledgements may inform the sender that later data arrived while a gap remains. TCP implementations can use duplicate-ACK and selective-acknowledgement information to recover without waiting for a full retransmission timeout.
 
-**Practical**  
-Simulate a small LAN; use ping/traceroute and packet inspection.
+The precise recovery algorithm depends on the TCP implementation and negotiated options. A packet trace should be interpreted using the negotiated behaviour rather than assuming every stack uses an identical algorithm.
 
-**Evidence / check**  
-Provide an evidence-based fault log.
+### 4. Flow control and congestion control
+**Flow control** prevents a fast sender from overrunning the receiver's available buffer. The receiver advertises a receive window (rwnd). If the receiver has little free buffer space, it can advertise a smaller window, potentially zero.
+
+**Congestion control** responds to conditions in the network path. A sender maintains a congestion window (cwnd) and adjusts it according to its algorithm and observed signals such as loss, delay or explicit congestion notification. A small receive window and a small congestion window can both restrict transmission, but they solve different problems.
+
+A useful simplified bound is:
+
+`bytes in flight + new data <= min(rwnd, cwnd)`
+
+Real TCP also has sequence-space, scaling, retransmission, pacing and implementation details that this expression omits.
+
+### 5. Guided simulation
+Create a small Python function that accepts `next_seq`, `oldest_unacked`, `rwnd` and `cwnd`. It should:
+1. reject negative windows and impossible sequence ordering;
+2. calculate bytes in flight;
+3. calculate the permitted total outstanding data;
+4. calculate remaining send allowance, never below zero.
+
+Test:
+- 2,000 bytes in flight, rwnd 5,000, cwnd 4,000;
+- rwnd smaller than cwnd;
+- cwnd smaller than rwnd;
+- no outstanding data;
+- bytes in flight already greater than the permitted window.
+
+### 6. Guided packet-trace exercise
+In Wireshark, select a TCP stream from a controlled local client/server transfer. Display sequence number, acknowledgement number, segment length, advertised window and retransmission indicators. If your local trace does not contain loss, do not invent it; use a provided sample capture from a reputable teaching resource or use the numerical loss example above.
+
+For each selected packet, write:
+- direction;
+- sequence range carried by the segment;
+- cumulative acknowledgement;
+- advertised receive window;
+- whether the packet advances new data, acknowledges prior data, or indicates recovery.
+
+### 7. Independent practice
+Write a short report comparing stop-and-wait with a sliding window for a hypothetical path with a 50 ms round-trip time and a 1,000-byte segment. State the assumptions about link rate and protocol overhead. Calculate the maximum useful outstanding bytes for two different window sizes, and explain why a larger window is useful only when the receiver and path can sustain it.
+
+### 8. Knowledge check
+1. Why does stop-and-wait underuse a high-bandwidth, high-latency path?  
+   **Answer:** The sender waits for each acknowledgement before sending more data, leaving the link idle during the round trip.
+2. What does the receiver-advertised window protect?  
+   **Answer:** The receiver's ability to buffer incoming data.
+3. What does the congestion window protect?  
+   **Answer:** The network path from excessive offered load, according to the sender's congestion-control algorithm.
+4. If rwnd is 8,000 bytes and cwnd is 3,000 bytes, what is the simplified maximum outstanding data?  
+   **Answer:** 3,000 bytes, because the smaller limit applies.
+5. Does a duplicate acknowledgement necessarily mean the acknowledged byte was retransmitted?  
+   **Answer:** No. It can indicate that the receiver still expects a missing byte range while later data has arrived.
+
+### 9. Mastery evidence
+Submit the Python window calculator and tests, the worked calculations, and an annotated packet trace or clearly labelled numerical trace. Your explanation must distinguish rwnd, cwnd, bytes in flight, cumulative acknowledgement and retransmission.
+
+### 10. References
+- RFC 9293, *Transmission Control Protocol (TCP)*: https://www.rfc-editor.org/rfc/rfc9293 — open standards-track specification; free to read.
+- RFC 5681, *TCP Congestion Control*: https://www.rfc-editor.org/rfc/rfc5681 — free specification; describes congestion-control requirements.
+- RFC 7323, *TCP Extensions for High Performance*: https://www.rfc-editor.org/rfc/rfc7323 — free specification; includes window scaling.
+- Wireshark User's Guide: https://www.wireshark.org/docs/wsug_html_chunked/ — free documentation.
+
+## Day 9: Wireshark packet analysis and TCP stream reconstruction
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** TCP connection setup, sequence/acknowledgement numbers, ports, sliding windows and basic network-layer addressing.  
+**Tools:** Wireshark or tshark, a local client/server program, and a packet capture generated on a network you own.
+
+### Learning outcomes
+1. Capture traffic from a controlled local experiment and identify the relevant interface.
+2. Apply display filters without confusing them with capture filters.
+3. Follow a TCP stream and explain the relationship between packets and application bytes.
+4. Identify SYN, SYN-ACK, ACK, data, FIN and RST behaviour.
+5. Recognise retransmission, duplicate acknowledgements and out-of-order delivery indicators while avoiding unsupported conclusions.
+
+### 1. What a packet analyzer observes
+Wireshark captures frames visible to the selected network interface and decodes protocol fields. It does not automatically reveal the complete application meaning of encrypted traffic. For HTTPS, the capture usually exposes IP addresses, ports, TCP metadata and TLS handshake information, while application payload remains encrypted unless lawful session secrets are available.
+
+Packet analysis is evidence-based. A single packet rarely proves a complete cause. Capture context, timestamps, direction, interface, offload behaviour and the endpoint logs may all be needed.
+
+### 2. Capture filter versus display filter
+A **capture filter** limits which packets are recorded. It uses the libpcap filter language, for example `tcp port 8080`. A **display filter** selects packets already captured, for example `tcp.port == 8080` or `ip.addr == 127.0.0.1`. The syntaxes differ.
+
+Start a capture on loopback or the interface used by your local test server. Use a narrow capture filter only when you understand what it excludes. For learning, capturing a short controlled trace and applying display filters afterwards is often safer.
+
+### 3. Worked lab: capture a local HTTP exchange
+Start a local development server on port 8080 that returns a small plain-text response. In another terminal, issue one request to `http://127.0.0.1:8080/`. Capture only the loopback exchange. Stop the capture after the response completes.
+
+Apply:
+- `tcp.port == 8080` to isolate the TCP connection;
+- `tcp.flags.syn == 1` to inspect connection setup packets;
+- `http` if Wireshark recognises the application protocol;
+- `tcp.stream eq 0` after identifying the stream number.
+
+Follow the TCP stream and record the request line, response status and payload. If the traffic is not decoded as HTTP, inspect the raw stream and explain why protocol detection may not occur.
+
+### 4. Interpret the handshake
+For a typical active TCP open:
+1. Client sends SYN with an initial sequence number.
+2. Server replies with SYN and ACK, acknowledging the client's SYN sequence plus one.
+3. Client sends ACK, acknowledging the server's SYN sequence plus one.
+
+The SYN consumes sequence space even though it does not carry application payload. Sequence numbers shown by Wireshark may be relative for readability. State whether you are reporting relative or raw sequence numbers.
+
+### 5. Worked analysis: normal close and reset
+A normal close commonly uses FIN/ACK exchanges because each direction of a TCP connection closes independently. A RST indicates an abortive reset or refusal, depending on context. Do not interpret every RST as proof of malicious activity; closed ports, application crashes and deliberate aborts can all produce resets.
+
+Compare:
+- a client that reads the full response and closes normally;
+- a client that closes early;
+- a request to a port where no server is listening.
+
+Record the packet sequence and correlate it with server/client output. Explain the difference between graceful shutdown and reset.
+
+### 6. Guided investigation
+1. Capture one successful local request.
+2. Identify the four-tuple: source IP, source port, destination IP, destination port.
+3. Annotate the handshake, first payload packet and close sequence.
+4. Find the negotiated maximum segment size and window-scaling information if present.
+5. Follow the stream and compare application bytes with packet boundaries.
+6. Repeat with a longer response. Explain why one application response may span multiple TCP segments.
+7. If checksum warnings appear, investigate checksum offload before concluding that the sender transmitted corrupt packets.
+
+### 7. Independent practice
+Create a reproducible capture exercise with a README containing exact server and client commands, Wireshark version, interface, capture filter and display filters. Provide a screenshot or exported packet list with sensitive addresses redacted. Answer:
+- Which endpoint initiated the connection?
+- How many data-carrying segments were observed?
+- Which acknowledgements were cumulative?
+- Did the connection close gracefully?
+- What cannot be inferred from the trace?
+
+### 8. Knowledge check
+1. Does a display filter remove packets from the original capture file?  
+   **Answer:** No. It changes which captured packets are shown.
+2. What is the difference between a capture filter and a display filter?  
+   **Answer:** Capture filters decide what to record; display filters select among recorded packets.
+3. Does one TCP segment necessarily correspond to one HTTP response?  
+   **Answer:** No. TCP is a byte stream and application messages can span segments or share a segment.
+4. Why can HTTPS payload remain unreadable in a capture?  
+   **Answer:** TLS encrypts application data.
+5. What does a SYN consume in sequence space?  
+   **Answer:** One sequence number.
+
+### 9. Mastery evidence
+Submit a short capture, the exact reproduction instructions, an annotated handshake and close, stream reconstruction, and an evidence-limits paragraph. A correct analysis must distinguish observed facts from hypotheses about the cause of network behaviour.
+
+### 10. References
+- Wireshark User's Guide: https://www.wireshark.org/docs/wsug_html_chunked/ — free documentation.
+- Wireshark Display Filter Reference: https://www.wireshark.org/docs/dfref/ — free field reference.
+- RFC 9293, TCP: https://www.rfc-editor.org/rfc/rfc9293 — free standards specification.
+- Wireshark Sample Captures: https://wiki.wireshark.org/SampleCaptures — community sample traces; check individual capture provenance and licence.
+
+## Day 10: Network fault diagnosis and evidence-based troubleshooting
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** IP addressing, DNS, TCP handshakes, packet capture and basic client/server programming.  
+**Tools:** `ping`, `traceroute` or `tracepath`, `dig` or `nslookup`, `ss`, `curl`, Wireshark/tshark and a local test service.
+
+### Learning outcomes
+1. Use a layered diagnostic sequence to isolate name-resolution, routing, transport and application failures.
+2. Distinguish DNS resolution failure, connection refusal, timeout, TLS failure and HTTP application errors.
+3. Collect reproducible evidence before changing configuration.
+4. Use command-line tools safely and interpret their limits.
+5. Produce a concise incident report with a defensible root-cause hypothesis and next test.
+
+### 1. Diagnose by layers, not guesses
+A user report such as “the website is down” is not a diagnosis. The failure may occur in:
+- **Name resolution:** hostname does not resolve or resolves to an unexpected address.
+- **Network reachability:** packets cannot reach the destination or return.
+- **Transport:** TCP connection is refused, reset or times out.
+- **TLS:** certificate, protocol negotiation or trust validation fails.
+- **Application:** server responds with an HTTP error or invalid content.
+- **Client:** browser cache, proxy, local DNS cache or application configuration causes the symptom.
+
+A useful sequence is: confirm the exact URL and timestamp; inspect DNS; verify the target address and route; test TCP reachability; test TLS; inspect HTTP status and response; correlate server-side logs.
+
+### 2. Worked diagnostic decision tree
+Suppose `curl https://example.invalid` fails. Do not immediately restart the router.
+
+1. `dig example.invalid`: if there is no usable answer, investigate resolver configuration and authoritative DNS. The reserved `.invalid` domain intentionally will not resolve, so use a real hostname you control for the lab.
+2. `curl -v https://your-test-host/`: observe whether DNS resolution, TCP connect, TLS negotiation or HTTP response fails.
+3. `ss -ltn`: on a server you administer, verify that the expected process is listening on the expected local address and port.
+4. `curl -v http://127.0.0.1:8080/`: test the service locally before testing across the network.
+5. Capture the connection in Wireshark and correlate timestamps with application logs.
+
+If localhost works but a remote client cannot connect, the fault may lie in binding address, firewall, routing, security group or reverse proxy. This is a hypothesis to test, not a conclusion from one command.
+
+### 3. Distinguish common symptoms
+- **NXDOMAIN:** DNS says the queried name does not exist. Check spelling, zone records and resolver context.
+- **Connection refused:** a TCP reset or local stack response indicates no accepting listener or an explicit reject; verify address and port.
+- **Timeout:** no timely response was received. Possible causes include packet filtering, routing, host failure or congestion.
+- **TLS certificate error:** transport connected, but certificate validation or TLS negotiation failed. Check hostname, chain, validity period, trust store and clock.
+- **HTTP 4xx:** the server or intermediary responded; investigate request, authentication, authorization or resource state.
+- **HTTP 5xx:** a server-side or gateway failure was reported; correlate application and upstream logs.
+
+An HTTP status code is not a packet-level diagnosis, and a timeout is not proof that the remote server is offline.
+
+### 4. Guided lab: build a local fault matrix
+Create a small local HTTP server and client. Run these controlled cases:
+1. correct hostname and listening port;
+2. incorrect hostname;
+3. correct host but closed port;
+4. service bound only to loopback while the client targets the machine's LAN address;
+5. valid HTTP request to an unknown route;
+6. service deliberately returns HTTP 500.
+
+For each case record the client output, DNS result where relevant, socket/listener state, packet trace and server log. Restore the original server configuration after each experiment.
+
+### 5. Guided practice: choose the next test
+For each symptom below, choose the cheapest test that can distinguish likely causes:
+- hostname fails on one laptop but works on another;
+- localhost works but remote access fails;
+- TCP connection succeeds but browser reports certificate warning;
+- HTTP 401 is returned;
+- HTTP 502 is returned by a reverse proxy.
+
+Explain why your test is informative and what result would change your next action.
+
+### 6. Independent practice
+Write an incident report for one fault-matrix case. Include:
+- impact and scope;
+- exact reproduction steps;
+- timestamp and environment;
+- observed facts;
+- hypotheses ranked by evidence;
+- tests performed and results;
+- root cause, if demonstrated;
+- mitigation and follow-up prevention.
+
+Never include passwords, session cookies, private keys or personal data in screenshots or packet captures.
+
+### 7. Knowledge check
+1. What does NXDOMAIN indicate?  
+   **Answer:** The DNS query returned that the queried name does not exist in the relevant DNS view.
+2. Does connection refused mean the network path is necessarily broken?  
+   **Answer:** No. The destination may be reachable but have no listener or actively reject the connection.
+3. What does HTTP 401 tell you?  
+   **Answer:** The server requires valid authentication credentials or did not accept the supplied credentials.
+4. Why should localhost be tested before a remote path?  
+   **Answer:** It separates application/listener faults from network, firewall and routing faults.
+5. Is a timeout proof that the server is offline?  
+   **Answer:** No. Filtering, routing, congestion, return-path failure and other conditions can also cause timeouts.
+
+### 8. Mastery evidence
+Submit the fault matrix, command transcript, one annotated packet trace and an incident report. Your report must separate observations from hypotheses and state one limitation of each diagnostic tool used.
+
+### 9. References
+- curl documentation: https://curl.se/docs/ — free command documentation.
+- BIND utilities manual (dig): https://bind9.readthedocs.io/ — free DNS tool documentation.
+- Linux man-pages: `ss(8)`, `ip(8)`, `traceroute(8)` via https://man7.org/linux/man-pages/ — free manual pages.
+- Wireshark User's Guide: https://www.wireshark.org/docs/wsug_html_chunked/ — free documentation.
+- RFC 1035, DNS: https://www.rfc-editor.org/rfc/rfc1035 — free protocol specification.
 
 ## Day 11: Crawler architecture
 
