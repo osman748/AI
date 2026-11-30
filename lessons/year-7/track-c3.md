@@ -200,29 +200,200 @@ Submit buffer code, memory-type selection logic, validation output, resource-lif
 - Vulkan Memory Allocator: https://gpuopen.com/vulkan-memory-allocator/ — open-source library; inspect licence and documentation.
 - RenderDoc documentation: https://renderdoc.org/docs/ — free frame-debugging tool documentation.
 
-## Day 4: Shaders and pipeline state
+## Day 4: Shaders, pipeline state and resource interfaces
 
-**Concepts:** SPIR-V, shader stages, descriptor sets and pipeline objects.
+**Study time:** 110–140 minutes  
+**Prerequisites:** Graphics pipeline, Vulkan device and buffers, linear algebra and basic GLSL.  
+**Tools:** Vulkan SDK, shader compiler such as glslc, validation layers and a minimal renderer.
 
-**Practical / evidence:** Render a triangle with validation enabled.
+### Learning outcomes
+1. Explain the role of vertex and fragment shaders.
+2. Compile shader source into an API-compatible intermediate/binary representation.
+3. Describe descriptor sets, layouts, push constants and pipeline layouts.
+4. Configure a graphics pipeline with explicit vertex input, rasterization and output state.
+5. Diagnose shader interface mismatches using validation and compiler diagnostics.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 1. Shader stages
+A vertex shader transforms vertex attributes and may produce outputs interpolated for later stages. A fragment shader computes candidate fragment outputs. Shader code is compiled for a target environment; syntax and available features depend on the shading language and API version.
 
-## Day 5: Command buffers and synchronization
+A shader's input/output interface must match the pipeline configuration. Vertex attribute formats, locations, descriptor bindings and push-constant ranges are explicit contracts.
 
-**Concepts:** Command recording, fences, semaphores, barriers and hazards.
+### 2. Worked example: simple colour
+A vertex shader can accept a position and colour, write the transformed position and pass the colour to a fragment shader. The fragment shader receives the interpolated colour and writes it as an output. The rasterizer generates fragments between vertices; interpolation is performed according to the pipeline's rules.
 
-**Practical / evidence:** Render multiple frames without synchronization errors.
+Do not assume all interpolation is perspective-correct by accident or that every varying is flat. Qualifiers and API rules affect interpolation behaviour.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 3. Pipeline state
+A Vulkan graphics pipeline includes shader stages, vertex input, input assembly, viewport/scissor, rasterization, multisampling, depth/stencil, colour blending and layout. Many state choices are fixed when the pipeline is created, though dynamic state can defer selected values to command recording.
 
-## Day 6: Textures and sampling
+### 4. Guided lab
+1. Compile vertex and fragment shader files using the SDK's shader compiler.
+2. Inspect compilation errors and target environment.
+3. Create a descriptor set layout for one uniform buffer or omit descriptors for the first triangle.
+4. Create a pipeline layout and graphics pipeline.
+5. Deliberately mismatch one vertex attribute location in a separate test and observe diagnostics.
+6. Correct the interface and render a coloured triangle.
+7. Record pipeline configuration and shader compiler version.
 
-**Concepts:** Image layouts, samplers, mipmaps and texture formats.
+### 5. Independent practice
+Add a transform uniform to move the triangle. Document the descriptor binding, buffer layout, shader location and update frequency. Compare a push constant for a small per-draw value with a uniform buffer for larger or frequently reused data. State why the choice depends on device limits and update patterns.
 
-**Practical / evidence:** Load and render a texture.
+### 6. Knowledge check
+1. What does a vertex shader commonly produce?  
+   **Answer:** Clip-space position and per-vertex outputs for later stages.
+2. What does a fragment shader commonly calculate?  
+   **Answer:** Candidate fragment outputs such as colour.
+3. Why must descriptor layouts match shader bindings?  
+   **Answer:** They define the resource interface expected by the shader.
+4. What is a pipeline layout?  
+   **Answer:** It defines descriptor set layouts and push-constant ranges used by a pipeline.
+5. Does successful shader compilation guarantee correct rendering?  
+   **Answer:** No. Interface, pipeline state, resource binding and synchronization can still be wrong.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 7. Mastery evidence
+Submit shader sources, compiler output, pipeline configuration, validation logs and a rendered result. Include a diagram linking shader inputs to vertex buffers and descriptors.
+
+### 8. References
+- Vulkan Guide, Shader Modules: https://docs.vulkan.org/guide/latest/shaders.html — free guide.
+- Vulkan specification, shader interfaces and pipelines: https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html — free specification.
+- GLSL specification: https://registry.khronos.org/OpenGL/specs/gl/GLSLangSpec.4.60.pdf — free specification.
+- Vulkan Tutorial, Graphics Pipeline: https://vulkan-tutorial.com/Drawing_a_triangle/Graphics_pipeline_basics/Introduction — free tutorial.
+- Khronos SPIR-V documentation: https://www.khronos.org/spir/ — free format documentation.
+
+## Day 5: Command buffers, queues and synchronization
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Vulkan pipelines, buffers, memory allocation and asynchronous execution concepts.  
+**Tools:** Vulkan SDK, validation layers and a minimal renderer.
+
+### Learning outcomes
+1. Explain command pools, command buffers and queue submission.
+2. Record a render pass or dynamic-rendering sequence using explicit state.
+3. Distinguish CPU-side command recording from GPU execution.
+4. Use fences and semaphores for appropriate synchronization.
+5. Identify common lifetime and ordering errors in multi-frame rendering.
+
+### 1. Command recording model
+Vulkan commands are recorded into command buffers and submitted to queues. Recording a command does not mean the GPU has executed it. A command buffer is allocated from a command pool associated with a queue family. The application must obey command-buffer state and reset rules.
+
+### 2. Worked frame lifecycle
+A simplified frame:
+1. acquire a swapchain image;
+2. wait for any fence associated with the frame slot;
+3. record commands that render to the acquired image;
+4. submit the command buffer, waiting on the image-available semaphore;
+5. signal a render-finished semaphore;
+6. present the image, waiting on the render-finished semaphore;
+7. associate a fence with submission completion before reusing frame resources.
+
+Exact synchronization details depend on the chosen swapchain and synchronization model. Follow the current tutorial/specification for the Vulkan version used.
+
+### 3. Fences and semaphores
+A fence is commonly used by the host to determine when submitted work has completed. A semaphore coordinates ordering between queue operations or presentation. A pipeline barrier handles memory dependencies and execution ordering within command streams. These mechanisms are not interchangeable; select the one that expresses the dependency required.
+
+### 4. Guided lab
+1. Create a command pool and allocate a primary command buffer.
+2. Record a render operation.
+3. Submit it to a graphics queue.
+4. Wait on a fence before reusing command resources.
+5. Add two frames in flight using separate per-frame synchronization objects.
+6. Use validation layers to identify an incorrect reuse or missing dependency in a controlled test.
+7. Correct the issue and document the resource state transitions.
+
+### 5. Independent practice
+Draw a timeline showing CPU recording, queue submission, GPU execution and presentation for two frames. Identify every resource that must remain alive until completion. Explain how you would prevent writing to a uniform buffer while the GPU is still reading it.
+
+### 6. Knowledge check
+1. Does recording a command buffer execute it immediately?  
+   **Answer:** No. It must be submitted to a queue.
+2. What does a fence commonly synchronize?  
+   **Answer:** Host observation of completion of submitted GPU work.
+3. What is a semaphore used for?  
+   **Answer:** Ordering/synchronization between queue operations and related GPU work.
+4. Why separate frame resources?  
+   **Answer:** To avoid reusing resources while earlier GPU work still references them.
+5. Is a pipeline barrier the same as a host fence?  
+   **Answer:** No. They express different execution and memory dependencies.
+
+### 7. Mastery evidence
+Submit command-buffer code, frame timeline, validation output and a resource-lifetime table. Demonstrate at least two frames without synchronization warnings.
+
+### 8. References
+- Vulkan Guide, Synchronization: https://docs.vulkan.org/guide/latest/synchronization.html — free official guide.
+- Vulkan specification, synchronization: https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html — free specification.
+- Vulkan Tutorial, Drawing a Frame: https://vulkan-tutorial.com/Drawing_a_triangle/Drawing/Frames_in_flight — free tutorial.
+- Khronos Synchronization Examples: https://github.com/KhronosGroup/Vulkan-Docs/wiki/Synchronization-Examples — free examples.
+- Vulkan validation layers: https://github.com/KhronosGroup/Vulkan-ValidationLayers — open-source project; inspect licence.
+
+## Day 6: Textures, image layouts, samplers and sampling
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Buffers, memory allocation, shaders, command buffers and synchronization.  
+**Tools:** Vulkan SDK, small image asset created for the lesson, image conversion tool and validation layers.
+
+### Learning outcomes
+1. Distinguish a Vulkan image, image view and sampler.
+2. Explain image layouts and why layout transitions are required.
+3. Upload texture data using a staging buffer.
+4. Configure filtering, address modes and mip levels.
+5. Diagnose incorrect texture output caused by format, layout, coordinate or synchronization errors.
+
+### 1. Texture resources
+A texture is represented by an image resource. An image view describes how a shader or other operation accesses that image. A sampler defines how texture coordinates are filtered and addressed. The shader samples through a combined or separate descriptor arrangement, depending on the design.
+
+Images have layouts that describe how they are intended to be used. Layout transitions establish valid usage and dependencies. A texture uploaded as transfer destination must transition to a shader-readable layout before sampling.
+
+### 2. Worked upload path
+1. Create a staging buffer in host-visible memory.
+2. Copy pixel bytes into the mapped allocation.
+3. Create a device-local image with transfer-destination and sampled usage.
+4. Transition image from undefined to transfer-destination layout.
+5. Copy buffer data into the image.
+6. Transition to shader-read-only layout with the appropriate access and stage dependency.
+7. Create an image view and sampler.
+8. Bind the descriptor and sample in the fragment shader.
+
+This sequence is a conceptual outline; exact barrier parameters depend on the synchronization model and queue family.
+
+### 3. Sampling and mipmaps
+Nearest filtering selects a nearby texel; linear filtering blends nearby texels. Address modes control behaviour outside the 0–1 coordinate range (repeat, clamp, mirror or border). Mipmaps provide prefiltered lower-resolution images to reduce aliasing and texture bandwidth when surfaces are distant or small on screen.
+
+Mip generation may use GPU blits or CPU-generated levels depending on format support and device capabilities. Query format features rather than assuming linear blit support.
+
+### 4. Guided lab
+1. Create a 256×256 checkerboard image.
+2. Upload it with a staging buffer.
+3. Create an image view and sampler.
+4. Sample it in a fragment shader.
+5. Change nearest to linear filtering and compare.
+6. Change address mode and inspect texture coordinates near edges.
+7. Add mip levels if the chosen format supports the required operations.
+8. Use validation layers to check image layout and synchronization.
+
+### 5. Independent practice
+Implement a texture loader for a small PNG or generated image. Validate dimensions, format and memory size before allocation. Document the image layout transitions, descriptor binding and sampler settings. Include a test for unsupported format capability and a fallback path.
+
+### 6. Knowledge check
+1. What does an image view do?  
+   **Answer:** It defines how an image resource is accessed and interpreted.
+2. What does a sampler control?  
+   **Answer:** Filtering and addressing behaviour when sampling a texture.
+3. Why transition image layouts?  
+   **Answer:** The image must be in a layout compatible with its next use, with correct dependencies.
+4. What is a mipmap?  
+   **Answer:** A sequence of progressively lower-resolution image levels used for filtering and performance.
+5. Does every image format support linear blitting?  
+   **Answer:** No. Query format capabilities.
+
+### 7. Mastery evidence
+Submit texture-loader source, generated image, resource diagram, layout transition sequence, validation logs and a comparison of sampling modes. State the format and device used.
+
+### 8. References
+- Vulkan specification, images and samplers: https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html — free specification.
+- Vulkan Tutorial, Texture Mapping: https://vulkan-tutorial.com/Texture_mapping/Images — free tutorial.
+- Vulkan Guide, Image Layouts: https://docs.vulkan.org/guide/latest/image_layouts.html — free guide.
+- Khronos Vulkan Samples: https://github.com/KhronosGroup/Vulkan-Samples — open-source examples; inspect licence.
+- KTX specification and tools: https://www.khronos.org/ktx/ — free texture-format documentation and tooling.
 
 ## Day 7: WebGPU model
 
