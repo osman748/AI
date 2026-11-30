@@ -253,29 +253,212 @@ Submit a runnable workflow, configuration, input checksum, logs, environment rec
 - Conda documentation: https://docs.conda.io/ — free documentation; package licensing varies.
 - Docker documentation: https://docs.docker.com/ — free documentation; product terms vary by usage.
 
-## Day 4: RNA-Seq and Bioconductor
+## Day 4: RNA-Seq analysis and Bioconductor foundations
 
-**Concepts:** Understand count matrices, normalization, experimental design and differential expression limitations.
+**Study time:** 120–150 minutes  
+**Prerequisites:** FASTQ quality control, workflow engines, count data, probability and basic statistical testing.  
+**Tools:** R 4.x, Bioconductor, a small public teaching count matrix or synthetic counts. Do not use identifiable human expression data without the required approvals.
 
-**Practical / evidence:** Analyze a public teaching dataset with documented metadata.
+### Learning outcomes
+1. Explain the purpose of RNA sequencing and the distinction between raw reads and gene-level counts.
+2. Describe the high-level steps from FASTQ reads to a count matrix.
+3. Explain library-size normalization and why raw counts are not directly comparable.
+4. Interpret a differential-expression analysis design matrix at a conceptual level.
+5. Identify confounding, batch effects and multiple-testing risks.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 1. From reads to gene counts
+RNA-Seq estimates transcript abundance by sequencing RNA-derived fragments. A typical analysis includes sample and metadata validation, read quality control, alignment or pseudo-alignment, gene-level quantification, count-matrix construction and statistical analysis.
 
-## Day 5: Variant pipeline lab
+A count matrix has genes as rows and samples as columns. Counts are not automatically normalized expression values. Sequencing depth, RNA composition, gene length and experimental design affect interpretation. The analysis method must match the data representation and question.
 
-**Concepts:** Connect public reference data, aligner, variant caller, workflow manager and containerization.
+### 2. Experimental design comes first
+Before running software, define:
+- biological question and primary contrast;
+- biological replicates and sample groups;
+- sample metadata and covariates;
+- batch, lane or processing effects;
+- exclusion criteria and missing-data rules.
 
-**Practical / evidence:** Produce a reproducible pipeline manifest and QC report.
+Technical replicates are not interchangeable with independent biological replicates. Treating repeated measurements from the same biological sample as independent observations can inflate apparent evidence.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 3. Worked example: count interpretation
+Suppose gene G has counts 100 and 200 in two control samples and 300 and 600 in two treatment samples. The treatment counts are larger, but this alone does not establish threefold biological upregulation: the libraries may differ in sequencing depth, sample composition or batch. First inspect library sizes and quality, then use a model and normalization appropriate to the count data.
 
-## Day 6: Biopython and structural data
+Do not normalize by simply dividing every gene by total counts and then treating the result as a final inferential model. Differential-expression methods such as DESeq2 estimate size factors and dispersion under their statistical assumptions.
 
-**Concepts:** Parse sequence records, PDB coordinates and macromolecular structures; use PyMOL for visualization.
+### 4. Guided Bioconductor lab
+Use a documented Bioconductor example dataset or a synthetic count matrix:
+1. Record R and Bioconductor versions.
+2. Validate that counts are non-negative integers and sample names match metadata.
+3. Create a sample table with group and batch fields.
+4. Construct a DESeq2 dataset using a design such as `~ batch + condition` only if the experimental design supports estimating both effects.
+5. Run the package workflow and inspect size factors, dispersion estimates and normalized counts.
+6. Review log2 fold changes, p-values and adjusted p-values.
+7. Plot sample-level quality and principal-component patterns.
+8. Record all parameters and package versions.
 
-**Practical / evidence:** Write a Biopython parser and document structural features.
+The design formula must reflect the experiment. If batch and condition are perfectly confounded, the model cannot reliably separate their effects; no software command can repair a flawed design.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 5. Independent practice
+Write a short analysis plan for a hypothetical two-condition experiment with at least three biological replicates per group. Identify the primary contrast, possible confounders, quality checks and multiple-testing correction. Explain why statistical significance is not the same as biological importance.
+
+### 6. Knowledge check
+1. What does an RNA-Seq count matrix contain?  
+   **Answer:** Gene or feature counts across samples, with rows representing features and columns representing samples.
+2. Why are raw counts not directly comparable?  
+   **Answer:** Library sizes and composition can differ between samples.
+3. Why are biological replicates important?  
+   **Answer:** They estimate biological variability and support inference beyond technical repeatability.
+4. What does a batch term in a design formula represent?  
+   **Answer:** A measured source of systematic variation that may need to be accounted for, if the design allows it.
+5. Does an adjusted p-value measure effect size?  
+   **Answer:** No. It addresses multiple testing; effect size is represented separately, for example by a log2 fold change.
+
+### 7. Mastery evidence
+Submit the data provenance, metadata table, design formula rationale, analysis script, QC plots, results table and limitations. Label synthetic data clearly and do not make clinical claims.
+
+### 8. References
+- Bioconductor documentation: https://www.bioconductor.org/help/ — free official resources.
+- DESeq2 vignette: https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html — free package documentation.
+- Love, Huber and Anders, *Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2*: https://doi.org/10.1186/s13059-014-0550-8 — open-access research article.
+- RNA-Seq course materials, Harvard Chan Bioinformatics Core: https://hbctraining.github.io/ — free training material; check each module's current status.
+
+## Day 5: Variant analysis pipeline lab — reproducibility and quality review
+
+**Study time:** 120–150 minutes  
+**Prerequisites:** FASTQ quality, mapping, BAM/VCF concepts and workflow reproducibility.  
+**Tools:** A small synthetic or public teaching dataset, FastQC, BWA, SAMtools, a variant caller and a workflow engine. Use a controlled local environment.
+
+### Learning outcomes
+1. Assemble the stages of a small variant-analysis workflow.
+2. Validate sample, reference and file provenance before computation.
+3. Interpret mapping, depth, allele balance and filtering metrics.
+4. Distinguish candidate variant calls from validated biological conclusions.
+5. Produce a reproducible report with explicit limitations and no unsupported clinical interpretation.
+
+### 1. Define the analysis question
+A variant pipeline is only meaningful relative to an assay and reference. Record organism, genome build/accession, sample type, sequencing platform, read layout, expected ploidy and analysis objective. A human variant workflow requires appropriate governance, consent and privacy controls; this lesson uses synthetic or approved non-identifiable data only.
+
+### 2. Pipeline stages
+A simplified short-read workflow:
+1. verify checksums and sample metadata;
+2. inspect FASTQ quality;
+3. decide whether adapter/quality trimming is justified;
+4. align reads to a named reference;
+5. sort and index alignments;
+6. assess mapping quality, coverage and duplicates;
+7. call candidate variants;
+8. filter and annotate according to the stated research question;
+9. review candidate sites and record provenance.
+
+Each stage can introduce bias. Reference choice, mapping ambiguity, low coverage, sequencing errors and contamination can all affect results.
+
+### 3. Worked interpretation: allele fraction
+At a diploid heterozygous site with balanced sampling, one might expect roughly half the reads to support each allele. If 18 of 40 reads support the alternate allele, the observed alternate allele fraction is 18/40 = 0.45. This is compatible with a heterozygous call under some contexts, but the fraction alone does not prove genotype. Mapping bias, copy-number variation, contamination, strand bias and sampling variation matter.
+
+### 4. Guided lab
+1. Use a supplied small synthetic FASTQ and reference.
+2. Verify SHA-256 checksums and record the reference build.
+3. Run FastQC and save the report.
+4. Align with the documented BWA command.
+5. Sort/index with SAMtools and inspect alignment statistics.
+6. Run the teaching variant caller if the dataset is designed for it; otherwise analyze a supplied synthetic VCF.
+7. Inspect depth, allele fraction, quality and filter fields for three sites.
+8. Write a report that separates raw observations from interpretation.
+
+### 5. Quality and reproducibility review
+A valid run record includes tool versions, parameters, reference checksum, input checksum, sample sheet, workflow commit, output checksums and warnings. If the pipeline fails, preserve the log and explain the failure rather than manually editing output files to make the report appear complete.
+
+### 6. Independent practice
+Create a small automated quality gate that fails when required inputs are missing, the reference checksum differs, the sample identifier is duplicated or the output VCF has no header. Add tests using intentionally malformed files. Do not write a gate that silently drops unexpected records.
+
+### 7. Knowledge check
+1. Why record the reference genome build?  
+   **Answer:** Coordinates and sequence content differ between builds; variant positions are not meaningful without reference context.
+2. What does alternate allele fraction measure?  
+   **Answer:** The fraction of reads at a site supporting the alternate allele under the caller's definitions.
+3. Does an allele fraction near 0.5 prove heterozygosity?  
+   **Answer:** No. Other biological and technical explanations must be considered.
+4. Why preserve pipeline logs?  
+   **Answer:** They support reproducibility, debugging and provenance.
+5. Is a candidate VCF call a clinical diagnosis?  
+   **Answer:** No. Clinical interpretation requires validated methods, qualified review and appropriate evidence.
+
+### 8. Mastery evidence
+Submit a reproducible pipeline or documented analysis of supplied synthetic outputs, checksums, QC report, alignment metrics, variant review table and limitations. Explicitly state whether the variant caller was executed or the VCF was supplied.
+
+### 9. References
+- SAMtools documentation: https://www.htslib.org/doc/samtools.html — free tool reference.
+- BWA source and documentation: https://github.com/lh3/bwa — open-source project; verify version and licence.
+- VCF specification: https://samtools.github.io/hts-specs/VCFv4.3.pdf — free technical specification.
+- GATK documentation: https://gatk.broadinstitute.org/hc/en-us — free technical documentation.
+- GA4GH standards: https://www.ga4gh.org/product/ — open standards and specifications; review individual terms.
+
+## Day 6: Biopython and structural bioinformatics data
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Python, FASTA/FASTQ, sequence alignment and basic protein structure concepts.  
+**Tools:** Python 3.11+, Biopython, small public protein structures from the Protein Data Bank, and optional molecular visualization software.
+
+### Learning outcomes
+1. Parse FASTA and sequence records with Biopython.
+2. Retrieve and validate metadata for a protein structure file.
+3. Distinguish residues, atoms, chains, models and alternate locations.
+4. Calculate a simple sequence or structural summary reproducibly.
+5. Identify limitations in structure resolution, missing residues and predicted versus experimental models.
+
+### 1. Sequence and structure are different representations
+A protein sequence is a linear chain of amino-acid residues. A structural model describes three-dimensional coordinates for atoms or representative residues. A structure may be incomplete: flexible regions, unresolved residues, alternate conformations or experimental limitations can create gaps. A coordinate file is not necessarily a complete representation of the protein in solution.
+
+### 2. Parse FASTA with Biopython
+```python
+from Bio import SeqIO
+
+for record in SeqIO.parse("proteins.fasta", "fasta"):
+    print(record.id, len(record.seq), record.seq[:20])
+```
+
+The parser returns sequence records with identifiers, descriptions and sequence data. Validate the identifiers and alphabet for your analysis rather than assuming every FASTA file follows the same header convention.
+
+### 3. Parse a structure
+Biopython's PDB parser can read a PDB-format file. Iterate over models, chains, residues and atoms. Be aware that structures may contain multiple models (for example, NMR ensembles), hetero-residues, alternate atom locations and missing coordinates. Select a model and chain deliberately and record that selection.
+
+### 4. Worked structural summary
+For a selected chain, count standard amino-acid residues and identify residues with CA atoms. The number of CA coordinates may be smaller than the expected sequence length because unresolved residues may be absent. Do not silently treat a missing coordinate as a deletion in the biological sequence.
+
+### 5. Guided lab
+1. Download a small structure with a known PDB identifier from the RCSB PDB.
+2. Record its accession, release date, experimental method and resolution where applicable.
+3. Parse the structure using Biopython.
+4. List model IDs, chain IDs and residue counts.
+5. Identify missing residues or chain breaks using metadata where available.
+6. Compare the chain sequence extracted from coordinates with the deposited polymer sequence.
+7. Save the exact code, file checksum and package version.
+
+### 6. Independent practice
+Choose one non-clinical teaching protein and produce a short structural data dossier. Include accession, organism, chain, sequence length, coordinate coverage, experimental/prediction status and caveats. Compare one structural observation with a sequence-based hypothesis, but do not claim function from a visual impression alone.
+
+### 7. Knowledge check
+1. What is a FASTA record?  
+   **Answer:** A sequence entry with a header and sequence text.
+2. What is a chain in a protein structure file?  
+   **Answer:** A polymer chain represented by residues and atoms within a model.
+3. Why can coordinate-derived sequence be shorter than the deposited sequence?  
+   **Answer:** Some residues may be unresolved or absent from the coordinate model.
+4. What does experimental resolution describe?  
+   **Answer:** A measure of the detail of an experimental structure determination; lower Å values generally indicate finer resolution for crystallographic structures.
+5. Is a structure prediction equivalent to an experimentally solved structure?  
+   **Answer:** No. They have different evidence, uncertainty and validation characteristics.
+
+### 8. Mastery evidence
+Submit code, accession and file checksum, parser output, chain/residue summary, sequence comparison and a limitations note. Cite the data source and do not redistribute files without checking their terms.
+
+### 9. References
+- Biopython Tutorial and Cookbook: https://biopython.org/DIST/docs/tutorial/Tutorial.html — free documentation.
+- RCSB Protein Data Bank: https://www.rcsb.org/ — public structural data; check each entry's data and attribution terms.
+- wwPDB documentation: https://www.wwpdb.org/documentation — free data-format and validation guidance.
+- PDBx/mmCIF resources: https://mmcif.wwpdb.org/ — free format documentation.
+- Biopython PDB module: https://biopython.org/docs/latest/api/Bio.PDB.html — free API documentation.
 
 ## Day 7: ML for structural biology
 
