@@ -635,6 +635,49 @@ app.post("/api/files/:fileId/confirm", authenticate, asyncRoute(async (req, res)
   }
 }));
 
+app.put("/api/files/:fileId/content", authenticate, express.raw({ type: "application/octet-stream", limit: "20mb" }), asyncRoute(async (req, res) => {
+  const asset = await prisma.fileAsset.findUnique({ where: { id: req.params.fileId } });
+  if (!asset) return res.status(404).json({ error: "File not found." });
+  if (asset.ownerId !== req.user!.id && req.user!.role !== "ADMIN") return res.status(403).json({ error: "You cannot upload to this file." });
+  if (!Buffer.isBuffer(req.body) || req.body.length !== asset.sizeBytes || req.body.length > 20 * 1024 * 1024) {
+    return res.status(400).json({ error: "Uploaded bytes must match the registered file size and remain within 20 MB." });
+  }
+  try {
+    const uploaded = await fetch(presignStorageObject("PUT", asset.objectKey, 60), {
+      method: "PUT",
+      headers: { "Content-Type": asset.contentType },
+      body: req.body
+    });
+    if (!uploaded.ok) return res.status(502).json({ error: "Private object storage rejected the upload." });
+    const check = await fetch(presignStorageObject("HEAD", asset.objectKey, 60), { method: "HEAD" });
+    const actualSize = Number(check.headers.get("content-length") || 0);
+    if (!check.ok || actualSize !== asset.sizeBytes) return res.status(502).json({ error: "Storage did not confirm the uploaded object size." });
+    await audit(req, "FILE_ASSET_UPLOADED", "FileAsset", asset.id, { sizeBytes: actualSize });
+    return res.status(201).json({ uploaded: true, asset: { id: asset.id, fileName: asset.fileName, contentType: asset.contentType, sizeBytes: actualSize } });
+  } catch (error) {
+    return res.status(503).json({ error: error instanceof Error ? error.message : "Private file storage is unavailable." });
+  }
+}));
+
+app.get("/api/files/:fileId/content", authenticate, asyncRoute(async (req, res) => {
+  const asset = await prisma.fileAsset.findUnique({ where: { id: req.params.fileId } });
+  if (!asset) return res.status(404).json({ error: "File not found." });
+  if (asset.ownerId !== req.user!.id && req.user!.role !== "ADMIN") return res.status(403).json({ error: "You cannot download this file." });
+  try {
+    const downloaded = await fetch(presignStorageObject("GET", asset.objectKey, 60));
+    if (!downloaded.ok) return res.status(downloaded.status === 404 ? 404 : 502).json({ error: "Private storage could not return this file." });
+    const bytes = Buffer.from(await downloaded.arrayBuffer());
+    if (bytes.length !== asset.sizeBytes) return res.status(502).json({ error: "Stored file size does not match its registered metadata." });
+    const safeName = asset.fileName.replace(/[^a-zA-Z0-9._-]+/g, "_").slice(0, 120) || "download";
+    res.setHeader("Content-Type", asset.contentType);
+    res.setHeader("Content-Length", String(bytes.length));
+    res.setHeader("Content-Disposition", "attachment; filename=\"" + safeName + "\"; filename*=UTF-8''" + encodeURIComponent(asset.fileName));
+    return res.status(200).send(bytes);
+  } catch (error) {
+    return res.status(503).json({ error: error instanceof Error ? error.message : "Private file storage is unavailable." });
+  }
+}));
+
 app.get("/api/files/:fileId/download-url", authenticate, asyncRoute(async (req, res) => {
   const asset = await prisma.fileAsset.findUnique({ where: { id: req.params.fileId } });
   if (!asset) return res.status(404).json({ error: "File not found." });
