@@ -296,6 +296,10 @@ Choose the best answer for each question. Try to answer before revealing the exp
 - Syntax errors prevent parsing; runtime errors occur during execution.
 - A reliable beginner workflow is predict → run → inspect → explain → test again.
 
+### Mastery evidence
+
+Submit the two small programs, a trace of one expression evaluation, an explanation of one syntax or runtime error you corrected, and test output for normal and boundary inputs. A learner should be able to explain why each result is correct, not merely show that the program ran.
+
 ## 11. References and further study
 
 The following resources are selected for this lesson's exact topics. Access and licensing are not interchangeable: free-to-read does not automatically mean open-licensed.
@@ -1148,7 +1152,7 @@ For each requirement, write a Boolean expression before writing Python.
 
 For each one, test all meaningful edge cases. In particular, test values exactly on a threshold: 100, 50, 0 and 40.
 
-## 9. Independent practical lab
+## 9. Independent practice — practical lab
 
 Write a Python function called `classify_temperature(celsius)` that returns:
 
@@ -3243,6 +3247,8 @@ These tasks bring together two different ways of specifying computation:
 
 The common engineering discipline is the same: specify behaviour before implementation, make assumptions explicit, and test edge cases.
 
+### Learning outcomes
+
 ### 2. Capstone outcomes and acceptance criteria
 
 By the end, you should be able to:
@@ -3380,7 +3386,7 @@ Run `python -m pytest -q`. If pytest is not installed, install it in a virtual e
 4. For a NaN failure, remember that NaN does not behave like an ordinary finite number; use `math.isfinite`.
 5. Re-run the full suite after the smallest correction.
 
-### 7. Independent software challenges
+### 7. Independent practice and software challenges
 
 - **Introductory:** add a `median` field. Sort a copy of the score list, not the caller's list. Explain the even- and odd-length cases.
 - **Intermediate:** accept a generator expression as input and show that your function consumes it only once. Explain why an iterable is not necessarily a reusable collection.
