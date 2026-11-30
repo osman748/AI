@@ -616,6 +616,29 @@ A room-monitoring device can:
 
 Keep all actuators simulated. If a physical board is used, restrict the experiment to documented low-voltage peripherals.
 
+### Worked example: detect a missed sampling deadline
+
+Assume a sensor task is scheduled every 100 ms and a processing task normally consumes 12 ms per sample. If the processing task is blocked for 140 ms by an unbounded operation, at least one sampling deadline may be missed. A correct design should define whether samples are queued, dropped or coalesced, and how the missed deadline is recorded. The right policy depends on whether the application needs every sample or only the latest state. A queue that grows without bound is not a valid solution to sustained overload.
+
+### Guided practice
+1. Write the timing budget for sensor read, validation, queue transfer and publication.
+2. Implement a bounded queue and choose an explicit full-queue policy.
+3. Simulate sensor disconnect and out-of-range data.
+4. Add a watchdog or health signal appropriate to the simulator/board.
+5. Inject processing delay and record deadline misses.
+6. Verify recovery after the sensor returns.
+7. Compare measured timing with the stated budget and explain measurement uncertainty.
+
+### Independent practice
+Change the project to a battery-powered device that samples every second and transmits a summary every minute. Estimate active and sleep time, define a power-aware sampling policy, and test how missed network connectivity affects the data buffer. State which behaviours are simulated and which were measured on hardware.
+
+### Knowledge check
+1. What is a deadline miss? **Answer:** A required task or response does not complete by its specified time.
+2. Why bound a queue? **Answer:** To prevent unbounded memory growth when production exceeds consumption.
+3. Should every sensor application drop old samples? **Answer:** No; the correct policy depends on the semantics and freshness requirements.
+4. What does a watchdog detect? **Answer:** A failure to make expected progress within a configured interval; it does not prove the whole system is correct.
+5. Why distinguish simulated from measured timing? **Answer:** A simulator may not model real hardware scheduling, interrupt latency, cache behaviour or peripheral timing.
+
 ### 3. Assessment rubric
 | Criterion | Weight | Evidence |
 |---|---:|---|
