@@ -1626,50 +1626,333 @@ Submit the worker-pool source, unit tests, race-detector output for the intentio
 - Go documentation, race detector: https://go.dev/doc/articles/race_detector — free official guidance.
 - Go Tour, concurrency: https://go.dev/tour/concurrency/1 — free interactive learning material.
 
-## Day 17: Distributed key-value systems
+## Day 17: Distributed key-value stores, replication and consistency
 
-**Lesson**  
-Explain partitioning, replication, leader/follower roles and consistency trade-offs.
+**Study time:** 110–140 minutes  
+**Prerequisites:** Go concurrency, network sockets, key-value data structures, failure modes and basic database transactions.  
+**Tools:** Go 1.22+, local terminal and three local processes or a deterministic simulator. Do not expose test nodes to a public network.
 
-**Practical**  
-Design a toy replicated key-value store.
+### Learning outcomes
+1. Explain why distributed key-value stores replicate state across nodes.
+2. Distinguish leader-based replication, primary/backup replication and peer-to-peer approaches.
+3. Define consistency, availability and partition tolerance in the context of a concrete operation.
+4. Trace a write through a leader and follower, including acknowledgement policy.
+5. Design a failure matrix for node crashes, message loss, delay and network partition.
 
-**Evidence / check**  
-Create a failure matrix for node loss.
+### 1. Why distribute a key-value store?
+A single-node map is easy to reason about but has a single failure domain and limited capacity. Replication stores copies of data on multiple nodes so the service can survive some failures and potentially serve more reads. Replication introduces a new problem: copies can disagree when messages are delayed, lost or reordered.
 
-## Day 18: Raft consensus
+A distributed system must define what a successful write means. Does the leader acknowledge after writing locally? After one follower confirms? After a majority? Each policy changes durability and availability during failures. The API contract must state the guarantee.
 
-**Lesson**  
-Explain terms, elections, log replication, commit index and safety.
+### 2. Replication roles and consistency
+In a leader-based system, clients send writes to a leader. The leader orders updates and propagates them to followers. Followers apply updates in the agreed order. Reads may go to the leader or followers, but follower reads can be stale unless the system adds synchronization or a consistency guarantee.
 
-**Practical**  
-Trace three-node election and replicated write.
+**Strong consistency** is a broad term often used for linearizable operations: each operation appears to take effect atomically at some point between invocation and response, respecting real-time order. **Eventual consistency** means replicas converge if updates stop and communication resumes, but reads may temporarily differ. Do not use these terms without stating the exact property being claimed.
 
-**Evidence / check**  
-Explain leader crash and partition cases.
+### 3. Worked example: three replicas
+Nodes A, B and C begin with `balance=100`. Client requests `balance := 80`.
+- A is leader and appends update 17 to its log.
+- A sends update 17 to B and C.
+- B acknowledges receipt; C is temporarily unreachable.
+- Under a majority acknowledgement rule, A plus B form a majority of three, so A can commit update 17.
+- If A fails, B and C can participate in a new leader election; the new leader must preserve committed entries.
 
-## Day 19: Integrated retrieval service
+This simplified example omits terms, log matching and election restrictions. Those are central to Raft and will be formalized on Day 18.
 
-**Lesson**  
-Connect crawler, document store, inverted index, query endpoint and replicated metadata.
+### 4. Failure matrix
+For each scenario, state client-visible behaviour, data-loss risk and recovery:
+- leader crashes before replication;
+- leader crashes after one follower stores the update but before quorum;
+- leader crashes after quorum commit;
+- follower crashes;
+- network partition isolates the leader from a majority;
+- network partition separates a minority from a majority;
+- messages are delayed or duplicated.
 
-**Practical**  
-Build a local search prototype or a simulated architecture.
+Do not assume that a timeout means an operation failed. A client may time out after the server committed the write but before the response arrived. Retrying without an idempotency strategy can create duplicate effects.
 
-**Evidence / check**  
-Submit diagram, tests and retry/idempotency notes.
+### 5. Guided simulator
+Build a deterministic simulator with three in-memory nodes. Each node stores:
+- node ID and role;
+- term or epoch;
+- append-only operation log;
+- commit index;
+- reachable peer set.
 
-## Day 20: Capstone and defense
+Implement a write operation that appends to the leader, sends to reachable followers and commits only when the configured acknowledgement rule is satisfied. Add a switch that drops messages to one node. Keep the simulator deterministic by controlling message delivery order.
 
-**Lesson**  
-Evaluate OS, networking, retrieval, concurrency and consensus design with limitations stated.
+### 6. Independent practice
+Write a client API with `PUT key value` and `GET key`. Specify whether reads are leader-only or may be served by followers. Include request IDs so a retry can be deduplicated. Produce a table comparing local acknowledgement, one-follower acknowledgement and majority acknowledgement under each failure scenario.
 
-**Practical**  
-Submit source, traces, tests, report and oral explanation.
+### 7. Knowledge check
+1. Why can replicated values disagree temporarily?  
+   **Answer:** Messages can be delayed, lost or reordered, and nodes may fail before applying an update.
+2. What does a majority of three mean?  
+   **Answer:** Two nodes; it allows progress when one node is unavailable, subject to the protocol's safety rules.
+3. Does a client timeout prove that a write did not commit?  
+   **Answer:** No. The response may be lost after the server committed the operation.
+4. What is eventual consistency?  
+   **Answer:** Replicas converge after updates stop and communication resumes, but intermediate reads may be stale.
+5. Why are idempotency keys useful?  
+   **Answer:** They allow a repeated request to be recognized as the same logical operation rather than applied twice.
 
-**Evidence / check**  
-Rubric: correctness 30%, systems reasoning 20%, retrieval evaluation 20%, tests 15%, communication 15%.
+### 8. Mastery evidence
+Submit simulator source and tests, the failure matrix, the write-acknowledgement contract, and a design note explaining which consistency property your API actually guarantees.
 
+### 9. References
+- Gilbert and Lynch, *Brewer's conjecture and the feasibility of consistent, available, partition-tolerant web services*: https://doi.org/10.1145/564585.564601 — research paper; access may vary.
+- Herlihy and Shavit, *The Art of Multiprocessor Programming* — textbook; print access may be paid.
+- Kleppmann, *Designing Data-Intensive Applications*, Chapters 5–9 — book; paid access may apply.
+- Raft paper, Ongaro and Ousterhout: https://raft.github.io/raft.pdf — free author-hosted paper and visual materials.
 
-## Assessment
-Submit a reproducible repository, test results, sanitized packet evidence where relevant, retrieval evaluation, architecture diagrams, failure analysis and a short oral defense. Cite code and data. Do not capture traffic without authorization.
+## Day 18: Raft consensus, elections and replicated logs
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Day 17's replication model, network partitions, append-only logs and state machines.  
+**Tools:** Go or Python, Raft visualizer at https://thesecretlivesofdata.com/raft/ (optional), and the Raft paper.
+
+### Learning outcomes
+1. Define Raft terms, leader, follower and candidate roles.
+2. Trace an election using RequestVote messages and election timeouts.
+3. Explain AppendEntries, log matching, commit index and state-machine application.
+4. Explain why a candidate's log freshness matters for election safety.
+5. Analyze leader crash, split votes and network partitions without assuming that every node can safely accept writes.
+
+### 1. Raft's purpose
+Consensus allows a set of nodes to agree on an ordered sequence of commands despite some failures. Raft separates the problem into leader election, log replication and safety rules. A node is normally a follower; after an election timeout without hearing from a valid leader, it may become a candidate, increment its term and request votes. A candidate that receives votes from a majority becomes leader for that term.
+
+Terms act like logical epochs. A node that learns of a higher term updates its term and reverts to follower. A leader is not simply the node with the most recent wall-clock timestamp.
+
+### 2. Worked election: three nodes
+Initially A, B and C are followers in term 4. A's election timeout expires:
+1. A increments to term 5 and becomes candidate.
+2. A votes for itself and sends RequestVote(term 5) to B and C.
+3. B has not voted in term 5 and considers A's log sufficiently up to date, so B grants its vote.
+4. A has two of three votes and becomes leader.
+5. A sends periodic heartbeats (AppendEntries with no entries) to maintain authority.
+
+If B and C both start elections at nearly the same time, votes may split and no candidate obtains a majority. New randomized election timeouts reduce repeated collisions; a later election can succeed.
+
+### 3. Log replication
+A client command is appended to the leader's log. The leader sends AppendEntries to followers. A follower accepts entries only when the preceding log index and term match its own log. This log-matching property helps prevent divergent histories. Once a log entry is replicated to a majority under Raft's commit rules, the leader can advance its commit index and apply committed commands to its state machine.
+
+A critical detail: the simplified phrase “majority replicated means committed” has term-related constraints in Raft. In particular, a leader advances commit index directly by counting replicas for an entry from its current term; prior-term entries become committed indirectly when a current-term entry commits. Use the paper's exact rule when implementing.
+
+### 4. Worked partition scenario
+A three-node cluster has A as leader. A becomes isolated from B and C:
+- A cannot contact a majority, so it cannot safely commit new writes.
+- B and C can form a majority and elect a new leader if election conditions permit.
+- The minority-side A may still believe it is leader temporarily, but its uncommitted entries cannot override the majority's committed history.
+- When connectivity returns, A observes a higher term and steps down; log reconciliation removes conflicting uncommitted suffixes as required.
+
+The safety rule protects committed history. Availability is reduced on the minority side by design.
+
+### 5. Guided trace
+Create a table with columns: event, node A term/role, node B term/role, node C term/role, log indexes, commit index. Trace:
+1. election of A;
+2. client write x=1;
+3. replication to B and C;
+4. A crashes;
+5. B wins a new election;
+6. client write x=2;
+7. A restarts with stale state and rejoins.
+
+Then repeat with the first write only on A and not committed. Explain why a new leader may discard the uncommitted entry.
+
+### 6. Independent practice
+Implement a small event-driven Raft teaching simulator. It must model:
+- terms and randomized election deadlines (use a deterministic seeded random source in tests);
+- one vote per node per term;
+- RequestVote log-freshness comparison;
+- AppendEntries previous-index/previous-term checks;
+- commit index and applied index;
+- message loss and partitions.
+
+Do not present a partial teaching simulator as a production consensus implementation. State which protocol details, persistence guarantees and crash-recovery semantics it omits.
+
+### 7. Knowledge check
+1. What triggers a follower to become a candidate?  
+   **Answer:** An election timeout without a valid leader heartbeat.
+2. How many votes are required in a three-node cluster?  
+   **Answer:** Two, a strict majority.
+3. Why does a candidate's log freshness matter?  
+   **Answer:** To prevent a leader with an incomplete log from winning and losing previously committed entries.
+4. Can an isolated minority leader commit new entries in a three-node cluster?  
+   **Answer:** No, it cannot reach a majority.
+5. Does every entry replicated to a majority become committed immediately under a simple count rule?  
+   **Answer:** Not without Raft's term-specific commit rule; current-term entries are directly committed by majority replication, and earlier entries are committed indirectly.
+
+### 8. Mastery evidence
+Submit the event trace, simulator tests for split votes and partitions, a log-matching explanation, and a short safety argument identifying which Raft guarantees your simulator implements and which it does not.
+
+### 9. References
+- Ongaro and Ousterhout, *In Search of an Understandable Consensus Algorithm (Extended Version)*: https://raft.github.io/raft.pdf — free paper.
+- Raft visualization: https://thesecretlivesofdata.com/raft/ — free interactive teaching aid.
+- Raft website and resources: https://raft.github.io/ — free materials.
+- Diego Ongaro's dissertation: https://web.stanford.edu/~ouster/cgi-bin/papers/OngaroPhD.pdf — free author-hosted research.
+
+## Day 19: Integrated retrieval service, API design and operational correctness
+
+**Study time:** 120–150 minutes  
+**Prerequisites:** Crawler design, inverted index, TF-IDF, search evaluation, Go concurrency, HTTP APIs and distributed-state concepts.  
+**Tools:** Go or Python, SQLite or local files, Git, curl and a test runner. A single-machine version is the required baseline; replication is an optional extension.
+
+### Learning outcomes
+1. Define a clear boundary between crawling, indexing, query serving and persistence.
+2. Build a local retrieval service with an HTTP search endpoint.
+3. Make indexing idempotent so replaying a document does not create duplicate postings.
+4. Test API validation, ranking determinism and failure behaviour.
+5. Document how a future distributed deployment would handle replicas, retries and stale indexes.
+
+### 1. Architecture and contracts
+Separate the service into components:
+- **Fetcher:** retrieves permitted documents and records status/provenance.
+- **Parser:** converts HTML or text into normalized document content.
+- **Indexer:** updates the forward store and inverted index.
+- **Query engine:** parses query terms, retrieves candidates and ranks them.
+- **HTTP API:** validates requests and returns a versioned response.
+- **Storage:** persists documents, postings, timestamps and index version.
+
+A clear interface makes testing possible. The fetcher should not know how ranking works; the query handler should not fetch arbitrary URLs as a side effect.
+
+### 2. Worked request lifecycle
+A client sends `GET /search?q=memory+management&limit=5`.
+1. API validates query length and result limit.
+2. Query parser applies the same tokenization policy as indexing.
+3. Query engine retrieves postings for each term.
+4. Candidate documents are scored using the documented ranking formula.
+5. Results are sorted by descending score and stable document ID.
+6. API returns document metadata, score and index version.
+
+If the index is empty, return a valid empty result rather than a server error. If the query is invalid, return a 4xx response with a safe explanation.
+
+### 3. Guided implementation
+Build the baseline with a local document directory and SQLite or JSONL:
+- `POST /admin/documents` accepts a local document identifier and text; do not accept arbitrary remote URLs.
+- `GET /search?q=...` returns ranked documents.
+- `GET /documents/:id` returns metadata and stored text for local test documents.
+- `GET /health` returns process readiness and index version.
+
+Use a small fixture corpus from earlier lessons. Add request validation, maximum body size, deterministic ordering and structured errors. Keep administrative ingestion separate from public search.
+
+### 4. Idempotency and consistency
+Give each source document a stable ID and content hash. Re-ingesting unchanged content should not duplicate postings. If content changes, replace the old document's postings transactionally before adding new postings. A crash during an update must not leave a half-updated index; use a database transaction or write-new-then-swap strategy.
+
+If you add replicas, specify how a new index version becomes visible. Do not let a query combine postings from incompatible index generations.
+
+### 5. Guided tests
+Test:
+1. empty query;
+2. query with only unknown terms;
+3. a document with repeated terms;
+4. duplicate ingestion of the same ID and content;
+5. update of an existing document;
+6. malformed request body;
+7. maximum query and result-limit boundaries;
+8. deterministic tie-breaking;
+9. interrupted ingestion and recovery.
+
+For each test, state the expected status code, response shape and storage invariant.
+
+### 6. Independent practice
+Add an evaluation endpoint or script that runs the judged queries from Day 14 and reports precision@k and MAP. Compare the current scorer with a lexical baseline. Produce a reproducible container or setup script, architecture diagram, API contract and short operational runbook.
+
+### 7. Knowledge check
+1. Why separate the fetcher from the query engine?  
+   **Answer:** It isolates side effects and makes indexing and retrieval independently testable.
+2. What does idempotent ingestion mean?  
+   **Answer:** Repeating the same logical ingestion does not create duplicate or inconsistent state.
+3. Why use a content hash?  
+   **Answer:** To detect unchanged content and identify updates reproducibly.
+4. Why return an index version?  
+   **Answer:** It helps trace which corpus snapshot produced a result and diagnose stale or mixed indexes.
+5. Should a public search endpoint fetch arbitrary URLs supplied by a query parameter?  
+   **Answer:** No. That creates security and SSRF risks and mixes query serving with untrusted network access.
+
+### 8. Mastery evidence
+Submit source, tests, sample requests/responses, schema, architecture diagram, evaluation metrics and a runbook. The service must be reproducible from a clean checkout and must not require paid APIs.
+
+### 9. References
+- OpenAPI Specification: https://spec.openapis.org/oas/latest.html — free specification.
+- SQLite documentation: https://www.sqlite.org/docs.html — free documentation.
+- Go net/http documentation: https://pkg.go.dev/net/http — free API reference.
+- Python `http.server` documentation: https://docs.python.org/3/library/http.server.html — suitable for local tests, not production deployment.
+- OWASP API Security Top 10: https://owasp.org/API-Security/ — free security guidance.
+
+## Day 20: Systems capstone, reproducibility and technical defense
+
+**Study time:** 2–3 project days plus a 20–30 minute defense  
+**Prerequisites:** All Year 3 lessons.  
+**Tools:** Git, language toolchains used in the project, a local network test environment and a presentation or diagram tool.
+
+### Capstone brief
+Design, implement and evaluate a small retrieval service that demonstrates systems reasoning across process execution, virtual memory, concurrency, networking, information retrieval and distributed-state trade-offs. A local single-node service is the required deliverable. A multi-node consensus simulator is an extension; do not sacrifice a correct, testable baseline to create a fragile distributed demo.
+
+### Learning outcomes
+You will demonstrate that you can:
+1. translate a problem statement into measurable requirements;
+2. design and implement a crawler/index/search pipeline with explicit safety boundaries;
+3. analyze networking behaviour using reproducible evidence;
+4. use concurrency safely with cancellation and bounded resource use;
+5. evaluate retrieval quality against human relevance judgments;
+6. explain a distributed replication design and its failure limitations;
+7. communicate results, limitations and reproducibility to a technical audience.
+
+### 1. Required deliverables
+- **Problem and scope:** target users, information need, non-goals and ethical constraints.
+- **Architecture:** component diagram, data flow, trust boundaries and failure points.
+- **Implementation:** source code, setup instructions, configuration example without secrets and versioned API contract.
+- **Retrieval:** corpus, tokenizer, index format, ranking formula and query endpoint.
+- **Testing:** unit tests, integration tests, edge cases, race-detector output if using Go, and failure-injection results.
+- **Evaluation:** judged queries, precision/recall and ranking metric results, error analysis.
+- **Networking evidence:** a sanitized trace of a local request and explanation of handshake, data transfer and close.
+- **Distributed reasoning:** a replication failure matrix and a Raft trace or simulator; clearly identify simulation assumptions.
+- **Reproducibility:** environment versions, exact commands, seed data, expected output and commit hash.
+- **Defense:** concise explanation, demonstration and response to questions.
+
+### 2. Suggested project milestones
+1. Define requirements and acceptance tests before coding.
+2. Build the document model and tokenizer.
+3. Implement the inverted index and deterministic ranking.
+4. Expose a local search API and validate inputs.
+5. Add bounded ingestion and safe retry behaviour.
+6. Build the judged evaluation set and record baseline metrics.
+7. Capture and annotate a local network exchange.
+8. Add failure tests and a distributed consistency design note.
+9. Reproduce the full project from a clean checkout.
+10. Prepare the technical defense and limitations statement.
+
+### 3. Assessment rubric
+| Criterion | Weight | Evidence |
+|---|---:|---|
+| Correctness and requirements | 20% | Acceptance tests and working demo |
+| Systems and architecture reasoning | 20% | Diagrams, trade-offs and failure analysis |
+| Retrieval quality and evaluation | 20% | Judgments, metrics and error analysis |
+| Software quality and security | 15% | Tests, validation, bounded work and safe handling |
+| Reproducibility | 10% | Clean setup and repeatable results |
+| Technical communication | 15% | Report and oral defense |
+
+A project cannot pass solely through a polished presentation if the core implementation is not reproducible. Missing or fabricated test evidence is a serious academic-integrity failure.
+
+### 4. Oral defense prompts
+Be prepared to answer:
+- Why did you choose this index and ranking method?
+- Which workload assumptions affect your design?
+- What happens if a document is ingested twice?
+- How does your service respond to slow clients and cancelled work?
+- What evidence supports your retrieval-quality claim?
+- What can and cannot be concluded from your packet capture?
+- Which distributed consistency guarantee does your design provide, and which does it not provide?
+- What is the most important limitation and the next experiment you would run?
+
+### 5. Mastery evidence and submission checklist
+Submit a tagged Git commit, repository URL, reproducibility transcript, architecture and sequence diagrams, test report, evaluation dataset and metrics, sanitized packet trace, failure matrix, written report and defense recording or assessor notes. Include a statement identifying any uncompleted extension. The assessor should be able to reproduce the baseline without access to your personal machine.
+
+### 6. References
+- Git documentation: https://git-scm.com/doc — free official documentation.
+- OpenAPI Specification: https://spec.openapis.org/oas/latest.html — free standard.
+- *Operating Systems: Three Easy Pieces*: https://pages.cs.wisc.edu/~remzi/OSTEP/ — free online textbook.
+- *Introduction to Information Retrieval*: https://nlp.stanford.edu/IR-book/ — free online textbook.
+- Raft paper: https://raft.github.io/raft.pdf — free paper.
+- RFC 9293, TCP: https://www.rfc-editor.org/rfc/rfc9293 — free standard.
+
