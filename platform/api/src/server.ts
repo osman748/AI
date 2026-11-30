@@ -614,9 +614,8 @@ app.post("/api/files/:fileId/confirm", authenticate, asyncRoute(async (req, res)
   if (!asset) return res.status(404).json({ error: "File not found." });
   if (asset.ownerId !== req.user!.id && req.user!.role !== "ADMIN") return res.status(403).json({ error: "You cannot confirm this file." });
   try {
-    const check = await fetch(presignStorageObject("HEAD", asset.objectKey, 60), { method: "HEAD" });
-    if (!check.ok) return res.status(409).json({ error: "The uploaded object is not present in private storage yet." });
-    const actualSize = Number(check.headers.get("content-length") || 0);
+    const check = await s3.send(new HeadObjectCommand({ Bucket: storageBucket, Key: asset.objectKey }));
+    const actualSize = check.ContentLength ?? 0;
     if (actualSize !== asset.sizeBytes) return res.status(409).json({ error: "Uploaded file size does not match the registered file size.", expectedBytes: asset.sizeBytes, actualBytes: actualSize });
     await audit(req, "FILE_ASSET_UPLOADED", "FileAsset", asset.id, { sizeBytes: actualSize });
     return res.json({ confirmed: true, asset: { id: asset.id, fileName: asset.fileName, contentType: asset.contentType, sizeBytes: asset.sizeBytes } });
