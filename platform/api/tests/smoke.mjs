@@ -138,6 +138,12 @@ try {
   assert(outsiderUploadIntent.status === 403, "A different learner must not obtain a private upload URL.");
   const outsiderDownloadIntent = await fetch(base + "/api/files/" + fileRecord.asset.id + "/download-url", { headers: { Authorization: "Bearer " + outsider.token } });
   assert(outsiderDownloadIntent.status === 403, "A different learner must not obtain a private download URL.");
+  const uploadBytes = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { method: "PUT", headers: { Authorization: "Bearer " + learnerToken, "content-type": "application/octet-stream" }, body: Buffer.alloc(1234, "x") });
+  assert(uploadBytes.status === 503, "Private file proxy must fail closed when storage credentials are absent in CI.");
+  const outsiderUploadBytes = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { method: "PUT", headers: { Authorization: "Bearer " + outsider.token, "content-type": "application/octet-stream" }, body: Buffer.alloc(1234, "x") });
+  assert(outsiderUploadBytes.status === 403, "A different learner must not upload bytes to another learner's file.");
+  const outsiderDownloadBytes = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { headers: { Authorization: "Bearer " + outsider.token } });
+  assert(outsiderDownloadBytes.status === 403, "A different learner must not download another learner's file bytes.");
   const deniedFile = await fetch(base + "/api/files/" + fileRecord.asset.id, { headers: { Authorization: "Bearer " + adminLogin.token } });
   assert(deniedFile.status === 200, "Administrator file access should be allowed.");
   const history = await request("/api/me/quiz-attempts", { token: learnerToken });
