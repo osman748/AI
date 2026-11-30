@@ -15,6 +15,7 @@
     "test:smoke": "npm run db:import-curricula && node tests/smoke.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.850.0",
     "@prisma/client": "^6.19.0",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
