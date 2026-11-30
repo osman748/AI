@@ -221,29 +221,214 @@ Submit the source and build commands, Ghidra project notes, annotated control-fl
 - Intel Software Developer Manuals: https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html — free architecture reference.
 - Arm documentation: https://developer.arm.com/documentation — free documentation access varies by document.
 
-## Day 4: Dynamic analysis in isolation
+## Day 4: Dynamic analysis in an isolated laboratory
 
-**Concepts:** Use debugger breakpoints, memory inspection and controlled execution.
+**Study time:** 110–140 minutes  
+**Prerequisites:** Day 1 isolation rules, ELF inspection, Ghidra navigation, process and memory basics.  
+**Tools:** Disposable VM, debugger such as GDB, system-call tracer such as strace, a harmless self-built program and synthetic input files.
 
-**Practical / evidence:** Trace a toy program and record state transitions.
+### Learning outcomes
+1. Distinguish static analysis from dynamic analysis.
+2. Observe process execution, system calls and memory state in a controlled environment.
+3. Set breakpoints and inspect registers, stack frames and variables in a program you own.
+4. Correlate runtime observations with source and disassembly.
+5. Explain why observed behaviour is limited to the tested inputs and environment.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 1. Static and dynamic evidence
+Static analysis inspects a program without executing it. Dynamic analysis observes a program while it runs. Static evidence can identify imports, control-flow structure and suspicious constants; dynamic evidence can show actual paths, system calls and memory effects for a particular execution.
 
-## Day 5: Vulnerability classes
+Neither approach is complete. A program may behave differently for different inputs, environment variables, time, permissions or network conditions. Dynamic analysis can also alter timing and behaviour because instrumentation adds overhead.
 
-**Concepts:** Study buffer errors, integer issues, unsafe parsing and memory safety mitigations.
+### 2. Worked example: observe a file read
+Build a harmless C program that opens a local test file, reads a bounded number of bytes and prints the count. Run it under:
+```sh
+strace -e trace=openat,read,close ./reader sample.txt
+```
+Then use GDB to set a breakpoint at the read-handling function, step through the call and inspect the return value. Compare the observed calls with the source code. Do not trace personal files or processes outside the lab.
 
-**Practical / evidence:** Review intentionally vulnerable training code.
+### 3. Debugger essentials
+A debugger can:
+- set a breakpoint at a source line or function;
+- continue until the next breakpoint;
+- step over or into a function;
+- inspect local variables and registers;
+- view stack frames;
+- examine memory addresses.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+Optimized binaries may remove or transform variables, making source-level inspection incomplete. Use a debug build for the first exercise and compare with an optimized build afterwards.
 
-## Day 6: Fuzzing and sanitizers
+### 4. Guided lab
+1. Compile a simple file-reader with debug symbols.
+2. Use GDB to break before and after a read call.
+3. Record the return value for a normal file, an empty file and a missing file.
+4. Run strace and identify open, read and close operations.
+5. Compare the trace with source-level expectations.
+6. Repeat with an optimized build and document differences.
+7. Restore the VM snapshot after the exercise.
 
-**Concepts:** Coverage-guided fuzzing, corpus minimization, ASan/UBSan and crash triage.
+### 5. Independent practice
+Create a dynamic-analysis report with sample hash, VM snapshot ID, environment, exact input, commands, observed system calls, debugger observations and conclusion. Include one example of behaviour that cannot be inferred from the single run. Do not execute unknown malware or connect samples to the internet.
 
-**Practical / evidence:** Fuzz a local toy parser.
+### 6. Knowledge check
+1. What does dynamic analysis observe?  
+   **Answer:** Runtime behaviour under a particular execution, input and environment.
+2. Does one execution prove all program paths?  
+   **Answer:** No. It only exercises a subset of possible behaviour.
+3. Why can optimized code be harder to debug?  
+   **Answer:** Variables and control flow may be transformed or removed.
+4. What does strace show on Linux?  
+   **Answer:** System calls and signals observed for the traced process.
+5. Why isolate the lab?  
+   **Answer:** To reduce risk to host systems and unrelated networks.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 7. Mastery evidence
+Submit source, debug build, strace transcript, GDB notes and a comparison between static predictions and runtime observations. Include sample hash and environment details.
+
+### 8. References
+- GDB documentation: https://sourceware.org/gdb/documentation/ — free tool reference.
+- strace manual: https://strace.io/ — free tool documentation.
+- Linux man-pages: https://man7.org/linux/man-pages/ — free system-call references.
+- NIST SP 800-86, *Guide to Integrating Forensic Techniques into Incident Response*: https://csrc.nist.gov/pubs/sp/800/86/final — free official guidance.
+
+## Day 5: Vulnerability classes, secure coding and root-cause analysis
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** C memory safety, pointers, dynamic allocation, input validation and basic threat modelling.  
+**Tools:** Local toy programs, compiler warnings, AddressSanitizer, static analysis and unit tests. All examples must remain local and non-deployable.
+
+### Learning outcomes
+1. Distinguish a vulnerability class from a specific exploit.
+2. Explain common memory-safety and input-validation defects.
+3. Identify root causes in small intentionally vulnerable programs.
+4. Correct defects using bounds checks, safer APIs and explicit invariants.
+5. Write regression tests and describe residual risk.
+
+### 1. Vulnerability class versus exploit
+A vulnerability is a weakness that can violate a security property. An exploit is a technique that triggers or abuses a vulnerability. This lesson focuses on understanding and fixing root causes in toy code, not developing payloads against real software.
+
+Examples:
+- out-of-bounds access;
+- use-after-free;
+- integer overflow leading to undersized allocation;
+- format-string misuse;
+- path traversal caused by unsafe path construction;
+- missing authorization checks.
+
+### 2. Worked example: unsafe string copy
+```c
+#include <stdio.h>
+#include <string.h>
+
+void greet(const char *name) {
+    char message[16];
+    snprintf(message, sizeof message, "Hi %.10s", name);
+    puts(message);
+}
+```
+
+This corrected example bounds the formatted output. A vulnerable version that copies an unbounded input into a fixed-size array can write beyond the object. The root cause is a mismatch between input length and destination capacity. Do not rely on input being short because it appears short in a manual test.
+
+### 3. Integer and allocation-size reasoning
+Suppose a program allocates `count * sizeof(struct Item)`. If count is attacker-controlled and multiplication overflows size_t, the allocation may be smaller than the number of elements the program later writes. Validate count and check multiplication before allocation. The safe rule is to prove the requested size is representable before multiplying.
+
+### 4. Guided lab
+1. Review a set of small toy functions containing one defect each.
+2. Identify the violated invariant and the source line.
+3. Compile with warnings and AddressSanitizer.
+4. Write a minimal test that demonstrates the defect without a payload or external target.
+5. Fix the root cause.
+6. Add a regression test and re-run the diagnostic build.
+7. Record whether the fix changes the API contract.
+
+### 5. Independent practice
+Create a secure-code review checklist for a C parser that reads a length-prefixed message. Cover bounds, integer overflow, allocation failure, input truncation, ownership, error cleanup and authorization. Review your own toy parser and produce findings with severity rationale and remediation. Do not write exploit payloads for public services.
+
+### 6. Knowledge check
+1. Is every bug a security vulnerability?  
+   **Answer:** No. A bug becomes security-relevant when it can violate a security property or be reached in a harmful context.
+2. What is the root cause of a buffer overflow?  
+   **Answer:** An access writes or reads outside the bounds of the intended object, often due to missing length validation.
+3. Why check multiplication before allocation?  
+   **Answer:** Integer overflow can make the allocated size smaller than intended.
+4. What is a regression test?  
+   **Answer:** A test that ensures a previously fixed defect does not return.
+5. Why is patching the symptom insufficient?  
+   **Answer:** The underlying invariant violation may remain reachable through another path.
+
+### 7. Mastery evidence
+Submit defect analysis, safe corrected code, tests, sanitizer output and a concise secure-code review. Clearly distinguish the root cause, impact, preconditions and residual limitations.
+
+### 8. References
+- SEI CERT C Coding Standard: https://wiki.sei.cmu.edu/confluence/display/c/ — free secure-coding guidance.
+- CWE database: https://cwe.mitre.org/ — free weakness taxonomy and examples.
+- OWASP Secure Coding Practices: https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/ — free guidance.
+- Clang AddressSanitizer: https://clang.llvm.org/docs/AddressSanitizer.html — free tool documentation.
+- NIST Secure Software Development Framework (SSDF): https://csrc.nist.gov/Projects/ssdf — free guidance.
+
+## Day 6: Fuzz testing, sanitizers and property-based validation
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** C parsing, input validation, unit testing, compiler instrumentation and the isolated lab.  
+**Tools:** libFuzzer or AFL++ in a local VM, AddressSanitizer, a small parser you own and a bounded synthetic corpus.
+
+### Learning outcomes
+1. Explain fuzz testing and distinguish mutation-based from generation-based approaches.
+2. Create a small fuzz target for a parser you own.
+3. Use sanitizers to detect memory errors during fuzz execution.
+4. Minimize and preserve a crashing input as a regression case.
+5. Set time, memory and input-size limits for a safe fuzzing campaign.
+
+### 1. What fuzzing does
+Fuzz testing supplies many inputs to a program, often mutating a seed corpus or generating values from a grammar. The goal is to discover crashes, hangs, assertion failures or invariant violations. A fuzzer explores inputs; it does not prove correctness.
+
+Coverage-guided fuzzers use instrumentation to favour inputs that reach new code paths. Sanitizers can detect certain memory defects during execution. The combination is powerful for local parsers and libraries.
+
+### 2. Worked harness concept
+A fuzz target should accept arbitrary bytes and pass them to a bounded parser that returns success or a controlled error. It must not perform external network operations, modify real files or access secrets. The harness should treat all input as untrusted and avoid unbounded allocations.
+
+### 3. Guided lab
+1. Write a parser for a small length-prefixed record format.
+2. Define the valid grammar and maximum record size.
+3. Create seed inputs for empty, valid, truncated and oversized records.
+4. Compile with AddressSanitizer and the selected fuzzer.
+5. Run for a short, bounded interval in the VM.
+6. If a crash occurs, save the exact input, minimize it and reproduce it directly.
+7. Fix the defect and add the minimized input as a regression test.
+8. Repeat with a new seed set and record coverage growth.
+
+### 4. Property-based tests
+In addition to fuzzing, state properties:
+- parsing a valid record then serializing it should preserve the logical fields;
+- parsing a truncated record should return an error, not read beyond the input;
+- accepted lengths never exceed the configured maximum;
+- repeated parsing of the same bytes should produce the same result.
+
+Property-based testing checks general invariants over generated values, while fuzzing often focuses on unexpected byte sequences and coverage.
+
+### 5. Independent practice
+Prepare a bounded fuzzing report with harness source, compiler flags, fuzzer version, corpus checksums, time limit, memory limit, crashes found, minimized reproducers, fixes and regression tests. Do not run fuzzers against production services or third-party binaries.
+
+### 6. Knowledge check
+1. Does fuzzing prove that a parser is secure?  
+   **Answer:** No. It explores a finite set of inputs and can reveal defects but cannot prove absence.
+2. What does coverage-guided fuzzing use to guide input generation?  
+   **Answer:** Instrumentation feedback about code paths or coverage.
+3. Why minimize a crashing input?  
+   **Answer:** A smaller reproducer makes root-cause analysis and regression testing easier.
+4. Why combine fuzzing with sanitizers?  
+   **Answer:** Sanitizers can detect memory errors reached during fuzz execution.
+5. Why bound time and memory?  
+   **Answer:** To keep experiments controlled and prevent resource exhaustion.
+
+### 7. Mastery evidence
+Submit harness, corpus, flags, bounded run log, minimized test cases, fixes and regression suite. Explain the properties tested and the limits of the campaign.
+
+### 8. References
+- LLVM libFuzzer documentation: https://llvm.org/docs/LibFuzzer.html — free tool documentation.
+- AFL++ documentation: https://aflplus.plus/docs/ — free tool documentation.
+- Google OSS-Fuzz: https://google.github.io/oss-fuzz/ — free project guidance; intended for projects with authorization.
+- Hypothesis documentation: https://hypothesis.readthedocs.io/ — free Python property-based testing documentation.
+- AddressSanitizer: https://clang.llvm.org/docs/AddressSanitizer.html — free tool documentation.
 
 ## Day 7: CTF reverse engineering
 
