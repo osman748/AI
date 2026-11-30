@@ -82,6 +82,25 @@ test("learner can compare CPU scheduling policies with a Gantt chart", async ({ 
   await expect(page.locator(".logic-table")).toContainText("Waiting");
 });
 
+
+test("learner can tokenize, parse and evaluate arithmetic expressions", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "course-y4",
+    slug: "year-4-computation-language-engineering",
+    year: 4,
+    title: "Computation and Language Engineering",
+    description: "Formal languages and compilers.",
+    lessons: [{ id: "lesson-compiler", title: "Compiler pipeline: lexing, parsing and ASTs", summary: "Build a recursive-descent parser.", body: "## Parsing\n\nRespect operator precedence and associativity." }]
+  }] } }));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Compiler pipeline: lexing, parsing and ASTs" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Lexer, parser and AST playground" })).toBeVisible();
+  await expect(page.locator(".math-results")).toContainText("Evaluated result: 11.5");
+  await expect(page.locator(".compiler-tokens")).toContainText("number");
+  await page.getByLabel("Source expression").fill("2 * (3 +");
+  await expect(page.getByRole("alert")).toContainText("Compile error");
+});
+
 test("assessment centre clearly requires an account", async ({ page }) => {
   await page.goto("/");
   await page.locator(".sidebar nav").getByRole("button", { name: /Assessments/ }).click();
