@@ -208,29 +208,192 @@ Submit build configuration, thread/queue source, timing trace, stack/memory repo
 - Arm Cortex-M interrupt documentation: https://developer.arm.com/documentation — free architecture resources.
 - FreeRTOS kernel book: https://freertos.org/Documentation/RTOS_book.html — free online book; use for conceptual comparison, not as Zephyr API reference.
 
-## Day 4: Synchronization and real-time behavior
+## Day 4: Synchronization, timing and real-time behavior
 
-**Concepts:** Priority inversion, mutexes, semaphores, queues and deadlines.
+**Study time:** 110–140 minutes  
+**Prerequisites:** Zephyr threads, queues, timers, mutexes and basic concurrency.  
+**Tools:** Zephyr simulator or board, tracing/logging and a timing measurement method.
 
-**Practical / evidence:** Measure timing in a simulated task system.
+### Learning outcomes
+1. Distinguish latency, jitter, throughput and deadline.
+2. Explain mutexes, semaphores, message queues and atomic operations.
+3. Identify race conditions and priority inversion in a small RTOS application.
+4. Estimate response time from execution and blocking components.
+5. Design a bounded synchronization strategy for periodic tasks.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 1. Timing terminology
+- **Latency:** time from an event to the associated response.
+- **Jitter:** variation in timing between repeated events.
+- **Throughput:** amount of work completed per unit time.
+- **Deadline:** latest acceptable completion time for a task.
+- **Worst-case execution time (WCET):** an upper bound under stated assumptions, not the average observed runtime.
 
-## Day 5: Drivers and device tree
+A system can have high throughput and still miss a deadline. A fast average response does not prove a safe worst-case response.
 
-**Concepts:** Bindings, buses, GPIO, UART, SPI and I2C concepts.
+### 2. Synchronization primitives
+A mutex provides exclusive ownership of a shared resource and is typically owned by the thread that locks it. A semaphore is a signaling/counting primitive and may be used to represent available resources or events. A message queue transfers data between contexts and can reduce shared mutable state. Atomics support specific indivisible operations but do not automatically make a multi-step algorithm race-free.
 
-**Practical / evidence:** Create a simulated sensor interface.
+Choose a primitive that matches the invariant. Keep critical sections short and never wait for slow I/O while holding a mutex.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 3. Worked timing budget
+A periodic sensor task has a 100 ms period. Suppose its measured execution time is 8 ms, worst-case blocking is estimated at 4 ms, and interrupt interference is bounded at 3 ms for the analysis window. A simple response-time estimate is 15 ms under these assumptions. It is below the 100 ms period, but this is not a complete schedulability proof: higher-priority interference, release jitter and all shared-resource blocking must also be considered.
 
-## Day 6: ROS 2 concepts
+### 4. Guided lab
+1. Create a producer and consumer that share sensor samples through a queue.
+2. Add a deliberately unsafe shared counter and run any available race-analysis support.
+3. Replace it with an appropriate mutex or atomic counter.
+4. Add a periodic timer and record release-to-completion latency.
+5. Introduce controlled workload variation and measure jitter.
+6. Set a queue capacity and test overflow handling.
+7. Record the assumptions behind any timing claim.
 
-**Concepts:** Nodes, topics, services, actions, DDS and QoS.
+### 5. Independent practice
+Design a three-task system with sensor acquisition, control calculation and telemetry. Define priorities, periods, deadlines, shared resources and queue capacities. Draw a task interaction graph and calculate a conservative timing budget. Explain what measurements or formal analysis would be needed before deploying it in a real control system.
 
-**Practical / evidence:** Build a simple publisher/subscriber simulation.
+### 6. Knowledge check
+1. What is jitter?  
+   **Answer:** Variation in timing across repeated events or responses.
+2. Does a mutex make an entire application thread-safe?  
+   **Answer:** No. It protects only the state and critical sections guarded by the mutex.
+3. Why avoid I/O inside a critical section?  
+   **Answer:** Slow or blocking I/O extends lock hold time and increases contention and deadline risk.
+4. What does WCET mean?  
+   **Answer:** A defensible upper bound on execution time under stated hardware and workload assumptions.
+5. Is an average latency below the deadline sufficient?  
+   **Answer:** No. Worst-case response and interference must be considered.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 7. Mastery evidence
+Submit timing traces, synchronization design, queue overflow tests, race analysis and a response-time estimate with explicit assumptions. Label measured values separately from theoretical bounds.
+
+### 8. References
+- Zephyr synchronization primitives: https://docs.zephyrproject.org/latest/kernel/services/synchronization/index.html — free documentation.
+- Zephyr timing: https://docs.zephyrproject.org/latest/kernel/services/timing/index.html — free documentation.
+- Buttazzo, *Hard Real-Time Computing Systems* — textbook; paid access may apply.
+- NIST, real-time and embedded systems resources: https://www.nist.gov/ — free publications vary by topic.
+- FreeRTOS kernel book: https://freertos.org/Documentation/RTOS_book.html — free conceptual reference.
+
+## Day 5: Device drivers, device tree and hardware abstraction
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** MCU peripherals, C/Rust interfaces, Zephyr device model and basic hardware datasheets.  
+**Tools:** Zephyr SDK, QEMU or supported board, device-tree compiler and documented sensor/GPIO examples.
+
+### Learning outcomes
+1. Explain the role of a device driver and hardware abstraction layer.
+2. Read a device-tree node, compatible string, register range and GPIO specification.
+3. Use a supported Zephyr driver API rather than hard-coding peripheral addresses.
+4. Separate board configuration from application logic.
+5. Test driver behaviour with a simulator or mock and document hardware assumptions.
+
+### 1. Why device tree?
+Embedded software may run on several boards with similar peripherals but different pin mappings and hardware connections. A device tree describes hardware configuration separately from application logic. Zephyr uses device-tree source files and bindings to generate configuration consumed by drivers and applications.
+
+A device tree does not prove that the physical board is wired as described. The board revision, schematic and datasheet remain authoritative.
+
+### 2. Driver responsibilities
+A driver translates a stable software API into device-specific operations. It should validate configuration, manage resources, report errors and follow the hardware's timing and concurrency requirements. A driver must not silently claim success when a peripheral is unavailable.
+
+### 3. Worked example: GPIO abstraction
+A typical Zephyr application obtains a GPIO specification from the device tree and uses the GPIO API to configure and set a pin. The exact node label, pin number and active level depend on the board. Use the official sample for the chosen board rather than copying a pin number from another device.
+
+The application should express intent—such as setting an LED on—while the board configuration determines the physical pin.
+
+### 4. Guided lab
+1. Build the Zephyr `blinky` sample for a supported QEMU target or board.
+2. Locate the board's LED alias in the generated device tree.
+3. Trace the alias to its GPIO controller, pin and active-level configuration.
+4. Change only the documented board overlay and rebuild.
+5. Test the LED behaviour in the simulator or on a low-voltage development board.
+6. Inspect build output for device-tree errors and warnings.
+7. Record board revision and toolchain version.
+
+### 5. Independent practice
+Create a simple sensor-driver interface with init, read and error reporting. Implement a mock driver for host tests and a target adapter using an existing supported Zephyr sensor driver. Test missing-device, timeout and out-of-range readings. Do not write raw register values without a datasheet-backed explanation.
+
+### 6. Knowledge check
+1. What does a device tree describe?  
+   **Answer:** Hardware configuration and relationships used to configure software for a particular board/system.
+2. Why use a driver API?  
+   **Answer:** It isolates hardware-specific details and gives application code a consistent interface.
+3. Does a valid device tree prove correct physical wiring?  
+   **Answer:** No. Board schematics, revision and physical verification are still needed.
+4. What should a driver do when hardware is absent?  
+   **Answer:** Return a clear error and avoid pretending the operation succeeded.
+5. Why test with a mock?  
+   **Answer:** It allows application logic to be tested without the physical peripheral.
+
+### 7. Mastery evidence
+Submit the device-tree trace, build commands, driver interface, mock tests and hardware configuration note. Include the board and revision used.
+
+### 8. References
+- Zephyr device tree guide: https://docs.zephyrproject.org/latest/build/dts/index.html — free official documentation.
+- Zephyr device driver model: https://docs.zephyrproject.org/latest/kernel/drivers/index.html — free official documentation.
+- Zephyr GPIO API: https://docs.zephyrproject.org/latest/hardware/peripherals/gpio.html — free API documentation.
+- Zephyr sensor API: https://docs.zephyrproject.org/latest/hardware/peripherals/sensor/index.html — free documentation.
+- Device Tree Specification: https://devicetree-specification.readthedocs.io/ — free specification.
+
+## Day 6: ROS 2 concepts, nodes, topics and message flow
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Linux, basic Python or C++, process communication, message queues and embedded networking concepts.  
+**Tools:** ROS 2 supported distribution, turtlesim or another simulator, command-line tools and a local development environment.
+
+### Learning outcomes
+1. Explain ROS 2 nodes, topics, messages, services, actions and parameters.
+2. Distinguish publish/subscribe communication from request/response and long-running actions.
+3. Inspect a ROS 2 graph and topic message types.
+4. Explain Quality of Service (QoS) settings at a high level.
+5. Build a simple simulated sensor-to-controller data path and test its failure behaviour.
+
+### 1. ROS 2 architecture
+ROS 2 is a middleware and tooling ecosystem for robot software. A node is a process or logical component that performs a task. Nodes communicate through topics (publish/subscribe), services (request/response) and actions (goal-oriented work with feedback and cancellation). Messages have defined types.
+
+ROS 2 uses a middleware abstraction and DDS implementations for communication. Discovery, reliability, history depth and durability depend on QoS and the selected middleware configuration.
+
+### 2. Worked message flow
+A simulated sensor node publishes a `sensor_msgs/msg/Temperature` message on a topic. A controller node subscribes, validates the reading and publishes a bounded command. A monitoring node observes the command and records timestamp and sequence information.
+
+The controller should not assume that every sample arrives, that timestamps are synchronized or that the publisher is trustworthy. It must handle stale, missing and out-of-range data.
+
+### 3. Guided lab
+1. Install a supported ROS 2 distribution following official instructions.
+2. Run turtlesim or another local simulator.
+3. Inspect nodes and topics using `ros2 node list` and `ros2 topic list`.
+4. Echo a topic and inspect its message type.
+5. Create a publisher and subscriber using the official tutorial.
+6. Add a range check and stale-message timeout.
+7. Test what happens when the publisher stops.
+8. Record ROS 2 distribution, RMW implementation and QoS profile.
+
+### 4. QoS and reliability
+QoS profiles can control history, depth, reliability, durability, deadline and liveliness. A reliable setting may retry delivery, while best-effort may drop samples to reduce latency. The correct choice depends on the data: a high-rate sensor stream may prefer recent values, while a configuration update may need reliable delivery.
+
+QoS compatibility must be considered across publisher and subscriber; mismatched settings can prevent communication.
+
+### 5. Independent practice
+Build a simulated temperature pipeline with sensor, controller and monitor nodes. Add a stale-data condition, range validation and an explicit QoS profile. Produce a diagram and tests for normal, missing and delayed messages. Do not connect the controller to real actuators.
+
+### 6. Knowledge check
+1. What is a ROS 2 node?  
+   **Answer:** A component that performs computation and communicates through ROS interfaces.
+2. When use a topic?  
+   **Answer:** For publish/subscribe streams where consumers receive messages asynchronously.
+3. What is a ROS 2 service?  
+   **Answer:** A request/response interaction for a bounded operation.
+4. Why does QoS matter?  
+   **Answer:** It controls delivery, history and timing behaviour and must be compatible across endpoints.
+5. Should a robot controller trust every sensor value?  
+   **Answer:** No. It must validate range, freshness, source and failure conditions.
+
+### 7. Mastery evidence
+Submit node graph, topic/message inspection, source, QoS explanation, simulation tests and a failure-handling report. Clearly state that the experiment used simulation.
+
+### 8. References
+- ROS 2 documentation: https://docs.ros.org/en/rolling/ — free documentation; choose a supported stable distribution for implementation.
+- ROS 2 beginner tutorials: https://docs.ros.org/en/rolling/Tutorials/Beginner-CLI-Tools.html — free tutorials.
+- ROS 2 QoS settings: https://docs.ros.org/en/rolling/Concepts/Intermediate/About-Quality-of-Service-Settings.html — free documentation.
+- ROS 2 design: https://design.ros2.org/ — free architecture documents.
+- Open Robotics: https://www.openrobotics.org/ — project and community resources.
 
 ## Day 7: Robotics data pipelines
 
