@@ -36,7 +36,7 @@ The importer logs the section count for every year and confirms the 250-section 
 - Research discovery through Crossref and Semantic Scholar integrations, plus learner research notes.
 - Private file metadata, authenticated API-proxied upload/download/delete, ownership checks and a 20 MB per-file limit.
 - A live private-storage startup check that writes, heads, reads and deletes a temporary object in the private Neon bucket.
-- Interactive Python practice, a Boolean gate simulator, a polynomial/derivative workspace and a step-by-step bubble/insertion sort visualizer.
+- Interactive Python practice, a Boolean gate simulator, a polynomial/derivative workspace, a step-by-step bubble/insertion sort visualizer and a CPU scheduling simulator (FCFS, non-preemptive SJF and Round Robin).
 
 The API never exposes storage credentials or signed storage URLs to the browser. The live storage connectivity self-test has passed. A manual learner-facing upload/download acceptance test is still required.
 
@@ -56,7 +56,7 @@ These checks validate software behavior. They do not replace academic review, so
 
 1. **Academic quality:** independent review of all 250 sections, worked examples, assessments, answer rationales and references against the teaching-quality standard.
 2. **Research and licensing:** verify exact chapters/sections, current access conditions and redistribution licences for every recommended resource.
-3. **Teaching tools:** expand beyond the current Python activity, Boolean gate simulator and mathematics workspace; provide appropriate safe execution/simulation for additional languages and technical subjects.
+3. **Teaching tools:** expand beyond the current Python activity, Boolean gate simulator, polynomial calculus workspace, sorting visualizer and CPU scheduling simulator; provide appropriate safe execution/simulation for additional languages and technical subjects.
 4. **Learner acceptance:** complete a real authenticated learner upload/download test through the deployed Private Files interface.
 5. **Email and identity:** production email delivery requires a verified sender domain; MFA and additional account-security controls remain future work.
 6. **Operations:** add a separate private-object-storage backup process, dependency vulnerability remediation, monitoring/alerting and production-grade hosting capacity. The current Render free service may sleep and is not sized for public-scale use.
