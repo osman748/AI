@@ -460,38 +460,299 @@ Submit code, accession and file checksum, parser output, chain/residue summary, 
 - PDBx/mmCIF resources: https://mmcif.wwpdb.org/ — free format documentation.
 - Biopython PDB module: https://biopython.org/docs/latest/api/Bio.PDB.html — free API documentation.
 
-## Day 7: ML for structural biology
+## Day 7: Machine learning for structural biology — datasets, evaluation and uncertainty
 
-**Concepts:** Understand sequence/structure features, inference versus training, data leakage and evaluation.
+**Study time:** 120–150 minutes  
+**Prerequisites:** Python, basic machine learning, sequence/structure data, train/test splits and classification/regression metrics.  
+**Tools:** Python, scikit-learn or PyTorch, a small public non-sensitive dataset and a notebook environment.
 
-**Practical / evidence:** Build a small classifier on a public non-sensitive dataset.
+### Learning outcomes
+1. Define a structural-biology prediction task with a measurable target.
+2. Identify data leakage risks caused by related sequences or structures across splits.
+3. Build a simple baseline before a more complex model.
+4. Evaluate predictions with metrics appropriate to the task.
+5. Report uncertainty and avoid interpreting a model score as biological proof.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 1. Define the prediction task
+Machine learning in structural biology may predict properties such as secondary structure, residue contacts, binding affinity proxies or structural similarity. These tasks have different labels, loss functions and evaluation protocols. Define the unit of prediction (residue, sequence, protein pair or structure) and the target before selecting a model.
 
-## Day 8: GxP, records and privacy
+A common failure is data leakage: highly similar proteins or homologous structures appear in both training and test sets. The model may memorize family-specific patterns and appear to generalize better than it does to genuinely novel proteins.
 
-**Concepts:** Introduce validation, audit trails, electronic records, access controls and privacy obligations; not legal certification.
+### 2. Worked evaluation example
+For a binary residue-level classification task, suppose the model produces:
+- true positives = 80;
+- false positives = 20;
+- false negatives = 40;
+- true negatives = 860.
 
-**Practical / evidence:** Create a validation plan and data-flow privacy assessment.
+Precision = 80/(80+20)=0.80. Recall = 80/(80+40)=0.667. Accuracy = (80+860)/1000=0.94. High accuracy is partly driven by the large negative class; precision and recall reveal the minority-class behaviour. Report class balance and the confusion matrix rather than accuracy alone.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 3. Baseline and split strategy
+Start with a simple baseline such as majority class or a sequence-derived feature model. Split by protein or sequence cluster rather than randomly splitting individual residues from the same protein across train and test. If the task is to generalize to new protein families, use a family-aware or identity-threshold split and explain the threshold.
 
-## Day 9: Parquet and scientific data engineering
+### 4. Guided lab
+1. Select a small public dataset with a documented target and licence.
+2. Inspect class balance, missing values and duplicate records.
+3. Group highly similar sequences or structures before splitting.
+4. Train a baseline.
+5. Train a small model using the same split.
+6. Report precision, recall, F1, ROC-AUC or PR-AUC as appropriate.
+7. Compare results across at least three random seeds or a defined cross-validation design.
+8. Inspect errors and report whether the split tests the intended form of generalization.
 
-**Concepts:** Model columnar storage, partitioning, compression, metadata and large analytical datasets.
+### 5. Independent practice
+Prepare an ML evaluation dossier containing the biological question, data provenance, target definition, split strategy, baseline, model, hyperparameters, metrics, confidence/uncertainty discussion and failure cases. Include a statement explaining why the model cannot establish a clinical or mechanistic conclusion on its own.
 
-**Practical / evidence:** Convert a public dataset to partitioned Parquet and benchmark queries.
+### 6. Knowledge check
+1. What is data leakage?  
+   **Answer:** Information from the evaluation set or related entities improperly influences training or model selection.
+2. Why split by sequence family in some tasks?  
+   **Answer:** To test generalization beyond close homologues rather than memorization of related proteins.
+3. Why can accuracy be misleading on imbalanced data?  
+   **Answer:** A model can perform well on the majority class while failing to identify the minority class.
+4. What does a baseline provide?  
+   **Answer:** A simple reference performance against which model complexity must justify itself.
+5. Does high predictive performance prove a biological mechanism?  
+   **Answer:** No. It supports a prediction under a particular dataset and evaluation design; mechanism needs independent evidence.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 7. Mastery evidence
+Submit dataset provenance, split code, baseline, model training code, metrics, error analysis and a limitations section. A reviewer must be able to reproduce the split and scores.
 
-## Day 10: Secure computational biology capstone
+### 8. References
+- scikit-learn model evaluation: https://scikit-learn.org/stable/modules/model_evaluation.html — free documentation.
+- PDB data resources: https://www.rcsb.org/ — public structural data; terms vary by entry.
+- AlphaFold Protein Structure Database: https://alphafold.ebi.ac.uk/ — public predicted structures; review database terms and confidence fields.
+- Jumper et al., *Highly accurate protein structure prediction with AlphaFold*: https://doi.org/10.1038/s41586-021-03819-2 — open-access research article.
+- Data leakage guidance, scikit-learn: https://scikit-learn.org/stable/common_pitfalls.html — free documentation.
 
-**Concepts:** Integrate workflow, QC, ML, provenance, privacy and secure compute; do not use identifiable clinical data without authorization.
+## Day 8: GxP concepts, data integrity, privacy and research governance
 
-**Practical / evidence:** Reproducible pipeline, data card, validation report and security review.
+**Study time:** 100–130 minutes  
+**Prerequisites:** Bioinformatics workflow provenance, file permissions, metadata and basic research ethics.  
+**Tools:** Local synthetic sample records, a spreadsheet or database and a workflow log. No real patient data is required or permitted for this exercise.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### Learning outcomes
+1. Explain the purpose of good practice frameworks such as GCP, GLP and GMP at a high level.
+2. Apply ALCOA+ data-integrity concepts to computational records.
+3. Identify personal and sensitive genomic data risks.
+4. Design role-based access, audit trails and retention rules for a teaching workflow.
+5. Distinguish research-use software from validated systems used in regulated environments.
 
+### 1. GxP is context-dependent
+GxP is a family of good-practice frameworks, not one universal checklist. Good Clinical Practice concerns clinical trials; Good Laboratory Practice concerns non-clinical laboratory studies; Good Manufacturing Practice concerns manufacturing quality. Applicable regulations and guidance depend on jurisdiction, study type, product and organization.
 
-## Track assessment
-Submit source, test evidence, architecture diagrams, reproducibility notes, cost/safety considerations and an oral defense.
+A classroom pipeline is not automatically validated for regulated use because it runs reproducibly. Validation requires documented intended use, risk assessment, controlled change, qualification, traceability, review and organization-specific procedures.
+
+### 2. ALCOA+ data integrity
+Data should be attributable, legible, contemporaneous, original and accurate, with additional expectations often summarized as complete, consistent, enduring and available. For computational work, this means recording who performed an action, when it occurred, what source data and software versions were used, what transformations were applied and whether records were altered.
+
+A checksum can detect a changed file but cannot prove that the file was correct or legitimately collected.
+
+### 3. Genomic privacy
+Genomic data can be identifying even after names are removed because sequence information may be linked with relatives, public databases or other metadata. Data minimization, purpose limitation, access control, encryption, retention limits and documented consent/governance are essential. Do not upload identifiable genomic files to public notebooks or AI services without explicit institutional authorization and appropriate safeguards.
+
+### 4. Worked example: provenance record
+A pipeline record might contain:
+- study/sample pseudonym;
+- source dataset and authorization reference;
+- file checksum;
+- collection/processing timestamp;
+- workflow commit and container digest;
+- parameter file checksum;
+- operator identity;
+- output checksum and review status.
+
+The sample pseudonym is not automatically anonymous. Keep any re-identification key separate with restricted access.
+
+### 5. Guided lab
+Use synthetic sample IDs and dummy FASTQ files:
+1. Create a manifest with unique pseudonyms and file checksums.
+2. Define learner, analyst and reviewer roles.
+3. Record an immutable run log with tool version and parameters.
+4. Add an audit entry for a corrected metadata field rather than silently overwriting it.
+5. Define a retention schedule and a deletion procedure for the teaching data.
+6. Review what information would be exposed if the manifest were published publicly.
+
+### 6. Independent practice
+Write a one-page governance plan for a hypothetical research workflow. Include data classification, lawful basis/consent assumptions, access roles, encryption, audit trail, retention, incident reporting, sharing and deletion. State that legal and institutional review must confirm requirements before real human data is used.
+
+### 7. Knowledge check
+1. Does pseudonymization guarantee genomic anonymity?  
+   **Answer:** No. Genomic information may remain linkable to individuals and relatives.
+2. What does attributable mean in ALCOA?  
+   **Answer:** It is possible to identify who performed or recorded an action.
+3. Does a checksum prove data accuracy?  
+   **Answer:** No. It detects changes relative to a known checksum.
+4. Is a student pipeline automatically GxP validated?  
+   **Answer:** No. Validation depends on intended use, applicable rules and documented controls.
+5. Why separate the re-identification key?  
+   **Answer:** To reduce exposure and restrict access to the information that links pseudonyms to individuals.
+
+### 8. Mastery evidence
+Submit the synthetic manifest, role matrix, audit-log example, retention plan and governance note. Do not include real personal or genomic data.
+
+### 9. References
+- FDA, 21 CFR Part 11 overview: https://www.fda.gov/regulatory-information/search-fda-guidance-documents/part-11-electronic-records-electronic-signatures-scope-and-application — official US guidance; applicability depends on context.
+- ICH E6(R3) Good Clinical Practice: https://www.ich.org/page/efficacy-guidelines — official international guideline; consult current adopted version.
+- OECD Principles of Good Laboratory Practice: https://www.oecd.org/chemicalsafety/testing/good-laboratory-practiceglp.htm — free guidance.
+- GDPR text: https://eur-lex.europa.eu/eli/reg/2016/679/oj — official EU regulation; jurisdictional applicability requires legal review.
+- GA4GH data privacy and security resources: https://www.ga4gh.org/ — open standards and guidance.
+
+## Day 9: Parquet, metadata and scientific data engineering
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Python, tabular data, CSV, SQL basics, data provenance and workflow execution.  
+**Tools:** Python, pandas or PyArrow, Parquet files and a local file system. Cloud storage is optional.
+
+### Learning outcomes
+1. Explain the difference between row-oriented CSV and columnar Parquet storage.
+2. Describe schema, data types, compression and metadata in scientific datasets.
+3. Read and write Parquet with PyArrow or pandas.
+4. Validate schema and data quality before downstream analysis.
+5. Design partitioning and file-size choices that avoid small-file and skew problems.
+
+### 1. Why columnar formats?
+CSV is human-readable and convenient for simple interchange, but it stores values as text and has weak type metadata. Parquet is a columnar binary format designed for efficient analytical workloads. It stores schema and supports compression and column-level reads, so queries that use only a few columns may avoid reading the entire dataset.
+
+Parquet does not automatically make every workload faster. Small files, poor partitioning, schema drift and expensive metadata operations can make a dataset difficult to query.
+
+### 2. Worked comparison
+Suppose a table has columns sample_id, gene_id, count, condition and batch. A report needs only gene_id and count. A columnar reader can often read those columns without loading every field. CSV readers typically parse the row text and may need to process all fields depending on the implementation.
+
+The key distinction is physical layout and typed metadata, not a guarantee that every Parquet query is faster.
+
+### 3. Guided implementation
+```python
+import pandas as pd
+
+frame = pd.DataFrame({
+    "sample_id": ["S01", "S02", "S03"],
+    "gene_id": ["G1", "G1", "G2"],
+    "count": [120, 98, 45],
+    "condition": ["control", "treated", "control"],
+})
+frame.to_parquet("counts.parquet", index=False)
+
+loaded = pd.read_parquet("counts.parquet", columns=["gene_id", "count"])
+print(loaded)
+```
+
+Install an appropriate Parquet engine such as PyArrow or fastparquet. Record the library version and preserve the schema. The example is synthetic and deliberately small.
+
+### 4. Data quality and schema
+Before writing:
+- validate required columns;
+- reject null sample identifiers;
+- validate count types and non-negative values;
+- define categorical values;
+- check uniqueness constraints where required;
+- record dataset version and source checksums.
+
+When reading datasets from different batches, schema evolution must be explicit. Do not silently coerce incompatible fields without documenting the transformation.
+
+### 5. Guided lab
+1. Generate a synthetic count table with at least 10,000 rows.
+2. Write CSV and Parquet copies.
+3. Compare file size and read time under the same environment.
+4. Read only two columns from Parquet and compare memory use if measurable.
+5. Partition by a useful field such as study or batch, then test a filtered query.
+6. Create a schema validation script that rejects invalid count values and missing sample IDs.
+
+### 6. Independent practice
+Prepare a reproducible data package containing Parquet output, schema description, input checksum, transformation code, package versions, row count and data dictionary. Compare one unpartitioned and one partitioned layout. Explain why excessive partitioning can create many tiny files and degrade performance.
+
+### 7. Knowledge check
+1. What is the main physical-layout difference between Parquet and CSV?  
+   **Answer:** Parquet is columnar and typed; CSV is a text-based row representation.
+2. Why can Parquet read fewer columns efficiently?  
+   **Answer:** Columnar storage allows readers to skip unrelated column chunks.
+3. Does Parquet guarantee faster reads for every dataset?  
+   **Answer:** No. File size, layout, query, storage and implementation matter.
+4. Why validate a schema?  
+   **Answer:** To prevent silent type and structure changes from corrupting downstream analysis.
+5. What is a small-file problem?  
+   **Answer:** Many tiny files can create metadata and scheduling overhead that reduces analytical efficiency.
+
+### 8. Mastery evidence
+Submit code, schema, synthetic dataset, CSV/Parquet comparison, validation tests and a reproducibility manifest. State machine and package versions.
+
+### 9. References
+- Apache Parquet documentation: https://parquet.apache.org/docs/ — free format documentation.
+- Apache Arrow / PyArrow documentation: https://arrow.apache.org/docs/python/ — free API documentation.
+- pandas IO documentation: https://pandas.pydata.org/docs/user_guide/io.html — free documentation.
+- Apache Parquet format specification: https://github.com/apache/parquet-format — open-source specification; inspect licence.
+
+## Day 10: Secure computational biology capstone and defense
+
+**Study time:** 2–3 project days plus a 20–30 minute defense  
+**Prerequisites:** Days 1–9 of this track.  
+**Tools:** Python, R or workflow tools used in the project, Git, local compute and a presentation tool.
+
+### Capstone brief
+Build a reproducible computational-biology workflow using synthetic or appropriately authorized public data. The project must answer a narrowly defined research question and document provenance, methods, quality control, evaluation and limitations. It must not make a clinical diagnosis or recommend patient treatment.
+
+### Learning outcomes
+You will demonstrate that you can:
+1. define a biological question and a computationally testable objective;
+2. select suitable data and verify its provenance and licence;
+3. build a reproducible workflow with versioned inputs and software;
+4. apply suitable sequence, expression, structure or ML analysis;
+5. evaluate results with an appropriate statistical and biological interpretation;
+6. address privacy, data integrity and research governance;
+7. defend limitations and reproducibility decisions.
+
+### 1. Choose a project pathway
+Select one:
+- sequence alignment and comparative analysis;
+- short-read quality and mapping workflow;
+- RNA-Seq exploratory/differential-expression analysis;
+- protein structure data dossier;
+- structural-biology ML benchmark;
+- scientific data-engineering pipeline.
+
+Keep the scope small enough to reproduce. A well-tested analysis of a small dataset is better than an unrepeatable large cloud run.
+
+### 2. Required deliverables
+- research question, hypothesis and non-goals;
+- dataset source, authorization, licence and checksums;
+- sample metadata and data classification;
+- workflow diagram and versioned configuration;
+- source code and environment specification;
+- QC and analysis results;
+- evaluation metrics and error analysis;
+- provenance log and output manifest;
+- limitations and ethical/governance statement;
+- reproducible README and Git commit;
+- oral defense.
+
+### 3. Assessment rubric
+| Criterion | Weight | Evidence |
+|---|---:|---|
+| Research question and method | 15% | Clear hypothesis and justified analysis |
+| Data provenance and governance | 15% | Source, licence, privacy and integrity |
+| Computational implementation | 20% | Working reproducible workflow |
+| Quality control and evaluation | 20% | QC, metrics and error analysis |
+| Interpretation and limitations | 15% | Evidence-based discussion |
+| Reproducibility and defense | 15% | Clean rerun and oral defense |
+
+### 4. Defense questions
+- What is the biological question and why is this method appropriate?
+- Which assumptions does the analysis make?
+- What evidence shows the input data are suitable?
+- What would change if a different reference build or scoring matrix were used?
+- Which results are robust and which depend on parameter choices?
+- How have you prevented leakage or batch confounding?
+- What privacy or governance obligations apply?
+- What is not justified by your results?
+
+### 5. Mastery evidence
+Submit a clean, reproducible repository with data provenance, environment lock, workflow, logs, outputs, evaluation report, limitations and defense evidence. Clearly mark any step performed on supplied output rather than executed by you. Do not fabricate run records or claim validation that did not occur.
+
+### 6. References
+- Bioconductor: https://www.bioconductor.org/ — free open-source ecosystem; individual packages have their own licences.
+- Biopython: https://biopython.org/ — free documentation and open-source project.
+- Nextflow: https://www.nextflow.io/docs/latest/ — free workflow documentation.
+- Snakemake: https://snakemake.readthedocs.io/en/stable/ — free workflow documentation.
+- GA4GH: https://www.ga4gh.org/ — open standards and community guidance.
+- NCBI: https://www.ncbi.nlm.nih.gov/ — public databases and documentation; check individual data-use terms.
+
