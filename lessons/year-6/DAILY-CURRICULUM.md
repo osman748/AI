@@ -3585,6 +3585,160 @@ Submit alert rules or calculations, test time series, alert messages and runbook
 
 ---
 
+### Module 14 — Day 3: Metrics, Prometheus and instrumentation
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** SLI/SLO definitions, alert design and basic HTTP service development.  
+**Tools:** Prometheus, a local service with metrics endpoint and optional Grafana.
+
+#### Learning outcomes
+- Explain counters, gauges, histograms and summaries.
+- Instrument a service with request count, latency and error metrics.
+- Query time-series data using PromQL.
+- Avoid high-cardinality labels and sensitive metric values.
+- Validate metrics against an SLI definition.
+
+#### 1. Metric types
+A counter increases monotonically and may reset on process restart. A gauge can increase or decrease. A histogram records observations in buckets and supports quantile approximations through bucket aggregation. A summary calculates quantiles in the instrumented process but is less aggregatable across instances.
+
+Labels should be bounded. User IDs, request IDs and raw URLs can create unbounded cardinality and expose sensitive information. Use stable dimensions such as route template, method and status class.
+
+#### 2. Worked example
+A request counter labelled by method and status class might expose GET/2xx, GET/5xx and POST/2xx series. A latency histogram records request duration buckets. The error ratio can be calculated from rates of 5xx and total requests over the same window, using a clearly defined eligible-request denominator.
+
+#### 3. Guided studio
+1. Add a Prometheus metrics endpoint to a local service.
+2. Instrument request count, latency and error count.
+3. Configure Prometheus scrape target.
+4. Query request rate and error ratio with PromQL.
+5. Generate a controlled load and observe time series.
+6. Add a high-cardinality label in a disposable test and inspect series growth; remove it.
+7. Verify no credentials or personal data appear in metric labels.
+
+#### 4. Independent practice
+Create an instrumentation plan for a course-learning API. Map each SLI to one or more metrics, specify labels, aggregation and retention, and explain how you avoid counting internal health checks as user requests.
+
+#### 5. Knowledge check
+1. What is a counter? **Answer:** A monotonically increasing metric that may reset on restart.
+2. What is a gauge? **Answer:** A metric that can rise or fall.
+3. Why are histograms useful for latency? **Answer:** They record distributions in buckets that can be aggregated across instances.
+4. What is cardinality? **Answer:** The number of distinct time series created by metric label combinations.
+5. Why avoid user IDs in labels? **Answer:** They create high cardinality and may expose personal information.
+
+#### 6. Mastery evidence
+Submit instrumentation code, Prometheus config, PromQL queries, load test and cardinality/privacy review.
+
+#### 7. References
+- Prometheus metric types: https://prometheus.io/docs/concepts/metric_types/ — free docs.
+- Prometheus instrumentation: https://prometheus.io/docs/practices/instrumentation/ — free guidance.
+- PromQL: https://prometheus.io/docs/prometheus/latest/querying/basics/ — free docs.
+- OpenTelemetry metrics: https://opentelemetry.io/docs/concepts/signals/metrics/ — free docs.
+
+---
+
+### Module 14 — Day 4: Distributed tracing and OpenTelemetry
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Service instrumentation, HTTP, distributed request flows and basic observability.  
+**Tools:** OpenTelemetry SDK, local collector and trace backend such as Jaeger or Tempo.
+
+#### Learning outcomes
+- Explain traces, spans, parent-child relationships and trace context propagation.
+- Instrument a multi-service request path.
+- Identify latency contribution by service and dependency.
+- Apply sampling and attribute hygiene.
+- Correlate traces with metrics and logs without leaking sensitive data.
+
+#### 1. Traces and spans
+A trace represents a request journey across components. A span represents one timed operation and may contain child spans. Trace context propagates identifiers between services so their spans can be assembled. A trace can show where time was spent, but it does not automatically explain why a dependency was slow.
+
+#### 2. Worked example
+A user request takes 400 ms. Trace spans show gateway 20 ms, course API 30 ms, database 300 ms and serialization 10 ms, with remaining overhead. This directs investigation toward the database span. Ensure durations are interpreted carefully: overlapping spans may not add linearly.
+
+#### 3. Guided studio
+1. Create two local services and one database dependency.
+2. Instrument incoming HTTP requests with OpenTelemetry.
+3. Propagate trace context to the downstream service.
+4. Export spans to a local collector/backend.
+5. Generate a request and inspect parent-child spans.
+6. Introduce a controlled delay in the database call and observe the trace.
+7. Remove sensitive attributes such as passwords, tokens and raw user content.
+
+#### 4. Independent practice
+Write a tracing plan for a lesson completion workflow that calls API, database and file service. Include span names, attributes, error status, sampling and privacy policy. Explain what trace evidence would distinguish database latency from network delay.
+
+#### 5. Knowledge check
+1. What is a span? **Answer:** A timed operation within a trace.
+2. What is trace context propagation? **Answer:** Passing trace identifiers across service boundaries to connect spans.
+3. Why use sampling? **Answer:** To control storage/processing cost while preserving useful traces.
+4. Should access tokens be span attributes? **Answer:** No; secrets must not be recorded.
+5. Can a trace alone prove root cause? **Answer:** No; it narrows investigation and must be correlated with other evidence.
+
+#### 6. Mastery evidence
+Submit instrumented source, trace screenshot/export, delay experiment and privacy review.
+
+#### 7. References
+- OpenTelemetry documentation: https://opentelemetry.io/docs/ — free docs.
+- OpenTelemetry tracing concepts: https://opentelemetry.io/docs/concepts/signals/traces/ — free docs.
+- Jaeger documentation: https://www.jaegertracing.io/docs/ — free docs.
+- W3C Trace Context: https://www.w3.org/TR/trace-context/ — free standard.
+
+---
+
+### Module 14 — Day 5: Dashboard design, SLO review and operational decision
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** SLOs, alerting, Prometheus metrics and distributed tracing.  
+**Tools:** Prometheus, Grafana or equivalent, synthetic service load and an incident scenario.
+
+#### Learning outcomes
+- Design dashboards around user journeys and service objectives.
+- Separate overview, diagnostic and capacity views.
+- Review SLO compliance and error-budget burn.
+- Run a tabletop incident and communicate status.
+- Create an operational improvement plan based on evidence.
+
+#### 1. Dashboard hierarchy
+A useful dashboard answers three levels:
+1. Is the service meeting its objectives?
+2. Which user journey or dependency is unhealthy?
+3. Which technical component explains the symptom?
+
+Avoid dashboards dominated by CPU/memory gauges without user-impact context. Use clear units, time windows, labels and thresholds.
+
+#### 2. Worked review
+An API has 99.95% success over 30 days against a 99.9% SLO, but p99 latency doubled during the last hour. Availability is currently within target, yet the latency objective may be breached. A service can satisfy one SLI while failing another. Review each objective separately.
+
+#### 3. Guided studio
+1. Build an overview dashboard with availability, p95/p99 latency and request rate.
+2. Add dependency panels for database and storage.
+3. Link metrics to example traces.
+4. Simulate a database slowdown.
+5. Review alert firing and error-budget burn.
+6. Write a short incident update with impact, current evidence and next action.
+7. Record one dashboard improvement based on the exercise.
+
+#### 4. Independent practice
+Prepare an SLO review document for a hypothetical learning platform. Include monthly compliance, error-budget consumption, incidents, user-impact examples, capacity trend and next-quarter reliability work. Distinguish observed values from simulated data.
+
+#### 5. Knowledge check
+1. What should an overview dashboard prioritize? **Answer:** User-visible service health and SLOs.
+2. Why link metrics and traces? **Answer:** Metrics identify patterns; traces help inspect individual request paths.
+3. Can a service meet availability SLO but fail latency SLO? **Answer:** Yes; they measure different aspects.
+4. What belongs in an incident update? **Answer:** Impact, evidence, mitigation, owner and next update.
+5. Why label simulated data? **Answer:** To prevent it being mistaken for production evidence.
+
+#### 6. Mastery evidence
+Submit dashboard, SLO review, tabletop incident update and improvement plan.
+
+#### 7. References
+- Google SRE Workbook: https://sre.google/workbook/ — free online book.
+- Grafana documentation: https://grafana.com/docs/ — free docs; product tiers vary.
+- Prometheus: https://prometheus.io/docs/ — free docs.
+- OpenTelemetry: https://opentelemetry.io/docs/ — free docs.
+
+---
+
 ### Module 15 — Day 1: Failure modes and dependency mapping
 
 **Learning outcomes**
