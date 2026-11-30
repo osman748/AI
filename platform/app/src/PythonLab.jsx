@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 const STARTER = `def rectangle_area(length, width):
+    if length < 0 or width < 0:
+        raise ValueError("Dimensions cannot be negative")
     return length * width
 
 print(f"Area: {rectangle_area(8, 5)}")`;
@@ -20,8 +22,15 @@ function makeWorker() {
         const output = await pyodide.runPythonAsync("_nova_out.getvalue()");
         const passed = await pyodide.runPythonAsync(\`
 _nova_fn = globals().get("rectangle_area")
-_nova_cases = [((8, 5), 40), ((0, 7), 0), ((3, 7), 21), ((-2, 4), -8)]
-callable(_nova_fn) and all(_nova_fn(args[0], args[1]) == expected for args, expected in _nova_cases)
+_nova_cases = [((8, 5), 40), ((0, 7), 0), ((3, 7), 21)]
+_nova_valid = callable(_nova_fn) and all(_nova_fn(args[0], args[1]) == expected for args, expected in _nova_cases)
+_nova_rejects_negative = False
+if callable(_nova_fn):
+    try:
+        _nova_fn(-2, 4)
+    except ValueError:
+        _nova_rejects_negative = True
+_nova_valid and _nova_rejects_negative
 \`);
         self.postMessage({ ok: true, output, passed: Boolean(passed) });
       } catch (error) {
@@ -67,10 +76,10 @@ export default function PythonLab({ onPass = () => {}, onEdit = () => {} }) {
       if (data.ok) {
         setOutput(data.output || '(No output)');
         if (data.passed) {
-          setStatus('All four function tests passed, including zero and negative dimensions. Your function meets this lab’s test contract.');
+          setStatus('All four checks passed: three valid dimensions (including zero) and explicit rejection of a negative dimension. Your function meets this lab’s contract.');
           onPass();
         } else {
-          setStatus('Your program ran, but the rectangle_area function did not pass all four tests. Check the function name, return value and multiplication logic.');
+          setStatus('Your program ran, but the rectangle_area function did not pass all four checks. Check the function name, return value, multiplication logic and negative-dimension validation.');
           onEdit();
         }
       } else {
@@ -99,6 +108,6 @@ export default function PythonLab({ onPass = () => {}, onEdit = () => {} }) {
     <div className="lab-actions"><button className="primary" onClick={run} disabled={running}>{running ? 'Running…' : 'Run code and tests'}</button><button className="secondary" onClick={() => {setCode(STARTER);setOutput('');setStatus('Starter function restored.');onEdit();}} disabled={running}>Reset example</button></div>
     <div className="lab-output"><b>Program output</b><pre>{output || 'Output will appear here after you run the program.'}</pre></div>
     <p className="lab-status" role="status">{status}</p>
-    <details><summary>Test contract and reasoning</summary><p>The lab checks rectangle_area(8, 5) = 40, rectangle_area(0, 7) = 0, rectangle_area(3, 7) = 21 and rectangle_area(-2, 4) = -8. The last case checks that the function implements multiplication rather than a memorised output. In a real application, you would decide whether negative dimensions are invalid and enforce that domain contract separately.</p></details>
+    <details><summary>Test contract and reasoning</summary><p>The lab checks rectangle_area(8, 5) = 40, rectangle_area(0, 7) = 0 and rectangle_area(3, 7) = 21, then verifies that rectangle_area(-2, 4) raises ValueError. A rectangle cannot have a negative side length, so the domain contract rejects that input instead of returning a negative area.</p></details>
   </section>;
 }

@@ -33,6 +33,12 @@ enum CitationAssessment {
   NOT_ASSESSED
 }
 
+enum LessonEvidenceStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
 model User {
   id             String       @id @default(cuid())
   name           String
@@ -53,6 +59,9 @@ model User {
   fileAssets     FileAsset[]
   certificates   Certificate[]
   authTokens     AuthToken[]
+  lessonEvidence LessonEvidence[] @relation("EvidenceSubmitter")
+  reviewedEvidence LessonEvidence[] @relation("EvidenceReviewer")
+  lessonMastery  LessonMastery[]
 }
 
 model Course {
@@ -81,6 +90,11 @@ model Lesson {
   position    Int
   published   Boolean          @default(false)
   progress    LessonProgress[]
+  masteryThreshold Int @default(80)
+  requiresPracticalEvidence Boolean @default(false)
+  evidence    LessonEvidence[]
+  mastery     LessonMastery[]
+  quizzes     Quiz[]
   createdAt   DateTime         @default(now())
   updatedAt   DateTime         @updatedAt
   @@unique([courseId, position])
@@ -183,6 +197,9 @@ model Quiz {
   description String         @default("")
   published   Boolean        @default(false)
   maxAttempts Int?
+  lessonId    String? @unique
+  lesson      Lesson? @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  passingScore Int @default(80)
   questions   QuizQuestion[]
   attempts    QuizAttempt[]
   createdAt   DateTime       @default(now())
@@ -264,4 +281,37 @@ model AuthToken {
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   @@index([userId, type, expiresAt])
+}
+
+model LessonEvidence {
+  id           String @id @default(cuid())
+  userId       String
+  lessonId     String
+  kind         String
+  description  String @db.VarChar(2000)
+  artifactUrl  String?
+  artifactText String? @db.Text
+  status       LessonEvidenceStatus @default(PENDING)
+  feedback     String? @db.VarChar(5000)
+  reviewedById String?
+  reviewedAt   DateTime?
+  createdAt    DateTime @default(now())
+  user         User @relation("EvidenceSubmitter", fields: [userId], references: [id], onDelete: Cascade)
+  reviewer     User? @relation("EvidenceReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  lesson       Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  @@index([userId, lessonId, status])
+  @@index([status, createdAt])
+}
+
+model LessonMastery {
+  id              String @id @default(cuid())
+  userId          String
+  lessonId        String
+  assessmentScore Int
+  passingScore    Int
+  demonstratedAt  DateTime @default(now())
+  user            User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson          Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  @@unique([userId, lessonId])
+  @@index([userId, demonstratedAt])
 }

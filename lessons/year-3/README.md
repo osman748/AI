@@ -732,149 +732,1244 @@ Submit the capture file or a sanitised screenshot set, annotated sequence/ACK ta
 - Wireshark User's Guide, TCP analysis: https://www.wireshark.org/docs/wsug_html_chunked/ — free documentation.
 - Linux man-pages, `tcp(7)`: https://man7.org/linux/man-pages/man7/tcp.7.html — free manual page.
 
-## Day 8: Sliding windows
+## Day 8: TCP sliding windows, flow control and congestion control
 
-**Lesson**  
-Distinguish receiver flow control from congestion control; introduce receive window, congestion window and slow start.
+**Study time:** 100–130 minutes  
+**Prerequisites:** Day 7's TCP sequence and acknowledgement numbers, basic arithmetic, and the distinction between a reliable byte stream and application messages.  
+**Tools:** Python 3, a terminal, and optionally Wireshark. Use a local loopback experiment or a network you own.
 
-**Practical**  
-Analyze a simplified cwnd timeline.
+### Learning outcomes
+By the end of this lesson, you should be able to:
+1. Explain why stop-and-wait transmission wastes capacity on a path with non-trivial round-trip time.
+2. Calculate a sender's outstanding-data window from sequence numbers and acknowledgements.
+3. Distinguish receiver-advertised flow control from network congestion control.
+4. Interpret the effect of a lost segment on cumulative acknowledgements and retransmission.
+5. Explain, at a conceptual level, how congestion windows and receiver windows jointly constrain data in flight.
 
-**Evidence / check**  
-Explain why receive window is not congestion window.
+### 1. Why a window is needed
+A reliable sender could transmit one segment and wait for its acknowledgement before sending the next. This stop-and-wait approach is simple but leaves the link idle while the signal travels to the receiver and back. On a long-delay path, the sender spends much of the time waiting rather than transmitting.
 
-## Day 9: Wireshark analysis
+A sliding-window protocol permits multiple bytes to be outstanding. TCP numbers bytes, not application messages. The sender can transmit data whose sequence numbers fall within the currently permitted send window. As acknowledgements arrive, the window advances and new data can be sent.
 
-**Lesson**  
-Capture only authorized lab traffic; use display filters, stream following and capture hygiene.
+The window is not an unlimited permission to flood the network. It is constrained by the receiver's advertised receive window and by the sender's congestion-control state.
 
-**Practical**  
-Capture localhost traffic and filter by TCP port.
+### 2. Worked calculation: outstanding bytes
+Assume a simplified TCP sender has:
+- next byte sequence number to send: 10,000;
+- oldest unacknowledged byte: 8,000;
+- receiver-advertised window: 5,000 bytes;
+- congestion window: 4,000 bytes.
 
-**Evidence / check**  
-Submit sanitized capture with annotated packets.
+Bytes in flight are 10,000 − 8,000 = 2,000. The sender's usable additional allowance is constrained by the smaller of the receiver window and congestion window, minus bytes already in flight: min(5,000, 4,000) − 2,000 = 2,000 bytes. The sender may send at most 2,000 more bytes under these simplified assumptions.
 
-## Day 10: Network fault diagnosis
+Do not confuse the advertised receive window with the congestion window. The first protects receiver buffer capacity; the second is a sender-side control intended to avoid overwhelming the network.
 
-**Lesson**  
-Use layered fault isolation across link, IP, routing, transport and application.
+### 3. Worked loss example
+Suppose the receiver expects byte 2,000. It receives bytes 2,000–2,999 and then 4,000–4,999, while the segment carrying 3,000–3,999 is lost. With cumulative acknowledgements, the receiver can continue acknowledging the next byte it still expects: 3,000. Duplicate acknowledgements may inform the sender that later data arrived while a gap remains. TCP implementations can use duplicate-ACK and selective-acknowledgement information to recover without waiting for a full retransmission timeout.
 
-**Practical**  
-Simulate a small LAN; use ping/traceroute and packet inspection.
+The precise recovery algorithm depends on the TCP implementation and negotiated options. A packet trace should be interpreted using the negotiated behaviour rather than assuming every stack uses an identical algorithm.
 
-**Evidence / check**  
-Provide an evidence-based fault log.
+### 4. Flow control and congestion control
+**Flow control** prevents a fast sender from overrunning the receiver's available buffer. The receiver advertises a receive window (rwnd). If the receiver has little free buffer space, it can advertise a smaller window, potentially zero.
 
-## Day 11: Crawler architecture
+**Congestion control** responds to conditions in the network path. A sender maintains a congestion window (cwnd) and adjusts it according to its algorithm and observed signals such as loss, delay or explicit congestion notification. A small receive window and a small congestion window can both restrict transmission, but they solve different problems.
 
-**Lesson**  
-Model URL frontier, fetchers, parsing, deduplication, rate limiting, robots policy and failures.
+A useful simplified bound is:
 
-**Practical**  
-Build an allowlist-only low-rate crawler.
+`bytes in flight + new data <= min(rwnd, cwnd)`
 
-**Evidence / check**  
-Show crawl graph and politeness controls.
+Real TCP also has sequence-space, scaling, retransmission, pacing and implementation details that this expression omits.
 
-## Day 12: Inverted indexes
+### 5. Guided simulation
+Create a small Python function that accepts `next_seq`, `oldest_unacked`, `rwnd` and `cwnd`. It should:
+1. reject negative windows and impossible sequence ordering;
+2. calculate bytes in flight;
+3. calculate the permitted total outstanding data;
+4. calculate remaining send allowance, never below zero.
 
-**Lesson**  
-Explain tokenization, normalization and postings lists.
+Test:
+- 2,000 bytes in flight, rwnd 5,000, cwnd 4,000;
+- rwnd smaller than cwnd;
+- cwnd smaller than rwnd;
+- no outstanding data;
+- bytes in flight already greater than the permitted window.
 
-**Practical**  
-Index a small corpus into term-to-document lists.
+### 6. Guided packet-trace exercise
+In Wireshark, select a TCP stream from a controlled local client/server transfer. Display sequence number, acknowledgement number, segment length, advertised window and retransmission indicators. If your local trace does not contain loss, do not invent it; use a provided sample capture from a reputable teaching resource or use the numerical loss example above.
 
-**Evidence / check**  
-Hand-build an index for five documents.
+For each selected packet, write:
+- direction;
+- sequence range carried by the segment;
+- cumulative acknowledgement;
+- advertised receive window;
+- whether the packet advances new data, acknowledges prior data, or indicates recovery.
 
-## Day 13: TF-IDF ranking
+### 7. Independent practice
+Write a short report comparing stop-and-wait with a sliding window for a hypothetical path with a 50 ms round-trip time and a 1,000-byte segment. State the assumptions about link rate and protocol overhead. Calculate the maximum useful outstanding bytes for two different window sizes, and explain why a larger window is useful only when the receiver and path can sustain it.
 
-**Lesson**  
-Define term frequency, inverse document frequency, vector scoring and limitations.
+### 8. Knowledge check
+1. Why does stop-and-wait underuse a high-bandwidth, high-latency path?  
+   **Answer:** The sender waits for each acknowledgement before sending more data, leaving the link idle during the round trip.
+2. What does the receiver-advertised window protect?  
+   **Answer:** The receiver's ability to buffer incoming data.
+3. What does the congestion window protect?  
+   **Answer:** The network path from excessive offered load, according to the sender's congestion-control algorithm.
+4. If rwnd is 8,000 bytes and cwnd is 3,000 bytes, what is the simplified maximum outstanding data?  
+   **Answer:** 3,000 bytes, because the smaller limit applies.
+5. Does a duplicate acknowledgement necessarily mean the acknowledged byte was retransmitted?  
+   **Answer:** No. It can indicate that the receiver still expects a missing byte range while later data has arrived.
 
-**Practical**  
-Compute TF-IDF by hand then implement in Python.
+### 9. Mastery evidence
+Submit the Python window calculator and tests, the worked calculations, and an annotated packet trace or clearly labelled numerical trace. Your explanation must distinguish rwnd, cwnd, bytes in flight, cumulative acknowledgement and retransmission.
 
-**Evidence / check**  
-Rank a toy corpus and explain scores.
+### 10. References
+- RFC 9293, *Transmission Control Protocol (TCP)*: https://www.rfc-editor.org/rfc/rfc9293 — open standards-track specification; free to read.
+- RFC 5681, *TCP Congestion Control*: https://www.rfc-editor.org/rfc/rfc5681 — free specification; describes congestion-control requirements.
+- RFC 7323, *TCP Extensions for High Performance*: https://www.rfc-editor.org/rfc/rfc7323 — free specification; includes window scaling.
+- Wireshark User's Guide: https://www.wireshark.org/docs/wsug_html_chunked/ — free documentation.
 
-## Day 14: Search evaluation
+## Day 9: Wireshark packet analysis and TCP stream reconstruction
 
-**Lesson**  
-Define relevance judgments, precision, recall, MAP and nDCG.
+**Study time:** 100–130 minutes  
+**Prerequisites:** TCP connection setup, sequence/acknowledgement numbers, ports, sliding windows and basic network-layer addressing.  
+**Tools:** Wireshark or tshark, a local client/server program, and a packet capture generated on a network you own.
 
-**Practical**  
-Evaluate a small ranked result list.
+### Learning outcomes
+1. Capture traffic from a controlled local experiment and identify the relevant interface.
+2. Apply display filters without confusing them with capture filters.
+3. Follow a TCP stream and explain the relationship between packets and application bytes.
+4. Identify SYN, SYN-ACK, ACK, data, FIN and RST behaviour.
+5. Recognise retransmission, duplicate acknowledgements and out-of-order delivery indicators while avoiding unsupported conclusions.
 
-**Evidence / check**  
-Calculate precision@k and discuss relevance.
+### 1. What a packet analyzer observes
+Wireshark captures frames visible to the selected network interface and decodes protocol fields. It does not automatically reveal the complete application meaning of encrypted traffic. For HTTPS, the capture usually exposes IP addresses, ports, TCP metadata and TLS handshake information, while application payload remains encrypted unless lawful session secrets are available.
 
-## Day 15: Neural retrieval
+Packet analysis is evidence-based. A single packet rarely proves a complete cause. Capture context, timestamps, direction, interface, offload behaviour and the endpoint logs may all be needed.
 
-**Lesson**  
-Compare lexical retrieval, dense bi-encoders, sparse encoders and cross-encoder rerankers.
+### 2. Capture filter versus display filter
+A **capture filter** limits which packets are recorded. It uses the libpcap filter language, for example `tcp port 8080`. A **display filter** selects packets already captured, for example `tcp.port == 8080` or `ip.addr == 127.0.0.1`. The syntaxes differ.
 
-**Practical**  
-Use a small Sentence Transformers example or inspect toy embeddings.
+Start a capture on loopback or the interface used by your local test server. Use a narrow capture filter only when you understand what it excludes. For learning, capturing a short controlled trace and applying display filters afterwards is often safer.
 
-**Evidence / check**  
-Explain accuracy/latency trade-offs.
+### 3. Worked lab: capture a local HTTP exchange
+Start a local development server on port 8080 that returns a small plain-text response. In another terminal, issue one request to `http://127.0.0.1:8080/`. Capture only the loopback exchange. Stop the capture after the response completes.
 
-## Day 16: Go concurrency
+Apply:
+- `tcp.port == 8080` to isolate the TCP connection;
+- `tcp.flags.syn == 1` to inspect connection setup packets;
+- `http` if Wireshark recognises the application protocol;
+- `tcp.stream eq 0` after identifying the stream number.
 
-**Lesson**  
-Explain goroutines, channels, select, cancellation and race conditions.
+Follow the TCP stream and record the request line, response status and payload. If the traffic is not decoded as HTTP, inspect the raw stream and explain why protocol detection may not occur.
 
-**Practical**  
-Implement bounded worker pool with cancellation.
+### 4. Interpret the handshake
+For a typical active TCP open:
+1. Client sends SYN with an initial sequence number.
+2. Server replies with SYN and ACK, acknowledging the client's SYN sequence plus one.
+3. Client sends ACK, acknowledging the server's SYN sequence plus one.
 
-**Evidence / check**  
-Run race detector if Go is available.
+The SYN consumes sequence space even though it does not carry application payload. Sequence numbers shown by Wireshark may be relative for readability. State whether you are reporting relative or raw sequence numbers.
 
-## Day 17: Distributed key-value systems
+### 5. Worked analysis: normal close and reset
+A normal close commonly uses FIN/ACK exchanges because each direction of a TCP connection closes independently. A RST indicates an abortive reset or refusal, depending on context. Do not interpret every RST as proof of malicious activity; closed ports, application crashes and deliberate aborts can all produce resets.
 
-**Lesson**  
-Explain partitioning, replication, leader/follower roles and consistency trade-offs.
+Compare:
+- a client that reads the full response and closes normally;
+- a client that closes early;
+- a request to a port where no server is listening.
 
-**Practical**  
-Design a toy replicated key-value store.
+Record the packet sequence and correlate it with server/client output. Explain the difference between graceful shutdown and reset.
 
-**Evidence / check**  
-Create a failure matrix for node loss.
+### 6. Guided investigation
+1. Capture one successful local request.
+2. Identify the four-tuple: source IP, source port, destination IP, destination port.
+3. Annotate the handshake, first payload packet and close sequence.
+4. Find the negotiated maximum segment size and window-scaling information if present.
+5. Follow the stream and compare application bytes with packet boundaries.
+6. Repeat with a longer response. Explain why one application response may span multiple TCP segments.
+7. If checksum warnings appear, investigate checksum offload before concluding that the sender transmitted corrupt packets.
 
-## Day 18: Raft consensus
+### 7. Independent practice
+Create a reproducible capture exercise with a README containing exact server and client commands, Wireshark version, interface, capture filter and display filters. Provide a screenshot or exported packet list with sensitive addresses redacted. Answer:
+- Which endpoint initiated the connection?
+- How many data-carrying segments were observed?
+- Which acknowledgements were cumulative?
+- Did the connection close gracefully?
+- What cannot be inferred from the trace?
 
-**Lesson**  
-Explain terms, elections, log replication, commit index and safety.
+### 8. Knowledge check
+1. Does a display filter remove packets from the original capture file?  
+   **Answer:** No. It changes which captured packets are shown.
+2. What is the difference between a capture filter and a display filter?  
+   **Answer:** Capture filters decide what to record; display filters select among recorded packets.
+3. Does one TCP segment necessarily correspond to one HTTP response?  
+   **Answer:** No. TCP is a byte stream and application messages can span segments or share a segment.
+4. Why can HTTPS payload remain unreadable in a capture?  
+   **Answer:** TLS encrypts application data.
+5. What does a SYN consume in sequence space?  
+   **Answer:** One sequence number.
 
-**Practical**  
-Trace three-node election and replicated write.
+### 9. Mastery evidence
+Submit a short capture, the exact reproduction instructions, an annotated handshake and close, stream reconstruction, and an evidence-limits paragraph. A correct analysis must distinguish observed facts from hypotheses about the cause of network behaviour.
 
-**Evidence / check**  
-Explain leader crash and partition cases.
+### 10. References
+- Wireshark User's Guide: https://www.wireshark.org/docs/wsug_html_chunked/ — free documentation.
+- Wireshark Display Filter Reference: https://www.wireshark.org/docs/dfref/ — free field reference.
+- RFC 9293, TCP: https://www.rfc-editor.org/rfc/rfc9293 — free standards specification.
+- Wireshark Sample Captures: https://wiki.wireshark.org/SampleCaptures — community sample traces; check individual capture provenance and licence.
 
-## Day 19: Integrated retrieval service
+## Day 10: Network fault diagnosis and evidence-based troubleshooting
 
-**Lesson**  
-Connect crawler, document store, inverted index, query endpoint and replicated metadata.
+**Study time:** 100–130 minutes  
+**Prerequisites:** IP addressing, DNS, TCP handshakes, packet capture and basic client/server programming.  
+**Tools:** `ping`, `traceroute` or `tracepath`, `dig` or `nslookup`, `ss`, `curl`, Wireshark/tshark and a local test service.
 
-**Practical**  
-Build a local search prototype or a simulated architecture.
+### Learning outcomes
+1. Use a layered diagnostic sequence to isolate name-resolution, routing, transport and application failures.
+2. Distinguish DNS resolution failure, connection refusal, timeout, TLS failure and HTTP application errors.
+3. Collect reproducible evidence before changing configuration.
+4. Use command-line tools safely and interpret their limits.
+5. Produce a concise incident report with a defensible root-cause hypothesis and next test.
 
-**Evidence / check**  
-Submit diagram, tests and retry/idempotency notes.
+### 1. Diagnose by layers, not guesses
+A user report such as “the website is down” is not a diagnosis. The failure may occur in:
+- **Name resolution:** hostname does not resolve or resolves to an unexpected address.
+- **Network reachability:** packets cannot reach the destination or return.
+- **Transport:** TCP connection is refused, reset or times out.
+- **TLS:** certificate, protocol negotiation or trust validation fails.
+- **Application:** server responds with an HTTP error or invalid content.
+- **Client:** browser cache, proxy, local DNS cache or application configuration causes the symptom.
 
-## Day 20: Capstone and defense
+A useful sequence is: confirm the exact URL and timestamp; inspect DNS; verify the target address and route; test TCP reachability; test TLS; inspect HTTP status and response; correlate server-side logs.
 
-**Lesson**  
-Evaluate OS, networking, retrieval, concurrency and consensus design with limitations stated.
+### 2. Worked diagnostic decision tree
+Suppose `curl https://example.invalid` fails. Do not immediately restart the router.
 
-**Practical**  
-Submit source, traces, tests, report and oral explanation.
+1. `dig example.invalid`: if there is no usable answer, investigate resolver configuration and authoritative DNS. The reserved `.invalid` domain intentionally will not resolve, so use a real hostname you control for the lab.
+2. `curl -v https://your-test-host/`: observe whether DNS resolution, TCP connect, TLS negotiation or HTTP response fails.
+3. `ss -ltn`: on a server you administer, verify that the expected process is listening on the expected local address and port.
+4. `curl -v http://127.0.0.1:8080/`: test the service locally before testing across the network.
+5. Capture the connection in Wireshark and correlate timestamps with application logs.
 
-**Evidence / check**  
-Rubric: correctness 30%, systems reasoning 20%, retrieval evaluation 20%, tests 15%, communication 15%.
+If localhost works but a remote client cannot connect, the fault may lie in binding address, firewall, routing, security group or reverse proxy. This is a hypothesis to test, not a conclusion from one command.
+
+### 3. Distinguish common symptoms
+- **NXDOMAIN:** DNS says the queried name does not exist. Check spelling, zone records and resolver context.
+- **Connection refused:** a TCP reset or local stack response indicates no accepting listener or an explicit reject; verify address and port.
+- **Timeout:** no timely response was received. Possible causes include packet filtering, routing, host failure or congestion.
+- **TLS certificate error:** transport connected, but certificate validation or TLS negotiation failed. Check hostname, chain, validity period, trust store and clock.
+- **HTTP 4xx:** the server or intermediary responded; investigate request, authentication, authorization or resource state.
+- **HTTP 5xx:** a server-side or gateway failure was reported; correlate application and upstream logs.
+
+An HTTP status code is not a packet-level diagnosis, and a timeout is not proof that the remote server is offline.
+
+### 4. Guided lab: build a local fault matrix
+Create a small local HTTP server and client. Run these controlled cases:
+1. correct hostname and listening port;
+2. incorrect hostname;
+3. correct host but closed port;
+4. service bound only to loopback while the client targets the machine's LAN address;
+5. valid HTTP request to an unknown route;
+6. service deliberately returns HTTP 500.
+
+For each case record the client output, DNS result where relevant, socket/listener state, packet trace and server log. Restore the original server configuration after each experiment.
+
+### 5. Guided practice: choose the next test
+For each symptom below, choose the cheapest test that can distinguish likely causes:
+- hostname fails on one laptop but works on another;
+- localhost works but remote access fails;
+- TCP connection succeeds but browser reports certificate warning;
+- HTTP 401 is returned;
+- HTTP 502 is returned by a reverse proxy.
+
+Explain why your test is informative and what result would change your next action.
+
+### 6. Independent practice
+Write an incident report for one fault-matrix case. Include:
+- impact and scope;
+- exact reproduction steps;
+- timestamp and environment;
+- observed facts;
+- hypotheses ranked by evidence;
+- tests performed and results;
+- root cause, if demonstrated;
+- mitigation and follow-up prevention.
+
+Never include passwords, session cookies, private keys or personal data in screenshots or packet captures.
+
+### 7. Knowledge check
+1. What does NXDOMAIN indicate?  
+   **Answer:** The DNS query returned that the queried name does not exist in the relevant DNS view.
+2. Does connection refused mean the network path is necessarily broken?  
+   **Answer:** No. The destination may be reachable but have no listener or actively reject the connection.
+3. What does HTTP 401 tell you?  
+   **Answer:** The server requires valid authentication credentials or did not accept the supplied credentials.
+4. Why should localhost be tested before a remote path?  
+   **Answer:** It separates application/listener faults from network, firewall and routing faults.
+5. Is a timeout proof that the server is offline?  
+   **Answer:** No. Filtering, routing, congestion, return-path failure and other conditions can also cause timeouts.
+
+### 8. Mastery evidence
+Submit the fault matrix, command transcript, one annotated packet trace and an incident report. Your report must separate observations from hypotheses and state one limitation of each diagnostic tool used.
+
+### 9. References
+- curl documentation: https://curl.se/docs/ — free command documentation.
+- BIND utilities manual (dig): https://bind9.readthedocs.io/ — free DNS tool documentation.
+- Linux man-pages: `ss(8)`, `ip(8)`, `traceroute(8)` via https://man7.org/linux/man-pages/ — free manual pages.
+- Wireshark User's Guide: https://www.wireshark.org/docs/wsug_html_chunked/ — free documentation.
+- RFC 1035, DNS: https://www.rfc-editor.org/rfc/rfc1035 — free protocol specification.
+
+## Day 11: Web crawler architecture, politeness and reproducibility
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** HTTP request/response semantics, URL structure, basic Python, queues, sets and file I/O.  
+**Tools:** Python 3, requests or urllib, a local HTTP server, and a small hand-built test site. Do not crawl websites without permission.
+
+### Learning outcomes
+1. Describe the stages of a crawler: seed selection, URL normalization, frontier management, fetching, parsing, link extraction and storage.
+2. Prevent duplicate fetches using canonicalized URL keys and a visited set.
+3. Implement bounded concurrency, request timeouts and a host-level politeness delay.
+4. Respect robots.txt and a site's terms, and distinguish technical access from permission.
+5. Record provenance so a crawl can be reproduced and audited.
+
+### 1. What a crawler does
+A crawler discovers and retrieves web resources. A basic crawler starts with one or more seed URLs, fetches a page, extracts links, adds eligible links to a frontier, and repeats until a stopping condition is met. A production crawler must also handle redirects, malformed URLs, content types, compressed responses, duplicate content, retries, rate limits, crawl budgets and storage failures.
+
+The frontier is the queue of URLs awaiting consideration. The visited set prevents repeated work. URL normalization is subtle: fragments are not sent to the server, but query parameters may change resource identity. Do not blindly sort or remove query parameters because that can change the meaning of a URL.
+
+### 2. Responsible crawling
+Only crawl systems you own or have explicit permission to test. Read robots.txt and the site's terms. Robots rules are a voluntary coordination mechanism, not legal permission to access a site. Identify your crawler with a descriptive user agent and contact address when appropriate. Apply conservative per-host delays, concurrency limits and response-size limits. Stop on repeated 429 or 503 responses rather than retrying aggressively.
+
+### 3. Worked example: a bounded local crawler
+Create a local test site with three HTML pages linking to each other. Use this outline:
+
+```python
+from collections import deque
+from urllib.parse import urldefrag, urljoin, urlparse
+from urllib.request import Request, urlopen
+from html.parser import HTMLParser
+import time
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.hrefs = []
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() == "a":
+            href = dict(attrs).get("href")
+            if href:
+                self.hrefs.append(href)
+
+def canonical(url):
+    clean, _fragment = urldefrag(url)
+    return clean
+
+def crawl(seed, allowed_host, max_pages=10):
+    frontier = deque([canonical(seed)])
+    seen = set()
+    pages = []
+    while frontier and len(pages) < max_pages:
+        url = frontier.popleft()
+        if url in seen:
+            continue
+        parsed = urlparse(url)
+        if parsed.scheme not in {"http", "https"} or parsed.hostname != allowed_host:
+            continue
+        seen.add(url)
+        request = Request(url, headers={"User-Agent": "NovaLocalStudyBot/1.0"})
+        with urlopen(request, timeout=5) as response:
+            if "text/html" not in response.headers.get("Content-Type", ""):
+                continue
+            body = response.read(500_001)
+            if len(body) > 500_000:
+                continue
+        parser = Links()
+        parser.feed(body.decode("utf-8", errors="replace"))
+        pages.append((url, len(body)))
+        for href in parser.hrefs:
+            target = canonical(urljoin(url, href))
+            if target not in seen:
+                frontier.append(target)
+        time.sleep(0.5)  # local demonstration only
+    return pages
+```
+
+This is an instructional skeleton, not a production crawler. It lacks robust exception handling, robots parsing, redirect revalidation, persistent frontier state, content hashing, per-host scheduling and safe DNS/IP checks. Those are deliberate extensions for the exercise.
+
+### 4. Trace the frontier
+For a three-page site where A links to B and C, B links to C, and C links back to A, trace:
+- frontier before each fetch;
+- URL selected;
+- whether it is already seen;
+- newly discovered links;
+- page count and stopping condition.
+
+The visited set prevents the A → B → C → A cycle from causing an infinite crawl. Explain why a queue gives breadth-first discovery under uniform fetch cost, but does not guarantee complete or unbiased coverage of the web.
+
+### 5. Guided lab
+1. Start a local HTTP server containing three pages and one non-HTML file.
+2. Run the crawler against only the local host.
+3. Add a maximum response size and verify the oversized page is skipped.
+4. Add request timeout and controlled error handling for 404 and 500 responses.
+5. Add a persistent JSONL log with URL, fetch time, status, content type and byte count.
+6. Add a host delay and a maximum number of requests per run.
+7. Test links containing fragments, relative paths, external hosts and repeated URLs.
+
+### 6. Independent practice
+Extend the crawler to:
+- parse robots.txt for the local test host;
+- store a SHA-256 content hash;
+- avoid refetching unchanged pages;
+- persist the frontier so a stopped run can resume;
+- produce a summary of unique pages, skipped URLs and failures.
+
+Write a threat and safety note describing SSRF risk. A production crawler must not fetch arbitrary private-network or metadata-service addresses simply because a page contains a link.
+
+### 7. Knowledge check
+1. What is the frontier?  
+   **Answer:** The queue or scheduling structure containing discovered URLs awaiting a crawl decision.
+2. Why normalize and deduplicate URLs?  
+   **Answer:** To reduce repeated retrieval and avoid cycles, while preserving query semantics that may distinguish resources.
+3. Does robots.txt grant legal permission to crawl?  
+   **Answer:** No. It communicates crawler preferences; permission and terms must be considered separately.
+4. Why set response-size and request-time limits?  
+   **Answer:** To bound resource use and reduce the impact of slow, huge or hostile responses.
+5. Why is a crawler an SSRF risk?  
+   **Answer:** It may be tricked into requesting internal services or sensitive network addresses if destinations are not validated.
+
+### 8. Mastery evidence
+Submit source, local site fixtures, crawl logs, test cases for cycles and external links, and a design note covering politeness, permission, URL identity, SSRF prevention and reproducibility.
+
+### 9. References
+- RFC 9309, *Robots Exclusion Protocol*: https://www.rfc-editor.org/rfc/rfc9309 — free standard.
+- Python `urllib.parse` documentation: https://docs.python.org/3/library/urllib.parse.html — free official documentation.
+- Python `html.parser` documentation: https://docs.python.org/3/library/html.parser.html — free official documentation.
+- OWASP Server Side Request Forgery Prevention Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html — free security guidance.
+- Scrapy documentation: https://docs.scrapy.org/ — free framework documentation; use as a comparison, not a substitute for understanding the crawler loop.
+
+## Day 12: Inverted indexes, tokenization and Boolean retrieval
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** Python dictionaries, sets, strings, file handling and the crawler's concept of a collection of documents.  
+**Tools:** Python 3, a text editor and a small plain-text document collection.
+
+### Learning outcomes
+1. Explain why scanning every document for every query is inefficient.
+2. Build an inverted index mapping normalized terms to postings.
+3. Define and test a tokenization and normalization policy.
+4. Implement Boolean AND, OR and NOT retrieval over document identifiers.
+5. Explain the trade-offs of positional postings, stop-word removal and stemming.
+
+### 1. Forward versus inverted representation
+A forward representation stores each document and its terms. An inverted index stores, for each term, the documents in which it occurs. If a collection has many documents but each query mentions only a few terms, the inverted representation lets the search engine retrieve candidate document IDs without scanning every document.
+
+A minimal posting can be just a document ID. A richer posting can store term frequency and positions, enabling phrase queries and ranking. Index design depends on expected query types, update rate, memory budget and retrieval requirements.
+
+### 2. Tokenization is a policy
+Tokenization converts text into terms. Decisions include case folding, punctuation, Unicode normalization, apostrophes, hyphens, numbers, accents and language-specific word boundaries. A tokenizer is not universally correct for every language. Keep the policy explicit and version it so an index can be rebuilt consistently.
+
+For this first exercise, use lowercase Unicode word tokens and preserve alphanumeric sequences. Do not silently remove terms until you can explain the effect on recall.
+
+### 3. Worked example: build postings
+Use three documents:
+- D1: "the cat sat on the mat"
+- D2: "the dog sat"
+- D3: "the cat chased the dog"
+
+A simple tokenizer produces:
+- cat → {D1, D3}
+- dog → {D2, D3}
+- sat → {D1, D2}
+- chased → {D3}
+- mat → {D1}
+
+The posting list for `cat` contains D1 and D3. A query `cat AND dog` intersects the postings and returns D3. A query `cat OR mat` unions postings and returns D1 and D3.
+
+### 4. Worked implementation
+```python
+import re
+from collections import defaultdict
+
+def tokenize(text):
+    return re.findall(r"[^\W_]+", text.casefold(), flags=re.UNICODE)
+
+def build_index(documents):
+    index = defaultdict(set)
+    for doc_id, text in documents.items():
+        for term in set(tokenize(text)):
+            index[term].add(doc_id)
+    return {term: frozenset(ids) for term, ids in index.items()}
+
+documents = {
+    "D1": "the cat sat on the mat",
+    "D2": "the dog sat",
+    "D3": "the cat chased the dog",
+}
+index = build_index(documents)
+cat_and_dog = index.get("cat", frozenset()) & index.get("dog", frozenset())
+print(sorted(cat_and_dog))  # ['D3']
+```
+
+This implementation stores document membership only, not term frequency or positions. The `set` avoids adding the same document more than once for a term. For a phrase query, this representation is insufficient because it does not preserve token positions.
+
+### 5. Guided lab: Boolean retrieval
+Implement:
+- `postings(term)`;
+- `AND(term_a, term_b)`;
+- `OR(term_a, term_b)`;
+- `NOT(term, universe)`, where universe is the set of all indexed document IDs.
+
+Test missing terms, empty documents, repeated words and terms with different capitalization. Use sorted document IDs in output to make tests deterministic.
+
+For multi-term AND queries, intersect the shortest posting lists first. Explain why this can reduce intermediate set sizes.
+
+### 6. Independent practice
+Extend the index to store term positions. Then support:
+- exact phrase query `"cat sat"`;
+- term frequency per document;
+- a document-length field;
+- an index serialization format that can be loaded without crawling again.
+
+Add tests that show why a document-ID-only index cannot distinguish "cat sat" from "sat cat". Document your tokenizer's limitations for apostrophes, hyphenated terms and non-English text.
+
+### 7. Knowledge check
+1. What does an inverted index map?  
+   **Answer:** Terms to postings describing the documents (and optionally positions/frequencies) where they occur.
+2. Why is a set sufficient for simple Boolean term retrieval?  
+   **Answer:** Boolean membership needs document IDs, not term positions or counts.
+3. Why do phrase queries need more than document membership?  
+   **Answer:** They need token positions or equivalent positional information to verify order and adjacency.
+4. What does `casefold` do in the example?  
+   **Answer:** It performs Unicode-aware case folding for case-insensitive matching.
+5. Why keep the tokenizer policy explicit?  
+   **Answer:** It affects what counts as a term and must be consistent between indexing and querying.
+
+### 8. Mastery evidence
+Submit the index builder, Boolean query functions, unit tests, a serialized index, and a short design document describing tokenization, posting representation, query complexity and limitations.
+
+### 9. References
+- Manning, Raghavan and Schütze, *Introduction to Information Retrieval*, Chapters 1–2: https://nlp.stanford.edu/IR-book/ — free online textbook.
+- Python `re` documentation: https://docs.python.org/3/library/re.html — free official documentation.
+- Unicode Standard Annex #15, Unicode Normalization Forms: https://unicode.org/reports/tr15/ — free standard.
+- Lucene documentation: https://lucene.apache.org/core/documentation.html — free technical documentation; implementation reference.
+
+## Day 13: TF-IDF ranking, term statistics and relevance
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** Inverted indexes, sets, dictionaries, logarithms and basic descriptive statistics.  
+**Tools:** Python 3 and the small document collection from Day 12.
+
+### Learning outcomes
+1. Explain term frequency, document frequency and inverse document frequency.
+2. Calculate a TF-IDF weight by hand for a small corpus.
+3. Rank documents for a query using a documented weighting convention.
+4. Explain why very common terms have low discriminative value.
+5. Identify limitations of bag-of-words ranking and design a fair evaluation set.
+
+### 1. Why ranking is needed
+Boolean retrieval answers whether a document matches a logical expression. It does not rank matching documents by likely relevance. A ranked retrieval system assigns a score to each candidate and sorts by that score. TF-IDF is a family of weighting schemes that gives more weight to terms frequent in a document but less weight to terms common across the corpus.
+
+There are multiple TF and IDF conventions. Always state the formula you use; different conventions can produce different numeric scores.
+
+### 2. Define the formula for this lesson
+For a corpus of N documents, let:
+- tf(t,d) be the count of term t in document d;
+- df(t) be the number of documents containing t;
+- idf(t) = ln(N / df(t));
+- tfidf(t,d) = tf(t,d) × idf(t).
+
+This unsmoothed formula gives IDF zero when a term appears in every document. It is simple for hand calculation but can be brittle for terms absent from a small corpus. Later systems use smoothing and length normalization.
+
+### 3. Worked calculation
+Use four documents. Suppose term `retrieval` occurs 3 times in D1 and appears in 2 of the 4 documents. Then:
+- N = 4;
+- df(retrieval) = 2;
+- idf = ln(4/2) = ln(2) ≈ 0.6931;
+- tfidf(retrieval,D1) = 3 × 0.6931 ≈ 2.0793.
+
+If term `the` occurs in all four documents, its IDF is ln(4/4) = 0. Its presence contributes no discriminative score under this formula.
+
+### 4. Worked query score
+For a query containing terms `retrieval` and `index`, a simple score is the sum of the query-term TF-IDF weights for each document. If D1 has retrieval weight 2.0793 and index weight 0.4055, its score is 2.4848. If D2 has retrieval weight 0.6931 and no index occurrence, its score is 0.6931. D1 ranks above D2 for this query under the stated scoring rule.
+
+This is a transparent toy scorer, not a complete modern search engine. It ignores document length, term saturation, query term weighting, field boosts and semantic relevance.
+
+### 5. Guided implementation
+Extend the inverted index to count each term per document and calculate document frequency. Implement:
+```python
+import math
+
+def idf(document_count, document_frequency):
+    if document_count <= 0 or not 0 <= document_frequency <= document_count:
+        raise ValueError("invalid corpus statistics")
+    if document_frequency == 0:
+        return 0.0
+    return math.log(document_count / document_frequency)
+
+def tfidf(term_frequency, document_count, document_frequency):
+    if term_frequency < 0:
+        raise ValueError("term frequency cannot be negative")
+    return term_frequency * idf(document_count, document_frequency)
+```
+
+Add a query scorer that sums weights for query terms present in each document. Return scores in descending order and break ties by document ID so results are deterministic.
+
+### 6. Guided analysis
+1. Calculate IDF for a term in 1 of 4 documents, 2 of 4 and 4 of 4.
+2. Explain how IDF changes as document frequency increases.
+3. Compare a term appearing once and five times in the same document.
+4. Add a very long document containing many unrelated words. Observe how raw TF-IDF may favour long documents.
+5. Implement a normalized variant and compare rankings. State the normalization formula rather than claiming there is only one TF-IDF standard.
+
+### 7. Independent practice
+Create a corpus of at least 12 documents on a topic you can judge. Write five queries and manually identify relevant documents before examining the scores. Produce a ranking table with query, document ID, score and relevance judgment. Discuss at least two ranking errors and whether they arise from tokenization, vocabulary mismatch, term frequency, document length or the limitations of bag-of-words semantics.
+
+### 8. Knowledge check
+1. What does document frequency measure?  
+   **Answer:** The number of documents containing a term, usually counting each document once.
+2. Why does a term in every document have IDF zero under this formula?  
+   **Answer:** ln(N/N) = ln(1) = 0; it cannot distinguish one document from another.
+3. Does high term frequency always mean high relevance?  
+   **Answer:** No. It can reflect repetition, document length or boilerplate rather than relevance.
+4. Why must a TF-IDF implementation state its formula?  
+   **Answer:** TF scaling, IDF smoothing and normalization have multiple conventions.
+5. What does TF-IDF fail to model directly?  
+   **Answer:** Word order, deeper semantics, synonymy and many aspects of document length and context.
+
+### 9. Mastery evidence
+Submit hand calculations, tested scoring code, deterministic ranking output, a 12-document corpus, five judged queries and an error analysis. Your report must name the exact TF and IDF conventions used.
+
+### 10. References
+- Manning, Raghavan and Schütze, *Introduction to Information Retrieval*, Chapter 6 (Scoring, term weighting and the vector space model): https://nlp.stanford.edu/IR-book/ — free online textbook.
+- Robertson and Zaragoza, *The Probabilistic Relevance Framework: BM25 and Beyond*: https://doi.org/10.1561/1500000019 — research survey; publisher access terms may vary.
+- Python `math` documentation: https://docs.python.org/3/library/math.html — free official documentation.
+- NIST, *Information Retrieval* resources: https://www.nist.gov/itl/iad/mig — free evaluation and measurement context.
+
+## Day 14: Search evaluation, relevance judgments and ranking metrics
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** Inverted indexes, TF-IDF scoring, sets, ranked lists and basic fractions.  
+**Tools:** Python 3, a small document collection, a spreadsheet or CSV editor.
+
+### Learning outcomes
+1. Explain why retrieval quality must be measured against explicit information needs.
+2. Construct a small query set and relevance-judgment matrix.
+3. Calculate precision, recall, F1 and precision at k.
+4. Calculate average precision and mean average precision for a small set of queries.
+5. Identify limitations in human relevance judgments and avoid overclaiming from a tiny test set.
+
+### 1. Evaluation needs a reference judgment
+A search system returns a ranked list. Whether that list is useful depends on the information need, not simply on whether the query words occur. An evaluation collection therefore needs:
+- documents with stable identifiers;
+- representative queries;
+- relevance judgments for query-document pairs;
+- a metric that reflects the user's task.
+
+Relevance can be graded rather than binary. For this lesson, use binary judgments (relevant/not relevant) so the arithmetic is transparent. A real evaluation may use multiple assessors, graded relevance and adjudication.
+
+### 2. Precision and recall
+For a query:
+- precision = relevant retrieved documents / all retrieved documents;
+- recall = relevant retrieved documents / all relevant documents in the judged collection;
+- F1 = 2 × precision × recall / (precision + recall), when the denominator is non-zero.
+
+Precision penalizes irrelevant results. Recall penalizes relevant documents that were missed. They are not interchangeable. A high-precision system may return only a few results; a high-recall system may return many irrelevant results.
+
+### 3. Worked example
+Suppose the judged relevant set is {D1, D3, D5, D7}. A system retrieves {D1, D2, D3, D4, D5}.
+- Relevant retrieved = 3 (D1, D3, D5).
+- Retrieved total = 5.
+- Relevant total = 4.
+- Precision = 3/5 = 0.60.
+- Recall = 3/4 = 0.75.
+- F1 = 2 × 0.60 × 0.75 / 1.35 ≈ 0.667.
+
+The system found three of four relevant documents but also returned two non-relevant documents. A single number hides this trade-off, so report more than one metric.
+
+### 4. Precision at k and average precision
+Precision at k evaluates only the first k results. For a ranked list, average precision (AP) averages precision at each rank where a relevant document appears, using the total number of relevant documents as the denominator. Mean average precision (MAP) is the mean AP over a query set.
+
+Example: relevant documents are D1, D3 and D5. Ranking is D1, D2, D3, D4, D5.
+- rank 1: relevant, precision@1 = 1/1 = 1;
+- rank 3: relevant, precision@3 = 2/3;
+- rank 5: relevant, precision@5 = 3/5.
+- AP = (1 + 2/3 + 3/5) / 3 ≈ 0.756.
+
+State how you handle queries with no relevant judgments; evaluation conventions differ.
+
+### 5. Guided implementation
+Create a function that accepts a ranked list of document IDs and a set of relevant IDs. Implement:
+- precision and recall for the full retrieved set;
+- precision@k;
+- average precision;
+- MAP across a list of query judgments.
+
+Test:
+- perfect ranking;
+- all relevant documents missed;
+- no retrieved results;
+- relevant documents only at the bottom;
+- query with no relevant documents.
+
+Avoid division-by-zero crashes. Return a documented value or explicitly exclude undefined cases according to a stated convention.
+
+### 6. Guided evaluation lab
+Use at least five queries over the 12-document corpus from Day 13. For each query, have a human judge mark relevance before viewing the ranking. Save the judgments in a CSV file with columns `query_id, document_id, relevance, assessor`. Calculate the metrics for the baseline system. Change one ranking component at a time (for example, stemming or length normalization) and compare results on the same judgments.
+
+### 7. Independent practice
+Write an evaluation report that includes:
+- collection and query descriptions;
+- assessor instructions;
+- relevance judgments;
+- metric definitions;
+- baseline and revised scores;
+- two examples where metrics fail to reflect perceived usefulness;
+- limitations caused by small sample size, assessor disagreement or incomplete judgments.
+
+Do not claim statistical significance from a handful of queries. If comparing systems rigorously, use a larger representative test set and an appropriate paired significance test.
+
+### 8. Knowledge check
+1. What does precision measure?  
+   **Answer:** The fraction of retrieved documents judged relevant.
+2. What does recall measure?  
+   **Answer:** The fraction of all judged relevant documents that were retrieved.
+3. Why does rank order matter for AP?  
+   **Answer:** Precision is evaluated at each rank where a relevant document appears, so earlier relevant results contribute more.
+4. What is MAP?  
+   **Answer:** The mean average precision over a defined query set.
+5. Can a metric replace careful relevance judgments?  
+   **Answer:** No. Metrics summarize the judgments and task assumptions; poor judgments produce misleading scores.
+
+### 9. Mastery evidence
+Submit the CSV judgments, metric implementation and unit tests, reproducible result table, and a short evaluation report that states the judgment protocol and limitations.
+
+### 10. References
+- Manning, Raghavan and Schütze, *Introduction to Information Retrieval*, Chapter 8 (Evaluation in information retrieval): https://nlp.stanford.edu/IR-book/ — free online textbook.
+- TREC overview and proceedings: https://trec.nist.gov/ — public evaluation tracks and research materials; inspect each track's data terms.
+- NIST evaluation resources: https://www.nist.gov/itl/iad/mig — free measurement context.
+- scikit-learn metrics documentation: https://scikit-learn.org/stable/modules/model_evaluation.html — free documentation; check the specific metric's definition before use.
+
+## Day 15: Neural retrieval, embeddings and semantic search evaluation
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** TF-IDF, cosine similarity, vector arithmetic and evaluation metrics from Day 14.  
+**Tools:** Python 3, NumPy, and optionally a small pre-trained sentence-embedding model. Use a local or openly accessible model; do not upload confidential text to an external API.
+
+### Learning outcomes
+1. Explain how a text encoder maps a query or document into a dense vector.
+2. Calculate cosine similarity for two small vectors.
+3. Distinguish sparse lexical retrieval from dense semantic retrieval.
+4. Build a small nearest-neighbour baseline and compare it with TF-IDF.
+5. Identify embedding-model limitations including domain mismatch, bias, language coverage and stale indexes.
+
+### 1. Lexical versus dense retrieval
+A sparse lexical system represents documents using term features. It can be effective when the query shares vocabulary with relevant documents, and it is often easier to inspect. Dense retrieval maps text into vectors so semantically related phrases can be close even when they share few exact terms.
+
+A dense vector is not a truth score. Similarity indicates proximity under a model's learned representation, not factual correctness, source quality or whether a document supports a claim. A retrieval system should be evaluated on representative queries and judged documents.
+
+### 2. Cosine similarity
+For vectors a and b:
+`cos(a,b) = (a · b) / (||a|| × ||b||)`
+
+The dot product measures alignment; vector norms normalize for magnitude. If either vector has zero norm, cosine similarity is undefined and your implementation must handle that case explicitly.
+
+### 3. Worked example
+Let a = (1, 0) and b = (0.8, 0.6). The dot product is 0.8. Both vectors have norm 1, so cosine similarity is 0.8. Let c = (0, 1); cosine similarity between a and c is 0. The first pair is more aligned in this two-dimensional example.
+
+This simple geometry illustrates the calculation only. Real embedding vectors may have hundreds or thousands of dimensions and their semantic properties depend on the model and training data.
+
+### 4. Guided implementation: vector search
+Implement cosine similarity using NumPy or plain Python. Build a toy corpus with manually assigned vectors and rank documents by similarity to a query vector. Add tests for:
+- identical vectors;
+- orthogonal vectors;
+- opposite vectors;
+- different magnitudes but same direction;
+- zero vectors.
+
+Then use a small public sentence-embedding model, if your device and network permit, to encode a handful of non-sensitive sentences. Record the model name, version, pooling behaviour, vector dimension and normalization policy.
+
+### 5. Compare retrieval systems
+Use the same queries and relevance judgments from Day 14 to compare:
+- a TF-IDF baseline;
+- a dense embedding baseline;
+- a hybrid candidate strategy that merges lexical and dense results.
+
+Report precision@k, recall and MAP under the same judgment set. Explain where dense retrieval helps (for example, vocabulary mismatch) and where lexical matching remains stronger (exact identifiers, rare technical terms or version strings).
+
+### 6. Production considerations
+A vector index has operational requirements:
+- embeddings must be generated with a known model/version;
+- document updates require re-embedding or a defined refresh policy;
+- query and document encoders must be compatible;
+- metadata filters must enforce access control before results are shown;
+- latency, memory and index size must be measured;
+- model drift and domain mismatch must be evaluated.
+
+Never use vector similarity as an authorization check. Access control must be enforced independently of retrieval ranking.
+
+### 7. Independent practice
+Design a small semantic-search benchmark for one technical domain. Include at least 20 queries, relevant documents and hard negative examples. Compare lexical, dense and hybrid ranking. Analyze three failure cases, including one where a semantically similar document is factually wrong or outdated.
+
+### 8. Knowledge check
+1. What does cosine similarity compare?  
+   **Answer:** The angle/alignment between two non-zero vectors.
+2. Does a high embedding similarity prove that a document supports a claim?  
+   **Answer:** No. It indicates model-space proximity, not entailment or truth.
+3. When might lexical search outperform dense search?  
+   **Answer:** Exact identifiers, rare terms, version strings and cases where the embedding model lacks domain knowledge.
+4. Why record an embedding model version?  
+   **Answer:** Model changes can alter vectors and ranking; reproducibility requires knowing the encoder and configuration.
+5. Should vector similarity enforce access permissions?  
+   **Answer:** No. Authorization must be enforced separately.
+
+### 9. Mastery evidence
+Submit vector-search code and tests, model/version metadata if used, the benchmark judgments, comparison metrics and a failure-analysis report. If you cannot run a pre-trained model, submit the toy-vector implementation and clearly state that the model-based experiment remains unperformed.
+
+### 10. References
+- Reimers and Gurevych, *Sentence-BERT*: https://arxiv.org/abs/1908.10084 — open preprint.
+- Sentence Transformers documentation: https://www.sbert.net/ — free documentation; model and dataset licences vary.
+- Manning, Raghavan and Schütze, *Introduction to Information Retrieval*: https://nlp.stanford.edu/IR-book/ — free online textbook.
+- NumPy documentation: https://numpy.org/doc/stable/ — free documentation.
+- BEIR benchmark: https://github.com/beir-cellar/beir — open-source benchmark framework; individual dataset licences and terms vary.
+
+## Day 16: Go concurrency, goroutines, channels and cancellation
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Go syntax, functions, slices, maps, errors and basic concurrent execution.  
+**Tools:** Go 1.22 or later, terminal, `go test` and `go test -race`.
+
+### Learning outcomes
+1. Explain the difference between a goroutine and an operating-system thread.
+2. Use channels to communicate between goroutines and define channel ownership.
+3. Use `select` and context cancellation to stop work cooperatively.
+4. Diagnose a data race with Go's race detector.
+5. Implement a bounded worker pool and reason about backpressure.
+
+### 1. Goroutines and concurrency
+A goroutine is a lightweight unit of concurrent execution managed by the Go runtime. The runtime schedules goroutines onto operating-system threads. Creating many goroutines is often cheaper than creating the same number of OS threads, but goroutines still consume resources and can leak if they wait forever.
+
+Concurrency is about structuring independent work; parallelism is simultaneous execution on multiple processors. A concurrent program may run on one core and still have concurrency through interleaving.
+
+### 2. Channels and ownership
+A channel transfers values between goroutines. A sender blocks when an unbuffered channel has no receiver; a buffered channel allows a limited number of queued values. Closing a channel signals that no more values will be sent. The sender that owns the channel's send lifecycle should normally close it. Receivers should not close channels they do not own.
+
+Do not close a channel while another goroutine may still send. A send on a closed channel panics. A receive from a closed channel returns the zero value immediately with an `ok` flag set to false.
+
+### 3. Worked example: producer and consumer
+```go
+package main
+
+import "fmt"
+
+func main() {
+    jobs := make(chan int, 2)
+    go func() {
+        defer close(jobs)
+        for _, job := range []int{2, 3, 4} {
+            jobs <- job
+        }
+    }()
+
+    for job := range jobs {
+        fmt.Println(job * job)
+    }
+}
+```
+
+The producer owns the channel and closes it after sending all jobs. The main goroutine ranges until the channel is closed and drained. Output order is deterministic here because one producer sends in slice order and one consumer receives in channel order.
+
+### 4. Guided lab: bounded worker pool
+Implement a worker pool with:
+- a jobs channel;
+- a results channel;
+- a fixed number of worker goroutines;
+- a producer that closes jobs;
+- a coordinator that waits for workers and closes results;
+- a collector that drains results.
+
+Use `sync.WaitGroup` to coordinate worker completion. Never let a worker block forever trying to send to a results channel that nobody receives.
+
+### 5. Cancellation and deadlines
+Use `context.Context` to propagate cancellation. A worker should select between receiving a job and `ctx.Done()`. A producer should also stop when the context is cancelled. Cancellation is cooperative: a function that ignores its context may continue running.
+
+Add a timeout to the worker-pool exercise. Verify that the program exits when the context is cancelled, including when the jobs channel is full.
+
+### 6. Race detection
+Create an intentionally unsafe counter updated by several goroutines without synchronization. Run:
+```sh
+go test -race ./...
+```
+The race detector should identify conflicting accesses when the test exercises the race. Fix the program using a mutex or atomic operation, and explain why the chosen synchronization matches the invariant. Do not assume the race detector proves the absence of every race; it detects races exercised during the run.
+
+### 7. Independent practice
+Build a concurrent URL checker for a fixed list of local test URLs. Bound worker count, add per-request timeout, support cancellation, collect structured results and avoid shared-map races. Test an empty list, one worker, more jobs than workers and cancellation during work. Do not scan arbitrary public hosts.
+
+### 8. Knowledge check
+1. Is a goroutine the same as an OS thread?  
+   **Answer:** No. The Go runtime schedules goroutines onto OS threads.
+2. Who should normally close a channel?  
+   **Answer:** The sender that owns the decision that no further values will be sent.
+3. What happens when sending to a closed channel?  
+   **Answer:** It panics.
+4. Does context cancellation forcibly kill a goroutine?  
+   **Answer:** No. The goroutine must observe cancellation and return cooperatively.
+5. Does a clean race-detector run prove the program has no data races?  
+   **Answer:** No. It only reports races exercised by the tested execution.
+
+### 9. Mastery evidence
+Submit the worker-pool source, unit tests, race-detector output for the intentionally unsafe and corrected versions, and a concurrency diagram showing channel ownership, close order, cancellation and backpressure.
+
+### 10. References
+- The Go memory model: https://go.dev/ref/mem — free official specification.
+- Go blog, *Go Concurrency Patterns: Pipelines and cancellation*: https://go.dev/blog/pipelines — free official article.
+- Go documentation, `context`: https://pkg.go.dev/context — free API documentation.
+- Go documentation, race detector: https://go.dev/doc/articles/race_detector — free official guidance.
+- Go Tour, concurrency: https://go.dev/tour/concurrency/1 — free interactive learning material.
+
+## Day 17: Distributed key-value stores, replication and consistency
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Go concurrency, network sockets, key-value data structures, failure modes and basic database transactions.  
+**Tools:** Go 1.22+, local terminal and three local processes or a deterministic simulator. Do not expose test nodes to a public network.
+
+### Learning outcomes
+1. Explain why distributed key-value stores replicate state across nodes.
+2. Distinguish leader-based replication, primary/backup replication and peer-to-peer approaches.
+3. Define consistency, availability and partition tolerance in the context of a concrete operation.
+4. Trace a write through a leader and follower, including acknowledgement policy.
+5. Design a failure matrix for node crashes, message loss, delay and network partition.
+
+### 1. Why distribute a key-value store?
+A single-node map is easy to reason about but has a single failure domain and limited capacity. Replication stores copies of data on multiple nodes so the service can survive some failures and potentially serve more reads. Replication introduces a new problem: copies can disagree when messages are delayed, lost or reordered.
+
+A distributed system must define what a successful write means. Does the leader acknowledge after writing locally? After one follower confirms? After a majority? Each policy changes durability and availability during failures. The API contract must state the guarantee.
+
+### 2. Replication roles and consistency
+In a leader-based system, clients send writes to a leader. The leader orders updates and propagates them to followers. Followers apply updates in the agreed order. Reads may go to the leader or followers, but follower reads can be stale unless the system adds synchronization or a consistency guarantee.
+
+**Strong consistency** is a broad term often used for linearizable operations: each operation appears to take effect atomically at some point between invocation and response, respecting real-time order. **Eventual consistency** means replicas converge if updates stop and communication resumes, but reads may temporarily differ. Do not use these terms without stating the exact property being claimed.
+
+### 3. Worked example: three replicas
+Nodes A, B and C begin with `balance=100`. Client requests `balance := 80`.
+- A is leader and appends update 17 to its log.
+- A sends update 17 to B and C.
+- B acknowledges receipt; C is temporarily unreachable.
+- Under a majority acknowledgement rule, A plus B form a majority of three, so A can commit update 17.
+- If A fails, B and C can participate in a new leader election; the new leader must preserve committed entries.
+
+This simplified example omits terms, log matching and election restrictions. Those are central to Raft and will be formalized on Day 18.
+
+### 4. Failure matrix
+For each scenario, state client-visible behaviour, data-loss risk and recovery:
+- leader crashes before replication;
+- leader crashes after one follower stores the update but before quorum;
+- leader crashes after quorum commit;
+- follower crashes;
+- network partition isolates the leader from a majority;
+- network partition separates a minority from a majority;
+- messages are delayed or duplicated.
+
+Do not assume that a timeout means an operation failed. A client may time out after the server committed the write but before the response arrived. Retrying without an idempotency strategy can create duplicate effects.
+
+### 5. Guided simulator
+Build a deterministic simulator with three in-memory nodes. Each node stores:
+- node ID and role;
+- term or epoch;
+- append-only operation log;
+- commit index;
+- reachable peer set.
+
+Implement a write operation that appends to the leader, sends to reachable followers and commits only when the configured acknowledgement rule is satisfied. Add a switch that drops messages to one node. Keep the simulator deterministic by controlling message delivery order.
+
+### 6. Independent practice
+Write a client API with `PUT key value` and `GET key`. Specify whether reads are leader-only or may be served by followers. Include request IDs so a retry can be deduplicated. Produce a table comparing local acknowledgement, one-follower acknowledgement and majority acknowledgement under each failure scenario.
+
+### 7. Knowledge check
+1. Why can replicated values disagree temporarily?  
+   **Answer:** Messages can be delayed, lost or reordered, and nodes may fail before applying an update.
+2. What does a majority of three mean?  
+   **Answer:** Two nodes; it allows progress when one node is unavailable, subject to the protocol's safety rules.
+3. Does a client timeout prove that a write did not commit?  
+   **Answer:** No. The response may be lost after the server committed the operation.
+4. What is eventual consistency?  
+   **Answer:** Replicas converge after updates stop and communication resumes, but intermediate reads may be stale.
+5. Why are idempotency keys useful?  
+   **Answer:** They allow a repeated request to be recognized as the same logical operation rather than applied twice.
+
+### 8. Mastery evidence
+Submit simulator source and tests, the failure matrix, the write-acknowledgement contract, and a design note explaining which consistency property your API actually guarantees.
+
+### 9. References
+- Gilbert and Lynch, *Brewer's conjecture and the feasibility of consistent, available, partition-tolerant web services*: https://doi.org/10.1145/564585.564601 — research paper; access may vary.
+- Herlihy and Shavit, *The Art of Multiprocessor Programming* — textbook; print access may be paid.
+- Kleppmann, *Designing Data-Intensive Applications*, Chapters 5–9 — book; paid access may apply.
+- Raft paper, Ongaro and Ousterhout: https://raft.github.io/raft.pdf — free author-hosted paper and visual materials.
+
+## Day 18: Raft consensus, elections and replicated logs
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Day 17's replication model, network partitions, append-only logs and state machines.  
+**Tools:** Go or Python, Raft visualizer at https://thesecretlivesofdata.com/raft/ (optional), and the Raft paper.
+
+### Learning outcomes
+1. Define Raft terms, leader, follower and candidate roles.
+2. Trace an election using RequestVote messages and election timeouts.
+3. Explain AppendEntries, log matching, commit index and state-machine application.
+4. Explain why a candidate's log freshness matters for election safety.
+5. Analyze leader crash, split votes and network partitions without assuming that every node can safely accept writes.
+
+### 1. Raft's purpose
+Consensus allows a set of nodes to agree on an ordered sequence of commands despite some failures. Raft separates the problem into leader election, log replication and safety rules. A node is normally a follower; after an election timeout without hearing from a valid leader, it may become a candidate, increment its term and request votes. A candidate that receives votes from a majority becomes leader for that term.
+
+Terms act like logical epochs. A node that learns of a higher term updates its term and reverts to follower. A leader is not simply the node with the most recent wall-clock timestamp.
+
+### 2. Worked election: three nodes
+Initially A, B and C are followers in term 4. A's election timeout expires:
+1. A increments to term 5 and becomes candidate.
+2. A votes for itself and sends RequestVote(term 5) to B and C.
+3. B has not voted in term 5 and considers A's log sufficiently up to date, so B grants its vote.
+4. A has two of three votes and becomes leader.
+5. A sends periodic heartbeats (AppendEntries with no entries) to maintain authority.
+
+If B and C both start elections at nearly the same time, votes may split and no candidate obtains a majority. New randomized election timeouts reduce repeated collisions; a later election can succeed.
+
+### 3. Log replication
+A client command is appended to the leader's log. The leader sends AppendEntries to followers. A follower accepts entries only when the preceding log index and term match its own log. This log-matching property helps prevent divergent histories. Once a log entry is replicated to a majority under Raft's commit rules, the leader can advance its commit index and apply committed commands to its state machine.
+
+A critical detail: the simplified phrase “majority replicated means committed” has term-related constraints in Raft. In particular, a leader advances commit index directly by counting replicas for an entry from its current term; prior-term entries become committed indirectly when a current-term entry commits. Use the paper's exact rule when implementing.
+
+### 4. Worked partition scenario
+A three-node cluster has A as leader. A becomes isolated from B and C:
+- A cannot contact a majority, so it cannot safely commit new writes.
+- B and C can form a majority and elect a new leader if election conditions permit.
+- The minority-side A may still believe it is leader temporarily, but its uncommitted entries cannot override the majority's committed history.
+- When connectivity returns, A observes a higher term and steps down; log reconciliation removes conflicting uncommitted suffixes as required.
+
+The safety rule protects committed history. Availability is reduced on the minority side by design.
+
+### 5. Guided trace
+Create a table with columns: event, node A term/role, node B term/role, node C term/role, log indexes, commit index. Trace:
+1. election of A;
+2. client write x=1;
+3. replication to B and C;
+4. A crashes;
+5. B wins a new election;
+6. client write x=2;
+7. A restarts with stale state and rejoins.
+
+Then repeat with the first write only on A and not committed. Explain why a new leader may discard the uncommitted entry.
+
+### 6. Independent practice
+Implement a small event-driven Raft teaching simulator. It must model:
+- terms and randomized election deadlines (use a deterministic seeded random source in tests);
+- one vote per node per term;
+- RequestVote log-freshness comparison;
+- AppendEntries previous-index/previous-term checks;
+- commit index and applied index;
+- message loss and partitions.
+
+Do not present a partial teaching simulator as a production consensus implementation. State which protocol details, persistence guarantees and crash-recovery semantics it omits.
+
+### 7. Knowledge check
+1. What triggers a follower to become a candidate?  
+   **Answer:** An election timeout without a valid leader heartbeat.
+2. How many votes are required in a three-node cluster?  
+   **Answer:** Two, a strict majority.
+3. Why does a candidate's log freshness matter?  
+   **Answer:** To prevent a leader with an incomplete log from winning and losing previously committed entries.
+4. Can an isolated minority leader commit new entries in a three-node cluster?  
+   **Answer:** No, it cannot reach a majority.
+5. Does every entry replicated to a majority become committed immediately under a simple count rule?  
+   **Answer:** Not without Raft's term-specific commit rule; current-term entries are directly committed by majority replication, and earlier entries are committed indirectly.
+
+### 8. Mastery evidence
+Submit the event trace, simulator tests for split votes and partitions, a log-matching explanation, and a short safety argument identifying which Raft guarantees your simulator implements and which it does not.
+
+### 9. References
+- Ongaro and Ousterhout, *In Search of an Understandable Consensus Algorithm (Extended Version)*: https://raft.github.io/raft.pdf — free paper.
+- Raft visualization: https://thesecretlivesofdata.com/raft/ — free interactive teaching aid.
+- Raft website and resources: https://raft.github.io/ — free materials.
+- Diego Ongaro's dissertation: https://web.stanford.edu/~ouster/cgi-bin/papers/OngaroPhD.pdf — free author-hosted research.
+
+## Day 19: Integrated retrieval service, API design and operational correctness
+
+**Study time:** 120–150 minutes  
+**Prerequisites:** Crawler design, inverted index, TF-IDF, search evaluation, Go concurrency, HTTP APIs and distributed-state concepts.  
+**Tools:** Go or Python, SQLite or local files, Git, curl and a test runner. A single-machine version is the required baseline; replication is an optional extension.
+
+### Learning outcomes
+1. Define a clear boundary between crawling, indexing, query serving and persistence.
+2. Build a local retrieval service with an HTTP search endpoint.
+3. Make indexing idempotent so replaying a document does not create duplicate postings.
+4. Test API validation, ranking determinism and failure behaviour.
+5. Document how a future distributed deployment would handle replicas, retries and stale indexes.
+
+### 1. Architecture and contracts
+Separate the service into components:
+- **Fetcher:** retrieves permitted documents and records status/provenance.
+- **Parser:** converts HTML or text into normalized document content.
+- **Indexer:** updates the forward store and inverted index.
+- **Query engine:** parses query terms, retrieves candidates and ranks them.
+- **HTTP API:** validates requests and returns a versioned response.
+- **Storage:** persists documents, postings, timestamps and index version.
+
+A clear interface makes testing possible. The fetcher should not know how ranking works; the query handler should not fetch arbitrary URLs as a side effect.
+
+### 2. Worked request lifecycle
+A client sends `GET /search?q=memory+management&limit=5`.
+1. API validates query length and result limit.
+2. Query parser applies the same tokenization policy as indexing.
+3. Query engine retrieves postings for each term.
+4. Candidate documents are scored using the documented ranking formula.
+5. Results are sorted by descending score and stable document ID.
+6. API returns document metadata, score and index version.
+
+If the index is empty, return a valid empty result rather than a server error. If the query is invalid, return a 4xx response with a safe explanation.
+
+### 3. Guided implementation
+Build the baseline with a local document directory and SQLite or JSONL:
+- `POST /admin/documents` accepts a local document identifier and text; do not accept arbitrary remote URLs.
+- `GET /search?q=...` returns ranked documents.
+- `GET /documents/:id` returns metadata and stored text for local test documents.
+- `GET /health` returns process readiness and index version.
+
+Use a small fixture corpus from earlier lessons. Add request validation, maximum body size, deterministic ordering and structured errors. Keep administrative ingestion separate from public search.
+
+### 4. Idempotency and consistency
+Give each source document a stable ID and content hash. Re-ingesting unchanged content should not duplicate postings. If content changes, replace the old document's postings transactionally before adding new postings. A crash during an update must not leave a half-updated index; use a database transaction or write-new-then-swap strategy.
+
+If you add replicas, specify how a new index version becomes visible. Do not let a query combine postings from incompatible index generations.
+
+### 5. Guided tests
+Test:
+1. empty query;
+2. query with only unknown terms;
+3. a document with repeated terms;
+4. duplicate ingestion of the same ID and content;
+5. update of an existing document;
+6. malformed request body;
+7. maximum query and result-limit boundaries;
+8. deterministic tie-breaking;
+9. interrupted ingestion and recovery.
+
+For each test, state the expected status code, response shape and storage invariant.
+
+### 6. Independent practice
+Add an evaluation endpoint or script that runs the judged queries from Day 14 and reports precision@k and MAP. Compare the current scorer with a lexical baseline. Produce a reproducible container or setup script, architecture diagram, API contract and short operational runbook.
+
+### 7. Knowledge check
+1. Why separate the fetcher from the query engine?  
+   **Answer:** It isolates side effects and makes indexing and retrieval independently testable.
+2. What does idempotent ingestion mean?  
+   **Answer:** Repeating the same logical ingestion does not create duplicate or inconsistent state.
+3. Why use a content hash?  
+   **Answer:** To detect unchanged content and identify updates reproducibly.
+4. Why return an index version?  
+   **Answer:** It helps trace which corpus snapshot produced a result and diagnose stale or mixed indexes.
+5. Should a public search endpoint fetch arbitrary URLs supplied by a query parameter?  
+   **Answer:** No. That creates security and SSRF risks and mixes query serving with untrusted network access.
+
+### 8. Mastery evidence
+Submit source, tests, sample requests/responses, schema, architecture diagram, evaluation metrics and a runbook. The service must be reproducible from a clean checkout and must not require paid APIs.
+
+### 9. References
+- OpenAPI Specification: https://spec.openapis.org/oas/latest.html — free specification.
+- SQLite documentation: https://www.sqlite.org/docs.html — free documentation.
+- Go net/http documentation: https://pkg.go.dev/net/http — free API reference.
+- Python `http.server` documentation: https://docs.python.org/3/library/http.server.html — suitable for local tests, not production deployment.
+- OWASP API Security Top 10: https://owasp.org/API-Security/ — free security guidance.
+
+## Day 20: Systems capstone, reproducibility and technical defense
+
+**Study time:** 2–3 project days plus a 20–30 minute defense  
+**Prerequisites:** All Year 3 lessons.  
+**Tools:** Git, language toolchains used in the project, a local network test environment and a presentation or diagram tool.
+
+### Capstone brief
+Design, implement and evaluate a small retrieval service that demonstrates systems reasoning across process execution, virtual memory, concurrency, networking, information retrieval and distributed-state trade-offs. A local single-node service is the required deliverable. A multi-node consensus simulator is an extension; do not sacrifice a correct, testable baseline to create a fragile distributed demo.
+
+### Learning outcomes
+You will demonstrate that you can:
+1. translate a problem statement into measurable requirements;
+2. design and implement a crawler/index/search pipeline with explicit safety boundaries;
+3. analyze networking behaviour using reproducible evidence;
+4. use concurrency safely with cancellation and bounded resource use;
+5. evaluate retrieval quality against human relevance judgments;
+6. explain a distributed replication design and its failure limitations;
+7. communicate results, limitations and reproducibility to a technical audience.
+
+### 1. Required deliverables
+- **Problem and scope:** target users, information need, non-goals and ethical constraints.
+- **Architecture:** component diagram, data flow, trust boundaries and failure points.
+- **Implementation:** source code, setup instructions, configuration example without secrets and versioned API contract.
+- **Retrieval:** corpus, tokenizer, index format, ranking formula and query endpoint.
+- **Testing:** unit tests, integration tests, edge cases, race-detector output if using Go, and failure-injection results.
+- **Evaluation:** judged queries, precision/recall and ranking metric results, error analysis.
+- **Networking evidence:** a sanitized trace of a local request and explanation of handshake, data transfer and close.
+- **Distributed reasoning:** a replication failure matrix and a Raft trace or simulator; clearly identify simulation assumptions.
+- **Reproducibility:** environment versions, exact commands, seed data, expected output and commit hash.
+- **Defense:** concise explanation, demonstration and response to questions.
 
 
-## Assessment
-Submit a reproducible repository, test results, sanitized packet evidence where relevant, retrieval evaluation, architecture diagrams, failure analysis and a short oral defense. Cite code and data. Do not capture traffic without authorization.
+### Worked example
+A complete submission for this capstone should be narrow enough to reproduce. For example, implement one end-to-end request that validates input, performs one domain operation, persists it transactionally, and returns a documented result. Demonstrate one invalid input, one injected dependency failure and one recovery path. Record exact commands, tool versions and outputs; do not substitute screenshots of an unrun design for execution evidence.
+
+### Guided practice
+Build the smallest vertical slice first. Write acceptance tests before implementation, then implement the domain operation, persistence boundary and error path. Run the tests after each layer and inspect the stored state after both success and rollback. Ask a peer to follow the README from a clean checkout and note every missing instruction.
+
+### Independent practice
+Add one additional requirement that is not in the starter example, such as a new query, a concurrency invariant or a recovery path. Update the tests, architecture diagram and documentation. Explain why the extension does not weaken the original requirements.
+
+### Knowledge check
+1. Why begin with a vertical slice? **Answer:** It validates the most important integration path before adding optional complexity.
+2. What makes a test reproducible? **Answer:** Fixed inputs, documented environment, exact commands and verifiable expected results.
+3. Why test failure paths? **Answer:** Correctness includes safe behaviour when dependencies or inputs fail.
+4. Does a successful unit test prove the whole system works? **Answer:** No; integration and end-to-end behaviour need separate evidence.
+5. Why state unimplemented work? **Answer:** It prevents a design proposal from being mistaken for a working feature.
+
+### 2. Suggested project milestones
+1. Define requirements and acceptance tests before coding.
+2. Build the document model and tokenizer.
+3. Implement the inverted index and deterministic ranking.
+4. Expose a local search API and validate inputs.
+5. Add bounded ingestion and safe retry behaviour.
+6. Build the judged evaluation set and record baseline metrics.
+7. Capture and annotate a local network exchange.
+8. Add failure tests and a distributed consistency design note.
+9. Reproduce the full project from a clean checkout.
+10. Prepare the technical defense and limitations statement.
+
+### 3. Assessment rubric
+| Criterion | Weight | Evidence |
+|---|---:|---|
+| Correctness and requirements | 20% | Acceptance tests and working demo |
+| Systems and architecture reasoning | 20% | Diagrams, trade-offs and failure analysis |
+| Retrieval quality and evaluation | 20% | Judgments, metrics and error analysis |
+| Software quality and security | 15% | Tests, validation, bounded work and safe handling |
+| Reproducibility | 10% | Clean setup and repeatable results |
+| Technical communication | 15% | Report and oral defense |
+
+A project cannot pass solely through a polished presentation if the core implementation is not reproducible. Missing or fabricated test evidence is a serious academic-integrity failure.
+
+### 4. Oral defense prompts
+Be prepared to answer:
+- Why did you choose this index and ranking method?
+- Which workload assumptions affect your design?
+- What happens if a document is ingested twice?
+- How does your service respond to slow clients and cancelled work?
+- What evidence supports your retrieval-quality claim?
+- What can and cannot be concluded from your packet capture?
+- Which distributed consistency guarantee does your design provide, and which does it not provide?
+- What is the most important limitation and the next experiment you would run?
+
+### 5. Mastery evidence and submission checklist
+Submit a tagged Git commit, repository URL, reproducibility transcript, architecture and sequence diagrams, test report, evaluation dataset and metrics, sanitized packet trace, failure matrix, written report and defense recording or assessor notes. Include a statement identifying any uncompleted extension. The assessor should be able to reproduce the baseline without access to your personal machine.
+
+### 6. References
+- Git documentation: https://git-scm.com/doc — free official documentation.
+- OpenAPI Specification: https://spec.openapis.org/oas/latest.html — free standard.
+- *Operating Systems: Three Easy Pieces*: https://pages.cs.wisc.edu/~remzi/OSTEP/ — free online textbook.
+- *Introduction to Information Retrieval*: https://nlp.stanford.edu/IR-book/ — free online textbook.
+- Raft paper: https://raft.github.io/raft.pdf — free paper.
+- RFC 9293, TCP: https://www.rfc-editor.org/rfc/rfc9293 — free standard.
+

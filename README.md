@@ -29,10 +29,16 @@ Nova Knowledge Commons is a developing academic learning and research platform. 
 - `.github/workflows/nova-platform-ci.yml` — frontend/backend build and Prisma validation checks.
 
 ## Current content status
-- WordPress has 20 published Year 1 instructional day pages, covering the two blocks in the supplied outline.
-- The seven-year CS map and individual Year 2–7 overview pages are published with evidence-checked resource starting points; these years are not yet complete day-by-day courses.
-- Year 3 has its supplied syllabus plus expanded mappings for C sockets, TCP/IP, Wireshark, information retrieval, Go concurrency and Raft. Neural IR, Packet Tracer access and cloud VM layouts remain explicit gaps.
-- The resource catalogue now covers Years 1–7, records access/licensing caveats, and links to the full 59-source Years 2–7 gap-filling report and the active research gap register in `research/year-2-to-7-gap-filling-oer-report-2026-11-28.md`. A resource being free to view does not automatically grant permission to republish it.
+
+- The canonical CS teaching map is structured into 250 imported lesson sections: 20 each for Years 1–5, 100 five-day sections across 20 Year 6 modules, and 50 Year 7 specialist-track days across five tracks. These are instructional sections, not 250 independently validated courses or proof that every section meets the full teaching-quality standard.
+- Years 1–5 have day-by-day teaching sequences. Year 6 covers advanced systems, AI/ML, LLM engineering, cybersecurity and distributed systems. Year 7 offers five distinct specialist tracks: enterprise database/cloud, bioinformatics, security research, embedded systems and real-time graphics.
+- Year 1 Day 20 has been expanded into an integrated Python data-processing and Boolean-logic capstone. Year 1's browser Python lab now checks the mathematical domain of rectangle dimensions and rejects negative lengths.
+- The learner application now opens directly into the classroom lesson view; the course catalogue remains a secondary navigation destination. The classroom player renders authored lesson bodies and includes a browser-based Python practice lab for the first lesson.
+- Account-backed enrolment, lesson study records, quizzes, assignment submissions/grading, research notes and certificates are implemented in the API. A study-completion record is not a mastery credential; mastery evidence and lesson-specific assessment linkage still require further implementation and verification.
+- Automated curriculum and platform CI are used to check structure, content signals, builds, database migrations, API smoke tests and learner journeys. Passing an automated keyword/depth screen is a review aid, not human academic validation.
+- WordPress remains a public-facing knowledge and curriculum site. The React application and API are the intended learning environment; WordPress pages are not a substitute for the teacher-led classroom.
+- The current resource catalogue covers Years 1–7 and records access/licensing caveats. The 59-source Years 2–7 gap-filling report and active research gap register are in `research/year-2-to-7-gap-filling-oer-report-2026-11-28.md`. A source being free to view does not automatically grant permission to republish it.
+- Nova is still a developing platform. The seven-year CS structure exists, but the entire lesson set has not yet been independently reviewed against every criterion in `docs/TEACHING-QUALITY-STANDARD.md`; interactive teaching tools beyond the first Python lab, mathematics workspaces, logic simulators, and persistent mastery evidence remain incomplete. No accreditation or external degree-awarding authority is claimed.
 
 ## Research and content integrity
 1. Preserve the supplied curriculum as the source of truth.
