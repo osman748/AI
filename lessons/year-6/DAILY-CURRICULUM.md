@@ -4709,368 +4709,523 @@ Submit architecture, ADR, test results, lag dashboard, replay evidence and schem
 
 ---
 
-### Module 19 — Day 1: Topics, partitions and ordering
+### Module 19 — Day 1: Kafka topics, partitions and ordering guarantees
 
-**Learning outcomes**
-- Explain the central ideas in topics, partitions and ordering and relate them to kafka topology and idempotency.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Event-driven architecture, message schemas, producer/consumer and partition keys.  
+**Tools:** Local Kafka broker, CLI tools and a small producer.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Topics, partitions and ordering. Connect the result to the module's wider engineering objective: Design topics, partition keys and replication assumptions; explain ordering within a partition.
+#### Learning outcomes
+- Design topic names, retention and partition counts for a workload.
+- Explain per-partition ordering and key-based partitioning.
+- Calculate partition/consumer parallelism constraints.
+- Identify hot partitions and skew.
+- Validate ordering with keyed test events.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Partition design
+A Kafka topic is divided into partitions, each an ordered log. A key is mapped to a partition by the configured partitioner. Events with the same key can preserve order within one partition, but the topic does not provide a single global order across partitions. Increasing partition count can increase parallelism but may affect key mapping and operational complexity.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked example
+A topic has 6 partitions and a consumer group has 4 consumers. At most 4 consumers can actively own partitions, with some consumers owning more than one; two partitions remain assigned to already active consumers. If the group grows to 8 consumers, at least two remain idle. A single hot key still maps to one partition and can limit throughput.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Create a topic with 3 partitions.
+2. Produce events with keys learner-1, learner-2 and learner-3.
+3. Inspect partition and offset.
+4. Produce repeated events for one key and verify per-key ordering.
+5. Increase partitions and observe mapping changes.
+6. Generate skew and inspect partition-level throughput.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Choose a key strategy for course events, learner progress and audit events. State the ordering requirement, expected skew, partition count and migration plan if the partition count changes.
 
-**Suggested open resources**
-Apache Kafka documentation; Kafka design and delivery semantics. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. Where does Kafka preserve order? **Answer:** Within a partition.
+2. What does a partition key influence? **Answer:** Which partition receives a record.
+3. Can one hot key be spread across many partitions automatically? **Answer:** Not while preserving per-key ordering under the same key strategy.
+4. What happens when consumers exceed partitions? **Answer:** Some consumers remain idle.
+5. Why consider partition count early? **Answer:** It affects parallelism, ordering and future operational changes.
 
----
+#### 6. Mastery evidence
+Submit topic configuration, key-distribution test, partition report and ordering explanation.
 
-### Module 19 — Day 2: Consumer groups and offsets
-
-**Learning outcomes**
-- Explain the central ideas in consumer groups and offsets and relate them to kafka topology and idempotency.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Consumer groups and offsets. Connect the result to the module's wider engineering objective: Trace consumer-group assignment, offset commits and rebalances; avoid committing before durable processing.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-Apache Kafka documentation; Kafka design and delivery semantics. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- Apache Kafka documentation: https://kafka.apache.org/documentation/ — free docs.
+- Kafka design: https://kafka.apache.org/documentation/#design — free docs.
+- Confluent developer tutorials: https://developer.confluent.io/ — free resources; product terms vary.
 
 ---
 
-### Module 19 — Day 3: Delivery semantics and replay
+### Module 19 — Day 2: Consumer groups, offset management and rebalancing
 
-**Learning outcomes**
-- Explain the central ideas in delivery semantics and replay and relate them to kafka topology and idempotency.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Topics, partitions, consumer groups and at-least-once processing.  
+**Tools:** Local Kafka, two consumer instances and test messages.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Delivery semantics and replay. Connect the result to the module's wider engineering objective: Compare at-most-once, at-least-once and exactly-once claims; understand replay and duplicate delivery.
+#### Learning outcomes
+- Explain committed offsets and the difference between current position and committed position.
+- Describe partition assignment and consumer rebalancing.
+- Identify duplicate processing after crashes.
+- Configure manual commit safely for a sample consumer.
+- Monitor consumer lag and rebalance events.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Offset lifecycle
+A consumer reads records and advances its in-memory position. Committing an offset records progress so a restarted consumer knows where to resume. If the offset is committed before processing finishes, a crash can lose work. If committed after processing, a crash between side effect and commit can cause duplicate processing. This is why idempotency is essential.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked failure
+Consumer reads offset 10, writes to a database and crashes before committing offset 11. On restart it reads offset 10 again. Without idempotency, the database side effect may occur twice. Use a stable event ID or unique constraint to make processing safe.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Run two consumers in one group.
+2. Observe partition assignments.
+3. Stop one consumer and observe rebalance.
+4. Test auto-commit and manual-commit timing.
+5. Simulate crash before and after side effect.
+6. Measure lag and duplicate count.
+7. Add idempotency and repeat.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Create a consumer recovery test with process termination at three points: before processing, after side effect and before commit, and after commit. Record expected replay behaviour and data invariants.
 
-**Suggested open resources**
-Apache Kafka documentation; Kafka design and delivery semantics. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What does a committed offset represent? **Answer:** The consumer's recorded progress for a partition.
+2. Why can a rebalance occur? **Answer:** Group membership or partition assignment changes.
+3. Why commit after processing in at-least-once systems? **Answer:** To avoid acknowledging work before the side effect succeeds.
+4. What risk remains after processing but before commit? **Answer:** The event may be processed again.
+5. What is consumer lag? **Answer:** Difference between the latest partition position and consumer progress.
 
----
+#### 6. Mastery evidence
+Submit consumer source, crash tests, offset trace, lag metrics and idempotency implementation.
 
-### Module 19 — Day 4: Idempotent event processing
-
-**Learning outcomes**
-- Explain the central ideas in idempotent event processing and relate them to kafka topology and idempotency.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Idempotent event processing. Connect the result to the module's wider engineering objective: Implement an idempotent consumer using event IDs and durable deduplication; test duplicate and out-of-order events.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-Apache Kafka documentation; Kafka design and delivery semantics. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- Kafka consumer configs: https://kafka.apache.org/documentation/#consumerconfigs — free docs.
+- Kafka consumer design: https://kafka.apache.org/documentation/#design_consumerposition — free docs.
+- Kafka documentation: https://kafka.apache.org/documentation/ — free.
 
 ---
 
-### Module 19 — Day 5: Event-ledger operational runbook
+### Module 19 — Day 3: Delivery semantics, replay and dead-letter handling
 
-**Learning outcomes**
-- Explain the central ideas in event-ledger operational runbook and relate them to kafka topology and idempotency.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Consumer offsets, idempotency, event schemas and retry policies.  
+**Tools:** Local broker, test consumer and synthetic malformed messages.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Event-ledger operational runbook. Connect the result to the module's wider engineering objective: Document topology, retention, failure recovery, lag monitoring and operational procedures.
+#### Learning outcomes
+- Compare at-most-once, at-least-once and transactional processing.
+- Design bounded retry and dead-letter handling.
+- Preserve original event metadata during replay.
+- Prevent poison messages from blocking an entire partition indefinitely.
+- Document replay safety and retention requirements.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Poison messages
+A poison message repeatedly fails processing. Infinite retry can block progress and consume resources. A dead-letter strategy records the failed message and error context for investigation, subject to privacy controls. Reprocessing must be deliberate and auditable.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked flow
+A consumer receives an invalid schema version. It retries a bounded number of times, then writes a redacted failure record to a dead-letter topic with original topic, partition, offset and event ID. An operator fixes the consumer or message and initiates a controlled replay.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Create valid and invalid events.
+2. Add a retry counter and bounded backoff.
+3. Route repeated failures to a dead-letter topic.
+4. Preserve event ID and original offset metadata.
+5. Replay one corrected event.
+6. Verify duplicate handling and audit the replay action.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Write a dead-letter and replay runbook with authorization, validation, redaction, rate limits and rollback. Explain why replaying a message can repeat external side effects.
 
-**Suggested open resources**
-Apache Kafka documentation; Kafka design and delivery semantics. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What is a poison message? **Answer:** A message that repeatedly fails normal processing.
+2. Why bound retries? **Answer:** To prevent endless processing and partition blockage.
+3. What should a dead-letter record preserve? **Answer:** Enough provenance to investigate, while protecting sensitive content.
+4. Is replay always safe? **Answer:** No; consumers must be idempotent and external side effects controlled.
+5. Why audit replay? **Answer:** It changes application state and must be traceable.
+
+#### 6. Mastery evidence
+Submit retry logic, dead-letter topic, replay test and operational runbook.
+
+#### 7. References
+- Kafka documentation: https://kafka.apache.org/documentation/ — free docs.
+- Confluent error handling patterns: https://docs.confluent.io/platform/current/kafka/design.html — free docs; platform-specific features vary.
+- CloudEvents: https://cloudevents.io/ — open standard.
+- OWASP Logging Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html — free guidance.
 
 ---
 
-## Module 20: Architecture catalog and ADR defense
+### Module 19 — Day 4: Idempotent event processing and transactional state updates
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Database transactions, event IDs, consumer offsets and outbox pattern.  
+**Tools:** PostgreSQL, Kafka-compatible broker and a local consumer.
+
+#### Learning outcomes
+- Implement deduplication using stable event identifiers.
+- Use unique constraints to enforce idempotency.
+- Coordinate database writes and offset commits safely.
+- Explain transactional boundaries across broker and database.
+- Test duplicates, reordering and consumer restarts.
+
+#### 1. Idempotency store
+A consumer can store processed event IDs in the same database transaction as its business update. A unique constraint prevents the same event from applying twice. The insert and business change must be atomic; otherwise the deduplication record may exist without the intended update or vice versa.
+
+#### 2. Worked schema
+A table `processed_events(event_id PRIMARY KEY, processed_at)` records successful processing. Within one transaction:
+1. insert event ID;
+2. if conflict, skip the duplicate;
+3. apply business update;
+4. commit.
+
+This works only when the dedupe record and business state share the same transactional database.
+
+#### 3. Guided studio
+1. Implement the processed-events table.
+2. Consume an event and update a counter.
+3. Replay the same event twice.
+4. Verify the counter increments once.
+5. Simulate crash before commit and after commit.
+6. Test out-of-order events and define ordering policy.
+7. Measure deduplication storage growth.
+
+#### 4. Independent practice
+Design idempotent processing for a learner-progress event. Define event ID, aggregate key, version/sequence, duplicate policy, stale-event policy and retention. Explain what happens when a delayed event arrives after a newer state.
+
+#### 5. Knowledge check
+1. Why use a unique event ID? **Answer:** To identify duplicate deliveries of the same logical event.
+2. Why keep dedupe insert and business update in one transaction? **Answer:** To ensure they succeed or fail together.
+3. Does dedupe solve out-of-order events? **Answer:** No; sequence/version rules may be required.
+4. Can dedupe records grow forever? **Answer:** They require a retention strategy consistent with replay windows.
+5. Why test crash boundaries? **Answer:** Failures between side effects and offset commits create duplicate/loss risks.
+
+#### 6. Mastery evidence
+Submit schema, consumer transaction, duplicate/replay tests and event ordering policy.
+
+#### 7. References
+- PostgreSQL unique constraints: https://www.postgresql.org/docs/current/ddl-constraints.html — free docs.
+- Transactional Outbox pattern: https://microservices.io/patterns/data/transactional-outbox.html — free pattern.
+- Kafka delivery semantics: https://kafka.apache.org/documentation/#semantics — free docs.
+- CloudEvents: https://cloudevents.io/ — open standard.
+
+---
+
+### Module 19 — Day 5: Event-ledger operational runbook and design defense
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** All Module 19 lessons.  
+**Tools:** Local broker, database, monitoring and a runbook template.
+
+#### Learning outcomes
+- Operate a topic/consumer system using lag, error and throughput indicators.
+- Diagnose partition imbalance and consumer failures.
+- Define safe replay and schema migration procedures.
+- Review retention, privacy and access control.
+- Defend event-ledger design decisions and known limits.
+
+#### 1. Operational indicators
+Monitor records in/out, consumer lag, processing latency, error rate, rebalance count, dead-letter volume and broker storage. A low lag does not prove correct processing; business invariants and data reconciliation are also needed.
+
+#### 2. Guided studio
+1. Create a dashboard for the local pipeline.
+2. Simulate a stopped consumer and observe lag.
+3. Simulate a hot partition.
+4. Trigger a poison message.
+5. Perform a controlled replay.
+6. Verify database totals against source events.
+7. Write a runbook for each scenario.
+
+#### 3. Independent practice
+Produce an event-ledger ADR and runbook for a learning-platform event pipeline. Include topic design, partition keys, retention, consumer groups, schema evolution, deduplication, replay and privacy. Identify where the system is eventually consistent.
+
+#### 4. Knowledge check
+1. What does lag indicate? **Answer:** How far a consumer trails the available stream.
+2. Why reconcile business totals? **Answer:** Operational metrics do not prove every event was applied correctly.
+3. What is a hot partition? **Answer:** A partition receiving disproportionate traffic.
+4. Why document schema evolution? **Answer:** Producers and consumers may be deployed at different times.
+5. What does an ADR preserve? **Answer:** Decision context, alternatives and consequences.
+
+#### 5. Mastery evidence
+Submit dashboard, incident runbooks, reconciliation script, ADR and technical defense.
+
+#### 6. References
+- Kafka documentation: https://kafka.apache.org/documentation/ — free.
+- Prometheus: https://prometheus.io/docs/ — free.
+- OpenTelemetry: https://opentelemetry.io/docs/ — free.
+- Architecture Decision Records: https://adr.github.io/ — free.
+
+---
 
 ### Module 20 — Day 1: Architecture trade-offs and quality attributes
 
-**Learning outcomes**
-- Explain the central ideas in architecture trade-offs and quality attributes and relate them to architecture catalog and adr defense.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Distributed systems, databases, caching, messaging, SLOs and capacity planning.  
+**Tools:** Architecture diagramming tool, ADR template and a requirements brief.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Architecture trade-offs and quality attributes. Connect the result to the module's wider engineering objective: Compare availability, consistency, latency, cost, security and operability; frame design decisions as trade-offs.
+#### Learning outcomes
+- Translate product requirements into quality attributes.
+- Distinguish availability, consistency, latency, scalability, security, maintainability and cost.
+- Use quality-attribute scenarios to make requirements testable.
+- Identify trade-offs and constraints.
+- Compare at least two architectures using explicit criteria.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Quality attributes
+A quality attribute must be measurable in context. “Scalable” is vague. “Support 5,000 concurrent learners with p95 lesson-page response below 300 ms under the specified request mix” is testable. Security and privacy requirements also need observable controls and verification.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked scenario
+Requirement: a learner's quiz submission must not be lost, while the dashboard may tolerate a few seconds of stale analytics. This suggests a strongly consistent transactional write for the submission and an asynchronous event-driven analytics read model. The system can trade immediate analytics freshness for scalable processing without weakening submission durability.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Write five quality-attribute scenarios.
+2. Identify conflicting requirements.
+3. Create two architecture alternatives.
+4. Score alternatives against correctness, availability, latency, cost and operational complexity.
+5. Identify assumptions that require a prototype or measurement.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Prepare an architecture comparison for a learning platform with course content, assessment, uploads and analytics. State which data requires strong consistency and which can be eventually consistent. Include one rejected alternative and why.
 
-**Suggested open resources**
-Architecture Decision Records; Google Cloud Architecture Framework; AWS Well-Architected Framework. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What is a quality attribute scenario? **Answer:** A structured, measurable description of a quality requirement under a defined stimulus and environment.
+2. Why is “scalable” insufficient? **Answer:** It lacks workload, metric and target.
+3. Can one architecture maximize every quality attribute? **Answer:** No; trade-offs and constraints exist.
+4. Why separate assessment writes from analytics? **Answer:** Their consistency and latency requirements differ.
+5. What is an ADR? **Answer:** A record of a significant architecture decision and its rationale.
 
----
+#### 6. Mastery evidence
+Submit quality-attribute scenarios, alternatives matrix and architecture rationale.
 
-### Module 20 — Day 2: Messaging and video delivery designs
-
-**Learning outcomes**
-- Explain the central ideas in messaging and video delivery designs and relate them to architecture catalog and adr defense.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Messaging and video delivery designs. Connect the result to the module's wider engineering objective: Design messaging and video delivery systems; estimate traffic, storage, caching and failure domains.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-Architecture Decision Records; Google Cloud Architecture Framework; AWS Well-Architected Framework. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- SEI Software Architecture resources: https://www.sei.cmu.edu/our-work/software-architecture/ — free resources.
+- arc42 documentation: https://arc42.org/ — free template.
+- C4 model: https://c4model.com/ — free architecture notation.
+- ISO/IEC 25010 overview: https://iso25000.com/index.php/en/iso-25000-standards/iso-25010 — overview; full standard may be paid.
 
 ---
 
-### Module 20 — Day 3: Clinical-data and telemetry networks
+### Module 20 — Day 2: Messaging, video delivery and content distribution architecture
 
-**Learning outcomes**
-- Explain the central ideas in clinical-data and telemetry networks and relate them to architecture catalog and adr defense.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Event-driven architecture, HTTP, object storage, CDN, media formats and capacity planning.  
+**Tools:** Local object storage emulator or file server, HTTP range requests, CDN documentation and architecture diagram.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Clinical-data and telemetry networks. Connect the result to the module's wider engineering objective: Design privacy-conscious clinical-data exchange and telemetry ingestion; address provenance, access and retention.
+#### Learning outcomes
+- Design a content-delivery path for video and large learning resources.
+- Explain object storage, origin servers, CDN edge caches and signed URLs.
+- Distinguish upload, transcoding, storage and playback stages.
+- Estimate bandwidth and egress from usage assumptions.
+- Address access control and content protection without overclaiming DRM.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Video delivery pipeline
+A learning video workflow may include upload, validation, malware scanning, transcoding into multiple renditions, object storage, manifest generation and CDN delivery. Playback uses adaptive bitrate streaming where the client selects segments based on bandwidth and buffer state. Large media files should not be proxied through an application server unless there is a clear reason.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked bandwidth estimate
+If 1,000 learners watch a 1.5 Mbps stream simultaneously, payload delivery is about 1.5 Gbps before overhead. A CDN can distribute traffic near users and reduce origin load, but egress and cache-hit assumptions must be modeled. If every viewer downloads a unique file, cache efficiency may be lower.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Draw upload-to-playback architecture.
+2. Define object key and metadata ownership.
+3. Use HTTP range requests against a local media file.
+4. Simulate a signed URL with short expiry.
+5. Calculate bandwidth for three concurrency scenarios.
+6. Define what happens when transcoding fails.
+7. Record how unauthorized access is prevented.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Design a media delivery architecture for low-bandwidth learners. Include multiple renditions, resume/retry, storage lifecycle, signed access, CDN, analytics privacy and cost drivers. Explain how the system supports users on intermittent mobile connections.
 
-**Suggested open resources**
-Architecture Decision Records; Google Cloud Architecture Framework; AWS Well-Architected Framework. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What does a CDN do? **Answer:** Caches/distributes content from edge locations closer to users.
+2. What is adaptive bitrate streaming? **Answer:** Selecting among encoded quality levels based on network and playback conditions.
+3. Why use signed URLs? **Answer:** To grant time-limited access to a specific object.
+4. Should every video request pass through the app server? **Answer:** Usually not; object storage/CDN can serve large content more efficiently.
+5. Does a signed URL guarantee content cannot be copied? **Answer:** No; it limits access but does not prevent all capture or redistribution.
 
----
+#### 6. Mastery evidence
+Submit architecture, bandwidth model, access-control flow and failure handling.
 
-### Module 20 — Day 4: Ten architecture decision records
-
-**Learning outcomes**
-- Explain the central ideas in ten architecture decision records and relate them to architecture catalog and adr defense.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Ten architecture decision records. Connect the result to the module's wider engineering objective: Write ten concise ADRs with context, options, decision, consequences, risks and validation evidence.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-Architecture Decision Records; Google Cloud Architecture Framework; AWS Well-Architected Framework. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- HLS specification, RFC 8216: https://www.rfc-editor.org/rfc/rfc8216 — free standard.
+- MPEG-DASH resources: https://dashif.org/ — free industry resources.
+- AWS CloudFront docs: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/ — free docs; usage may be paid.
+- MDN Media and Web APIs: https://developer.mozilla.org/en-US/docs/Web/Media — free docs.
+- Google SRE Book: https://sre.google/sre-book/ — free operational guidance.
 
 ---
 
-### Module 20 — Day 5: Technical defense and design binder
+### Module 20 — Day 3: Sensitive data, clinical-data boundaries and telemetry networks
 
-**Learning outcomes**
-- Explain the central ideas in technical defense and design binder and relate them to architecture catalog and adr defense.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Data governance, security, event streaming, encryption, privacy and network design.  
+**Tools:** Synthetic data, schema validator, local message broker and threat-model template. No real clinical data is used.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Technical defense and design binder. Connect the result to the module's wider engineering objective: Assemble architecture diagrams, threat models, capacity assumptions and a technical defense of design choices.
+#### Learning outcomes
+- Classify sensitive data and minimize collection.
+- Explain why clinical and genomic data require stronger governance.
+- Design network and identity boundaries for telemetry streams.
+- Apply encryption, access control, audit and retention.
+- Distinguish educational prototypes from regulated clinical systems.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Data classification
+Telemetry can contain device IDs, location, health status or behavioural patterns. Even when direct names are removed, combinations of attributes may re-identify a person. Data classification should drive storage, encryption, access, retention and logging.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Clinical systems have jurisdiction-specific requirements and validation obligations. A classroom architecture exercise is not a clinical device or certified medical system.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 2. Worked flow
+A simulated sensor publishes a pseudonymous reading to a broker. The ingestion service authenticates the device, validates schema and timestamp, stores the minimum necessary data and writes an audit event. Access to the dataset is restricted by role and purpose. The re-identification key is stored separately.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 3. Guided studio
+1. Create synthetic telemetry records.
+2. Classify fields by sensitivity.
+3. Design device identity and broker authorization.
+4. Encrypt transport and restrict topic access.
+5. Add retention and deletion rules.
+6. Test unauthorized publish/subscribe attempts.
+7. Review logs for sensitive-field leakage.
 
-**Suggested open resources**
-Architecture Decision Records; Google Cloud Architecture Framework; AWS Well-Architected Framework. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 4. Independent practice
+Write a privacy impact and security design for a hypothetical wellness telemetry service. Include purpose limitation, data minimization, consent assumptions, retention, access, breach response and the boundary between educational analytics and medical advice.
+
+#### 5. Knowledge check
+1. Does pseudonymization guarantee anonymity? **Answer:** No.
+2. Why authenticate devices? **Answer:** To prevent unauthorized publishers/consumers from entering the telemetry network.
+3. Why minimize telemetry fields? **Answer:** It reduces privacy risk and storage exposure.
+4. Is an educational prototype clinically validated? **Answer:** No.
+5. Why separate audit logs from application data? **Answer:** It improves accountability and access review, though logs also need privacy protection.
+
+#### 6. Mastery evidence
+Submit synthetic schema, data classification, access policy, privacy assessment and negative tests.
+
+#### 7. References
+- NIST Privacy Framework: https://www.nist.gov/privacy-framework — free guidance.
+- NISTIR 8259A: https://csrc.nist.gov/pubs/ir/8259/a/final — free IoT baseline.
+- HL7 FHIR: https://hl7.org/fhir/ — free standard; implementation guides vary.
+- GA4GH: https://www.ga4gh.org/ — open genomics standards.
+- WHO digital health guidance: https://www.who.int/health-topics/digital-health — free resources.
 
 ---
 
-## Year 6 portfolio assessment
+### Module 20 — Day 4: Ten architecture decision records and review practice
 
-Submit four cumulative portfolios: (T601) C++/Rust/Go systems and storage benchmark; (T602) tensor, model-adaptation and evaluated RAG experiments; (T603) secure SDLC, hardening, cryptography and SRE dossier; (T604) capacity, caching, sharding, Kafka and architecture decision binder. Each portfolio must include source, reproducible steps, tests, results, assumptions, limitations and a short technical reflection. GPU-heavy training is optional and must not incur costs without approval.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** All Year 6 modules and architecture trade-off analysis.  
+**Tools:** ADR template, architecture diagrams and peer review.
+
+#### Learning outcomes
+- Write concise, evidence-based architecture decision records.
+- Compare alternatives and document consequences.
+- Identify reversible and difficult-to-reverse decisions.
+- Link decisions to measurable requirements and test evidence.
+- Review architecture decisions for security, privacy and operability.
+
+#### 1. ADR structure
+An ADR should include title, status, context, decision, alternatives considered, consequences and links to evidence. It records why a choice was made at a particular time. It is not a substitute for implementation documentation or a full design specification.
+
+#### 2. Ten required ADR topics
+Write one ADR each for:
+1. relational database versus document store;
+2. cache-aside versus no cache;
+3. synchronous API versus asynchronous event;
+4. partition key and ordering;
+5. object storage and CDN;
+6. authentication and service identity;
+7. observability stack;
+8. deployment topology;
+9. data retention and backup;
+10. consistency model for learner progress and analytics.
+
+For each, include at least two alternatives and one operational consequence.
+
+#### 3. Guided peer review
+Exchange ADRs with a peer. Ask:
+- Is the problem clearly stated?
+- Are assumptions visible?
+- Are alternatives fair?
+- Does evidence support the decision?
+- Are security and failure modes considered?
+- Is rollback or migration addressed?
+
+#### 4. Independent practice
+Revise the ten ADRs and create a decision index linking them to diagrams, tests and implementation. Mark decisions that are still proposals rather than implemented facts.
+
+#### 5. Knowledge check
+1. Why record alternatives? **Answer:** To show the decision was considered rather than arbitrary.
+2. What is a reversible decision? **Answer:** One that can be changed with relatively low cost and disruption.
+3. Should an ADR claim an unimplemented feature exists? **Answer:** No; status must distinguish proposed, accepted and implemented.
+4. Why link test evidence? **Answer:** It connects rationale to verifiable behaviour.
+5. What is decision drift? **Answer:** Implementation or environment changes make an old decision no longer valid.
+
+#### 6. Mastery evidence
+Submit ten ADRs, peer-review comments and a decision index with implementation status.
+
+#### 7. References
+- Architecture Decision Records: https://adr.github.io/ — free guidance.
+- MADR template: https://adr.github.io/madr/ — free template.
+- arc42: https://arc42.org/ — free documentation template.
+- C4 model: https://c4model.com/ — free notation.
+
+---
+
+### Module 20 — Day 5: Technical defense, design binder and Year 6 systems integration
+
+**Study time:** 2–3 project days plus a 30–40 minute defense  
+**Prerequisites:** Modules 1–20.  
+**Tools:** Git, architecture diagrams, test/benchmark outputs and a presentation tool.
+
+#### Capstone brief
+Produce an integrated architecture for a high-scale learning and research platform that combines reliable APIs, data systems, machine-learning services, retrieval, security, observability and capacity planning. The task is architectural and evidence-driven: a fully deployed 100-million-user platform is not required and must not be claimed. Build a small runnable vertical slice to validate the highest-risk assumptions.
+
+#### Learning outcomes
+You will demonstrate that you can:
+1. define measurable functional and quality requirements;
+2. choose database, cache, messaging and storage patterns;
+3. reason about consistency, replication and failure;
+4. design secure identities, data boundaries and software supply chain;
+5. instrument SLOs, traces and operational alerts;
+6. model capacity with explicit uncertainty;
+7. defend decisions and identify unverified assumptions.
+
+#### 1. Required design binder
+- context and container diagrams;
+- 10 ADRs;
+- data model and consistency contracts;
+- event schemas and failure matrix;
+- security threat model and privacy classification;
+- SLI/SLO table and alert design;
+- capacity workbook with assumptions/ranges;
+- deployment and recovery model;
+- test strategy and runnable vertical slice;
+- risk register and unresolved questions.
+
+#### 2. Vertical slice
+Implement one end-to-end user journey, such as learner submits an assignment, object stored, database transaction committed, event published, notification consumer processes it and metrics/traces record the path. Include duplicate handling and one simulated dependency failure.
+
+#### 3. Assessment rubric
+| Criterion | Weight | Evidence |
+|---|---:|---|
+| Requirements and architecture | 15% | Measurable scenarios and diagrams |
+| Data and distributed design | 20% | Consistency, events, failure handling |
+| Security and privacy | 15% | Threat model, identity and controls |
+| Reliability and observability | 15% | SLOs, metrics, traces and runbooks |
+| Capacity and performance | 15% | Workload model and evidence |
+| Vertical slice and testing | 10% | Runnable implementation |
+| Defense and limitations | 10% | Clear technical argument |
+
+#### 4. Defense prompts
+- Which requirements drove your architecture?
+- Which data requires strong consistency?
+- What happens during broker or database failure?
+- How do you prevent duplicate event side effects?
+- What is the system's largest bottleneck under your workload model?
+- How do you protect sensitive learner/research data?
+- Which capacity numbers are measured and which are assumptions?
+- What is the smallest experiment that could invalidate your design?
+
+#### 5. Mastery evidence
+Submit the design binder, repository, clean setup/run transcript, tests, traces, metrics, capacity workbook and defense. Mark all simulated data and unimplemented components explicitly. Do not present a paper architecture as a production deployment.
+
+#### 6. References
+- Google SRE Book: https://sre.google/sre-book/ — free online book.
+- Designing Data-Intensive Applications — textbook; paid access may apply.
+- NIST SSDF: https://csrc.nist.gov/Projects/ssdf — free guidance.
+- NIST AI RMF: https://www.nist.gov/itl/ai-risk-management-framework — free guidance.
+- C4 model: https://c4model.com/ — free notation.
+- Git documentation: https://git-scm.com/doc — free official documentation.
+
