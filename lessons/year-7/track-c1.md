@@ -197,29 +197,200 @@ Submit the toy source/build configuration, Ghidra project notes, architecture/AB
 - Microsoft x64 calling convention: https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention — free official documentation.
 - Compiler Explorer: https://godbolt.org/ — useful for comparing compiler output; do not upload proprietary code.
 
-## Day 4: Dynamic analysis in isolation
+## Day 4: Dynamic analysis, debugging and state observation
 
-**Concepts:** Use debugger breakpoints, memory inspection and controlled execution.
+**Study time:** 110–140 minutes  
+**Prerequisites:** Safe lab setup, executable formats, functions, registers and memory basics.  
+**Tools:** GDB or LLDB, Ghidra debugger where appropriate, benign toy binary and isolated VM.
 
-**Practical / evidence:** Trace a toy program and record state transitions.
+### Learning outcomes
+1. Set breakpoints and step through a benign program.
+2. Inspect registers, stack frames and memory safely.
+3. Correlate runtime state with static disassembly.
+4. Explain how input changes affect program control flow.
+5. Preserve reproducible logs and avoid executing unknown samples outside the lab.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 1. Static versus dynamic analysis
+Static analysis inspects program artefacts without executing the target. Dynamic analysis observes behaviour during controlled execution. Neither is complete: static analysis may miss dynamically constructed behaviour, while dynamic analysis only observes the paths exercised by the chosen inputs and environment.
 
-## Day 5: Vulnerability classes
+Use a benign toy program for this lesson. Unknown or malicious samples require an approved malware-analysis environment and specialist containment; do not run them on a normal workstation.
 
-**Concepts:** Study buffer errors, integer issues, unsafe parsing and memory safety mitigations.
+### 2. Debugger fundamentals
+A breakpoint pauses execution at a selected location. Stepping can execute one instruction or one source-level statement. A stack backtrace shows active call frames. Register and memory inspection reveals current machine state. Debug symbols improve source correlation but are not required for instruction-level analysis.
 
-**Practical / evidence:** Review intentionally vulnerable training code.
+### 3. Worked trace
+A toy function accepts an integer, checks whether it lies in a permitted range and returns a status code. Set a breakpoint at the function entry and record the input argument according to the ABI. Step through the comparison and conditional branch for one valid and one invalid input. Record the branch taken and returned value. Repeat with compiler optimisation enabled and note changes in source correspondence.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 4. Guided lab
+1. Compile the toy program with debug information.
+2. Start GDB/LLDB and set a breakpoint at the validation function.
+3. Run with a valid input and inspect the call stack.
+4. Step through the comparison and branch.
+5. Repeat with an invalid input.
+6. Inspect the return register and caller behaviour.
+7. Compare with Ghidra's static control-flow graph.
+8. Save command transcript and tool versions.
+9. Restore the VM snapshot after the experiment.
 
-## Day 6: Fuzzing and sanitizers
+### 5. Independent practice
+Create a small state-transition table for a parser or validation function and verify each transition using debugger evidence. Include one path that is not reached by your test inputs and explain why dynamic analysis cannot prove that the path does not exist.
 
-**Concepts:** Coverage-guided fuzzing, corpus minimization, ASan/UBSan and crash triage.
+### 6. Knowledge check
+1. Does dynamic analysis prove all possible program behaviours?  
+   **Answer:** No. It observes only the paths exercised under the tested environment and inputs.
+2. What is a breakpoint?  
+   **Answer:** A debugger instruction to pause execution at a defined location or condition.
+3. Why inspect the ABI before reading arguments from registers?  
+   **Answer:** Argument locations vary by architecture and calling convention.
+4. What does a backtrace show?  
+   **Answer:** The active call stack and calling relationships at the pause point.
+5. Why restore the lab snapshot?  
+   **Answer:** To return the environment to a known baseline and reduce contamination between experiments.
 
-**Practical / evidence:** Fuzz a local toy parser.
+### 7. Mastery evidence
+Submit source/build instructions, debugger transcript, valid/invalid execution traces, register/stack notes, static/dynamic comparison and a reproducibility record.
 
-**Reflection:** State the main trade-off, one failure mode and how you validated the result.
+### 8. References
+- GDB documentation: https://sourceware.org/gdb/documentation/ — free official documentation.
+- LLDB documentation: https://lldb.llvm.org/ — free official documentation.
+- Ghidra debugger documentation: https://ghidra-sre.org/ — free project resources.
+- NIST SP 800-115: https://csrc.nist.gov/pubs/sp/800/115/final — free testing guidance.
+
+## Day 5: Memory-safety vulnerability classes and defensive mitigations
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** C memory model, pointers, stack/heap, integer types, compiler warnings and sanitizers.  
+**Tools:** Compiler with AddressSanitizer/UndefinedBehaviorSanitizer, static analyser and intentionally vulnerable local training code.
+
+### Learning outcomes
+1. Identify common memory-safety and input-validation defect classes.
+2. Explain out-of-bounds access, use-after-free, integer overflow and unsafe parsing.
+3. Use compiler warnings and sanitizers to detect defects in toy programs.
+4. Apply safer APIs, bounds checks and ownership patterns.
+5. Write a remediation report without weaponising the defect.
+
+### 1. Defect classes
+Examples include:
+- out-of-bounds read/write: accessing memory outside an object's valid extent;
+- use-after-free: using an object after its lifetime has ended;
+- double free: releasing the same allocation more than once;
+- integer overflow: arithmetic exceeds the representable range and may invalidate size/bounds calculations;
+- format-string misuse: treating untrusted input as a format specification;
+- unsafe deserialisation: accepting data without validating structure, lengths and resource limits.
+
+These classes can cause crashes, information exposure or control-flow compromise. This lesson focuses on detection and remediation in purpose-built local examples.
+
+### 2. Worked defensive example: bounds validation
+A function receives a byte buffer and a declared length. Before reading an element at index i, verify that i is within the actual allocated buffer length, not merely within a user-supplied length field. Validate conversion and arithmetic before computing offset + size, because the addition itself can overflow.
+
+Prefer APIs that carry buffer length and use safe abstractions. A check that occurs after an unsafe read is too late.
+
+### 3. Sanitizers and warnings
+AddressSanitizer detects many out-of-bounds and use-after-free errors during instrumented execution. UndefinedBehaviorSanitizer detects selected forms of undefined behaviour. Static analysers inspect code without executing every path. Each tool has blind spots; a clean run does not prove the absence of defects.
+
+### 4. Guided lab
+1. Use a small intentionally vulnerable training program with a known memory error.
+2. Compile with strong warnings and sanitizers.
+3. Run only in the disposable local VM with synthetic input.
+4. Capture the sanitizer report and identify the source location.
+5. Explain the violated memory/lifetime/bounds rule.
+6. Patch the code using explicit length checks or safe ownership.
+7. Add regression tests for boundary, empty, maximum and malformed input.
+8. Re-run sanitizers and tests.
+9. Record compiler version and flags.
+
+Do not develop a remote exploit, bypass a real service or test the defect against third-party software.
+
+### 5. Independent practice
+Review a small C parser that reads a length-prefixed record. Identify how malformed lengths, integer conversions and allocation failures should be handled. Produce a defensive patch, tests and a threat model. Avoid including exploit payloads or instructions for attacking real systems.
+
+### 6. Knowledge check
+1. What is use-after-free?  
+   **Answer:** Accessing an object after its lifetime/allocation has ended.
+2. Why validate arithmetic before computing buffer offsets?  
+   **Answer:** The offset calculation can overflow and invalidate a later bounds check.
+3. Does a clean sanitizer run prove code is memory-safe?  
+   **Answer:** No. Sanitizers detect classes of errors on executed paths.
+4. Why test boundary lengths?  
+   **Answer:** Off-by-one and overflow defects often appear at zero, maximum and just-over-maximum values.
+5. What is the objective of this lab?  
+   **Answer:** Identify and remediate a defect in a controlled toy program, not weaponise it.
+
+### 7. Mastery evidence
+Submit vulnerable and corrected source, compiler flags, sanitizer output, root-cause explanation, regression tests and a remediation-focused report.
+
+### 8. References
+- SEI CERT C Coding Standard: https://wiki.sei.cmu.edu/confluence/display/c — free secure coding guidance.
+- Clang AddressSanitizer: https://clang.llvm.org/docs/AddressSanitizer.html — free official documentation.
+- Clang UndefinedBehaviorSanitizer: https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html — free official documentation.
+- CWE database: https://cwe.mitre.org/ — free weakness taxonomy.
+- OWASP Input Validation Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html — free defensive guidance.
+
+## Day 6: Coverage-guided fuzzing and crash triage
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** C programming, parser input validation, sanitizers and software testing.  
+**Tools:** libFuzzer or AFL++ in a disposable local VM, compiler sanitizers and a purpose-built toy parser.
+
+### Learning outcomes
+1. Explain mutation-based and coverage-guided fuzzing.
+2. Build a fuzz target with a bounded input contract.
+3. Run fuzzing with memory/undefined-behaviour sanitizers.
+4. Minimise a crash-inducing input and produce a deterministic regression test.
+5. Distinguish a reproducible defect from a transient environmental failure.
+
+### 1. Fuzzing model
+A fuzzer generates many inputs and observes coverage, crashes, timeouts or sanitizer findings. Coverage-guided fuzzers use feedback to prioritise inputs that exercise new code paths. A corpus contains seed inputs; mutations create new candidates. Fuzzing is most effective when the target is deterministic, fast and has a clear input boundary.
+
+Fuzzing does not prove absence of defects. It explores a search space according to its engine, seed corpus, instrumentation and time budget.
+
+### 2. Safe target selection
+Use a local parser written for the course, such as a parser for a simple arithmetic expression or length-prefixed record. Do not fuzz public websites, third-party network services or production endpoints without explicit written authorisation and agreed rate limits.
+
+### 3. Worked workflow
+1. Create a small parser function that accepts a byte pointer and length.
+2. Define expected behaviour for empty, malformed and oversized inputs.
+3. Compile with coverage instrumentation and sanitizers.
+4. Seed a corpus with valid and invalid examples.
+5. Run the fuzzer with a bounded time and memory budget.
+6. If a crash occurs, save the exact input and reproduce it.
+7. Minimise the input while preserving the failure.
+8. Fix the root cause and add the minimized input as a regression test.
+
+### 4. Guided lab
+1. Implement a parser entry point suitable for a fuzz harness.
+2. Ensure it does not perform network access, modify host files or consume unbounded memory.
+3. Add maximum input and recursion limits.
+4. Run libFuzzer or AFL++ with sanitizers in the disposable VM.
+5. Record corpus size, coverage, execution count and time.
+6. Reproduce one discovered crash.
+7. Minimise the input and inspect the sanitizer stack trace.
+8. Patch the bug and verify the regression test fails before the patch and passes after it.
+
+### 5. Independent practice
+Fuzz a second parser or file-format reader you wrote yourself. Compare a hand-built seed corpus with a generated corpus. Explain the effect of dictionary tokens, input size limits and deterministic behaviour. Do not use the fuzzer against software outside your authorised local scope.
+
+### 6. Knowledge check
+1. What does coverage-guided fuzzing optimise for?  
+   **Answer:** Inputs that explore new instrumented code paths or coverage states.
+2. Why use sanitizers with a fuzzer?  
+   **Answer:** They help detect memory and undefined-behaviour defects during execution.
+3. What is corpus minimisation?  
+   **Answer:** Reducing a set of inputs while preserving useful coverage or a particular failure.
+4. Does fuzzing prove the target is defect-free?  
+   **Answer:** No. It explores only a subset of possible inputs and paths.
+5. Why impose input and resource limits?  
+   **Answer:** To keep the experiment bounded and prevent uncontrolled resource consumption.
+
+### 7. Mastery evidence
+Submit fuzz harness, compiler command, seed corpus, run configuration, coverage/crash summary, minimized reproducer, root-cause analysis, patch and regression test.
+
+### 8. References
+- LLVM libFuzzer documentation: https://llvm.org/docs/LibFuzzer.html — free official documentation.
+- AFL++ documentation: https://aflplus.plus/docs/ — free project documentation.
+- OSS-Fuzz documentation: https://google.github.io/oss-fuzz/ — free guidance for authorised open-source projects.
+- CWE database: https://cwe.mitre.org/ — free weakness taxonomy.
+- NIST Secure Software Development Framework: https://csrc.nist.gov/pubs/sp/800/218/final — free government guidance.
 
 ## Day 7: CTF reverse engineering
 
