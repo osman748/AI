@@ -1019,38 +1019,331 @@ Submit the fault matrix, command transcript, one annotated packet trace and an i
 - Wireshark User's Guide: https://www.wireshark.org/docs/wsug_html_chunked/ — free documentation.
 - RFC 1035, DNS: https://www.rfc-editor.org/rfc/rfc1035 — free protocol specification.
 
-## Day 11: Crawler architecture
+## Day 11: Web crawler architecture, politeness and reproducibility
 
-**Lesson**  
-Model URL frontier, fetchers, parsing, deduplication, rate limiting, robots policy and failures.
+**Study time:** 100–130 minutes  
+**Prerequisites:** HTTP request/response semantics, URL structure, basic Python, queues, sets and file I/O.  
+**Tools:** Python 3, requests or urllib, a local HTTP server, and a small hand-built test site. Do not crawl websites without permission.
 
-**Practical**  
-Build an allowlist-only low-rate crawler.
+### Learning outcomes
+1. Describe the stages of a crawler: seed selection, URL normalization, frontier management, fetching, parsing, link extraction and storage.
+2. Prevent duplicate fetches using canonicalized URL keys and a visited set.
+3. Implement bounded concurrency, request timeouts and a host-level politeness delay.
+4. Respect robots.txt and a site's terms, and distinguish technical access from permission.
+5. Record provenance so a crawl can be reproduced and audited.
 
-**Evidence / check**  
-Show crawl graph and politeness controls.
+### 1. What a crawler does
+A crawler discovers and retrieves web resources. A basic crawler starts with one or more seed URLs, fetches a page, extracts links, adds eligible links to a frontier, and repeats until a stopping condition is met. A production crawler must also handle redirects, malformed URLs, content types, compressed responses, duplicate content, retries, rate limits, crawl budgets and storage failures.
 
-## Day 12: Inverted indexes
+The frontier is the queue of URLs awaiting consideration. The visited set prevents repeated work. URL normalization is subtle: fragments are not sent to the server, but query parameters may change resource identity. Do not blindly sort or remove query parameters because that can change the meaning of a URL.
 
-**Lesson**  
-Explain tokenization, normalization and postings lists.
+### 2. Responsible crawling
+Only crawl systems you own or have explicit permission to test. Read robots.txt and the site's terms. Robots rules are a voluntary coordination mechanism, not legal permission to access a site. Identify your crawler with a descriptive user agent and contact address when appropriate. Apply conservative per-host delays, concurrency limits and response-size limits. Stop on repeated 429 or 503 responses rather than retrying aggressively.
 
-**Practical**  
-Index a small corpus into term-to-document lists.
+### 3. Worked example: a bounded local crawler
+Create a local test site with three HTML pages linking to each other. Use this outline:
 
-**Evidence / check**  
-Hand-build an index for five documents.
+```python
+from collections import deque
+from urllib.parse import urldefrag, urljoin, urlparse
+from urllib.request import Request, urlopen
+from html.parser import HTMLParser
+import time
 
-## Day 13: TF-IDF ranking
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.hrefs = []
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() == "a":
+            href = dict(attrs).get("href")
+            if href:
+                self.hrefs.append(href)
 
-**Lesson**  
-Define term frequency, inverse document frequency, vector scoring and limitations.
+def canonical(url):
+    clean, _fragment = urldefrag(url)
+    return clean
 
-**Practical**  
-Compute TF-IDF by hand then implement in Python.
+def crawl(seed, allowed_host, max_pages=10):
+    frontier = deque([canonical(seed)])
+    seen = set()
+    pages = []
+    while frontier and len(pages) < max_pages:
+        url = frontier.popleft()
+        if url in seen:
+            continue
+        parsed = urlparse(url)
+        if parsed.scheme not in {"http", "https"} or parsed.hostname != allowed_host:
+            continue
+        seen.add(url)
+        request = Request(url, headers={"User-Agent": "NovaLocalStudyBot/1.0"})
+        with urlopen(request, timeout=5) as response:
+            if "text/html" not in response.headers.get("Content-Type", ""):
+                continue
+            body = response.read(500_001)
+            if len(body) > 500_000:
+                continue
+        parser = Links()
+        parser.feed(body.decode("utf-8", errors="replace"))
+        pages.append((url, len(body)))
+        for href in parser.hrefs:
+            target = canonical(urljoin(url, href))
+            if target not in seen:
+                frontier.append(target)
+        time.sleep(0.5)  # local demonstration only
+    return pages
+```
 
-**Evidence / check**  
-Rank a toy corpus and explain scores.
+This is an instructional skeleton, not a production crawler. It lacks robust exception handling, robots parsing, redirect revalidation, persistent frontier state, content hashing, per-host scheduling and safe DNS/IP checks. Those are deliberate extensions for the exercise.
+
+### 4. Trace the frontier
+For a three-page site where A links to B and C, B links to C, and C links back to A, trace:
+- frontier before each fetch;
+- URL selected;
+- whether it is already seen;
+- newly discovered links;
+- page count and stopping condition.
+
+The visited set prevents the A → B → C → A cycle from causing an infinite crawl. Explain why a queue gives breadth-first discovery under uniform fetch cost, but does not guarantee complete or unbiased coverage of the web.
+
+### 5. Guided lab
+1. Start a local HTTP server containing three pages and one non-HTML file.
+2. Run the crawler against only the local host.
+3. Add a maximum response size and verify the oversized page is skipped.
+4. Add request timeout and controlled error handling for 404 and 500 responses.
+5. Add a persistent JSONL log with URL, fetch time, status, content type and byte count.
+6. Add a host delay and a maximum number of requests per run.
+7. Test links containing fragments, relative paths, external hosts and repeated URLs.
+
+### 6. Independent practice
+Extend the crawler to:
+- parse robots.txt for the local test host;
+- store a SHA-256 content hash;
+- avoid refetching unchanged pages;
+- persist the frontier so a stopped run can resume;
+- produce a summary of unique pages, skipped URLs and failures.
+
+Write a threat and safety note describing SSRF risk. A production crawler must not fetch arbitrary private-network or metadata-service addresses simply because a page contains a link.
+
+### 7. Knowledge check
+1. What is the frontier?  
+   **Answer:** The queue or scheduling structure containing discovered URLs awaiting a crawl decision.
+2. Why normalize and deduplicate URLs?  
+   **Answer:** To reduce repeated retrieval and avoid cycles, while preserving query semantics that may distinguish resources.
+3. Does robots.txt grant legal permission to crawl?  
+   **Answer:** No. It communicates crawler preferences; permission and terms must be considered separately.
+4. Why set response-size and request-time limits?  
+   **Answer:** To bound resource use and reduce the impact of slow, huge or hostile responses.
+5. Why is a crawler an SSRF risk?  
+   **Answer:** It may be tricked into requesting internal services or sensitive network addresses if destinations are not validated.
+
+### 8. Mastery evidence
+Submit source, local site fixtures, crawl logs, test cases for cycles and external links, and a design note covering politeness, permission, URL identity, SSRF prevention and reproducibility.
+
+### 9. References
+- RFC 9309, *Robots Exclusion Protocol*: https://www.rfc-editor.org/rfc/rfc9309 — free standard.
+- Python `urllib.parse` documentation: https://docs.python.org/3/library/urllib.parse.html — free official documentation.
+- Python `html.parser` documentation: https://docs.python.org/3/library/html.parser.html — free official documentation.
+- OWASP Server Side Request Forgery Prevention Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html — free security guidance.
+- Scrapy documentation: https://docs.scrapy.org/ — free framework documentation; use as a comparison, not a substitute for understanding the crawler loop.
+
+## Day 12: Inverted indexes, tokenization and Boolean retrieval
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** Python dictionaries, sets, strings, file handling and the crawler's concept of a collection of documents.  
+**Tools:** Python 3, a text editor and a small plain-text document collection.
+
+### Learning outcomes
+1. Explain why scanning every document for every query is inefficient.
+2. Build an inverted index mapping normalized terms to postings.
+3. Define and test a tokenization and normalization policy.
+4. Implement Boolean AND, OR and NOT retrieval over document identifiers.
+5. Explain the trade-offs of positional postings, stop-word removal and stemming.
+
+### 1. Forward versus inverted representation
+A forward representation stores each document and its terms. An inverted index stores, for each term, the documents in which it occurs. If a collection has many documents but each query mentions only a few terms, the inverted representation lets the search engine retrieve candidate document IDs without scanning every document.
+
+A minimal posting can be just a document ID. A richer posting can store term frequency and positions, enabling phrase queries and ranking. Index design depends on expected query types, update rate, memory budget and retrieval requirements.
+
+### 2. Tokenization is a policy
+Tokenization converts text into terms. Decisions include case folding, punctuation, Unicode normalization, apostrophes, hyphens, numbers, accents and language-specific word boundaries. A tokenizer is not universally correct for every language. Keep the policy explicit and version it so an index can be rebuilt consistently.
+
+For this first exercise, use lowercase Unicode word tokens and preserve alphanumeric sequences. Do not silently remove terms until you can explain the effect on recall.
+
+### 3. Worked example: build postings
+Use three documents:
+- D1: "the cat sat on the mat"
+- D2: "the dog sat"
+- D3: "the cat chased the dog"
+
+A simple tokenizer produces:
+- cat → {D1, D3}
+- dog → {D2, D3}
+- sat → {D1, D2}
+- chased → {D3}
+- mat → {D1}
+
+The posting list for `cat` contains D1 and D3. A query `cat AND dog` intersects the postings and returns D3. A query `cat OR mat` unions postings and returns D1 and D3.
+
+### 4. Worked implementation
+```python
+import re
+from collections import defaultdict
+
+def tokenize(text):
+    return re.findall(r"[^\W_]+", text.casefold(), flags=re.UNICODE)
+
+def build_index(documents):
+    index = defaultdict(set)
+    for doc_id, text in documents.items():
+        for term in set(tokenize(text)):
+            index[term].add(doc_id)
+    return {term: frozenset(ids) for term, ids in index.items()}
+
+documents = {
+    "D1": "the cat sat on the mat",
+    "D2": "the dog sat",
+    "D3": "the cat chased the dog",
+}
+index = build_index(documents)
+cat_and_dog = index.get("cat", frozenset()) & index.get("dog", frozenset())
+print(sorted(cat_and_dog))  # ['D3']
+```
+
+This implementation stores document membership only, not term frequency or positions. The `set` avoids adding the same document more than once for a term. For a phrase query, this representation is insufficient because it does not preserve token positions.
+
+### 5. Guided lab: Boolean retrieval
+Implement:
+- `postings(term)`;
+- `AND(term_a, term_b)`;
+- `OR(term_a, term_b)`;
+- `NOT(term, universe)`, where universe is the set of all indexed document IDs.
+
+Test missing terms, empty documents, repeated words and terms with different capitalization. Use sorted document IDs in output to make tests deterministic.
+
+For multi-term AND queries, intersect the shortest posting lists first. Explain why this can reduce intermediate set sizes.
+
+### 6. Independent practice
+Extend the index to store term positions. Then support:
+- exact phrase query `"cat sat"`;
+- term frequency per document;
+- a document-length field;
+- an index serialization format that can be loaded without crawling again.
+
+Add tests that show why a document-ID-only index cannot distinguish "cat sat" from "sat cat". Document your tokenizer's limitations for apostrophes, hyphenated terms and non-English text.
+
+### 7. Knowledge check
+1. What does an inverted index map?  
+   **Answer:** Terms to postings describing the documents (and optionally positions/frequencies) where they occur.
+2. Why is a set sufficient for simple Boolean term retrieval?  
+   **Answer:** Boolean membership needs document IDs, not term positions or counts.
+3. Why do phrase queries need more than document membership?  
+   **Answer:** They need token positions or equivalent positional information to verify order and adjacency.
+4. What does `casefold` do in the example?  
+   **Answer:** It performs Unicode-aware case folding for case-insensitive matching.
+5. Why keep the tokenizer policy explicit?  
+   **Answer:** It affects what counts as a term and must be consistent between indexing and querying.
+
+### 8. Mastery evidence
+Submit the index builder, Boolean query functions, unit tests, a serialized index, and a short design document describing tokenization, posting representation, query complexity and limitations.
+
+### 9. References
+- Manning, Raghavan and Schütze, *Introduction to Information Retrieval*, Chapters 1–2: https://nlp.stanford.edu/IR-book/ — free online textbook.
+- Python `re` documentation: https://docs.python.org/3/library/re.html — free official documentation.
+- Unicode Standard Annex #15, Unicode Normalization Forms: https://unicode.org/reports/tr15/ — free standard.
+- Lucene documentation: https://lucene.apache.org/core/documentation.html — free technical documentation; implementation reference.
+
+## Day 13: TF-IDF ranking, term statistics and relevance
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** Inverted indexes, sets, dictionaries, logarithms and basic descriptive statistics.  
+**Tools:** Python 3 and the small document collection from Day 12.
+
+### Learning outcomes
+1. Explain term frequency, document frequency and inverse document frequency.
+2. Calculate a TF-IDF weight by hand for a small corpus.
+3. Rank documents for a query using a documented weighting convention.
+4. Explain why very common terms have low discriminative value.
+5. Identify limitations of bag-of-words ranking and design a fair evaluation set.
+
+### 1. Why ranking is needed
+Boolean retrieval answers whether a document matches a logical expression. It does not rank matching documents by likely relevance. A ranked retrieval system assigns a score to each candidate and sorts by that score. TF-IDF is a family of weighting schemes that gives more weight to terms frequent in a document but less weight to terms common across the corpus.
+
+There are multiple TF and IDF conventions. Always state the formula you use; different conventions can produce different numeric scores.
+
+### 2. Define the formula for this lesson
+For a corpus of N documents, let:
+- tf(t,d) be the count of term t in document d;
+- df(t) be the number of documents containing t;
+- idf(t) = ln(N / df(t));
+- tfidf(t,d) = tf(t,d) × idf(t).
+
+This unsmoothed formula gives IDF zero when a term appears in every document. It is simple for hand calculation but can be brittle for terms absent from a small corpus. Later systems use smoothing and length normalization.
+
+### 3. Worked calculation
+Use four documents. Suppose term `retrieval` occurs 3 times in D1 and appears in 2 of the 4 documents. Then:
+- N = 4;
+- df(retrieval) = 2;
+- idf = ln(4/2) = ln(2) ≈ 0.6931;
+- tfidf(retrieval,D1) = 3 × 0.6931 ≈ 2.0793.
+
+If term `the` occurs in all four documents, its IDF is ln(4/4) = 0. Its presence contributes no discriminative score under this formula.
+
+### 4. Worked query score
+For a query containing terms `retrieval` and `index`, a simple score is the sum of the query-term TF-IDF weights for each document. If D1 has retrieval weight 2.0793 and index weight 0.4055, its score is 2.4848. If D2 has retrieval weight 0.6931 and no index occurrence, its score is 0.6931. D1 ranks above D2 for this query under the stated scoring rule.
+
+This is a transparent toy scorer, not a complete modern search engine. It ignores document length, term saturation, query term weighting, field boosts and semantic relevance.
+
+### 5. Guided implementation
+Extend the inverted index to count each term per document and calculate document frequency. Implement:
+```python
+import math
+
+def idf(document_count, document_frequency):
+    if document_count <= 0 or not 0 <= document_frequency <= document_count:
+        raise ValueError("invalid corpus statistics")
+    if document_frequency == 0:
+        return 0.0
+    return math.log(document_count / document_frequency)
+
+def tfidf(term_frequency, document_count, document_frequency):
+    if term_frequency < 0:
+        raise ValueError("term frequency cannot be negative")
+    return term_frequency * idf(document_count, document_frequency)
+```
+
+Add a query scorer that sums weights for query terms present in each document. Return scores in descending order and break ties by document ID so results are deterministic.
+
+### 6. Guided analysis
+1. Calculate IDF for a term in 1 of 4 documents, 2 of 4 and 4 of 4.
+2. Explain how IDF changes as document frequency increases.
+3. Compare a term appearing once and five times in the same document.
+4. Add a very long document containing many unrelated words. Observe how raw TF-IDF may favour long documents.
+5. Implement a normalized variant and compare rankings. State the normalization formula rather than claiming there is only one TF-IDF standard.
+
+### 7. Independent practice
+Create a corpus of at least 12 documents on a topic you can judge. Write five queries and manually identify relevant documents before examining the scores. Produce a ranking table with query, document ID, score and relevance judgment. Discuss at least two ranking errors and whether they arise from tokenization, vocabulary mismatch, term frequency, document length or the limitations of bag-of-words semantics.
+
+### 8. Knowledge check
+1. What does document frequency measure?  
+   **Answer:** The number of documents containing a term, usually counting each document once.
+2. Why does a term in every document have IDF zero under this formula?  
+   **Answer:** ln(N/N) = ln(1) = 0; it cannot distinguish one document from another.
+3. Does high term frequency always mean high relevance?  
+   **Answer:** No. It can reflect repetition, document length or boilerplate rather than relevance.
+4. Why must a TF-IDF implementation state its formula?  
+   **Answer:** TF scaling, IDF smoothing and normalization have multiple conventions.
+5. What does TF-IDF fail to model directly?  
+   **Answer:** Word order, deeper semantics, synonymy and many aspects of document length and context.
+
+### 9. Mastery evidence
+Submit hand calculations, tested scoring code, deterministic ranking output, a 12-document corpus, five judged queries and an error analysis. Your report must name the exact TF and IDF conventions used.
+
+### 10. References
+- Manning, Raghavan and Schütze, *Introduction to Information Retrieval*, Chapter 6 (Scoring, term weighting and the vector space model): https://nlp.stanford.edu/IR-book/ — free online textbook.
+- Robertson and Zaragoza, *The Probabilistic Relevance Framework: BM25 and Beyond*: https://doi.org/10.1561/1500000019 — research survey; publisher access terms may vary.
+- Python `math` documentation: https://docs.python.org/3/library/math.html — free official documentation.
+- NIST, *Information Retrieval* resources: https://www.nist.gov/itl/iad/mig — free evaluation and measurement context.
 
 ## Day 14: Search evaluation
 
