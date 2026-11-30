@@ -63,3 +63,12 @@
 .math-plot{margin:14px 0;padding:10px;border:1px solid var(--border,#d7dce5);border-radius:12px}
 .math-plot svg{display:block;width:100%;height:auto;max-height:260px}
 .math-plot small{display:block;color:var(--muted,#687386);margin-top:6px}
+
+
+.algorithm-bars{display:flex;align-items:flex-end;gap:8px;min-height:160px;padding:14px 10px;margin:16px 0;border-bottom:1px solid var(--border,#d7dce5);overflow-x:auto}
+.algorithm-bar{display:flex;flex:1 1 20px;min-width:22px;max-width:48px;align-items:center;justify-content:flex-end;flex-direction:column;gap:4px;padding:4px 2px;background:var(--accent-soft,#e8eefc);border:1px solid var(--border,#d7dce5);border-radius:8px 8px 3px 3px}
+.algorithm-bar b{font-size:.85rem}
+.algorithm-bar small{font-size:.7rem;color:var(--muted,#687386)}
+.algorithm-step{padding:12px 14px;border-radius:10px;background:var(--surface,#f7f8fa);border:1px solid var(--border,#d7dce5);min-height:48px}
+.algorithm-metrics{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;font-size:.9rem}
+.algorithm-metrics span,.algorithm-metrics b{padding:6px 9px;border:1px solid var(--border,#d7dce5);border-radius:8px}
