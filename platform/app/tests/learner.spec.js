@@ -61,6 +61,27 @@ test("learner can step through sorting algorithms and compare results", async ({
   await expect(page.locator(".algorithm-metrics")).toContainText("Sorted");
 });
 
+
+test("learner can compare CPU scheduling policies with a Gantt chart", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "course-y3",
+    slug: "year-3-operating-systems-networks",
+    year: 3,
+    title: "Operating Systems and Networks",
+    description: "Processes, scheduling and systems.",
+    lessons: [{ id: "lesson-scheduling", title: "CPU scheduling and deadlock analysis", summary: "Compare scheduling policies.", body: "## Scheduling\n\nCalculate waiting and turnaround times." }]
+  }] } }));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "CPU scheduling and deadlock analysis" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "CPU scheduling simulator" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "CPU schedule: P1 from 0 to 5; P2 from 5 to 8; P3 from 8 to 10" })).toBeVisible();
+  await page.getByLabel("Scheduling policy").selectOption("SJF");
+  await expect(page.getByRole("img", { name: "CPU schedule: P1 from 0 to 5; P3 from 5 to 7; P2 from 7 to 10" })).toBeVisible();
+  await page.getByLabel("Scheduling policy").selectOption("RR");
+  await page.getByRole("img", { name: "CPU schedule: P1 from 0 to 2; P2 from 2 to 4; P3 from 4 to 6; P1 from 6 to 8; P2 from 8 to 9; P1 from 9 to 10" }).waitFor();
+  await expect(page.locator(".logic-table")).toContainText("Waiting");
+});
+
 test("assessment centre clearly requires an account", async ({ page }) => {
   await page.goto("/");
   await page.locator(".sidebar nav").getByRole("button", { name: /Assessments/ }).click();
