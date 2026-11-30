@@ -4,7 +4,9 @@ function parseProcesses(raw) {
   const lines = raw.split(/\n/).map(line => line.trim()).filter(Boolean);
   if (!lines.length || lines.length > 8) return null;
   const items = lines.map(line => {
-    const [id, arrivalText, burstText] = line.split(',').map(value => value.trim());
+    const fields = line.split(',').map(value => value.trim());
+    if (fields.length !== 3 || fields.some(value => value === '')) return null;
+    const [id, arrivalText, burstText] = fields;
     const arrival = Number(arrivalText);
     const burst = Number(burstText);
     if (!/^[A-Za-z][A-Za-z0-9_-]{0,7}$/.test(id || '') || !Number.isInteger(arrival) || arrival < 0 || !Number.isInteger(burst) || burst < 1 || burst > 100) return null;
