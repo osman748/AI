@@ -65,8 +65,8 @@ async function verifyPrivateStorage() {
     });
     if (!put.ok) {
       const detail = await put.text();
-      const code = detail.match(/<Code>(.*?)<\\/Code>/)?.[1] || "unknown";
-      const message = detail.match(/<Message>(.*?)<\\/Message>/)?.[1] || "no message";
+      const code = detail.match(/<Code>(.*?)<\/Code>/)?.[1] || "unknown";
+      const message = detail.match(/<Message>(.*?)<\/Message>/)?.[1] || "no message";
       throw new Error("Storage write check returned HTTP " + put.status + " (" + code + "): " + message);
     }
     uploaded = true;
