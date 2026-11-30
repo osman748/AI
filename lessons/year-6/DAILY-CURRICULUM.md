@@ -2742,369 +2742,508 @@ Submit API, metrics, fixed evaluation results, timeout tests, privacy review and
 
 ---
 
-### Module 11 — Day 1: Assets, trust boundaries and attack surfaces
+### Module 11 — Day 1: Assets, trust boundaries and attack-surface mapping
 
-**Learning outcomes**
-- Explain the central ideas in assets, trust boundaries and attack surfaces and relate them to threat modeling and secure sdlc.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Linux processes, APIs, cloud services, authentication and basic threat modelling.  
+**Tools:** A diagramming tool, local sample application, dependency manifest and threat-model template.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Assets, trust boundaries and attack surfaces. Connect the result to the module's wider engineering objective: Inventory assets, actors, trust boundaries and entry points for a small web service.
+#### Learning outcomes
+- Identify assets, actors, trust boundaries and entry points in a service.
+- Distinguish attack surface from vulnerability.
+- Model data flows and trust transitions.
+- Prioritize threats by likelihood, impact and exposure.
+- Produce a threat-model artifact that can guide security tests.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Start with assets
+Assets include credentials, user data, source code, build artifacts, availability, service integrity and audit records. An attack surface includes exposed APIs, authentication flows, file uploads, dependencies, CI/CD credentials, admin functions and network listeners. A large attack surface is not automatically vulnerable, but it creates more places requiring review.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked example
+A document upload service accepts a file, stores it in object storage and records metadata in a database. Trust boundaries include browser-to-API, API-to-database and API-to-storage. Assets include uploaded content, access tokens, object keys and user identity. Threats include unauthorized download, oversized upload, malicious content, leaked signed URL and metadata tampering.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Draw a context diagram for the sample service.
+2. Mark actors and trust boundaries.
+3. Label data flows with authentication and sensitivity.
+4. Identify public and privileged endpoints.
+5. List assets and security properties.
+6. Rank the five highest-risk paths and define one test for each.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Create a threat-model dossier for a small AI-enabled document service. Include data classification, model/provider boundaries, retrieval index, tool permissions, logs and user-upload paths. Avoid claiming completeness; record assumptions and unresolved questions.
 
-**Suggested open resources**
-OWASP ASVS and SAMM; STRIDE references; Semgrep, Trivy and GitHub Actions documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What is an asset? **Answer:** Something of value that needs protection, such as data, credentials or service availability.
+2. What is a trust boundary? **Answer:** A point where data or control crosses between components with different trust assumptions.
+3. Is every attack surface a vulnerability? **Answer:** No; it is an exposed interface or path that needs assessment.
+4. Why model data flows? **Answer:** It reveals where sensitive data moves and where controls must apply.
+5. Why record assumptions? **Answer:** Threat analysis depends on scope and system behaviour that may be incomplete.
 
----
+#### 6. Mastery evidence
+Submit context/data-flow diagrams, asset inventory, trust-boundary map, ranked threats and test ideas.
 
-### Module 11 — Day 2: STRIDE threat modelling
-
-**Learning outcomes**
-- Explain the central ideas in stride threat modelling and relate them to threat modeling and secure sdlc.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: STRIDE threat modelling. Connect the result to the module's wider engineering objective: Apply STRIDE to identify spoofing, tampering, repudiation, information disclosure, denial of service and privilege escalation.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-OWASP ASVS and SAMM; STRIDE references; Semgrep, Trivy and GitHub Actions documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- OWASP Threat Modeling: https://owasp.org/www-community/Threat_Modeling — free guidance.
+- Microsoft Threat Modeling Tool: https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool — free tool documentation.
+- NIST SP 800-154, Data-Centric System Threat Modeling: https://csrc.nist.gov/pubs/sp/800/154/ipd — draft publication; check current status.
+- STRIDE overview: https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats — free documentation.
 
 ---
 
-### Module 11 — Day 3: SAST, dependency and SBOM checks
+### Module 11 — Day 2: STRIDE threat modelling and mitigation mapping
 
-**Learning outcomes**
-- Explain the central ideas in sast, dependency and sbom checks and relate them to threat modeling and secure sdlc.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Module 11 Day 1 data-flow and trust-boundary diagram.  
+**Tools:** Threat-model template, local application and test plan.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: SAST, dependency and SBOM checks. Connect the result to the module's wider engineering objective: Add static analysis, dependency scanning and SBOM generation to a GitHub Actions pipeline.
+#### Learning outcomes
+- Apply STRIDE categories to a component and data flow.
+- Distinguish spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege.
+- Map each threat to a security property and mitigation.
+- Prioritize mitigations based on risk and cost.
+- Turn threats into verifiable security tests.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. STRIDE categories
+STRIDE is a threat-identification mnemonic:
+- Spoofing: impersonating an identity.
+- Tampering: unauthorized modification.
+- Repudiation: denying an action without adequate evidence.
+- Information disclosure: exposing protected information.
+- Denial of service: preventing legitimate use.
+- Elevation of privilege: gaining permissions beyond authorization.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Apply categories to specific components and flows; do not mechanically list every category without considering whether it is relevant.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 2. Worked example
+For the upload API:
+- spoofing: stolen bearer token;
+- tampering: metadata changed to point to another user's object;
+- repudiation: missing audit event for an admin download;
+- disclosure: predictable object key allows unauthorized access;
+- denial of service: unbounded file size exhausts storage;
+- elevation: learner endpoint accepts an instructor-only action.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+Each threat maps to a control and test, such as owner-scoped authorization or upload-size limits.
 
-**Suggested open resources**
-OWASP ASVS and SAMM; STRIDE references; Semgrep, Trivy and GitHub Actions documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 3. Guided studio
+1. Apply STRIDE to each data-flow element.
+2. Record threat, precondition, impact and affected asset.
+3. Select a mitigation.
+4. Define a negative test that proves unauthorized behaviour is denied.
+5. Rank residual risk after mitigation.
 
----
+#### 4. Independent practice
+Produce a STRIDE matrix for a RAG service, including prompt input, document ingestion, retrieval, model provider, tool execution and logs. Include prompt injection, data leakage, tool overreach and denial-of-service considerations.
 
-### Module 11 — Day 4: DAST and signed artefacts
+#### 5. Knowledge check
+1. What is spoofing? **Answer:** Impersonating a user, service or component.
+2. What is repudiation? **Answer:** A party denies an action when evidence is insufficient to establish what happened.
+3. Why connect threats to tests? **Answer:** It makes mitigations verifiable rather than merely descriptive.
+4. Does STRIDE calculate risk automatically? **Answer:** No; likelihood, impact and context require analysis.
+5. What is residual risk? **Answer:** Risk that remains after controls are applied.
 
-**Learning outcomes**
-- Explain the central ideas in dast and signed artefacts and relate them to threat modeling and secure sdlc.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+#### 6. Mastery evidence
+Submit STRIDE matrix, mitigation mapping, test cases and residual-risk summary.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: DAST and signed artefacts. Connect the result to the module's wider engineering objective: Run dynamic testing only against an owned lab; verify signatures and provenance of release artefacts.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-OWASP ASVS and SAMM; STRIDE references; Semgrep, Trivy and GitHub Actions documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- OWASP Threat Modeling: https://owasp.org/www-community/Threat_Modeling — free guidance.
+- Microsoft STRIDE documentation: https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats — free docs.
+- NIST SP 800-30, Risk Assessments: https://csrc.nist.gov/pubs/sp/800/30/r1/final — free publication.
+- OWASP ASVS: https://owasp.org/www-project-application-security-verification-standard/ — free standard.
 
 ---
 
-### Module 11 — Day 5: Remediation and secure release gate
+### Module 11 — Day 3: Static analysis, dependency scanning and SBOMs
 
-**Learning outcomes**
-- Explain the central ideas in remediation and secure release gate and relate them to threat modeling and secure sdlc.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Git, package managers, build pipelines and basic software security.  
+**Tools:** Semgrep or CodeQL, dependency scanner, Syft or another SBOM generator and a local repository.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Remediation and secure release gate. Connect the result to the module's wider engineering objective: Prioritise findings by exploitability and impact; produce remediation evidence and a release decision.
+#### Learning outcomes
+- Explain static application security testing (SAST) and its limitations.
+- Scan dependencies for known vulnerabilities.
+- Generate a software bill of materials (SBOM).
+- Triage findings using reachability, severity and context.
+- Add a repeatable security check to a local CI pipeline.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. SAST and dependency risk
+SAST analyzes source or compiled representations without executing the program. It can detect patterns such as unsafe input handling, weak cryptography or injection sinks, but false positives and false negatives occur. Dependency scanning compares package versions against known vulnerability databases. A vulnerable package is not necessarily exploitable in every deployment; assess usage and reachability while planning remediation.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. SBOM
+An SBOM inventories software components and metadata such as package name, version, supplier and relationships. It supports vulnerability response and supply-chain transparency. An SBOM is only as complete as the build and package discovery process that generated it.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Select a small local application.
+2. Run a SAST scan and save findings.
+3. Run dependency scanning.
+4. Generate a CycloneDX or SPDX SBOM.
+5. Inspect one finding and verify the package/version.
+6. Decide whether the vulnerable code path is present and reachable.
+7. Add the scanner to CI with a documented severity policy.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Create a release security report listing scanner versions, findings, false-positive rationale, remediation, SBOM and unresolved risk. Do not suppress a finding without a reason and owner.
 
-**Suggested open resources**
-OWASP ASVS and SAMM; STRIDE references; Semgrep, Trivy and GitHub Actions documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What does SAST inspect? **Answer:** Source or compiled code for potential weaknesses without requiring runtime execution.
+2. What is an SBOM? **Answer:** A structured inventory of software components and their relationships.
+3. Does a scanner finding prove exploitability? **Answer:** No; reachability and deployment context matter.
+4. Why record scanner version? **Answer:** Rules and databases change, affecting results.
+5. Why avoid blanket suppression? **Answer:** It can hide real vulnerabilities and remove accountability.
+
+#### 6. Mastery evidence
+Submit SAST/dependency reports, SBOM, triage decisions and CI configuration.
+
+#### 7. References
+- Semgrep documentation: https://semgrep.dev/docs/ — free docs; feature tiers vary.
+- GitHub CodeQL: https://codeql.github.com/docs/ — free documentation; availability depends on repository plan.
+- OWASP Dependency-Check: https://owasp.org/www-project-dependency-check/ — free open-source tool.
+- CycloneDX: https://cyclonedx.org/specification/overview/ — free SBOM specification.
+- SPDX: https://spdx.dev/ — free standard.
 
 ---
 
-## Module 12: Linux and Kubernetes hardening
+### Module 11 — Day 4: Dynamic application testing and signed build artifacts
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Threat model, SAST, dependency scanning, API testing and CI/CD basics.  
+**Tools:** Local test application, OWASP ZAP in a local environment, signing tools and a test CI pipeline.
+
+#### Learning outcomes
+- Explain dynamic application security testing (DAST).
+- Test authentication, authorization, input validation and security headers on a local application.
+- Distinguish a test finding from a confirmed vulnerability.
+- Explain artifact signing and provenance verification.
+- Create a safe release gate for a toy application.
+
+#### 1. DAST
+DAST tests a running application from the outside. It can identify observable issues such as missing security headers, weak session behaviour or input-handling weaknesses. It cannot see every code path and may not understand application-specific authorization rules. Only scan systems you own or have explicit authorization to test.
+
+#### 2. Artifact signing
+A build artifact can be hashed and signed so a verifier can detect modification and establish which signing identity produced the signature. Signing does not prove that the source code is safe; it provides integrity and provenance evidence under a trusted key-management process.
+
+#### 3. Guided studio
+1. Start a local test application.
+2. Run a passive DAST scan against localhost.
+3. Review findings and manually verify relevant ones.
+4. Test a role-protected endpoint with learner and instructor test accounts.
+5. Build an artifact and calculate its digest.
+6. Sign the digest using a test key.
+7. Verify the signature and demonstrate that a modified artifact fails verification.
+8. Record how the signing key would be protected in production.
+
+#### 4. Independent practice
+Create a release pipeline for a toy service that runs unit tests, SAST, dependency scan, DAST against a local test instance, generates an SBOM and signs the final artifact. Document which checks block release and how exceptions are approved.
+
+#### 5. Knowledge check
+1. What does DAST test? **Answer:** A running application through its exposed interfaces.
+2. Does a passive scan prove authorization is correct? **Answer:** No; authorization needs explicit role/ownership tests.
+3. What does a digital signature establish? **Answer:** Integrity and authenticity relative to a trusted signing key.
+4. Does signing prove an artifact is secure? **Answer:** No; it does not validate source quality.
+5. Why use test keys in a lab? **Answer:** To avoid exposing production signing credentials.
+
+#### 6. Mastery evidence
+Submit scan report, authorization tests, signed artifact, verification transcript and release pipeline.
+
+#### 7. References
+- OWASP ZAP documentation: https://www.zaproxy.org/docs/ — free tool docs.
+- OWASP ASVS: https://owasp.org/www-project-application-security-verification-standard/ — free standard.
+- Sigstore documentation: https://docs.sigstore.dev/ — free signing/provenance docs.
+- SLSA framework: https://slsa.dev/ — free supply-chain framework.
+- NIST SSDF: https://csrc.nist.gov/Projects/ssdf — free guidance.
+
+---
+
+### Module 11 — Day 5: Remediation, secure release gate and vulnerability management
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** SAST/DAST, dependency scanning, SBOMs, artifact signing and threat modelling.  
+**Tools:** Local repository, issue tracker, CI pipeline and test artifacts.
+
+#### Learning outcomes
+- Prioritize findings by severity, exposure, exploitability and business impact.
+- Create a remediation plan with owners and due dates.
+- Verify fixes with regression tests and rescans.
+- Define a risk-acceptance process for unresolved findings.
+- Produce a secure release decision with auditable evidence.
+
+#### 1. Vulnerability lifecycle
+A finding moves through discovery, triage, assignment, remediation, verification and closure. Severity scores support prioritization but do not replace context. An internet-exposed unauthenticated issue may deserve urgent attention even if a generic score does not capture the deployment risk.
+
+#### 2. Worked remediation
+A dependency scanner reports a vulnerable library. The team verifies the package is included in the production artifact, checks whether the affected code path is used, upgrades to a fixed version, runs tests, regenerates the SBOM and rebuilds/signs the artifact. If no fixed version exists, document compensating controls and risk acceptance with an owner and expiry date.
+
+#### 3. Guided studio
+1. Create a prioritized findings register.
+2. Assign owners and target dates.
+3. Fix one issue in the toy application.
+4. Add a regression test.
+5. Re-run relevant scanners.
+6. Generate a new SBOM and artifact signature.
+7. Produce a release decision record.
+
+#### 4. Independent practice
+Design a secure-release policy with severity thresholds, exception approval, expiry, evidence requirements and emergency patch workflow. Include how secrets are rotated if exposed.
+
+#### 5. Knowledge check
+1. Why combine severity with context? **Answer:** Scores may not capture exposure, reachability or business impact.
+2. What closes a vulnerability finding? **Answer:** A verified fix or documented accepted risk with owner, rationale and expiry.
+3. Why rescan after remediation? **Answer:** To verify the issue is resolved and no regression was introduced.
+4. What is compensating control? **Answer:** A separate safeguard that reduces risk when the direct fix is unavailable.
+5. Why expire risk acceptance? **Answer:** Accepted risk should be reviewed rather than becoming permanent by neglect.
+
+#### 6. Mastery evidence
+Submit findings register, fix, regression test, rescans, SBOM and release decision.
+
+#### 7. References
+- NIST SP 800-40, Enterprise Patch Management: https://csrc.nist.gov/pubs/sp/800/40/r4/final — free publication.
+- NIST SSDF: https://csrc.nist.gov/Projects/ssdf — free guidance.
+- CISA Known Exploited Vulnerabilities catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog — free official resource.
+- OWASP Vulnerability Management Guide: https://owasp.org/www-community/Vulnerability_Management — free guidance.
+
+---
 
 ### Module 12 — Day 1: Linux processes, namespaces and cgroups
 
-**Learning outcomes**
-- Explain the central ideas in linux processes, namespaces and cgroups and relate them to linux and kubernetes hardening.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Linux processes, containers, filesystems, networking and basic kernel concepts.  
+**Tools:** Linux VM, unprivileged user, Podman or Docker, `unshare`, `nsenter` and cgroup inspection. Do not experiment on production hosts.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Linux processes, namespaces and cgroups. Connect the result to the module's wider engineering objective: Explain process isolation, namespaces and cgroups; inspect resource limits in a local container.
+#### Learning outcomes
+- Explain Linux process isolation using namespaces.
+- Distinguish PID, mount, network, user and IPC namespaces.
+- Explain cgroups as resource-accounting and control mechanisms.
+- Inspect container process and resource limits.
+- Identify why containers share the host kernel and are not equivalent to full virtual machines.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Namespaces
+Namespaces provide isolated views of selected system resources. A PID namespace changes process visibility; a network namespace has separate network interfaces/routes; a mount namespace changes mount visibility; a user namespace maps user/group IDs. Namespaces help create container isolation but do not alone provide a complete security boundary.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Cgroups
+Control groups organize processes and account for or limit resources such as CPU, memory and I/O. Resource limits help contain noisy workloads and denial-of-service risk. They must be configured with awareness of the workload and host capacity.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided lab
+1. Inspect namespace links for a process under `/proc/<pid>/ns`.
+2. Run a rootless container and compare PID/network namespace views.
+3. Inspect cgroup membership and memory/CPU limits.
+4. Set a bounded memory limit for a disposable test container.
+5. Observe behaviour when the process exceeds the limit.
+6. Record kernel version, runtime and cgroup mode.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Write a container-isolation report describing namespace boundaries, cgroup limits, mounted paths, user identity and remaining host-kernel risks. Compare a container with a VM and identify when stronger isolation is appropriate.
 
-**Suggested open resources**
-Linux kernel docs; Kubernetes security concepts; Kubernetes RBAC and Pod Security documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What does a PID namespace isolate? **Answer:** Process ID visibility and process hierarchy within the namespace.
+2. What does a network namespace provide? **Answer:** A separate network stack view.
+3. What do cgroups control? **Answer:** Resource accounting and limits for groups of processes.
+4. Do containers have a separate kernel by default? **Answer:** No; they share the host kernel.
+5. Are namespaces alone a complete security boundary? **Answer:** No; capabilities, seccomp, LSMs, mounts and runtime configuration also matter.
 
----
+#### 6. Mastery evidence
+Submit namespace inspection, cgroup limit experiment and isolation comparison report.
 
-### Module 12 — Day 2: Capabilities, seccomp and AppArmor
-
-**Learning outcomes**
-- Explain the central ideas in capabilities, seccomp and apparmor and relate them to linux and kubernetes hardening.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Capabilities, seccomp and AppArmor. Connect the result to the module's wider engineering objective: Compare Linux capabilities, seccomp filters and AppArmor profiles; apply least privilege in a lab.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-Linux kernel docs; Kubernetes security concepts; Kubernetes RBAC and Pod Security documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- Linux kernel namespaces: https://man7.org/linux/man-pages/man7/namespaces.7.html — free manual.
+- Linux cgroup v2 documentation: https://docs.kernel.org/admin-guide/cgroup-v2.html — free kernel docs.
+- Podman documentation: https://docs.podman.io/ — free docs.
+- Docker security: https://docs.docker.com/engine/security/ — free docs.
+- NIST SP 800-190, Container Security: https://csrc.nist.gov/pubs/sp/800/190/final — free publication.
 
 ---
 
-### Module 12 — Day 3: Kubernetes identity and RBAC
+### Module 12 — Day 2: Linux capabilities, seccomp and AppArmor
 
-**Learning outcomes**
-- Explain the central ideas in kubernetes identity and rbac and relate them to linux and kubernetes hardening.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Namespaces, cgroups, Linux permissions and container runtime basics.  
+**Tools:** Linux VM, rootless container runtime, `capsh`, seccomp profiles and AppArmor tools where supported.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Kubernetes identity and RBAC. Connect the result to the module's wider engineering objective: Model Kubernetes service accounts, roles and role bindings; remove unnecessary permissions.
+#### Learning outcomes
+- Explain Linux capabilities as a finer-grained privilege model than unrestricted root.
+- Describe seccomp syscall filtering.
+- Explain AppArmor profile-based mandatory access control.
+- Apply least privilege to a disposable container.
+- Verify that prohibited operations fail as expected.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Capabilities
+Linux capabilities split traditional root privileges into distinct permissions. A container should not receive capabilities it does not need. Dropping unnecessary capabilities reduces the impact of a compromise.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Seccomp and AppArmor
+Seccomp can restrict which system calls a process may invoke. AppArmor applies mandatory access control using profiles that constrain file and other resource access. These controls complement namespaces and cgroups; they do not replace application-level authorization.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided lab
+1. Inspect the default capability set for a rootless container.
+2. Run a disposable container with a reduced capability set.
+3. Apply a restrictive seccomp profile from a trusted example.
+4. If AppArmor is available, run a test profile that denies access to a designated harmless file.
+5. Verify denied operations fail and allowed operations still work.
+6. Record audit/log evidence and restore the default configuration.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Create a hardening profile for a read-only document-processing container. Define required filesystem paths, syscalls, capabilities, network access and resource limits. Test normal operation and at least three prohibited actions.
 
-**Suggested open resources**
-Linux kernel docs; Kubernetes security concepts; Kubernetes RBAC and Pod Security documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What are Linux capabilities? **Answer:** Fine-grained privileges that divide traditional root powers.
+2. What does seccomp filter? **Answer:** System calls a process may make.
+3. What does AppArmor enforce? **Answer:** Mandatory access control using application profiles.
+4. Why drop capabilities? **Answer:** To reduce privilege available after a compromise.
+5. Should a restrictive profile be tested before deployment? **Answer:** Yes; it may block legitimate application behaviour.
 
----
+#### 6. Mastery evidence
+Submit container configuration, capability list, seccomp profile, AppArmor policy if available, tests and limitations.
 
-### Module 12 — Day 4: Pod Security and network policy
-
-**Learning outcomes**
-- Explain the central ideas in pod security and network policy and relate them to linux and kubernetes hardening.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Pod Security and network policy. Connect the result to the module's wider engineering objective: Apply Pod Security Standards and network policies; reason about ingress, egress and default-deny posture.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-Linux kernel docs; Kubernetes security concepts; Kubernetes RBAC and Pod Security documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- Linux capabilities: https://man7.org/linux/man-pages/man7/capabilities.7.html — free manual.
+- Seccomp filter: https://docs.kernel.org/userspace-api/seccomp_filter.html — free kernel docs.
+- AppArmor documentation: https://apparmor.net/ — free docs.
+- Docker seccomp: https://docs.docker.com/engine/security/seccomp/ — free docs.
+- Kubernetes security context: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/ — free docs.
 
 ---
 
-### Module 12 — Day 5: Negative tests and hardening review
+### Module 12 — Day 3: Kubernetes identity, service accounts and RBAC
 
-**Learning outcomes**
-- Explain the central ideas in negative tests and hardening review and relate them to linux and kubernetes hardening.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Kubernetes pods, namespaces, Linux capabilities and authentication/authorization concepts.  
+**Tools:** Local Kubernetes cluster such as kind or minikube, kubectl and test service accounts.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Negative tests and hardening review. Connect the result to the module's wider engineering objective: Run negative tests proving prohibited actions fail; record manifests, assumptions and rollback steps.
+#### Learning outcomes
+- Distinguish authentication from authorization in Kubernetes.
+- Explain service accounts, roles, cluster roles and bindings.
+- Apply least-privilege RBAC to a namespace.
+- Verify allowed and denied API operations.
+- Identify risks from default service-account tokens and overbroad permissions.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Kubernetes identity
+A service account provides an identity for workloads and automation. RBAC binds subjects to roles that define allowed API verbs and resources. A Role is namespace-scoped; a ClusterRole can define cluster-wide or reusable permissions. Bindings connect subjects to roles.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Authentication establishes identity; authorization decides what that identity may do. A valid token does not imply broad permission.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 2. Worked least-privilege example
+A log-reader workload needs to list and get pods in one namespace. It does not need permission to create deployments, read secrets or modify role bindings. A Role should grant only the required verbs and resources, and a RoleBinding should attach it to the service account in that namespace.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 3. Guided lab
+1. Create a namespace and service account.
+2. Create a Role granting get/list on pods only.
+3. Bind the role to the service account.
+4. Use `kubectl auth can-i` to verify allowed and denied actions.
+5. Confirm the account cannot read secrets or create deployments.
+6. Review token mounting and disable it for a workload that does not need Kubernetes API access.
 
-**Suggested open resources**
-Linux kernel docs; Kubernetes security concepts; Kubernetes RBAC and Pod Security documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 4. Independent practice
+Design RBAC for three workloads: read-only metrics collector, deployment controller and application pod. Create separate identities and roles. Include negative tests for cross-namespace access and secret reads.
+
+#### 5. Knowledge check
+1. What is authentication? **Answer:** Establishing who a user or workload is.
+2. What is authorization? **Answer:** Determining which actions the identity may perform.
+3. What is a RoleBinding? **Answer:** A binding that grants a Role or ClusterRole to subjects within a namespace.
+4. Why avoid broad ClusterRoleBindings? **Answer:** They grant wider privileges and increase blast radius.
+5. Should every pod mount a service-account token? **Answer:** No; mount only when the workload needs API identity.
+
+#### 6. Mastery evidence
+Submit manifests, RBAC matrix, `auth can-i` results and negative tests.
+
+#### 7. References
+- Kubernetes RBAC: https://kubernetes.io/docs/reference/access-authn-authz/rbac/ — free docs.
+- Service accounts: https://kubernetes.io/docs/concepts/security/service-accounts/ — free docs.
+- Kubernetes authentication: https://kubernetes.io/docs/reference/access-authn-authz/authentication/ — free docs.
+- NSA/CISA Kubernetes Hardening Guidance: https://www.cisa.gov/resources-tools/resources/kubernetes-hardening-guidance — free official guidance.
 
 ---
 
-## Module 13: Cryptography and zero trust
+### Module 12 — Day 4: Pod Security Standards, network policies and workload isolation
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Kubernetes RBAC, Linux capabilities, seccomp, container images and network fundamentals.  
+**Tools:** Local Kubernetes cluster, NetworkPolicy-capable CNI and test pods.
+
+#### Learning outcomes
+- Explain Pod Security Standards and security contexts.
+- Configure non-root, read-only filesystem and dropped capabilities.
+- Use NetworkPolicy to restrict pod ingress and egress.
+- Verify isolation with controlled connectivity tests.
+- Identify CNI and cluster assumptions that affect policy enforcement.
+
+#### 1. Pod security
+Kubernetes Pod Security Standards define Baseline and Restricted profiles. A secure workload typically runs as non-root, drops unnecessary capabilities, uses a read-only root filesystem where possible, restricts privilege escalation and sets resource limits. Compatibility depends on the application and runtime.
+
+#### 2. Network policy
+NetworkPolicy defines allowed pod traffic based on selectors, namespaces, ports and directions. Policies are enforced only when the cluster network plugin supports them. A manifest being accepted by the API server does not prove the CNI enforces it.
+
+#### 3. Guided lab
+1. Deploy two test pods in a namespace.
+2. Verify connectivity before policy.
+3. Apply a default-deny ingress policy.
+4. Allow only traffic from a selected app label on a specified port.
+5. Test allowed and denied connections.
+6. Apply egress restriction to a test service.
+7. Record CNI name/version and confirm enforcement.
+
+#### 4. Independent practice
+Write a hardened pod manifest for a read-only API. Include security context, resource requests/limits, restricted service account, image digest and network policy. Test that it starts successfully and that unauthorized network paths fail.
+
+#### 5. Knowledge check
+1. What does runAsNonRoot do? **Answer:** Requires the container process to run with a non-root UID.
+2. What is privilege escalation? **Answer:** A process gaining higher privileges than intended.
+3. Does NetworkPolicy work with every CNI? **Answer:** No; enforcement requires a compatible network plugin.
+4. Why use image digests? **Answer:** They identify immutable image content more precisely than mutable tags.
+5. Why test denied traffic? **Answer:** To verify policy enforcement rather than merely manifest acceptance.
+
+#### 6. Mastery evidence
+Submit pod manifest, network policies, connectivity tests, CNI record and hardening rationale.
+
+#### 7. References
+- Kubernetes Pod Security Standards: https://kubernetes.io/docs/concepts/security/pod-security-standards/ — free docs.
+- Kubernetes NetworkPolicy: https://kubernetes.io/docs/concepts/services-networking/network-policies/ — free docs.
+- NSA/CISA Kubernetes Hardening Guidance: https://www.cisa.gov/resources-tools/resources/kubernetes-hardening-guidance — free guidance.
+- CIS Kubernetes Benchmark: https://www.cisecurity.org/benchmark/kubernetes — benchmark access and terms vary.
+
+---
+
+### Module 12 — Day 5: Negative security tests, hardening review and operational evidence
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Modules 12 Days 1–4.  
+**Tools:** Local Kubernetes cluster, kubectl, test scripts, policy manifests and security review checklist.
+
+#### Learning outcomes
+- Create negative tests for container and Kubernetes controls.
+- Verify identity, syscall, filesystem, resource and network restrictions.
+- Distinguish preventive controls from detective controls.
+- Record exceptions and operational impacts.
+- Produce a repeatable workload-hardening review.
+
+#### 1. Security controls need verification
+A configuration file is not evidence that a control works. A negative test deliberately attempts an action that should be denied. Examples include reading a protected file, creating a privileged pod, calling a forbidden API endpoint or opening a disallowed network connection. Tests must run in a disposable cluster and avoid real secrets.
+
+#### 2. Guided studio
+1. Build a control matrix covering identity, RBAC, capabilities, seccomp, filesystem, resources and network.
+2. For each control, define an allowed and denied operation.
+3. Execute tests in the local cluster.
+4. Capture logs and policy decisions.
+5. Disable one control in a disposable test to demonstrate the difference.
+6. Restore the hardened configuration and rerun all tests.
+
+#### 3. Independent practice
+Prepare a hardening review for a multi-service namespace. Include threat model, manifests, test output, exceptions, owners, review date and rollback instructions. Explain which controls depend on the cluster CNI, kernel or runtime.
+
+#### 4. Knowledge check
+1. What is a negative security test? **Answer:** A test that verifies a prohibited action is denied.
+2. Does a policy manifest prove enforcement? **Answer:** No; runtime tests and platform support must be verified.
+3. What is a detective control? **Answer:** A control that identifies or alerts on events rather than preventing them.
+4. Why document exceptions? **Answer:** They expose residual risk and require ownership and review.
+5. Why retest after a platform upgrade? **Answer:** Kernel, CNI and runtime changes may alter enforcement.
+
+#### 5. Mastery evidence
+Submit control matrix, negative test results, logs, exception register and reproducible review script.
+
+#### 6. References
+- Kubernetes security checklist: https://kubernetes.io/docs/concepts/security/security-checklist/ — free docs.
+- NIST SP 800-190: https://csrc.nist.gov/pubs/sp/800/190/final — free container security guidance.
+- CIS Kubernetes Benchmark: https://www.cisecurity.org/benchmark/kubernetes — access terms vary.
+- Kubernetes conformance: https://www.cncf.io/training/certification/software-conformance/ — free program overview.
+
+---
 
 ### Module 13 — Day 1: Security properties and TLS
 
