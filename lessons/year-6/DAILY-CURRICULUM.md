@@ -1726,367 +1726,514 @@ Submit MLP source, analytic derivations, gradient-check table, framework compari
 
 ### Module 7 — Day 1: Tensors, datasets and data loaders
 
-**Learning outcomes**
-- Explain the central ideas in tensors, datasets and data loaders and relate them to pytorch and data curation.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** NumPy/PyTorch tensors, Python, basic statistics and train/validation/test splits.  
+**Tools:** Python, PyTorch, a small public or synthetic dataset and Git.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Tensors, datasets and data loaders. Connect the result to the module's wider engineering objective: Represent a dataset with tensors, Dataset and DataLoader; inspect batching, shuffling and splits.
+#### Learning outcomes
+- Define a dataset sample, feature, label and batch.
+- Implement a dataset abstraction and data loader.
+- Apply deterministic train/validation/test splits without leakage.
+- Explain batching, shuffling, workers and pinned memory.
+- Record dataset provenance, schema and preprocessing steps.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Dataset design
+A dataset is more than a file. It has a unit of observation, feature schema, labels, missing-value policy, provenance and licence. A data loader provides batches to the training loop. Separate training, validation and test sets before tuning. The test set should not guide model selection.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked example
+A classification dataset has 1,000 rows and 20 numeric features. A batch size of 32 produces 31 full batches and one final batch of 8 if `drop_last=False`. If labels are ordered by class and the loader does not shuffle, batches may be biased. Shuffle training examples while keeping evaluation deterministic.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Create a synthetic dataset with known shape and labels.
+2. Implement a Dataset with `__len__` and `__getitem__`.
+3. Create a DataLoader with batch size 32.
+4. Print batch shapes and inspect the final partial batch.
+5. Split by subject/group rather than row when multiple samples belong to one subject.
+6. Record seed, split indices and preprocessing metadata.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Build a loader for a small image or tabular dataset. Validate feature and label shapes, missing values and class balance. Write a test proving no group ID appears in more than one split. Explain why random row-level splitting can leak information.
 
-**Suggested open resources**
-PyTorch tutorials; Hugging Face dataset documentation; Google Research MinHash literature. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What is a batch? **Answer:** A group of samples processed together.
+2. Why keep a test set separate? **Answer:** To provide an unbiased final evaluation after model choices are fixed.
+3. What does shuffle do? **Answer:** Randomizes sample order, usually for training.
+4. Why split by subject or group? **Answer:** To prevent related observations from leaking across train and test.
+5. Why record preprocessing? **Answer:** It affects model inputs and reproducibility.
 
----
+#### 6. Mastery evidence
+Submit dataset class, loader, split code, leakage test, schema and provenance record.
 
-### Module 7 — Day 2: Training loop and autograd
-
-**Learning outcomes**
-- Explain the central ideas in training loop and autograd and relate them to pytorch and data curation.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Training loop and autograd. Connect the result to the module's wider engineering objective: Write a training loop with forward pass, loss, backward pass, optimizer step and validation.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-PyTorch tutorials; Hugging Face dataset documentation; Google Research MinHash literature. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- PyTorch data loading: https://pytorch.org/docs/stable/data.html — free official documentation.
+- scikit-learn data splitting: https://scikit-learn.org/stable/modules/cross_validation.html — free documentation.
+- Hugging Face Datasets: https://huggingface.co/docs/datasets — free documentation; dataset licences vary.
+- Google Dataset Search: https://datasetsearch.research.google.com/ — discovery tool; verify source licences individually.
 
 ---
 
-### Module 7 — Day 3: Data provenance and dataset cards
+### Module 7 — Day 2: Training loop, loss, optimizer and autograd
 
-**Learning outcomes**
-- Explain the central ideas in data provenance and dataset cards and relate them to pytorch and data curation.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Tensor operations, computational graphs, backpropagation and data loaders.  
+**Tools:** PyTorch, CPU execution and a small synthetic dataset. GPU is optional.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Data provenance and dataset cards. Connect the result to the module's wider engineering objective: Record source, licence, collection date, personal-data risks and transformations in a dataset card.
+#### Learning outcomes
+- Implement a complete training loop with forward pass, loss, backward pass and optimizer step.
+- Distinguish training mode from evaluation mode.
+- Track loss and metrics without retaining unnecessary computation graphs.
+- Save and restore model and optimizer state.
+- Diagnose common training-loop errors.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Training loop sequence
+A typical training iteration:
+1. obtain a batch;
+2. move inputs and labels to the target device;
+3. clear prior gradients;
+4. run the model forward;
+5. calculate loss;
+6. backpropagate;
+7. update parameters;
+8. aggregate metrics.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Evaluation should disable gradient tracking and use evaluation mode for modules such as dropout and batch normalization. The exact API depends on the framework.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 2. Worked example
+For a binary classifier with logits z and label y, binary cross-entropy with logits combines a numerically stable sigmoid and loss calculation. Do not apply sigmoid twice if the loss function already expects logits. Match output shape and label dtype to the loss API.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 3. Guided studio
+1. Build a small MLP from Module 6.
+2. Load the synthetic dataset from Day 1.
+3. Implement the training loop with `zero_grad`, forward, loss, `backward` and `step`.
+4. Log epoch loss and validation metric.
+5. Switch to evaluation mode and use no-gradient context for validation.
+6. Save a checkpoint and reload it.
+7. Verify that the restored model produces the same output for a fixed input.
 
-**Suggested open resources**
-PyTorch tutorials; Hugging Face dataset documentation; Google Research MinHash literature. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 4. Independent practice
+Train a small classifier and write tests for output shape, finite loss, checkpoint restoration and evaluation mode. Record seed, optimizer, learning rate, batch size, epochs and hardware. Explain why training loss alone is not a generalization metric.
 
----
+#### 5. Knowledge check
+1. Why clear gradients before backward? **Answer:** Many frameworks accumulate gradients by default.
+2. What does optimizer.step do? **Answer:** It updates parameters using gradients and optimizer state.
+3. Why use eval mode? **Answer:** It changes behaviour of modules such as dropout and batch normalization.
+4. Why disable gradient tracking during evaluation? **Answer:** To reduce memory and computation when gradients are not needed.
+5. Why save optimizer state? **Answer:** It preserves momentum/adaptive statistics needed to resume training faithfully.
 
-### Module 7 — Day 4: MinHash and near-duplicate detection
+#### 6. Mastery evidence
+Submit training code, logs, validation results, checkpoint/reload test and complete configuration.
 
-**Learning outcomes**
-- Explain the central ideas in minhash and near-duplicate detection and relate them to pytorch and data curation.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: MinHash and near-duplicate detection. Connect the result to the module's wider engineering objective: Explain shingling, Jaccard similarity and MinHash; deduplicate a small corpus and measure false positives.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-PyTorch tutorials; Hugging Face dataset documentation; Google Research MinHash literature. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- PyTorch optimization tutorial: https://pytorch.org/tutorials/beginner/basics/optimization_tutorial.html — free tutorial.
+- PyTorch saving/loading models: https://pytorch.org/tutorials/beginner/saving_loading_models.html — free tutorial.
+- PyTorch autograd: https://pytorch.org/docs/stable/autograd.html — free API docs.
+- scikit-learn evaluation guide: https://scikit-learn.org/stable/modules/model_evaluation.html — free documentation.
 
 ---
 
-### Module 7 — Day 5: Reproducible training experiment
+### Module 7 — Day 3: Data provenance, dataset cards and reproducible preprocessing
 
-**Learning outcomes**
-- Explain the central ideas in reproducible training experiment and relate them to pytorch and data curation.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Dataset loading, train/test splits, basic data governance and version control.  
+**Tools:** Python, Git, JSON/YAML, checksums and a public or synthetic dataset.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Reproducible training experiment. Connect the result to the module's wider engineering objective: Run a small PyTorch experiment with fixed seeds, validation metrics, provenance and training curves.
+#### Learning outcomes
+- Record dataset origin, licence, collection method and intended use.
+- Build a dataset card with composition, limitations and sensitive attributes.
+- Version data and preprocessing separately from model code.
+- Detect schema drift and data leakage.
+- Explain why data provenance is part of model reproducibility and governance.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Provenance
+A model result depends on the data snapshot and transformations. Record source URL or accession, retrieval date, licence, checksum, schema, filtering rules, missing-value handling, deduplication and split logic. If data cannot be redistributed, document how an authorized reviewer can access it.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked example
+A dataset is downloaded from a public repository. The file hash changes after a source update. Without a pinned checksum and version, a later training run may use different rows and produce different results while the code appears unchanged. Record the original hash and a new dataset version rather than silently overwriting the old file.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Select a small public dataset or generate synthetic records.
+2. Create a data manifest with source, licence, retrieval date, checksum and schema.
+3. Create a dataset card describing intended use and limitations.
+4. Implement deterministic preprocessing.
+5. Add a schema validation test.
+6. Change one column type and verify that validation fails.
+7. Store split IDs or a reproducible split seed.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Create a reproducibility package for one dataset: manifest, card, preprocessing script, split file and data validation tests. Include a section on privacy, representational gaps and potential misuse.
 
-**Suggested open resources**
-PyTorch tutorials; Hugging Face dataset documentation; Google Research MinHash literature. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What does a checksum establish? **Answer:** Whether bytes match a known digest; it does not prove source accuracy.
+2. Why record a licence? **Answer:** It governs permitted use and redistribution.
+3. What is schema drift? **Answer:** An unexpected change in data structure or types.
+4. Why version preprocessing? **Answer:** Transformations change the effective training data.
+5. Does public availability imply unrestricted reuse? **Answer:** No; terms and privacy obligations still apply.
 
----
+#### 6. Mastery evidence
+Submit data card, manifest, preprocessing code, schema tests and split reproducibility evidence.
 
-## Module 8: Attention and parameter-efficient tuning
-
-### Module 8 — Day 1: Token embeddings and Q/K/V
-
-**Learning outcomes**
-- Explain the central ideas in token embeddings and q/k/v and relate them to attention and parameter-efficient tuning.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Token embeddings and Q/K/V. Connect the result to the module's wider engineering objective: Trace token IDs, embeddings and tensor dimensions through a transformer attention block.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-The Illustrated Transformer; original LoRA paper; Hugging Face PEFT and bitsandbytes docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- Hugging Face dataset cards: https://huggingface.co/docs/hub/datasets-cards — free documentation.
+- Google dataset documentation guidance: https://developers.google.com/machine-learning/data-prep — free material.
+- Datasheets for Datasets: https://arxiv.org/abs/1803.09010 — open research paper.
+- Model Cards for Model Reporting: https://arxiv.org/abs/1810.03993 — open research paper.
+- SPDX licence list: https://spdx.org/licenses/ — free licence identifiers.
 
 ---
 
-### Module 8 — Day 2: Scaled dot-product attention
+### Module 7 — Day 4: MinHash, locality-sensitive hashing and near-duplicate detection
 
-**Learning outcomes**
-- Explain the central ideas in scaled dot-product attention and relate them to attention and parameter-efficient tuning.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Sets, hashing, probability, document tokenization and basic data engineering.  
+**Tools:** Python, datasketch or a small MinHash implementation, synthetic text documents.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Scaled dot-product attention. Connect the result to the module's wider engineering objective: Calculate scaled dot-product attention on a tiny numeric example; explain masking and softmax.
+#### Learning outcomes
+- Define Jaccard similarity for sets of shingles.
+- Explain how MinHash estimates Jaccard similarity.
+- Use locality-sensitive hashing to generate candidate near-duplicate pairs.
+- Distinguish candidate generation from exact similarity verification.
+- Evaluate false positives/negatives against a labelled synthetic corpus.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Shingles and Jaccard similarity
+A document can be represented as a set of k-token shingles. For sets A and B, Jaccard similarity is |A∩B|/|A∪B|. It ranges from 0 to 1. MinHash uses random permutations or equivalent hash functions to create compact signatures whose collision probability estimates Jaccard similarity.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+LSH divides signatures into bands to retrieve likely similar pairs. It is approximate: threshold, number of permutations and band configuration affect recall and precision.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 2. Worked example
+A={a,b,c,d}, B={b,c,d,e}. Intersection size is 3 and union size is 5, so Jaccard(A,B)=0.6. A MinHash signature will estimate this similarity across several hash functions; it will not necessarily equal 0.6 exactly for a small signature.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 3. Guided studio
+1. Create 20 synthetic documents with exact duplicates, small edits and unrelated text.
+2. Tokenize into 3-token shingles.
+3. Calculate exact Jaccard similarities for all pairs.
+4. Build MinHash signatures with a fixed seed and permutation count.
+5. Use LSH to produce candidate pairs.
+6. Verify candidates with exact Jaccard and compare against a chosen threshold.
+7. Measure precision and recall of candidate generation.
 
-**Suggested open resources**
-The Illustrated Transformer; original LoRA paper; Hugging Face PEFT and bitsandbytes docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 4. Independent practice
+Scale the experiment to 1,000 synthetic documents. Compare signature sizes and LSH band settings. Record runtime, memory, candidate count, precision and recall. Explain why LSH should be used as candidate generation rather than final proof of duplication.
 
----
+#### 5. Knowledge check
+1. What does Jaccard similarity measure? **Answer:** Intersection size divided by union size for two sets.
+2. What is the MinHash property? **Answer:** The probability that two signatures agree at a position approximates Jaccard similarity.
+3. What does LSH do? **Answer:** It increases the chance that similar items become candidates for comparison.
+4. Does an LSH collision prove exact duplication? **Answer:** No; verify candidates with the chosen exact metric.
+5. Why fix the random seed? **Answer:** To make the signature generation and experiment reproducible.
 
-### Module 8 — Day 3: Frozen weights and LoRA
+#### 6. Mastery evidence
+Submit shingling code, exact baseline, MinHash/LSH implementation, labelled pairs, metrics and configuration comparison.
 
-**Learning outcomes**
-- Explain the central ideas in frozen weights and lora and relate them to attention and parameter-efficient tuning.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Frozen weights and LoRA. Connect the result to the module's wider engineering objective: Derive the low-rank update idea behind LoRA and compare frozen base weights with trainable adapters.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-The Illustrated Transformer; original LoRA paper; Hugging Face PEFT and bitsandbytes docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- Broder, *On the resemblance and containment of documents*: https://doi.org/10.1109/SEQUEN.1997.666900 — research paper; access may vary.
+- datasketch documentation: https://ekzhu.com/datasketch/ — free documentation; inspect project licence.
+- Stanford IR book, duplicate detection: https://nlp.stanford.edu/IR-book/ — free textbook.
+- Python hashlib: https://docs.python.org/3/library/hashlib.html — free standard-library documentation.
 
 ---
 
-### Module 8 — Day 4: Quantization and QLoRA constraints
+### Module 7 — Day 5: Reproducible training experiment and model evaluation dossier
 
-**Learning outcomes**
-- Explain the central ideas in quantization and qlora constraints and relate them to attention and parameter-efficient tuning.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Module 7 Days 1–4, PyTorch training loop, dataset provenance and evaluation metrics.  
+**Tools:** PyTorch, Python, Git, a small synthetic/public dataset and experiment tracking in CSV or JSON.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Quantization and QLoRA constraints. Connect the result to the module's wider engineering objective: Explain quantization levels, NF4 and double quantization conceptually; estimate memory needs before selecting hardware.
+#### Learning outcomes
+- Run a controlled training experiment with a fixed data split and seed.
+- Compare a baseline and one model change.
+- Report task-appropriate metrics and uncertainty.
+- Preserve checkpoints, configuration and provenance.
+- Write an evaluation dossier that identifies limitations and potential leakage.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Experimental structure
+Define the task, baseline, data split, model, optimizer, stopping rule and primary metric before training. Change one major factor at a time. Use validation data for model selection and reserve test data for final evaluation.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked comparison
+A baseline reaches validation F1=0.72 and a revised model reaches 0.74. The two-point difference may be meaningful or may be noise, depending on sample size, class balance and split variation. Repeat with multiple seeds or a defined cross-validation protocol and report variation.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Train a baseline MLP.
+2. Save configuration, split and checkpoint.
+3. Change one architecture or optimization factor.
+4. Run at least three seeds.
+5. Report primary and guardrail metrics.
+6. Inspect errors by subgroup where lawful and appropriate.
+7. Re-run from a clean environment and compare outputs.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Create a dossier with question, dataset card, split design, baseline, model, configuration, metrics, error analysis, reproducibility instructions and limitations. Explicitly state if GPU execution or a model run was not performed.
 
-**Suggested open resources**
-The Illustrated Transformer; original LoRA paper; Hugging Face PEFT and bitsandbytes docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. Why reserve a test set? **Answer:** To estimate final performance without using it for model selection.
+2. What is a baseline? **Answer:** A simple reference model or method used to judge whether complexity adds value.
+3. Why use multiple seeds? **Answer:** To assess sensitivity to stochastic initialization and data ordering.
+4. What is subgroup evaluation? **Answer:** Examining performance across defined subsets to identify uneven behaviour.
+5. Does a model card replace dataset provenance? **Answer:** No; model and dataset documentation address related but distinct aspects.
 
----
+#### 6. Mastery evidence
+Submit code, configs, split IDs, checkpoints, metrics, error analysis and a clean rerun log. All results must be reproducible or clearly marked as illustrative.
 
-### Module 8 — Day 5: Toy adapter experiment
-
-**Learning outcomes**
-- Explain the central ideas in toy adapter experiment and relate them to attention and parameter-efficient tuning.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Toy adapter experiment. Connect the result to the module's wider engineering objective: Run a toy-matrix LoRA demonstration or small-model adapter experiment and document compute limits.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-The Illustrated Transformer; original LoRA paper; Hugging Face PEFT and bitsandbytes docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- PyTorch reproducibility notes: https://pytorch.org/docs/stable/notes/randomness.html — free documentation.
+- MLflow tracking concepts: https://mlflow.org/docs/latest/ml/tracking/ — free docs; deployment/hosting terms vary.
+- Model Cards: https://arxiv.org/abs/1810.03993 — open paper.
+- scikit-learn evaluation: https://scikit-learn.org/stable/modules/model_evaluation.html — free docs.
 
 ---
 
-## Module 9: Preference optimization
+### Module 8 — Day 1: Token embeddings, query/key/value projections and attention inputs
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Tensor operations, matrix multiplication, neural-network layers, tokenization and basic linear algebra.  
+**Tools:** Python, NumPy and optionally PyTorch.
+
+#### Learning outcomes
+- Explain token embeddings and positional information.
+- Describe query, key and value projections in self-attention.
+- Track tensor shapes for batch, sequence, heads and head dimension.
+- Calculate a small QKᵀ score matrix by hand.
+- Explain why attention scores are not themselves token probabilities.
+
+#### 1. From token IDs to vectors
+A tokenizer maps text into token IDs. An embedding table maps each ID to a vector. Position information is added or incorporated so the model can distinguish token order. A transformer layer projects the input representation into query (Q), key (K) and value (V) tensors.
+
+Queries express what a position is looking for, keys describe what positions offer for matching, and values carry information to be mixed. These are learned projections, not human-readable semantic labels.
+
+#### 2. Worked shape trace
+Let batch size B=2, sequence length T=4, model width d=8 and number of heads h=2. Then each head dimension is dₕ=4. Input shape is (2,4,8). Q, K and V can be reshaped to (2,2,4,4): batch, head, sequence, head dimension. Attention score shape per batch/head is (2,2,4,4) after QKᵀ.
+
+#### 3. Hand calculation
+For q=(1,0) and two keys k1=(1,0), k2=(0,1), dot products are 1 and 0. These are unnormalized scores. Scaling, masking and softmax occur before the weights are applied to values.
+
+#### 4. Guided studio
+1. Create a small embedding matrix and token ID sequence.
+2. Add positional encoding or a learned position embedding.
+3. Apply three linear projections to obtain Q, K and V.
+4. Print and assert each tensor shape.
+5. Calculate one QKᵀ score matrix by hand and in NumPy.
+6. Explain which dimensions represent tokens and heads.
+
+#### 5. Independent practice
+Implement a single-head attention input projection for a batch of short synthetic sequences. Add shape assertions and tests for batch size 1 and multiple heads. Document initialization and dtype.
+
+#### 6. Knowledge check
+1. What does an embedding table map? **Answer:** Token IDs to learned vectors.
+2. What are Q, K and V? **Answer:** Learned query, key and value projections of token representations.
+3. Why reshape into heads? **Answer:** To compute attention in multiple learned subspaces.
+4. Are raw QKᵀ scores probabilities? **Answer:** No; they are scores before scaling, masking and normalization.
+5. Why assert shapes? **Answer:** To catch axis/order errors that can silently corrupt attention.
+
+#### 7. Mastery evidence
+Submit shape trace, hand score calculation, projection code and tests for multiple batch/head configurations.
+
+#### 8. References
+- Vaswani et al., *Attention Is All You Need*: https://arxiv.org/abs/1706.03762 — open paper.
+- The Annotated Transformer: https://nlp.seas.harvard.edu/annotated-transformer/ — free tutorial.
+- PyTorch Embedding: https://pytorch.org/docs/stable/generated/torch.nn.Embedding.html — free API docs.
+- Hugging Face NLP Course: https://huggingface.co/learn/nlp-course — free learning material; account may be useful.
+
+---
+
+### Module 8 — Day 2: Scaled dot-product attention, masking and multi-head attention
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Q/K/V projections, softmax, tensor shapes and matrix multiplication.  
+**Tools:** NumPy and PyTorch.
+
+#### Learning outcomes
+- Derive scaled dot-product attention.
+- Explain why scores are divided by sqrt(dₕ).
+- Apply causal and padding masks correctly.
+- Implement multi-head attention with shape-safe tensor operations.
+- Test numerical stability and masked-position behaviour.
+
+#### 1. Attention equation
+Scaled dot-product attention is:
+`Attention(Q,K,V)=softmax(QKᵀ/√dₕ + mask)V`.
+Scaling controls score magnitude as head dimension grows. A mask prevents attention to disallowed positions. Causal masking prevents a token from using future tokens during autoregressive training/inference; padding masks prevent attention to padded positions.
+
+#### 2. Worked calculation
+Suppose a query has dot-product scores [2,0] and dₕ=4. The scaled scores are [1,0]. Softmax weights are approximately [0.731,0.269]. If the corresponding values are 10 and 20, the weighted output is about 12.69. A causal mask may set an unavailable score to negative infinity before softmax, giving it zero weight.
+
+#### 3. Guided studio
+1. Implement stable softmax by subtracting the maximum score.
+2. Implement QKᵀ scaling and value weighting.
+3. Add a causal mask for a sequence of length four.
+4. Assert that future positions receive zero attention weight.
+5. Extend to two heads and concatenate head outputs.
+6. Compare with PyTorch's scaled dot-product attention where supported.
+
+#### 4. Independent practice
+Implement attention for variable sequence lengths with padding masks. Test all-padding edge cases, one-token sequences, causal mask shape and numerical stability for large-magnitude scores. Explain why mask broadcasting is a frequent source of errors.
+
+#### 5. Knowledge check
+1. Why scale by sqrt(dₕ)? **Answer:** To keep dot-product magnitudes controlled as dimension grows and avoid overly saturated softmax.
+2. What does a causal mask prevent? **Answer:** A position from attending to future positions.
+3. What should a masked attention weight become? **Answer:** Zero after softmax when the masked score is excluded correctly.
+4. Why use stable softmax? **Answer:** To reduce overflow/underflow from large logits.
+5. What happens after multiple heads are computed? **Answer:** Their outputs are concatenated and projected.
+
+#### 6. Mastery evidence
+Submit attention implementation, masks, numerical tests, hand calculation and a shape diagram. Include one failure case and its correction.
+
+#### 7. References
+- Vaswani et al., *Attention Is All You Need*: https://arxiv.org/abs/1706.03762 — open paper.
+- PyTorch scaled dot-product attention: https://pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html — free API docs.
+- The Annotated Transformer: https://nlp.seas.harvard.edu/annotated-transformer/ — free tutorial.
+- Stanford CS25 transformer lectures: https://web.stanford.edu/class/cs25/ — free course materials.
+
+---
+
+### Module 8 — Day 3: Frozen weights, LoRA and low-rank adaptation
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Linear layers, matrix rank, attention projections, gradient descent and trainable parameters.  
+**Tools:** PyTorch, PEFT library if available and a small public/synthetic text classification task.
+
+#### Learning outcomes
+- Explain parameter-efficient fine-tuning and frozen base weights.
+- Derive the low-rank update used by LoRA.
+- Calculate trainable parameter savings for a simple matrix.
+- Implement a low-rank adapter for a linear layer.
+- Identify evaluation and data leakage risks in fine-tuning.
+
+#### 1. LoRA idea
+A full weight update to matrix W may require training a large number of parameters. LoRA freezes W and learns a low-rank update:
+`W' = W + (α/r)BA`,
+where A and B are low-rank matrices and r is the chosen rank. The base weight remains frozen. The update can reduce trainable parameter count, but it does not remove activation memory, optimizer state for adapter parameters or inference compute for the adapter.
+
+#### 2. Worked parameter count
+For W of shape 4096×4096, full tuning updates 16,777,216 parameters. With rank r=8, A and B require 4096×8 + 8×4096 = 65,536 parameters, ignoring biases. This is a much smaller trainable update. The rank is a capacity trade-off, not a guarantee of equivalent performance.
+
+#### 3. Guided studio
+1. Implement a frozen linear layer.
+2. Add trainable A and B matrices.
+3. Initialize one factor so the initial update is zero.
+4. Verify base weights do not receive gradients.
+5. Train the adapter on a tiny synthetic task.
+6. Compare trainable parameter count and validation behaviour with full fine-tuning on a small model.
+
+#### 4. Independent practice
+Use a small open model and a task dataset whose licence permits the intended use. Apply LoRA to a selected projection. Record base model revision, tokenizer, dataset, rank, alpha, target modules, seed, trainable parameter count and evaluation split. If hardware is insufficient, complete the linear-layer simulation and state that model-scale training was not run.
+
+#### 5. Knowledge check
+1. What is frozen in LoRA? **Answer:** The base model weights.
+2. What is the rank r? **Answer:** The dimension controlling the low-rank update capacity.
+3. Does LoRA eliminate all training memory? **Answer:** No; activations and adapter optimizer state still require memory.
+4. Why record target modules? **Answer:** They define which weight matrices receive adapters and affect behaviour.
+5. Does fewer trainable parameters guarantee equal quality? **Answer:** No; quality depends on task, data, rank and configuration.
+
+#### 6. Mastery evidence
+Submit derivation, parameter-count calculation, adapter code/tests and an evaluation dossier. Distinguish simulated results from an actual model run.
+
+#### 7. References
+- Hu et al., *LoRA: Low-Rank Adaptation of Large Language Models*: https://arxiv.org/abs/2106.09685 — open paper.
+- Hugging Face PEFT documentation: https://huggingface.co/docs/peft — free docs; model licences vary.
+- PyTorch Linear: https://pytorch.org/docs/stable/generated/torch.nn.Linear.html — free API docs.
+- Microsoft LoRA repository: https://github.com/microsoft/LoRA — open-source reference; inspect licence.
+
+---
+
+### Module 8 — Day 4: Quantization, QLoRA and memory/quality trade-offs
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** LoRA, floating-point formats, linear algebra and model memory accounting.  
+**Tools:** PyTorch, bitsandbytes or another documented quantization library if compatible, and a small model.
+
+#### Learning outcomes
+- Explain post-training quantization and quantization-aware training at a high level.
+- Calculate approximate parameter memory for common numeric formats.
+- Describe QLoRA's combination of quantized base weights and trainable adapters.
+- Identify accuracy, calibration and hardware-kernel trade-offs.
+- Verify actual runtime memory rather than relying only on parameter-count estimates.
+
+#### 1. Quantization
+Quantization represents values using fewer bits. A rough parameter-memory estimate is parameter count multiplied by bits per parameter divided by eight, excluding metadata and runtime overhead. FP32 uses 4 bytes per parameter; 8-bit uses about 1 byte; 4-bit uses about 0.5 byte before scales/zero-points and packing overhead.
+
+Lower precision can reduce memory and bandwidth, but it may change model outputs. Actual speed depends on hardware support and kernels; smaller storage does not guarantee faster inference.
+
+#### 2. Worked estimate
+A model with 7 billion parameters at FP16 needs approximately 14 GB for weights alone (7×10⁹×2 bytes), before activations, cache, allocator overhead and runtime state. At 4 bits, raw packed weights are approximately 3.5 GB before quantization metadata and implementation overhead. This is a planning estimate, not a guaranteed device requirement.
+
+#### 3. Guided studio
+1. Estimate memory for a small model in FP32, FP16, INT8 and 4-bit.
+2. Load a supported model in a documented quantization mode if hardware allows.
+3. Record actual allocated/reserved memory.
+4. Compare output logits or task metrics against a higher-precision baseline.
+5. Measure latency under the same input and batch conditions.
+6. Record library, kernel, hardware and quantization configuration.
+
+#### 4. Independent practice
+Prepare a quantization report comparing memory, latency and task quality. Include calibration or quantization settings and failure examples. If the hardware cannot run the model, complete the memory estimate and a small tensor quantization simulation; label it as a simulation.
+
+#### 5. Knowledge check
+1. How much raw storage does one FP32 parameter use? **Answer:** 4 bytes.
+2. Does 4-bit quantization mean exactly one-half byte per parameter in actual runtime? **Answer:** Not exactly; packing and metadata add overhead.
+3. What is QLoRA? **Answer:** A method combining a quantized frozen base model with trainable low-rank adapters.
+4. Does lower precision always preserve model quality? **Answer:** No; evaluate quality on the target task.
+5. Does lower weight memory guarantee lower latency? **Answer:** No; kernels, hardware and memory/compute bottlenecks matter.
+
+#### 6. Mastery evidence
+Submit memory calculations, configuration, actual or simulated measurements, quality comparison and limitations.
+
+#### 7. References
+- Dettmers et al., *QLoRA*: https://arxiv.org/abs/2305.14314 — open paper.
+- bitsandbytes documentation: https://huggingface.co/docs/bitsandbytes — free docs; hardware support varies.
+- Hugging Face quantization guide: https://huggingface.co/docs/transformers/quantization — free docs.
+- PyTorch quantization: https://pytorch.org/docs/stable/quantization.html — free docs; APIs may evolve.
+
+---
+
+### Module 8 — Day 5: Toy adapter experiment, evaluation and safety review
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Q/K/V, scaled attention, LoRA, quantization and model evaluation.  
+**Tools:** PyTorch, PEFT/Transformers if available, small public or synthetic dataset and experiment log.
+
+#### Learning outcomes
+- Design a controlled adapter experiment.
+- Compare a frozen baseline, LoRA and a simple full fine-tuning baseline where feasible.
+- Prevent train/test leakage and record data provenance.
+- Evaluate quality, memory, latency and failure modes.
+- Document safety, bias, data privacy and model limitations.
+
+#### 1. Experiment design
+Define task, model revision, tokenizer, dataset, split, baseline and metric before training. Fine-tuning can overfit small data or amplify dataset bias. Evaluate on held-out examples and inspect errors rather than reporting only one aggregate score.
+
+#### 2. Worked comparison
+Suppose a baseline has accuracy 0.78 and LoRA has 0.81 on a 100-example test set. The difference is three percentage points, or three examples if exactly 100 predictions change from wrong to right. Without uncertainty analysis and a representative test set, this is weak evidence of general improvement.
+
+#### 3. Guided studio
+1. Define a small classification or instruction-following task.
+2. Create a train/validation/test split and record IDs.
+3. Evaluate the frozen baseline.
+4. Train a low-rank adapter if resources permit.
+5. Compare task metrics, latency and memory.
+6. Inspect at least ten errors.
+7. Test prompts that could elicit unsafe or unsupported output.
+8. Record whether any result was simulated due to resource limits.
+
+#### 4. Independent practice
+Produce an experiment dossier with data licence, model licence, configuration, seed, trainable parameters, memory, latency, metrics, failure analysis and safety limitations. Do not upload private data or secrets to external model services.
+
+#### 5. Knowledge check
+1. Why evaluate a frozen baseline? **Answer:** It establishes whether fine-tuning improves over the original model.
+2. Why inspect individual errors? **Answer:** Aggregate metrics can hide systematic failures.
+3. What should be recorded for a model revision? **Answer:** Exact model ID/revision, tokenizer, configuration and source.
+4. Does a higher score prove safe behaviour? **Answer:** No; safety and misuse risks need separate evaluation.
+5. What if the hardware cannot run the experiment? **Answer:** Complete a clearly labelled simulation or smaller model study and state the unperformed work.
+
+#### 6. Mastery evidence
+Submit experiment plan, baseline, adapter configuration, metrics, error analysis, provenance and safety note. Reproduce results from a clean environment or label them illustrative.
+
+#### 7. References
+- Hugging Face Transformers: https://huggingface.co/docs/transformers — free docs; model terms vary.
+- Hugging Face PEFT: https://huggingface.co/docs/peft — free docs.
+- Model Cards for Model Reporting: https://arxiv.org/abs/1810.03993 — open paper.
+- NIST AI Risk Management Framework: https://www.nist.gov/itl/ai-risk-management-framework — free guidance.
+- OWASP Top 10 for LLM Applications: https://owasp.org/www-project-top-10-for-large-language-model-applications/ — free security guidance.
+
+---
 
 ### Module 9 — Day 1: Preference data and alignment pipeline
 
