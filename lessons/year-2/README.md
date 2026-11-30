@@ -1161,53 +1161,310 @@ Submit all source files, build commands, successful output, a deliberate linker-
 - GNU Binutils documentation: https://sourceware.org/binutils/docs/ — free official tool documentation.
 - Linux man-pages, `elf(5)`: https://man7.org/linux/man-pages/man5/elf.5.html — free manual page; ELF-specific.
 
-## Day 12: Pointers and address semantics
+## Day 12: C pointers, addresses and object lifetime
 
-**Lesson focus**  
-Understand pointer types, address-of/dereference, arrays versus pointers, pointer arithmetic and const correctness.
+**Study time:** 100–130 minutes  
+**Prerequisites:** C syntax, variables, functions, integer types, arrays and command-line compilation.  
+**Tools:** C17 compiler (GCC or Clang), debugger and terminal.
 
-**Practical session**  
-Write safe pointer traversal over arrays; use compiler warnings and boundary tests.
+### Learning outcomes
+1. Explain the relationship between an object, its address and a pointer.
+2. Use address-of and dereference operators safely.
+3. Distinguish a null pointer, a valid pointer and a dangling pointer.
+4. Explain array-to-pointer conversion and pointer arithmetic within an array object.
+5. Diagnose common pointer errors using compiler warnings and sanitizers.
 
-**Exercise / evidence**  
-Lab: annotate pointer values and valid object bounds.
+### 1. Addresses and pointer values
+An object in C has a type, lifetime and storage location. The address-of operator `&` produces a pointer to an object. The dereference operator `*` accesses the object designated by a valid pointer. A pointer is not an integer that may be freely incremented or dereferenced: pointer arithmetic is constrained by the array object (or one-past position) to which it relates.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+A pointer can be null, point to a live object of a compatible type, or be invalid/dangling. Only the first two cases have defined uses, and a null pointer must not be dereferenced.
 
-## Day 13: Dynamic allocation: malloc/calloc/realloc/free
+### 2. Worked example
+```c
+#include <stdio.h>
 
-**Lesson focus**  
-Explain allocation success/failure, ownership, lifetime, leaks, double-free and use-after-free. Establish a single-owner discipline.
+int main(void) {
+    int score = 42;
+    int *pointer = &score;
 
-**Practical session**  
-Implement a dynamic vector with init/push/free and explicit error paths.
+    printf("score = %d\n", score);
+    printf("address stored in pointer = %p\n", (void *)pointer);
+    printf("value through pointer = %d\n", *pointer);
 
-**Exercise / evidence**  
-Assessment: test empty, growth, allocation failure path and cleanup.
+    *pointer = 57;
+    printf("updated score = %d\n", score);
+    return 0;
+}
+```
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+The pointer stores the address of `score`. Dereferencing it reads or writes the same object. The cast to `void *` is used for the `%p` format specifier. The printed address is an implementation-dependent representation; do not expect a fixed address across runs.
 
-## Day 14: Structs, layout and ownership
+### 3. Pointer arithmetic and arrays
+For an array `int values[4]`, the expression `values` is converted in most expressions to a pointer to its first element. If `int *p = values;`, then `p + 1` points to the next element, not the next byte. The compiler scales the arithmetic by `sizeof(int)`.
 
-**Lesson focus**  
-Study struct fields, padding, nested structs, pointers in structs and ownership contracts.
+A pointer one past the final element may be formed and compared, but it must not be dereferenced. Moving farther outside the array or dereferencing the one-past pointer is undefined behaviour.
 
-**Practical session**  
-Create a linked list with documented ownership and destructor/free routine.
+### 4. Worked trace
+```c
+int values[] = {10, 20, 30};
+int *p = values;
+printf("%d\n", *p);       // 10
+printf("%d\n", *(p + 1)); // 20
+printf("%td\n", (p + 2) - p); // 2 elements
+```
 
-**Exercise / evidence**  
-Deliverable: memory ownership diagram and tests.
+Pointer subtraction is defined for pointers into the same array object (or one past it) and produces an element difference of type `ptrdiff_t`. It is not a byte count.
 
-**Check for understanding**
-1. Define the central mechanism in your own words.
-2. Identify one failure mode or limitation.
-3. Explain what evidence would demonstrate that your implementation works.
+### 5. Guided lab
+1. Compile with `-std=c17 -Wall -Wextra -Wpedantic -Wconversion`.
+2. Print an array's elements using indexing and pointer iteration; compare the results.
+3. Write a function that accepts `int *values` and a length. Explain why the pointer alone does not carry the array length.
+4. Pass a null pointer and a zero length to a function with a clearly defined contract. Validate before dereferencing.
+5. Compile a separate unsafe example that dereferences a null pointer only under a debugger or sanitizer demonstration environment; do not include it in the final program.
+
+### 6. Independent practice
+Implement a function that finds the maximum value in an integer array using pointer traversal. Define behaviour for an empty array and null pointer. Write tests for one element, duplicates, negative values, mixed values and invalid input. Explain how the pointer advances and why every dereference remains within the array.
+
+### 7. Knowledge check
+1. What does `&score` produce?  
+   **Answer:** A pointer to the object `score`.
+2. What does `*pointer` mean when pointer is valid?  
+   **Answer:** The object designated by pointer.
+3. May a one-past pointer be dereferenced?  
+   **Answer:** No. It may be formed for comparison or iteration termination but not dereferenced.
+4. Does a pointer contain the array length?  
+   **Answer:** No. The length must be passed or otherwise known.
+5. Is a dangling pointer safe because it still contains an address?  
+   **Answer:** No. The pointed-to object's lifetime has ended, so using the pointer to access it is undefined behaviour.
+
+### 8. Mastery evidence
+Submit source, warning-clean compile command, tests and a memory diagram showing objects and pointer relationships. Identify every pointer's target and lifetime in your explanation.
+
+### 9. References
+- ISO C draft N1570, §6.5.3.2 (Address and indirection operators) and §6.5.6 (Additive operators): https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf — free committee draft; not the final ISO publication.
+- GNU C manual: https://www.gnu.org/software/c-intro-and-ref/manual/ — free documentation.
+- cppreference, C pointer: https://en.cppreference.com/w/c/language/pointer — free reference.
+- SEI CERT C Coding Standard, pointer and memory rules: https://wiki.sei.cmu.edu/confluence/display/c/ — free secure-coding guidance.
+
+## Day 13: Dynamic memory allocation — malloc, calloc, realloc and free
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** Day 12 pointers, arrays, structs, functions and the distinction between automatic and allocated storage duration.  
+**Tools:** GCC or Clang, AddressSanitizer and Valgrind where available.
+
+### Learning outcomes
+1. Explain why dynamic allocation is used when size or lifetime is not known at compile time.
+2. Use `malloc`, `calloc`, `realloc` and `free` with correct size calculations.
+3. Handle allocation failure without losing the original allocation.
+4. Identify memory leaks, double frees, use-after-free and out-of-bounds access.
+5. Apply a single-owner discipline to allocated memory.
+
+### 1. Dynamic allocation
+The standard library provides allocation functions:
+- `malloc(size)` allocates a block of at least the requested size; its contents are indeterminate.
+- `calloc(count, size)` allocates an array and initializes all bits to zero.
+- `realloc(ptr, new_size)` changes the size of an allocation, possibly moving it.
+- `free(ptr)` releases a previously allocated block; freeing null is a no-op.
+
+Allocation may fail, in which case malloc/calloc return a null pointer. Never assume memory allocation succeeds.
+
+### 2. Worked example: allocate an array
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    size_t count = 5;
+    int *values = malloc(count * sizeof *values);
+    if (values == NULL) {
+        fprintf(stderr, "allocation failed\n");
+        return 1;
+    }
+
+    for (size_t i = 0; i < count; i++) {
+        values[i] = (int)(i * 10);
+    }
+
+    for (size_t i = 0; i < count; i++) {
+        printf("%d\n", values[i]);
+    }
+
+    free(values);
+    values = NULL;
+    return 0;
+}
+```
+
+Using `sizeof *values` ties the allocation size to the pointed-to type. The program checks failure and releases the allocation exactly once. Setting the pointer to null after free is a useful local discipline, but it does not invalidate other aliases that may still point to the freed block.
+
+### 3. Reallocation safely
+Do not overwrite the only pointer to an allocation before checking whether `realloc` succeeded. Use a temporary:
+
+```c
+int *temporary = realloc(values, new_count * sizeof *values);
+if (temporary == NULL) {
+    /* values still owns the original allocation */
+    free(values);
+    return 1;
+}
+values = temporary;
+```
+
+If `realloc` succeeds, the old allocation is no longer usable; use the returned pointer. If it fails for a non-zero requested size, the original allocation remains valid. Handle zero-size requests explicitly because their semantics have portability nuances.
+
+Also check multiplication overflow when calculating `count * sizeof *values` for untrusted or very large counts.
+
+### 4. Common memory defects
+- **Leak:** allocated memory becomes unreachable without being freed.
+- **Double free:** the same allocation is released more than once.
+- **Use after free:** code accesses an object after its allocated lifetime ends.
+- **Out of bounds:** code accesses outside the allocated object.
+- **Uninitialized read:** code reads indeterminate data from malloc storage.
+
+These defects can cause crashes, data corruption and security vulnerabilities. Undefined behaviour means the C standard does not define the program's result; it is not merely a predictable crash.
+
+### 5. Guided lab
+1. Allocate an array of 10 integers, populate it and free it.
+2. Use `calloc` and compare the initial values with malloc storage (do not read uninitialized malloc memory).
+3. Expand the array with `realloc`, preserving the first 10 values.
+4. Add failure handling using a temporary pointer.
+5. Run AddressSanitizer with `-fsanitize=address -fno-omit-frame-pointer -g`.
+6. Introduce a deliberate leak in a separate test program and observe the tool report; remove it before submission.
+
+### 6. Independent practice
+Implement a dynamic integer vector with fields `data`, `length` and `capacity`. Provide init, push, get and destroy functions. Define invariants:
+- length is no greater than capacity;
+- data is null exactly when capacity is zero (if you choose this representation);
+- capacity growth does not lose existing values;
+- destroy releases ownership and resets the structure.
+
+Test empty, one-element, repeated growth, allocation-size overflow handling and destruction. Document who owns the allocation and whether copying the struct would create an unsafe alias.
+
+### 7. Knowledge check
+1. Does malloc initialize the allocated bytes to zero?  
+   **Answer:** No. The contents are indeterminate.
+2. What does calloc do differently?  
+   **Answer:** It allocates an array and initializes the allocated bytes to all-bits-zero.
+3. Why use a temporary for realloc?  
+   **Answer:** If realloc fails, the original pointer remains valid; assigning directly could lose the only pointer.
+4. What is a use-after-free?  
+   **Answer:** Accessing an allocated object after its lifetime has ended.
+5. Can setting one pointer to NULL fix all aliases after free?  
+   **Answer:** No. Other pointers may still dangle.
+
+### 8. Mastery evidence
+Submit the dynamic vector, tests, sanitizer output and ownership diagram. Explain the allocation failure path and show that all allocated memory is released on every successful and error path.
+
+### 9. References
+- ISO C draft N1570, §7.22.3 (Memory management functions): https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf — free committee draft.
+- GNU C Library manual, *Memory Allocation*: https://www.gnu.org/software/libc/manual/html_node/Memory-Allocation.html — free documentation.
+- AddressSanitizer documentation: https://clang.llvm.org/docs/AddressSanitizer.html — free tool documentation.
+- Valgrind Quick Start: https://valgrind.org/docs/manual/quick-start.html — free tool documentation.
+
+## Day 14: C structs, layout, padding and ownership
+
+**Study time:** 100–130 minutes  
+**Prerequisites:** C structs, pointers, arrays, dynamic allocation and integer types.  
+**Tools:** C17 compiler, debugger, `sizeof`, `offsetof` and optional compiler record-layout output.
+
+### Learning outcomes
+1. Define a struct and access its members using dot and arrow operators.
+2. Explain padding and alignment without assuming a universal struct layout.
+3. Use `sizeof` and `offsetof` to inspect the current implementation.
+4. Distinguish a struct value copy from a deep copy of pointed-to data.
+5. Design an explicit ownership and destruction contract for a struct containing allocated memory.
+
+### 1. Structs group related fields
+A struct is an aggregate type whose members are stored as part of one object. It can make related data easier to pass between functions and document. A struct may contain pointers, but copying the struct copies pointer values; it does not automatically copy the objects those pointers designate.
+
+### 2. Worked example: value and pointer access
+```c
+#include <stdio.h>
+
+struct Point {
+    int x;
+    int y;
+};
+
+int main(void) {
+    struct Point origin = { .x = 0, .y = 0 };
+    struct Point *p = &origin;
+
+    origin.x = 3;
+    p->y = 4;
+    printf("(%d, %d)\n", origin.x, origin.y);
+}
+```
+
+The dot operator accesses a member through a struct value. The arrow operator accesses a member through a pointer and is equivalent to `(*p).y`. The output is `(3, 4)`.
+
+### 3. Padding and alignment
+A compiler may insert padding between members or at the end of a struct so that members satisfy alignment requirements. Consequently, `sizeof(struct)` can be larger than the sum of the member sizes. The exact layout depends on implementation and ABI; do not serialize a raw struct byte-for-byte as a portable file or network format.
+
+Inspect the current compiler's layout:
+
+```c
+#include <stddef.h>
+#include <stdio.h>
+
+struct Sample {
+    char flag;
+    int count;
+    short code;
+};
+
+int main(void) {
+    printf("size=%zu\n", sizeof(struct Sample));
+    printf("flag=%zu count=%zu code=%zu\n",
+        offsetof(struct Sample, flag),
+        offsetof(struct Sample, count),
+        offsetof(struct Sample, code));
+}
+```
+
+The output is evidence about this compiler, target and ABI. It is not a universal promise for all machines.
+
+### 4. Shallow copy versus deep copy
+Consider a struct with `char *name`. Assigning one struct to another copies the pointer value, so both structs refer to the same character array. If both objects believe they own the memory, destruction may double-free it. If one frees it, the other becomes dangling.
+
+Choose one ownership model:
+- borrowed pointer with documented lifetime;
+- uniquely owned allocation with a destroy function and explicit move/transfer operation;
+- shared ownership managed by a separate reference-counting design.
+
+C does not automatically enforce these ownership contracts.
+
+### 5. Guided lab
+1. Define a `Student` struct with an ID, fixed-size name array and score.
+2. Inspect its size and member offsets.
+3. Create a second version with a dynamically allocated name pointer.
+4. Copy the struct and draw the pointer graph.
+5. Implement a clone function that allocates a separate name copy and a destroy function that frees only owned data.
+6. Test clone independence by changing one name without changing the other.
+
+### 6. Independent practice
+Design a `Buffer` struct with pointer, length and capacity. Implement init, append, clone and destroy. State whether copying by assignment is allowed. If it is not safe, document that the caller must use clone or transfer ownership. Add tests for empty buffer, growth, clone independence and repeated destroy.
+
+### 7. Knowledge check
+1. What does assignment of a struct containing a pointer copy?  
+   **Answer:** The member values, including the pointer value; it does not deep-copy the pointed-to object.
+2. Why can sizeof(struct) exceed the sum of member sizes?  
+   **Answer:** Padding may be inserted to satisfy alignment.
+3. Is struct layout a portable serialization format?  
+   **Answer:** No. Layout and padding depend on implementation and ABI.
+4. What does the arrow operator do?  
+   **Answer:** It accesses a member through a pointer to a struct.
+5. Why must ownership be documented for pointer members?  
+   **Answer:** To prevent leaks, double frees and use-after-free errors.
+
+### 8. Mastery evidence
+Submit source, layout output from your compiler, ownership diagrams, clone/destroy tests and a short portability note. Explain which properties are guaranteed by the C language and which are implementation observations.
+
+### 9. References
+- ISO C draft N1570, §6.7.2.1 (Structure and union specifiers): https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf — free committee draft.
+- cppreference, C struct: https://en.cppreference.com/w/c/language/struct — free reference.
+- GNU C manual, structures: https://www.gnu.org/software/c-intro-and-ref/manual/ — free documentation.
+- SEI CERT C Coding Standard: https://wiki.sei.cmu.edu/confluence/display/c/ — free secure-coding guidance.
 
 ## Day 15: Valgrind and memory debugging
 
