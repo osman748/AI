@@ -3389,7 +3389,7 @@ Run `python -m pytest -q`. If pytest is not installed, install it in a virtual e
 4. For a NaN failure, remember that NaN does not behave like an ordinary finite number; use `math.isfinite`.
 5. Re-run the full suite after the smallest correction.
 
-### 7. Independent software challenges
+### 7. Independent practice — software challenges
 
 - **Introductory:** add a `median` field. Sort a copy of the score list, not the caller's list. Explain the even- and odd-length cases.
 - **Intermediate:** accept a generator expression as input and show that your function consumes it only once. Explain why an iterable is not necessarily a reusable collection.
