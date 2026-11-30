@@ -14,6 +14,6 @@ test("learner can browse, enrol and find a programme", async ({ page }) => {
 
 test("assessment centre clearly requires an account", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Assessments" }).click();
+  await page.locator(".sidebar nav").getByRole("button", { name: /Assessments/ }).click();
   await expect(page.getByRole("heading", { name: "Sign in required" })).toBeVisible();
 });
