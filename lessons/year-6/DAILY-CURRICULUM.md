@@ -3245,369 +3245,345 @@ Submit control matrix, negative test results, logs, exception register and repro
 
 ---
 
-### Module 13 — Day 1: Security properties and TLS
+### Module 13 — Day 1: Security properties, threat models and TLS
 
-**Learning outcomes**
-- Explain the central ideas in security properties and tls and relate them to cryptography and zero trust.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Networking, HTTP, identity, Linux security and basic modular arithmetic.  
+**Tools:** Local test server/client, OpenSSL, packet capture and test certificates.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Security properties and TLS. Connect the result to the module's wider engineering objective: Distinguish confidentiality, integrity, authenticity and availability; map TLS to the threats it addresses.
+#### Learning outcomes
+- Distinguish confidentiality, integrity, authentication and availability.
+- Explain the role of TLS in protecting data in transit.
+- Identify certificate, hostname and trust-chain validation.
+- Inspect a TLS handshake without attempting to decrypt private traffic.
+- Configure a local test service with a certificate and verify client behaviour.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Security properties
+Confidentiality prevents unauthorized disclosure; integrity detects unauthorized modification; authentication establishes identity; availability concerns timely access. TLS provides a protocol for authenticated key establishment and protected communication when correctly configured. It does not secure data at rest or fix application authorization defects.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. TLS handshake concept
+A TLS 1.3 handshake negotiates cryptographic parameters, authenticates the server using certificates (and optionally the client), establishes shared secrets and derives traffic keys. The certificate binds a public key to an identity under a trust model. Clients must validate the chain, validity and hostname; accepting any certificate defeats authentication.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided lab
+1. Generate a local test CA and server certificate for localhost.
+2. Start a local HTTPS service.
+3. Connect with a client that trusts the test CA.
+4. Repeat with an untrusted CA and a hostname mismatch; observe validation failure.
+5. Capture the handshake and identify visible metadata.
+6. Record TLS version, cipher suite and certificate details.
+7. Delete test private keys after the exercise.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Write a deployment checklist for TLS termination at a reverse proxy. Include certificate issuance, renewal, private-key permissions, protocol versions, logging, hostname validation and failure handling. Explain why disabling certificate verification is not a production workaround.
 
-**Suggested open resources**
-OWASP Cryptographic Storage Cheat Sheet; OpenSSL docs; NIST cryptographic guidance. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What does TLS protect? **Answer:** Communication confidentiality and integrity, with peer authentication depending on configuration.
+2. Does TLS authorize a user to access an API resource? **Answer:** No; application authorization is separate.
+3. Why validate hostname? **Answer:** To confirm the certificate identity matches the intended server.
+4. What is a trust chain? **Answer:** A path from the presented certificate through intermediate certificates to a trusted root.
+5. Is a successful encrypted connection proof that the endpoint is safe? **Answer:** No; it only establishes the negotiated channel properties.
+
+#### 6. Mastery evidence
+Submit local service/client configuration, certificate validation results, handshake capture and key cleanup record.
+
+#### 7. References
+- RFC 8446, TLS 1.3: https://www.rfc-editor.org/rfc/rfc8446 — free standard.
+- OpenSSL documentation: https://docs.openssl.org/ — free tool docs.
+- Mozilla Server Side TLS: https://wiki.mozilla.org/Security/Server_Side_TLS — free configuration guidance.
+- OWASP Transport Layer Protection Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Protection_Cheat_Sheet.html — free guidance.
 
 ---
 
-### Module 13 — Day 2: Public-key roles and certificates
+### Module 13 — Day 2: Public-key roles, certificates and key management
 
-**Learning outcomes**
-- Explain the central ideas in public-key roles and certificates and relate them to cryptography and zero trust.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** TLS concepts, modular arithmetic, hashing and authentication.  
+**Tools:** OpenSSL, test keys and local files.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Public-key roles and certificates. Connect the result to the module's wider engineering objective: Explain public/private key roles, certificate chains, signatures and certificate validation.
+#### Learning outcomes
+- Distinguish public/private keys, symmetric keys, hashes and digital signatures.
+- Explain key pairs and certificate roles.
+- Generate and verify signatures using test keys.
+- Apply basic key lifecycle controls: generation, storage, rotation and revocation.
+- Identify unsafe key-handling practices.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Cryptographic roles
+Symmetric encryption uses a shared secret key. Public-key cryptography uses a key pair for operations such as key establishment or signatures. A cryptographic hash maps input to a fixed-size digest; it is not encryption. A digital signature allows verification that a message was signed by the holder of a corresponding private key and was not modified, assuming sound algorithms and key trust.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked example
+A release pipeline hashes an artifact, signs the digest with a private signing key and publishes the signature plus certificate. A verifier checks the certificate trust, signature and artifact digest. If the artifact changes by one byte, verification should fail. This does not prove the artifact is bug-free.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided lab
+1. Generate a disposable Ed25519 key pair.
+2. Sign a text file.
+3. Verify the signature using the public key.
+4. Modify one byte and verify failure.
+5. Record key fingerprint and algorithm.
+6. Delete the private test key and verify that public verification material remains.
+7. Explain why production signing keys need stronger storage and access controls.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Design a key-management lifecycle for a service with TLS certificates and artifact signing. Include key generation, ownership, access, backup, rotation, compromise response and retirement. Avoid storing private keys in source control or container images.
 
-**Suggested open resources**
-OWASP Cryptographic Storage Cheat Sheet; OpenSSL docs; NIST cryptographic guidance. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. Is a hash a form of encryption? **Answer:** No; it is a one-way digest function.
+2. What does a digital signature verify? **Answer:** Integrity and signing-key possession relative to a trusted public key.
+3. Should a private key be shared with clients? **Answer:** No; clients receive public verification material.
+4. Why rotate keys? **Answer:** To limit exposure duration and respond to lifecycle or compromise events.
+5. Does signature verification prove the source code is safe? **Answer:** No; it proves a signature matches a key and artifact.
+
+#### 6. Mastery evidence
+Submit signature commands, verification transcript, tamper test and key lifecycle plan.
+
+#### 7. References
+- NIST SP 800-57, Key Management: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final — free guidance.
+- RFC 8032, EdDSA: https://www.rfc-editor.org/rfc/rfc8032 — free standard.
+- OpenSSL documentation: https://docs.openssl.org/ — free docs.
+- OWASP Cryptographic Storage Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html — free guidance.
 
 ---
 
 ### Module 13 — Day 3: AES-GCM and authenticated encryption
 
-**Learning outcomes**
-- Explain the central ideas in aes-gcm and authenticated encryption and relate them to cryptography and zero trust.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Symmetric cryptography, keys, nonces, authentication tags and TLS basics.  
+**Tools:** Python cryptography library or OpenSSL, test-only keys and synthetic plaintext.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: AES-GCM and authenticated encryption. Connect the result to the module's wider engineering objective: Use a maintained library for AES-GCM; understand nonce uniqueness, authentication tags and key handling.
+#### Learning outcomes
+- Explain authenticated encryption with associated data (AEAD).
+- Distinguish encryption confidentiality from integrity/authentication.
+- Use AES-GCM through a vetted library.
+- Explain nonce uniqueness requirements.
+- Test that tampering or incorrect associated data causes decryption failure.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. AEAD
+Authenticated encryption with associated data encrypts plaintext and authenticates both ciphertext and optional associated data. AES-GCM is an AEAD mode. The nonce/IV must be unique for a given key according to the algorithm's requirements. Reusing a nonce with the same key can catastrophically compromise security.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Do not design a custom cryptographic protocol or manually implement AES-GCM.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 2. Worked example
+Encrypt a synthetic record with a fresh nonce and associated data containing the record version. Store nonce, ciphertext and authentication tag together. During decryption, supply the same associated data. If one ciphertext byte or associated-data value changes, authentication should fail rather than returning unauthenticated plaintext.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 3. Guided lab
+1. Generate a random test key using a cryptographic library.
+2. Encrypt a synthetic message with a fresh nonce.
+3. Decrypt and compare the original plaintext.
+4. Modify ciphertext and verify decryption fails.
+5. Change associated data and verify failure.
+6. Record key/nonce handling and ensure the key is not committed.
+7. Explain how nonce uniqueness would be guaranteed at scale.
 
-**Suggested open resources**
-OWASP Cryptographic Storage Cheat Sheet; OpenSSL docs; NIST cryptographic guidance. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 4. Independent practice
+Implement a small file-encryption wrapper using a vetted AEAD library. Define a versioned file format with algorithm identifier, nonce, ciphertext and authentication tag. Handle wrong key, truncated file and tampering. Include a clear key-management design; do not invent a home-grown key derivation function.
 
----
+#### 5. Knowledge check
+1. What does AEAD provide? **Answer:** Confidentiality and authentication/integrity for ciphertext and associated data.
+2. What is associated data? **Answer:** Data authenticated but not encrypted.
+3. Why must a GCM nonce not be reused with the same key? **Answer:** Reuse can break security guarantees and reveal relationships between plaintexts.
+4. Should you implement AES manually? **Answer:** No; use a vetted cryptographic library.
+5. What happens when the authentication tag fails? **Answer:** Decryption must fail and unauthenticated plaintext must not be used.
 
-### Module 13 — Day 4: mTLS identity and rotation
+#### 6. Mastery evidence
+Submit source, round-trip test, tamper tests, format description and nonce/key lifecycle note. Use synthetic data only.
 
-**Learning outcomes**
-- Explain the central ideas in mtls identity and rotation and relate them to cryptography and zero trust.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: mTLS identity and rotation. Connect the result to the module's wider engineering objective: Configure mutual TLS in an isolated lab; rotate certificates and test expiry and trust failures.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-OWASP Cryptographic Storage Cheat Sheet; OpenSSL docs; NIST cryptographic guidance. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- NIST SP 800-38D, GCM: https://csrc.nist.gov/pubs/sp/800/38/d/final — free standard.
+- Python cryptography AEAD docs: https://cryptography.io/en/latest/hazmat/primitives/aead/ — free documentation.
+- RFC 5116, AEAD interface: https://www.rfc-editor.org/rfc/rfc5116 — free standard.
+- OWASP Cryptographic Storage Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html — free guidance.
 
 ---
 
-### Module 13 — Day 5: Zero-trust service design
+### Module 13 — Day 4: Mutual TLS identity and certificate rotation
 
-**Learning outcomes**
-- Explain the central ideas in zero-trust service design and relate them to cryptography and zero trust.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** TLS, certificates, public-key cryptography and service identity.  
+**Tools:** Local test CA, two local services, OpenSSL and a test client/server.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Zero-trust service design. Connect the result to the module's wider engineering objective: Design identity-aware service access and document trust assumptions, lifecycle and security tests.
+#### Learning outcomes
+- Explain mutual TLS (mTLS) and the difference between server-only and mutual authentication.
+- Configure a local client and server certificate chain.
+- Verify certificate identity and authorization mapping.
+- Rotate a certificate without exposing private keys.
+- Plan for expiry, revocation and trust-store updates.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Mutual authentication
+In ordinary HTTPS, the client commonly validates the server certificate. In mTLS, the server also requests and validates a client certificate. This can authenticate a service or workload, but authorization still needs to map certificate identity to permitted actions.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Guided lab
+1. Create a disposable local CA.
+2. Issue distinct server and client certificates.
+3. Configure a local server to require client certificates.
+4. Connect with a valid client certificate.
+5. Connect without a certificate and with an untrusted certificate; verify rejection.
+6. Rotate the client certificate and update trust material.
+7. Record how the old certificate is retired.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Independent practice
+Design certificate rotation for 100 service instances. Include automated issuance, secure private-key storage, overlap period, expiry monitoring, revocation/compromise handling and rollback. Explain how service identity is mapped to authorization policy.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Knowledge check
+1. What does mTLS add? **Answer:** Client-side certificate authentication in addition to server authentication.
+2. Does a valid client certificate automatically authorize every API operation? **Answer:** No; application authorization remains separate.
+3. Why use an overlap period during rotation? **Answer:** It allows clients and services to update trust without an avoidable outage.
+4. What should happen after private-key compromise? **Answer:** Revoke/replace credentials, investigate use and update dependent trust.
+5. Why monitor certificate expiry? **Answer:** Expired certificates can cause service outages and failed authentication.
 
-**Suggested open resources**
-OWASP Cryptographic Storage Cheat Sheet; OpenSSL docs; NIST cryptographic guidance. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Mastery evidence
+Submit local mTLS configuration, valid/invalid connection transcripts and a rotation plan.
 
----
-
-## Module 14: SLI, SLO and observability
-
-### Module 14 — Day 1: Service indicators and objectives
-
-**Learning outcomes**
-- Explain the central ideas in service indicators and objectives and relate them to sli, slo and observability.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Service indicators and objectives. Connect the result to the module's wider engineering objective: Define user-centred SLIs for availability and latency; specify numerator, denominator and measurement window.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-Google SRE Workbook; Prometheus documentation; OpenTelemetry docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 6. References
+- RFC 8446, TLS 1.3: https://www.rfc-editor.org/rfc/rfc8446 — free standard.
+- SPIFFE/SPIRE documentation: https://spiffe.io/docs/latest/ — free workload identity docs.
+- cert-manager documentation: https://cert-manager.io/docs/ — free certificate automation docs.
+- NIST SP 800-57: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final — free key-management guidance.
 
 ---
 
-### Module 14 — Day 2: Error budgets and alert design
+### Module 13 — Day 5: Zero-trust service design and authorization boundaries
 
-**Learning outcomes**
-- Explain the central ideas in error budgets and alert design and relate them to sli, slo and observability.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** mTLS, RBAC, API security, service identities and threat modelling.  
+**Tools:** Local microservices, test certificates, policy engine or simple authorization middleware.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Error budgets and alert design. Connect the result to the module's wider engineering objective: Calculate an error budget and design alerts that signal actionable user impact rather than noise.
+#### Learning outcomes
+- Explain zero-trust principles without reducing them to a product label.
+- Design explicit service identity and per-request authorization.
+- Separate network location from trust.
+- Apply least privilege and short-lived credentials.
+- Test authorization boundaries and audit access decisions.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Zero trust
+Zero trust assumes network location alone does not establish trust. Requests should be authenticated and authorized based on identity, context and policy. Services should have narrowly scoped identities, access should be limited and continuously evaluated, and logs should support investigation.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked architecture
+A frontend calls an API gateway, which calls a course service and a file service. Each workload has its own identity. The file service checks both service identity and user ownership before returning an object. A trusted internal network does not bypass object-level authorization.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided lab
+1. Create two local services with distinct identities.
+2. Require mTLS between them.
+3. Add an authorization rule for one specific operation.
+4. Test allowed service/user combinations.
+5. Test a valid identity with insufficient permissions.
+6. Record decision logs without exposing secrets.
+7. Rotate one identity and verify that old credentials stop working.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Produce a zero-trust architecture note for a learning platform. Include user authentication, service identity, object-level authorization, secret management, policy enforcement, audit logging and incident response. Identify one control that is not implemented in the lab.
 
-**Suggested open resources**
-Google SRE Workbook; Prometheus documentation; OpenTelemetry docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. Does an internal IP address establish trust? **Answer:** No.
+2. What is least privilege? **Answer:** Granting only the permissions required for a specific task.
+3. Why separate service identity from user identity? **Answer:** It enables authorization to reason about both the calling workload and the end user.
+4. Does mTLS replace object-level authorization? **Answer:** No.
+5. What is continuous verification? **Answer:** Reassessing identity and policy for requests rather than trusting a one-time network location.
 
----
+#### 6. Mastery evidence
+Submit architecture diagram, identity policy, allowed/denied test results and audit examples.
 
-### Module 14 — Day 3: Metrics and Prometheus
-
-**Learning outcomes**
-- Explain the central ideas in metrics and prometheus and relate them to sli, slo and observability.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Metrics and Prometheus. Connect the result to the module's wider engineering objective: Instrument a demo service with counters, gauges and histograms; query metrics in Prometheus.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-Google SRE Workbook; Prometheus documentation; OpenTelemetry docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- NIST SP 800-207, Zero Trust Architecture: https://csrc.nist.gov/pubs/sp/800/207/final — free publication.
+- CISA Zero Trust Maturity Model: https://www.cisa.gov/zero-trust-maturity-model — free guidance.
+- SPIFFE/SPIRE: https://spiffe.io/ — free workload identity resources.
+- OWASP Authorization Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html — free guidance.
 
 ---
 
-### Module 14 — Day 4: Tracing and OpenTelemetry
+### Module 14 — Day 1: Service indicators, objectives and error budgets
 
-**Learning outcomes**
-- Explain the central ideas in tracing and opentelemetry and relate them to sli, slo and observability.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Distributed systems, latency percentiles, monitoring and production service architecture.  
+**Tools:** A local service, load generator, Prometheus or simple metrics exporter and spreadsheet.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Tracing and OpenTelemetry. Connect the result to the module's wider engineering objective: Trace a request across services with OpenTelemetry; connect traces, logs and metrics using correlation context.
+#### Learning outcomes
+- Distinguish an SLI, SLO and SLA.
+- Define availability, latency and correctness indicators.
+- Calculate an error budget from an SLO.
+- Choose user-centred indicators rather than infrastructure metrics alone.
+- Explain how SLOs guide engineering trade-offs.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. SLI/SLO/SLA
+An SLI is a quantitative measure of service behaviour, such as successful requests divided by valid requests. An SLO is a target for that indicator over a window. An SLA is an external commitment with consequences or remedies. A service can have internal SLOs stricter than its public SLA.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked calculation
+For a 99.9% monthly availability SLO, the error budget is 0.1% of the eligible time or requests under the defined measurement method. In a 30-day month, 0.1% of 43,200 minutes is 43.2 minutes. This is an illustrative time-based calculation; request-based SLOs use request counts instead.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Define an SLI for successful API responses.
+2. Specify eligible requests and exclusions.
+3. Set an SLO and window.
+4. Calculate the error budget.
+5. Simulate success/error counts and calculate compliance.
+6. Explain why a health endpoint returning 200 may not prove the user journey works.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Define three SLIs for a learning platform: availability, lesson-content correctness and assessment submission success. Set SLOs and error budgets with explicit measurement windows and exclusions. Explain trade-offs.
 
-**Suggested open resources**
-Google SRE Workbook; Prometheus documentation; OpenTelemetry docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What is an SLI? **Answer:** A measured indicator of service behaviour.
+2. What is an SLO? **Answer:** A target for an SLI over a specified window.
+3. What is an SLA? **Answer:** A formal service commitment, often with contractual consequences.
+4. What is an error budget? **Answer:** The allowed unreliability implied by the SLO.
+5. Why define eligible requests? **Answer:** To make the measurement reproducible and avoid ambiguous denominators.
 
----
+#### 6. Mastery evidence
+Submit SLI definitions, SLO table, error-budget calculation and a short user-journey measurement plan.
 
-### Module 14 — Day 5: Dashboard and SLO review
-
-**Learning outcomes**
-- Explain the central ideas in dashboard and slo review and relate them to sli, slo and observability.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Dashboard and SLO review. Connect the result to the module's wider engineering objective: Build a dashboard, set an SLO and explain alert thresholds, data gaps and operational ownership.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-Google SRE Workbook; Prometheus documentation; OpenTelemetry docs. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- Google SRE Book, Service Level Objectives: https://sre.google/sre-book/service-level-objectives/ — free online book.
+- Google SRE Workbook: https://sre.google/workbook/ — free online book.
+- Prometheus documentation: https://prometheus.io/docs/introduction/overview/ — free docs.
+- OpenSLO specification: https://openslo.com/ — open specification.
 
 ---
 
-## Module 15: Resilience and incident response
+### Module 14 — Day 2: Error budgets, alert design and incident thresholds
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** SLI/SLO definitions, time windows, latency percentiles and operational monitoring.  
+**Tools:** Prometheus, Alertmanager or a spreadsheet-based simulation.
+
+#### Learning outcomes
+- Calculate error-budget burn rate.
+- Design alerts around user impact and actionable symptoms.
+- Distinguish symptom alerts from cause alerts.
+- Avoid noisy thresholds and alert fatigue.
+- Define escalation and incident response expectations.
+
+#### 1. Burn rate
+Burn rate is the rate at which a service consumes its error budget relative to the allowed rate. A sudden high burn can justify an urgent alert even when a monthly SLO still appears compliant. Multi-window alerting balances fast detection with noise reduction.
+
+#### 2. Worked example
+If a service has a 99.9% SLO, its allowed error fraction is 0.001. If the observed error fraction over a short window is 0.01, burn rate is 10× the allowed rate. The alert should consider sample volume and duration; a single failed request may not justify paging.
+
+#### 3. Guided studio
+1. Simulate request success/failure time series.
+2. Calculate rolling error ratio and burn rate.
+3. Create a fast-burn and slow-burn alert condition.
+4. Add a minimum request-volume condition.
+5. Write an alert message with user impact, dashboard and runbook link.
+6. Test that recovery clears the alert.
+
+#### 4. Independent practice
+Design alert rules for a service with availability and latency SLOs. Include severity, owner, escalation, false-positive risk and a runbook. Avoid paging on CPU utilization alone unless it is linked to user impact or imminent risk.
+
+#### 5. Knowledge check
+1. What is burn rate? **Answer:** How quickly the service consumes its error budget relative to the allowed rate.
+2. Why use multiple windows? **Answer:** To detect fast incidents while reducing noise from brief spikes.
+3. Why require minimum traffic? **Answer:** Ratios from tiny samples can be misleading.
+4. What makes an alert actionable? **Answer:** It identifies user impact and provides a clear next action.
+5. Is high CPU always a page-worthy incident? **Answer:** No; it matters when it threatens service objectives or indicates a concrete failure.
+
+#### 6. Mastery evidence
+Submit alert rules or calculations, test time series, alert messages and runbooks.
+
+#### 7. References
+- Google SRE Workbook, Alerting on SLOs: https://sre.google/workbook/alerting-on-slos/ — free book.
+- Prometheus alerting: https://prometheus.io/docs/alerting/latest/overview/ — free docs.
+- Alertmanager: https://prometheus.io/docs/alerting/latest/alertmanager/ — free docs.
+- OpenSLO: https://openslo.com/ — open specification.
+
+---
 
 ### Module 15 — Day 1: Failure modes and dependency mapping
 
