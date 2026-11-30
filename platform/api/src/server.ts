@@ -607,6 +607,60 @@ app.get("/api/files/:fileId", authenticate, asyncRoute(async (req, res) => {
   return res.json({ asset: { id: asset.id, objectKey: asset.objectKey, fileName: asset.fileName, contentType: asset.contentType, sizeBytes: asset.sizeBytes } });
 }));
 
+app.post("/api/files/:fileId/upload-url", authenticate, asyncRoute(async (req, res) => {
+  const asset = await prisma.fileAsset.findUnique({ where: { id: req.params.fileId } });
+  if (!asset) return res.status(404).json({ error: "File not found." });
+  if (asset.ownerId !== req.user!.id && req.user!.role !== "ADMIN") return res.status(403).json({ error: "You cannot upload to this file." });
+  try {
+    const uploadUrl = presignStorageObject("PUT", asset.objectKey, 900);
+    return res.json({ uploadUrl, method: "PUT", headers: { "Content-Type": asset.contentType }, expiresInSeconds: 900 });
+  } catch (error) {
+    return res.status(503).json({ error: error instanceof Error ? error.message : "Private file storage is unavailable." });
+  }
+}));
+
+app.post("/api/files/:fileId/confirm", authenticate, asyncRoute(async (req, res) => {
+  const asset = await prisma.fileAsset.findUnique({ where: { id: req.params.fileId } });
+  if (!asset) return res.status(404).json({ error: "File not found." });
+  if (asset.ownerId !== req.user!.id && req.user!.role !== "ADMIN") return res.status(403).json({ error: "You cannot confirm this file." });
+  try {
+    const check = await fetch(presignStorageObject("HEAD", asset.objectKey, 60), { method: "HEAD" });
+    if (!check.ok) return res.status(409).json({ error: "The uploaded object is not present in private storage yet." });
+    const actualSize = Number(check.headers.get("content-length") || 0);
+    if (actualSize !== asset.sizeBytes) return res.status(409).json({ error: "Uploaded file size does not match the registered file size.", expectedBytes: asset.sizeBytes, actualBytes: actualSize });
+    await audit(req, "FILE_ASSET_UPLOADED", "FileAsset", asset.id, { sizeBytes: actualSize });
+    return res.json({ confirmed: true, asset: { id: asset.id, fileName: asset.fileName, contentType: asset.contentType, sizeBytes: asset.sizeBytes } });
+  } catch (error) {
+    return res.status(503).json({ error: error instanceof Error ? error.message : "Could not verify the private upload." });
+  }
+}));
+
+app.get("/api/files/:fileId/download-url", authenticate, asyncRoute(async (req, res) => {
+  const asset = await prisma.fileAsset.findUnique({ where: { id: req.params.fileId } });
+  if (!asset) return res.status(404).json({ error: "File not found." });
+  if (asset.ownerId !== req.user!.id && req.user!.role !== "ADMIN") return res.status(403).json({ error: "You cannot download this file." });
+  try {
+    return res.json({ downloadUrl: presignStorageObject("GET", asset.objectKey, 900), expiresInSeconds: 900 });
+  } catch (error) {
+    return res.status(503).json({ error: error instanceof Error ? error.message : "Private file storage is unavailable." });
+  }
+}));
+
+app.delete("/api/files/:fileId", authenticate, asyncRoute(async (req, res) => {
+  const asset = await prisma.fileAsset.findUnique({ where: { id: req.params.fileId } });
+  if (!asset) return res.status(404).json({ error: "File not found." });
+  if (asset.ownerId !== req.user!.id && req.user!.role !== "ADMIN") return res.status(403).json({ error: "You cannot delete this file." });
+  try {
+    const removed = await fetch(presignStorageObject("DELETE", asset.objectKey, 60), { method: "DELETE" });
+    if (!removed.ok) return res.status(502).json({ error: "Private storage rejected the file deletion." });
+    await prisma.fileAsset.delete({ where: { id: asset.id } });
+    await audit(req, "FILE_ASSET_DELETED", "FileAsset", asset.id);
+    return res.status(204).send();
+  } catch (error) {
+    return res.status(503).json({ error: error instanceof Error ? error.message : "Private file storage is unavailable." });
+  }
+}));
+
 app.get("/api/research-notes", authenticate, asyncRoute(async (req, res) => {
   const notes = await prisma.researchNote.findMany({ where: { userId: req.user!.id }, orderBy: { updatedAt: "desc" } });
   return res.json({ notes });
