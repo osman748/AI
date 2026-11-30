@@ -71,7 +71,30 @@ After granting a trusted test account the instructor role through the documented
 4. As an instructor, inspect `GET /api/instructor/evidence`, then review an item using `PATCH /api/instructor/evidence/:evidenceId/review` with `ACCEPTED`, `RETURNED` or `REVIEWED`, feedback and optional score.
 5. Confirm the learner sees the review status, feedback and score in the classroom. An accepted artifact is instructor-accepted evidence, not an automatic course-level mastery or degree award.
 
-## 7. Research
+## 7. Private object-storage upload and download
+
+With a disposable PDF named `sample.pdf`, test the full signed-upload lifecycle. The API signs short-lived S3-compatible URLs; browser clients never receive the storage credential.
+
+```sh
+SIZE=$(wc -c < sample.pdf | tr -d ' ')
+ASSET=$(curl -fsS -X POST "$API/api/files" -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{"fileName":"sample.pdf","contentType":"application/pdf","sizeBytes":'"$SIZE"'}')
+FILE_ID=$(printf '%s' "$ASSET" | jq -r '.asset.id')
+UPLOAD=$(curl -fsS -X POST "$API/api/files/$FILE_ID/upload-url" -H "Authorization: Bearer $TOKEN")
+UPLOAD_URL=$(printf '%s' "$UPLOAD" | jq -r '.uploadUrl')
+curl -fsS -X PUT "$UPLOAD_URL" -H 'Content-Type: application/pdf' --data-binary @sample.pdf
+curl -fsS -X POST "$API/api/files/$FILE_ID/confirm" -H "Authorization: Bearer $TOKEN"
+DOWNLOAD=$(curl -fsS "$API/api/files/$FILE_ID/download-url" -H "Authorization: Bearer $TOKEN")
+DOWNLOAD_URL=$(printf '%s' "$DOWNLOAD" | jq -r '.downloadUrl')
+curl -fsS "$DOWNLOAD_URL" -o downloaded.pdf
+cmp sample.pdf downloaded.pdf
+curl -fsS -X DELETE "$API/api/files/$FILE_ID" -H "Authorization: Bearer $TOKEN"
+```
+
+- Confirm an unexpired signed URL works only for its intended method/object and expires after 15 minutes.
+- Confirm another learner receives HTTP 403 for upload-url, confirm, download-url and delete operations.
+- Confirm the bucket remains private and no S3 credentials appear in API responses, browser bundles or logs.
+
+## 8. Research
 
 - Search Crossref only, Semantic Scholar only, then both.
 - Confirm a Semantic Scholar failure does not suppress successful Crossref results.
