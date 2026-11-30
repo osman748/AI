@@ -2,87 +2,90 @@
 
 **Specialist studio option.** Choose one track, not all. Labs are educational and require permitted software/hardware; graphics and cloud workloads depend on device capabilities.
 
-## Day 1: Sequence alignment mathematics — edit distance, scoring and dynamic programming
+## Day 1: Sequence alignment mathematics — global and local alignment
 
 **Study time:** 120–150 minutes  
-**Prerequisites:** Python, strings, arrays, probability basics, logarithms and algorithmic complexity.  
-**Tools:** Python 3.11+, Biopython (optional), a spreadsheet or notebook, and small synthetic sequences. Do not interpret classroom examples as clinical evidence.
+**Prerequisites:** Discrete mathematics, dynamic programming, strings, probability basics and Python programming.  
+**Tools:** Python 3.11+, Biopython (optional), notebook/editor and a small synthetic sequence set.
 
 ### Learning outcomes
-1. Explain why biological sequences are aligned and distinguish global from local alignment.
-2. Calculate edit distance with a dynamic-programming table.
-3. Explain match, mismatch and gap scores in a substitution model.
-4. Trace the recurrence for Needleman–Wunsch global alignment and Smith–Waterman local alignment.
-5. Evaluate how scoring parameters affect alignment and state the limits of an alignment score.
+1. Explain biological sequence alignment and the difference between global and local alignment.
+2. Derive the Needleman–Wunsch recurrence for global alignment.
+3. Derive the Smith–Waterman recurrence for local alignment.
+4. Implement dynamic-programming score matrices and traceback.
+5. Explain how scoring matrices and gap penalties affect biological interpretation.
 
-### 1. The biological question
-DNA, RNA and protein sequences can be compared to identify similarity, possible homology, conserved regions or candidate variants. An alignment places symbols in columns, inserting gaps where necessary, so that related positions can be compared. Alignment is a computational hypothesis, not proof of common ancestry, function or pathogenicity.
+### 1. Why align sequences?
+DNA, RNA and protein sequences are strings over different alphabets. Alignment places symbols into columns, sometimes introducing gaps, to identify regions of similarity that may reflect shared ancestry or functional/structural constraints. Similarity is evidence, not proof of biological function or clinical significance.
 
-**Global alignment** attempts to align the sequences end-to-end and is useful when sequences are expected to be similar across their full lengths. **Local alignment** identifies high-scoring matching regions and is useful when sequences share only a conserved region or have different lengths.
+A global alignment attempts to align sequences across their full lengths. A local alignment identifies the highest-scoring matching regions. Choose the model based on the biological question; using the wrong alignment mode can produce a misleading result.
 
-### 2. Edit distance as a simple model
-For strings A and B, Levenshtein edit distance counts the minimum number of insertions, deletions and substitutions required to transform one string into the other. Let D(i,j) be the distance between the first i characters of A and first j characters of B.
-
-Base cases:
-- D(i,0)=i;
-- D(0,j)=j.
-
-Recurrence:
-`D(i,j)=min(D(i−1,j)+1, D(i,j−1)+1, D(i−1,j−1)+cost)`,
-where cost is 0 when the characters match and 1 otherwise.
-
-### 3. Worked example
-Align A=`CAT` and B=`CUT`. The dynamic-programming table has rows for prefixes of CAT and columns for prefixes of CUT. The diagonal transition for C/C has cost 0; the A/U substitution has cost 1; the T/T match has cost 0. The final edit distance is 1.
-
-Traceback from the bottom-right cell reconstructs one minimum-cost sequence of operations. Several optimal alignments may exist when scores tie; document the tie-breaking rule used by your implementation.
-
-### 4. From edit distance to biological alignment
-A biological alignment uses a scoring scheme rather than treating every substitution equally. A simple score may assign:
+### 2. Scoring model
+A simple teaching score may assign:
 - match: +2;
 - mismatch: −1;
-- gap opening: −3;
-- gap extension: −1.
+- gap: −2 per gap symbol.
 
-A gap-open penalty discourages introducing many separate gaps; a gap-extension penalty controls the cost of lengthening an existing gap. Protein alignments often use substitution matrices such as BLOSUM because amino-acid substitutions have different evolutionary plausibilities. DNA scoring may also distinguish transitions and transversions depending on the task.
+Real applications use substitution matrices such as PAM or BLOSUM for proteins and more nuanced gap models. A linear gap penalty charges the same amount for every gap symbol. An affine gap penalty distinguishes opening a gap from extending it, often modelling biological indels more realistically.
 
-### 5. Guided lab
-1. Implement edit distance with a two-dimensional table.
-2. Test identical strings, one substitution, one insertion, one deletion and empty strings.
-3. Print the table for CAT versus CUT.
-4. Add traceback to show the edit operations.
-5. Change the mismatch and gap costs and compare the selected alignment.
-6. If using Biopython, reproduce one small example with PairwiseAligner and record the exact scoring parameters and package version.
+Do not interpret a score as a probability. It is an optimisation value under a chosen scoring model.
 
-### 6. Independent practice
-Compare two short synthetic sequences under global and local alignment. Create a report with:
-- the sequences and their provenance (synthetic);
-- scoring matrix or match/mismatch/gap parameters;
-- alignment output;
-- score and traceback;
-- an explanation of why a different parameter set may produce a different alignment.
+### 3. Needleman–Wunsch recurrence
+For sequences x and y, define a matrix F with rows/columns for prefixes. Initialise the first row/column with cumulative gap penalties. For each cell:
+F(i,j) = max(
+  F(i−1,j−1) + score(x_i,y_j),
+  F(i−1,j) + gap,
+  F(i,j−1) + gap
+).
+The bottom-right cell contains the optimal global alignment score. Traceback follows the predecessor choice that produced each cell's maximum until the first cell.
 
-Discuss why a high score is not automatically a statistically significant or biologically meaningful result.
+### 4. Smith–Waterman recurrence
+Local alignment allows a path to restart at zero:
+F(i,j) = max(
+  0,
+  F(i−1,j−1) + score(x_i,y_j),
+  F(i−1,j) + gap,
+  F(i,j−1) + gap
+).
+Traceback starts at the highest-scoring cell and stops when it reaches zero. This returns the highest-scoring local region under the selected scoring scheme.
 
-### 7. Knowledge check
-1. What does global alignment attempt to do?  
-   **Answer:** Align the full lengths of both sequences.
-2. What does local alignment identify?  
-   **Answer:** High-scoring matching regions within the sequences.
-3. Why does edit distance use a dynamic-programming table?  
-   **Answer:** It reuses optimal prefix-subproblem results instead of recomputing them.
-4. What is the role of a gap-open penalty?  
-   **Answer:** It penalizes introducing a new gap and can favour one longer gap over many short gaps.
-5. Does an alignment prove that two genes have the same function?  
-   **Answer:** No. It is evidence of sequence similarity; function requires additional biological evidence.
+### 5. Worked small example
+Align x = GATT and y = GCT using match +2, mismatch −1 and gap −2. Initialise the global matrix boundaries with cumulative −2 penalties. Fill each cell using the three candidate transitions. At the end, trace back from the bottom-right cell and write the aligned sequences with explicit gap characters. Repeat with local alignment and identify the highest-scoring subregion.
 
-### 8. Mastery evidence
-Submit the recurrence, filled dynamic-programming table, implementation, traceback, unit tests and a comparison of global/local alignments. State the scoring scheme and limitations. Use only synthetic sequences for this first exercise.
+Your submission must show the matrix values and traceback arrows; reporting only the final alignment does not demonstrate the recurrence.
 
-### 9. References
-- Biopython Tutorial and Cookbook, Pairwise sequence alignment: https://biopython.org/DIST/docs/tutorial/Tutorial.html — free documentation; check Biopython's licence before redistributing code.
-- EMBOSS Needle documentation: https://emboss.sourceforge.net/apps/release/6.6/emboss/apps/needle.html — free tool documentation.
-- EMBOSS Water documentation: https://emboss.sourceforge.net/apps/release/6.6/emboss/apps/water.html — free tool documentation.
-- NCBI Bookshelf, *Bioinformatics*: https://www.ncbi.nlm.nih.gov/books/ — free educational books; access and reuse terms vary by title.
+### 6. Guided lab
+1. Implement a scoring function for match/mismatch.
+2. Implement global alignment matrix initialisation and fill.
+3. Implement deterministic traceback with a documented tie-breaking rule.
+4. Implement local alignment using zero reset and maximum-cell traceback.
+5. Test identical, unrelated, empty and unequal-length sequences.
+6. Compare your scores with a trusted library implementation using the same scoring parameters.
+7. Change the gap penalty and explain how the alignment changes.
+
+### 7. Independent practice
+Extend the implementation to affine gap penalties using separate match, insertion and deletion states. Compare a linear-gap and affine-gap result on a sequence pair with one long insertion. Explain why the score changes and what biological assumptions are represented. Include complexity analysis: the basic dynamic program uses O(mn) time and O(mn) memory when the full matrix is stored.
+
+### 8. Knowledge check
+1. What is the main difference between global and local alignment?  
+   **Answer:** Global aligns full sequences; local finds the highest-scoring matching subsequences.
+2. Why does Smith–Waterman include zero in its recurrence?  
+   **Answer:** It allows an alignment to restart and excludes negative-scoring prefixes from the local optimum.
+3. What does traceback recover?  
+   **Answer:** The sequence of alignment decisions that produced the optimal score.
+4. Is an alignment score a probability?  
+   **Answer:** No. It is an optimisation score under a specified substitution/gap model.
+5. Why use affine gap penalties?  
+   **Answer:** They distinguish opening a gap from extending it and can better model long insertion/deletion events.
+
+### 9. Mastery evidence
+Submit both algorithms, scoring assumptions, complete matrix and traceback for a small example, test suite, library cross-check and a comparison of linear versus affine gap penalties.
+
+### 10. References
+- Biopython PairwiseAligner documentation: https://biopython.org/docs/latest/Tutorial/chapter_pairwise.html — free official documentation.
+- Needleman and Wunsch (1970), A general method applicable to the search for similarities in the amino acid sequence of two proteins — original paper; access model depends on publisher/library.
+- Smith and Waterman (1981), Identification of common molecular subsequences — original paper; access model depends on publisher/library.
+- EMBL-EBI training, sequence alignment: https://www.ebi.ac.uk/training/ — free educational material.
 
 ## Day 2: FASTQ quality, BWA mapping and variant-calling concepts
 
@@ -684,75 +687,82 @@ Submit code, schema, synthetic dataset, CSV/Parquet comparison, validation tests
 
 ## Day 10: Secure computational biology capstone and defense
 
-**Study time:** 2–3 project days plus a 20–30 minute defense  
-**Prerequisites:** Days 1–9 of this track.  
-**Tools:** Python, R or workflow tools used in the project, Git, local compute and a presentation tool.
-
-### Capstone brief
-Build a reproducible computational-biology workflow using synthetic or appropriately authorized public data. The project must answer a narrowly defined research question and document provenance, methods, quality control, evaluation and limitations. It must not make a clinical diagnosis or recommend patient treatment.
+**Study time:** 2–4 study sessions plus a 15–20 minute technical defense  
+**Prerequisites:** Track B Days 1–9 or an approved equivalent portfolio.  
+**Tools:** Version-controlled workflow, public teaching dataset, environment lock file/container, test framework and report editor. Do not use identifiable clinical data without formal authorisation and governance.
 
 ### Learning outcomes
-You will demonstrate that you can:
-1. define a biological question and a computationally testable objective;
-2. select suitable data and verify its provenance and licence;
-3. build a reproducible workflow with versioned inputs and software;
-4. apply suitable sequence, expression, structure or ML analysis;
-5. evaluate results with an appropriate statistical and biological interpretation;
-6. address privacy, data integrity and research governance;
-7. defend limitations and reproducibility decisions.
+1. Integrate sequence processing, alignment, statistical analysis and workflow orchestration.
+2. Produce a reproducible computational biology artefact with provenance.
+3. Apply privacy, security and licensing controls to research data.
+4. Evaluate results using appropriate metrics and independent validation.
+5. Defend biological and computational limitations without overstating conclusions.
 
-### 1. Choose a project pathway
-Select one:
-- sequence alignment and comparative analysis;
-- short-read quality and mapping workflow;
-- RNA-Seq exploratory/differential-expression analysis;
-- protein structure data dossier;
-- structural-biology ML benchmark;
-- scientific data-engineering pipeline.
+### 1. Capstone brief
+Build a reproducible workflow around a public, non-sensitive dataset. Choose one scope: sequence alignment comparison, RNA-seq differential expression, benchmark variant evaluation, protein structure analysis or ML-based sequence classification. The project must state the scientific question and avoid claims beyond the evidence.
 
-Keep the scope small enough to reproduce. A well-tested analysis of a small dataset is better than an unrepeatable large cloud run.
+### 2. Required artefact
+Include:
+- research question and intended use;
+- data source, licence, access model and checksum;
+- workflow DAG and pinned software versions;
+- code, parameters and environment;
+- QC and validation report;
+- statistical/benchmark method;
+- raw and processed outputs;
+- data card and privacy/security review;
+- known limitations and reproducibility instructions.
 
-### 2. Required deliverables
-- research question, hypothesis and non-goals;
-- dataset source, authorization, licence and checksums;
-- sample metadata and data classification;
-- workflow diagram and versioned configuration;
-- source code and environment specification;
-- QC and analysis results;
-- evaluation metrics and error analysis;
-- provenance log and output manifest;
-- limitations and ethical/governance statement;
-- reproducible README and Git commit;
-- oral defense.
+### 3. Worked capstone example
+A sequence-alignment study compares two scoring models on a small public protein set. The workflow downloads permitted records, validates sequence identifiers, aligns each pair with recorded parameters, stores scores and alignments, and compares results against a baseline implementation. A report discusses scoring assumptions and cases where the alignments differ. It does not claim that the highest score proves functional equivalence.
 
-### 3. Assessment rubric
+### 4. Guided capstone workshop
+1. Write the research question, hypothesis and acceptance criteria.
+2. Select a dataset with documented provenance and licence.
+3. Build a workflow with explicit inputs, outputs and pinned tools.
+4. Add QC, validation and a baseline.
+5. Run the workflow and record raw results.
+6. Perform a sensitivity analysis or independent benchmark.
+7. Write a data card, threat model and privacy assessment.
+8. Ask a peer to reproduce one result from the README.
+9. Resolve one reproducibility or correctness defect.
+10. Prepare the technical defense.
+
+### 5. Independent practice
+Add one extension such as parallel sample processing, a schema-validated Parquet output, a containerised workflow or an independent validation dataset. Define the acceptance criteria and compare the extension with the baseline.
+
+### 6. Assessment rubric
 | Criterion | Weight | Evidence |
 |---|---:|---|
-| Research question and method | 15% | Clear hypothesis and justified analysis |
-| Data provenance and governance | 15% | Source, licence, privacy and integrity |
-| Computational implementation | 20% | Working reproducible workflow |
-| Quality control and evaluation | 20% | QC, metrics and error analysis |
-| Interpretation and limitations | 15% | Evidence-based discussion |
-| Reproducibility and defense | 15% | Clean rerun and oral defense |
+| Scientific question and biological reasoning | 20% | Research question, assumptions and interpretation |
+| Computational correctness | 20% | Tests, QC and validated outputs |
+| Reproducibility and provenance | 20% | Workflow, pinned environment and reproduction |
+| Privacy, security and responsible use | 20% | Data card, access controls and risk review |
+| Communication and defense | 20% | Report, diagrams, limitations and oral defense |
 
-### 4. Defense questions
-- What is the biological question and why is this method appropriate?
-- Which assumptions does the analysis make?
-- What evidence shows the input data are suitable?
-- What would change if a different reference build or scoring matrix were used?
-- Which results are robust and which depend on parameter choices?
-- How have you prevented leakage or batch confounding?
-- What privacy or governance obligations apply?
-- What is not justified by your results?
+A project cannot pass if the dataset licence/provenance is unknown, the workflow cannot be reproduced or the biological claim exceeds the evidence.
 
-### 5. Mastery evidence
-Submit a clean, reproducible repository with data provenance, environment lock, workflow, logs, outputs, evaluation report, limitations and defense evidence. Clearly mark any step performed on supplied output rather than executed by you. Do not fabricate run records or claim validation that did not occur.
+### 7. Knowledge check and oral defense
+1. Why record a dataset checksum?  
+   **Answer:** It identifies the exact input version used in the analysis.
+2. Why is an independent validation dataset valuable?  
+   **Answer:** It tests whether findings generalise beyond the data used to build or tune the method.
+3. Does a high sequence similarity prove identical biological function?  
+   **Answer:** No. It is evidence that must be interpreted with additional biological context.
+4. Why avoid identifiable genomic data in public notebooks?  
+   **Answer:** Genomic data can be identifying and may be subject to consent, privacy and governance requirements.
+5. What must a reproducible workflow record?  
+   **Answer:** Inputs, provenance, code revision, parameters, software versions, environment, outputs and validation.
 
-### 6. References
-- Bioconductor: https://www.bioconductor.org/ — free open-source ecosystem; individual packages have their own licences.
-- Biopython: https://biopython.org/ — free documentation and open-source project.
-- Nextflow: https://www.nextflow.io/docs/latest/ — free workflow documentation.
-- Snakemake: https://snakemake.readthedocs.io/en/stable/ — free workflow documentation.
-- GA4GH: https://www.ga4gh.org/ — open standards and community guidance.
-- NCBI: https://www.ncbi.nlm.nih.gov/ — public databases and documentation; check individual data-use terms.
+### 8. Mastery evidence
+Submit the repository, workflow DAG, data card, QC/validation report, environment lock, raw outputs, independent test, privacy/security assessment, report and oral-defense notes. Label all simulated or unavailable steps explicitly.
 
+### 9. References
+- Bioconductor workflows: https://www.bioconductor.org/help/workflows/ — free educational materials.
+- Nextflow documentation: https://www.nextflow.io/docs/latest/ — free official documentation.
+- GA4GH standards: https://www.ga4gh.org/ — genomics interoperability standards.
+- FAIR principles: https://www.go-fair.org/fair-principles/ — data stewardship guidance.
+- NIST Privacy Framework: https://www.nist.gov/privacy-framework — free privacy risk-management framework.
+
+## Track assessment
+Submit source, test evidence, architecture diagrams, reproducibility notes, cost/safety considerations and an oral defense.
