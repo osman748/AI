@@ -72,3 +72,9 @@
 .algorithm-step{padding:12px 14px;border-radius:10px;background:var(--surface,#f7f8fa);border:1px solid var(--border,#d7dce5);min-height:48px}
 .algorithm-metrics{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;font-size:.9rem}
 .algorithm-metrics span,.algorithm-metrics b{padding:6px 9px;border:1px solid var(--border,#d7dce5);border-radius:8px}
+
+
+.os-gantt{display:flex;align-items:stretch;min-height:70px;margin:12px 0;overflow-x:auto;border:1px solid var(--border,#d7dce5);border-radius:10px;background:var(--surface,#f7f8fa)}
+.os-gantt-segment{display:flex;min-width:34px;flex-direction:column;justify-content:center;align-items:center;gap:5px;border-right:1px solid var(--border,#d7dce5);padding:8px 3px;overflow:hidden}
+.os-gantt-segment b{font-size:.85rem}
+.os-gantt-segment small{font-size:.7rem;white-space:nowrap}
