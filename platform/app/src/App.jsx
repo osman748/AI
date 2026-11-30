@@ -316,12 +316,8 @@ function SecureFiles({apiBase}){
    const created=await fetch(apiBase+'/api/files',{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify({fileName:file.name,contentType:file.type,sizeBytes:file.size})});
    const record=await created.json();if(!created.ok)throw Error(record.error||'Could not register file.');
    assetId=record.asset.id;
-   const intent=await fetch(apiBase+'/api/files/'+assetId+'/upload-url',{method:'POST',headers});
-   const uploadInfo=await intent.json();if(!intent.ok)throw Error(uploadInfo.error||'Could not prepare private upload.');
-   const uploaded=await fetch(uploadInfo.uploadUrl,{method:uploadInfo.method,headers:uploadInfo.headers,body:file});
-   if(!uploaded.ok)throw Error('Private storage rejected the upload (HTTP '+uploaded.status+').');
-   const confirmed=await fetch(apiBase+'/api/files/'+assetId+'/confirm',{method:'POST',headers});
-   const confirmation=await confirmed.json();if(!confirmed.ok)throw Error(confirmation.error||'Could not verify uploaded file.');
+   const uploaded=await fetch(apiBase+'/api/files/'+assetId+'/content',{method:'PUT',headers:{...headers,'Content-Type':'application/octet-stream'},body:file});
+   const uploadResult=await uploaded.json();if(!uploaded.ok)throw Error(uploadResult.error||'Private file upload failed.');
    setMessage('File uploaded and verified in private storage.');await load();
   }catch(e){
    if(assetId)await fetch(apiBase+'/api/files/'+assetId,{method:'DELETE',headers}).catch(()=>{});
@@ -331,9 +327,7 @@ function SecureFiles({apiBase}){
  const download=async file=>{
   setBusy(true);setMessage('');
   try{
-   const signed=await fetch(apiBase+'/api/files/'+file.id+'/download-url',{headers});
-   const info=await signed.json();if(!signed.ok)throw Error(info.error||'Could not prepare secure download.');
-   const r=await fetch(info.downloadUrl);if(!r.ok)throw Error('Private storage could not return this file.');
+   const r=await fetch(apiBase+'/api/files/'+file.id+'/content',{headers});if(!r.ok){const info=await r.json();throw Error(info.error||'Private storage could not return this file.');}
    const blob=await r.blob();const href=URL.createObjectURL(blob);const a=document.createElement('a');a.href=href;a.download=file.fileName;a.click();URL.revokeObjectURL(href);
   }catch(e){setMessage(e.message||'Download failed.');}
   finally{setBusy(false);}
