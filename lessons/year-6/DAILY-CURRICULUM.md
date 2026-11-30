@@ -3739,369 +3739,492 @@ Submit dashboard, SLO review, tabletop incident update and improvement plan.
 
 ---
 
-### Module 15 — Day 1: Failure modes and dependency mapping
+### Module 15 — Day 1: Failure modes, dependency mapping and fault trees
 
-**Learning outcomes**
-- Explain the central ideas in failure modes and dependency mapping and relate them to resilience and incident response.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Distributed services, SLOs, tracing, networking and basic probability.  
+**Tools:** Architecture diagram, incident examples and a local multi-service application.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Failure modes and dependency mapping. Connect the result to the module's wider engineering objective: Map critical dependencies and failure domains; identify single points of failure and cascading risk.
+#### Learning outcomes
+- Identify critical dependencies and single points of failure.
+- Distinguish component failure, degraded dependency and correlated failure.
+- Build a dependency graph and simple fault tree.
+- Estimate blast radius and identify graceful-degradation options.
+- Connect failure scenarios to user-visible SLOs.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Failure is normal
+A service depends on compute, network, database, identity, storage and third-party providers. Any dependency can be slow, unavailable or return incorrect data. A robust architecture defines expected behaviour for each failure rather than assuming all dependencies always work.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked fault tree
+Top event: learner cannot submit an assignment. Possible causes include API unavailable, authentication provider failure, database write failure, object storage upload failure or validation defect. Each branch needs a test and mitigation. Some branches are independent; others share a common network or identity dependency.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Draw a dependency graph for a submission workflow.
+2. Identify critical and optional dependencies.
+3. Build a fault tree for failed submission.
+4. Define user-visible symptom and telemetry for each branch.
+5. Select one graceful-degradation strategy.
+6. Validate the strategy with a local fault simulation.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Create a failure-mode-and-effects analysis (FMEA) table with failure mode, cause, effect, detectability, mitigation and owner. Rank the highest risks and justify the priority.
 
-**Suggested open resources**
-Google SRE book; resilience engineering patterns; Chaos Engineering principles. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What is a single point of failure? **Answer:** A component whose failure can cause the system or critical function to fail.
+2. What is blast radius? **Answer:** The scope of systems/users affected by an incident.
+3. Why model dependencies? **Answer:** Failures propagate through dependency paths.
+4. What is graceful degradation? **Answer:** Preserving essential functionality when optional capabilities fail.
+5. Does a fault tree prove every failure has been identified? **Answer:** No; it is a structured model that must be reviewed and updated.
 
----
+#### 6. Mastery evidence
+Submit dependency graph, fault tree, FMEA and a tested graceful-degradation design.
 
-### Module 15 — Day 2: Retries, jitter and circuit breakers
-
-**Learning outcomes**
-- Explain the central ideas in retries, jitter and circuit breakers and relate them to resilience and incident response.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Retries, jitter and circuit breakers. Connect the result to the module's wider engineering objective: Implement bounded retries with exponential backoff and jitter; explain retry storms and idempotency.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-Google SRE book; resilience engineering patterns; Chaos Engineering principles. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- Google SRE Book, Managing Critical State: https://sre.google/sre-book/ — free online book.
+- NIST SP 800-34, Contingency Planning: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final — free publication.
+- NASA Fault Tree Handbook: https://ntrs.nasa.gov/ — free technical reports; search for Fault Tree Handbook.
+- ISO 31000 overview: https://www.iso.org/iso-31000-risk-management.html — standard overview; full text may be paid.
 
 ---
 
-### Module 15 — Day 3: Load shedding and graceful degradation
+### Module 15 — Day 2: Retries, exponential backoff, jitter and circuit breakers
 
-**Learning outcomes**
-- Explain the central ideas in load shedding and graceful degradation and relate them to resilience and incident response.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Failure modes, HTTP status codes, distributed requests and timeouts.  
+**Tools:** Local client/server pair, fault-injection proxy or mock service.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Load shedding and graceful degradation. Connect the result to the module's wider engineering objective: Apply timeouts, circuit breakers, bulkheads and load shedding; preserve core user journeys under stress.
+#### Learning outcomes
+- Distinguish transient and permanent errors.
+- Design bounded retries with exponential backoff and jitter.
+- Explain idempotency and duplicate side effects.
+- Implement a circuit breaker with closed/open/half-open states.
+- Test retry storms and recovery behaviour.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Retries can amplify failure
+A retry may help when a failure is transient, but aggressive retries increase load on an already failing service. Retrying non-idempotent operations can duplicate effects. Set a timeout, bounded retry count, backoff and jitter. Use idempotency keys for operations that may be retried safely.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked calculation
+With initial delay 100 ms and exponential multiplier 2, delays before attempts might be 100, 200, 400 and 800 ms, plus jitter. A maximum delay and retry budget prevent unbounded waiting. Total deadline must include all attempts and delays.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Circuit breaker
+- Closed: requests flow normally while failures are monitored.
+- Open: calls fail fast after a threshold to protect the dependency.
+- Half-open: a limited probe set tests whether recovery has occurred.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+A circuit breaker is not a replacement for timeouts or bulkheads.
 
-**Suggested open resources**
-Google SRE book; resilience engineering patterns; Chaos Engineering principles. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 4. Guided studio
+1. Build a local service that can return success, 500 or timeout.
+2. Implement bounded retries for a safe GET.
+3. Add exponential backoff with jitter.
+4. Implement idempotency for a simulated POST.
+5. Add a circuit breaker and observe state transitions.
+6. Simulate recovery and verify half-open probes.
 
----
+#### 5. Independent practice
+Design retry policies for a read, an idempotent write and a non-idempotent payment-like operation. State which errors are retryable, maximum attempts, deadline, idempotency strategy and user-visible behaviour. Do not connect to a real payment service.
 
-### Module 15 — Day 4: Controlled fault injection
+#### 6. Knowledge check
+1. Why add jitter? **Answer:** To prevent many clients retrying at the same synchronized intervals.
+2. What is idempotency? **Answer:** Repeating an operation has the same intended effect as performing it once.
+3. Should a validation 400 error be retried? **Answer:** Usually not; it is a permanent request error unless the request changes.
+4. What does an open circuit do? **Answer:** Fails fast instead of repeatedly calling an unhealthy dependency.
+5. Why bound retries? **Answer:** To limit load amplification and request deadlines.
 
-**Learning outcomes**
-- Explain the central ideas in controlled fault injection and relate them to resilience and incident response.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+#### 7. Mastery evidence
+Submit retry/circuit-breaker code, deterministic tests for each state, load observations and retry-policy table.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Controlled fault injection. Connect the result to the module's wider engineering objective: Inject controlled faults in a local isolated environment; measure recovery and verify rollback procedures.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-Google SRE book; resilience engineering patterns; Chaos Engineering principles. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 8. References
+- Google SRE Book, Addressing Cascading Failures: https://sre.google/sre-book/addressing-cascading-failures/ — free book.
+- AWS Builders' Library, Timeouts, retries and backoff with jitter: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/ — free article.
+- Resilience4j documentation: https://resilience4j.readme.io/ — free docs.
+- RFC 9110, HTTP Semantics: https://www.rfc-editor.org/rfc/rfc9110 — free standard.
 
 ---
 
-### Module 15 — Day 5: Incident response and postmortem
+### Module 15 — Day 3: Load shedding, bulkheads and graceful degradation
 
-**Learning outcomes**
-- Explain the central ideas in incident response and postmortem and relate them to resilience and incident response.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Retries, circuit breakers, queues, concurrency limits and service objectives.  
+**Tools:** Local service, load generator, metrics and a controlled slow dependency.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Incident response and postmortem. Connect the result to the module's wider engineering objective: Write an incident timeline and blameless postmortem with impact, root causes, actions and owners.
+#### Learning outcomes
+- Explain load shedding and admission control.
+- Use bulkheads to isolate resource pools.
+- Define bounded queues and overload responses.
+- Design graceful degradation for optional dependencies.
+- Measure latency and error behaviour under overload.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Protect the service
+When incoming work exceeds capacity, queues grow and latency can become unbounded. Load shedding rejects or defers work before the system collapses. Bulkheads isolate resource pools so one slow dependency does not consume every worker or connection.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked example
+A service has 100 worker slots. A slow report endpoint occupies all workers, blocking lesson reads. Separating report work into a smaller pool or queue preserves capacity for lesson reads. The service may reject excess reports with a retryable response rather than degrading every endpoint.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Create a local API with normal and slow endpoints.
+2. Generate controlled concurrent load.
+3. Observe queue length, latency and error rate.
+4. Add a bounded queue and concurrency limit.
+5. Add a separate worker pool for expensive requests.
+6. Return a documented overload response when capacity is exhausted.
+7. Compare impact on the critical endpoint.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Design a bulkhead and load-shedding policy for a learning platform with lesson reads, quiz submissions and background report generation. Identify which operations are critical, which can be delayed and which can be rejected safely.
 
-**Suggested open resources**
-Google SRE book; resilience engineering patterns; Chaos Engineering principles. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What is load shedding? **Answer:** Rejecting or deferring work when capacity is insufficient.
+2. What does a bulkhead isolate? **Answer:** Resource pools or failure domains so one workload cannot consume all capacity.
+3. Why bound queues? **Answer:** To prevent unbounded memory growth and latency.
+4. Should quiz submissions be silently dropped? **Answer:** No; the system should provide explicit success/failure and safe retry semantics.
+5. What is graceful degradation? **Answer:** Preserving essential functions while reducing optional features under stress.
 
----
+#### 6. Mastery evidence
+Submit overload experiment, queue/concurrency configuration, before/after metrics and criticality-based degradation plan.
 
-## Module 16: Capacity estimation
-
-### Module 16 — Day 1: Workload assumptions and QPS
-
-**Learning outcomes**
-- Explain the central ideas in workload assumptions and qps and relate them to capacity estimation.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Workload assumptions and QPS. Connect the result to the module's wider engineering objective: Convert user activity assumptions into average and peak requests per second; state concurrency and burst assumptions.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-AWS Well-Architected reliability/performance pillars; Google SRE capacity planning; cloud provider pricing calculators. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- Google SRE Book, Handling Overload: https://sre.google/sre-book/handling-overload/ — free online book.
+- Envoy overload management: https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/operations/overload_manager — free docs.
+- Netflix Hystrix design principles (historical): https://github.com/Netflix/Hystrix/wiki — free archived docs; compare with maintained alternatives.
+- Resilience4j bulkhead: https://resilience4j.readme.io/ — free docs.
 
 ---
 
-### Module 16 — Day 2: Storage and retention growth
+### Module 15 — Day 4: Controlled fault injection and resilience experiments
 
-**Learning outcomes**
-- Explain the central ideas in storage and retention growth and relate them to capacity estimation.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Failure-mode analysis, retries, circuit breakers and load shedding.  
+**Tools:** Local disposable services, test containers or a fault-injection proxy. Never inject faults into production without explicit approval and a controlled change plan.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Storage and retention growth. Connect the result to the module's wider engineering objective: Estimate data generated per user, indexes, replication overhead and retention growth.
+#### Learning outcomes
+- Design a fault-injection experiment with scope and stop conditions.
+- Simulate latency, packet loss, dependency failure and resource pressure.
+- Measure user impact and recovery.
+- Distinguish a hypothesis from a demonstrated causal effect.
+- Restore the system to a known state after an experiment.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Controlled chaos
+Fault injection tests whether a system behaves as designed when a dependency fails. Start in a local environment, change one fault at a time, limit blast radius and define abort thresholds. A chaos experiment without a hypothesis and rollback plan is simply uncontrolled disruption.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Guided studio
+1. Define a hypothesis about one dependency failure.
+2. Set scope, maximum duration and stop conditions.
+3. Add a controlled 500 ms delay to a local dependency.
+4. Measure p95 latency and error rate.
+5. Repeat with connection refusal and packet loss.
+6. Verify circuit breaker and fallback behaviour.
+7. Remove the fault and confirm recovery.
+8. Save logs and a timeline.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Independent practice
+Create a resilience test plan with three fault scenarios, expected user impact, telemetry, abort threshold, recovery action and evidence. Include one experiment that should fail the hypothesis.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Knowledge check
+1. Why start with local fault injection? **Answer:** It limits risk while validating assumptions.
+2. What is an abort threshold? **Answer:** A predefined condition that stops the experiment to protect the system.
+3. Why change one fault at a time? **Answer:** To isolate causal effects.
+4. Does recovery prove no data was lost? **Answer:** No; data integrity must be checked separately.
+5. What should be recorded? **Answer:** Scope, timeline, fault, metrics, user impact, recovery and lessons.
 
-**Suggested open resources**
-AWS Well-Architected reliability/performance pillars; Google SRE capacity planning; cloud provider pricing calculators. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Mastery evidence
+Submit experiment plan, logs, metrics, timeline, recovery verification and lessons learned.
+
+#### 6. References
+- Principles of Chaos Engineering: https://principlesofchaos.org/ — free principles.
+- AWS Fault Injection Service guidance: https://docs.aws.amazon.com/fis/ — documentation; service usage may be paid.
+- LitmusChaos documentation: https://docs.litmuschaos.io/ — free docs; platform terms vary.
+- Google SRE Workbook: https://sre.google/workbook/ — free online book.
+
+---
+
+### Module 15 — Day 5: Incident response, postmortems and corrective actions
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** SLOs, alerting, fault injection, tracing and service architecture.  
+**Tools:** Synthetic incident timeline, logs, metrics, trace data and incident-report template.
+
+#### Learning outcomes
+- Organize incident response around impact, mitigation and communication.
+- Distinguish mitigation from root-cause correction.
+- Build a timeline from observability evidence.
+- Write a blameless postmortem with contributing factors.
+- Turn lessons into measurable corrective actions.
+
+#### 1. Incident phases
+A typical response includes detection, triage, mitigation, recovery, communication and learning. The first priority is reducing user impact. Root-cause analysis can continue after service is stable. A postmortem should examine system conditions and process gaps rather than assign blame to an individual.
+
+#### 2. Worked incident
+A database connection pool saturates after a deployment. Alerts show latency and connection waits; traces show slow database spans. Mitigation rolls back the deployment and reduces load. The postmortem identifies a connection leak, missing pool saturation alert and inadequate load test. Corrective actions include leak tests, metrics and deployment canary.
+
+#### 3. Guided studio
+1. Review a synthetic incident packet.
+2. Build a timestamped timeline.
+3. Identify impact, affected users and detection delay.
+4. Propose a mitigation.
+5. Separate root cause from contributing factors.
+6. Write three corrective actions with owners and due dates.
+7. Define how each action's effectiveness will be verified.
+
+#### 4. Independent practice
+Write a blameless postmortem for a simulated RAG or learning-platform outage. Include summary, impact, timeline, detection, response, root cause, contributing factors, what went well, what went poorly and tracked actions.
+
+#### 5. Knowledge check
+1. What is mitigation? **Answer:** An action that reduces current impact, even if the root cause remains.
+2. What is a blameless postmortem? **Answer:** A learning-focused analysis of system conditions and decisions, not personal blame.
+3. Why use a timeline? **Answer:** It reconstructs sequence and supports evidence-based reasoning.
+4. What makes a corrective action effective? **Answer:** It has an owner, due date and measurable verification.
+5. Should root-cause analysis delay restoring service? **Answer:** No; stabilize first, investigate in parallel where safe.
+
+#### 6. Mastery evidence
+Submit incident timeline, postmortem, corrective-action register and verification plan.
+
+#### 7. References
+- Google SRE Book, Postmortem Culture: https://sre.google/sre-book/postmortem-culture/ — free online book.
+- Google SRE Workbook: https://sre.google/workbook/ — free book.
+- PagerDuty incident response guide: https://response.pagerduty.com/ — free guidance.
+- NIST SP 800-61, Incident Handling Guide: https://csrc.nist.gov/pubs/sp/800/61/r2/final — free publication.
+
+---
+
+### Module 16 — Day 1: Workload assumptions, users and queries per second
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Basic arithmetic, service architecture, request metrics and capacity concepts.  
+**Tools:** Spreadsheet or Python notebook, workload description and simple calculator.
+
+#### Learning outcomes
+- Translate user counts and usage patterns into request-rate estimates.
+- Distinguish registered users, active users and concurrent users.
+- Calculate average and peak queries per second (QPS).
+- Identify assumptions and sensitivity in a workload model.
+- Build a transparent capacity-planning worksheet.
+
+#### 1. Workload model
+Capacity planning starts with user behaviour. Registered users do not all act simultaneously. Estimate daily active users, sessions per user, requests per session, active hours and peak concentration. Separate read, write, upload and background-job rates.
+
+#### 2. Worked calculation
+Suppose 10,000 daily active users each make 60 requests over a 10-hour active window. Total requests are 600,000. Average rate across 10 hours is 600,000/(10×3600)≈16.7 QPS. If peak hour is 4× average, peak estimate is about 66.7 QPS. These are assumptions, not measured demand.
+
+#### 3. Guided studio
+1. Choose a hypothetical learning platform population.
+2. Estimate active users and requests per session.
+3. Calculate average QPS.
+4. Apply a peak multiplier and derive peak QPS.
+5. Separate endpoint request mix.
+6. Vary active-user count and peak multiplier to see sensitivity.
+
+#### 4. Independent practice
+Create a capacity worksheet for 100,000 registered learners. State active-user assumptions, usage windows, endpoint mix, peak factor and uncertainty range. Include a conservative and optimistic scenario.
+
+#### 5. Knowledge check
+1. What is QPS? **Answer:** Queries or requests processed per second under a defined counting method.
+2. Are registered users equal to concurrent users? **Answer:** No.
+3. Why calculate peak rate? **Answer:** Average load can hide bursts that determine capacity.
+4. What is a sensitivity analysis? **Answer:** Testing how output changes when assumptions change.
+5. Is a peak multiplier a measured fact? **Answer:** Not unless supported by traffic data; it may be an assumption.
+
+#### 6. Mastery evidence
+Submit worksheet, assumptions, scenario table and a short explanation of uncertainty.
+
+#### 7. References
+- Google SRE Book, Capacity Planning: https://sre.google/sre-book/ — free online book.
+- AWS Well-Architected, Performance Efficiency: https://docs.aws.amazon.com/wellarchitected/latest/performance-efficiency-pillar/ — free docs; cloud services may cost money.
+- NIST performance engineering resources: https://www.nist.gov/ — free publications vary.
+- Little's Law overview: https://en.wikipedia.org/wiki/Little%27s_law — introductory reference; supplement with a queueing text.
+
+---
+
+### Module 16 — Day 2: Storage growth, retention and data lifecycle
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Database basics, object storage, logs, user activity and capacity estimation.  
+**Tools:** Spreadsheet/Python, sample schema and retention policy.
+
+#### Learning outcomes
+- Estimate database and object-storage growth.
+- Account for indexes, replicas, backups and metadata overhead.
+- Model retention and deletion requirements.
+- Distinguish logical data volume from physical provisioned storage.
+- Create a storage growth forecast with assumptions.
+
+#### 1. Storage components
+Storage planning includes primary records, indexes, transaction logs, object files, replicas, backups, snapshots and temporary space. A table's row size is not the same as the database disk footprint. Indexes and maintenance operations add overhead.
+
+#### 2. Worked calculation
+If 5,000 learners upload an average of 3 files per month at 2 MB each, raw new object data is 30,000 MB, or about 30 GB per month using decimal units. If retention is 12 months, the simple steady-state raw footprint is about 360 GB, before replicas, backups, metadata and lifecycle effects.
+
+#### 3. Guided studio
+1. Estimate daily lesson-progress records.
+2. Estimate assignment uploads and average file sizes.
+3. Include indexes and backup retention.
+4. Model a retention policy and deletion schedule.
+5. Calculate storage at 3, 6 and 12 months.
+6. Compare logical and physical estimates.
+
+#### 4. Independent practice
+Create a storage forecast for a learning platform with course content, learner uploads, database records, logs and backups. Include retention and privacy constraints. Explain what happens when a learner deletes an account and how backups expire.
+
+#### 5. Knowledge check
+1. Why are indexes included in storage estimates? **Answer:** They consume additional disk space.
+2. What is retention? **Answer:** How long data is stored before archival or deletion.
+3. Does deleting a database row instantly remove every backup copy? **Answer:** No; backup lifecycle and retention policies determine expiry.
+4. Why separate logical and physical storage? **Answer:** Replication, compression, indexes and backups change provisioned footprint.
+5. What is a storage growth forecast? **Answer:** A projection based on data creation, retention and overhead assumptions.
+
+#### 6. Mastery evidence
+Submit a storage model, retention policy, growth scenarios and deletion lifecycle diagram.
+
+#### 7. References
+- PostgreSQL storage documentation: https://www.postgresql.org/docs/current/storage.html — free docs.
+- AWS S3 lifecycle management: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html — free docs; service usage may cost money.
+- NIST Privacy Framework: https://www.nist.gov/privacy-framework — free guidance.
+- Google SRE Book, Data Processing Pipelines: https://sre.google/sre-book/ — free online book.
 
 ---
 
 ### Module 16 — Day 3: Bandwidth, I/O and memory models
 
-**Learning outcomes**
-- Explain the central ideas in bandwidth, i/o and memory models and relate them to capacity estimation.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Storage growth, networks, memory hierarchy and throughput measurement.  
+**Tools:** Spreadsheet/Python, network transfer tool such as iperf3 in a local network and system metrics.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Bandwidth, I/O and memory models. Connect the result to the module's wider engineering objective: Estimate bandwidth, disk I/O, RAM and VRAM from explicit workloads; separate theoretical from measured capacity.
+#### Learning outcomes
+- Estimate network bandwidth from payload size and request rate.
+- Calculate memory demand from concurrency and per-request state.
+- Distinguish bandwidth from latency.
+- Model storage I/O and data transfer constraints.
+- Identify the bottleneck that limits a multi-resource workload.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Resource model
+A service can be limited by CPU, memory, disk I/O, network bandwidth or dependency latency. Each resource has different units. Convert carefully and state decimal versus binary units. Include protocol overhead, retries and replication where relevant.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked calculation
+If a service sends 200 responses per second averaging 50 KiB, payload bandwidth is 10,000 KiB/s, about 9.77 MiB/s. Actual network use is higher after protocol overhead, TLS framing and retransmissions. If each concurrent request consumes 2 MiB and 300 requests are active, request state alone may consume about 600 MiB.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Estimate request payload bandwidth.
+2. Estimate per-request memory and concurrency.
+3. Measure local network throughput with iperf3.
+4. Compare measured and theoretical throughput.
+5. Estimate database read/write IOPS from workload assumptions.
+6. Identify one likely resource bottleneck.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Build a resource model for video lesson delivery, file uploads and quiz submissions. Include peak bandwidth, active connections, memory, storage I/O and external dependencies. Explain how caching or CDN delivery changes the model.
 
-**Suggested open resources**
-AWS Well-Architected reliability/performance pillars; Google SRE capacity planning; cloud provider pricing calculators. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What is the difference between bandwidth and latency? **Answer:** Bandwidth is transfer capacity per unit time; latency is time to complete/receive a response.
+2. Why include protocol overhead? **Answer:** Payload size understates actual transmitted bytes.
+3. What is memory per request? **Answer:** The incremental memory consumed by an active request or workload context.
+4. Does iperf3 measure application latency? **Answer:** No; it measures network throughput under its test conditions.
+5. Why model multiple resources? **Answer:** The system may be constrained by the tightest resource.
 
----
+#### 6. Mastery evidence
+Submit resource calculations, iperf3 results, memory assumptions and bottleneck hypothesis.
 
-### Module 16 — Day 4: Bottlenecks and sensitivity analysis
-
-**Learning outcomes**
-- Explain the central ideas in bottlenecks and sensitivity analysis and relate them to capacity estimation.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Bottlenecks and sensitivity analysis. Connect the result to the module's wider engineering objective: Identify bottlenecks with sensitivity analysis; model uncertainty and headroom rather than a single magic number.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-AWS Well-Architected reliability/performance pillars; Google SRE capacity planning; cloud provider pricing calculators. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- iperf3 documentation: https://software.es.net/iperf/ — free tool docs.
+- Linux networking documentation: https://docs.kernel.org/networking/ — free docs.
+- Brendan Gregg, Systems Performance: https://www.brendangregg.com/ — free articles.
+- NIST cloud performance resources: https://www.nist.gov/ — free publications vary.
 
 ---
 
-### Module 16 — Day 5: 100M-user scenario workbook
+### Module 16 — Day 4: Bottleneck analysis and sensitivity modelling
 
-**Learning outcomes**
-- Explain the central ideas in 100m-user scenario workbook and relate them to capacity estimation.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** QPS, storage, bandwidth, memory and profiling.  
+**Tools:** Python/Excel, workload model and local benchmark data.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: 100M-user scenario workbook. Connect the result to the module's wider engineering objective: Build a capacity workbook for a hypothetical 100M-DAU service and defend assumptions and ranges.
+#### Learning outcomes
+- Combine workload and resource estimates into a capacity model.
+- Identify the binding resource constraint.
+- Use sensitivity analysis to identify high-impact assumptions.
+- Explain headroom and safety margin.
+- Recommend a scaling or optimization strategy with evidence.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Bottleneck reasoning
+If CPU capacity supports 500 QPS but database capacity supports 150 QPS, the service cannot sustain 500 QPS without changing the database path. Adding API servers may not improve throughput and could increase database contention. Capacity is a system property, not simply the sum of machine sizes.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked scenario
+A service receives 120 QPS. API tier capacity is 300 QPS, database write capacity is 100 QPS and cache hit rate reduces database reads. If 40% of requests are writes, write rate is 48 QPS. Database write capacity appears sufficient under this simplified model, but read load, bursts, locks and background jobs must also be considered.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Combine prior workload and resource worksheets.
+2. Identify the first constraint reached as load increases.
+3. Vary active users, payload size and cache hit rate.
+4. Plot throughput and latency against offered load.
+5. Add headroom and explain why 100% utilization is unsafe.
+6. Propose one architecture change and estimate its effect.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Create a sensitivity report showing the three assumptions with the largest effect on capacity. Compare vertical scaling, horizontal scaling, caching and asynchronous processing. Explain the limits of the model and which measurements would validate it.
 
-**Suggested open resources**
-AWS Well-Architected reliability/performance pillars; Google SRE capacity planning; cloud provider pricing calculators. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What is a binding constraint? **Answer:** The resource that limits system capacity under the modeled workload.
+2. Why add headroom? **Answer:** To absorb bursts, variance, failures and forecast uncertainty.
+3. Does adding API instances always increase throughput? **Answer:** No; a downstream database or network may remain the bottleneck.
+4. What does sensitivity analysis reveal? **Answer:** Which assumptions most influence model output.
+5. Why avoid 100% utilization targets? **Answer:** Queueing delay can rise sharply near saturation and leaves no failure margin.
+
+#### 6. Mastery evidence
+Submit combined capacity model, sensitivity plots, bottleneck analysis and recommendation.
+
+#### 7. References
+- Google SRE Book, Capacity Planning: https://sre.google/sre-book/ — free book.
+- Little's Law and queueing theory texts — foundational references; textbook access may be paid.
+- Brendan Gregg, Systems Performance: https://www.brendangregg.com/ — free resources.
+- NIST Engineering Statistics Handbook: https://www.itl.nist.gov/div898/handbook/ — free reference.
 
 ---
 
-## Module 17: Caching and hot-key mitigation
+### Module 16 — Day 5: 100-million-user scenario workbook and architecture defense
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Module 16 Days 1–4 and distributed-systems fundamentals.  
+**Tools:** Spreadsheet/Python, architecture diagram and workload assumptions.
+
+#### Learning outcomes
+- Build a transparent large-scale capacity scenario.
+- Separate active users, peak concurrency and request mix.
+- Estimate compute, database, cache, storage and network requirements.
+- Model failure and regional redundancy assumptions.
+- Defend an architecture without pretending estimates are exact forecasts.
+
+#### 1. Scenario discipline
+A “100-million-user” system is not a single workload number. Define registered users, daily active users, peak concurrent sessions, request distribution, geographic spread, retention and media usage. A scenario model should show ranges and assumptions, not one precise answer.
+
+#### 2. Guided workbook
+1. Define user activity assumptions.
+2. Calculate average and peak QPS.
+3. Estimate database read/write mix.
+4. Estimate object storage and CDN egress.
+5. Estimate memory/cache footprint.
+6. Add redundancy and failure headroom.
+7. Model a regional outage.
+8. Estimate cost bands using current public pricing only if you verify region and date; otherwise leave cost as a parameter.
+
+#### 3. Independent practice
+Produce an architecture decision record for a 100-million-registered-user platform. Include traffic assumptions, capacity ranges, bottlenecks, data retention, failure model, regional strategy, security and cost uncertainty. State what measurements are required before procurement or production deployment.
+
+#### 4. Knowledge check
+1. Why is registered-user count insufficient for capacity planning? **Answer:** Only a subset is active or concurrent at a given time.
+2. Why use ranges? **Answer:** Workload and system assumptions are uncertain.
+3. What is regional redundancy? **Answer:** Maintaining service/data capability across multiple geographic regions to tolerate regional failures.
+4. Why include object storage egress? **Answer:** Media delivery can dominate network costs and bandwidth.
+5. Is a workbook a production capacity guarantee? **Answer:** No; it is a model to guide measurement and architecture decisions.
+
+#### 5. Mastery evidence
+Submit workbook, assumptions, architecture diagram, failure scenario and oral defense. Distinguish measured data, estimates and placeholders.
+
+#### 6. References
+- Google SRE Book: https://sre.google/sre-book/ — free online book.
+- AWS Well-Architected Framework: https://docs.aws.amazon.com/wellarchitected/latest/framework/ — free guidance; service use may be paid.
+- Azure Architecture Center: https://learn.microsoft.com/azure/architecture/ — free guidance.
+- NIST cloud computing resources: https://www.nist.gov/programs-projects/nist-cloud-computing-program — free resources.
+
+---
 
 ### Module 17 — Day 1: Cache patterns and consistency
 
