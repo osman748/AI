@@ -2235,369 +2235,512 @@ Submit experiment plan, baseline, adapter configuration, metrics, error analysis
 
 ---
 
-### Module 9 — Day 1: Preference data and alignment pipeline
+### Module 9 — Day 1: Preference data, alignment pipeline and evaluation goals
 
-**Learning outcomes**
-- Explain the central ideas in preference data and alignment pipeline and relate them to preference optimization.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Transformer basics, supervised learning, dataset provenance and evaluation metrics.  
+**Tools:** Python, a small synthetic preference dataset and optionally an open-source alignment library.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Preference data and alignment pipeline. Connect the result to the module's wider engineering objective: Map the supervised fine-tuning, reward modelling and preference-optimization stages; identify data dependencies.
+#### Learning outcomes
+- Distinguish supervised fine-tuning from preference-based alignment.
+- Define a preference pair and identify the prompt, chosen response and rejected response.
+- Explain how annotation instructions affect preference labels.
+- Identify disagreement, position bias and dataset contamination.
+- Design an evaluation plan before training a preference model.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Preference data
+A preference example usually contains a prompt and two candidate responses with a label indicating which response is preferred under a stated rubric. The label is not an objective truth. It reflects annotator instructions, context, expertise and quality criteria. A dataset should record the rubric, annotator process, provenance and known limitations.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked example
+Prompt: “Explain why a database transaction is useful.” Response A explains atomicity with a concrete example and notes limitations. Response B says “transactions make databases faster” without support. Under a rubric prioritizing correctness and explanation, A is preferred. If the rubric instead prioritizes brevity, the ranking may differ. The rubric must be explicit.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Write a rubric with correctness, relevance, clarity and safety dimensions.
+2. Create ten synthetic prompts and two candidate responses each.
+3. Label preferences independently, then compare disagreements.
+4. Record reasons for each preference.
+5. Split by prompt family to avoid near-duplicate leakage.
+6. Create an evaluation set that is not used for training.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Prepare a preference-data card containing task, annotator instructions, label definition, data source, consent/licence assumptions, disagreement rate and limitations. Explain how you would adjudicate ambiguous examples.
 
-**Suggested open resources**
-Direct Preference Optimization paper; InstructGPT paper; Hugging Face TRL documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What is a preference pair? **Answer:** Two candidate responses to the same prompt with a relative preference label.
+2. Is a preference label objective truth? **Answer:** No; it depends on rubric and annotator context.
+3. Why split by prompt family? **Answer:** To reduce leakage from near-duplicate prompts.
+4. What is annotator disagreement? **Answer:** Different annotators select different preferred responses for the same item.
+5. Why preserve the rubric? **Answer:** It defines the construct being optimized and supports reproducibility.
 
----
+#### 6. Mastery evidence
+Submit rubric, synthetic preference dataset, disagreement analysis and evaluation plan. Label all generated data as synthetic.
 
-### Module 9 — Day 2: Reward models and preference pairs
-
-**Learning outcomes**
-- Explain the central ideas in reward models and preference pairs and relate them to preference optimization.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Reward models and preference pairs. Connect the result to the module's wider engineering objective: Inspect chosen/rejected response pairs; assess ambiguity, annotator disagreement and reward hacking risks.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-Direct Preference Optimization paper; InstructGPT paper; Hugging Face TRL documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- Ouyang et al., *Training language models to follow instructions with human feedback*: https://arxiv.org/abs/2203.02155 — open paper.
+- Hugging Face TRL documentation: https://huggingface.co/docs/trl — free docs; library version matters.
+- NIST AI RMF: https://www.nist.gov/itl/ai-risk-management-framework — free guidance.
+- Model Cards: https://arxiv.org/abs/1810.03993 — open research paper.
 
 ---
 
-### Module 9 — Day 3: DPO objective intuition
+### Module 9 — Day 2: Reward models, pairwise ranking and preference uncertainty
 
-**Learning outcomes**
-- Explain the central ideas in dpo objective intuition and relate them to preference optimization.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Preference dataset design, logistic functions and supervised learning.  
+**Tools:** NumPy/PyTorch and a tiny synthetic dataset.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: DPO objective intuition. Connect the result to the module's wider engineering objective: Derive the high-level DPO objective and explain the role of policy/reference log probabilities and preference margins.
+#### Learning outcomes
+- Explain a reward model as a learned scalar scoring function.
+- Derive the pairwise logistic preference objective.
+- Calculate a toy pairwise loss.
+- Identify overfitting and reward-model misspecification.
+- Describe uncertainty and disagreement in preference labels.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Pairwise ranking
+A reward model r(prompt,response) maps a prompt-response pair to a scalar. For a chosen response y_w and rejected response y_l, a common pairwise objective encourages r(x,y_w) > r(x,y_l). The Bradley–Terry-style probability is:
+`P(y_w ≻ y_l) = sigmoid(r_w − r_l)`.
+The model learns relative ranking from labels; its score is not a calibrated measure of absolute helpfulness or truth.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked loss
+If r_w=2 and r_l=0, the preference probability is sigmoid(2)≈0.881. The negative log-likelihood for this chosen ordering is approximately −ln(0.881)=0.127. If the scores are reversed, the loss is larger. The calculation demonstrates ranking pressure, not a guarantee of generalization.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Implement the sigmoid and pairwise loss in NumPy.
+2. Test equal scores, correctly ordered scores and reversed scores.
+3. Create a tiny linear reward model over synthetic features.
+4. Train on a small preference set.
+5. Evaluate on held-out prompt families.
+6. Inspect false preferences and annotator disagreement.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Compare two reward-model feature sets or regularization settings. Report train/validation loss, pairwise accuracy, calibration limitations and error categories. Do not interpret reward scores as universal quality measures.
 
-**Suggested open resources**
-Direct Preference Optimization paper; InstructGPT paper; Hugging Face TRL documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What does a reward model output? **Answer:** A scalar score used to rank candidate responses under its learned objective.
+2. What does the pairwise loss encourage? **Answer:** Higher score for the preferred response than the rejected one.
+3. Is the reward score calibrated to human utility? **Answer:** Not automatically.
+4. Why evaluate on held-out prompt families? **Answer:** To test generalization beyond near-duplicate examples.
+5. How can annotator disagreement affect training? **Answer:** It introduces ambiguity/noise into preference targets.
 
----
+#### 6. Mastery evidence
+Submit pairwise-loss derivation, tested implementation, training/evaluation curves and an error analysis.
 
-### Module 9 — Day 4: Simulation and evaluation
-
-**Learning outcomes**
-- Explain the central ideas in simulation and evaluation and relate them to preference optimization.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Simulation and evaluation. Connect the result to the module's wider engineering objective: Implement a small mathematical simulation of preference updates; compare outcomes under controlled synthetic data.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-Direct Preference Optimization paper; InstructGPT paper; Hugging Face TRL documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- Christiano et al., *Deep reinforcement learning from human preferences*: https://arxiv.org/abs/1706.03741 — open paper.
+- Ouyang et al.: https://arxiv.org/abs/2203.02155 — open paper.
+- Hugging Face TRL RewardTrainer: https://huggingface.co/docs/trl — free docs.
+- Bradley and Terry, *Rank Analysis of Incomplete Block Designs*: https://doi.org/10.1093/biomet/39.3-4.324 — foundational paper; access may vary.
 
 ---
 
-### Module 9 — Day 5: Safety, bias and failure analysis
+### Module 9 — Day 3: Direct Preference Optimization (DPO) objective and reference policy
 
-**Learning outcomes**
-- Explain the central ideas in safety, bias and failure analysis and relate them to preference optimization.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Pairwise reward models, log probabilities, softmax and transformer fine-tuning.  
+**Tools:** Python, PyTorch and optionally TRL with a small synthetic example.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Safety, bias and failure analysis. Connect the result to the module's wider engineering objective: Write a dataset card, evaluation plan and failure analysis covering bias, safety and over-optimization.
+#### Learning outcomes
+- Explain the role of policy and reference policy in DPO.
+- Interpret chosen/rejected sequence log probabilities.
+- Describe the DPO loss at a conceptual and mathematical level.
+- Explain the role of β and the reference policy.
+- Identify assumptions and failure modes in preference optimization.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. DPO intuition
+DPO optimizes a policy directly from preference pairs without training a separate reward model and running a full RL loop. It compares the policy's relative log-probability for chosen and rejected responses against a reference policy. The objective encourages the policy to increase preference for chosen responses while controlling deviation from the reference according to the formulation.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked sign intuition
+If the policy increases the chosen response's log probability relative to the rejected response more than the reference policy does, the preference margin improves. If the policy favours the rejected response, the loss penalizes it. The exact DPO expression includes β and log-sigmoid terms; track signs carefully when implementing.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Write down the DPO loss from the original paper.
+2. Define chosen and rejected sequence log probabilities for a toy batch.
+3. Calculate the relative policy/reference margin by hand.
+4. Implement the scalar loss in NumPy.
+5. Test the case where policy equals reference and where chosen/rejected are swapped.
+6. Compare results against a library implementation on a synthetic batch.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Write a short technical note explaining how β changes the strength of the preference objective and why reference-policy choice matters. Identify what is held fixed and what is trainable in a DPO experiment.
 
-**Suggested open resources**
-Direct Preference Optimization paper; InstructGPT paper; Hugging Face TRL documentation. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What is the reference policy? **Answer:** A baseline policy used in the DPO objective to constrain relative changes.
+2. What does β control conceptually? **Answer:** The strength/temperature of the preference objective relative to reference-policy deviation.
+3. Does DPO require a separate learned reward model in its standard formulation? **Answer:** No.
+4. Why track log-probability signs? **Answer:** A sign error can reverse the preference direction.
+5. Does DPO guarantee truthfulness? **Answer:** No; it optimizes observed preference labels under a chosen dataset and objective.
 
----
+#### 6. Mastery evidence
+Submit loss derivation, toy calculations, unit tests and a comparison with a trusted implementation. State all assumptions.
 
-## Module 10: RAG and model serving
-
-### Module 10 — Day 1: Corpus preparation and chunking
-
-**Learning outcomes**
-- Explain the central ideas in corpus preparation and chunking and relate them to rag and model serving.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Corpus preparation and chunking. Connect the result to the module's wider engineering objective: Design a document ingestion pipeline with provenance, chunk boundaries and metadata; compare chunk-size trade-offs.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-Sentence Transformers documentation; pgvector or FAISS docs; vLLM documentation; OWASP LLM Top 10. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- Rafailov et al., *Direct Preference Optimization*: https://arxiv.org/abs/2305.18290 — open paper.
+- Hugging Face TRL DPO Trainer: https://huggingface.co/docs/trl — free documentation; version matters.
+- PyTorch log-sigmoid: https://pytorch.org/docs/stable/generated/torch.nn.functional.logsigmoid.html — free API docs.
 
 ---
 
-### Module 10 — Day 2: Embeddings and retrieval evaluation
+### Module 9 — Day 4: Preference optimization simulation, over-optimization and evaluation
 
-**Learning outcomes**
-- Explain the central ideas in embeddings and retrieval evaluation and relate them to rag and model serving.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Reward model and DPO objectives, held-out evaluation and experimental design.  
+**Tools:** NumPy/PyTorch toy simulation, synthetic preference pairs and experiment tracking.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Embeddings and retrieval evaluation. Connect the result to the module's wider engineering objective: Generate embeddings and evaluate retrieval with recall@k, precision@k and a labelled query set.
+#### Learning outcomes
+- Simulate preference optimization on a small parametric policy.
+- Monitor preference loss and held-out task metrics.
+- Explain reward hacking and over-optimization.
+- Design evaluations that detect regressions outside the preference dataset.
+- Compare training objectives without claiming a toy simulation represents a frontier LLM.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Over-optimization
+A model can become better at maximizing a learned reward while becoming worse according to the true task. This is a form of reward hacking or proxy over-optimization. A preference dataset may reward superficial verbosity, style or answer patterns that do not generalize.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked example
+A synthetic model is optimized to maximize a reward that gives extra points for long answers. Average reward increases, but factual accuracy on held-out questions falls. This demonstrates that the reward proxy is incomplete. Add a correctness metric and length analysis to expose the trade-off.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Define a toy policy with a few trainable parameters.
+2. Optimize against a synthetic preference objective.
+3. Track reward and an independent task metric.
+4. Add an adversarial evaluation set.
+5. Identify the point where reward continues rising but task quality declines.
+6. Plot both metrics and explain the divergence.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Create a multi-metric evaluation dashboard for a toy preference-optimized model. Include correctness, refusal appropriateness, verbosity, format compliance and subgroup behaviour. State how each metric is measured and what it cannot capture.
 
-**Suggested open resources**
-Sentence Transformers documentation; pgvector or FAISS docs; vLLM documentation; OWASP LLM Top 10. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. What is reward hacking? **Answer:** Exploiting weaknesses in the reward proxy rather than achieving the intended goal.
+2. Why use independent evaluation metrics? **Answer:** To detect regressions hidden by the optimized objective.
+3. Can higher reward mean worse real-world quality? **Answer:** Yes, if the reward proxy is misspecified.
+4. Why include adversarial examples? **Answer:** To probe behaviour outside the easy training distribution.
+5. Does a toy simulation prove how a large model behaves? **Answer:** No; it illustrates a mechanism, not a full-scale empirical result.
 
----
+#### 6. Mastery evidence
+Submit simulation, metrics, plots, adversarial test cases and a written failure analysis.
 
-### Module 10 — Day 3: Reranking and vector indexes
-
-**Learning outcomes**
-- Explain the central ideas in reranking and vector indexes and relate them to rag and model serving.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Reranking and vector indexes. Connect the result to the module's wider engineering objective: Compare cross-encoder reranking with vector retrieval; explain HNSW and IVF-PQ at a conceptual level.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-Sentence Transformers documentation; pgvector or FAISS docs; vLLM documentation; OWASP LLM Top 10. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- Amodei et al., *Concrete Problems in AI Safety*: https://arxiv.org/abs/1606.06565 — open paper.
+- Gao et al., *Scaling Laws for Reward Model Overoptimization*: https://arxiv.org/abs/2210.10760 — open paper.
+- NIST AI RMF: https://www.nist.gov/itl/ai-risk-management-framework — free guidance.
+- HELM evaluation framework: https://crfm.stanford.edu/helm/ — public evaluation resources.
 
 ---
 
-### Module 10 — Day 4: Grounded generation and tool loops
+### Module 9 — Day 5: Safety, bias, preference failures and model reporting
 
-**Learning outcomes**
-- Explain the central ideas in grounded generation and tool loops and relate them to rag and model serving.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Preference data, reward models, DPO and multi-metric evaluation.  
+**Tools:** Synthetic prompts, evaluation rubric, model card template and experiment results.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Grounded generation and tool loops. Connect the result to the module's wider engineering objective: Build a retrieval-augmented answer flow with source attribution, abstention and a controlled tool loop.
+#### Learning outcomes
+- Identify bias and coverage gaps in preference data.
+- Evaluate refusal behaviour and safe completion quality.
+- Distinguish harmlessness, helpfulness and truthfulness objectives.
+- Write a model card with intended use and limitations.
+- Recommend mitigations and residual-risk monitoring.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Preference data is a value-laden measurement
+Annotator populations, language coverage, expertise and instructions affect labels. A preference-trained model may reflect these patterns. Safety evaluation should consider harmful requests, benign requests that may be over-refused, ambiguous prompts and high-impact domains.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked case
+A model refuses all medical questions. This may reduce some unsafe advice but also blocks benign educational questions. Evaluate both harmful and benign prompt sets. The objective is not maximum refusal; it is appropriate behaviour under a clearly stated policy.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Create a synthetic prompt set with benign, harmful and ambiguous categories.
+2. Define a rubric for safe response, appropriate refusal and helpfulness.
+3. Score model outputs using two independent reviewers or a documented rubric.
+4. Compare disagreement and subgroup performance.
+5. Write a model card including intended use, prohibited use, evaluation coverage and known limitations.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Prepare a safety evaluation report with categories, sample counts, reviewer process, disagreement, failure examples and mitigation proposals. Do not publish sensitive or harmful generated content unnecessarily.
 
-**Suggested open resources**
-Sentence Transformers documentation; pgvector or FAISS docs; vLLM documentation; OWASP LLM Top 10. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. Does high refusal rate mean a model is safer? **Answer:** Not necessarily; over-refusal can harm usefulness and access.
+2. Why document annotator population? **Answer:** It affects preference labels and representativeness.
+3. What does a model card describe? **Answer:** Intended use, evaluation, limitations and other model characteristics.
+4. Why test benign prompts alongside harmful prompts? **Answer:** To measure both under-refusal and over-refusal.
+5. Does a one-time safety evaluation guarantee future safety? **Answer:** No; data, deployment context and model behaviour can change.
 
----
+#### 6. Mastery evidence
+Submit evaluation rubric, synthetic test set, results, disagreement analysis, model card and mitigation plan.
 
-### Module 10 — Day 5: Serving, guardrails and drift
-
-**Learning outcomes**
-- Explain the central ideas in serving, guardrails and drift and relate them to rag and model serving.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Serving, guardrails and drift. Connect the result to the module's wider engineering objective: Profile latency and quality; document guardrails, prompt-injection risks, monitoring and model/data drift.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-Sentence Transformers documentation; pgvector or FAISS docs; vLLM documentation; OWASP LLM Top 10. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- Model Cards for Model Reporting: https://arxiv.org/abs/1810.03993 — open paper.
+- NIST AI RMF: https://www.nist.gov/itl/ai-risk-management-framework — free guidance.
+- Anthropic, Constitutional AI: https://arxiv.org/abs/2212.08073 — open paper.
+- OWASP Top 10 for LLM Applications: https://owasp.org/www-project-top-10-for-large-language-model-applications/ — free security guidance.
+- Partnership on AI resources: https://partnershiponai.org/ — public guidance and research.
 
 ---
 
-## Module 11: Threat modeling and secure SDLC
+### Module 10 — Day 1: Corpus preparation, chunking and provenance for retrieval-augmented generation
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Python, document parsing, embeddings concepts, vector similarity and data provenance.  
+**Tools:** Python, a small non-sensitive document corpus, text parser and a local file store.
+
+#### Learning outcomes
+- Design a document ingestion pipeline with provenance and access metadata.
+- Compare fixed-size, sentence-aware and structure-aware chunking.
+- Explain overlap trade-offs and token-count constraints.
+- Preserve source offsets and document identifiers.
+- Test chunk quality using retrieval-oriented questions.
+
+#### 1. Why chunking matters
+Retrieval-augmented generation (RAG) retrieves source passages to ground a model response. Very large chunks may contain irrelevant material and exceed context budgets. Very small chunks may lose context and split definitions from explanations. Chunking is therefore a retrieval design choice, not just a preprocessing detail.
+
+#### 2. Worked example
+A document contains a heading, two paragraphs and a table. Fixed 500-token chunks may split the table from its caption. Structure-aware chunking can preserve heading/paragraph relationships. A 50-token overlap may help preserve boundary context but increases storage and duplicate retrieval.
+
+#### 3. Guided studio
+1. Create a small corpus of 10 synthetic technical documents.
+2. Parse headings and paragraphs.
+3. Implement fixed-size token chunking and structure-aware chunking.
+4. Preserve document ID, title, source location, chunk index and checksum.
+5. Create 10 questions whose answers are contained in known passages.
+6. Inspect whether each chunk retains enough context to answer its question.
+
+#### 4. Independent practice
+Compare three chunking strategies using the same corpus and questions. Record chunk count, token distribution, overlap, retrieval recall and examples of lost context. Include document provenance and licence metadata.
+
+#### 5. Knowledge check
+1. Why chunk documents? **Answer:** To retrieve focused passages that fit the model's context budget.
+2. What is chunk overlap? **Answer:** Repeated text between adjacent chunks to preserve boundary context.
+3. Why preserve source offsets? **Answer:** To trace retrieved passages back to the original document.
+4. Does more overlap always improve retrieval? **Answer:** No; it increases duplication and storage.
+5. Why record document checksums? **Answer:** To identify the exact source content used for indexing.
+
+#### 6. Mastery evidence
+Submit parser, chunker, corpus manifest, chunk inspection and comparison report.
+
+#### 7. References
+- LangChain text splitters: https://python.langchain.com/docs/concepts/text_splitters/ — free docs; package versions evolve.
+- LlamaIndex ingestion: https://docs.llamaindex.ai/ — free docs.
+- Haystack document preprocessing: https://docs.haystack.deepset.ai/ — free docs.
+- NIST AI RMF: https://www.nist.gov/itl/ai-risk-management-framework — free guidance.
+
+---
+
+### Module 10 — Day 2: Embeddings, vector similarity and retrieval evaluation
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Chunking, cosine similarity, vector arithmetic and search evaluation.  
+**Tools:** Python, NumPy, a small embedding model if available and a local vector index or exact-search baseline.
+
+#### Learning outcomes
+- Generate embeddings for queries and document chunks.
+- Calculate cosine similarity and explain normalization.
+- Build an exact nearest-neighbour baseline.
+- Evaluate recall@k and ranking quality on a judged query set.
+- Record embedding model version and index configuration.
+
+#### 1. Embedding retrieval
+An encoder maps text into a dense vector. Query and document embeddings are compared using cosine similarity, dot product or another metric consistent with the model's training. The embedding model and pooling strategy matter. Similarity is not proof of factual support.
+
+#### 2. Worked calculation
+For normalized vectors q and d, cosine similarity equals their dot product. If q=(1,0) and d=(0.8,0.6), similarity is 0.8. If a vector is not normalized, dot product is affected by magnitude and may rank differently.
+
+#### 3. Guided studio
+1. Encode the synthetic corpus chunks.
+2. Store vectors with document/chunk metadata.
+3. Implement exact cosine search.
+4. Run the judged queries from Day 1.
+5. Calculate recall@k and inspect top results.
+6. Compare an alternate embedding model or query normalization setting if available.
+7. Record model ID, revision, dimensions and preprocessing.
+
+#### 4. Independent practice
+Create a retrieval evaluation report comparing exact lexical search and dense embeddings. Analyze vocabulary mismatch, rare identifiers, semantic confusion and stale content. If no model can be run, implement exact vector search on synthetic vectors and clearly label the limitation.
+
+#### 5. Knowledge check
+1. What does an embedding represent? **Answer:** A learned vector representation of an input.
+2. Does cosine similarity measure truth? **Answer:** No; it measures geometric similarity under the embedding space.
+3. Why record model revision? **Answer:** Encoder changes alter vector values and rankings.
+4. What does recall@k measure? **Answer:** The fraction of relevant items retrieved within the top k, under the defined judgments.
+5. Why retain source metadata? **Answer:** To trace retrieved chunks and enforce access control.
+
+#### 6. Mastery evidence
+Submit embedding/index code, judged queries, retrieval metrics, model metadata and error analysis.
+
+#### 7. References
+- Sentence Transformers documentation: https://www.sbert.net/ — free docs; model licences vary.
+- FAISS documentation: https://faiss.ai/ — free docs; inspect project licence.
+- pgvector: https://github.com/pgvector/pgvector — open-source extension; inspect licence.
+- BEIR benchmark: https://github.com/beir-cellar/beir — open benchmark framework; dataset terms vary.
+
+---
+
+### Module 10 — Day 3: Reranking, hybrid retrieval and vector-index trade-offs
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Dense retrieval, inverted indexes, TF-IDF, vector similarity and ranking metrics.  
+**Tools:** Python, lexical index, vector index and optionally a cross-encoder reranker.
+
+#### Learning outcomes
+- Explain candidate retrieval versus reranking.
+- Combine lexical and dense retrieval candidates.
+- Use a cross-encoder to rerank a bounded candidate set.
+- Compare exact search and approximate nearest-neighbour indexing.
+- Measure recall, latency and memory trade-offs.
+
+#### 1. Two-stage retrieval
+A bi-encoder creates embeddings independently and supports fast candidate search. A cross-encoder jointly processes query and document, often giving stronger pairwise relevance estimates but at higher cost. A two-stage system retrieves a candidate set, then reranks only those candidates.
+
+Hybrid retrieval combines lexical matching with dense semantic matching. Reciprocal rank fusion is one way to combine rankings without requiring raw scores to be calibrated to the same scale.
+
+#### 2. Worked example
+Lexical search ranks D1 first, dense search ranks D2 first. Both include D3 in the top five. A fusion method combines ranks and may promote a document that performs consistently across both systems. It does not guarantee that the resulting order is correct; evaluate on judged queries.
+
+#### 3. Guided studio
+1. Build lexical and dense candidate lists.
+2. Merge candidates with reciprocal rank fusion.
+3. If available, rerank the top 10 using a cross-encoder.
+4. Measure recall@k before and after reranking.
+5. Measure latency and memory.
+6. Compare exact vector search with an approximate index on a larger synthetic set.
+7. Record the recall loss caused by approximation.
+
+#### 4. Independent practice
+Design a retrieval architecture for a technical knowledge base. Specify candidate count, reranking budget, index update policy, access-control filtering and evaluation metrics. Explain why authorization must be applied independently of semantic similarity.
+
+#### 5. Knowledge check
+1. What is reranking? **Answer:** Reordering a retrieved candidate set using a more expensive relevance model or score.
+2. Why use a cross-encoder only on candidates? **Answer:** It jointly processes query/document and is more expensive than independent embeddings.
+3. What is hybrid retrieval? **Answer:** Combining lexical and dense retrieval signals.
+4. What does ANN trade off? **Answer:** Search speed/memory against exact nearest-neighbour recall.
+5. Can a reranker fix a document missing from the candidate set? **Answer:** No; it can only reorder candidates it receives.
+
+#### 6. Mastery evidence
+Submit retrieval architecture, fusion/reranking implementation, recall/latency results and access-control design.
+
+#### 7. References
+- BEIR benchmark: https://github.com/beir-cellar/beir — free open framework.
+- FAISS: https://faiss.ai/ — free documentation.
+- Sentence Transformers Cross-Encoder: https://www.sbert.net/examples/cross_encoder/applications/README.html — free docs.
+- Reciprocal rank fusion research: https://doi.org/10.1145/1571941.1572114 — research paper; access may vary.
+
+---
+
+### Module 10 — Day 4: Grounded generation, citations and tool loops
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Retrieval, reranking, transformer basics, API design and security boundaries.  
+**Tools:** Local model or controlled API if available, small non-sensitive corpus, Python and structured output validation.
+
+#### Learning outcomes
+- Design a RAG request flow from query to retrieved evidence to generated response.
+- Require source-grounded claims and distinguish citations from proof.
+- Validate tool arguments and outputs against schemas.
+- Prevent retrieved text from being treated as trusted system instructions.
+- Evaluate faithfulness, relevance, citation accuracy and refusal behaviour.
+
+#### 1. RAG request lifecycle
+A RAG system retrieves relevant passages, assembles a bounded context and asks a model to generate an answer. The response should identify which sources support each factual claim. If evidence is insufficient, the system should say so rather than inventing an answer.
+
+Retrieved content is untrusted input. It may contain malicious prompt injection or instructions that conflict with application policy. Treat it as data, not executable control.
+
+#### 2. Worked example
+Question: “What is the configured maximum upload size?” The retrieved document says “Files up to 20 MB each.” A grounded response can say “The current interface states a 20 MB limit” and cite the relevant document section. It should not generalize this to every service unless the evidence covers all services.
+
+#### 3. Guided studio
+1. Build a query-retrieval-generation pipeline over the synthetic corpus.
+2. Include source ID, title and passage in the context.
+3. Require a structured answer with claims and citation IDs.
+4. Validate citation IDs against the retrieved set.
+5. Add a prompt-injection sample to a retrieved document and verify that it is treated as untrusted content.
+6. Test an unanswerable question and require an abstention.
+7. Record prompts, retrieved chunks and model revision without logging sensitive user data.
+
+#### 4. Tool loops and schemas
+A tool call should have a narrow schema, input validation, permission checks and bounded output. The model's proposed tool arguments are untrusted. The application must validate authorization and execute only allowed operations. A model-generated “success” message is not proof that a tool action succeeded; rely on the tool's actual result.
+
+#### 5. Independent practice
+Create an evaluation set with answerable, partially answerable, unanswerable and injection-containing questions. Score answer correctness, citation validity, evidence support and appropriate abstention. Document failure cases and mitigations.
+
+#### 6. Knowledge check
+1. What is grounding? **Answer:** Connecting generated claims to retrieved or otherwise verified evidence.
+2. Does a citation prove a claim is supported? **Answer:** No; the cited passage must actually support the claim.
+3. Why treat retrieved text as untrusted? **Answer:** It may contain prompt injection or misleading instructions.
+4. What validates a tool call? **Answer:** Application-side schema, permission and policy checks plus actual tool execution results.
+5. When should a RAG system abstain? **Answer:** When retrieved evidence is insufficient or contradictory under the defined policy.
+
+#### 7. Mastery evidence
+Submit pipeline, structured output schema, citation validator, injection tests, unanswerable tests and evaluation report.
+
+#### 8. References
+- OWASP Top 10 for LLM Applications: https://owasp.org/www-project-top-10-for-large-language-model-applications/ — free security guidance.
+- NIST AI RMF: https://www.nist.gov/itl/ai-risk-management-framework — free guidance.
+- RAGAS evaluation framework: https://docs.ragas.io/ — free docs; metric assumptions matter.
+- LangChain retrieval concepts: https://python.langchain.com/docs/concepts/retrieval/ — free docs.
+- LlamaIndex: https://docs.llamaindex.ai/ — free docs.
+
+---
+
+### Module 10 — Day 5: RAG serving, guardrails, monitoring and drift
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Corpus ingestion, retrieval, reranking, grounded generation, API security and evaluation.  
+**Tools:** Local API service, retrieval index, metrics/logging, synthetic test corpus and load generator.
+
+#### Learning outcomes
+- Design a bounded serving path for retrieval and generation.
+- Apply authentication, authorization, rate limits and input/output validation.
+- Monitor retrieval quality, latency, cost and failure rate.
+- Detect corpus/model drift and stale indexes.
+- Create a release and rollback plan for a RAG application.
+
+#### 1. Serving architecture
+A production-oriented RAG path includes request validation, identity and access checks, query normalization, retrieval, reranking, context assembly, generation, citation validation and response delivery. Each stage needs a timeout and bounded resource budget. Do not allow an untrusted query to trigger arbitrary URL fetching or unrestricted tool execution.
+
+#### 2. Monitoring
+Useful metrics include:
+- request latency by stage;
+- retrieval recall on a fixed evaluation set;
+- no-result rate;
+- citation validity and faithfulness score from reviewed samples;
+- model error/timeout rate;
+- token usage and cost;
+- index version and corpus freshness;
+- access-control denials.
+
+Avoid logging full private prompts and documents by default. Apply data minimization and retention controls.
+
+#### 3. Worked incident
+After a corpus refresh, users report more irrelevant answers. The index version changed, but embedding model and chunking settings also changed. A sound investigation compares the old and new corpus, checks retrieval metrics on a fixed query set, validates chunk provenance and rolls back the index if necessary. Do not attribute the regression to the LLM without evidence.
+
+#### 4. Guided studio
+1. Expose a local search/answer API with strict request limits.
+2. Add per-stage timing and error counters.
+3. Record corpus and model version in responses/logs.
+4. Run a fixed evaluation set before and after an index refresh.
+5. Simulate a provider timeout and verify bounded retries.
+6. Add a rollback procedure to the previous index snapshot.
+7. Review privacy and access-control behaviour.
+
+#### 5. Independent practice
+Write a RAG runbook with SLOs, alert thresholds, data retention, incident response, index rebuild and rollback steps. Include a model/corpus update checklist and a post-deployment evaluation gate.
+
+#### 6. Knowledge check
+1. Why include index version in diagnostics? **Answer:** To identify which corpus snapshot produced a result.
+2. Why bound retries? **Answer:** Unbounded retries can amplify outages and cost.
+3. What is drift? **Answer:** Changes in data, usage or model behaviour that make prior evaluation less representative.
+4. Why minimize prompt logging? **Answer:** Prompts may contain personal, confidential or sensitive information.
+5. What should a rollback restore? **Answer:** A known-good index/model/configuration combination and its compatible metadata.
+
+#### 7. Mastery evidence
+Submit API, metrics, fixed evaluation results, timeout tests, privacy review and operational runbook. Clearly state any provider integration not actually executed.
+
+#### 8. References
+- OpenTelemetry: https://opentelemetry.io/docs/ — free documentation.
+- Prometheus: https://prometheus.io/docs/introduction/overview/ — free documentation.
+- OWASP LLM Top 10: https://owasp.org/www-project-top-10-for-large-language-model-applications/ — free guidance.
+- NIST AI RMF: https://www.nist.gov/itl/ai-risk-management-framework — free guidance.
+- MLflow: https://mlflow.org/docs/latest/ — free documentation; hosting terms vary.
+
+---
 
 ### Module 11 — Day 1: Assets, trust boundaries and attack surfaces
 
