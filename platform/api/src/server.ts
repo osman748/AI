@@ -17,7 +17,7 @@ function awsEncode(value: string) {
 }
 
 function presignStorageObject(method: "PUT" | "GET" | "HEAD" | "DELETE", objectKey: string, expiresSeconds = 900) {
-  const endpoint = process.env.AWS_ENDPOINT_URL_S3?.replace(/\\/+$/, "");
+  const endpoint = process.env.AWS_ENDPOINT_URL_S3?.replace(/\/+$/, "");
   const accessKeyId = process.env.AWS_ACCESS_KEY_ID;
   const secretAccessKey = process.env.AWS_SECRET_ACCESS_KEY;
   const region = process.env.AWS_REGION || "us-east-2";
@@ -26,7 +26,7 @@ function presignStorageObject(method: "PUT" | "GET" | "HEAD" | "DELETE", objectK
   const host = new URL(endpoint).host;
   const canonicalUri = "/" + awsEncode(bucket) + "/" + objectKey.split("/").map(awsEncode).join("/");
   const now = new Date();
-  const amzDate = now.toISOString().replace(/[:-]|\\.\\d{3}/g, "");
+  const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, "");
   const dateStamp = amzDate.slice(0, 8);
   const scope = dateStamp + "/" + region + "/s3/aws4_request";
   const params: Record<string, string> = {
@@ -37,8 +37,8 @@ function presignStorageObject(method: "PUT" | "GET" | "HEAD" | "DELETE", objectK
     "X-Amz-SignedHeaders": "host"
   };
   const canonicalQuery = Object.keys(params).sort().map(key => awsEncode(key) + "=" + awsEncode(params[key])).join("&");
-  const canonicalRequest = [method, canonicalUri, canonicalQuery, "host:" + host + "\\n", "host", "UNSIGNED-PAYLOAD"].join("\\n");
-  const stringToSign = ["AWS4-HMAC-SHA256", amzDate, scope, createHash("sha256").update(canonicalRequest).digest("hex")].join("\\n");
+  const canonicalRequest = [method, canonicalUri, canonicalQuery, "host:" + host + "\n", "host", "UNSIGNED-PAYLOAD"].join("\n");
+  const stringToSign = ["AWS4-HMAC-SHA256", amzDate, scope, createHash("sha256").update(canonicalRequest).digest("hex")].join("\n");
   const hmac = (key: Buffer | string, value: string) => createHmac("sha256", key).update(value).digest();
   const dateKey = hmac("AWS4" + secretAccessKey, dateStamp);
   const regionKey = hmac(dateKey, region);
