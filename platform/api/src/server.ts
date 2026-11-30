@@ -48,6 +48,47 @@ function presignStorageObject(method: "PUT" | "GET" | "HEAD" | "DELETE", objectK
   return endpoint + canonicalUri + "?" + canonicalQuery + "&X-Amz-Signature=" + signature;
 }
 
+let privateStorageVerified = false;
+
+async function verifyPrivateStorage() {
+  const configured = Boolean(process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY && process.env.AWS_ENDPOINT_URL_S3 && process.env.NOVA_STORAGE_BUCKET);
+  if (!configured) return false;
+  const objectKey = "health-check/" + randomUUID() + ".txt";
+  const expected = Buffer.from("Nova private object storage verification");
+  let uploaded = false;
+  try {
+    const put = await fetch(presignStorageObject("PUT", objectKey, 60), {
+      method: "PUT",
+      headers: { "Content-Type": "text/plain" },
+      body: new Uint8Array(expected),
+      signal: AbortSignal.timeout(10000)
+    });
+    if (!put.ok) throw new Error("Storage write check returned HTTP " + put.status);
+    uploaded = true;
+    const head = await fetch(presignStorageObject("HEAD", objectKey, 60), { method: "HEAD", signal: AbortSignal.timeout(10000) });
+    if (!head.ok || Number(head.headers.get("content-length") || 0) !== expected.length) throw new Error("Storage HEAD check failed.");
+    const get = await fetch(presignStorageObject("GET", objectKey, 60), { signal: AbortSignal.timeout(10000) });
+    if (!get.ok) throw new Error("Storage read check returned HTTP " + get.status);
+    const actual = Buffer.from(await get.arrayBuffer());
+    if (!actual.equals(expected)) throw new Error("Storage read-back content did not match.");
+    const removed = await fetch(presignStorageObject("DELETE", objectKey, 60), { method: "DELETE", signal: AbortSignal.timeout(10000) });
+    if (!removed.ok) throw new Error("Storage cleanup returned HTTP " + removed.status);
+    uploaded = false;
+    privateStorageVerified = true;
+    console.log("Private object storage verification passed (write, head, read, delete).");
+    return true;
+  } catch (error) {
+    privateStorageVerified = false;
+    console.error("Private object storage verification failed:", error instanceof Error ? error.message : "unknown error");
+    return false;
+  } finally {
+    if (uploaded) {
+      try { await fetch(presignStorageObject("DELETE", objectKey, 60), { method: "DELETE", signal: AbortSignal.timeout(5000) }); }
+      catch { console.error("Private storage health-check cleanup failed."); }
+    }
+  }
+}
+
 const app = express();
 const port = Number(process.env.PORT || 4000);
 const allowedOrigins = (process.env.FRONTEND_ORIGIN || "http://localhost:5173").split(",").map(s => s.trim());
@@ -99,7 +140,7 @@ async function createAuthToken(userId: string, type: "EMAIL_VERIFICATION" | "PAS
 app.get("/api/health", (_req, res) => res.json({ status: "ok", service: "nova-api" }));
 app.get("/api/health/ready", asyncRoute(async (_req, res) => {
   await prisma.$queryRaw`SELECT 1`;
-  return res.json({ status: "ready", database: "connected", features: { privateStorageConfigured: Boolean(process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY && process.env.AWS_ENDPOINT_URL_S3 && process.env.NOVA_STORAGE_BUCKET) } });
+  return res.json({ status: "ready", database: "connected", features: { privateStorageConfigured: Boolean(process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY && process.env.AWS_ENDPOINT_URL_S3 && process.env.NOVA_STORAGE_BUCKET), privateStorageVerified } });
 }));
 
 const researchLimiter = rateLimit({ windowMs: 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false });
@@ -755,4 +796,4 @@ app.use((err: unknown, _req: express.Request, res: express.Response, _next: expr
   return res.status(500).json({ error: "Unexpected server error." });
 });
 
-app.listen(port, () => console.log(`Nova API listening on :${port}`));
+void verifyPrivateStorage().finally(() => app.listen(port, () => console.log(`Nova API listening on :${port}`)));
