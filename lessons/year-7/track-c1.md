@@ -66,73 +66,91 @@ Submit scope/rules-of-engagement document, lab network diagram, VM configuration
 - MITRE ATT&CK: https://attack.mitre.org/ — knowledge base for defensive analysis; not authorisation to test.
 - VirtualBox documentation: https://www.virtualbox.org/wiki/Documentation — free official documentation.
 
-## Day 2: PE/ELF executable formats and static triage
+## Day 2: Executable formats, file metadata and static triage
 
-**Study time:** 110–140 minutes  
-**Prerequisites:** C basics, compilation, linking, binary/hexadecimal notation and operating-system process concepts.  
-**Tools:** readelf, objdump, file, strings, sha256sum and a benign locally compiled sample.
+**Study time:** 100–130 minutes  
+**Prerequisites:** C compilation, hexadecimal notation, operating-system processes and the isolated lab from Day 1.  
+**Tools:** Linux `file`, `readelf`, `objdump`, `strings`, checksums and a synthetic compiled program.
 
 ### Learning outcomes
-1. Distinguish executable file formats and their metadata structures.
-2. Identify headers, sections/segments, symbols, imports and relocations at a conceptual level.
-3. Use static inspection tools on a benign sample.
-4. Explain why strings/imports are clues rather than proof of behaviour.
-5. Produce a reproducible static-triage report.
+1. Identify common executable and object-file formats.
+2. Explain ELF headers, sections, segments, symbols and dynamic dependencies.
+3. Use static inspection tools without executing a sample.
+4. Distinguish file metadata from evidence of malicious behaviour.
+5. Produce a triage record with hashes, tool versions and confidence limits.
 
-### 1. PE and ELF
-ELF is commonly used on Unix-like systems; PE is commonly used on Windows. Both describe executable/object file structure, including architecture, entry point, metadata and loadable content. They are not interchangeable formats. An executable can also be stripped, packed or transformed, limiting what static metadata reveals.
+### 1. What an executable contains
+On Linux, ELF (Executable and Linkable Format) files contain headers and metadata that describe architecture, entry points, sections, segments and symbols. Sections organize linker/compiler information such as code, data and symbol tables. Segments describe regions relevant to loading and runtime memory mapping. These are related but not identical views.
 
-### 2. Sections and segments
-Sections organise content for linking and analysis; segments describe how parts of the file are mapped for execution/loading. A section name is a convention, not a guarantee of semantics. Understand file offsets versus virtual addresses: they are different coordinate systems and require the format's mapping rules to relate them.
+A file extension is not reliable evidence of its format. The `file` utility inspects content signatures and metadata, but its result is a classification, not a security verdict.
 
-### 3. Worked benign sample
-Compile a tiny program that prints a message and exits. Record its hash, then inspect:
-- file type and architecture;
-- ELF/PE header and entry point;
-- section/segment table;
-- dynamic dependencies/imports;
-- symbols and relocation information;
-- printable strings.
+### 2. Worked inspection
+Compile a harmless local program:
+```c
+#include <stdio.h>
+int main(void) {
+    puts("Nova static analysis lab");
+    return 0;
+}
+```
 
-Compare a debug build with a stripped build. Explain which metadata disappears and why debugging/reverse engineering becomes harder.
+Then inspect it without running:
+```sh
+sha256sum sample
+file sample
+readelf -h sample
+readelf -S sample
+readelf -l sample
+readelf -d sample
+objdump -h sample
+strings -n 6 sample
+```
 
-### 4. Strings and imports are not verdicts
-A suspicious-looking string or imported API can have benign uses. A missing string does not prove the behaviour is absent; it may be constructed dynamically or compressed. Static triage creates hypotheses that need validation, not an automatic malware classification.
+Record the architecture, ELF class, endianness, entry point, loadable segments, dynamic dependencies and visible strings. A string may be unused data, and an imported library does not prove that the program calls a particular function.
 
-### 5. Guided lab
-1. Compile a benign C program with debug symbols.
-2. Record SHA-256 and file metadata.
-3. Inspect headers with readelf or an equivalent tool.
-4. Inspect disassembly with objdump.
-5. List dynamic dependencies and symbols.
-6. Compare with a stripped build.
-7. Create a table mapping each observation to a hypothesis and confidence level.
-8. Reproduce the same report from a clean VM snapshot.
+### 3. Static triage workflow
+1. Preserve the original sample read-only.
+2. Calculate a cryptographic hash.
+3. Identify file type and architecture.
+4. Inspect headers, sections and segments.
+5. Inspect imports, symbols and strings.
+6. Compare with a known-good build or source if available.
+7. Record what is known, inferred and unknown.
 
-### 6. Independent practice
-Analyse a second benign open-source executable built from source. Compare architecture, imported libraries, entry point, symbols and sections. Identify one observation that initially suggested a behaviour but was disproved by source or controlled execution. Cite the source revision and licence.
+Never execute an unknown sample merely because static inspection is inconclusive.
 
-### 7. Knowledge check
-1. What is the difference between a section and a segment?  
-   **Answer:** Sections organise file content for linking/analysis; segments describe mapped regions for loading/execution.
-2. Does an imported API prove that a program called it at runtime?  
-   **Answer:** No. It indicates a dependency/reference, not necessarily executed behaviour.
-3. What is stripping?  
-   **Answer:** Removing some symbol/debug metadata from a binary.
-4. Why distinguish file offsets from virtual addresses?  
-   **Answer:** They refer to different address spaces and require format-specific mapping.
-5. What is the correct output of static triage?  
-   **Answer:** A reproducible set of observations, hypotheses and confidence—not an unsupported verdict.
+### 4. Guided lab
+1. Compile the harmless program with and without debug symbols.
+2. Compare file size, symbol table and section metadata.
+3. Build a static executable if your toolchain supports it and compare dynamic dependencies.
+4. Strip symbols from a copy and observe what information is lost.
+5. Hash each file and ensure the original artifact remains unchanged.
+6. Explain why section names and strings alone do not prove runtime behaviour.
 
-### 8. Mastery evidence
-Submit the benign source, build commands, file hash, header/section/import/symbol outputs, debug-versus-stripped comparison and a confidence-labelled triage report.
+### 5. Independent practice
+Write a static triage report for three self-compiled binaries: debug, stripped and dynamically linked. Include hash, format, architecture, entry point, segment summary, dependencies and a confidence statement. Do not label any binary malicious without behavioural evidence and a defined detection criterion.
 
-### 9. References
-- ELF specification and ABI resources: https://refspecs.linuxfoundation.org/elf/ — free reference material.
-- Microsoft PE format: https://learn.microsoft.com/en-us/windows/win32/debug/pe-format — free official documentation.
-- GNU Binutils documentation: https://sourceware.org/binutils/docs/ — free official tool documentation.
-- LLVM Object and Debug Info documentation: https://llvm.org/docs/ — free official documentation.
-- man7 ELF: https://man7.org/linux/man-pages/man5/elf.5.html — free manual page.
+### 6. Knowledge check
+1. What is ELF?  
+   **Answer:** A common executable and object-file format used on Unix-like systems.
+2. What is the difference between a section and a segment?  
+   **Answer:** Sections organize link-time content; segments describe loadable/runtime mappings.
+3. Does a suspicious string prove malicious behaviour?  
+   **Answer:** No. It is one clue that requires context and corroboration.
+4. Why hash a sample before analysis?  
+   **Answer:** To identify the exact artifact and detect unintended changes.
+5. Does `readelf` execute the program?  
+   **Answer:** No. It inspects ELF metadata.
+
+### 7. Mastery evidence
+Submit hashes, command transcript, annotated ELF header and segment summary, dependency analysis and limitations. All analyzed binaries must be self-built or explicitly provided for the exercise.
+
+### 8. References
+- System V ABI, ELF specification: https://refspecs.linuxfoundation.org/elf/elf.pdf — free technical specification.
+- Linux man-pages, `elf(5)`: https://man7.org/linux/man-pages/man5/elf.5.html — free manual.
+- GNU Binutils documentation: https://sourceware.org/binutils/docs/ — free tool documentation.
+- LLVM Object File formats documentation: https://llvm.org/docs/ — free tool documentation.
+- Reproducible Builds documentation: https://reproducible-builds.org/docs/ — free guidance.
 
 ## Day 3: Ghidra navigation, disassembly and control-flow reasoning
 
@@ -197,64 +215,74 @@ Submit the toy source/build configuration, Ghidra project notes, architecture/AB
 - Microsoft x64 calling convention: https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention — free official documentation.
 - Compiler Explorer: https://godbolt.org/ — useful for comparing compiler output; do not upload proprietary code.
 
-## Day 4: Dynamic analysis, debugging and state observation
+## Day 4: Dynamic analysis in an isolated laboratory
 
 **Study time:** 110–140 minutes  
-**Prerequisites:** Safe lab setup, executable formats, functions, registers and memory basics.  
-**Tools:** GDB or LLDB, Ghidra debugger where appropriate, benign toy binary and isolated VM.
+**Prerequisites:** Day 1 isolation rules, ELF inspection, Ghidra navigation, process and memory basics.  
+**Tools:** Disposable VM, debugger such as GDB, system-call tracer such as strace, a harmless self-built program and synthetic input files.
 
 ### Learning outcomes
-1. Set breakpoints and step through a benign program.
-2. Inspect registers, stack frames and memory safely.
-3. Correlate runtime state with static disassembly.
-4. Explain how input changes affect program control flow.
-5. Preserve reproducible logs and avoid executing unknown samples outside the lab.
+1. Distinguish static analysis from dynamic analysis.
+2. Observe process execution, system calls and memory state in a controlled environment.
+3. Set breakpoints and inspect registers, stack frames and variables in a program you own.
+4. Correlate runtime observations with source and disassembly.
+5. Explain why observed behaviour is limited to the tested inputs and environment.
 
-### 1. Static versus dynamic analysis
-Static analysis inspects program artefacts without executing the target. Dynamic analysis observes behaviour during controlled execution. Neither is complete: static analysis may miss dynamically constructed behaviour, while dynamic analysis only observes the paths exercised by the chosen inputs and environment.
+### 1. Static and dynamic evidence
+Static analysis inspects a program without executing it. Dynamic analysis observes a program while it runs. Static evidence can identify imports, control-flow structure and suspicious constants; dynamic evidence can show actual paths, system calls and memory effects for a particular execution.
 
-Use a benign toy program for this lesson. Unknown or malicious samples require an approved malware-analysis environment and specialist containment; do not run them on a normal workstation.
+Neither approach is complete. A program may behave differently for different inputs, environment variables, time, permissions or network conditions. Dynamic analysis can also alter timing and behaviour because instrumentation adds overhead.
 
-### 2. Debugger fundamentals
-A breakpoint pauses execution at a selected location. Stepping can execute one instruction or one source-level statement. A stack backtrace shows active call frames. Register and memory inspection reveals current machine state. Debug symbols improve source correlation but are not required for instruction-level analysis.
+### 2. Worked example: observe a file read
+Build a harmless C program that opens a local test file, reads a bounded number of bytes and prints the count. Run it under:
+```sh
+strace -e trace=openat,read,close ./reader sample.txt
+```
+Then use GDB to set a breakpoint at the read-handling function, step through the call and inspect the return value. Compare the observed calls with the source code. Do not trace personal files or processes outside the lab.
 
-### 3. Worked trace
-A toy function accepts an integer, checks whether it lies in a permitted range and returns a status code. Set a breakpoint at the function entry and record the input argument according to the ABI. Step through the comparison and conditional branch for one valid and one invalid input. Record the branch taken and returned value. Repeat with compiler optimisation enabled and note changes in source correspondence.
+### 3. Debugger essentials
+A debugger can:
+- set a breakpoint at a source line or function;
+- continue until the next breakpoint;
+- step over or into a function;
+- inspect local variables and registers;
+- view stack frames;
+- examine memory addresses.
+
+Optimized binaries may remove or transform variables, making source-level inspection incomplete. Use a debug build for the first exercise and compare with an optimized build afterwards.
 
 ### 4. Guided lab
-1. Compile the toy program with debug information.
-2. Start GDB/LLDB and set a breakpoint at the validation function.
-3. Run with a valid input and inspect the call stack.
-4. Step through the comparison and branch.
-5. Repeat with an invalid input.
-6. Inspect the return register and caller behaviour.
-7. Compare with Ghidra's static control-flow graph.
-8. Save command transcript and tool versions.
-9. Restore the VM snapshot after the experiment.
+1. Compile a simple file-reader with debug symbols.
+2. Use GDB to break before and after a read call.
+3. Record the return value for a normal file, an empty file and a missing file.
+4. Run strace and identify open, read and close operations.
+5. Compare the trace with source-level expectations.
+6. Repeat with an optimized build and document differences.
+7. Restore the VM snapshot after the exercise.
 
 ### 5. Independent practice
-Create a small state-transition table for a parser or validation function and verify each transition using debugger evidence. Include one path that is not reached by your test inputs and explain why dynamic analysis cannot prove that the path does not exist.
+Create a dynamic-analysis report with sample hash, VM snapshot ID, environment, exact input, commands, observed system calls, debugger observations and conclusion. Include one example of behaviour that cannot be inferred from the single run. Do not execute unknown malware or connect samples to the internet.
 
 ### 6. Knowledge check
-1. Does dynamic analysis prove all possible program behaviours?  
-   **Answer:** No. It observes only the paths exercised under the tested environment and inputs.
-2. What is a breakpoint?  
-   **Answer:** A debugger instruction to pause execution at a defined location or condition.
-3. Why inspect the ABI before reading arguments from registers?  
-   **Answer:** Argument locations vary by architecture and calling convention.
-4. What does a backtrace show?  
-   **Answer:** The active call stack and calling relationships at the pause point.
-5. Why restore the lab snapshot?  
-   **Answer:** To return the environment to a known baseline and reduce contamination between experiments.
+1. What does dynamic analysis observe?  
+   **Answer:** Runtime behaviour under a particular execution, input and environment.
+2. Does one execution prove all program paths?  
+   **Answer:** No. It only exercises a subset of possible behaviour.
+3. Why can optimized code be harder to debug?  
+   **Answer:** Variables and control flow may be transformed or removed.
+4. What does strace show on Linux?  
+   **Answer:** System calls and signals observed for the traced process.
+5. Why isolate the lab?  
+   **Answer:** To reduce risk to host systems and unrelated networks.
 
 ### 7. Mastery evidence
-Submit source/build instructions, debugger transcript, valid/invalid execution traces, register/stack notes, static/dynamic comparison and a reproducibility record.
+Submit source, debug build, strace transcript, GDB notes and a comparison between static predictions and runtime observations. Include sample hash and environment details.
 
 ### 8. References
-- GDB documentation: https://sourceware.org/gdb/documentation/ — free official documentation.
-- LLDB documentation: https://lldb.llvm.org/ — free official documentation.
-- Ghidra debugger documentation: https://ghidra-sre.org/ — free project resources.
-- NIST SP 800-115: https://csrc.nist.gov/pubs/sp/800/115/final — free testing guidance.
+- GDB documentation: https://sourceware.org/gdb/documentation/ — free tool reference.
+- strace manual: https://strace.io/ — free tool documentation.
+- Linux man-pages: https://man7.org/linux/man-pages/ — free system-call references.
+- NIST SP 800-86, *Guide to Integrating Forensic Techniques into Incident Response*: https://csrc.nist.gov/pubs/sp/800/86/final — free official guidance.
 
 ## Day 5: Memory-safety vulnerability classes and defensive mitigations
 
@@ -326,71 +354,70 @@ Submit vulnerable and corrected source, compiler flags, sanitizer output, root-c
 - CWE database: https://cwe.mitre.org/ — free weakness taxonomy.
 - OWASP Input Validation Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html — free defensive guidance.
 
-## Day 6: Coverage-guided fuzzing and crash triage
+## Day 6: Fuzz testing, sanitizers and property-based validation
 
 **Study time:** 110–140 minutes  
-**Prerequisites:** C programming, parser input validation, sanitizers and software testing.  
-**Tools:** libFuzzer or AFL++ in a disposable local VM, compiler sanitizers and a purpose-built toy parser.
+**Prerequisites:** C parsing, input validation, unit testing, compiler instrumentation and the isolated lab.  
+**Tools:** libFuzzer or AFL++ in a local VM, AddressSanitizer, a small parser you own and a bounded synthetic corpus.
 
 ### Learning outcomes
-1. Explain mutation-based and coverage-guided fuzzing.
-2. Build a fuzz target with a bounded input contract.
-3. Run fuzzing with memory/undefined-behaviour sanitizers.
-4. Minimise a crash-inducing input and produce a deterministic regression test.
-5. Distinguish a reproducible defect from a transient environmental failure.
+1. Explain fuzz testing and distinguish mutation-based from generation-based approaches.
+2. Create a small fuzz target for a parser you own.
+3. Use sanitizers to detect memory errors during fuzz execution.
+4. Minimize and preserve a crashing input as a regression case.
+5. Set time, memory and input-size limits for a safe fuzzing campaign.
 
-### 1. Fuzzing model
-A fuzzer generates many inputs and observes coverage, crashes, timeouts or sanitizer findings. Coverage-guided fuzzers use feedback to prioritise inputs that exercise new code paths. A corpus contains seed inputs; mutations create new candidates. Fuzzing is most effective when the target is deterministic, fast and has a clear input boundary.
+### 1. What fuzzing does
+Fuzz testing supplies many inputs to a program, often mutating a seed corpus or generating values from a grammar. The goal is to discover crashes, hangs, assertion failures or invariant violations. A fuzzer explores inputs; it does not prove correctness.
 
-Fuzzing does not prove absence of defects. It explores a search space according to its engine, seed corpus, instrumentation and time budget.
+Coverage-guided fuzzers use instrumentation to favour inputs that reach new code paths. Sanitizers can detect certain memory defects during execution. The combination is powerful for local parsers and libraries.
 
-### 2. Safe target selection
-Use a local parser written for the course, such as a parser for a simple arithmetic expression or length-prefixed record. Do not fuzz public websites, third-party network services or production endpoints without explicit written authorisation and agreed rate limits.
+### 2. Worked harness concept
+A fuzz target should accept arbitrary bytes and pass them to a bounded parser that returns success or a controlled error. It must not perform external network operations, modify real files or access secrets. The harness should treat all input as untrusted and avoid unbounded allocations.
 
-### 3. Worked workflow
-1. Create a small parser function that accepts a byte pointer and length.
-2. Define expected behaviour for empty, malformed and oversized inputs.
-3. Compile with coverage instrumentation and sanitizers.
-4. Seed a corpus with valid and invalid examples.
-5. Run the fuzzer with a bounded time and memory budget.
-6. If a crash occurs, save the exact input and reproduce it.
-7. Minimise the input while preserving the failure.
-8. Fix the root cause and add the minimized input as a regression test.
+### 3. Guided lab
+1. Write a parser for a small length-prefixed record format.
+2. Define the valid grammar and maximum record size.
+3. Create seed inputs for empty, valid, truncated and oversized records.
+4. Compile with AddressSanitizer and the selected fuzzer.
+5. Run for a short, bounded interval in the VM.
+6. If a crash occurs, save the exact input, minimize it and reproduce it directly.
+7. Fix the defect and add the minimized input as a regression test.
+8. Repeat with a new seed set and record coverage growth.
 
-### 4. Guided lab
-1. Implement a parser entry point suitable for a fuzz harness.
-2. Ensure it does not perform network access, modify host files or consume unbounded memory.
-3. Add maximum input and recursion limits.
-4. Run libFuzzer or AFL++ with sanitizers in the disposable VM.
-5. Record corpus size, coverage, execution count and time.
-6. Reproduce one discovered crash.
-7. Minimise the input and inspect the sanitizer stack trace.
-8. Patch the bug and verify the regression test fails before the patch and passes after it.
+### 4. Property-based tests
+In addition to fuzzing, state properties:
+- parsing a valid record then serializing it should preserve the logical fields;
+- parsing a truncated record should return an error, not read beyond the input;
+- accepted lengths never exceed the configured maximum;
+- repeated parsing of the same bytes should produce the same result.
+
+Property-based testing checks general invariants over generated values, while fuzzing often focuses on unexpected byte sequences and coverage.
 
 ### 5. Independent practice
-Fuzz a second parser or file-format reader you wrote yourself. Compare a hand-built seed corpus with a generated corpus. Explain the effect of dictionary tokens, input size limits and deterministic behaviour. Do not use the fuzzer against software outside your authorised local scope.
+Prepare a bounded fuzzing report with harness source, compiler flags, fuzzer version, corpus checksums, time limit, memory limit, crashes found, minimized reproducers, fixes and regression tests. Do not run fuzzers against production services or third-party binaries.
 
 ### 6. Knowledge check
-1. What does coverage-guided fuzzing optimise for?  
-   **Answer:** Inputs that explore new instrumented code paths or coverage states.
-2. Why use sanitizers with a fuzzer?  
-   **Answer:** They help detect memory and undefined-behaviour defects during execution.
-3. What is corpus minimisation?  
-   **Answer:** Reducing a set of inputs while preserving useful coverage or a particular failure.
-4. Does fuzzing prove the target is defect-free?  
-   **Answer:** No. It explores only a subset of possible inputs and paths.
-5. Why impose input and resource limits?  
-   **Answer:** To keep the experiment bounded and prevent uncontrolled resource consumption.
+1. Does fuzzing prove that a parser is secure?  
+   **Answer:** No. It explores a finite set of inputs and can reveal defects but cannot prove absence.
+2. What does coverage-guided fuzzing use to guide input generation?  
+   **Answer:** Instrumentation feedback about code paths or coverage.
+3. Why minimize a crashing input?  
+   **Answer:** A smaller reproducer makes root-cause analysis and regression testing easier.
+4. Why combine fuzzing with sanitizers?  
+   **Answer:** Sanitizers can detect memory errors reached during fuzz execution.
+5. Why bound time and memory?  
+   **Answer:** To keep experiments controlled and prevent resource exhaustion.
 
 ### 7. Mastery evidence
-Submit fuzz harness, compiler command, seed corpus, run configuration, coverage/crash summary, minimized reproducer, root-cause analysis, patch and regression test.
+Submit harness, corpus, flags, bounded run log, minimized test cases, fixes and regression suite. Explain the properties tested and the limits of the campaign.
 
 ### 8. References
-- LLVM libFuzzer documentation: https://llvm.org/docs/LibFuzzer.html — free official documentation.
-- AFL++ documentation: https://aflplus.plus/docs/ — free project documentation.
-- OSS-Fuzz documentation: https://google.github.io/oss-fuzz/ — free guidance for authorised open-source projects.
-- CWE database: https://cwe.mitre.org/ — free weakness taxonomy.
-- NIST Secure Software Development Framework: https://csrc.nist.gov/pubs/sp/800/218/final — free government guidance.
+- LLVM libFuzzer documentation: https://llvm.org/docs/LibFuzzer.html — free tool documentation.
+- AFL++ documentation: https://aflplus.plus/docs/ — free tool documentation.
+- Google OSS-Fuzz: https://google.github.io/oss-fuzz/ — free project guidance; intended for projects with authorization.
+- Hypothesis documentation: https://hypothesis.readthedocs.io/ — free Python property-based testing documentation.
+- AddressSanitizer: https://clang.llvm.org/docs/AddressSanitizer.html — free tool documentation.
 
 ## Day 7: Authorized CTF reverse engineering and challenge methodology
 

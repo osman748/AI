@@ -87,478 +87,603 @@ Submit both algorithms, scoring assumptions, complete matrix and traceback for a
 - Smith and Waterman (1981), Identification of common molecular subsequences — original paper; access model depends on publisher/library.
 - EMBL-EBI training, sequence alignment: https://www.ebi.ac.uk/training/ — free educational material.
 
-## Day 2: FASTQ quality, reference alignment and variant calling concepts
+## Day 2: FASTQ quality, BWA mapping and variant-calling concepts
 
 **Study time:** 120–150 minutes  
-**Prerequisites:** DNA sequencing basics, probability/logarithms, file formats and command-line use.  
-**Tools:** Python/Biopython, samtools, BWA or another documented aligner, a small public teaching dataset and local compute. Do not use identifiable clinical data without explicit authorisation.
+**Prerequisites:** Day 1 alignment, DNA base notation, probability, file formats and Linux command-line use.  
+**Tools:** FastQC, a read mapper such as BWA, SAMtools and a variant caller in a controlled teaching environment. Use a small public teaching dataset or synthetic reads; do not use identifiable human genomic data without proper authorization.
 
 ### Learning outcomes
-1. Explain FASTQ records and Phred quality scores.
-2. Distinguish reference alignment from variant calling.
-3. Explain SAM/BAM/CRAM roles and common alignment fields.
-4. Identify how mapping quality, base quality and coverage influence variant confidence.
-5. Document reference genome, tool versions, parameters and data provenance.
+1. Explain the FASTQ record structure and Phred quality scores.
+2. Interpret per-base quality, adapter content and sequence duplication reports.
+3. Explain reference indexing and short-read alignment at a high level.
+4. Distinguish SAM, BAM, VCF and reference genome files.
+5. Describe the conceptual stages from aligned reads to candidate variants and identify sources of false calls.
 
-### 1. FASTQ structure
-A FASTQ record typically contains four lines: identifier, sequence, separator and quality string. Each quality character encodes a Phred quality score under a specified encoding. A Phred score Q is related to estimated base-call error probability p by Q = −10 log10(p). Thus Q30 corresponds to an estimated error probability of 0.001 under the Phred model.
+### 1. FASTQ records
+A FASTQ record commonly contains four lines:
+1. read identifier;
+2. sequence;
+3. separator line, commonly `+`;
+4. quality characters encoding per-base quality scores.
 
-Quality scores are estimates from the sequencing instrument/base caller, not guarantees that a particular base is correct.
+A Phred quality score Q is related to the probability p of an incorrect base call by `Q = −10 log10(p)`. Thus Q20 corresponds to an estimated 1% error probability, and Q30 corresponds to 0.1%, under the Phred model. Quality scores are estimates, not guarantees.
 
-### 2. Reference alignment
-An aligner maps reads to positions in a reference genome. The output records alignment coordinates, flags, mapping quality, CIGAR operations and optional tags. A read may be unmapped, map to multiple locations or have low confidence. The reference assembly and version must be recorded because coordinates are meaningless without the reference.
+### 2. Worked quality calculation
+For Q30:
+`p = 10^(−Q/10) = 10^(−3) = 0.001`.
 
-### 3. Variant calling
-A variant caller examines aligned reads and estimates whether observed differences from the reference represent variants. Evidence may include depth, allele balance, base quality, mapping quality, strand bias and local sequence context. A variant call is a computational inference, not a clinical diagnosis. Clinical interpretation requires validated pipelines, qualified review and appropriate governance.
+For Q20:
+`p = 10^(−2) = 0.01`.
 
-### 4. Worked quality calculation
-If a base has Phred Q20, the estimated error probability is 10^(-2) = 0.01, or 1%. For Q30, it is 0.001, or 0.1%. A ten-point increase in Phred score corresponds to a tenfold decrease in estimated error probability. Explain why a high-quality base can still be misplaced if the read alignment is ambiguous.
+A Q30 base is therefore estimated to have one-tenth the error probability of a Q20 base. Do not average quality scores by simply averaging their Q values when you need an average error probability; convert to probabilities and state the aggregation method.
+
+### 3. Quality-control workflow
+A responsible short-read workflow often includes:
+- verify sample identifiers and metadata;
+- inspect read length and quality distributions;
+- detect adapters and overrepresented sequences;
+- determine whether trimming is justified;
+- record all tool versions and parameters;
+- map reads to a named reference build;
+- inspect mapping rate, coverage and duplicate metrics.
+
+Trimming should not be automatic. Over-trimming can remove useful bases and introduce bias. Decide from evidence and preserve the raw input.
+
+### 4. Mapping and file formats
+BWA builds an index of a reference and aligns reads to candidate locations. Output is commonly represented as SAM text and can be converted to coordinate-sorted BAM. BAM is a compressed binary alignment format. VCF records candidate variants with fields for chromosome, position, reference allele, alternate allele, quality, filter and annotations.
+
+A mapped read is not itself a confirmed variant. Variant calling combines evidence across reads and may consider base quality, mapping quality, strand bias, depth and local alignment uncertainty.
 
 ### 5. Guided lab
-1. Download a small public teaching FASTQ dataset with clear licence/access terms.
-2. Inspect read length, quality distribution and ambiguous bases.
-3. Record the exact reference genome build and checksum.
-4. Run a documented aligner and convert/sort/index the alignment file using samtools.
-5. Inspect mapping rate, unmapped reads, mapping-quality distribution and coverage.
-6. Run a variant caller only if the dataset and compute are appropriate; otherwise analyse a supplied teaching VCF.
-7. Record every tool version, command, parameter and input checksum.
+Use a synthetic or explicitly permitted teaching dataset:
+1. Run FastQC and save the HTML report.
+2. Record read count, length distribution, per-base quality and adapter warnings.
+3. Build the reference index using the exact documented BWA command.
+4. Map the reads and convert/sort/index the alignment with SAMtools.
+5. Inspect mapping rate, coverage and a small region in a viewer if available.
+6. Run a teaching variant caller only if the dataset and reference are designed for it; otherwise interpret a supplied example VCF.
+7. Record software versions, reference accession/build, parameters and checksums.
 
 ### 6. Independent practice
-Compare two alignment parameter settings on the same small dataset. Explain the effect on mapping rate, multi-mapping, coverage and downstream variant candidates. Do not select the setting solely because it produces more variants. State the limitations of the dataset and why the output is not suitable for clinical decision-making.
+Prepare a reproducible mini-pipeline that takes FASTQ input and produces a QC report plus sorted BAM. Include explicit input validation and fail-fast behaviour. Write a short report describing one QC concern and whether trimming is justified. Do not claim variant validity from a mapping-rate statistic alone.
 
 ### 7. Knowledge check
-1. What does Phred Q30 represent?  
-   **Answer:** An estimated base-call error probability of 0.001 (0.1%) under the Phred model.
-2. Does a high base quality guarantee correct genomic placement?  
-   **Answer:** No. Mapping ambiguity and reference context also affect alignment confidence.
-3. Why record the reference genome build?  
-   **Answer:** Coordinates and variant interpretation depend on the exact reference assembly.
-4. What does a SAM/BAM alignment record describe?  
-   **Answer:** Read placement and alignment metadata such as flags, reference position, mapping quality and CIGAR operations.
-5. Is a computational variant call a diagnosis?  
-   **Answer:** No. Clinical interpretation requires validated methods and qualified review.
+1. What does a FASTQ quality character encode?  
+   **Answer:** A per-base quality score using a defined Phred encoding.
+2. What does Q30 represent under the Phred model?  
+   **Answer:** An estimated error probability of 0.001, or 0.1%.
+3. What does BWA do?  
+   **Answer:** It maps sequencing reads to a reference sequence using an indexed alignment algorithm.
+4. Is a BAM file a variant list?  
+   **Answer:** No. It stores aligned reads; VCF is a common variant representation.
+5. Does a high mapping rate prove that all variants are correct?  
+   **Answer:** No. Variant quality depends on multiple evidence and quality-control dimensions.
 
 ### 8. Mastery evidence
-Submit dataset provenance/licence, FASTQ QC summary, reference checksum, alignment commands and versions, mapping/coverage metrics, sample alignment inspection and limitations statement.
+Submit the input provenance, FASTQ quality report, commands, versions, checksums, mapping metrics and sorted BAM metadata. If using a supplied VCF, label it as supplied and explain how a validated caller would produce candidate variants. Do not make clinical interpretations.
 
 ### 9. References
-- SAM/BAM format specification: https://samtools.github.io/hts-specs/ — free community specifications.
-- samtools documentation: https://www.htslib.org/doc/ — free official tool documentation.
-- Biopython SeqIO tutorial: https://biopython.org/wiki/SeqIO — free project documentation.
-- EMBL-EBI training, sequencing and variant analysis: https://www.ebi.ac.uk/training/ — free educational materials.
-- NCBI SRA: https://www.ncbi.nlm.nih.gov/sra — public sequence archive; dataset-specific terms and human-data controls apply.
+- Cock et al., *The Sanger FASTQ file format for sequences with quality scores*: https://doi.org/10.1093/nar/gkp1137 — open-access article.
+- FastQC documentation: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/ — free tool documentation.
+- BWA manual and source: https://github.com/lh3/bwa — open-source project; verify licence and version.
+- SAMtools documentation: https://www.htslib.org/doc/samtools.html — free documentation.
+- VCF specification: https://samtools.github.io/hts-specs/VCFv4.3.pdf — free technical specification.
+- GATK Best Practices: https://gatk.broadinstitute.org/hc/en-us — free documentation; pipeline recommendations depend on assay and data type.
 
-## Day 3: Nextflow and Snakemake — reproducible workflow orchestration
+## Day 3: Reproducible bioinformatics workflows with Nextflow and Snakemake
+
+**Study time:** 120–150 minutes  
+**Prerequisites:** Linux shell, Python, FASTQ/FASTA concepts, command-line tools and basic DAG reasoning.  
+**Tools:** Nextflow or Snakemake, Conda/Mamba or containers, Git and a small synthetic input dataset. One workflow engine is required; the other is a comparison.
+
+### Learning outcomes
+1. Explain a workflow as a directed acyclic graph of tasks and dependencies.
+2. Separate parameters, inputs, software environments and outputs.
+3. Build a small reproducible pipeline with explicit file dependencies.
+4. Use caching and restart behaviour safely.
+5. Produce provenance metadata and identify what is required to reproduce a run.
+
+### 1. Why workflow engines?
+A bioinformatics analysis often runs multiple tools in a defined order. A shell script can work for a short pipeline but becomes difficult to resume, parallelize and audit as the workflow grows. A workflow engine models tasks and dependencies, schedules work and records execution state.
+
+A directed acyclic graph (DAG) represents tasks as nodes and dependencies as edges. A task should not depend on an output that is not declared. Hidden dependencies, such as reading a file from the user's home directory, undermine reproducibility.
+
+### 2. Workflow design principles
+A robust workflow should:
+- use immutable or checksummed input data;
+- pin software versions or container digests;
+- declare every input and output;
+- separate configuration from source code;
+- write outputs to a controlled work directory;
+- log commands, parameters and environment;
+- fail clearly when required inputs are missing;
+- make task outputs deterministic where possible.
+
+A workflow engine cannot make an analysis scientifically valid by itself. It makes the computational procedure more explicit and repeatable.
+
+### 3. Worked DAG
+For a small read-processing pipeline:
+`FASTQ → quality_control → mapping → sort/index → summary_report`.
+
+The mapping task depends on both the FASTQ file and the reference index. The summary task depends on the sorted alignment and QC output. If only the report template changes, a workflow engine may reuse unchanged upstream results when caching rules and inputs are correct.
+
+### 4. Guided Snakemake exercise
+Create a minimal workflow with:
+- a configuration file naming the sample and reference;
+- a rule that checks FASTQ input existence;
+- a rule that runs FastQC;
+- a rule that writes a small summary file;
+- an explicit output target.
+
+Run a dry-run first. Review the planned jobs before executing. Keep the exercise local and use a tiny synthetic FASTQ file.
+
+### 5. Guided Nextflow comparison
+Create a minimal Nextflow process that accepts a FASTQ path, writes a checksum and a QC summary, and publishes the outputs to a results directory. Record the Nextflow version, executor, profile and parameters. Compare how Nextflow channels express data flow and how Snakemake rules express file dependencies.
+
+### 6. Independent practice
+Build one of the workflows end-to-end and include:
+- README with installation or container requirements;
+- sample config;
+- checksums for inputs;
+- workflow source;
+- exact run command;
+- output manifest;
+- run log and software versions;
+- a test that intentionally supplies a missing input.
+
+Then modify a non-semantic parameter and show whether cached tasks are reused. Explain what would invalidate the cache and why.
+
+### 7. Knowledge check
+1. What is a DAG?  
+   **Answer:** A directed acyclic graph representing tasks and dependency relationships.
+2. Why declare every input and output?  
+   **Answer:** It makes dependencies explicit and enables correct scheduling, caching and provenance.
+3. Does a workflow engine guarantee scientific validity?  
+   **Answer:** No. It automates execution; methods, data and interpretation still require validation.
+4. Why pin tool versions?  
+   **Answer:** Tool changes can alter behaviour or output; versions support reproducibility.
+5. What should a dry-run tell you?  
+   **Answer:** Which tasks the engine plans to execute and their dependencies, without running the full workflow.
+
+### 8. Mastery evidence
+Submit a runnable workflow, configuration, input checksum, logs, environment record, output manifest and a reproducibility note. A reviewer must be able to run the workflow from a clean environment using only the repository instructions.
+
+### 9. References
+- Nextflow documentation: https://www.nextflow.io/docs/latest/ — free documentation; check Nextflow DSL version used.
+- Snakemake documentation: https://snakemake.readthedocs.io/en/stable/ — free documentation.
+- nf-core guidelines: https://nf-co.re/docs — community workflow standards; individual pipelines have their own requirements.
+- Conda documentation: https://docs.conda.io/ — free documentation; package licensing varies.
+- Docker documentation: https://docs.docker.com/ — free documentation; product terms vary by usage.
+
+## Day 4: RNA-Seq analysis and Bioconductor foundations
+
+**Study time:** 120–150 minutes  
+**Prerequisites:** FASTQ quality control, workflow engines, count data, probability and basic statistical testing.  
+**Tools:** R 4.x, Bioconductor, a small public teaching count matrix or synthetic counts. Do not use identifiable human expression data without the required approvals.
+
+### Learning outcomes
+1. Explain the purpose of RNA sequencing and the distinction between raw reads and gene-level counts.
+2. Describe the high-level steps from FASTQ reads to a count matrix.
+3. Explain library-size normalization and why raw counts are not directly comparable.
+4. Interpret a differential-expression analysis design matrix at a conceptual level.
+5. Identify confounding, batch effects and multiple-testing risks.
+
+### 1. From reads to gene counts
+RNA-Seq estimates transcript abundance by sequencing RNA-derived fragments. A typical analysis includes sample and metadata validation, read quality control, alignment or pseudo-alignment, gene-level quantification, count-matrix construction and statistical analysis.
+
+A count matrix has genes as rows and samples as columns. Counts are not automatically normalized expression values. Sequencing depth, RNA composition, gene length and experimental design affect interpretation. The analysis method must match the data representation and question.
+
+### 2. Experimental design comes first
+Before running software, define:
+- biological question and primary contrast;
+- biological replicates and sample groups;
+- sample metadata and covariates;
+- batch, lane or processing effects;
+- exclusion criteria and missing-data rules.
+
+Technical replicates are not interchangeable with independent biological replicates. Treating repeated measurements from the same biological sample as independent observations can inflate apparent evidence.
+
+### 3. Worked example: count interpretation
+Suppose gene G has counts 100 and 200 in two control samples and 300 and 600 in two treatment samples. The treatment counts are larger, but this alone does not establish threefold biological upregulation: the libraries may differ in sequencing depth, sample composition or batch. First inspect library sizes and quality, then use a model and normalization appropriate to the count data.
+
+Do not normalize by simply dividing every gene by total counts and then treating the result as a final inferential model. Differential-expression methods such as DESeq2 estimate size factors and dispersion under their statistical assumptions.
+
+### 4. Guided Bioconductor lab
+Use a documented Bioconductor example dataset or a synthetic count matrix:
+1. Record R and Bioconductor versions.
+2. Validate that counts are non-negative integers and sample names match metadata.
+3. Create a sample table with group and batch fields.
+4. Construct a DESeq2 dataset using a design such as `~ batch + condition` only if the experimental design supports estimating both effects.
+5. Run the package workflow and inspect size factors, dispersion estimates and normalized counts.
+6. Review log2 fold changes, p-values and adjusted p-values.
+7. Plot sample-level quality and principal-component patterns.
+8. Record all parameters and package versions.
+
+The design formula must reflect the experiment. If batch and condition are perfectly confounded, the model cannot reliably separate their effects; no software command can repair a flawed design.
+
+### 5. Independent practice
+Write a short analysis plan for a hypothetical two-condition experiment with at least three biological replicates per group. Identify the primary contrast, possible confounders, quality checks and multiple-testing correction. Explain why statistical significance is not the same as biological importance.
+
+### 6. Knowledge check
+1. What does an RNA-Seq count matrix contain?  
+   **Answer:** Gene or feature counts across samples, with rows representing features and columns representing samples.
+2. Why are raw counts not directly comparable?  
+   **Answer:** Library sizes and composition can differ between samples.
+3. Why are biological replicates important?  
+   **Answer:** They estimate biological variability and support inference beyond technical repeatability.
+4. What does a batch term in a design formula represent?  
+   **Answer:** A measured source of systematic variation that may need to be accounted for, if the design allows it.
+5. Does an adjusted p-value measure effect size?  
+   **Answer:** No. It addresses multiple testing; effect size is represented separately, for example by a log2 fold change.
+
+### 7. Mastery evidence
+Submit the data provenance, metadata table, design formula rationale, analysis script, QC plots, results table and limitations. Label synthetic data clearly and do not make clinical claims.
+
+### 8. References
+- Bioconductor documentation: https://www.bioconductor.org/help/ — free official resources.
+- DESeq2 vignette: https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html — free package documentation.
+- Love, Huber and Anders, *Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2*: https://doi.org/10.1186/s13059-014-0550-8 — open-access research article.
+- RNA-Seq course materials, Harvard Chan Bioinformatics Core: https://hbctraining.github.io/ — free training material; check each module's current status.
+
+## Day 5: Variant analysis pipeline lab — reproducibility and quality review
+
+**Study time:** 120–150 minutes  
+**Prerequisites:** FASTQ quality, mapping, BAM/VCF concepts and workflow reproducibility.  
+**Tools:** A small synthetic or public teaching dataset, FastQC, BWA, SAMtools, a variant caller and a workflow engine. Use a controlled local environment.
+
+### Learning outcomes
+1. Assemble the stages of a small variant-analysis workflow.
+2. Validate sample, reference and file provenance before computation.
+3. Interpret mapping, depth, allele balance and filtering metrics.
+4. Distinguish candidate variant calls from validated biological conclusions.
+5. Produce a reproducible report with explicit limitations and no unsupported clinical interpretation.
+
+### 1. Define the analysis question
+A variant pipeline is only meaningful relative to an assay and reference. Record organism, genome build/accession, sample type, sequencing platform, read layout, expected ploidy and analysis objective. A human variant workflow requires appropriate governance, consent and privacy controls; this lesson uses synthetic or approved non-identifiable data only.
+
+### 2. Pipeline stages
+A simplified short-read workflow:
+1. verify checksums and sample metadata;
+2. inspect FASTQ quality;
+3. decide whether adapter/quality trimming is justified;
+4. align reads to a named reference;
+5. sort and index alignments;
+6. assess mapping quality, coverage and duplicates;
+7. call candidate variants;
+8. filter and annotate according to the stated research question;
+9. review candidate sites and record provenance.
+
+Each stage can introduce bias. Reference choice, mapping ambiguity, low coverage, sequencing errors and contamination can all affect results.
+
+### 3. Worked interpretation: allele fraction
+At a diploid heterozygous site with balanced sampling, one might expect roughly half the reads to support each allele. If 18 of 40 reads support the alternate allele, the observed alternate allele fraction is 18/40 = 0.45. This is compatible with a heterozygous call under some contexts, but the fraction alone does not prove genotype. Mapping bias, copy-number variation, contamination, strand bias and sampling variation matter.
+
+### 4. Guided lab
+1. Use a supplied small synthetic FASTQ and reference.
+2. Verify SHA-256 checksums and record the reference build.
+3. Run FastQC and save the report.
+4. Align with the documented BWA command.
+5. Sort/index with SAMtools and inspect alignment statistics.
+6. Run the teaching variant caller if the dataset is designed for it; otherwise analyze a supplied synthetic VCF.
+7. Inspect depth, allele fraction, quality and filter fields for three sites.
+8. Write a report that separates raw observations from interpretation.
+
+### 5. Quality and reproducibility review
+A valid run record includes tool versions, parameters, reference checksum, input checksum, sample sheet, workflow commit, output checksums and warnings. If the pipeline fails, preserve the log and explain the failure rather than manually editing output files to make the report appear complete.
+
+### 6. Independent practice
+Create a small automated quality gate that fails when required inputs are missing, the reference checksum differs, the sample identifier is duplicated or the output VCF has no header. Add tests using intentionally malformed files. Do not write a gate that silently drops unexpected records.
+
+### 7. Knowledge check
+1. Why record the reference genome build?  
+   **Answer:** Coordinates and sequence content differ between builds; variant positions are not meaningful without reference context.
+2. What does alternate allele fraction measure?  
+   **Answer:** The fraction of reads at a site supporting the alternate allele under the caller's definitions.
+3. Does an allele fraction near 0.5 prove heterozygosity?  
+   **Answer:** No. Other biological and technical explanations must be considered.
+4. Why preserve pipeline logs?  
+   **Answer:** They support reproducibility, debugging and provenance.
+5. Is a candidate VCF call a clinical diagnosis?  
+   **Answer:** No. Clinical interpretation requires validated methods, qualified review and appropriate evidence.
+
+### 8. Mastery evidence
+Submit a reproducible pipeline or documented analysis of supplied synthetic outputs, checksums, QC report, alignment metrics, variant review table and limitations. Explicitly state whether the variant caller was executed or the VCF was supplied.
+
+### 9. References
+- SAMtools documentation: https://www.htslib.org/doc/samtools.html — free tool reference.
+- BWA source and documentation: https://github.com/lh3/bwa — open-source project; verify version and licence.
+- VCF specification: https://samtools.github.io/hts-specs/VCFv4.3.pdf — free technical specification.
+- GATK documentation: https://gatk.broadinstitute.org/hc/en-us — free technical documentation.
+- GA4GH standards: https://www.ga4gh.org/product/ — open standards and specifications; review individual terms.
+
+## Day 6: Biopython and structural bioinformatics data
 
 **Study time:** 110–140 minutes  
-**Prerequisites:** Linux command line, shell scripting, file formats, containers and dependency management.  
-**Tools:** Nextflow or Snakemake, Python, a container runtime and a small synthetic dataset.
+**Prerequisites:** Python, FASTA/FASTQ, sequence alignment and basic protein structure concepts.  
+**Tools:** Python 3.11+, Biopython, small public protein structures from the Protein Data Bank, and optional molecular visualization software.
 
 ### Learning outcomes
-1. Model a workflow as tasks with explicit inputs and outputs.
-2. Explain dependency graphs, parallel execution and caching.
-3. Build a small reproducible workflow with pinned software versions.
-4. Handle failures, retries and resumability.
-5. Record provenance and validate workflow outputs.
+1. Parse FASTA and sequence records with Biopython.
+2. Retrieve and validate metadata for a protein structure file.
+3. Distinguish residues, atoms, chains, models and alternate locations.
+4. Calculate a simple sequence or structural summary reproducibly.
+5. Identify limitations in structure resolution, missing residues and predicted versus experimental models.
 
-### 1. Workflow as a directed acyclic graph
-A scientific workflow consists of tasks connected by dependencies. A task should declare its inputs, outputs, software environment and resources. The workflow engine schedules tasks when dependencies are ready and may execute independent tasks concurrently. A correct workflow must not depend on undeclared files left behind from a previous run.
+### 1. Sequence and structure are different representations
+A protein sequence is a linear chain of amino-acid residues. A structural model describes three-dimensional coordinates for atoms or representative residues. A structure may be incomplete: flexible regions, unresolved residues, alternate conformations or experimental limitations can create gaps. A coordinate file is not necessarily a complete representation of the protein in solution.
 
-### 2. Nextflow and Snakemake concepts
-Nextflow models processes connected through channels. Snakemake models rules that transform inputs into outputs. Both can execute locally or on supported compute platforms and can integrate containers. Their syntax differs, but the core principle is explicit dataflow and reproducibility.
+### 2. Parse FASTA with Biopython
+```python
+from Bio import SeqIO
 
-### 3. Worked two-stage pipeline
-Stage 1 validates and summarises FASTQ input, producing a QC report. Stage 2 consumes the validated read file and produces an alignment summary. The workflow should fail clearly if the input is missing or malformed, and it should not mark the downstream output as successful when the upstream stage fails.
+for record in SeqIO.parse("proteins.fasta", "fasta"):
+    print(record.id, len(record.seq), record.seq[:20])
+```
 
-### 4. Caching and resumability
-Caching can avoid recomputing tasks when inputs and execution context match the cache key. A cache is not proof that the underlying data is correct. Record tool versions, parameters, container digests and input checksums. Avoid mutable tags such as latest for reproducible pipelines.
+The parser returns sequence records with identifiers, descriptions and sequence data. Validate the identifiers and alphabet for your analysis rather than assuming every FASTA file follows the same header convention.
+
+### 3. Parse a structure
+Biopython's PDB parser can read a PDB-format file. Iterate over models, chains, residues and atoms. Be aware that structures may contain multiple models (for example, NMR ensembles), hetero-residues, alternate atom locations and missing coordinates. Select a model and chain deliberately and record that selection.
+
+### 4. Worked structural summary
+For a selected chain, count standard amino-acid residues and identify residues with CA atoms. The number of CA coordinates may be smaller than the expected sequence length because unresolved residues may be absent. Do not silently treat a missing coordinate as a deletion in the biological sequence.
 
 ### 5. Guided lab
-1. Create a workflow with two tasks and explicit input/output contracts.
-2. Add a parameter file and sample manifest.
-3. Pin tool versions or container digests.
-4. Run the workflow locally and inspect task logs.
-5. Change one input and verify only dependent tasks rerun.
-6. Force a task failure and verify downstream tasks do not consume incomplete outputs.
-7. Resume the workflow and document which tasks were reused.
-8. Export a provenance summary containing code revision, parameters, software versions and input checksums.
+1. Download a small structure with a known PDB identifier from the RCSB PDB.
+2. Record its accession, release date, experimental method and resolution where applicable.
+3. Parse the structure using Biopython.
+4. List model IDs, chain IDs and residue counts.
+5. Identify missing residues or chain breaks using metadata where available.
+6. Compare the chain sequence extracted from coordinates with the deposited polymer sequence.
+7. Save the exact code, file checksum and package version.
 
 ### 6. Independent practice
-Extend the workflow with parallel processing of multiple samples and a final aggregation task. Define resource requests and concurrency limits. Add a validation step that checks output schema and expected sample count. Test duplicate sample IDs, missing input, corrupted input and interrupted execution.
+Choose one non-clinical teaching protein and produce a short structural data dossier. Include accession, organism, chain, sequence length, coordinate coverage, experimental/prediction status and caveats. Compare one structural observation with a sequence-based hypothesis, but do not claim function from a visual impression alone.
 
 ### 7. Knowledge check
-1. What does a workflow DAG represent?  
-   **Answer:** Tasks and their dependency relationships.
-2. Why declare outputs explicitly?  
-   **Answer:** It makes dependencies reproducible and prevents hidden reliance on undeclared files.
-3. Does a cache guarantee scientific correctness?  
-   **Answer:** No. Correctness still depends on valid inputs, code, parameters and environment.
-4. Why pin container digests or software versions?  
-   **Answer:** To avoid silent changes when upstream tags or packages are updated.
-5. What should provenance record?  
-   **Answer:** Source revision, inputs/checksums, parameters, software versions, execution environment and outputs.
+1. What is a FASTA record?  
+   **Answer:** A sequence entry with a header and sequence text.
+2. What is a chain in a protein structure file?  
+   **Answer:** A polymer chain represented by residues and atoms within a model.
+3. Why can coordinate-derived sequence be shorter than the deposited sequence?  
+   **Answer:** Some residues may be unresolved or absent from the coordinate model.
+4. What does experimental resolution describe?  
+   **Answer:** A measure of the detail of an experimental structure determination; lower Å values generally indicate finer resolution for crystallographic structures.
+5. Is a structure prediction equivalent to an experimentally solved structure?  
+   **Answer:** No. They have different evidence, uncertainty and validation characteristics.
 
 ### 8. Mastery evidence
-Submit workflow source, DAG diagram, sample manifest, pinned environment, successful and failed run logs, resume test and provenance report.
+Submit code, accession and file checksum, parser output, chain/residue summary, sequence comparison and a limitations note. Cite the data source and do not redistribute files without checking their terms.
 
 ### 9. References
-- Nextflow documentation: https://www.nextflow.io/docs/latest/ — free official documentation.
-- Snakemake documentation: https://snakemake.readthedocs.io/ — free official documentation.
-- nf-core guidelines: https://nf-co.re/docs — community workflow best practices.
-- Workflow Description Language (WDL): https://openwdl.org/ — open specification and resources.
-- GA4GH standards: https://www.ga4gh.org/ — genomics data interoperability standards.
+- Biopython Tutorial and Cookbook: https://biopython.org/DIST/docs/tutorial/Tutorial.html — free documentation.
+- RCSB Protein Data Bank: https://www.rcsb.org/ — public structural data; check each entry's data and attribution terms.
+- wwPDB documentation: https://www.wwpdb.org/documentation — free data-format and validation guidance.
+- PDBx/mmCIF resources: https://mmcif.wwpdb.org/ — free format documentation.
+- Biopython PDB module: https://biopython.org/docs/latest/api/Bio.PDB.html — free API documentation.
 
-## Day 4: RNA-seq count data and differential expression
-
-**Study time:** 120–150 minutes  
-**Prerequisites:** RNA/DNA biology, probability/statistics, experimental design, Python or R and tabular data analysis.  
-**Tools:** R/Bioconductor, DESeq2 or edgeR, a small public teaching count matrix and metadata. Do not use identifiable clinical data without authorisation.
-
-### Learning outcomes
-1. Explain what an RNA-seq count matrix represents.
-2. Distinguish raw counts, normalised counts and transformed values.
-3. Design a differential-expression comparison with biological replicates.
-4. Explain library-size normalisation, dispersion and multiple-testing correction.
-5. Interpret results without treating statistical significance as biological or clinical proof.
-
-### 1. Count matrix and sample metadata
-A gene-expression count matrix has genes as rows and samples as columns. Entries are typically non-negative integer read/fragment counts generated by a documented quantification pipeline. A separate metadata table records sample IDs, conditions, batch, tissue and relevant covariates. Sample IDs must match exactly between the matrix and metadata.
-
-Do not apply a statistical model before checking sample identity, missing values, duplicate IDs, library sizes and basic quality metrics.
-
-### 2. Experimental design
-Biological replicates capture variation between biological samples. Technical replicates measure repeated processing and are not substitutes for independent biological replicates. A design formula may include condition and known batch covariates. Confounding occurs when condition and batch are inseparable; no statistical package can recover information that the experiment did not collect.
-
-### 3. Normalisation and dispersion
-Raw counts are influenced by sequencing depth and composition. Methods such as DESeq2 size factors or edgeR normalisation adjust for systematic library differences. Count-based models estimate dispersion to represent biological variability. The exact method and assumptions must be stated.
-
-### 4. Multiple testing
-Testing thousands of genes creates many opportunities for false positives. Adjust p-values using a suitable method such as Benjamini–Hochberg false-discovery-rate control. A small adjusted p-value is not an effect-size measure; report log fold change and uncertainty as well.
-
-### 5. Guided lab
-1. Load a public teaching count matrix and metadata.
-2. Verify sample IDs, conditions, replicates and count properties.
-3. Plot library sizes, sample correlations and principal components.
-4. Specify a design formula and justify included covariates.
-5. Run a documented differential-expression method.
-6. Inspect dispersion and diagnostic plots.
-7. Report adjusted p-values, effect sizes and uncertainty.
-8. Repeat with a batch term if the dataset supports it and explain the difference.
-
-### 6. Independent practice
-Compare two conditions in a teaching dataset. Write a short analysis plan before running the model. Include a negative-control or sensitivity analysis where appropriate. Explain how low counts, outliers, batch confounding and small sample size affect inference. Do not describe a gene as a biomarker or therapeutic target solely from a classroom differential-expression result.
-
-### 7. Knowledge check
-1. Why are biological replicates important?  
-   **Answer:** They estimate biological variability and support inference beyond technical measurement noise.
-2. Why are raw counts not directly comparable across libraries?  
-   **Answer:** Sequencing depth and composition can differ.
-3. What does FDR adjustment address?  
-   **Answer:** It controls the expected proportion of false discoveries among declared findings under the method's assumptions.
-4. Does statistical significance establish biological importance?  
-   **Answer:** No. Effect size, context, replication and independent validation matter.
-5. Can a model fix complete batch-condition confounding?  
-   **Answer:** No. The experimental design lacks information to separate the effects.
-
-### 8. Mastery evidence
-Submit count/metadata validation, design formula, QC plots, normalisation and model output, adjusted results, sensitivity analysis and limitations statement. Include data provenance and licence.
-
-### 9. References
-- DESeq2 Bioconductor documentation: https://bioconductor.org/packages/DESeq2/ — free package documentation and vignette.
-- edgeR Bioconductor documentation: https://bioconductor.org/packages/edgeR/ — free package documentation.
-- Bioconductor workflows: https://www.bioconductor.org/help/workflows/ — free training material.
-- NCBI GEO: https://www.ncbi.nlm.nih.gov/geo/ — public datasets; check each dataset's metadata and use restrictions.
-- EMBL-EBI training, RNA-seq: https://www.ebi.ac.uk/training/ — free educational material.
-
-## Day 5: Variant analysis workflow and reproducible QC
+## Day 7: Machine learning for structural biology — datasets, evaluation and uncertainty
 
 **Study time:** 120–150 minutes  
-**Prerequisites:** FASTQ quality, alignment, reference genomes, VCF format and workflow orchestration.  
-**Tools:** A small public benchmark dataset, samtools, a variant caller such as bcftools, workflow engine and container runtime.
+**Prerequisites:** Python, basic machine learning, sequence/structure data, train/test splits and classification/regression metrics.  
+**Tools:** Python, scikit-learn or PyTorch, a small public non-sensitive dataset and a notebook environment.
 
 ### Learning outcomes
-1. Explain the stages from raw reads to candidate variant calls.
-2. Interpret core VCF fields and genotype/quality annotations.
-3. Apply quality filters with documented thresholds.
-4. Compare calls against a truth set using precision and recall.
-5. Preserve provenance and avoid clinical claims from unvalidated outputs.
-
-### 1. Variant workflow stages
-A simplified short-read variant workflow includes raw-read QC, adapter/quality trimming where justified, reference alignment, alignment sorting/indexing, duplicate handling according to library design, variant calling, filtering and annotation. Each stage changes the data and must be documented. Trimming every dataset by default is not a quality strategy; first inspect the data and the aligner's requirements.
-
-### 2. VCF concepts
-A VCF record describes a variant position, reference allele, alternate allele, quality, filter status, info annotations and sample genotype fields. Coordinate conventions, reference build and normalization matter. Left-normalisation and representation of indels can affect whether two tools report equivalent variants in the same textual form.
-
-### 3. Worked evaluation
-Given a truth set and called variants:
-- true positive: called and present in the truth set;
-- false positive: called but absent from the truth set;
-- false negative: present in truth set but not called.
-
-Precision = TP/(TP+FP). Recall/sensitivity = TP/(TP+FN). Report denominators and matching rules. A high precision with low recall misses variants; high recall with low precision creates many false candidates. The benchmark truth set itself has limitations.
-
-### 4. Guided lab
-1. Use a small public benchmark dataset with documented provenance.
-2. Validate reference build and checksums.
-3. Run QC and alignment.
-4. Call variants with recorded version and parameters.
-5. Normalize and filter the VCF using documented criteria.
-6. Compare against a compatible truth set using a benchmark tool.
-7. Calculate precision/recall and inspect false positives/negatives.
-8. Record runtime, memory and pipeline versions.
-
-### 5. Independent practice
-Run a sensitivity analysis by changing one quality threshold at a time. Explain how precision, recall and candidate count change. Investigate one false positive and one false negative using read-level evidence. State why the result is not a clinical interpretation and why any human genomic data requires strict privacy/governance controls.
-
-### 6. Knowledge check
-1. What does VCF represent?  
-   **Answer:** Variant calls and associated annotations/genotypes in a defined reference coordinate system.
-2. Why must the reference build be recorded?  
-   **Answer:** Variant coordinates and interpretation depend on the reference assembly.
-3. What does precision measure?  
-   **Answer:** The proportion of called positives that are true positives under the benchmark.
-4. What does recall measure?  
-   **Answer:** The proportion of truth-set positives recovered by the caller.
-5. Is a high benchmark score a clinical validation?  
-   **Answer:** No. Clinical use requires validated pipelines, governance and qualified interpretation.
-
-### 7. Mastery evidence
-Submit pipeline workflow, input checksums, reference build, VCF sample records, filter rationale, benchmark report, precision/recall calculations and limitations/privacy statement.
-
-### 8. References
-- bcftools documentation: https://samtools.github.io/bcftools/bcftools.html — free official documentation.
-- VCF specification: https://samtools.github.io/hts-specs/VCFv4.5.pdf — free community specification; check current version.
-- GIAB benchmark resources: https://www.nist.gov/programs-projects/genome-bottle — public benchmark resources and scope notes.
-- GA4GH benchmarking standards: https://www.ga4gh.org/ — interoperability and genomics standards.
-
-## Day 6: Biopython, structural data and protein visualisation
-
-**Study time:** 120–150 minutes  
-**Prerequisites:** Python, biological sequence alphabets, file parsing and basic molecular biology.  
-**Tools:** Biopython, PDB/mmCIF sample structures, PyMOL or another molecular viewer. Use public teaching structures and respect structure/data licensing and attribution.
-
-### Learning outcomes
-1. Parse FASTA, GenBank and PDB/mmCIF records with suitable libraries.
-2. Explain the distinction between sequence and three-dimensional structure.
-3. Inspect chain, residue, atom and coordinate information.
-4. Calculate simple structural measurements with correct units and caveats.
-5. Visualise a structure and communicate what the image does and does not show.
-
-### 1. Sequence formats and metadata
-FASTA is a simple sequence format with a header and sequence lines. GenBank records include richer feature annotations and metadata. PDB is a legacy coordinate format; mmCIF is a more extensible structural representation. Choose a parser that understands the format rather than using brittle fixed-column string slicing.
-
-### 2. Structure hierarchy
-A macromolecular structure may contain models, chains, residues and atoms. Coordinates are typically expressed in angstroms. A structure file may represent an experimental model with missing residues, alternate conformations, ligands, solvent and uncertainty. A rendered image is a visualisation of a model, not a direct photograph of molecular motion.
-
-### 3. Worked distance calculation
-For atoms with Cartesian coordinates p=(x1,y1,z1) and q=(x2,y2,z2), Euclidean distance is sqrt((x2−x1)^2+(y2−y1)^2+(z2−z1)^2). State units and model/chain/residue identifiers. A single distance does not establish a binding interaction or biological function.
-
-### 4. Guided lab
-1. Download a public structure from the Protein Data Bank and record its accession and metadata.
-2. Parse the file using Biopython's structure parser.
-3. List models, chains, residue counts and missing/hetero components where available.
-4. Calculate a distance between two explicitly identified atoms.
-5. Visualise the chain and one selected residue/ligand in PyMOL.
-6. Compare the coordinate file with the rendered representation.
-7. Record structure resolution/experimental method where applicable and relevant limitations.
-
-### 5. Independent practice
-Choose a protein with a public structure and sequence record. Compare the sequence-derived length with residues represented in the structure. Explain missing regions, alternate chains or construct differences. Produce an annotated image with accession, chain, residue range and viewer settings. Do not infer a clinical effect from a structural distance alone.
-
-### 6. Knowledge check
-1. Why use a format-aware parser?  
-   **Answer:** It handles structure/record syntax, metadata and hierarchy more reliably than ad hoc string slicing.
-2. What is the hierarchy of a structural model?  
-   **Answer:** Commonly models, chains, residues and atoms.
-3. What unit is commonly used for atomic coordinates?  
-   **Answer:** Angstroms.
-4. Does a structure image show a molecule moving in real time?  
-   **Answer:** No. It visualises a structural model or ensemble representation.
-5. Does one short interatomic distance prove binding or function?  
-   **Answer:** No. Biological interpretation requires additional structural, biochemical and experimental evidence.
-
-### 7. Mastery evidence
-Submit a reproducible parser, structure accession/metadata, chain/residue inventory, distance calculation, annotated visualisation and limitations statement.
-
-### 8. References
-- Biopython structural bioinformatics tutorial: https://biopython.org/docs/latest/Tutorial/chapter_pdb.html — free official documentation.
-- RCSB Protein Data Bank: https://www.rcsb.org/ — public structure archive; cite accession and metadata.
-- wwPDB format documentation: https://www.wwpdb.org/documentation/file-format — official format guidance.
-- PyMOL documentation: https://pymol.org/ — software documentation; check current licensing for the edition used.
-
-## Day 7: Machine learning for structural biology — features, leakage and evaluation
-
-**Study time:** 120–150 minutes  
-**Prerequisites:** Python, statistics, supervised learning, sequence/structure data and train/test methodology.  
-**Tools:** Python, scikit-learn, Biopython, public non-sensitive benchmark data and a reproducible notebook/environment.
-
-### Learning outcomes
-1. Distinguish training, validation and inference in a structural-biology ML workflow.
-2. Construct sequence- or structure-derived features with documented provenance.
-3. Prevent data leakage across related proteins, homologues or experimental groups.
-4. Evaluate classification/regression with metrics appropriate to class balance and use case.
-5. Explain why model predictions are hypotheses rather than biological validation.
+1. Define a structural-biology prediction task with a measurable target.
+2. Identify data leakage risks caused by related sequences or structures across splits.
+3. Build a simple baseline before a more complex model.
+4. Evaluate predictions with metrics appropriate to the task.
+5. Report uncertainty and avoid interpreting a model score as biological proof.
 
 ### 1. Define the prediction task
-Specify the target label, unit of analysis, prediction time and intended use. A model that predicts a protein property from sequence is different from a model that predicts a residue-level label from structural context. Define whether the task is classification, regression, ranking or representation learning. Ensure labels are based on independent evidence and not derived from the same features used as predictors.
+Machine learning in structural biology may predict properties such as secondary structure, residue contacts, binding affinity proxies or structural similarity. These tasks have different labels, loss functions and evaluation protocols. Define the unit of prediction (residue, sequence, protein pair or structure) and the target before selecting a model.
 
-### 2. Feature and data leakage
-Features may include amino-acid composition, sequence embeddings, structural descriptors or graph representations. Related sequences can appear in both training and test sets, allowing a model to memorise family-specific patterns rather than generalise. Split by homology cluster, protein family, experiment or another appropriate grouping when the scientific question requires generalisation to unseen groups.
+A common failure is data leakage: highly similar proteins or homologous structures appear in both training and test sets. The model may memorize family-specific patterns and appear to generalize better than it does to genuinely novel proteins.
 
-### 3. Worked evaluation
-For imbalanced labels, accuracy can be misleading. Report precision, recall, F1 and ROC-AUC/PR-AUC as appropriate, plus calibration and confidence intervals where feasible. If positive cases are rare, PR-AUC can be more informative than ROC-AUC. Define the positive class and threshold before interpreting metrics.
+### 2. Worked evaluation example
+For a binary residue-level classification task, suppose the model produces:
+- true positives = 80;
+- false positives = 20;
+- false negatives = 40;
+- true negatives = 860.
+
+Precision = 80/(80+20)=0.80. Recall = 80/(80+40)=0.667. Accuracy = (80+860)/1000=0.94. High accuracy is partly driven by the large negative class; precision and recall reveal the minority-class behaviour. Report class balance and the confusion matrix rather than accuracy alone.
+
+### 3. Baseline and split strategy
+Start with a simple baseline such as majority class or a sequence-derived feature model. Split by protein or sequence cluster rather than randomly splitting individual residues from the same protein across train and test. If the task is to generalize to new protein families, use a family-aware or identity-threshold split and explain the threshold.
 
 ### 4. Guided lab
-1. Select a public benchmark with clear labels and licence.
-2. Build a simple baseline using sequence-derived features.
-3. Create a random split and record metrics.
-4. Create a grouped split that prevents related sequences crossing train/test boundaries.
-5. Compare performance and investigate the difference.
-6. Tune hyperparameters using training/validation data only.
-7. Evaluate once on a held-out test set.
-8. Record seed, package versions, data checksum and model parameters.
+1. Select a small public dataset with a documented target and licence.
+2. Inspect class balance, missing values and duplicate records.
+3. Group highly similar sequences or structures before splitting.
+4. Train a baseline.
+5. Train a small model using the same split.
+6. Report precision, recall, F1, ROC-AUC or PR-AUC as appropriate.
+7. Compare results across at least three random seeds or a defined cross-validation design.
+8. Inspect errors and report whether the split tests the intended form of generalization.
 
 ### 5. Independent practice
-Compare a sequence-only model with a simple structure-derived feature model. Define a fair split, baseline and metric. Perform an ablation study and explain which feature group contributes. Include uncertainty and limitations; do not present a classroom model as a clinically validated predictor.
+Prepare an ML evaluation dossier containing the biological question, data provenance, target definition, split strategy, baseline, model, hyperparameters, metrics, confidence/uncertainty discussion and failure cases. Include a statement explaining why the model cannot establish a clinical or mechanistic conclusion on its own.
 
 ### 6. Knowledge check
 1. What is data leakage?  
-   **Answer:** Information from outside the permitted training process influences model fitting or evaluation, inflating apparent performance.
-2. Why split by homology group in some protein tasks?  
-   **Answer:** To test generalisation beyond closely related sequences rather than memorisation.
+   **Answer:** Information from the evaluation set or related entities improperly influences training or model selection.
+2. Why split by sequence family in some tasks?  
+   **Answer:** To test generalization beyond close homologues rather than memorization of related proteins.
 3. Why can accuracy be misleading on imbalanced data?  
-   **Answer:** A model can achieve high accuracy by predicting the majority class while missing rare positives.
-4. Does a high benchmark score prove biological mechanism?  
-   **Answer:** No. It demonstrates performance under a specific dataset/split/metric, not causal mechanism.
-5. Why keep a final test set untouched during tuning?  
-   **Answer:** Repeated tuning against it leaks information and makes the reported result optimistic.
+   **Answer:** A model can perform well on the majority class while failing to identify the minority class.
+4. What does a baseline provide?  
+   **Answer:** A simple reference performance against which model complexity must justify itself.
+5. Does high predictive performance prove a biological mechanism?  
+   **Answer:** No. It supports a prediction under a particular dataset and evaluation design; mechanism needs independent evidence.
 
 ### 7. Mastery evidence
-Submit task definition, data card, feature pipeline, grouped split rationale, baseline and final metrics, ablation results, reproducibility manifest and limitations statement.
+Submit dataset provenance, split code, baseline, model training code, metrics, error analysis and a limitations section. A reviewer must be able to reproduce the split and scores.
 
 ### 8. References
-- scikit-learn model evaluation: https://scikit-learn.org/stable/modules/model_evaluation.html — free official documentation.
-- Biopython documentation: https://biopython.org/docs/latest/ — free official documentation.
-- Hugging Face datasets documentation: https://huggingface.co/docs/datasets — free documentation; check dataset-specific licences.
-- PLOS Computational Biology reproducibility guidance: https://journals.plos.org/ploscompbiol/ — open-access journal; check individual article licences.
-- GA4GH standards: https://www.ga4gh.org/ — genomics data interoperability guidance.
+- scikit-learn model evaluation: https://scikit-learn.org/stable/modules/model_evaluation.html — free documentation.
+- PDB data resources: https://www.rcsb.org/ — public structural data; terms vary by entry.
+- AlphaFold Protein Structure Database: https://alphafold.ebi.ac.uk/ — public predicted structures; review database terms and confidence fields.
+- Jumper et al., *Highly accurate protein structure prediction with AlphaFold*: https://doi.org/10.1038/s41586-021-03819-2 — open-access research article.
+- Data leakage guidance, scikit-learn: https://scikit-learn.org/stable/common_pitfalls.html — free documentation.
 
-## Day 8: GxP concepts, data integrity, audit trails and privacy
-
-**Study time:** 120–150 minutes  
-**Prerequisites:** Database transactions, identity/access control, secure software development, scientific data lifecycle and privacy fundamentals.  
-**Tools:** Policy templates, data-flow diagrams, audit-log examples and a non-production validation environment.
-
-### Learning outcomes
-1. Explain the purpose of Good Laboratory/Clinical/Manufacturing Practice concepts at a high level.
-2. Identify data-integrity principles such as attributable, legible, contemporaneous, original and accurate records.
-3. Design audit trails and role-based access for scientific records.
-4. Create a validation plan with intended use, requirements, tests and traceability.
-5. Identify privacy and governance risks without claiming legal or regulatory certification.
-
-### 1. GxP is a regulated quality system
-GxP is a family of regulated good-practice frameworks used in contexts such as laboratories, clinical trials and manufacturing. Applicability depends on jurisdiction, activity, product and intended use. A software engineering exercise can teach validation concepts but cannot certify a system as GxP-compliant or replace qualified regulatory/legal advice.
-
-### 2. Data integrity
-A common data-integrity framework asks whether records are attributable, legible, contemporaneous, original and accurate (ALCOA), with additional expectations such as complete, consistent, enduring and available. Systems should record who performed an action, what changed, when it changed and why where required. Audit trails must be protected from unauthorised modification and retained according to policy.
-
-### 3. Validation lifecycle
-A risk-based validation plan begins with intended use and user requirements. It identifies system boundaries, critical functions, risks, controls, test evidence, change management, access roles, backup/recovery and periodic review. Traceability links requirements to risks, controls and tests. Validation is not a one-time screenshot; it is maintained through change control and operational evidence.
-
-### 4. Worked scenario: genomic sample result
-A lab user imports a sequencing result. The system records sample identifier, operator, source file checksum, pipeline version, reference build, parameters and processing time. A reviewer approves the result. A later correction creates a new version and audit entry rather than silently overwriting the original. Access to identifiable donor data is restricted and separated from analysis identifiers where feasible.
-
-### 5. Guided lab
-1. Draw a data-flow diagram for sample receipt, sequencing, analysis, review, reporting and retention.
-2. Identify personal, sensitive and research data fields.
-3. Define roles for operator, reviewer, administrator and auditor.
-4. Specify audit events for create, modify, approve, export and delete actions.
-5. Write a validation plan with requirements, risks, controls and test cases.
-6. Create a sample audit log and verify it is append-only under the designed threat model.
-7. Define backup, retention, access review and incident response.
-8. Identify which obligations require specialist regulatory/privacy review.
-
-### 6. Independent practice
-Perform a privacy impact assessment for a research dataset containing human genomic information. Identify lawful basis/consent and governance questions for the relevant jurisdiction, data minimisation, pseudonymisation limits, access control, retention, sharing and cross-border transfer. Do not upload real identifiable data into public notebooks or model services.
-
-### 7. Knowledge check
-1. What does ALCOA stand for?  
-   **Answer:** Attributable, legible, contemporaneous, original and accurate.
-2. Is a classroom validation plan proof of GxP compliance?  
-   **Answer:** No. Compliance requires applicable regulatory interpretation, qualified governance and evidence in the real operating context.
-3. Why preserve audit trails?  
-   **Answer:** To reconstruct who did what, when and why and to detect unauthorised changes.
-4. Does pseudonymised genomic data necessarily become anonymous?  
-   **Answer:** No. Genomic information can remain identifying or linkable.
-5. Why is intended use central to validation?  
-   **Answer:** It defines the requirements, risks and evidence needed to show the system is fit for its purpose.
-
-### 7. Mastery evidence
-Submit data-flow and trust-boundary diagrams, role matrix, audit event specification, risk-based validation plan, traceability matrix, privacy assessment and explicit limitations/legal-review note.
-
-### 8. References
-- FDA, Data Integrity and Compliance With Drug CGMP: https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers-guidance-industry — free guidance; scope-specific.
-- MHRA GxP data integrity guidance: https://www.gov.uk/government/publications/gxp-data-integrity-guidance-and-definitions — free official guidance; jurisdiction-specific.
-- OECD Good Laboratory Practice: https://www.oecd.org/chemicalsafety/testing/good-laboratory-practiceglp.htm — free international guidance.
-- NIST Privacy Framework: https://www.nist.gov/privacy-framework — free framework.
-- GA4GH data privacy and security resources: https://www.ga4gh.org/ — standards and guidance.
-
-## Day 9: Parquet, columnar storage and scientific data engineering
+## Day 8: GxP concepts, data integrity, privacy and research governance
 
 **Study time:** 100–130 minutes  
-**Prerequisites:** Python, tabular data, SQL, storage formats, compression and data modelling.  
-**Tools:** Python, pandas or Polars, PyArrow, DuckDB and a public non-sensitive dataset.
+**Prerequisites:** Bioinformatics workflow provenance, file permissions, metadata and basic research ethics.  
+**Tools:** Local synthetic sample records, a spreadsheet or database and a workflow log. No real patient data is required or permitted for this exercise.
 
 ### Learning outcomes
-1. Explain row-oriented versus column-oriented storage.
-2. Describe Parquet files, row groups, column chunks and metadata.
-3. Design partitioning that supports common query predicates.
-4. Compare compression, scan cost and small-file overhead.
-5. Build a reproducible data-conversion and validation pipeline.
+1. Explain the purpose of good practice frameworks such as GCP, GLP and GMP at a high level.
+2. Apply ALCOA+ data-integrity concepts to computational records.
+3. Identify personal and sensitive genomic data risks.
+4. Design role-based access, audit trails and retention rules for a teaching workflow.
+5. Distinguish research-use software from validated systems used in regulated environments.
 
-### 1. Columnar storage
-Parquet stores data by column within row groups, enabling analytical engines to read only required columns and use statistics for predicate pruning. It is suited to analytical workloads with repeated scans over subsets of columns. It is not automatically the best format for transactional point updates or every small dataset.
+### 1. GxP is context-dependent
+GxP is a family of good-practice frameworks, not one universal checklist. Good Clinical Practice concerns clinical trials; Good Laboratory Practice concerns non-clinical laboratory studies; Good Manufacturing Practice concerns manufacturing quality. Applicable regulations and guidance depend on jurisdiction, study type, product and organization.
 
-### 2. Partitioning trade-offs
-Partitioning by a frequently filtered low/medium-cardinality attribute can reduce scanned data. Excessive partitioning creates many small files and metadata overhead. Partitioning on high-cardinality identifiers can produce poor layouts and expensive directory listings. Choose based on measured query patterns and data growth.
+A classroom pipeline is not automatically validated for regulated use because it runs reproducibly. Validation requires documented intended use, risk assessment, controlled change, qualification, traceability, review and organization-specific procedures.
 
-### 3. Worked design
-A dataset stores sample_id, collection_date, gene_id, count and condition. A researcher frequently filters by collection month and condition and selects only gene_id/count. Partitioning by month may support pruning; condition may be a useful additional partition only if cardinality and file sizes justify it. Do not partition by sample_id if it creates thousands of tiny partitions.
+### 2. ALCOA+ data integrity
+Data should be attributable, legible, contemporaneous, original and accurate, with additional expectations often summarized as complete, consistent, enduring and available. For computational work, this means recording who performed an action, when it occurred, what source data and software versions were used, what transformations were applied and whether records were altered.
 
-### 4. Guided lab
-1. Select a public non-sensitive dataset and record source/licence.
-2. Validate schema, nulls, data types and duplicate keys.
-3. Convert to Parquet with PyArrow.
-4. Inspect row groups, column statistics and compression.
-5. Compare CSV and Parquet file size and scan time.
-6. Create one partitioned layout and measure query performance in DuckDB.
-7. Create an intentionally over-partitioned layout and explain the small-file cost.
-8. Verify round-trip row counts, schema and key aggregates.
+A checksum can detect a changed file but cannot prove that the file was correct or legitimately collected.
 
-### 5. Independent practice
-Design a Parquet lake layout for multi-year sequence QC metrics. Define partition keys, file-size targets, schema evolution, metadata catalogue, retention and access policy. Benchmark representative queries and report bytes scanned, runtime and storage size. Explain why a faster local benchmark may not predict cloud object-store performance.
+### 3. Genomic privacy
+Genomic data can be identifying even after names are removed because sequence information may be linked with relatives, public databases or other metadata. Data minimization, purpose limitation, access control, encryption, retention limits and documented consent/governance are essential. Do not upload identifiable genomic files to public notebooks or AI services without explicit institutional authorization and appropriate safeguards.
 
-### 6. Knowledge check
-1. Why is Parquet columnar?  
-   **Answer:** It stores values by column within row groups, allowing column projection and analytical compression.
-2. What is a row group?  
-   **Answer:** A horizontal group of rows whose columns are stored in column chunks.
-3. Why can too many partitions hurt?  
-   **Answer:** They create small-file and metadata overhead.
-4. Why validate a round-trip conversion?  
-   **Answer:** To detect schema, type, null and data-loss errors.
-5. Is Parquet always better than CSV?  
-   **Answer:** No. It depends on workload, tooling, interoperability and data size.
+### 4. Worked example: provenance record
+A pipeline record might contain:
+- study/sample pseudonym;
+- source dataset and authorization reference;
+- file checksum;
+- collection/processing timestamp;
+- workflow commit and container digest;
+- parameter file checksum;
+- operator identity;
+- output checksum and review status.
 
-### 7. Mastery evidence
-Submit conversion code, schema, source provenance/licence, file metadata, CSV-versus-Parquet measurements, partition comparison, round-trip validation and data-lake design.
+The sample pseudonym is not automatically anonymous. Keep any re-identification key separate with restricted access.
 
-### 8. References
-- Apache Parquet documentation: https://parquet.apache.org/docs/ — free official documentation.
-- Apache Arrow/PyArrow documentation: https://arrow.apache.org/docs/python/ — free official documentation.
-- DuckDB Parquet documentation: https://duckdb.org/docs/stable/data/parquet/overview — free official documentation.
-- Polars documentation: https://docs.pola.rs/ — free official documentation.
-- FAIR data principles: https://www.go-fair.org/fair-principles/ — data stewardship guidance.
+### 5. Guided lab
+Use synthetic sample IDs and dummy FASTQ files:
+1. Create a manifest with unique pseudonyms and file checksums.
+2. Define learner, analyst and reviewer roles.
+3. Record an immutable run log with tool version and parameters.
+4. Add an audit entry for a corrected metadata field rather than silently overwriting it.
+5. Define a retention schedule and a deletion procedure for the teaching data.
+6. Review what information would be exposed if the manifest were published publicly.
+
+### 6. Independent practice
+Write a one-page governance plan for a hypothetical research workflow. Include data classification, lawful basis/consent assumptions, access roles, encryption, audit trail, retention, incident reporting, sharing and deletion. State that legal and institutional review must confirm requirements before real human data is used.
+
+### 7. Knowledge check
+1. Does pseudonymization guarantee genomic anonymity?  
+   **Answer:** No. Genomic information may remain linkable to individuals and relatives.
+2. What does attributable mean in ALCOA?  
+   **Answer:** It is possible to identify who performed or recorded an action.
+3. Does a checksum prove data accuracy?  
+   **Answer:** No. It detects changes relative to a known checksum.
+4. Is a student pipeline automatically GxP validated?  
+   **Answer:** No. Validation depends on intended use, applicable rules and documented controls.
+5. Why separate the re-identification key?  
+   **Answer:** To reduce exposure and restrict access to the information that links pseudonyms to individuals.
+
+### 8. Mastery evidence
+Submit the synthetic manifest, role matrix, audit-log example, retention plan and governance note. Do not include real personal or genomic data.
+
+### 9. References
+- FDA, 21 CFR Part 11 overview: https://www.fda.gov/regulatory-information/search-fda-guidance-documents/part-11-electronic-records-electronic-signatures-scope-and-application — official US guidance; applicability depends on context.
+- ICH E6(R3) Good Clinical Practice: https://www.ich.org/page/efficacy-guidelines — official international guideline; consult current adopted version.
+- OECD Principles of Good Laboratory Practice: https://www.oecd.org/chemicalsafety/testing/good-laboratory-practiceglp.htm — free guidance.
+- GDPR text: https://eur-lex.europa.eu/eli/reg/2016/679/oj — official EU regulation; jurisdictional applicability requires legal review.
+- GA4GH data privacy and security resources: https://www.ga4gh.org/ — open standards and guidance.
+
+## Day 9: Parquet, metadata and scientific data engineering
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Python, tabular data, CSV, SQL basics, data provenance and workflow execution.  
+**Tools:** Python, pandas or PyArrow, Parquet files and a local file system. Cloud storage is optional.
+
+### Learning outcomes
+1. Explain the difference between row-oriented CSV and columnar Parquet storage.
+2. Describe schema, data types, compression and metadata in scientific datasets.
+3. Read and write Parquet with PyArrow or pandas.
+4. Validate schema and data quality before downstream analysis.
+5. Design partitioning and file-size choices that avoid small-file and skew problems.
+
+### 1. Why columnar formats?
+CSV is human-readable and convenient for simple interchange, but it stores values as text and has weak type metadata. Parquet is a columnar binary format designed for efficient analytical workloads. It stores schema and supports compression and column-level reads, so queries that use only a few columns may avoid reading the entire dataset.
+
+Parquet does not automatically make every workload faster. Small files, poor partitioning, schema drift and expensive metadata operations can make a dataset difficult to query.
+
+### 2. Worked comparison
+Suppose a table has columns sample_id, gene_id, count, condition and batch. A report needs only gene_id and count. A columnar reader can often read those columns without loading every field. CSV readers typically parse the row text and may need to process all fields depending on the implementation.
+
+The key distinction is physical layout and typed metadata, not a guarantee that every Parquet query is faster.
+
+### 3. Guided implementation
+```python
+import pandas as pd
+
+frame = pd.DataFrame({
+    "sample_id": ["S01", "S02", "S03"],
+    "gene_id": ["G1", "G1", "G2"],
+    "count": [120, 98, 45],
+    "condition": ["control", "treated", "control"],
+})
+frame.to_parquet("counts.parquet", index=False)
+
+loaded = pd.read_parquet("counts.parquet", columns=["gene_id", "count"])
+print(loaded)
+```
+
+Install an appropriate Parquet engine such as PyArrow or fastparquet. Record the library version and preserve the schema. The example is synthetic and deliberately small.
+
+### 4. Data quality and schema
+Before writing:
+- validate required columns;
+- reject null sample identifiers;
+- validate count types and non-negative values;
+- define categorical values;
+- check uniqueness constraints where required;
+- record dataset version and source checksums.
+
+When reading datasets from different batches, schema evolution must be explicit. Do not silently coerce incompatible fields without documenting the transformation.
+
+### 5. Guided lab
+1. Generate a synthetic count table with at least 10,000 rows.
+2. Write CSV and Parquet copies.
+3. Compare file size and read time under the same environment.
+4. Read only two columns from Parquet and compare memory use if measurable.
+5. Partition by a useful field such as study or batch, then test a filtered query.
+6. Create a schema validation script that rejects invalid count values and missing sample IDs.
+
+### 6. Independent practice
+Prepare a reproducible data package containing Parquet output, schema description, input checksum, transformation code, package versions, row count and data dictionary. Compare one unpartitioned and one partitioned layout. Explain why excessive partitioning can create many tiny files and degrade performance.
+
+### 7. Knowledge check
+1. What is the main physical-layout difference between Parquet and CSV?  
+   **Answer:** Parquet is columnar and typed; CSV is a text-based row representation.
+2. Why can Parquet read fewer columns efficiently?  
+   **Answer:** Columnar storage allows readers to skip unrelated column chunks.
+3. Does Parquet guarantee faster reads for every dataset?  
+   **Answer:** No. File size, layout, query, storage and implementation matter.
+4. Why validate a schema?  
+   **Answer:** To prevent silent type and structure changes from corrupting downstream analysis.
+5. What is a small-file problem?  
+   **Answer:** Many tiny files can create metadata and scheduling overhead that reduces analytical efficiency.
+
+### 8. Mastery evidence
+Submit code, schema, synthetic dataset, CSV/Parquet comparison, validation tests and a reproducibility manifest. State machine and package versions.
+
+### 9. References
+- Apache Parquet documentation: https://parquet.apache.org/docs/ — free format documentation.
+- Apache Arrow / PyArrow documentation: https://arrow.apache.org/docs/python/ — free API documentation.
+- pandas IO documentation: https://pandas.pydata.org/docs/user_guide/io.html — free documentation.
+- Apache Parquet format specification: https://github.com/apache/parquet-format — open-source specification; inspect licence.
 
 ## Day 10: Secure computational biology capstone and defense
 
