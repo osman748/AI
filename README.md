@@ -36,7 +36,7 @@ The importer logs the section count for every year and confirms the 250-section 
 - Research discovery through Crossref and Semantic Scholar integrations, plus learner research notes.
 - Private file metadata, authenticated API-proxied upload/download/delete, ownership checks and a 20 MB per-file limit.
 - A live private-storage startup check that writes, heads, reads and deletes a temporary object in the private Neon bucket.
-- Interactive Python practice, a Boolean gate simulator and a polynomial/derivative workspace.
+- Interactive Python practice, a Boolean gate simulator, a polynomial/derivative workspace and a step-by-step bubble/insertion sort visualizer.
 
 The API never exposes storage credentials or signed storage URLs to the browser. The live storage connectivity self-test has passed. A manual learner-facing upload/download acceptance test is still required.
 
