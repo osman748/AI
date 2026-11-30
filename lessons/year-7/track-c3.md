@@ -548,6 +548,9 @@ Deferred rendering stores intermediate surface attributes in buffers and perform
 
 Virtualized geometry systems reduce manual level-of-detail work by managing geometry detail dynamically. Temporal upscaling reconstructs higher-resolution output using information across frames; it can introduce artifacts such as ghosting or disocclusion errors.
 
+### Worked example
+A scene uses 2 million visible triangles and a material with several expensive shader operations. A frame capture shows GPU time dominated by a lighting pass rather than CPU draw submission. Reducing the render resolution improves frame time substantially, suggesting a pixel/fragment bottleneck; reducing mesh detail alone has little effect. This is a measured hypothesis for one scene, not a universal Unreal Engine performance rule.
+
 ### 3. Guided lab
 1. Open a small official Unreal sample project.
 2. Identify static mesh, material, light and camera actors.
