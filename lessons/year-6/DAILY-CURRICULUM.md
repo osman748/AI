@@ -1186,367 +1186,543 @@ RocksDB and LevelDB architecture documentation; SQLite file-format and architect
 
 ### Module 5 — Day 1: Questions, hypotheses and workload design
 
-**Learning outcomes**
-- Explain the central ideas in questions, hypotheses and workload design and relate them to unified systems benchmark.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Basic Linux, C/C++ or Go programming, CPU/memory concepts and introductory statistics.  
+**Tools:** A local machine, Git, Python or shell scripts, `time`, `perf` where available, and a workload generator. Cloud resources are optional.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Questions, hypotheses and workload design. Connect the result to the module's wider engineering objective: Turn a performance claim into a falsifiable question; define throughput, latency percentiles and resource metrics.
+#### Learning outcomes
+- Convert a vague performance complaint into a falsifiable engineering question.
+- Define throughput, latency percentiles, error rate and resource utilization.
+- Describe a representative workload using request mix, payload sizes, concurrency and data volume.
+- Identify confounding variables and formulate a controlled experiment.
+- State a performance hypothesis and a metric that could disprove it.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. From opinion to question
+“Service X is slow” is not testable. A useful question specifies the operation, workload, environment and outcome. Example: “For 1 KiB JSON requests at 100 concurrent clients on the same host, does enabling the in-memory cache reduce p95 response latency without increasing error rate above 0.1%?”
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+A hypothesis predicts a measurable difference. The null hypothesis may be that the cache does not change p95 latency; the alternative is that it reduces p95 under the specified workload. Do not confuse a hypothesis with a desired result.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 2. Workload model
+Document:
+- operation mix (for example, 70% reads and 30% writes);
+- payload and key-size distributions;
+- concurrency and arrival pattern;
+- warm versus cold cache;
+- dataset size and skew;
+- expected duration and steady-state window;
+- success/error criteria.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+A benchmark that uses only tiny uniform keys may not represent a production workload with hot keys and large values.
 
-**Suggested open resources**
-Google Benchmark user guide; Linux perf documentation; Brendan Gregg performance methodology. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 3. Worked example
+Suppose baseline p95 latency is 80 ms and cached p95 is 55 ms over five repeated runs. The apparent reduction is 25 ms, or 31.25%. Before concluding the cache is faster, verify identical request mix, data, warm-up, hardware load and error rate. Report the distribution across runs, not only the best run.
+
+#### 4. Guided studio
+1. Choose one operation in a local service.
+2. Write the performance question in one sentence.
+3. Define the workload and target machine.
+4. Select primary and guardrail metrics.
+5. Identify at least three confounders.
+6. Write the experiment protocol before running it.
+7. Define what result would cause you to reject the hypothesis.
+
+#### 5. Independent practice
+Prepare a benchmark plan comparing two implementations of the same function. Include workload generator, input distribution, environment, repetitions, warm-up, metric definitions and stopping rule. Have a peer review whether the plan could be repeated independently.
+
+#### 6. Knowledge check
+1. What makes a hypothesis falsifiable? **Answer:** It predicts an observable outcome that could fail under a defined test.
+2. Why specify request mix? **Answer:** Different operations have different costs and can change aggregate latency.
+3. What does p95 mean? **Answer:** 95% of measured observations are at or below that latency.
+4. Why record guardrail metrics? **Answer:** A speed improvement may hide higher error rate, CPU, memory or tail latency.
+5. Is a benchmark result automatically representative of production? **Answer:** No; representativeness depends on workload and environment assumptions.
+
+#### 7. Mastery evidence
+Submit a one-page question/hypothesis, workload specification, metric definitions, confounder list and a preregistered experiment protocol.
+
+#### 8. References
+- Google Benchmark User Guide: https://github.com/google/benchmark/blob/main/docs/user_guide.md — open-source tool documentation; inspect licence.
+- Brendan Gregg, Systems Performance resources: https://www.brendangregg.com/ — free articles and references.
+- Linux perf documentation: https://perf.wiki.kernel.org/ — free tool documentation.
+- NIST, performance measurement resources: https://www.nist.gov/ — free technical publications vary by topic.
 
 ---
 
-### Module 5 — Day 2: Warm-up, repetitions and controls
+### Module 5 — Day 2: Warm-up, repetitions, controls and measurement bias
 
-**Learning outcomes**
-- Explain the central ideas in warm-up, repetitions and controls and relate them to unified systems benchmark.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Module 5 Day 1 experiment plan.  
+**Tools:** Same benchmark harness and machine as Day 1, shell scripts and a CSV results file.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Warm-up, repetitions and controls. Connect the result to the module's wider engineering objective: Design warm-up, repeated trials, controlled environment and workload distributions; identify confounders.
+#### Learning outcomes
+- Explain warm-up effects from JIT compilation, caches, memory allocation and background services.
+- Distinguish independent repetitions from repeated samples within one run.
+- Use a control/baseline and change one variable at a time.
+- Identify measurement bias, coordinated omission and environmental noise.
+- Report sample count and uncertainty rather than only one average.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Warm-up and steady state
+A program's first run may include dynamic linking, page faults, cache population, JIT compilation or lazy initialization. A warm-up phase can reduce first-use effects, but it must match the real question. If cold-start latency matters, do not warm it away; measure it separately.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Repetitions and controls
+Run repeated trials under the same conditions. Randomize or alternate variant order when drift could favour one version. Record machine load, temperature/power state where relevant, process version and dataset. A control run helps detect environmental changes unrelated to the code change.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Worked example
+Variant A run p95 values: 52, 55, 54, 53, 90 ms. Variant B: 49, 50, 51, 50, 52 ms. A's 90 ms run may be an outlier due to background load, but do not delete it merely because it weakens the claim. Investigate and report both the full distribution and any justified exclusion rule.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Guided studio
+1. Execute the benchmark once without warm-up and record startup effects.
+2. Add a warm-up phase and separate it from measurement.
+3. Run at least five independent trials.
+4. Alternate A/B order.
+5. Save raw observations and environment metadata.
+6. Compare median and percentiles; explain whether run-to-run variability is large relative to the measured difference.
 
-**Suggested open resources**
-Google Benchmark user guide; Linux perf documentation; Brendan Gregg performance methodology. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Independent practice
+Write a script that performs warm-up and repeated A/B trials, stores raw results with a run ID and timestamp, and produces a summary. Include a control operation that should not change. Explain how you would detect a machine becoming thermally throttled or heavily loaded.
+
+#### 6. Knowledge check
+1. Should warm-up always be removed? **Answer:** No; cold-start performance may be part of the target question.
+2. Why alternate A/B order? **Answer:** To reduce bias from time-dependent system conditions.
+3. Should outliers be discarded automatically? **Answer:** No; investigate them and disclose any exclusion rule.
+4. Why retain raw observations? **Answer:** They allow independent recalculation and inspection of distributions.
+5. Is five runs always enough? **Answer:** No; sample size depends on variance, effect size and required confidence.
+
+#### 7. Mastery evidence
+Submit raw CSV, run script, warm-up policy, trial order and a report of median/p95/p99 and variability. Include any excluded observations with reasons.
+
+#### 8. References
+- Google Benchmark User Guide: https://github.com/google/benchmark/blob/main/docs/user_guide.md — open-source documentation.
+- Python `timeit`: https://docs.python.org/3/library/timeit.html — free official documentation.
+- Linux perf: https://perf.wiki.kernel.org/ — free tool reference.
+- Gil Tene, *How NOT to Measure Latency*: https://www.youtube.com/watch?v=lJ8ydIuPFeU — free conference talk; explains coordinated omission.
 
 ---
 
 ### Module 5 — Day 3: CPU, memory and I/O profiling
 
-**Learning outcomes**
-- Explain the central ideas in cpu, memory and i/o profiling and relate them to unified systems benchmark.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Benchmark methodology, processes, virtual memory, CPU scheduling and file I/O.  
+**Tools:** Linux `perf`, `/usr/bin/time -v`, `vmstat`, `iostat` if available, heap profiler or language-specific profiler.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: CPU, memory and I/O profiling. Connect the result to the module's wider engineering objective: Collect CPU, heap, allocation, IPC and memory-pressure evidence; choose tools that match the question.
+#### Learning outcomes
+- Distinguish CPU time, wall-clock time, memory footprint and I/O wait.
+- Use a sampling profiler to identify hot functions.
+- Interpret basic cache-miss, context-switch and page-fault metrics.
+- Profile memory allocation and distinguish peak RSS from total allocations.
+- Form a bottleneck hypothesis and validate it with a second measurement.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Profiling is evidence, not a guess
+A function that looks expensive in source may not dominate runtime. Profilers help identify where resources are spent. CPU sampling estimates where execution time is concentrated; hardware counters may expose cache misses or branch behaviour; memory tools track allocations and resident memory; I/O tools reveal storage wait and throughput.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Sampling has overhead and statistical uncertainty. Profile representative workloads and record the tool configuration.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 2. Worked example
+A service has 200 ms request latency. CPU profiling shows only 15 ms of CPU work; traces reveal 150 ms waiting on a remote dependency. Optimizing a local sorting function by 50% saves at most 7.5 ms under this profile, while dependency latency dominates. This is an Amdahl-style reasoning exercise: optimize the part that materially limits the whole operation.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 3. Guided studio
+1. Profile the benchmark from Day 2.
+2. Record CPU usage, wall time, peak RSS and I/O activity.
+3. Identify the top five CPU-consuming functions.
+4. Inspect allocation hot spots using an appropriate profiler.
+5. Change one input size and observe scaling.
+6. Compare profile data with application-level latency.
+7. Document profiler overhead and limitations.
 
-**Suggested open resources**
-Google Benchmark user guide; Linux perf documentation; Brendan Gregg performance methodology. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 4. Independent practice
+Produce a bottleneck report for a local service. Identify one CPU, one memory and one I/O hypothesis; test only those relevant to the workload. Explain which evidence supports or rejects each hypothesis.
 
----
+#### 5. Knowledge check
+1. What is wall-clock time? **Answer:** Elapsed real time including waiting and scheduling delays.
+2. What does RSS approximate? **Answer:** Resident physical memory currently mapped into a process.
+3. Does a CPU flame graph show waiting time automatically? **Answer:** Not necessarily; CPU sampling captures on-CPU stacks unless supplemented by off-CPU tracing.
+4. Why profile multiple input sizes? **Answer:** Scaling behaviour can reveal algorithmic or capacity bottlenecks.
+5. What is Amdahl's law used for? **Answer:** Reasoning about the maximum overall speedup from optimizing one fraction of a workload.
 
-### Module 5 — Day 4: Comparative experiment analysis
+#### 6. Mastery evidence
+Submit profiler commands, raw outputs, flame graph or equivalent, memory/I/O measurements and a bottleneck report with a falsifiable next step.
 
-**Learning outcomes**
-- Explain the central ideas in comparative experiment analysis and relate them to unified systems benchmark.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Comparative experiment analysis. Connect the result to the module's wider engineering objective: Compare distributions and effect sizes; explain variance, outliers and why one best run is not a conclusion.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-Google Benchmark user guide; Linux perf documentation; Brendan Gregg performance methodology. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- Brendan Gregg, Flame Graphs: https://www.brendangregg.com/flamegraphs.html — free documentation.
+- Linux perf: https://perf.wiki.kernel.org/ — free tool docs.
+- Linux `proc` documentation: https://docs.kernel.org/filesystems/proc.html — free kernel docs.
+- Valgrind Massif: https://valgrind.org/docs/manual/ms-manual.html — free tool docs.
 
 ---
 
-### Module 5 — Day 5: Reproducible benchmark dossier
+### Module 5 — Day 4: Comparative experiment analysis and statistical interpretation
 
-**Learning outcomes**
-- Explain the central ideas in reproducible benchmark dossier and relate them to unified systems benchmark.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Repeated benchmark runs, raw-data retention, percentiles and profiling.  
+**Tools:** Python, pandas, SciPy or R; raw results from Days 1–3.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Reproducible benchmark dossier. Connect the result to the module's wider engineering objective: Publish a reproducible benchmark harness, environment manifest, results and limitations.
+#### Learning outcomes
+- Summarize benchmark distributions using median, percentiles and dispersion.
+- Compare variants with paired or independent designs as appropriate.
+- Explain confidence intervals and practical significance.
+- Detect workload and environment confounders.
+- Avoid p-hacking and post-hoc selection of favourable metrics.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Choose the comparison correctly
+If A and B are measured on the same machine under paired, alternating conditions, analyze paired differences. If trials are independent, use a method appropriate to independent samples. Do not treat thousands of requests from one process run as thousands of independent experiments; requests within one run may be correlated.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+#### 2. Worked calculation
+Suppose paired p95 differences (A−B) across five trials are 4, 5, 3, 6 and 2 ms. Mean paired difference = 4 ms. This is a descriptive summary; with only five runs, uncertainty is substantial. Report all paired values and avoid claiming broad statistical certainty.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 3. Guided studio
+1. Load raw CSV from Day 2.
+2. Validate missing values and run IDs.
+3. Plot per-run distributions.
+4. Calculate median, p95, p99 and dispersion.
+5. Compare paired differences where the design supports pairing.
+6. Produce a confidence interval using a stated method.
+7. Explain practical impact in the context of the service's SLO.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 4. Independent practice
+Write an analysis notebook that regenerates every table and chart from raw data. Include a short analysis plan before looking at the final results. State the primary metric and how multiple secondary metrics will be interpreted.
 
-**Suggested open resources**
-Google Benchmark user guide; Linux perf documentation; Brendan Gregg performance methodology. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 5. Knowledge check
+1. Why are requests within one run not always independent? **Answer:** They share process state, caches, load and other correlated conditions.
+2. What does a confidence interval communicate? **Answer:** Uncertainty about an estimated quantity under a stated statistical procedure and assumptions.
+3. Is statistical significance the same as practical significance? **Answer:** No; an effect may be statistically detectable but operationally negligible.
+4. Why predefine a primary metric? **Answer:** To reduce cherry-picking after seeing results.
+5. When use paired analysis? **Answer:** When observations are meaningfully matched under a controlled design.
 
----
+#### 6. Mastery evidence
+Submit the notebook, raw data, plots, statistical method and an interpretation that distinguishes effect size, uncertainty and practical relevance.
 
-## Module 6: Tensor memory and autograd
-
-### Module 6 — Day 1: Tensor shapes, strides and layouts
-
-**Learning outcomes**
-- Explain the central ideas in tensor shapes, strides and layouts and relate them to tensor memory and autograd.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Tensor shapes, strides and layouts. Connect the result to the module's wider engineering objective: Calculate tensor element counts, strides and offsets; distinguish logical shape from physical layout.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-NumPy documentation; Dive into Deep Learning; PyTorch autograd mechanics. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- SciPy statistical functions: https://docs.scipy.org/doc/scipy/reference/stats.html — free documentation.
+- NIST Engineering Statistics Handbook: https://www.itl.nist.gov/div898/handbook/ — free reference.
+- R documentation: https://www.r-project.org/other-docs.html — free documentation.
+- pandas user guide: https://pandas.pydata.org/docs/user_guide/ — free documentation.
 
 ---
 
-### Module 6 — Day 2: Broadcasting and vectorization
+### Module 5 — Day 5: Reproducible benchmark dossier and engineering decision
 
-**Learning outcomes**
-- Explain the central ideas in broadcasting and vectorization and relate them to tensor memory and autograd.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Module 5 Days 1–4.  
+**Tools:** Git, benchmark harness, profiler, CSV/JSON output and report tooling.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Broadcasting and vectorization. Connect the result to the module's wider engineering objective: Apply broadcasting rules and vectorized operations; predict valid and invalid shape combinations.
+#### Learning outcomes
+- Package a benchmark so another engineer can reproduce it.
+- Record source commit, compiler/runtime, hardware and workload configuration.
+- Explain limitations and validity threats.
+- Convert measurements into an engineering decision.
+- Establish a regression benchmark without creating brittle performance gates.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Reproducibility record
+A benchmark dossier should include the research question, hypothesis, source commit, build flags, runtime and tool versions, machine model, OS/kernel, power/performance mode, dataset checksums, workload parameters, warm-up policy, raw results, analysis script and known limitations.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+A benchmark number without context is not a portable performance claim.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 2. Worked decision
+If a cache reduces p95 by 12% but increases memory use by 45% and causes stale reads, the engineering decision depends on SLOs, freshness requirements and memory budget. A performance win is not automatically an acceptable product change.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+#### 3. Guided studio
+1. Re-run the benchmark from a clean checkout.
+2. Verify input checksums and build configuration.
+3. Generate the report automatically.
+4. Compare results with the prior run.
+5. Write an engineering recommendation including alternatives and risks.
+6. Have a peer reproduce the experiment.
 
-**Suggested open resources**
-NumPy documentation; Dive into Deep Learning; PyTorch autograd mechanics. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 4. Independent practice
+Create a versioned benchmark dossier and a lightweight regression test. Define tolerances that account for environment noise and avoid failing CI on insignificant fluctuations. If the environment is not controlled, report trends rather than enforcing a hard threshold.
 
----
+#### 5. Knowledge check
+1. Why include a commit hash? **Answer:** It identifies the exact source state.
+2. Why include raw data? **Answer:** It enables independent analysis and audit.
+3. What is a validity threat? **Answer:** A factor that could make the conclusion inaccurate or non-generalizable.
+4. Should every performance result become a CI gate? **Answer:** No; noisy or environment-dependent metrics can create brittle failures.
+5. What makes an engineering recommendation sound? **Answer:** It weighs measured benefit, cost, correctness, constraints and residual risks.
 
-### Module 6 — Day 3: Computational graphs and chain rule
+#### 6. Mastery evidence
+Submit a complete dossier, reproducibility script, peer rerun evidence and a decision memo. The reviewer must be able to regenerate the principal result.
 
-**Learning outcomes**
-- Explain the central ideas in computational graphs and chain rule and relate them to tensor memory and autograd.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
-
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Computational graphs and chain rule. Connect the result to the module's wider engineering objective: Construct a computational graph and derive gradients for elementary operations using the chain rule.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-NumPy documentation; Dive into Deep Learning; PyTorch autograd mechanics. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- Google Benchmark: https://github.com/google/benchmark — open-source tool.
+- Reproducible Builds: https://reproducible-builds.org/docs/ — free guidance.
+- NIST Engineering Statistics Handbook: https://www.itl.nist.gov/div898/handbook/ — free reference.
+- Git documentation: https://git-scm.com/doc — free official documentation.
 
 ---
 
-### Module 6 — Day 4: Reverse-mode differentiation
+### Module 6 — Day 1: Tensor shapes, strides and memory layouts
 
-**Learning outcomes**
-- Explain the central ideas in reverse-mode differentiation and relate them to tensor memory and autograd.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Python, linear algebra, arrays, matrix multiplication and basic memory-layout concepts.  
+**Tools:** Python 3.11+, NumPy and optionally PyTorch.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Reverse-mode differentiation. Connect the result to the module's wider engineering objective: Implement reverse-mode gradient accumulation; explain why shared graph nodes accumulate contributions.
+#### Learning outcomes
+- Explain tensor rank, shape, axis, dtype and element count.
+- Calculate strides for a contiguous row-major array.
+- Distinguish a view from a copy.
+- Identify how layout and access patterns affect memory traffic.
+- Validate tensor dimensions before numerical operations.
 
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
+#### 1. Tensor vocabulary
+A tensor is a multidimensional array. Its **rank** is the number of axes; its **shape** gives the size along each axis; its **dtype** specifies element representation. A 2×3 matrix has rank 2 and shape (2,3). A batch of 32 RGB images of 64×64 pixels might have shape (32,3,64,64) in channel-first layout or (32,64,64,3) in channel-last layout.
 
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
+Shape conventions must be stated. Two tensors with the same number of elements may represent different logical axes.
 
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
+#### 2. Worked stride calculation
+For a contiguous row-major array with shape (2,3) and element size 4 bytes, the strides are (12,4) bytes. Moving one row advances 12 bytes; moving one column advances 4 bytes. The element at index (1,2) has byte offset 1×12 + 2×4 = 20 from the base address.
 
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
+A transposed view may change shape and strides without copying data. Accessing it in an unfriendly order may be less cache-efficient.
 
-**Suggested open resources**
-NumPy documentation; Dive into Deep Learning; PyTorch autograd mechanics. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 3. Guided lab
+1. Create NumPy arrays with shapes (2,3), (3,2) and (32,3,64,64).
+2. Print shape, ndim, dtype, itemsize and strides.
+3. Transpose an array and inspect whether it shares memory with the original.
+4. Compare a view and an explicit contiguous copy.
+5. Benchmark a simple operation over contiguous and non-contiguous layouts using repeated runs.
+6. Record dtype and layout in every output.
 
----
+#### 4. Independent practice
+Write a tensor validator that checks expected rank, dimensions and dtype for a batch of images. Add tests for wrong channel count, empty batch, non-contiguous view and dtype mismatch. Explain why shape validation should occur at an API boundary.
 
-### Module 6 — Day 5: Gradient checking and MLP
+#### 5. Knowledge check
+1. What does rank mean? **Answer:** Number of axes/dimensions.
+2. What does a stride represent? **Answer:** The byte or element step used to move along an axis, depending on the library convention.
+3. Does transpose always copy data? **Answer:** No; many libraries return a view with changed shape/strides.
+4. Why record dtype? **Answer:** It affects precision, memory footprint and supported operations.
+5. What is a contiguous array? **Answer:** An array whose logical elements occupy a layout satisfying the library's contiguity convention.
 
-**Learning outcomes**
-- Explain the central ideas in gradient checking and mlp and relate them to tensor memory and autograd.
-- Apply the ideas to a small, observable engineering problem.
-- Defend a design choice using tests, measurements or a reasoned written argument.
+#### 6. Mastery evidence
+Submit shape/stride calculations, notebook, tests and a layout performance note. Include library versions and do not claim general performance from one machine.
 
-**Lesson and worked example**
-Begin with the problem this topic solves. Define each important term before using it. Draw the data/control flow and identify assumptions, inputs, outputs and failure cases. Work through one small example by hand, then reproduce it in code or a diagram. For this day, focus specifically on: Gradient checking and MLP. Connect the result to the module's wider engineering objective: Implement a small NumPy MLP and compare analytical gradients against finite differences.
-
-**Guided studio**
-1. Create a minimal example that isolates the concept.
-2. Run it with a normal input and at least two edge cases.
-3. Observe behaviour with an appropriate test, debugger, profiler or trace.
-4. Change one assumption and record how the result changes.
-5. Explain one failure mode and how you would detect it.
-
-**Independent practice**
-- Complete one implementation or worked calculation without copying the guided example.
-- Add at least three tests, including a boundary or failure case.
-- Write a short comparison of two possible approaches, including their trade-offs.
-
-**Knowledge check**
-1. Define the principal concept in your own words.
-2. What assumption would make the example fail?
-3. Which test or measurement would provide the strongest evidence that your solution works?
-4. What is one limitation that should be disclosed to a reviewer?
-
-**Homework and evidence**
-Submit the day's code/notebook/diagram, test output, a 150–250 word explanation, and a brief note on limitations. Use version control and include exact run instructions. Evidence must be reproducible; do not invent benchmark results or claim production readiness.
-
-**Suggested open resources**
-NumPy documentation; Dive into Deep Learning; PyTorch autograd mechanics. Check the resource's current licence and access terms before redistribution; use official documentation where possible.
+#### 7. References
+- NumPy ndarray documentation: https://numpy.org/doc/stable/reference/arrays.ndarray.html — free official documentation.
+- NumPy copies and views: https://numpy.org/doc/stable/user/basics.copies.html — free tutorial.
+- PyTorch tensor attributes: https://pytorch.org/docs/stable/tensors.html — free documentation.
+- NumPy array programming: https://numpy.org/doc/stable/user/basics.html — free tutorial.
 
 ---
 
-## Module 7: PyTorch and data curation
+### Module 6 — Day 2: Broadcasting, vectorization and numerical semantics
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Tensor shapes, strides, NumPy arrays, scalar arithmetic and matrix operations.  
+**Tools:** NumPy, Python and optional PyTorch.
+
+#### Learning outcomes
+- Apply broadcasting rules to tensors of different shapes.
+- Predict the output shape of elementwise operations.
+- Replace simple Python loops with vectorized array operations.
+- Identify unintended broadcasting and silent shape bugs.
+- Explain numerical precision and dtype promotion.
+
+#### 1. Broadcasting rules
+NumPy compares shapes from the trailing dimension. Dimensions are compatible when they are equal or one of them is 1. Missing leading dimensions are treated as 1. The output dimension is the maximum compatible size. If dimensions are incompatible, the operation raises an error.
+
+Broadcasting usually avoids physically repeating the smaller array, but the output may still allocate memory.
+
+#### 2. Worked example
+An array A has shape (4,3) and vector b has shape (3,). Align trailing dimensions:
+- A: (4,3)
+- b: (1,3) conceptually
+The result has shape (4,3), with b applied to each row.
+
+If b instead has shape (4,), trailing dimensions 3 and 4 are incompatible; the operation fails rather than guessing the intended axis.
+
+#### 3. Vectorization
+A vectorized operation delegates loops to optimized library code. It can improve performance and readability, but may create large intermediate arrays. Vectorization is not automatically memory-efficient. For large workloads, chunking or fused operations may be preferable.
+
+#### 4. Guided lab
+1. Add a row-wise bias to a (4,3) matrix.
+2. Add a column vector of shape (4,1).
+3. Create a deliberate shape mismatch and interpret the error.
+4. Compare a Python nested loop with NumPy vectorization on a controlled matrix size.
+5. Record runtime and peak memory.
+6. Compare float32 and float64 results for a numerically sensitive calculation.
+
+#### 5. Independent practice
+Implement batch normalization-style arithmetic for a synthetic matrix: subtract per-feature mean and divide by standard deviation with a documented epsilon. Test shape, zero variance, dtype and numerical stability. Compare loop and vectorized implementations for correctness before comparing performance.
+
+#### 6. Knowledge check
+1. When are two dimensions broadcast-compatible? **Answer:** When they are equal or one dimension is 1.
+2. What is the result shape of (4,3) plus (3,)? **Answer:** (4,3).
+3. Why can broadcasting still use memory? **Answer:** The result or intermediate arrays may be materialized even if the input is not copied.
+4. Does float64 always produce a better model? **Answer:** Not necessarily; it uses more memory and compute, and model needs vary.
+5. Why assert output shapes? **Answer:** To catch silent axis mistakes and incorrect broadcasting assumptions.
+
+#### 7. Mastery evidence
+Submit shape predictions, vectorized code, loop comparison, tests and a precision/memory note.
+
+#### 8. References
+- NumPy broadcasting: https://numpy.org/doc/stable/user/basics.broadcasting.html — free official documentation.
+- NumPy ufuncs: https://numpy.org/doc/stable/reference/ufuncs.html — free reference.
+- PyTorch broadcasting semantics: https://pytorch.org/docs/stable/notes/broadcasting.html — free documentation.
+- NumPy numerical types: https://numpy.org/doc/stable/user/basics.types.html — free tutorial.
+
+---
+
+### Module 6 — Day 3: Computational graphs, chain rule and automatic differentiation
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Derivatives, multivariable functions, vectors, matrices and tensor operations.  
+**Tools:** Python, NumPy and optionally PyTorch autograd.
+
+#### Learning outcomes
+- Represent a composite function as a directed computational graph.
+- Apply the chain rule along a graph.
+- Distinguish forward evaluation from derivative propagation.
+- Calculate gradients for a small scalar function by hand.
+- Explain the difference between symbolic differentiation, numerical differentiation and automatic differentiation.
+
+#### 1. Computational graphs
+A computational graph represents operations as nodes and dependencies as edges. Inputs flow forward to produce outputs. Derivatives can be propagated backward using the chain rule. This is the basis of reverse-mode automatic differentiation used by many neural-network frameworks.
+
+Automatic differentiation is not the same as symbolic algebra and is not merely finite differences. It applies exact local derivative rules to the executed operations, subject to floating-point arithmetic and supported operations.
+
+#### 2. Worked example
+Let `z = (x×y)+y²`, with x=3 and y=2.
+- x×y = 6;
+- y² = 4;
+- z = 10.
+Partial derivatives:
+- ∂z/∂x = y = 2;
+- ∂z/∂y = x + 2y = 3 + 4 = 7.
+
+Trace the graph: multiply branch contributes 2 to derivative w.r.t. x and 3 to derivative w.r.t. y; square branch contributes 4 to derivative w.r.t. y.
+
+#### 3. Guided lab
+1. Draw the graph for `z=(x+y)×(x−y)`.
+2. Compute z and partial derivatives by hand.
+3. Implement a tiny scalar reverse-mode engine for add and multiply, or use PyTorch autograd.
+4. Compare automatic gradients with hand calculations.
+5. Add a graph with a repeated input and verify gradient contributions are summed.
+6. Record dtype and numerical limitations.
+
+#### 4. Independent practice
+Implement a small computation graph for a two-variable quadratic function. Include forward values, backward gradients and tests at three input points. Explain which operations your engine supports and how it handles graph reuse or gradient reset.
+
+#### 5. Knowledge check
+1. What does the chain rule calculate? **Answer:** Derivatives of composed functions by multiplying local derivative contributions along dependency paths.
+2. What is reverse-mode differentiation especially efficient for? **Answer:** Functions with many inputs and relatively few scalar outputs, such as a loss function.
+3. Is automatic differentiation the same as finite differences? **Answer:** No; it propagates derivatives through operations rather than approximating them by small input perturbations.
+4. Why sum gradient contributions at a shared node? **Answer:** Multiple downstream paths contribute to the derivative with respect to the same value.
+5. Can floating-point arithmetic still affect automatic gradients? **Answer:** Yes; numerical precision and operation order remain relevant.
+
+#### 6. Mastery evidence
+Submit graph diagram, hand derivation, code, tests and a comparison between hand and automatic gradients.
+
+#### 7. References
+- PyTorch Autograd mechanics: https://pytorch.org/docs/stable/notes/autograd.html — free official documentation.
+- JAX automatic differentiation: https://docs.jax.dev/en/latest/automatic-differentiation.html — free documentation.
+- Baydin et al., *Automatic Differentiation in Machine Learning: a Survey*: https://jmlr.org/papers/v18/17-468.html — open-access survey.
+- MIT OpenCourseWare, multivariable calculus: https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/ — free course materials.
+
+---
+
+### Module 6 — Day 4: Reverse-mode differentiation and backpropagation
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Computational graphs, chain rule, matrix multiplication and vector calculus.  
+**Tools:** NumPy, Python and optionally PyTorch.
+
+#### Learning outcomes
+- Derive gradients for a simple layered computation.
+- Explain forward pass, loss calculation and backward pass.
+- Apply the chain rule to a linear layer and elementwise activation.
+- Explain why gradients accumulate across a batch.
+- Identify common shape and gradient-reset errors.
+
+#### 1. Backpropagation
+Backpropagation is reverse-mode automatic differentiation applied to a neural-network computation graph. The forward pass calculates activations and loss. The backward pass propagates derivatives from the loss toward earlier parameters. An optimizer then updates parameters using the gradients.
+
+A gradient is a local sensitivity, not a guarantee that an update improves generalization. Learning rate, data distribution, initialization and loss design all matter.
+
+#### 2. Worked linear layer
+For `y = Wx + b` and scalar loss L, if the upstream gradient is `g = ∂L/∂y`, then:
+- `∂L/∂b = g`;
+- `∂L/∂W = g xᵀ`;
+- `∂L/∂x = Wᵀ g`.
+
+For a batch, gradients are summed or averaged according to the loss reduction convention. Shapes must be tracked explicitly.
+
+#### 3. Guided lab
+1. Implement a small linear layer using NumPy.
+2. Compute forward output and a mean-squared-error loss.
+3. Derive gradients by hand for a tiny 2-input, 1-output example.
+4. Implement the backward equations.
+5. Compare with PyTorch autograd.
+6. Deliberately omit gradient reset between batches and observe accumulation.
+7. Correct the reset and document the chosen sum/mean reduction.
+
+#### 4. Independent practice
+Implement a two-layer MLP with one hidden layer and a simple activation. Train on a tiny synthetic dataset. Plot loss and inspect gradient norms. Explain how gradients move through each layer and what happens if the learning rate is too large.
+
+#### 5. Knowledge check
+1. What happens in the forward pass? **Answer:** Activations and loss are computed from inputs and current parameters.
+2. What happens in the backward pass? **Answer:** Derivatives are propagated through the graph using the chain rule.
+3. Why do gradients accumulate? **Answer:** Multiple examples or graph paths contribute to the same parameter derivative.
+4. Why clear gradients between optimizer steps in many frameworks? **Answer:** To prevent unintended accumulation across batches.
+5. Does decreasing training loss prove generalization? **Answer:** No; evaluate on held-out data and inspect overfitting.
+
+#### 6. Mastery evidence
+Submit the derivation, NumPy implementation, framework comparison, gradient traces and training curve. State batch reduction and gradient-reset behaviour.
+
+#### 7. References
+- PyTorch autograd tutorial: https://pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html — free documentation.
+- CS231n notes on backpropagation: https://cs231n.github.io/optimization-2/ — free educational notes.
+- Goodfellow, Bengio and Courville, *Deep Learning*, Chapter 6: https://www.deeplearningbook.org/ — free online textbook.
+- JAX autodiff cookbook: https://docs.jax.dev/en/latest/notebooks/autodiff_cookbook.html — free documentation.
+
+---
+
+### Module 6 — Day 5: Gradient checking and a minimal multilayer perceptron
+
+**Study time:** 5–6 hour studio block  
+**Prerequisites:** Reverse-mode differentiation, tensor shapes, loss functions and basic optimization.  
+**Tools:** NumPy, Python, pytest and optional PyTorch.
+
+#### Learning outcomes
+- Implement central finite-difference gradient checking.
+- Explain why numerical gradient checks are approximate and sensitive to step size.
+- Build a small MLP with explicit forward and backward operations.
+- Diagnose activation, loss and gradient-shape mistakes.
+- Compare a hand-written implementation with a trusted framework.
+
+#### 1. Gradient checking
+For scalar parameter θ, central finite difference estimates:
+`dL/dθ ≈ [L(θ+ε) − L(θ−ε)]/(2ε)`.
+This is approximate and affected by floating-point precision and the choice of ε. Use small models and double precision for checks where practical. Do not use finite differences as the main training algorithm for large models.
+
+#### 2. Worked check
+For `L(θ)=θ²` at θ=3, the exact derivative is 6. With ε=0.001:
+`[L(3.001)−L(2.999)]/0.002` is approximately 6. The numerical result should approach the analytic result over a sensible range of ε, but too small an ε can amplify rounding error.
+
+#### 3. Guided lab
+1. Implement a scalar loss and analytic derivative.
+2. Implement central finite differences.
+3. Compare across several parameters and step sizes.
+4. Add a two-layer MLP and check selected weight gradients.
+5. Compare with a framework implementation on the same input.
+6. Test output shapes, finite values and gradient norms.
+7. Use a tiny synthetic classification dataset and verify the loss can decrease.
+
+#### 4. Independent practice
+Build an MLP with documented dimensions, activation, loss and optimizer. Include deterministic seed, train/validation split, gradient checks and tests for shape mismatch and non-finite values. Report whether the model overfits the tiny training set and why that is not evidence of useful generalization.
+
+#### 5. Knowledge check
+1. What does central finite difference estimate? **Answer:** A derivative using function values on both sides of a point.
+2. Why can ε be too small? **Answer:** Floating-point cancellation and rounding can dominate the estimate.
+3. Why check only selected gradients in a large model? **Answer:** Full finite-difference checking is computationally expensive.
+4. What does a gradient mismatch indicate? **Answer:** Possible implementation, shape, indexing or numerical issues that need investigation.
+5. Does a decreasing training loss prove the model is useful? **Answer:** No; evaluate held-out performance and task relevance.
+
+#### 6. Mastery evidence
+Submit MLP source, analytic derivations, gradient-check table, framework comparison, deterministic run instructions and a short failure analysis.
+
+#### 7. References
+- PyTorch gradcheck: https://pytorch.org/docs/stable/generated/torch.autograd.gradcheck.html — free API reference.
+- NumPy numerical routines: https://numpy.org/doc/stable/reference/routines.math.html — free documentation.
+- CS231n neural networks: https://cs231n.github.io/neural-networks-1/ — free educational notes.
+- Goodfellow et al., *Deep Learning*: https://www.deeplearningbook.org/ — free online textbook.
+
+---
 
 ### Module 7 — Day 1: Tensors, datasets and data loaders
 
