@@ -3247,9 +3247,7 @@ These tasks bring together two different ways of specifying computation:
 
 The common engineering discipline is the same: specify behaviour before implementation, make assumptions explicit, and test edge cases.
 
-### Learning outcomes
-
-### 2. Capstone outcomes and acceptance criteria
+### 2. Learning outcomes and acceptance criteria
 
 By the end, you should be able to:
 
