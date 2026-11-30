@@ -38,7 +38,7 @@ function buildSteps(input, algorithm) {
       steps.push({ values: [...values], message: 'Insert key ' + key + ' at index ' + (cursor + 1) + '.', comparisons, swaps });
     }
   }
-  steps.push({ values: [...values].sort((a, b) => a - b), message: 'Finished. The array is in non-decreasing order.', comparisons, swaps });
+  steps.push({ values: [...values], message: 'Finished. The array is in non-decreasing order.', comparisons, swaps });
   return steps;
 }
 
@@ -54,7 +54,7 @@ export default function AlgorithmLab() {
   }, [raw]);
   const steps = useMemo(() => values ? buildSteps(values, algorithm) : [], [values, algorithm]);
   const current = steps[Math.min(step, Math.max(steps.length - 1, 0))];
-  const max = Math.max(1, ...(current?.values || []));
+  const max = Math.max(1, ...(current?.values || []).map(value => Math.abs(value)));
   const sorted = current?.values.every((value, index, array) => index === 0 || array[index - 1] <= value);
 
   return <section className="panel assignment-panel" style={{ margin: '18px 0' }}>
