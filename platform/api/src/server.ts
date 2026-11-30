@@ -509,12 +509,14 @@ app.post("/api/courses/:courseId/certificate", authenticate, asyncRoute(async (r
     where: { userId: req.user!.id, completed: true, lessonId: { in: course.lessons.map(lesson => lesson.id) } }
   });
   if (completed !== course.lessons.length) return res.status(409).json({ error: "Complete every published lesson before requesting a certificate.", completedLessons: completed, totalLessons: course.lessons.length });
-  const acceptedEvidence = await prisma.lessonEvidence.count({
-    where: { userId: req.user!.id, status: "ACCEPTED", lessonId: { in: course.lessons.map(lesson => lesson.id) } }
+  const acceptedEvidence = await prisma.lessonEvidence.findMany({
+    where: { userId: req.user!.id, status: "ACCEPTED", lessonId: { in: course.lessons.map(lesson => lesson.id) } },
+    select: { lessonId: true },
+    distinct: ["lessonId"]
   });
-  if (acceptedEvidence !== course.lessons.length) return res.status(409).json({
+  if (acceptedEvidence.length !== course.lessons.length) return res.status(409).json({
     error: "Instructor-accepted evidence is required for every published lesson before a certificate can be issued.",
-    acceptedEvidenceLessons: acceptedEvidence,
+    acceptedEvidenceLessons: acceptedEvidence.length,
     totalLessons: course.lessons.length
   });
   const certificate = await prisma.certificate.upsert({
