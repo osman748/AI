@@ -99,7 +99,7 @@ async function createAuthToken(userId: string, type: "EMAIL_VERIFICATION" | "PAS
 app.get("/api/health", (_req, res) => res.json({ status: "ok", service: "nova-api" }));
 app.get("/api/health/ready", asyncRoute(async (_req, res) => {
   await prisma.$queryRaw`SELECT 1`;
-  return res.json({ status: "ready", database: "connected" });
+  return res.json({ status: "ready", database: "connected", features: { privateStorageConfigured: Boolean(process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY && process.env.AWS_ENDPOINT_URL_S3 && process.env.NOVA_STORAGE_BUCKET) } });
 }));
 
 const researchLimiter = rateLimit({ windowMs: 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false });
