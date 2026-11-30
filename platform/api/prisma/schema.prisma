@@ -45,6 +45,8 @@ model User {
   updatedAt      DateTime     @updatedAt
   enrollments    Enrollment[]
   lessonProgress LessonProgress[]
+  lessonEvidence LessonEvidence[] @relation("EvidenceAuthor")
+  reviewedEvidence LessonEvidence[] @relation("EvidenceReviewer")
   submissions    Submission[] @relation("LearnerSubmissions")
   gradedWork     Submission[] @relation("GraderSubmissions")
   researchNotes  ResearchNote[]
@@ -81,6 +83,7 @@ model Lesson {
   position    Int
   published   Boolean          @default(false)
   progress    LessonProgress[]
+  evidence    LessonEvidence[]
   createdAt   DateTime         @default(now())
   updatedAt   DateTime         @updatedAt
   @@unique([courseId, position])
@@ -264,4 +267,37 @@ model AuthToken {
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   @@index([userId, type, expiresAt])
+}
+
+
+enum LessonEvidenceStatus {
+  SUBMITTED
+  REVIEWED
+  ACCEPTED
+  RETURNED
+}
+
+enum LessonEvidenceKind {
+  REFLECTION
+  PRACTICAL
+  PROOF
+}
+
+model LessonEvidence {
+  id           String              @id @default(cuid())
+  userId       String
+  lessonId     String
+  kind         LessonEvidenceKind
+  content      String              @db.Text
+  status       LessonEvidenceStatus @default(SUBMITTED)
+  feedback     String?             @db.Text
+  score        Float?
+  reviewedById String?
+  submittedAt  DateTime            @default(now())
+  reviewedAt   DateTime?
+  user         User                @relation("EvidenceAuthor", fields: [userId], references: [id], onDelete: Cascade)
+  lesson       Lesson              @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  reviewer     User?               @relation("EvidenceReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  @@index([userId, submittedAt])
+  @@index([lessonId, status])
 }
