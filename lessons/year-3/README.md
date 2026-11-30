@@ -1345,38 +1345,286 @@ Submit hand calculations, tested scoring code, deterministic ranking output, a 1
 - Python `math` documentation: https://docs.python.org/3/library/math.html — free official documentation.
 - NIST, *Information Retrieval* resources: https://www.nist.gov/itl/iad/mig — free evaluation and measurement context.
 
-## Day 14: Search evaluation
+## Day 14: Search evaluation, relevance judgments and ranking metrics
 
-**Lesson**  
-Define relevance judgments, precision, recall, MAP and nDCG.
+**Study time:** 100–130 minutes  
+**Prerequisites:** Inverted indexes, TF-IDF scoring, sets, ranked lists and basic fractions.  
+**Tools:** Python 3, a small document collection, a spreadsheet or CSV editor.
 
-**Practical**  
-Evaluate a small ranked result list.
+### Learning outcomes
+1. Explain why retrieval quality must be measured against explicit information needs.
+2. Construct a small query set and relevance-judgment matrix.
+3. Calculate precision, recall, F1 and precision at k.
+4. Calculate average precision and mean average precision for a small set of queries.
+5. Identify limitations in human relevance judgments and avoid overclaiming from a tiny test set.
 
-**Evidence / check**  
-Calculate precision@k and discuss relevance.
+### 1. Evaluation needs a reference judgment
+A search system returns a ranked list. Whether that list is useful depends on the information need, not simply on whether the query words occur. An evaluation collection therefore needs:
+- documents with stable identifiers;
+- representative queries;
+- relevance judgments for query-document pairs;
+- a metric that reflects the user's task.
 
-## Day 15: Neural retrieval
+Relevance can be graded rather than binary. For this lesson, use binary judgments (relevant/not relevant) so the arithmetic is transparent. A real evaluation may use multiple assessors, graded relevance and adjudication.
 
-**Lesson**  
-Compare lexical retrieval, dense bi-encoders, sparse encoders and cross-encoder rerankers.
+### 2. Precision and recall
+For a query:
+- precision = relevant retrieved documents / all retrieved documents;
+- recall = relevant retrieved documents / all relevant documents in the judged collection;
+- F1 = 2 × precision × recall / (precision + recall), when the denominator is non-zero.
 
-**Practical**  
-Use a small Sentence Transformers example or inspect toy embeddings.
+Precision penalizes irrelevant results. Recall penalizes relevant documents that were missed. They are not interchangeable. A high-precision system may return only a few results; a high-recall system may return many irrelevant results.
 
-**Evidence / check**  
-Explain accuracy/latency trade-offs.
+### 3. Worked example
+Suppose the judged relevant set is {D1, D3, D5, D7}. A system retrieves {D1, D2, D3, D4, D5}.
+- Relevant retrieved = 3 (D1, D3, D5).
+- Retrieved total = 5.
+- Relevant total = 4.
+- Precision = 3/5 = 0.60.
+- Recall = 3/4 = 0.75.
+- F1 = 2 × 0.60 × 0.75 / 1.35 ≈ 0.667.
 
-## Day 16: Go concurrency
+The system found three of four relevant documents but also returned two non-relevant documents. A single number hides this trade-off, so report more than one metric.
 
-**Lesson**  
-Explain goroutines, channels, select, cancellation and race conditions.
+### 4. Precision at k and average precision
+Precision at k evaluates only the first k results. For a ranked list, average precision (AP) averages precision at each rank where a relevant document appears, using the total number of relevant documents as the denominator. Mean average precision (MAP) is the mean AP over a query set.
 
-**Practical**  
-Implement bounded worker pool with cancellation.
+Example: relevant documents are D1, D3 and D5. Ranking is D1, D2, D3, D4, D5.
+- rank 1: relevant, precision@1 = 1/1 = 1;
+- rank 3: relevant, precision@3 = 2/3;
+- rank 5: relevant, precision@5 = 3/5.
+- AP = (1 + 2/3 + 3/5) / 3 ≈ 0.756.
 
-**Evidence / check**  
-Run race detector if Go is available.
+State how you handle queries with no relevant judgments; evaluation conventions differ.
+
+### 5. Guided implementation
+Create a function that accepts a ranked list of document IDs and a set of relevant IDs. Implement:
+- precision and recall for the full retrieved set;
+- precision@k;
+- average precision;
+- MAP across a list of query judgments.
+
+Test:
+- perfect ranking;
+- all relevant documents missed;
+- no retrieved results;
+- relevant documents only at the bottom;
+- query with no relevant documents.
+
+Avoid division-by-zero crashes. Return a documented value or explicitly exclude undefined cases according to a stated convention.
+
+### 6. Guided evaluation lab
+Use at least five queries over the 12-document corpus from Day 13. For each query, have a human judge mark relevance before viewing the ranking. Save the judgments in a CSV file with columns `query_id, document_id, relevance, assessor`. Calculate the metrics for the baseline system. Change one ranking component at a time (for example, stemming or length normalization) and compare results on the same judgments.
+
+### 7. Independent practice
+Write an evaluation report that includes:
+- collection and query descriptions;
+- assessor instructions;
+- relevance judgments;
+- metric definitions;
+- baseline and revised scores;
+- two examples where metrics fail to reflect perceived usefulness;
+- limitations caused by small sample size, assessor disagreement or incomplete judgments.
+
+Do not claim statistical significance from a handful of queries. If comparing systems rigorously, use a larger representative test set and an appropriate paired significance test.
+
+### 8. Knowledge check
+1. What does precision measure?  
+   **Answer:** The fraction of retrieved documents judged relevant.
+2. What does recall measure?  
+   **Answer:** The fraction of all judged relevant documents that were retrieved.
+3. Why does rank order matter for AP?  
+   **Answer:** Precision is evaluated at each rank where a relevant document appears, so earlier relevant results contribute more.
+4. What is MAP?  
+   **Answer:** The mean average precision over a defined query set.
+5. Can a metric replace careful relevance judgments?  
+   **Answer:** No. Metrics summarize the judgments and task assumptions; poor judgments produce misleading scores.
+
+### 9. Mastery evidence
+Submit the CSV judgments, metric implementation and unit tests, reproducible result table, and a short evaluation report that states the judgment protocol and limitations.
+
+### 10. References
+- Manning, Raghavan and Schütze, *Introduction to Information Retrieval*, Chapter 8 (Evaluation in information retrieval): https://nlp.stanford.edu/IR-book/ — free online textbook.
+- TREC overview and proceedings: https://trec.nist.gov/ — public evaluation tracks and research materials; inspect each track's data terms.
+- NIST evaluation resources: https://www.nist.gov/itl/iad/mig — free measurement context.
+- scikit-learn metrics documentation: https://scikit-learn.org/stable/modules/model_evaluation.html — free documentation; check the specific metric's definition before use.
+
+## Day 15: Neural retrieval, embeddings and semantic search evaluation
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** TF-IDF, cosine similarity, vector arithmetic and evaluation metrics from Day 14.  
+**Tools:** Python 3, NumPy, and optionally a small pre-trained sentence-embedding model. Use a local or openly accessible model; do not upload confidential text to an external API.
+
+### Learning outcomes
+1. Explain how a text encoder maps a query or document into a dense vector.
+2. Calculate cosine similarity for two small vectors.
+3. Distinguish sparse lexical retrieval from dense semantic retrieval.
+4. Build a small nearest-neighbour baseline and compare it with TF-IDF.
+5. Identify embedding-model limitations including domain mismatch, bias, language coverage and stale indexes.
+
+### 1. Lexical versus dense retrieval
+A sparse lexical system represents documents using term features. It can be effective when the query shares vocabulary with relevant documents, and it is often easier to inspect. Dense retrieval maps text into vectors so semantically related phrases can be close even when they share few exact terms.
+
+A dense vector is not a truth score. Similarity indicates proximity under a model's learned representation, not factual correctness, source quality or whether a document supports a claim. A retrieval system should be evaluated on representative queries and judged documents.
+
+### 2. Cosine similarity
+For vectors a and b:
+`cos(a,b) = (a · b) / (||a|| × ||b||)`
+
+The dot product measures alignment; vector norms normalize for magnitude. If either vector has zero norm, cosine similarity is undefined and your implementation must handle that case explicitly.
+
+### 3. Worked example
+Let a = (1, 0) and b = (0.8, 0.6). The dot product is 0.8. Both vectors have norm 1, so cosine similarity is 0.8. Let c = (0, 1); cosine similarity between a and c is 0. The first pair is more aligned in this two-dimensional example.
+
+This simple geometry illustrates the calculation only. Real embedding vectors may have hundreds or thousands of dimensions and their semantic properties depend on the model and training data.
+
+### 4. Guided implementation: vector search
+Implement cosine similarity using NumPy or plain Python. Build a toy corpus with manually assigned vectors and rank documents by similarity to a query vector. Add tests for:
+- identical vectors;
+- orthogonal vectors;
+- opposite vectors;
+- different magnitudes but same direction;
+- zero vectors.
+
+Then use a small public sentence-embedding model, if your device and network permit, to encode a handful of non-sensitive sentences. Record the model name, version, pooling behaviour, vector dimension and normalization policy.
+
+### 5. Compare retrieval systems
+Use the same queries and relevance judgments from Day 14 to compare:
+- a TF-IDF baseline;
+- a dense embedding baseline;
+- a hybrid candidate strategy that merges lexical and dense results.
+
+Report precision@k, recall and MAP under the same judgment set. Explain where dense retrieval helps (for example, vocabulary mismatch) and where lexical matching remains stronger (exact identifiers, rare technical terms or version strings).
+
+### 6. Production considerations
+A vector index has operational requirements:
+- embeddings must be generated with a known model/version;
+- document updates require re-embedding or a defined refresh policy;
+- query and document encoders must be compatible;
+- metadata filters must enforce access control before results are shown;
+- latency, memory and index size must be measured;
+- model drift and domain mismatch must be evaluated.
+
+Never use vector similarity as an authorization check. Access control must be enforced independently of retrieval ranking.
+
+### 7. Independent practice
+Design a small semantic-search benchmark for one technical domain. Include at least 20 queries, relevant documents and hard negative examples. Compare lexical, dense and hybrid ranking. Analyze three failure cases, including one where a semantically similar document is factually wrong or outdated.
+
+### 8. Knowledge check
+1. What does cosine similarity compare?  
+   **Answer:** The angle/alignment between two non-zero vectors.
+2. Does a high embedding similarity prove that a document supports a claim?  
+   **Answer:** No. It indicates model-space proximity, not entailment or truth.
+3. When might lexical search outperform dense search?  
+   **Answer:** Exact identifiers, rare terms, version strings and cases where the embedding model lacks domain knowledge.
+4. Why record an embedding model version?  
+   **Answer:** Model changes can alter vectors and ranking; reproducibility requires knowing the encoder and configuration.
+5. Should vector similarity enforce access permissions?  
+   **Answer:** No. Authorization must be enforced separately.
+
+### 9. Mastery evidence
+Submit vector-search code and tests, model/version metadata if used, the benchmark judgments, comparison metrics and a failure-analysis report. If you cannot run a pre-trained model, submit the toy-vector implementation and clearly state that the model-based experiment remains unperformed.
+
+### 10. References
+- Reimers and Gurevych, *Sentence-BERT*: https://arxiv.org/abs/1908.10084 — open preprint.
+- Sentence Transformers documentation: https://www.sbert.net/ — free documentation; model and dataset licences vary.
+- Manning, Raghavan and Schütze, *Introduction to Information Retrieval*: https://nlp.stanford.edu/IR-book/ — free online textbook.
+- NumPy documentation: https://numpy.org/doc/stable/ — free documentation.
+- BEIR benchmark: https://github.com/beir-cellar/beir — open-source benchmark framework; individual dataset licences and terms vary.
+
+## Day 16: Go concurrency, goroutines, channels and cancellation
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Go syntax, functions, slices, maps, errors and basic concurrent execution.  
+**Tools:** Go 1.22 or later, terminal, `go test` and `go test -race`.
+
+### Learning outcomes
+1. Explain the difference between a goroutine and an operating-system thread.
+2. Use channels to communicate between goroutines and define channel ownership.
+3. Use `select` and context cancellation to stop work cooperatively.
+4. Diagnose a data race with Go's race detector.
+5. Implement a bounded worker pool and reason about backpressure.
+
+### 1. Goroutines and concurrency
+A goroutine is a lightweight unit of concurrent execution managed by the Go runtime. The runtime schedules goroutines onto operating-system threads. Creating many goroutines is often cheaper than creating the same number of OS threads, but goroutines still consume resources and can leak if they wait forever.
+
+Concurrency is about structuring independent work; parallelism is simultaneous execution on multiple processors. A concurrent program may run on one core and still have concurrency through interleaving.
+
+### 2. Channels and ownership
+A channel transfers values between goroutines. A sender blocks when an unbuffered channel has no receiver; a buffered channel allows a limited number of queued values. Closing a channel signals that no more values will be sent. The sender that owns the channel's send lifecycle should normally close it. Receivers should not close channels they do not own.
+
+Do not close a channel while another goroutine may still send. A send on a closed channel panics. A receive from a closed channel returns the zero value immediately with an `ok` flag set to false.
+
+### 3. Worked example: producer and consumer
+```go
+package main
+
+import "fmt"
+
+func main() {
+    jobs := make(chan int, 2)
+    go func() {
+        defer close(jobs)
+        for _, job := range []int{2, 3, 4} {
+            jobs <- job
+        }
+    }()
+
+    for job := range jobs {
+        fmt.Println(job * job)
+    }
+}
+```
+
+The producer owns the channel and closes it after sending all jobs. The main goroutine ranges until the channel is closed and drained. Output order is deterministic here because one producer sends in slice order and one consumer receives in channel order.
+
+### 4. Guided lab: bounded worker pool
+Implement a worker pool with:
+- a jobs channel;
+- a results channel;
+- a fixed number of worker goroutines;
+- a producer that closes jobs;
+- a coordinator that waits for workers and closes results;
+- a collector that drains results.
+
+Use `sync.WaitGroup` to coordinate worker completion. Never let a worker block forever trying to send to a results channel that nobody receives.
+
+### 5. Cancellation and deadlines
+Use `context.Context` to propagate cancellation. A worker should select between receiving a job and `ctx.Done()`. A producer should also stop when the context is cancelled. Cancellation is cooperative: a function that ignores its context may continue running.
+
+Add a timeout to the worker-pool exercise. Verify that the program exits when the context is cancelled, including when the jobs channel is full.
+
+### 6. Race detection
+Create an intentionally unsafe counter updated by several goroutines without synchronization. Run:
+```sh
+go test -race ./...
+```
+The race detector should identify conflicting accesses when the test exercises the race. Fix the program using a mutex or atomic operation, and explain why the chosen synchronization matches the invariant. Do not assume the race detector proves the absence of every race; it detects races exercised during the run.
+
+### 7. Independent practice
+Build a concurrent URL checker for a fixed list of local test URLs. Bound worker count, add per-request timeout, support cancellation, collect structured results and avoid shared-map races. Test an empty list, one worker, more jobs than workers and cancellation during work. Do not scan arbitrary public hosts.
+
+### 8. Knowledge check
+1. Is a goroutine the same as an OS thread?  
+   **Answer:** No. The Go runtime schedules goroutines onto OS threads.
+2. Who should normally close a channel?  
+   **Answer:** The sender that owns the decision that no further values will be sent.
+3. What happens when sending to a closed channel?  
+   **Answer:** It panics.
+4. Does context cancellation forcibly kill a goroutine?  
+   **Answer:** No. The goroutine must observe cancellation and return cooperatively.
+5. Does a clean race-detector run prove the program has no data races?  
+   **Answer:** No. It only reports races exercised by the tested execution.
+
+### 9. Mastery evidence
+Submit the worker-pool source, unit tests, race-detector output for the intentionally unsafe and corrected versions, and a concurrency diagram showing channel ownership, close order, cancellation and backpressure.
+
+### 10. References
+- The Go memory model: https://go.dev/ref/mem — free official specification.
+- Go blog, *Go Concurrency Patterns: Pipelines and cancellation*: https://go.dev/blog/pipelines — free official article.
+- Go documentation, `context`: https://pkg.go.dev/context — free API documentation.
+- Go documentation, race detector: https://go.dev/doc/articles/race_detector — free official guidance.
+- Go Tour, concurrency: https://go.dev/tour/concurrency/1 — free interactive learning material.
 
 ## Day 17: Distributed key-value systems
 
