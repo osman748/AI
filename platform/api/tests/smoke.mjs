@@ -81,32 +81,6 @@ try {
   const listedCourse = catalogue.courses?.find(course => course.id === courseId);
   assert(listedCourse?.lessons?.some(item => item.title === "Integration lesson"), "Published programme and its lessons are missing from the public catalogue.");
   await request(`/api/courses/${courseId}/enroll`, { method: "POST", token: learnerToken });
-  const evidence = await request(`/api/lessons/${lesson.lesson.id}/evidence`, { method: "POST", token: learnerToken, body: {
-    kind: "PRACTICAL", content: "I implemented the required test case, recorded the output and explained why the boundary input is valid."
-  }});
-  assert(evidence.evidence?.status === "SUBMITTED", "Lesson evidence was not saved as submitted.");
-  const learnerEvidence = await request("/api/me/evidence", { token: learnerToken });
-  assert(learnerEvidence.evidence?.some(item => item.id === evidence.evidence.id), "Learner cannot retrieve submitted lesson evidence.");
-  const instructorEvidence = await request("/api/instructor/evidence", { token: instructorToken });
-  assert(instructorEvidence.evidence?.some(item => item.id === evidence.evidence.id), "Instructor cannot retrieve learner evidence.");
-  const outsiderEvidenceAccess = await fetch(base + "/api/instructor/evidence", { headers: { Authorization: `Bearer ${outsider.token}` } });
-  assert(outsiderEvidenceAccess.status === 403, "A learner must not access instructor evidence review.");
-  const outsiderEvidenceSubmit = await fetch(base + `/api/lessons/${lesson.lesson.id}/evidence`, {
-    method: "POST", headers: { "content-type": "application/json", Authorization: `Bearer ${outsider.token}` },
-    body: JSON.stringify({ kind: "REFLECTION", content: "This learner is not enrolled in the course and must not submit evidence." })
-  });
-  assert(outsiderEvidenceSubmit.status === 403, "A non-enrolled learner must not submit lesson evidence.");
-  const reviewedEvidence = await request(`/api/instructor/evidence/${evidence.evidence.id}/review`, { method: "PATCH", token: instructorToken, body: {
-    status: "ACCEPTED", score: 92, feedback: "The artifact is reproducible and the explanation correctly addresses the boundary case."
-  }});
-  assert(reviewedEvidence.evidence?.status === "ACCEPTED" && reviewedEvidence.evidence.score === 92, "Instructor evidence review did not persist.");
-  const learnerReviewedEvidence = await request("/api/me/evidence", { token: learnerToken });
-  assert(learnerReviewedEvidence.evidence?.some(item => item.id === evidence.evidence.id && item.status === "ACCEPTED" && item.score === 92), "Learner cannot retrieve instructor feedback and score.");
-  const learnerReviewDenied = await fetch(base + `/api/instructor/evidence/${evidence.evidence.id}/review`, {
-    method: "PATCH", headers: { "content-type": "application/json", Authorization: `Bearer ${learnerToken}` },
-    body: JSON.stringify({ status: "ACCEPTED", score: 100, feedback: "Should be denied." })
-  });
-  assert(learnerReviewDenied.status === 403, "A learner must not review or score their own evidence.");
   const evidence = await request(`/api/lessons/${lesson.lesson.id}/evidence`, { method: "POST", token: learnerToken, body: { kind: "PRACTICAL", content: "Implemented the required exercise, tested the edge cases and documented the observed output." } });
   const learnerEvidence = await request("/api/me/evidence", { token: learnerToken });
   assert(learnerEvidence.evidence?.some(item => item.id === evidence.evidence.id && item.status === "SUBMITTED"), "Lesson evidence was not persisted to the learner account.");
