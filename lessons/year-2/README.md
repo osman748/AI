@@ -1956,6 +1956,23 @@ A small library inventory service is suitable:
 
 The architecture is illustrative. A simpler single-language solution may be accepted if the assignment's goal is algorithmic and database reasoning rather than FFI; explain the design choice.
 
+
+### Worked example
+A complete submission for this capstone should be narrow enough to reproduce. For example, implement one end-to-end request that validates input, performs one domain operation, persists it transactionally, and returns a documented result. Demonstrate one invalid input, one injected dependency failure and one recovery path. Record exact commands, tool versions and outputs; do not substitute screenshots of an unrun design for execution evidence.
+
+### Guided practice
+Build the smallest vertical slice first. Write acceptance tests before implementation, then implement the domain operation, persistence boundary and error path. Run the tests after each layer and inspect the stored state after both success and rollback. Ask a peer to follow the README from a clean checkout and note every missing instruction.
+
+### Independent practice
+Add one additional requirement that is not in the starter example, such as a new query, a concurrency invariant or a recovery path. Update the tests, architecture diagram and documentation. Explain why the extension does not weaken the original requirements.
+
+### Knowledge check
+1. Why begin with a vertical slice? **Answer:** It validates the most important integration path before adding optional complexity.
+2. What makes a test reproducible? **Answer:** Fixed inputs, documented environment, exact commands and verifiable expected results.
+3. Why test failure paths? **Answer:** Correctness includes safe behaviour when dependencies or inputs fail.
+4. Does a successful unit test prove the whole system works? **Answer:** No; integration and end-to-end behaviour need separate evidence.
+5. Why state unimplemented work? **Answer:** It prevents a design proposal from being mistaken for a working feature.
+
 ### 3. Milestones
 1. Define the invariants and acceptance tests.
 2. Design schema and API contracts.
