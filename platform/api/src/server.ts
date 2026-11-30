@@ -306,7 +306,7 @@ app.patch("/api/instructor/evidence/:evidenceId/review", authenticate, allowRole
 
 app.get("/api/me/dashboard", authenticate, asyncRoute(async (req, res) => {
   const userId = req.user!.id;
-  const [enrollments, progress, submissions, quizAttempts, evidence] = await Promise.all([
+  const [enrollments, progress, submissions, quizAttempts, evidence, acceptedEvidence] = await Promise.all([
     prisma.enrollment.findMany({
       where: { userId, status: { not: "WITHDRAWN" } },
       include: {
@@ -322,10 +322,11 @@ app.get("/api/me/dashboard", authenticate, asyncRoute(async (req, res) => {
     prisma.lessonProgress.findMany({ where: { userId, completed: true }, include: { lesson: { select: { id: true, title: true, courseId: true, course: { select: { title: true, year: true } } } } }, orderBy: { updatedAt: "desc" } }),
     prisma.submission.findMany({ where: { learnerId: userId }, include: { assignment: { select: { title: true, maxPoints: true, course: { select: { title: true, year: true } } } } }, orderBy: { submittedAt: "desc" }, take: 20 }),
     prisma.quizAttempt.findMany({ where: { userId }, include: { quiz: { select: { title: true, course: { select: { title: true, year: true } } } } }, orderBy: { submittedAt: "desc" }, take: 20 }),
-    prisma.lessonEvidence.findMany({ where: { userId }, include: { lesson: { select: { id: true, title: true, course: { select: { id: true, title: true, year: true } } } }, reviewer: { select: { name: true } } }, orderBy: { submittedAt: "desc" }, take: 50 })
+    prisma.lessonEvidence.findMany({ where: { userId }, include: { lesson: { select: { id: true, title: true, course: { select: { id: true, title: true, year: true } } } }, reviewer: { select: { name: true } } }, orderBy: { submittedAt: "desc" }, take: 50 }),
+    prisma.lessonEvidence.findMany({ where: { userId, status: "ACCEPTED" }, select: { lessonId: true }, distinct: ["lessonId"] })
   ]);
   const completedLessonIds = new Set(progress.map(p => p.lessonId));
-  const acceptedEvidenceLessonIds = new Set(evidence.filter(item => item.status === "ACCEPTED").map(item => item.lessonId));
+  const acceptedEvidenceLessonIds = new Set(acceptedEvidence.map(item => item.lessonId));
   const courseProgress = enrollments.map(e => ({
     courseId: e.course.id,
     title: e.course.title,
