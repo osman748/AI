@@ -2956,62 +2956,275 @@ Submit stack and queue implementations, balanced-bracket checker, unit tests, a 
 - Open Data Structures: https://opendatastructures.org/ — free open textbook.
 - MIT OpenCourseWare, Introduction to Algorithms: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ — free course materials; check the syllabus and lecture coverage.
 
-## Day 17: Calculus I for computing: functions and limits
+## Day 17: Calculus I for computing — functions, limits and continuity
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+**Study time:** 110–140 minutes  
+**Prerequisites:** Algebra, functions, graph interpretation, inequalities and basic coordinate geometry.  
+**Tools:** Paper or a mathematical notebook, calculator or Python for numerical checks, and a graphing tool such as Desmos (optional).
 
-### Lesson notes
-Review functions, domain/range, graphs, limits and continuity; connect limits to local behavior and numerical approximation.
+### Learning outcomes
+1. Define a function, domain, range and limit using precise notation.
+2. Estimate a limit numerically and interpret it graphically.
+3. Distinguish a function value from a limiting value.
+4. Explain continuity at a point using the three required conditions.
+5. Apply limits to reason about rates, numerical stability and algorithmic behaviour.
 
-### Guided practical
-Estimate limits numerically with Python tables and sketch simple functions.
+### 1. Functions as models
+A function assigns each input in its domain exactly one output. For a function `f(x)`, the domain is the set of allowed inputs and the range is the set of outputs produced. A formula alone does not fully define a function unless its domain is understood.
 
-### Independent exercise and evidence
-Explain a limit using both numeric evidence and the formal idea.
+For example, `f(x) = 1/x` is not defined at x = 0. A graph may show a curve approaching a vertical asymptote, but the function has no value at that input.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+### 2. What a limit means
+The notation `lim(x→a) f(x) = L` means that values of f(x) can be made arbitrarily close to L by taking x sufficiently close to a (but not necessarily equal to a). A limit describes nearby behaviour. It does not automatically equal f(a), and f(a) may be undefined.
 
-## Day 18: Derivatives and optimization
+### 3. Worked example: a removable discontinuity
+For x ≠ 1, define:
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+`f(x) = (x² − 1)/(x − 1)`
 
-### Lesson notes
-Define derivative as limit of difference quotient, apply power/product/chain rules and interpret slope/rate of change.
+Factor the numerator:
+`x² − 1 = (x − 1)(x + 1)`.
 
-### Guided practical
-Differentiate simple functions by hand; use numerical finite differences to check results.
+For x ≠ 1, simplify:
+`f(x) = x + 1`.
 
-### Independent exercise and evidence
-Solve a basic optimization problem and compare analytic/numeric answers.
+As x approaches 1, f(x) approaches 2. Thus the limit is 2 even though the original expression is undefined at x = 1. If we separately define f(1) = 2, the resulting function is continuous at 1. If we define f(1) = 5, the limit remains 2 but the function is not continuous there.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+### 4. Numerical investigation
+Evaluate the expression for x = 0.9, 0.99, 1.01 and 1.1. Compare the original expression with the simplified expression. Explain why floating-point arithmetic may produce small rounding differences and why direct substitution into the original expression at x = 1 causes division by zero.
+
+A numerical table supports intuition but does not prove a limit. Mathematical proof requires a valid argument using the definition or established limit laws.
+
+### 5. Continuity
+A function is continuous at x = a when:
+1. f(a) is defined;
+2. the limit as x approaches a exists;
+3. the limit equals f(a).
+
+All three conditions matter. A graph with a hole fails the first condition; a jump fails the second; a point defined at a different height fails the third.
+
+### 6. Guided practice
+1. Find the domain of `g(x) = sqrt(x − 2)`.
+2. Evaluate `lim(x→3) (x² − 9)/(x − 3)` by factoring.
+3. Explain whether the limit and function value are the same at x = 3 for the simplified extension.
+4. Sketch a function with a jump discontinuity and identify which continuity condition fails.
+5. Use a graphing tool to inspect `sin(x)/x` near zero. State the known limit and distinguish the graph evidence from the proof.
+
+### 7. Independent practice
+Create a one-page mathematical note with three examples:
+- a continuous function;
+- a removable discontinuity;
+- a jump or infinite discontinuity.
+
+For each, state the domain, function value at the point (if defined), left-hand limit, right-hand limit and continuity conclusion. Include one computing example, such as a ratio that becomes numerically unstable near a particular input.
+
+### 8. Knowledge check
+1. Must x equal a for a limit to be evaluated?  
+   **Answer:** No. A limit concerns values near a, not necessarily the value at a.
+2. Can a limit exist when f(a) is undefined?  
+   **Answer:** Yes, as in a removable discontinuity.
+3. What are the three continuity conditions?  
+   **Answer:** f(a) exists, the limit exists, and the limit equals f(a).
+4. Does a numerical table prove a limit?  
+   **Answer:** No. It provides evidence and intuition, not a mathematical proof.
+5. What does the domain describe?  
+   **Answer:** The allowed inputs for which the function is defined.
+
+### 9. Mastery evidence
+Submit the worked limit derivations, numerical table, three continuity sketches and a written explanation distinguishing function value, limit and continuity. Show each algebraic step and state all domain restrictions.
+
+### 10. References
+- OpenStax, *Calculus Volume 1*, Chapter 2 (Limits): https://openstax.org/details/books/calculus-volume-1 — free online textbook; check the book's CC BY licence details for reuse.
+- Paul’s Online Math Notes, Calculus I: https://tutorial.math.lamar.edu/Classes/CalcI/CalcI.aspx — free instructional notes.
+- MIT OpenCourseWare, Single Variable Calculus: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/ — free course materials.
+- Python documentation, floating-point arithmetic: https://docs.python.org/3/tutorial/floatingpoint.html — free technical reference for numerical limitations.
+
+## Day 18: Derivatives, rates of change and optimization
+
+**Study time:** 110–140 minutes  
+**Prerequisites:** Day 17 limits, algebraic manipulation, coordinate geometry and basic function graphs.  
+**Tools:** Paper or math notebook, calculator/Python and optional graphing tool.
+
+### Learning outcomes
+1. Interpret a derivative as an instantaneous rate of change and tangent slope.
+2. Calculate simple derivatives using the power, sum and constant-multiple rules.
+3. Use the product and chain rules in introductory examples.
+4. Identify critical points and use derivative signs to classify local extrema.
+5. Formulate a simple optimization problem with a domain and verify that the candidate is meaningful.
+
+### 1. From average to instantaneous change
+For a function f, the average rate of change from x to x+h is:
+
+`[f(x+h) − f(x)] / h`.
+
+The derivative is the limit of this average rate as h approaches zero, when the limit exists:
+
+`f'(x) = lim(h→0) [f(x+h) − f(x)] / h`.
+
+Geometrically, it is the slope of the tangent line at x. In an applied setting, it may represent speed, marginal cost or sensitivity.
+
+### 2. Worked example from first principles
+Let f(x) = x². Then:
+
+`[f(x+h) − f(x)] / h = [(x+h)² − x²]/h`
+
+Expand:
+`= [x² + 2xh + h² − x²]/h`
+
+Simplify for h ≠ 0:
+`= 2x + h`.
+
+Take the limit as h approaches zero:
+`f'(x) = 2x`.
+
+At x = 3, the instantaneous slope is 6. The derivative is a new function describing the slope at each input.
+
+### 3. Basic derivative rules
+For differentiable functions:
+- constant: derivative of c is 0;
+- power: derivative of xⁿ is n xⁿ⁻¹;
+- constant multiple: derivative of c f is c f';
+- sum: derivative of f+g is f'+g';
+- product: (fg)' = f'g + fg';
+- chain: derivative of f(g(x)) is f'(g(x))g'(x).
+
+The chain rule is especially important in computing because nested transformations are common. Practice identifying the outer and inner functions before differentiating.
+
+### 4. Worked example: a simple optimization
+A rectangle has perimeter 20 units. Let width be x and length be 10 − x. Its area is:
+
+`A(x) = x(10 − x) = 10x − x²`, with 0 < x < 10.
+
+Differentiate:
+`A'(x) = 10 − 2x`.
+
+Set the derivative to zero:
+`10 − 2x = 0`, so x = 5.
+
+The second derivative is `A''(x) = −2`, which is negative, so the stationary point is a local maximum. The rectangle is 5 by 5 and has area 25 square units. The domain matters: widths outside 0–10 are not physically valid.
+
+### 5. Guided practice
+1. Differentiate `f(x)=3x⁴−2x²+7`.
+2. Find the derivative of `g(x)=(2x+1)³` using the chain rule.
+3. Find the slope of `x²+3x` at x = 2.
+4. A quantity has cost `C(q)=q²+4q+20`. Find marginal cost and evaluate it at q = 5.
+5. For `A(x)=12x−x²`, find the stationary point and classify it.
+6. Explain why checking the domain and endpoints is important in a constrained optimization problem.
+
+### 6. Independent practice
+A rectangular enclosure uses 40 metres of fencing for three sides, with a wall forming the fourth side. Let x be the width perpendicular to the wall. Express area as a function of x, state the feasible domain, differentiate, find the maximum and verify the result using a graph or numerical table. Submit the algebraic derivation and a short interpretation of the units.
+
+### 7. Knowledge check
+1. What does a derivative represent?  
+   **Answer:** An instantaneous rate of change; geometrically, the tangent slope where the derivative exists.
+2. What is the derivative of x⁵?  
+   **Answer:** 5x⁴.
+3. When is the chain rule used?  
+   **Answer:** When differentiating a composition of functions.
+4. Does a zero derivative always mean a maximum?  
+   **Answer:** No. It may be a minimum, a stationary inflection or another critical situation.
+5. Why must an optimization problem state its domain?  
+   **Answer:** It defines feasible inputs and determines whether a stationary point is valid or whether an endpoint may be optimal.
+
+### 8. Mastery evidence
+Submit derivatives with intermediate steps, one optimization model with a domain, derivative-sign or second-derivative analysis, and a numerical/graphical check. Explain the meaning and units of the derivative in one applied example.
+
+### 9. References
+- OpenStax, *Calculus Volume 1*, Chapter 3 (Derivatives): https://openstax.org/details/books/calculus-volume-1 — free online textbook; verify CC BY reuse terms.
+- Paul’s Online Math Notes, Derivatives: https://tutorial.math.lamar.edu/Classes/CalcI/CalcI.aspx — free instructional notes.
+- MIT OpenCourseWare, Single Variable Calculus: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/ — free course materials.
+- Khan Academy, Differential Calculus: https://www.khanacademy.org/math/differential-calculus — free learning materials; account may be useful for tracking.
 
 ## Day 19: Discrete structures and digital logic synthesis
 
-### Learning objectives
-By the end of this lesson, you should be able to explain and apply the concepts in the lesson focus, complete the practical task and justify your result.
+**Study time:** 110–140 minutes  
+**Prerequisites:** Boolean algebra, truth tables, sets, functions, binary numbers and basic algebra.  
+**Tools:** Paper, logic simulator such as Logisim Evolution (optional), and a Python truth-table checker.
 
-### Lesson notes
-Connect binary numbers, Boolean expressions, logic gates, truth tables and NAND universality. Introduce combinational circuits and Nand2Tetris simulator workflow.
+### Learning outcomes
+1. Represent Boolean functions with expressions and truth tables.
+2. Apply identity, complement, absorption and De Morgan's laws.
+3. Convert a truth table into a sum-of-products expression.
+4. Simplify a Boolean expression and verify equivalence exhaustively for a small number of inputs.
+5. Map a Boolean expression to AND, OR and NOT gates and estimate gate count.
 
-### Guided practical
-Build NOT, AND, OR and XOR from NAND gates; verify with truth tables or the hardware simulator.
+### 1. Boolean functions and combinational logic
+A Boolean variable has one of two values: false/true or 0/1. A Boolean function maps one or more Boolean inputs to one Boolean output. A combinational circuit implements such a function using logic gates; its output depends on the current inputs, not stored state.
 
-### Independent exercise and evidence
-Submit gate diagrams, truth tables and simulator verification.
+Digital design begins with a precise truth table. The table defines the desired behaviour before choosing a circuit implementation.
 
-### Exit ticket
-1. State the central concept without copying the definition.
-2. Give one example and one counterexample or edge case.
-3. Explain how you checked your answer.
+### 2. Core identities
+Useful identities include:
+- identity: A AND 1 = A; A OR 0 = A;
+- domination: A AND 0 = 0; A OR 1 = 1;
+- complement: A AND NOT A = 0; A OR NOT A = 1;
+- idempotence: A AND A = A; A OR A = A;
+- absorption: A OR (A AND B) = A;
+- De Morgan: NOT(A AND B) = NOT A OR NOT B.
+
+Parentheses matter. AND and OR are different operations and should not be treated as ordinary arithmetic multiplication and addition without clearly stating the Boolean algebra context.
+
+### 3. Worked example: derive a function from a truth table
+Suppose output F is 1 when exactly one of A and B is 1:
+
+| A | B | F |
+|---:|---:|---:|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
+
+The sum-of-products form takes one minterm for each row where F=1:
+`F = (NOT A AND B) OR (A AND NOT B)`.
+
+This is XOR. Verify:
+- A=0, B=1: first term is 1, so F=1;
+- A=1, B=0: second term is 1, so F=1;
+- equal inputs: both terms are 0, so F=0.
+
+### 4. Simplification and equivalence
+A simplified expression may use fewer gates or less depth. Simplification is not just visual tidiness: hardware cost, propagation delay, fan-out and technology mapping matter. For small functions, exhaustive truth-table evaluation is an effective correctness check. For larger systems, use formal equivalence tools or systematic methods such as Karnaugh maps and Boolean minimization.
+
+### 5. Guided lab
+1. Write a Python function for a three-input Boolean expression.
+2. Enumerate all eight input combinations with `itertools.product`.
+3. Compare two candidate expressions for equivalence.
+4. Build the XOR example in a logic simulator using AND, OR and NOT gates.
+5. Replace the network with an XOR gate and compare gate count and logical depth.
+6. Test all four input combinations and record the outputs.
+
+### 6. Independent practice
+Design a simple two-bit access-control function:
+- inputs A and B represent two independent permission bits;
+- output should be 1 if at least one permission bit is set, except when a separate inhibit input I is 1;
+- define the full truth table for A, B and I;
+- derive a sum-of-products expression;
+- simplify it using Boolean identities;
+- implement and verify the circuit.
+
+State the intended meaning of every input. Do not claim a hardware security property merely because a Boolean circuit implements the table; real access-control systems need a correct threat model and system-level design.
+
+### 7. Knowledge check
+1. What does a truth table specify?  
+   **Answer:** The output of a Boolean function for every possible input combination.
+2. What does De Morgan's law say for NOT(A AND B)?  
+   **Answer:** NOT A OR NOT B.
+3. What is a minterm?  
+   **Answer:** An AND term containing each input variable in either complemented or uncomplemented form, corresponding to one truth-table row.
+4. Why verify equivalent expressions?  
+   **Answer:** To ensure simplification has not changed the specified function.
+5. Does fewer gates always mean a faster circuit?  
+   **Answer:** Not necessarily; gate delay, depth, fan-out and physical implementation also matter.
+
+### 8. Mastery evidence
+Submit the complete truth table, derivation, simplified expression, Python equivalence test and circuit diagram. Include a table comparing gate count and logic depth for the two implementations and explain why these are only simplified cost measures.
+
+### 9. References
+- Mano and Ciletti, *Digital Design* — textbook; paid access may apply.
+- All About Circuits, Digital Textbook: https://www.allaboutcircuits.com/textbook/digital/ — free online instructional material; check reuse terms.
+- Logisim Evolution: https://github.com/logisim-evolution/logisim-evolution — open-source logic simulator; inspect its licence before redistribution.
+- Python documentation, `itertools.product`: https://docs.python.org/3/library/itertools.html#itertools.product — free official reference.
+- Neso Academy, Digital Electronics: https://www.youtube.com/@nesoacademy — free videos; supplement with worked problem solving.
 
 ## Day 20: Integrated Year 1 capstone and examination
 
