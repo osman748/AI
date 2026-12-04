@@ -43,9 +43,13 @@ for (const course of curriculum) {
       const body = current.lines.join("\n").trim();
       const checks = criteria.filter(([, pattern]) => pattern.test(body)).map(([name]) => name);
       const templateFlags = templatePatterns.flatMap((pattern, index) => pattern.test(body) ? [index + 1] : []);
-      const resourceUrls = (body.match(/https:\/\/[^\s)]+/g) || []).length;
-      const referenceEntries = (body.match(/^\s*[-*]\s+.+/gm) || []).length;
-      all.push({ year: course.year, file, title: current.title, chars: body.length, checks, templateFlags, resourceUrls, referenceEntries });
+      const referenceHeading = /(?:^#{2,4}\s+\d+\.\s+References|^\*\*Suggested open resources\*\*|^##\s+References)/im;
+      const referenceMatch = referenceHeading.exec(body);
+      const referenceBody = referenceMatch ? body.slice(referenceMatch.index) : "";
+      const resourceUrls = (referenceBody.match(/https:\/\/[^\s)]+/g) || []).length;
+      const referenceEntries = (referenceBody.match(/^\s*[-*]\s+.+/gm) || []).length;
+      const accessNotes = (referenceBody.match(/\b(?:free|paid|audit|registration|library access|access|licen[cs]e|subscription|preview)\b/gi) || []).length;
+      all.push({ year: course.year, file, title: current.title, chars: body.length, checks, templateFlags, resourceUrls, referenceEntries, accessNotes });
     };
     for (const line of lines) {
       if (heading.test(line)) {
@@ -58,12 +62,12 @@ for (const course of curriculum) {
 }
 
 console.log("NOVA CURRICULUM QUALITY AUDIT (automated screening only; it does not certify teaching quality)");
-console.log("A candidate needs >= 1,500 characters, all eight component keyword checks, at least two HTTPS resource links and no generic lesson-template phrases. Link counts do not prove that a page is live, relevant, correctly scoped or licensed. Human review is still required.");
+console.log("A candidate needs >= 1,500 characters, all eight component keyword checks, at least two HTTPS links in its references section, two reference entries, an access-status note and no generic lesson-template phrases. Link counts do not prove that a page is live, relevant, correctly scoped or licensed. Human review is still required.");
 const expectedCounts = { 1: 20, 2: 20, 3: 20, 4: 20, 5: 20, 6: 100, 7: 50 };
 let countMismatch = false;
 for (let year = 1; year <= 7; year++) {
   const lessons = all.filter(x => x.year === year);
-  const ready = lessons.filter(x => x.chars >= 1500 && x.checks.length === criteria.length && x.templateFlags.length === 0 && x.resourceUrls >= 2);
+  const ready = lessons.filter(x => x.chars >= 1500 && x.checks.length === criteria.length && x.templateFlags.length === 0 && x.resourceUrls >= 2 && x.referenceEntries >= 2 && x.accessNotes >= 1);
   const avg = lessons.length ? Math.round(lessons.reduce((sum, x) => sum + x.chars, 0) / lessons.length) : 0;
   console.log("Year " + year + ": " + ready.length + "/" + lessons.length + " automated-screen candidates; average " + avg + " characters; expected " + expectedCounts[year]);
   if (lessons.length !== expectedCounts[year]) countMismatch = true;
@@ -73,12 +77,14 @@ if (duplicateKeys.length) {
   console.error("Duplicate lesson headings:", [...new Set(duplicateKeys)]);
   countMismatch = true;
 }
-const incomplete = all.filter(x => x.chars < 1500 || x.checks.length !== criteria.length || x.templateFlags.length > 0 || x.resourceUrls < 2);
+const incomplete = all.filter(x => x.chars < 1500 || x.checks.length !== criteria.length || x.templateFlags.length > 0 || x.resourceUrls < 2 || x.referenceEntries < 2 || x.accessNotes < 1);
 console.log("Total: " + all.length + " sections; " + (all.length - incomplete.length) + " meet the automated screen; " + incomplete.length + " need authoring/review.");
-console.log("Resource-link coverage: " + all.filter(x => x.resourceUrls >= 2).length + "/" + all.length + " lessons have at least two HTTPS links. This is not a link or licence verification.");
+console.log("Reference coverage: " + all.filter(x => x.resourceUrls >= 2 && x.referenceEntries >= 2 && x.accessNotes >= 1).length + "/" + all.length + " lessons have two HTTPS references and an access-status note. This is not a link or licence verification.");
 for (const item of incomplete.slice(0, 100)) {
   const missing = criteria.filter(([name]) => !item.checks.includes(name)).map(([name]) => name);
-  if (item.resourceUrls < 2) missing.push("at least two HTTPS resource links");
+  if (item.resourceUrls < 2) missing.push("at least two HTTPS links in references");
+  if (item.referenceEntries < 2) missing.push("at least two reference entries");
+  if (item.accessNotes < 1) missing.push("resource access-status note");
   const flags = item.templateFlags.length ? "generic-template phrases " + item.templateFlags.join(",") : "";
   console.log("NEEDS WORK [Y" + item.year + "] " + item.title + " — " + item.chars + " chars; missing: " + (missing.join(", ") || "none") + (flags ? "; " + flags : ""));
 }
