@@ -143,3 +143,24 @@ test("lesson references render as safe external links", async ({ page }) => {
   const raw = page.getByRole("link", { name: "https://docs.python.org/3/library/dis.html" });
   await expect(raw).toHaveAttribute("href", "https://docs.python.org/3/library/dis.html");
 });
+
+
+test("learner can query a relational database in the browser", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "course-y2",
+    slug: "year-2-programming-data-structures",
+    year: 2,
+    title: "Programming and Data Structures",
+    description: "Relational data and database systems.",
+    lessons: [{ id: "lesson-database", title: "Relational data and SQL transactions", summary: "Query a relational schema.", body: "## Relational data\\n\\nUse joins to connect related records." }]
+  }] } }));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "SQL query and relational-data lab" })).toBeVisible();
+  await expect(page.getByLabel("SQL editor")).toContainText("JOIN enrollments");
+  await page.getByRole("button", { name: "Run SQL" }).click();
+  await expect(page.locator(".query-results tbody tr")).toHaveCount(5, { timeout: 30000 });
+  await expect(page.locator(".query-results")).toContainText("Ama Mensah");
+  await page.getByLabel("SQL editor").fill("SELECT COUNT(*) AS total FROM enrollments;");
+  await page.getByRole("button", { name: "Run SQL" }).click();
+  await expect(page.locator(".query-results")).toContainText("5", { timeout: 30000 });
+});
