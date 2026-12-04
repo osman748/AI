@@ -352,3 +352,20 @@ test("learner can build a defensive STRIDE threat register", async ({ page }) =>
   await expect(page.getByRole("heading", { name: "Threat register (1)" })).toBeVisible();
   await expect(page.locator(".lesson-table-wrap")).toContainText("Information disclosure");
 });
+
+
+test("learner can compose 2D graphics transformations", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "course-y7",
+    slug: "year-7-specialisation-research",
+    year: 7,
+    title: "Specialisation and Research",
+    description: "Interactive graphics.",
+    lessons: [{ id: "lesson-graphics", title: "TRACK-C3 · Day 1: Graphics pipeline foundations — geometry, rasterization and shaders", summary: "Apply affine transformations.", body: "## Graphics pipeline\\n\\nCompose scale, rotation and translation matrices." }]
+  }] } }));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "2D affine transformation workspace" })).toBeVisible();
+  await expect(page.locator(".algorithm-metrics")).toContainText("Transformed x");
+  await expect(page.locator(".algorithm-metrics")).toContainText("3.0000");
+  await expect(page.locator(".algorithm-metrics")).toContainText("6.0000");
+});
