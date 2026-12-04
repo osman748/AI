@@ -72,6 +72,7 @@ function App(){
  useEffect(()=>{if(resetToken){setAuthMode('reset');setPage('account');}},[]);
  const [learnerDashboard,setLearnerDashboard]=useState({courseProgress:[],submissions:[],quizAttempts:[],evidence:[]});
  useEffect(()=>localStorage.setItem('nova_done',JSON.stringify(done)),[done]);
+ useEffect(()=>{if(!account){setDone({});localStorage.removeItem('nova_done');}},[account]);
  useEffect(()=>localStorage.setItem('nova_enrolled',JSON.stringify(enrolled)),[enrolled]);
  useEffect(()=>localStorage.setItem('nova_resources',JSON.stringify(resources)),[resources]);
  useEffect(()=>localStorage.setItem('nova_assignment',JSON.stringify(assignment)),[assignment]);
