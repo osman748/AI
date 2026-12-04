@@ -455,3 +455,34 @@ test("learner private-files screen uses authenticated API transfer endpoints", a
   await expect(page.getByRole("status")).toContainText("File deleted from private storage");
   await expect(page.getByText("No private files uploaded yet.")).toBeVisible();
 });
+
+test("learner can attempt an enrolled programme quiz and review explanations", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("nova_token", "test-learner-token");
+    localStorage.setItem("nova_user", JSON.stringify({ id: "learner-1", name: "Test Learner", email: "learner@example.test", role: "LEARNER" }));
+  });
+  await page.route("**/api/auth/me", route => route.fulfill({ json: { user: { id: "learner-1", name: "Test Learner", email: "learner@example.test", role: "LEARNER" } } }));
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{ id: "course-y1", slug: "year-1-programming-foundations", year: 1, title: "Programming Foundations", description: "Python and logic.", lessons: [{ id: "lesson-1", title: "Python environment and first program", summary: "Run Python.", body: "## Python\n\nRun a program." }] }] } }));
+  await page.route("**/api/me/courses", route => route.fulfill({ json: { enrollments: [{ course: { slug: "year-1-programming-foundations" } }] } }));
+  await page.route("**/api/me/progress", route => route.fulfill({ json: { progress: [] } }));
+  await page.route("**/api/me/dashboard", route => route.fulfill({ json: { courseProgress: [], submissions: [], quizAttempts: [], evidence: [] } }));
+  await page.route("**/api/courses/year-1-programming-foundations", route => route.fulfill({ json: { course: { assignments: [] } } }));
+  await page.route("**/api/courses/year-1-programming-foundations/quizzes", route => route.fulfill({ json: { quizzes: [{
+    id: "quiz-1", title: "Year 1 Mastery Check", description: "A short formative check.", maxAttempts: null,
+    questions: [{ id: "question-1", prompt: "Which statement is true?", options: ["A correct answer", "A distractor"], points: 2, position: 1 }]
+  }] } }));
+  await page.route("**/api/quizzes/quiz-1/attempts", route => route.fulfill({ status: 201, json: { attempt: {
+    id: "attempt-1", score: 2, totalPoints: 2,
+    answers: [{ id: "answer-1", answer: "A correct answer", isCorrect: true, question: { prompt: "Which statement is true?", correctAnswer: "A correct answer", explanation: "The correct option follows from the definition taught in the lesson.", position: 1 } }]
+  } } }));
+  await page.goto("/");
+  await expect(page.getByText("Authenticated account")).toBeVisible();
+  await page.locator(".sidebar nav").getByRole("button", { name: "Assessments" }).click();
+  await expect(page.getByRole("heading", { name: "Quizzes and assignments" })).toBeVisible();
+  await expect(page.getByText("Year 1 Mastery Check")).toBeVisible();
+  await page.getByLabel("A correct answer").check();
+  await page.getByRole("button", { name: "Submit quiz" }).click();
+  await expect(page.getByText(/Quiz submitted\. Score: 2 \/ 2/)).toBeVisible();
+  await expect(page.getByText("Correct answer: A correct answer")).toBeVisible();
+  await expect(page.getByText(/The correct option follows from the definition/)).toBeVisible();
+});
