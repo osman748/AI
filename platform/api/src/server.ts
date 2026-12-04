@@ -487,7 +487,7 @@ app.post("/api/quizzes/:quizId/attempts", authenticate, asyncRoute(async (req, r
   const scored = quiz.questions.map(q => { const answer = submitted.get(q.id) ?? ""; const correct = answer === q.correctAnswer; return { questionId: q.id, answer, isCorrect: correct, pointsAwarded: correct ? q.points : 0 }; });
   const score = scored.reduce((n, a) => n + a.pointsAwarded, 0);
   const totalPoints = quiz.questions.reduce((n, q) => n + q.points, 0);
-  const attempt = await prisma.quizAttempt.create({ data: { quiz: { connect: { id: quiz.id } }, user: { connect: { id: req.user!.id } }, score, totalPoints, answers: { create: scored.map(({ questionId, ...answer }) => ({ ...answer, question: { connect: { id: questionId } } })) } }, include: { answers: { include: { question: { select: { prompt: true, explanation: true, points: true, position: true } } } } } });
+  const attempt = await prisma.quizAttempt.create({ data: { quiz: { connect: { id: quiz.id } }, user: { connect: { id: req.user!.id } }, score, totalPoints, answers: { create: scored.map(({ questionId, ...answer }) => ({ ...answer, question: { connect: { id: questionId } } })) } }, include: { answers: { include: { question: { select: { prompt: true, explanation: true, correctAnswer: true, points: true, position: true } } } } } });
   await audit(req, "QUIZ_ATTEMPT_SUBMITTED", "QuizAttempt", attempt.id, { score, totalPoints });
   return res.status(201).json({ attempt });
 }));
