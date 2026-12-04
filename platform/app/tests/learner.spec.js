@@ -423,6 +423,7 @@ test("learner private-files screen uses authenticated API transfer endpoints", a
   await page.route("**/api/me/courses", route => route.fulfill({ json: { enrollments: [] } }));
   await page.route("**/api/me/progress", route => route.fulfill({ json: { progress: [] } }));
   await page.route("**/api/me/dashboard", route => route.fulfill({ json: { courseProgress: [], submissions: [], quizAttempts: [], evidence: [] } }));
+  await page.route("**/api/me/certificates", route => route.fulfill({ json: { certificates: [] } }));
   await page.route("**/api/files**", route => {
     const path = new URL(route.request().url()).pathname;
     const method = route.request().method();
