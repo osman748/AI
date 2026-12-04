@@ -332,3 +332,23 @@ test("learner can manipulate embedded register bits safely in a simulator", asyn
   await page.getByLabel("Bit index (0 = least significant bit)").fill("2");
   await expect(page.getByRole("status")).toContainText("HIGH");
 });
+
+
+test("learner can build a defensive STRIDE threat register", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "course-y7",
+    slug: "year-7-specialisation-research",
+    year: 7,
+    title: "Specialisation and Research",
+    description: "Security research.",
+    lessons: [{ id: "lesson-threat", title: "TRACK-C1 · Day 1: Safe security research lab, authorisation and evidence handling", summary: "Model security threats.", body: "## Threat modelling\\n\\nIdentify trust boundaries and mitigations." }]
+  }] } }));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "STRIDE threat-modelling workspace" })).toBeVisible();
+  await page.getByLabel("Likelihood (1–5)").selectOption("5");
+  await page.getByLabel("Impact (1–5)").selectOption("5");
+  await expect(page.locator(".algorithm-metrics")).toContainText("Critical");
+  await page.getByRole("button", { name: "Add to threat register" }).click();
+  await expect(page.getByRole("heading", { name: "Threat register (1)" })).toBeVisible();
+  await expect(page.locator(".lesson-table-wrap")).toContainText("Information disclosure");
+});
