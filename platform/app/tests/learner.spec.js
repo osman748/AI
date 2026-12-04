@@ -235,3 +235,20 @@ test("learner can resolve a simulated virtual-memory page fault", async ({ page 
   await page.getByRole("button", { name: "Translate address" }).click();
   await expect(page.locator(".saved-note").last()).toContainText("TLB lookup: HIT");
 });
+
+
+test("learner can inspect TF-IDF statistics and ranked search results", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "course-y3",
+    slug: "year-3-operating-systems-networks",
+    year: 3,
+    title: "Operating Systems, Deep Networks and Distributed Fabrics",
+    description: "Information retrieval.",
+    lessons: [{ id: "lesson-tfidf", title: "TF-IDF ranking, term statistics and relevance", summary: "Rank a small corpus.", body: "## TF-IDF\\n\\nCompare term frequency and inverse document frequency." }]
+  }] } }));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "TF-IDF and document-ranking lab" })).toBeVisible();
+  await page.getByLabel("Search query").fill("database SQL");
+  await expect(page.locator(".search-ranking li").first()).toContainText("Database systems");
+  await expect(page.locator(".lesson-table-wrap").first()).toContainText("database");
+});
