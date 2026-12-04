@@ -14,6 +14,8 @@ const courses: Array<{ slug: string; year: number; discipline?: string; title: s
 
 courses.push({ slug: "mathematics-foundations", year: 1, discipline: "Mathematics", title: "Mathematical Sciences Foundations", description: "Mathematical language, algebra, functions, calculus, linear algebra, probability, statistics and quantitative modelling.", lessons: [["Mathematical language and sets","Build precise mathematical notation and reasoning."],["Algebra and equations","Solve equations and inequalities with verification."],["Functions and models","Interpret functions, domains and quantitative models."],["Calculus and optimisation","Use derivatives and integrals to reason about change."],["Probability and statistics","Model uncertainty and interpret data."]] });
 
+courses.push({ slug: "physics-foundations", year: 1, discipline: "Physics", title: "Physics Foundations", description: "Measurement, mechanics, fluids, waves, thermodynamics, electricity, magnetism and optics.", lessons: [["Measurement and uncertainty","Use SI units and quantify measurement uncertainty."],["Kinematics and motion","Model one-dimensional and projectile motion."],["Newtonian mechanics","Analyse forces, momentum and energy."],["Waves and thermodynamics","Model oscillations, heat and energy transfer."],["Electricity and optics","Analyse circuits, fields and image formation."]] });
+
 
 const assessmentBank = [
   { slug:"year-1-programming-foundations", quiz:{title:"Year 1 Foundations Mastery Check",description:"Formative check on Python execution, data, logic and introductory computer systems. Review explanations and revisit lessons after incorrect answers.",questions:[
