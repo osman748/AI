@@ -16,7 +16,8 @@ const courses = [
   { year: 4, slug: "year-4-computation-language-engineering", files: ["lessons/year-4/README.md"], mode: "day" },
   { year: 5, slug: "year-5-application-cloud-engineering", files: ["lessons/year-5/README.md"], mode: "day" },
   { year: 6, slug: "year-6-advanced-systems-ai-security", files: ["lessons/year-6/DAILY-CURRICULUM.md"], mode: "day" },
-  { year: 7, slug: "year-7-specialisation-research", files: ["lessons/year-7/track-a.md","lessons/year-7/track-b.md","lessons/year-7/track-c1.md","lessons/year-7/track-c2.md","lessons/year-7/track-c3.md"], mode: "day" }
+  { year: 7, slug: "year-7-specialisation-research", files: ["lessons/year-7/track-a.md","lessons/year-7/track-b.md","lessons/year-7/track-c1.md","lessons/year-7/track-c2.md","lessons/year-7/track-c3.md"], mode: "day" },
+  { year: 1, slug: "mathematics-foundations", files: ["lessons/mathematics/FOUNDATIONS.md"], mode: "day" }
 ];
 
 function extractSections(markdown, mode, prefix = "") {
@@ -62,9 +63,9 @@ async function main() {
       });
     }
     total += sections.length;
-    console.log(`Imported ${sections.length} instructional sections for year ${spec.year}.`);
+    console.log(`Imported ${sections.length} instructional sections for ${course.discipline} / ${course.title}.`);
   }
-  console.log(`Curriculum import complete: ${total} detailed sections across seven years.`);
+  console.log(`Curriculum import complete: ${total} detailed instructional sections across the CS pathway and additional disciplines.`);
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; }).finally(async () => prisma.$disconnect());
