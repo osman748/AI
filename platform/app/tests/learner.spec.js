@@ -410,3 +410,42 @@ test("lesson mastery stays locked until instructor accepts submitted evidence", 
   await unlocked.click();
   await expect(page.locator(".lesson-row.selected")).toContainText("Completed");
 });
+
+
+test("learner private-files screen uses authenticated API transfer endpoints", async ({ page }) => {
+  let uploaded = false;
+  const asset = { id: "file-1", fileName: "sample.txt", contentType: "text/plain", sizeBytes: 21, createdAt: new Date().toISOString() };
+  await page.addInitScript(() => {
+    localStorage.setItem("nova_token", "test-learner-token");
+    localStorage.setItem("nova_user", JSON.stringify({ id: "learner-1", name: "Test Learner", email: "learner@example.test", role: "LEARNER" }));
+  });
+  await page.route("**/api/auth/me", route => route.fulfill({ json: { user: { id: "learner-1", name: "Test Learner", email: "learner@example.test", role: "LEARNER" } } }));
+  await page.route("**/api/me/courses", route => route.fulfill({ json: { enrollments: [] } }));
+  await page.route("**/api/me/progress", route => route.fulfill({ json: { progress: [] } }));
+  await page.route("**/api/me/dashboard", route => route.fulfill({ json: { courseProgress: [], submissions: [], quizAttempts: [], evidence: [] } }));
+  await page.route("**/api/files", route => {
+    if (route.request().method() === "POST") return route.fulfill({ json: { asset } });
+    return route.fulfill({ json: { assets: uploaded ? [asset] : [] } });
+  });
+  await page.route("**/api/files/file-1/content", route => {
+    if (route.request().method() === "PUT") { uploaded = true; return route.fulfill({ json: { ok: true } }); }
+    return route.fulfill({ status: 200, contentType: "text/plain", body: "Nova file upload test" });
+  });
+  await page.route("**/api/files/file-1", route => {
+    if (route.request().method() === "DELETE") { uploaded = false; return route.fulfill({ json: { ok: true } }); }
+    return route.fulfill({ status: 404 });
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Account" }).click();
+  await expect(page.getByRole("heading", { name: "Private files" })).toBeVisible();
+  await page.getByLabel("Choose a file").setInputFiles({ name: "sample.txt", mimeType: "text/plain", buffer: Buffer.from("Nova file upload test") });
+  await expect(page.getByRole("status")).toContainText("File uploaded and verified");
+  await expect(page.getByText("sample.txt")).toBeVisible();
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("sample.txt");
+  await page.getByRole("button", { name: "Delete" }).click();
+  await expect(page.getByRole("status")).toContainText("File deleted from private storage");
+  await expect(page.getByText("No private files uploaded yet.")).toBeVisible();
+});
