@@ -94,6 +94,9 @@ try {
   assert(outsiderEvidence.status === 403, "An un-enrolled learner must not submit evidence.");
   const instructorEvidence = await request("/api/instructor/evidence", { token: instructorToken });
   assert(instructorEvidence.evidence?.some(item => item.id === evidence.evidence.id), "Instructor evidence inbox did not include the learner submission.");
+  const instructorOwnEvidence = await request(`/api/lessons/${lesson.lesson.id}/evidence`, { method: "POST", token: instructorToken, body: { kind: "REFLECTION", content: "Instructor self-review guard test evidence for this lesson." } });
+  const selfReview = await fetch(base + "/api/instructor/evidence/" + instructorOwnEvidence.evidence.id + "/review", { method: "PATCH", headers: { authorization: "Bearer " + instructorToken, "content-type": "application/json" }, body: JSON.stringify({ status: "ACCEPTED", score: 100, feedback: "This must be blocked." }) });
+  assert(selfReview.status === 403, "An instructor must not review their own evidence.");
   const preReviewProgress = await fetch(base + `/api/courses/${courseId}/lessons/1/complete`, { method: "POST", headers: { authorization: "Bearer " + learnerToken } });
   assert(preReviewProgress.status === 403, "Lesson mastery must be blocked until instructor-accepted evidence exists.");
   const secondLessonProgress = await fetch(base + `/api/courses/${courseId}/lessons/2/complete`, { method: "POST", headers: { authorization: "Bearer " + learnerToken } });
