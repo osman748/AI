@@ -112,7 +112,7 @@ test("learner can train and inspect a linear regression model", async ({ page })
     lessons: [{ id: "lesson-ml", title: "Supervised learning: linear regression and gradient descent", summary: "Fit a linear model.", body: "## Gradient descent\n\nMinimise mean squared error." }]
   }] } }));
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Linear regression and gradient descent" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Linear regression and gradient descent" }).first()).toBeVisible();
   await expect(page.locator(".math-results")).toContainText("Model: y =");
   await expect(page.locator(".math-results")).toContainText("Initial MSE:");
   await expect(page.locator(".math-plot svg")).toHaveAttribute("aria-label", "Training data and fitted linear regression line");
