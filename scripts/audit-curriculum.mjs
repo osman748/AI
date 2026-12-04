@@ -43,7 +43,7 @@ for (const course of curriculum) {
       const body = current.lines.join("\n").trim();
       const checks = criteria.filter(([, pattern]) => pattern.test(body)).map(([name]) => name);
       const templateFlags = templatePatterns.flatMap((pattern, index) => pattern.test(body) ? [index + 1] : []);
-      all.push({ year: course.year, file, title: current.title, chars: body.length, checks, templateFlags });
+      const resourceUrls = (body.match(/https:\/\/[^\\s)]+/g) || []).length;\n      const referenceEntries = (body.match(/^\\s*[-*]\\s+.+/gm) || []).length;\n      all.push({ year: course.year, file, title: current.title, chars: body.length, checks, templateFlags, resourceUrls, referenceEntries });
     };
     for (const line of lines) {
       if (heading.test(line)) {
@@ -56,12 +56,12 @@ for (const course of curriculum) {
 }
 
 console.log("NOVA CURRICULUM QUALITY AUDIT (automated screening only; it does not certify teaching quality)");
-console.log("A candidate needs >= 1,500 characters, all eight component keyword checks and no generic lesson-template phrases. Human review is still required.");
+console.log("A candidate needs >= 1,500 characters, all eight component keyword checks, at least two HTTPS resource links and no generic lesson-template phrases. Link counts do not prove that a page is live, relevant, correctly scoped or licensed. Human review is still required.");
 const expectedCounts = { 1: 20, 2: 20, 3: 20, 4: 20, 5: 20, 6: 100, 7: 50 };
 let countMismatch = false;
 for (let year = 1; year <= 7; year++) {
   const lessons = all.filter(x => x.year === year);
-  const ready = lessons.filter(x => x.chars >= 1500 && x.checks.length === criteria.length && x.templateFlags.length === 0);
+  const ready = lessons.filter(x => x.chars >= 1500 && x.checks.length === criteria.length && x.templateFlags.length === 0 && x.resourceUrls >= 2);
   const avg = lessons.length ? Math.round(lessons.reduce((sum, x) => sum + x.chars, 0) / lessons.length) : 0;
   console.log("Year " + year + ": " + ready.length + "/" + lessons.length + " automated-screen candidates; average " + avg + " characters; expected " + expectedCounts[year]);
   if (lessons.length !== expectedCounts[year]) countMismatch = true;
@@ -71,10 +71,10 @@ if (duplicateKeys.length) {
   console.error("Duplicate lesson headings:", [...new Set(duplicateKeys)]);
   countMismatch = true;
 }
-const incomplete = all.filter(x => x.chars < 1500 || x.checks.length !== criteria.length || x.templateFlags.length > 0);
-console.log("Total: " + all.length + " sections; " + (all.length - incomplete.length) + " meet the automated screen; " + incomplete.length + " need authoring/review.");
+const incomplete = all.filter(x => x.chars < 1500 || x.checks.length !== criteria.length || x.templateFlags.length > 0 || x.resourceUrls < 2);
+console.log("Total: " + all.length + " sections; " + (all.length - incomplete.length) + " meet the automated screen; " + incomplete.length + " need authoring/review.");\nconsole.log("Resource-link coverage: " + all.filter(x => x.resourceUrls >= 2).length + "/" + all.length + " lessons have at least two HTTPS links. This is not a link or licence verification.");
 for (const item of incomplete.slice(0, 100)) {
-  const missing = criteria.filter(([name]) => !item.checks.includes(name)).map(([name]) => name);
+  const missing = criteria.filter(([name]) => !item.checks.includes(name)).map(([name]) => name);\n  if (item.resourceUrls < 2) missing.push("at least two HTTPS resource links");
   const flags = item.templateFlags.length ? "generic-template phrases " + item.templateFlags.join(",") : "";
   console.log("NEEDS WORK [Y" + item.year + "] " + item.title + " — " + item.chars + " chars; missing: " + (missing.join(", ") || "none") + (flags ? "; " + flags : ""));
 }
