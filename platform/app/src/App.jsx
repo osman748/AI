@@ -220,6 +220,7 @@ function AssessmentCentre({account,courses}){
  const [items,setItems]=useState([]);
  const [submissions,setSubmissions]=useState([]);
  const [answers,setAnswers]=useState({});
+ const [quizResults,setQuizResults]=useState({});
  const [drafts,setDrafts]=useState({});
  const [busy,setBusy]=useState(false);
  const [message,setMessage]=useState('');
@@ -259,7 +260,7 @@ function AssessmentCentre({account,courses}){
   const payload={answers:quiz.questions.map(q=>({questionId:q.id,answer:selected[q.id]||''}))};
   if(payload.answers.some(a=>!a.answer)){setMessage('Answer every question before submitting.');return;}
   setBusy(true);setMessage('');
-  try{const r=await fetch(api+'/api/quizzes/'+quiz.id+'/attempts',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(payload)});const j=await r.json();if(!r.ok)throw Error(j.error||'Quiz submission failed.');setMessage('Quiz submitted. Score: '+j.attempt.score+' / '+j.attempt.totalPoints+'.');}
+  try{const r=await fetch(api+'/api/quizzes/'+quiz.id+'/attempts',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(payload)});const j=await r.json();if(!r.ok)throw Error(j.error||'Quiz submission failed.');setQuizResults(p=>({...p,[quiz.id]:j.attempt}));setMessage('Quiz submitted. Score: '+j.attempt.score+' / '+j.attempt.totalPoints+'. Review each explanation below, then retry the quiz or revisit the lesson for any missed concept.');}
   catch(e){setMessage(e.message);}finally{setBusy(false);}
  };
  const submitAssignment=async assignment=>{
@@ -286,7 +287,7 @@ function AssessmentCentre({account,courses}){
    {items.length===0&&<p className="muted">You are not enrolled in a programme yet. Open the Classroom, choose a programme and enrol to access its quizzes and applied assignments.</p>}
    {items.length>0&&items.every(x=>!x.quizzes.length&&!x.assignments.length)&&<p className="muted">No published quizzes or assignments are available in your enrolled programmes yet. Instructors can publish them from Course management.</p>}
    {items.map(group=>(<section key={group.course.id} style={{marginBottom:24}}><h3>{group.course.year} — {group.course.title}</h3>
-    {group.quizzes.map(q=><article className="panel" key={q.id} style={{marginBottom:12}}><div className="panel-title">{q.title}<span>Quiz · {q.questions.length} questions</span></div><p>{q.description}</p>{q.questions.map(question=><fieldset key={question.id} style={{border:'0',padding:'10px 0'}}><legend><b>{question.position}. {question.prompt}</b></legend>{question.options.map(option=><label className="answer-option" key={option}><input type="radio" name={q.id+'-'+question.id} checked={answers[q.id]?.[question.id]===option} onChange={()=>setAnswers(p=>({...p,[q.id]:{...p[q.id],[question.id]:option}}))}/>{option}</label>)}</fieldset>)}<button className="primary" onClick={()=>submitQuiz(q)} disabled={busy}>Submit quiz</button></article>)}
+    {group.quizzes.map(q=><article className="panel" key={q.id} style={{marginBottom:12}}><div className="panel-title">{q.title}<span>Quiz · {q.questions.length} questions</span></div><p>{q.description}</p>{q.questions.map(question=><fieldset key={question.id} style={{border:'0',padding:'10px 0'}}><legend><b>{question.position}. {question.prompt}</b></legend>{question.options.map(option=><label className="answer-option" key={option}><input type="radio" name={q.id+'-'+question.id} checked={answers[q.id]?.[question.id]===option} onChange={()=>setAnswers(p=>({...p,[q.id]:{...p[q.id],[question.id]:option}}))}/>{option}</label>)}</fieldset>)}<button className="primary" onClick={()=>submitQuiz(q)} disabled={busy}>Submit quiz</button>{quizResults[q.id]&&<section className="learning-callout" role="status"><b>Attempt feedback: {quizResults[q.id].score} / {quizResults[q.id].totalPoints}</b>{quizResults[q.id].answers.slice().sort((a,b)=>a.question.position-b.question.position).map((answer,index)=><p key={answer.id}><strong>{answer.isCorrect?'Correct':'Review'} · {index+1}. {answer.question.prompt}</strong><br/>Your answer: {answer.answer}<br/>Correct answer: {answer.question.correctAnswer}<br/>{answer.question.explanation}</p>)}</section>}</article>)}
     {group.assignments.map(a=><article className="panel" key={a.id} style={{marginBottom:12}}><div className="panel-title">{a.title}<span>Assignment · {a.maxPoints} points</span></div><p>{a.instructions}</p>{a.dueAt&&<p className="muted">Due {new Date(a.dueAt).toLocaleString()}</p>}<textarea value={drafts[a.id]||''} onChange={e=>setDrafts(p=>({...p,[a.id]:e.target.value}))} placeholder="Write your assignment response here…" maxLength={50000}/><button className="primary" onClick={()=>submitAssignment(a)} disabled={busy}>Submit assignment</button></article>)}
    </section>))}
   </>}
