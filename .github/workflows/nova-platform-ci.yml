@@ -6,6 +6,7 @@ on:
       - "platform/app/**"
       - "platform/api/**"
       - "lessons/**"
+      - "scripts/**"
       - ".github/workflows/nova-platform-ci.yml"
   pull_request:
     paths:
