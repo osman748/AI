@@ -93,3 +93,14 @@
 
 .ml-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
 @media(max-width:640px){.ml-controls{grid-template-columns:1fr}}
+
+
+.physics-workspace { margin: 18px 0; }
+.physics-workspace h3 { margin: 6px 0 8px; }
+.physics-input-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 14px 0; }
+.physics-input-grid label { display: flex; flex-direction: column; gap: 6px; font-size: .9rem; font-weight: 600; }
+.physics-input-grid input { width: 100%; }
+.physics-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 12px 0; }
+.physics-result { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid var(--line, #d7dce3); border-radius: 10px; }
+.physics-result span { color: var(--muted, #667085); font-size: .85rem; }
+.physics-result strong { font-size: 1.05rem; }
