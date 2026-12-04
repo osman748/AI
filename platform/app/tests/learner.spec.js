@@ -436,6 +436,12 @@ test("learner private-files screen uses authenticated API transfer endpoints", a
     return route.fulfill({ status: 404 });
   });
   await page.goto("/");
+  await page.evaluate(() => {
+    localStorage.setItem("nova_token", "test-learner-token");
+    localStorage.setItem("nova_user", JSON.stringify({ id: "learner-1", name: "Test Learner", email: "learner@example.test", role: "LEARNER" }));
+  });
+  await page.reload();
+  await expect(page.getByText("Authenticated account")).toBeVisible();
   await page.locator(".sidebar nav").getByRole("button", { name: "My learning" }).click();
   await expect(page.getByText("Private files", { exact: false })).toBeVisible();
   await page.getByLabel("Choose a file").setInputFiles({ name: "sample.txt", mimeType: "text/plain", buffer: Buffer.from("Nova file upload test") });
