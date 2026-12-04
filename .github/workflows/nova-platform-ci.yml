@@ -22,6 +22,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Audit instructional depth across all seven CS years
         run: node scripts/audit-curriculum.mjs
+      - name: Audit additional faculty pathways
+        run: node scripts/audit-disciplinary-curricula.mjs
 
   frontend:
     runs-on: ubuntu-latest
