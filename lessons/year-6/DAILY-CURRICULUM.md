@@ -52,7 +52,9 @@ Implement a small `ScopedTimer` that records a start time in its constructor and
 Submit source, compiler command, output for all three exit paths, and a diagram showing construction/destruction order. Explain one limitation of your design and include a reproducible README.
 
 **Suggested open resources**
-The C++ Core Guidelines sections on resource management; cppreference entries for object lifetime, constructors/destructors and `std::ifstream`. Verify current access and redistribution terms before reusing material.
+- ISO C++ Core Guidelines, R.1–R.6 (resource management): https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-resource — free to read; guidance, not a language specification.
+- cppreference, RAII and object lifetime: https://en.cppreference.com/w/cpp/language/raii — free reference; check the linked standard-version notes. These pages are not automatically licensed for republication.
+- cppreference, `std::ifstream`: https://en.cppreference.com/w/cpp/io/basic_ifstream — free reference; use the constructor, state and destructor sections.
 
 ---
 ### Module 1 — Day 2: Unique and shared ownership
@@ -103,7 +105,10 @@ Implement a small tree with exclusive child ownership. Add a non-owning parent o
 Submit the ownership diagram, code, tests for moved-from and expired weak pointers, and a short trade-off analysis covering clarity, lifetime and overhead.
 
 **Suggested open resources**
-cppreference: `unique_ptr`, `shared_ptr`, `weak_ptr`; C++ Core Guidelines ownership rules. Check the current standard/library version used by your compiler.
+- cppreference, `std::unique_ptr`: https://en.cppreference.com/w/cpp/memory/unique_ptr — free reference; API and ownership semantics.
+- cppreference, `std::shared_ptr`: https://en.cppreference.com/w/cpp/memory/shared_ptr — free reference; control blocks and reference counts.
+- cppreference, `std::weak_ptr`: https://en.cppreference.com/w/cpp/memory/weak_ptr — free reference; observer semantics and cycle avoidance.
+- ISO C++ Core Guidelines, R.20–R.24: https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#Rr-owner — free to read; guidance, not a redistribution licence.
 
 ---
 ### Module 1 — Day 3: Templates, constexpr and concepts
@@ -156,7 +161,10 @@ Create a `FixedBuffer<T, N>` type whose capacity is a non-type template paramete
 Submit code, compiler version, one successful and one intentionally failing compilation, static assertions, and a short explanation of the type requirements.
 
 **Suggested open resources**
-cppreference: templates, constraints/concepts, constexpr and static_assert; C++20 compiler documentation. Verify feature support in the compiler you use.
+- cppreference, templates: https://en.cppreference.com/w/cpp/language/templates — free reference; template declarations and instantiation.
+- cppreference, constraints and concepts: https://en.cppreference.com/w/cpp/language/constraints — free reference; C++20 constraints and subsumption.
+- cppreference, `constexpr`: https://en.cppreference.com/w/cpp/language/constexpr — free reference; compile-time evaluation rules.
+- ISO C++ Core Guidelines, T.10–T.13: https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-templates — free to read; design guidance.
 
 ---
 ### Module 1 — Day 4: Memory ordering and acquire-release
@@ -215,7 +223,10 @@ Implement a one-time configuration publisher. Write the configuration fully befo
 Submit the timeline diagram, code, compiler command, test/sanitizer output if available, and a written happens-before argument. Never infer correctness solely from stress-test success.
 
 **Suggested open resources**
-cppreference: atomic memory order and C++ multithreading; C++ Core Guidelines concurrency rules. Use the C++ standard/compiler documentation for precise guarantees.
+- cppreference, atomic operations: https://en.cppreference.com/w/cpp/atomic/atomic — free reference; atomic object operations.
+- cppreference, memory ordering: https://en.cppreference.com/w/cpp/atomic/memory_order — free reference; relaxed, release, acquire and sequential consistency.
+- ISO C++ Core Guidelines, CP. memory model guidance: https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-concurrency — free to read; guidance, not a formal memory-model specification.
+- C++ working draft, atomics library: https://eel.is/c++draft/atomics — free draft text; normative wording may differ from published standard editions.
 
 ---
 ### Module 1 — Day 5: Concurrent ring-buffer implementation
@@ -253,7 +264,10 @@ Write a short design specification for an SPSC (single-producer, single-consumer
 Submit the sequential and mutex versions, test suite, wraparound trace, throughput measurements only if actually measured, and a one-page SPSC correctness argument. Include known limitations.
 
 **Suggested open resources**
-C++ Core Guidelines concurrency guidance; cppreference atomics and containers; GoogleTest and sanitizer documentation. Treat performance claims as hypotheses until measured on a stated platform.
+- cppreference, atomic wait/notify: https://en.cppreference.com/w/cpp/atomic/atomic/wait — free reference; C++20 blocking coordination.
+- cppreference, `std::span`: https://en.cppreference.com/w/cpp/container/span — free reference; non-owning contiguous views.
+- ISO C++ Core Guidelines, CP.1–CP.9: https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-concurrency — free to read; concurrency design guidance.
+- Linux man-pages, futex(2): https://man7.org/linux/man-pages/man2/futex.2.html — free manual page; Linux-specific implementation context.
 
 ---
 ## Module 2: Rust ownership and async runtime
@@ -314,7 +328,9 @@ Implement summarize(values: &[i32]) returning minimum, maximum and mean. Handle 
 Submit the Cargo project, successful output, one intentionally failing example with its compiler explanation, at least five unit tests (including empty and singleton input), and a 200-word API design note. Include rustc --version and exact run instructions.
 
 **Suggested open resources**
-The Rust Book chapters on ownership and references/borrowing; Rust by Example ownership; standard library documentation for String, Vec and slices. Record the toolchain version.
+- The Rust Programming Language, Chapter 4 (Understanding Ownership): https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html — free online book; official Rust project documentation.
+- Rust Reference, move and copy semantics: https://doc.rust-lang.org/reference/expressions.html — free language reference; consult expression and place-expression sections.
+- Rust by Example, variable bindings and ownership: https://doc.rust-lang.org/rust-by-example/scope/move.html — free tutorial; examples are supplementary to the Reference.
 
 ---
 
@@ -384,7 +400,10 @@ Build a notification renderer with Email, SMS and InApp message types. Use a tra
 Submit diagrams for the lifetime relationship, both renderer implementations, tests, one rejected dangling-reference example with explanation, and a short comparison of static and dynamic dispatch.
 
 **Suggested open resources**
-The Rust Book chapters on references, lifetimes and trait objects; Rust Reference sections on trait objects and lifetime elision; standard library trait documentation.
+- The Rust Programming Language, Chapter 10.3 (Validating References with Lifetimes): https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html — free online book.
+- The Rust Programming Language, Chapter 18.2 (Trait Objects): https://doc.rust-lang.org/book/ch18-02-trait-objects.html — free online book.
+- Rust Reference, trait objects: https://doc.rust-lang.org/reference/types/trait-object.html — free language reference; authoritative syntax and semantics.
+- Rustonomicon, subtyping and variance: https://doc.rust-lang.org/nomicon/subtyping.html — free advanced reference; optional extension.
 
 ---
 
@@ -442,7 +461,10 @@ Implement a concurrent URL checker for supplied test endpoints. Limit in-flight 
 Submit the URL checker, dependency versions, tests using local/mock endpoints, a task lifecycle diagram, and a note explaining concurrency limits and failure handling. Do not publish measurements without the hardware, workload and method.
 
 **Suggested open resources**
-Tokio tutorial and API documentation; Rust async book; Tokio guides on tasks, cooperative scheduling and spawn_blocking. Check the current Tokio version and feature flags.
+- Tokio tutorial, spawning: https://tokio.rs/tokio/tutorial/spawning — free official tutorial; tasks and runtime scheduling.
+- Tokio tutorial, shared state: https://tokio.rs/tokio/tutorial/shared-state — free official tutorial; mutex and ownership patterns.
+- Tokio API, runtime: https://docs.rs/tokio/latest/tokio/runtime/index.html — free API reference; match examples to the crate version used.
+- Rust Async Book, execution model: https://rust-lang.github.io/async-book/ — free online book; asynchronous concepts.
 
 ---
 
@@ -513,7 +535,10 @@ Build a bounded job processor with configurable queue capacity and worker count.
 Submit code, tests for saturation and shutdown, a state diagram, and a failure matrix listing error, retryability, timeout and user-visible outcome. Document any data-loss window and avoid claiming exactly-once processing without a defined protocol.
 
 **Suggested open resources**
-Tokio synchronization, timeout, cancellation and graceful-shutdown guides; Rust error-handling documentation; tracing crate documentation.
+- Tokio tutorial, graceful shutdown: https://tokio.rs/tokio/topics/shutdown — free official tutorial; cancellation and task coordination.
+- Tokio API, cancellation safety: https://docs.rs/tokio/latest/tokio/macro.select.html — free API reference; read the cancellation-safety section.
+- tokio-util API, CancellationToken: https://docs.rs/tokio-util/latest/tokio_util/sync/struct.CancellationToken.html — free API reference; cooperative cancellation.
+- Rust Async Book, streams: https://rust-lang.github.io/async-book/ — free online book; background reading.
 
 ---
 
@@ -576,7 +601,10 @@ Extend the service to stream a file into a private object-storage adapter. Keep 
 Submit the service, integration tests for success/413/malformed/disconnected cases, a data-flow diagram, security checklist, and a capacity estimate based on declared chunk size and concurrent stream count. Include exact run commands and identify untested production concerns.
 
 **Suggested open resources**
-Axum and Hyper documentation; Tokio async I/O and cancellation guides; HTTP Semantics (RFC 9110); OWASP File Upload Cheat Sheet. Check versions and security guidance before deployment.
+- Axum documentation, request and response bodies: https://docs.rs/axum/latest/axum/body/index.html — free API reference; body streaming interfaces.
+- Hyper documentation, body module: https://docs.rs/hyper/latest/hyper/body/index.html — free API reference; HTTP body abstractions.
+- Tokio tutorial, framing: https://tokio.rs/tokio/tutorial/framing — free official tutorial; asynchronous stream framing.
+- RFC 9110, HTTP Semantics: https://www.rfc-editor.org/rfc/rfc9110 — free IETF standard; normative HTTP semantics.
 
 ---
 
@@ -649,7 +677,10 @@ Build a two-stage pipeline that reads integers, transforms them and aggregates a
 Submit source, tests, a channel-flow diagram, and a written explanation of the program's termination conditions. Include go version and exact commands. Explain how you would prevent a blocked goroutine if a downstream stage exits early.
 
 **Suggested open resources**
-A Tour of Go: goroutines and channels; Go specification sections on channel types and select; Go memory model. Record the Go toolchain version.
+- The Go Memory Model: https://go.dev/ref/mem — free official specification; synchronizes-before relationships and data-race guarantees.
+- A Tour of Go, concurrency: https://go.dev/tour/concurrency/1 — free official tutorial; goroutines and channels.
+- Go specification, select statements: https://go.dev/ref/spec#Select_statements — free language specification.
+- Effective Go, concurrency: https://go.dev/doc/effective_go#concurrency — free official guidance; examples are introductory rather than exhaustive.
 
 ---
 
@@ -732,7 +763,10 @@ Implement a worker pool with configurable worker count, queue capacity and per-j
 Submit code, race-detector output, tests and a lifecycle diagram showing who starts, owns, cancels and joins each goroutine. State the shutdown contract and the fate of queued jobs.
 
 **Suggested open resources**
-Go blog: Go Concurrency Patterns: Context; package context and sync documentation; Go blog: Pipelines and cancellation.
+- Go blog, pipelines and cancellation: https://go.dev/blog/pipelines — free official engineering article; pipeline stages and cancellation.
+- Go package `context`: https://pkg.go.dev/context — free API reference; deadlines, cancellation and propagation.
+- Go package `sync`: https://pkg.go.dev/sync — free API reference; synchronization primitives.
+- Go blog, context: https://go.dev/blog/context — free official engineering article; request-scoped cancellation.
 
 ---
 
@@ -803,7 +837,10 @@ Create a storage interface with Put and Get methods and implement an in-memory a
 Submit implementation, tests with a fake adapter, selected compiler escape-analysis output, and a benchmark report with Go version, machine details and command. Explain at least one allocation you expected and whether the compiler confirmed it.
 
 **Suggested open resources**
-Go FAQ on interfaces and nil; Go compiler documentation for gcflags; Go blog articles on interfaces and profiling; package testing documentation.
+- The Go Programming Language Specification, method sets and interfaces: https://go.dev/ref/spec#Method_sets — free language specification.
+- Go FAQ, methods and interfaces: https://go.dev/doc/faq#methods — free official explanation; method sets and interface satisfaction.
+- Go compiler source documentation: https://go.dev/src/cmd/compile/README — free implementation documentation; compiler-specific details can change.
+- Go package `go/types`: https://pkg.go.dev/go/types — free API reference; static type information.
 
 ---
 
@@ -862,7 +899,10 @@ Profile a small JSON-processing service with a fixed fixture. Produce a baseline
 Submit source, workload fixture, commands, baseline and post-change profile summaries, and a one-page explanation of the bottleneck and change. Do not invent speedups; include raw measured values and environment details.
 
 **Suggested open resources**
-Go diagnostics documentation; runtime/pprof and net/http/pprof package docs; Go blog profiling articles; pprof documentation.
+- Go blog, profiling Go programs: https://go.dev/blog/pprof — free official tutorial; CPU and heap profiles.
+- Go package `runtime/pprof`: https://pkg.go.dev/runtime/pprof — free API reference; profile collection.
+- Go package `net/http/pprof`: https://pkg.go.dev/net/http/pprof — free API reference; HTTP profile endpoints. Expose only in trusted local environments.
+- Go diagnostics guide: https://go.dev/doc/diagnostics — free official guide; profiling, tracing and debugging.
 
 ---
 
@@ -943,7 +983,10 @@ Implement a crawler for an httptest fixture containing links, duplicate links, a
 Submit source, deterministic httptest fixtures, go test -race output, a concurrency diagram and a configuration table for worker count, rate limit, timeout and page limit. State the authorization scope for any real target; the default assignment should use local fixtures.
 
 **Suggested open resources**
-Go race detector documentation; net/http/httptest and context package docs; Go blog: Pipelines and cancellation; robots.txt standard (RFC 9309).
+- Go race detector guide: https://go.dev/doc/articles/race_detector — free official guide; supported race detection and limitations.
+- Go blog, pipelines and cancellation: https://go.dev/blog/pipelines — free official article; leak prevention and cancellation.
+- Go package `sync/atomic`: https://pkg.go.dev/sync/atomic — free API reference; atomic operations and memory-ordering constraints.
+- Go Memory Model: https://go.dev/ref/mem — free specification; use it to reason about happens-before.
 
 ---
 
@@ -999,7 +1042,10 @@ Design a C ABI for a small versioned library that adds two integers and returns 
 Submit Rust source, C header, C caller, build/link commands, exported-symbol listing and a one-page ABI contract. Include OS, architecture, compiler and Rust edition.
 
 **Suggested open resources**
-The Rustonomicon FFI chapter; Rust Reference on type layout and external blocks; C language standard references; platform linker documentation.
+- The Rustonomicon, Foreign Function Interface: https://doc.rust-lang.org/nomicon/ffi.html — free advanced official book; ABI and safety boundaries.
+- Rust Reference, external blocks and functions: https://doc.rust-lang.org/reference/items/external-blocks.html — free language reference.
+- Rust Reference, representation attributes: https://doc.rust-lang.org/reference/type-layout.html — free language reference; `repr(C)` and layout guarantees.
+- Rust standard library, `std::ffi`: https://doc.rust-lang.org/std/ffi/ — free API reference; C-compatible strings and types.
 
 ---
 
@@ -1058,7 +1104,10 @@ Create a small opaque key-value-store handle with open, put, get and close funct
 Submit the header, implementation, C tests, ownership table and failure-injection results. Include a review of every unsafe block and the invariant that makes it sound.
 
 **Suggested open resources**
-Rustonomicon: FFI and unwinding; Rust standard library FFI types; C memory allocation documentation; AddressSanitizer documentation.
+- The Rustonomicon, FFI: https://doc.rust-lang.org/nomicon/ffi.html — free advanced official book; ownership, callbacks and unwinding across boundaries.
+- Rust Reference, undefined behavior: https://doc.rust-lang.org/reference/behavior-considered-undefined.html — free language reference; safety obligations.
+- Rust package `bindgen`: https://docs.rs/bindgen/latest/bindgen/ — free API documentation; generated bindings still require manual safety review.
+- Rust package `cxx`: https://docs.rs/cxx/latest/cxx/ — free API documentation; one approach to checked Rust/C++ interop.
 
 ---
 
@@ -1098,7 +1147,10 @@ Implement a read path across a mutable memtable and two immutable sorted runs. R
 Submit record-format documentation, WAL replay tests, sorted-run output, index diagram and a crash-recovery test report. Identify the exact point at which your prototype considers a write durable.
 
 **Suggested open resources**
-RocksDB overview and architecture notes; LevelDB implementation notes; SQLite architecture documentation; research literature on LSM trees. Verify implementation details against the selected engine/version.
+- RocksDB wiki, Overview: https://github.com/facebook/rocksdb/wiki — free project documentation; inspect memtable, WAL and SST file topics.
+- LevelDB implementation notes: https://github.com/google/leveldb — free source and project documentation; use the DB implementation and table format as a reference.
+- RocksDB BlockBasedTable format: https://github.com/facebook/rocksdb/wiki/ RocksDB-BlockBasedTable-Format — free project documentation; verify current page path before relying on it.
+- Bigtable paper, section 2 (Data Model) and section 4 (Implementation): https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/ — free to read; research paper, not a reusable code licence.
 
 ---
 
@@ -1138,7 +1190,10 @@ Extend the prototype store with a simple compaction operation that merges two so
 Submit the merge implementation, unit tests, one worked metric calculation, and a comparison table covering read, write and space amplification. Label measured data separately from simulated values.
 
 **Suggested open resources**
-RocksDB tuning guide and compaction documentation; LevelDB design notes; LSM-tree research papers. Use a named version when comparing implementation defaults.
+- RocksDB compaction documentation: https://github.com/facebook/rocksdb/wiki/Compaction — free project documentation; compaction strategies and trade-offs.
+- RocksDB tuning guide: https://github.com/facebook/rocksdb/wiki/RocksDB-Tuning-Guide — free project documentation; configuration is version- and workload-dependent.
+- LevelDB project documentation: https://github.com/google/leveldb — free project materials; inspect log-structured merge implementation.
+- Bigtable paper, section 4 (Implementation): https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/ — free to read; compare its storage design with the lab.
 
 ---
 
@@ -1178,7 +1233,10 @@ Create a reproducible benchmark harness for sequential writes, random writes, po
 Submit source, test and fuzz results, operation-state diagrams, ABI header, benchmark methodology and a design review. State explicitly which guarantees are implemented, which are assumed and which remain future work.
 
 **Suggested open resources**
-RocksDB and LevelDB architecture documentation; SQLite file-format and architecture notes; Rustonomicon FFI guidance; Rust testing and fuzzing documentation.
+- Raft extended paper: https://raft.github.io/raft.pdf — free research paper; read sections 2–5 for replicated state machines, leader election and log replication.
+- Raft visualization: https://raft.github.io/ — free interactive teaching resource; conceptual aid, not a correctness proof.
+- MIT 6.5840 Distributed Systems labs: https://pdos.csail.mit.edu/6.824/ — free course materials; labs may require a local Go environment.
+- Go Memory Model: https://go.dev/ref/mem — free specification; use for local concurrency reasoning, not a substitute for distributed consensus guarantees.
 
 ---
 
