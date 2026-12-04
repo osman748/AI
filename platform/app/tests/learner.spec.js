@@ -213,3 +213,23 @@ test("learner can reason about Raft quorum under a network partition", async ({ 
   await page.getByRole("button", { name: "Next step" }).click();
   await expect(page.locator(".saved-note").last()).toContainText("committed");
 });
+
+
+test("learner can resolve a simulated virtual-memory page fault", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "course-y3",
+    slug: "year-3-operating-systems-networks",
+    year: 3,
+    title: "Operating Systems, Deep Networks and Distributed Fabrics",
+    description: "Virtual memory.",
+    lessons: [{ id: "lesson-mmu", title: "MMU and virtual-memory address translation", summary: "Translate virtual addresses.", body: "## Address translation\\n\\nSplit the address into a page number and offset." }]
+  }] } }));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Virtual-memory address translation lab" })).toBeVisible();
+  await page.getByRole("button", { name: "Translate address" }).click();
+  await expect(page.locator(".saved-note").last()).toContainText("Page fault");
+  await page.getByRole("button", { name: "Handle page fault and allocate frame" }).click();
+  await expect(page.locator(".saved-note").last()).toContainText("Physical address: 2560");
+  await page.getByRole("button", { name: "Translate address" }).click();
+  await expect(page.locator(".saved-note").last()).toContainText("TLB lookup: HIT");
+});
