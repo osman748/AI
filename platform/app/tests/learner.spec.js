@@ -423,17 +423,15 @@ test("learner private-files screen uses authenticated API transfer endpoints", a
   await page.route("**/api/me/courses", route => route.fulfill({ json: { enrollments: [] } }));
   await page.route("**/api/me/progress", route => route.fulfill({ json: { progress: [] } }));
   await page.route("**/api/me/dashboard", route => route.fulfill({ json: { courseProgress: [], submissions: [], quizAttempts: [], evidence: [] } }));
-  await page.route("**/api/files", route => {
-    if (route.request().method() === "POST") return route.fulfill({ json: { asset } });
-    return route.fulfill({ json: { assets: uploaded ? [asset] : [] } });
-  });
-  await page.route("**/api/files/file-1/content", route => {
-    if (route.request().method() === "PUT") { uploaded = true; return route.fulfill({ json: { ok: true } }); }
-    return route.fulfill({ status: 200, contentType: "text/plain", body: "Nova file upload test" });
-  });
-  await page.route("**/api/files/file-1", route => {
-    if (route.request().method() === "DELETE") { uploaded = false; return route.fulfill({ json: { ok: true } }); }
-    return route.fulfill({ status: 404 });
+  await page.route("**/api/files**", route => {
+    const path = new URL(route.request().url()).pathname;
+    const method = route.request().method();
+    if (path === "/api/files" && method === "POST") return route.fulfill({ json: { asset } });
+    if (path === "/api/files") return route.fulfill({ json: { assets: uploaded ? [asset] : [] } });
+    if (path === "/api/files/file-1/content" && method === "PUT") { uploaded = true; return route.fulfill({ json: { ok: true } }); }
+    if (path === "/api/files/file-1/content") return route.fulfill({ status: 200, contentType: "text/plain", body: "Nova file upload test" });
+    if (path === "/api/files/file-1" && method === "DELETE") { uploaded = false; return route.fulfill({ json: { ok: true } }); }
+    return route.fulfill({ status: 404, json: { error: "Unexpected private-file test route." } });
   });
   await page.goto("/");
   await page.evaluate(() => {
