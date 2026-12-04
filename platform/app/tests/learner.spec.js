@@ -309,7 +309,7 @@ test("learner can calculate a global DNA sequence alignment", async ({ page }) =
   await expect(page.locator(".saved-note")).toContainText("One optimal alignment");
   await page.getByLabel("Sequence A (A, C, G, T)").fill("AAAA");
   await page.getByLabel("Sequence B (A, C, G, T)").fill("AAAT");
-  await expect(page.locator(".saved-note")).toContainText("5");
+  await expect(page.locator(".algorithm-metrics")).toContainText("5");
   await expect(page.locator(".lesson-table-wrap table tbody tr")).toHaveCount(5);
 });
 
