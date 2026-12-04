@@ -253,7 +253,7 @@ app.get("/api/instructor/courses", authenticate, allowRoles("INSTRUCTOR", "ADMIN
 }));
 
 app.post("/api/instructor/courses", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
-  const parsed = z.object({ slug: z.string().trim().min(3).max(100).regex(/^[a-z0-9-]+$/), year: z.number().int().min(1).max(7), title: z.string().trim().min(3).max(180), description: z.string().trim().min(10).max(3000), published: z.boolean().default(false) }).safeParse(req.body);
+  const parsed = z.object({ slug: z.string().trim().min(3).max(100).regex(/^[a-z0-9-]+$/), year: z.number().int().min(1).max(7), discipline: z.string().trim().min(3).max(80).default("Computer Science"), title: z.string().trim().min(3).max(180), description: z.string().trim().min(10).max(3000), published: z.boolean().default(false) }).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Invalid course details.", details: parsed.error.flatten() });
   const course = await prisma.course.create({ data: parsed.data });
   await audit(req, "COURSE_CREATED", "Course", course.id);
@@ -261,7 +261,7 @@ app.post("/api/instructor/courses", authenticate, allowRoles("INSTRUCTOR", "ADMI
 }));
 
 app.patch("/api/instructor/courses/:courseId", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
-  const parsed = z.object({ title: z.string().trim().min(3).max(180).optional(), description: z.string().trim().min(10).max(3000).optional(), published: z.boolean().optional() }).refine(v => Object.keys(v).length > 0).safeParse(req.body);
+  const parsed = z.object({ title: z.string().trim().min(3).max(180).optional(), description: z.string().trim().min(10).max(3000).optional(), discipline: z.string().trim().min(3).max(80).optional(), published: z.boolean().optional() }).refine(v => Object.keys(v).length > 0).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Provide at least one valid course field." });
   const course = await prisma.course.update({ where: { id: req.params.courseId }, data: parsed.data });
   await audit(req, "COURSE_UPDATED", "Course", course.id, parsed.data as Prisma.InputJsonValue);
