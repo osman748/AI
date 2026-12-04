@@ -233,7 +233,12 @@ function AssessmentCentre({account,courses}){
     const j=await r.json();if(!r.ok)throw Error(j.error||'Could not load submissions.');
     setSubmissions(j.submissions||[]);
    }else{
-    const details=await Promise.all(courses.map(async c=>{
+    const enrolledRes=await fetch(api+'/api/me/courses',{headers});
+    const enrolledData=await enrolledRes.json();
+    if(!enrolledRes.ok)throw Error(enrolledData.error||'Could not confirm programme enrolment.');
+    const enrolledSlugs=new Set((enrolledData.enrollments||[]).map(e=>e.course?.slug).filter(Boolean));
+    const activeCourses=courses.filter(c=>enrolledSlugs.has(c.slug||courseSlugs[c.id]));
+    const details=await Promise.all(activeCourses.map(async c=>{
      const slug=c.slug||courseSlugs[c.id];
      const [courseRes,quizRes]=await Promise.all([
       fetch(api+'/api/courses/'+slug,{headers}),
@@ -278,7 +283,8 @@ function AssessmentCentre({account,courses}){
   {instructor?<><div className="section-heading"><div><div className="eyebrow">INSTRUCTOR REVIEW</div><h2>Submitted assignments</h2></div><button className="secondary" onClick={load}>Refresh</button></div>
    {submissions.length===0?<p className="muted">No assignment submissions are waiting for review.</p>:submissions.map(s=><article className="panel" key={s.id} style={{marginBottom:14}}><div className="panel-title">{s.assignment.title}<span>{s.learner.name} · {s.assignment.course.title}</span></div><p>{s.content}</p><p className="muted">Submitted {new Date(s.submittedAt).toLocaleString()} · Maximum {s.assignment.maxPoints} points</p><label>Score<input type="number" min="0" max={s.assignment.maxPoints} value={grading[s.id]?.score??s.score??''} onChange={e=>setGrading(p=>({...p,[s.id]:{...p[s.id],score:e.target.value}}))}/></label><label>Feedback<textarea value={grading[s.id]?.feedback??s.feedback??''} onChange={e=>setGrading(p=>({...p,[s.id]:{...p[s.id],feedback:e.target.value}}))}/></label><button className="primary" onClick={()=>grade(s)} disabled={busy}>Save grade</button></article>)}</>
   :<><div className="section-heading"><div><div className="eyebrow">LEARNER WORKSPACE</div><h2>Quizzes and assignments</h2></div><button className="secondary" onClick={load}>Refresh</button></div>
-   {items.every(x=>!x.quizzes.length&&!x.assignments.length)&&<p className="muted">No published quizzes or assignments are available in your enrolled programmes yet. Instructors can publish them as course content is developed.</p>}
+   {items.length===0&&<p className="muted">You are not enrolled in a programme yet. Open the Classroom, choose a programme and enrol to access its quizzes and applied assignments.</p>}
+   {items.length>0&&items.every(x=>!x.quizzes.length&&!x.assignments.length)&&<p className="muted">No published quizzes or assignments are available in your enrolled programmes yet. Instructors can publish them from Course management.</p>}
    {items.map(group=>(<section key={group.course.id} style={{marginBottom:24}}><h3>{group.course.year} — {group.course.title}</h3>
     {group.quizzes.map(q=><article className="panel" key={q.id} style={{marginBottom:12}}><div className="panel-title">{q.title}<span>Quiz · {q.questions.length} questions</span></div><p>{q.description}</p>{q.questions.map(question=><fieldset key={question.id} style={{border:'0',padding:'10px 0'}}><legend><b>{question.position}. {question.prompt}</b></legend>{question.options.map(option=><label className="answer-option" key={option}><input type="radio" name={q.id+'-'+question.id} checked={answers[q.id]?.[question.id]===option} onChange={()=>setAnswers(p=>({...p,[q.id]:{...p[q.id],[question.id]:option}}))}/>{option}</label>)}</fieldset>)}<button className="primary" onClick={()=>submitQuiz(q)} disabled={busy}>Submit quiz</button></article>)}
     {group.assignments.map(a=><article className="panel" key={a.id} style={{marginBottom:12}}><div className="panel-title">{a.title}<span>Assignment · {a.maxPoints} points</span></div><p>{a.instructions}</p>{a.dueAt&&<p className="muted">Due {new Date(a.dueAt).toLocaleString()}</p>}<textarea value={drafts[a.id]||''} onChange={e=>setDrafts(p=>({...p,[a.id]:e.target.value}))} placeholder="Write your assignment response here…" maxLength={50000}/><button className="primary" onClick={()=>submitAssignment(a)} disabled={busy}>Submit assignment</button></article>)}
