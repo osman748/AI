@@ -164,3 +164,25 @@ test("learner can query a relational database in the browser", async ({ page }) 
   await page.getByRole("button", { name: "Run SQL" }).click();
   await expect(page.locator(".query-results")).toContainText("5", { timeout: 30000 });
 });
+
+
+test("learner can trace a TCP handshake and data acknowledgement", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "course-y3",
+    slug: "year-3-operating-systems-networks",
+    year: 3,
+    title: "Operating Systems, Deep Networks and Distributed Fabrics",
+    description: "Systems and networking.",
+    lessons: [{ id: "lesson-tcp", title: "TCP sockets, sequence numbers and acknowledgements", summary: "Trace a TCP exchange.", body: "## TCP\\n\\nTrack sequence and acknowledgement numbers." }]
+  }] } }));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "TCP handshake and sequence-number simulator" })).toBeVisible();
+  await expect(page.locator(".saved-note")).toContainText("SYN");
+  await page.getByRole("button", { name: "Next packet" }).click();
+  await expect(page.locator(".saved-note")).toContainText("SYN, ACK");
+  await page.getByRole("button", { name: "Next packet" }).click();
+  await page.getByRole("button", { name: "Next packet" }).click();
+  await expect(page.locator(".saved-note")).toContainText("120 bytes");
+  await page.getByRole("button", { name: "Next packet" }).click();
+  await expect(page.locator(".saved-note")).toContainText("1121");
+});
