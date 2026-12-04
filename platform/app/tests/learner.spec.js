@@ -293,3 +293,22 @@ test("learner can run Python experiments in a browser worker", async ({ page }) 
   await page.getByRole("button", { name: "Run Python" }).click();
   await expect(page.locator(".lab-output")).toContainText("5", { timeout: 55000 });
 });
+
+
+test("learner can calculate a global DNA sequence alignment", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "course-y7",
+    slug: "year-7-specialisation-research",
+    year: 7,
+    title: "Specialisation and Research",
+    description: "Advanced specialization pathways.",
+    lessons: [{ id: "lesson-alignment", title: "TRACK-B · Day 1: Sequence alignment mathematics — global and local alignment", summary: "Align DNA sequences.", body: "## Sequence alignment\\n\\nUse dynamic programming to find an optimal alignment." }]
+  }] } }));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "DNA global sequence-alignment lab" })).toBeVisible();
+  await expect(page.locator(".saved-note")).toContainText("One optimal alignment");
+  await page.getByLabel("Sequence A (A, C, G, T)").fill("AAAA");
+  await page.getByLabel("Sequence B (A, C, G, T)").fill("AAAT");
+  await expect(page.locator(".saved-note")).toContainText("5");
+  await expect(page.locator(".lesson-table-wrap table tbody tr")).toHaveCount(5);
+});
