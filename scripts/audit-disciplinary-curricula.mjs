@@ -2,7 +2,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 const pathways = [
-  { discipline: "Mathematics", file: "lessons/mathematics/FOUNDATIONS.md", expected: 20 }
+  { discipline: "Mathematics", file: "lessons/mathematics/FOUNDATIONS.md", expected: 20 },
+  { discipline: "Physics", file: "lessons/physics/FOUNDATIONS.md", expected: 20 }
 ];
 const criteria = [
   ["learning outcomes", /learning outcomes|what you will be able to do|objectives/i],
