@@ -347,7 +347,7 @@ function SecureFiles({apiBase}){
   setBusy(true);setMessage('');
   try{
    const r=await fetch(apiBase+'/api/files/'+file.id+'/content',{headers});if(!r.ok){const info=await r.json();throw Error(info.error||'Private storage could not return this file.');}
-   const blob=await r.blob();const href=URL.createObjectURL(blob);const a=document.createElement('a');a.href=href;a.download=file.fileName;a.click();URL.revokeObjectURL(href);
+   const blob=await r.blob();const href=URL.createObjectURL(blob);const a=document.createElement('a');a.href=href;a.download=file.fileName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);
   }catch(e){setMessage(e.message||'Download failed.');}
   finally{setBusy(false);}
  };
