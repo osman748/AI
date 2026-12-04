@@ -31,7 +31,7 @@ The importer logs the section count for every year and confirms the 250-section 
 - Teacher-led lesson navigation, saved progress, knowledge checks and assessment history.
 - Assignment submission, instructor grading and feedback.
 - Lesson-specific evidence submission, instructor review/scoring and learner feedback history.
-- Course certificates gated by completed lessons and instructor-accepted evidence for every published lesson.
+- Lesson mastery completion is locked until an instructor accepts evidence for that lesson; returning the last accepted artifact revokes its completion record. Course certificates are gated by both completed lessons and instructor-accepted evidence for every published lesson.
 - Instructor authoring and review workflows, admin/audit views and learner dashboards.
 - Research discovery through Crossref and Semantic Scholar integrations, plus learner research notes.
 - Private file metadata, authenticated API-proxied upload/download/delete, ownership checks and a 20 MB per-file limit.
