@@ -17,6 +17,12 @@ function makeWorker() {
           pyodidePromise = loadPyodide();
         }
         const pyodide = await pyodidePromise;
+        const denyNetwork = () => { throw new Error('Network access is disabled in this learning lab.'); };
+        self.fetch = denyNetwork;
+        self.XMLHttpRequest = class { constructor() { denyNetwork(); } };
+        self.WebSocket = class { constructor() { denyNetwork(); } };
+        self.EventSource = class { constructor() { denyNetwork(); } };
+        self.importScripts = denyNetwork;
         await pyodide.runPythonAsync("import sys, io\\n_nova_out = io.StringIO()\\nsys.stdout = _nova_out\\nsys.stderr = _nova_out");
         await pyodide.runPythonAsync(data.code);
         const output = await pyodide.runPythonAsync("_nova_out.getvalue()");
