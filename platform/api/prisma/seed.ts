@@ -10,7 +10,10 @@ const courses = [
   { slug: "year-5-application-cloud-engineering", year: 5, title: "Application and Cloud Engineering", description: "Backend engineering, React, Next.js, containers, orchestration and event streaming.", lessons: [["Service boundaries and APIs","Design a small service contract."],["Frontend application architecture","Separate components, state and data access."],["Containers and deployment","Explain images, containers and orchestration."]] },
   { slug: "year-6-advanced-systems-ai-security", year: 6, title: "Advanced Systems, AI and Security", description: "Systems programming, machine learning, LLM engineering, cybersecurity and distributed systems.", lessons: [["Reproducible ML workflow","Define data splits, baselines and evaluation metrics."],["Transformer and LLM foundations","Describe tokenisation, attention and model limitations."],["Threat modelling","Identify assets, trust boundaries, threats and mitigations."]] },
   { slug: "year-7-specialisation-research", year: 7, title: "Specialisation and Research", description: "Cloud engineering, bioinformatics, enterprise databases, security, embedded systems, graphics and capstone research.", lessons: [["Choose a specialisation","Compare track scope, prerequisites and evidence of demand."],["Research question and method","Turn a practical problem into a testable research question."],["Capstone proposal","Define scope, ethics, evaluation and deliverables."]] }
+  { slug: "year-7-specialisation-research", year: 7, title: "Specialisation and Research", description: "Cloud engineering, bioinformatics, enterprise databases, security, embedded systems, graphics and capstone research.", lessons: [["Choose a specialisation","Compare track scope, prerequisites and evidence of demand."],["Research question and method","Turn a practical problem into a testable research question."],["Capstone proposal","Define scope, ethics, evaluation and deliverables."]] }
 ];
+
+courses.push({ slug: "mathematics-foundations", year: 1, discipline: "Mathematics", title: "Mathematical Sciences Foundations", description: "Mathematical language, algebra, functions, calculus, linear algebra, probability, statistics and quantitative modelling.", lessons: [["Mathematical language and sets","Build precise mathematical notation and reasoning."],["Algebra and equations","Solve equations and inequalities with verification."],["Functions and models","Interpret functions, domains and quantitative models."],["Calculus and optimisation","Use derivatives and integrals to reason about change."],["Probability and statistics","Model uncertainty and interpret data."]] });
 
 
 const assessmentBank = [
@@ -67,7 +70,7 @@ const assessmentBank = [
 
 async function main() {
   for (const c of courses) {
-    const course = await prisma.course.upsert({ where: { slug: c.slug }, update: { title: c.title, description: c.description, discipline: "Computer Science" }, create: { slug: c.slug, year: c.year, title: c.title, description: c.description, discipline: "Computer Science", published: true } });
+    const course = await prisma.course.upsert({ where: { slug: c.slug }, update: { title: c.title, description: c.description, discipline: c.discipline || "Computer Science" }, create: { slug: c.slug, year: c.year, title: c.title, description: c.description, discipline: c.discipline || "Computer Science", published: true } });
     for (let i = 0; i < c.lessons.length; i++) {
       const [title, summary] = c.lessons[i];
       await prisma.lesson.upsert({ where: { courseId_position: { courseId: course.id, position: i + 1 } }, update: { title, summary, published: true }, create: { courseId: course.id, title, summary, position: i + 1, published: true } });
