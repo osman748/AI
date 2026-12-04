@@ -1149,7 +1149,7 @@ Submit record-format documentation, WAL replay tests, sorted-run output, index d
 **Suggested open resources**
 - RocksDB wiki, Overview: https://github.com/facebook/rocksdb/wiki — free project documentation; inspect memtable, WAL and SST file topics.
 - LevelDB implementation notes: https://github.com/google/leveldb — free source and project documentation; use the DB implementation and table format as a reference.
-- RocksDB BlockBasedTable format: https://github.com/facebook/rocksdb/wiki/ RocksDB-BlockBasedTable-Format — free project documentation; verify current page path before relying on it.
+- RocksDB BlockBasedTable format: https://github.com/facebook/rocksdb/wiki/BlockBasedTable-Format — free project documentation; verify current page path before relying on it.
 - Bigtable paper, section 2 (Data Model) and section 4 (Implementation): https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/ — free to read; research paper, not a reusable code licence.
 
 ---
