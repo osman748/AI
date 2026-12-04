@@ -67,7 +67,7 @@ const assessmentBank = [
 
 async function main() {
   for (const c of courses) {
-    const course = await prisma.course.upsert({ where: { slug: c.slug }, update: { title: c.title, description: c.description }, create: { slug: c.slug, year: c.year, title: c.title, description: c.description, published: true } });
+    const course = await prisma.course.upsert({ where: { slug: c.slug }, update: { title: c.title, description: c.description, discipline: "Computer Science" }, create: { slug: c.slug, year: c.year, title: c.title, description: c.description, discipline: "Computer Science", published: true } });
     for (let i = 0; i < c.lessons.length; i++) {
       const [title, summary] = c.lessons[i];
       await prisma.lesson.upsert({ where: { courseId_position: { courseId: course.id, position: i + 1 } }, update: { title, summary, published: true }, create: { courseId: course.id, title, summary, position: i + 1, published: true } });
