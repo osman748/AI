@@ -231,5 +231,7 @@ test("learner can resolve a simulated virtual-memory page fault", async ({ page 
   await page.getByRole("button", { name: "Handle page fault and allocate frame" }).click();
   await expect(page.locator(".saved-note").last()).toContainText("Physical address: 2560");
   await page.getByRole("button", { name: "Translate address" }).click();
+  await expect(page.locator(".saved-note").last()).toContainText("TLB lookup: MISS");
+  await page.getByRole("button", { name: "Translate address" }).click();
   await expect(page.locator(".saved-note").last()).toContainText("TLB lookup: HIT");
 });
