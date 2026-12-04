@@ -13,14 +13,7 @@ function makeWorker() {
         importScripts('https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/sql-wasm.js');
         const SQL = await initSqlJs({ locateFile: file => 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/' + file });
         const db = new SQL.Database();
-        db.run(`
-          CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT NOT NULL, programme TEXT NOT NULL);
-          CREATE TABLE courses (id INTEGER PRIMARY KEY, title TEXT NOT NULL, credits INTEGER NOT NULL CHECK (credits > 0));
-          CREATE TABLE enrollments (student_id INTEGER NOT NULL REFERENCES students(id), course_id INTEGER NOT NULL REFERENCES courses(id), grade TEXT, PRIMARY KEY(student_id, course_id));
-          INSERT INTO students VALUES (1, 'Ama Mensah', 'Computer Science'), (2, 'Kojo Asare', 'Mathematics'), (3, 'Esi Boateng', 'Computer Science');
-          INSERT INTO courses VALUES (10, 'Programming Foundations', 3), (20, 'Discrete Mathematics', 3), (30, 'Database Systems', 4);
-          INSERT INTO enrollments VALUES (1, 10, 'A'), (1, 30, 'B'), (2, 20, 'A'), (3, 10, 'B'), (3, 30, 'A');
-        `);
+        db.run("CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT NOT NULL, programme TEXT NOT NULL); CREATE TABLE courses (id INTEGER PRIMARY KEY, title TEXT NOT NULL, credits INTEGER NOT NULL CHECK (credits > 0)); CREATE TABLE enrollments (student_id INTEGER NOT NULL REFERENCES students(id), course_id INTEGER NOT NULL REFERENCES courses(id), grade TEXT, PRIMARY KEY(student_id, course_id)); INSERT INTO students VALUES (1, 'Ama Mensah', 'Computer Science'), (2, 'Kojo Asare', 'Mathematics'), (3, 'Esi Boateng', 'Computer Science'); INSERT INTO courses VALUES (10, 'Programming Foundations', 3), (20, 'Discrete Mathematics', 3), (30, 'Database Systems', 4); INSERT INTO enrollments VALUES (1, 10, 'A'), (1, 30, 'B'), (2, 20, 'A'), (3, 10, 'B'), (3, 30, 'A');");
         const results = db.exec(data.sql);
         const output = results.map(result => ({
           columns: result.columns,
