@@ -271,3 +271,25 @@ test("learner can execute a DFA and inspect acceptance", async ({ page }) => {
   await page.getByRole("button", { name: "Run to end" }).click();
   await expect(page.getByRole("status")).toContainText("Rejected");
 });
+
+
+test("learner can run Python experiments in a browser worker", async ({ page }) => {
+  test.setTimeout(60000);
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "course-y1",
+    slug: "year-1-programming-foundations",
+    year: 1,
+    title: "Programming Foundations",
+    description: "Python programming.",
+    lessons: [
+      { id: "lesson-intro", title: "Python environment and first program", summary: "Start Python.", body: "## Python\\n\\nRun a first program." },
+      { id: "lesson-loops", title: "Loops, iteration and loop invariants", summary: "Repeat work safely.", body: "## Loops\\n\\nTrace an iteration." }
+    ]
+  }] } }));
+  await page.goto("/");
+  await page.getByRole("button", { name: /Loops, iteration and loop invariants/ }).click();
+  await expect(page.getByRole("heading", { name: "Python practice console" })).toBeVisible();
+  await page.getByLabel("Python editor").fill("print(2 + 3)");
+  await page.getByRole("button", { name: "Run Python" }).click();
+  await expect(page.locator(".lab-output")).toContainText("5", { timeout: 55000 });
+});
