@@ -156,7 +156,7 @@ test("learner can query a relational database in the browser", async ({ page }) 
   }] } }));
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "SQL query and relational-data lab" })).toBeVisible();
-  await expect(page.getByLabel("SQL editor")).toContainText("JOIN enrollments");
+  await expect(page.getByLabel("SQL editor")).toHaveValue(/JOIN enrollments/);
   await page.getByRole("button", { name: "Run SQL" }).click();
   await expect(page.locator(".query-results tbody tr")).toHaveCount(5, { timeout: 30000 });
   await expect(page.locator(".query-results")).toContainText("Ama Mensah");
