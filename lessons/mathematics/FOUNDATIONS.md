@@ -18,7 +18,7 @@ This programme develops the quantitative reasoning used across computing, natura
 
 **Mastery evidence.** Submit a one-page notation sheet, the library model, three quantified statements and their negations, and a short explanation of one counterexample. Marks reward correct domains and precise symbols, not notation alone.
 
-**References.**
+**References**
 1. OpenStax, *Contemporary Mathematics*, sections on sets and logic: https://openstax.org/details/books/contemporary-mathematics (free-to-read textbook; check the edition's licence before reuse)
 2. MIT OpenCourseWare, *Mathematics for Computer Science*, logic and sets: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/ (free course materials; individual item reuse terms vary).
 
@@ -38,7 +38,7 @@ This programme develops the quantitative reasoning used across computing, natura
 
 **Mastery evidence.** Submit a worked solution set containing one linear equation, one inequality, one word problem and a verification table. Include a sentence identifying the domain of each variable.
 
-**References.**
+**References**
 1. OpenStax, *College Algebra 2e*, sections on linear equations and inequalities: https://openstax.org/details/books/college-algebra-2e (free-to-read; verify licence on the book page)
 2. OpenStax, *Elementary Algebra 2e*, equations and inequalities: https://openstax.org/details/books/elementary-algebra-2e (free-to-read; check attribution and adaptation requirements before reuse).
 
@@ -58,7 +58,7 @@ This programme develops the quantitative reasoning used across computing, natura
 
 **Mastery evidence.** Submit three function definitions with explicit domains, a mapping diagram, two compositions and one context-based model with units and limitations.
 
-**References.**
+**References**
 1. OpenStax, *Precalculus 2e*, functions and function notation: https://openstax.org/details/books/precalculus-2e (free-to-read; confirm the current book licence)
 2. MIT OpenCourseWare, *Single Variable Calculus*, functions and graphs: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/ (free course materials; item-level reuse conditions apply).
 
@@ -78,7 +78,7 @@ This programme develops the quantitative reasoning used across computing, natura
 
 **Mastery evidence.** Submit a graph with labelled axes and units, two fitted linear models, a solved system and a residual explanation.
 
-**References.**
+**References**
 1. OpenStax, *College Algebra 2e*, linear functions and systems: https://openstax.org/details/books/college-algebra-2e (free-to-read; licence terms are edition-specific)
 2. MIT OpenCourseWare, *Linear Algebra*, systems of equations: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/ (free course materials; check individual item terms).
 
@@ -98,7 +98,7 @@ This programme develops the quantitative reasoning used across computing, natura
 
 **Mastery evidence.** Submit a factorisation, a vertex calculation, a labelled graph and a contextual model with its valid interval.
 
-**References.**
+**References**
 1. OpenStax, *College Algebra 2e*, quadratic functions and equations: https://openstax.org/details/books/college-algebra-2e (free-to-read; verify licence before reproducing)
 2. OpenStax, *Precalculus 2e*, polynomial and rational functions: https://openstax.org/details/books/precalculus-2e (free-to-read; check edition and licence details).
 
@@ -118,7 +118,7 @@ This programme develops the quantitative reasoning used across computing, natura
 
 **Mastery evidence.** Submit a graph comparing linear and exponential models, one solved logarithmic equation, a doubling/half-life calculation and a limitations paragraph.
 
-**References.**
+**References**
 1. OpenStax, *Precalculus 2e*, exponential and logarithmic functions: https://openstax.org/details/books/precalculus-2e (free-to-read; check current licence)
 2. OpenStax, *College Algebra 2e*, exponential and logarithmic equations: https://openstax.org/details/books/college-algebra-2e (free-to-read; verify chapter and licence before reuse).
 
@@ -138,7 +138,7 @@ This programme develops the quantitative reasoning used across computing, natura
 
 **Mastery evidence.** Submit a unit-circle diagram, degree/radian conversions, a periodic model with parameter meanings and a graph with correctly labelled units.
 
-**References.**
+**References**
 1. OpenStax, *Precalculus 2e*, trigonometric functions and identities: https://openstax.org/details/books/precalculus-2e (free-to-read; verify edition licence)
 2. MIT OpenCourseWare, *Single Variable Calculus*, trigonometric functions: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/ (free course materials; item-specific reuse terms apply).
 
@@ -158,7 +158,7 @@ This programme develops the quantitative reasoning used across computing, natura
 
 **Mastery evidence.** Submit one arithmetic and one geometric model, a finite sum calculation and a complete induction proof with each logical step labelled.
 
-**References.**
+**References**
 1. OpenStax, *Precalculus 2e*, sequences and series: https://openstax.org/details/books/precalculus-2e (free-to-read; check licence)
 2. MIT OpenCourseWare, *Mathematics for Computer Science*, induction and sums: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/ (free materials; verify individual item reuse conditions).
 
@@ -178,7 +178,7 @@ This programme develops the quantitative reasoning used across computing, natura
 
 **Mastery evidence.** Submit two algebraic limit solutions, two labelled discontinuity sketches and a concise explanation of the distinction between approach and value.
 
-**References.**
+**References**
 1. OpenStax, *Calculus Volume 1*, limits and continuity: https://openstax.org/details/books/calculus-volume-1 (free-to-read; verify the book's licence)
 2. MIT OpenCourseWare, *Single Variable Calculus*, limits and continuity: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/ (free course materials; item-level reuse terms apply).
 
@@ -198,7 +198,7 @@ This programme develops the quantitative reasoning used across computing, natura
 
 **Mastery evidence.** Submit four derivatives, two rate interpretations with units, and a graph showing a secant slope approaching a tangent slope.
 
-**References.**
+**References**
 1. OpenStax, *Calculus Volume 1*, derivatives and differentiation rules: https://openstax.org/details/books/calculus-volume-1 (free-to-read; verify licence)
 2. MIT OpenCourseWare, *Single Variable Calculus*, derivative rules and applications: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/ (free course materials; item-specific reuse terms apply).
 
@@ -218,7 +218,7 @@ This programme develops the quantitative reasoning used across computing, natura
 
 **Mastery evidence.** Submit the rectangle optimisation, a sign chart, the box model and a paragraph connecting the mathematics to the physical constraints.
 
-**References.**
+**References**
 1. OpenStax, *Calculus Volume 1*, applied optimisation problems: https://openstax.org/details/books/calculus-volume-1 (free-to-read; licence terms apply)
 2. MIT OpenCourseWare, *Single Variable Calculus*, extrema and optimisation: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/ (free materials; verify individual reuse terms).
 
@@ -238,7 +238,7 @@ This programme develops the quantitative reasoning used across computing, natura
 
 **Mastery evidence.** Submit five antiderivatives, one initial-value problem and a rate-to-total model with units and a verification derivative.
 
-**References.**
+**References**
 1. OpenStax, *Calculus Volume 1*, antiderivatives: https://openstax.org/details/books/calculus-volume-1 (free-to-read; verify licence)
 2. MIT OpenCourseWare, *Single Variable Calculus*, integration basics: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/ (free course materials; reuse conditions vary).
 
@@ -258,7 +258,7 @@ This programme develops the quantitative reasoning used across computing, natura
 
 **Mastery evidence.** Submit a Riemann-sum table, exact integral evaluation, graph and an accumulated-quantity application with a discussion of measurement limitations.
 
-**References.**
+**References**
 1. OpenStax, *Calculus Volume 1*, definite integrals and the Fundamental Theorem: https://openstax.org/details/books/calculus-volume-1 (free-to-read; verify licence)
 2. MIT OpenCourseWare, *Single Variable Calculus*, definite integrals and accumulation: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/ (free materials; check individual item terms).
 
@@ -278,7 +278,7 @@ This programme develops the quantitative reasoning used across computing, natura
 
 **Mastery evidence.** Submit vector calculations, a matrix-vector multiplication, a coordinate diagram and a short explanation of one transformation's geometric effect.
 
-**References.**
+**References**
 1. OpenStax, *Precalculus 2e*, vectors and matrices: https://openstax.org/details/books/precalculus-2e (free-to-read; check licence)
 2. MIT OpenCourseWare, *Linear Algebra*, vectors and matrices: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/ (free materials; item-level reuse terms apply).
 
@@ -298,7 +298,7 @@ This programme develops the quantitative reasoning used across computing, natura
 
 **Mastery evidence.** Submit an augmented matrix, row-operation sequence, solution classification and a contextual interpretation. Include a verification in the original equations.
 
-**References.**
+**References**
 1. MIT OpenCourseWare, *Linear Algebra*, Gaussian elimination and rank: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/ (free course materials; item-level reuse terms apply)
 2. OpenStax, *College Algebra 2e*, systems of linear equations: https://openstax.org/details/books/college-algebra-2e (free-to-read; check licence).
 
@@ -318,7 +318,7 @@ This programme develops the quantitative reasoning used across computing, natura
 
 **Mastery evidence.** Submit a sample space, event diagram, two conditional-probability calculations and a paragraph about one modelling assumption.
 
-**References.**
+**References**
 1. OpenStax, *Introductory Statistics 2e*, probability topics: https://openstax.org/details/books/introductory-statistics-2e (free-to-read; verify licence)
 2. NIST/SEMATECH, *e-Handbook of Statistical Methods*, probability distributions and concepts: https://www.itl.nist.gov/div898/handbook/ (free online handbook; cite the relevant section and check reuse terms).
 
@@ -338,7 +338,7 @@ This programme develops the quantitative reasoning used across computing, natura
 
 **Mastery evidence.** Submit a probability table, expectation and variance calculations, a binomial model and a limitations note addressing dependence or changing probabilities.
 
-**References.**
+**References**
 1. OpenStax, *Introductory Statistics 2e*, discrete random variables and distributions: https://openstax.org/details/books/introductory-statistics-2e (free-to-read; check licence)
 2. NIST/SEMATECH, *e-Handbook*, probability distributions: https://www.itl.nist.gov/div898/handbook/eda/section3/eda366.htm (free online; verify the section and reuse conditions).
 
@@ -358,7 +358,7 @@ This programme develops the quantitative reasoning used across computing, natura
 
 **Mastery evidence.** Submit a reproducible table, two graphs, summary statistics and a paragraph interpreting uncertainty, outliers and limitations.
 
-**References.**
+**References**
 1. OpenStax, *Introductory Statistics 2e*, descriptive statistics and data displays: https://openstax.org/details/books/introductory-statistics-2e (free-to-read; licence terms apply)
 2. NIST/SEMATECH, *e-Handbook*, exploratory data analysis: https://www.itl.nist.gov/div898/handbook/eda/eda.htm (free online handbook; cite exact sections).
 
@@ -378,7 +378,7 @@ This programme develops the quantitative reasoning used across computing, natura
 
 **Mastery evidence.** Submit a sampling plan, interval calculation, plain-language interpretation and a bias audit identifying at least three threats to validity.
 
-**References.**
+**References**
 1. OpenStax, *Introductory Statistics 2e*, sampling distributions and confidence intervals: https://openstax.org/details/books/introductory-statistics-2e (free-to-read; verify licence)
 2. NIST/SEMATECH, *e-Handbook*, statistical inference: https://www.itl.nist.gov/div898/handbook/ (free online handbook; identify the precise inference section used).
 
@@ -398,6 +398,6 @@ This programme develops the quantitative reasoning used across computing, natura
 
 **Mastery evidence.** The capstone is assessed on mathematical correctness 25%, model choice and assumptions 20%, data handling and reproducibility 20%, validation and uncertainty 20%, and communication 15%. A result without reproducible evidence is incomplete.
 
-**References.**
+**References**
 1. MIT OpenCourseWare, *Mathematics for Computer Science*, proof and modelling foundations: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/ (free materials; item-level reuse terms apply)
 2. OpenStax, *Introductory Statistics 2e*, inference and regression: https://openstax.org/details/books/introductory-statistics-2e (free-to-read; verify licence and edition).
