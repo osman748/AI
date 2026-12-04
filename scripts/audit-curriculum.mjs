@@ -43,7 +43,9 @@ for (const course of curriculum) {
       const body = current.lines.join("\n").trim();
       const checks = criteria.filter(([, pattern]) => pattern.test(body)).map(([name]) => name);
       const templateFlags = templatePatterns.flatMap((pattern, index) => pattern.test(body) ? [index + 1] : []);
-      const resourceUrls = (body.match(/https:\/\/[^\\s)]+/g) || []).length;\n      const referenceEntries = (body.match(/^\\s*[-*]\\s+.+/gm) || []).length;\n      all.push({ year: course.year, file, title: current.title, chars: body.length, checks, templateFlags, resourceUrls, referenceEntries });
+      const resourceUrls = (body.match(/https:\/\/[^\s)]+/g) || []).length;
+      const referenceEntries = (body.match(/^\s*[-*]\s+.+/gm) || []).length;
+      all.push({ year: course.year, file, title: current.title, chars: body.length, checks, templateFlags, resourceUrls, referenceEntries });
     };
     for (const line of lines) {
       if (heading.test(line)) {
@@ -72,9 +74,11 @@ if (duplicateKeys.length) {
   countMismatch = true;
 }
 const incomplete = all.filter(x => x.chars < 1500 || x.checks.length !== criteria.length || x.templateFlags.length > 0 || x.resourceUrls < 2);
-console.log("Total: " + all.length + " sections; " + (all.length - incomplete.length) + " meet the automated screen; " + incomplete.length + " need authoring/review.");\nconsole.log("Resource-link coverage: " + all.filter(x => x.resourceUrls >= 2).length + "/" + all.length + " lessons have at least two HTTPS links. This is not a link or licence verification.");
+console.log("Total: " + all.length + " sections; " + (all.length - incomplete.length) + " meet the automated screen; " + incomplete.length + " need authoring/review.");
+console.log("Resource-link coverage: " + all.filter(x => x.resourceUrls >= 2).length + "/" + all.length + " lessons have at least two HTTPS links. This is not a link or licence verification.");
 for (const item of incomplete.slice(0, 100)) {
-  const missing = criteria.filter(([name]) => !item.checks.includes(name)).map(([name]) => name);\n  if (item.resourceUrls < 2) missing.push("at least two HTTPS resource links");
+  const missing = criteria.filter(([name]) => !item.checks.includes(name)).map(([name]) => name);
+  if (item.resourceUrls < 2) missing.push("at least two HTTPS resource links");
   const flags = item.templateFlags.length ? "generic-template phrases " + item.templateFlags.join(",") : "";
   console.log("NEEDS WORK [Y" + item.year + "] " + item.title + " — " + item.chars + " chars; missing: " + (missing.join(", ") || "none") + (flags ? "; " + flags : ""));
 }
