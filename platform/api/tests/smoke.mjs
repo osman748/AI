@@ -109,8 +109,10 @@ try {
   const duplicateReview = await request("/api/instructor/evidence/" + duplicateEvidence.evidence.id + "/review", { method: "PATCH", token: instructorToken, body: { status: "ACCEPTED", score: 96, feedback: "Second artifact for the same lesson is also valid." } });
   assert(duplicateReview.evidence?.status === "ACCEPTED", "Second evidence review did not persist.");
   const duplicateOnlyCertificate = await fetch(base + `/api/courses/${courseId}/certificate`, { method: "POST", headers: { Authorization: `Bearer ${learnerToken}` } });
-  const duplicateOnlyBody = await duplicateOnlyCertificate.json();
-  assert(duplicateOnlyCertificate.status === 409 && duplicateOnlyBody.acceptedEvidenceLessons === 1 && duplicateOnlyBody.totalLessons === 2, "Multiple accepted artifacts for one lesson must not satisfy evidence requirements for a different lesson.");
+  assert(duplicateOnlyCertificate.status === 409, "A course certificate must remain blocked while the second lesson lacks accepted evidence and mastery.");
+  const duplicateDashboard = await request("/api/me/dashboard", { token: learnerToken });
+  const duplicateCourseProgress = duplicateDashboard.courseProgress?.find(item => item.courseId === courseId);
+  assert(duplicateCourseProgress?.acceptedEvidenceLessons === 1 && duplicateCourseProgress?.totalLessons === 2, "Multiple accepted artifacts for one lesson must count as evidence for only one lesson.");
   const secondLessonEvidence = await request(`/api/lessons/${secondLesson.lesson.id}/evidence`, { method: "POST", token: learnerToken, body: { kind: "PRACTICAL", content: "Implemented the second lesson task, included a reproducible test and explained the result." } });
   const secondLessonBeforeReview = await fetch(base + `/api/courses/${courseId}/lessons/2/complete`, { method: "POST", headers: { authorization: "Bearer " + learnerToken } });
   assert(secondLessonBeforeReview.status === 403, "Pending evidence must not unlock lesson mastery.");
