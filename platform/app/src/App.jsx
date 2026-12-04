@@ -95,7 +95,7 @@ function App(){
  const completedCount=Object.values(done).filter(Boolean).length;
  const totalLessons=courses.reduce((n,c)=>n+c.lessons.length,0);
  const overall=Math.round(completedCount/totalLessons*100);
- const filtered=useMemo(()=>courses.filter(c=>(c.title+' '+c.year+' '+c.desc+' '+c.topics.join(' ')).toLowerCase().includes(query.toLowerCase())),[courses,query]);
+ const filtered=useMemo(()=>courses.filter(c=>(c.title+' '+c.year+' '+(c.discipline||'')+' '+c.desc+' '+c.topics.join(' ')).toLowerCase().includes(query.toLowerCase())),[courses,query]);
  const courseDone=course.lessons.filter((_,i)=>done[course.id+'-'+i]).length;
  const activeLessonId=course.lessons[activeLesson]?.[3];
  const hasAcceptedEvidence=Boolean(account&&activeLessonId&&learnerDashboard.evidence.some(item=>item.lesson?.id===activeLessonId&&item.status==='ACCEPTED'));
