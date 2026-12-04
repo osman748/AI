@@ -347,6 +347,7 @@ app.patch("/api/instructor/evidence/:evidenceId/review", authenticate, allowRole
   if (!parsed.success) return res.status(400).json({ error: "Provide a valid review status, feedback and optional score from 0 to 100." });
   const existing = await prisma.lessonEvidence.findUnique({ where: { id: req.params.evidenceId } });
   if (!existing) return res.status(404).json({ error: "Lesson evidence not found." });
+  if (existing.userId === req.user!.id) return res.status(403).json({ error: "You cannot review your own lesson evidence." });
   const evidence = await prisma.lessonEvidence.update({
     where: { id: existing.id },
     data: { status: parsed.data.status, feedback: parsed.data.feedback, score: parsed.data.score ?? null, reviewedById: req.user!.id, reviewedAt: new Date() }
