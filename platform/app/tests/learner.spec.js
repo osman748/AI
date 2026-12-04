@@ -125,3 +125,21 @@ test("assessment centre clearly requires an account", async ({ page }) => {
   await page.locator(".sidebar nav").getByRole("button", { name: /Assessments/ }).click();
   await expect(page.getByRole("heading", { name: "Sign in required" })).toBeVisible();
 });
+
+
+test("lesson references render as safe external links", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "course-y1",
+    slug: "year-1-programming-foundations",
+    year: 1,
+    title: "Programming Foundations",
+    description: "Python foundations.",
+    lessons: [{ id: "lesson-links", title: "Python names and objects", summary: "Inspect names and objects.", body: "## References\\n\\n[Python execution model](https://docs.python.org/3/reference/executionmodel.html)\\n\\nhttps://docs.python.org/3/library/dis.html" }]
+  }] } }));
+  await page.goto("/");
+  const named = page.getByRole("link", { name: "Python execution model" });
+  await expect(named).toHaveAttribute("href", "https://docs.python.org/3/reference/executionmodel.html");
+  await expect(named).toHaveAttribute("rel", "noopener noreferrer");
+  const raw = page.getByRole("link", { name: "https://docs.python.org/3/library/dis.html" });
+  await expect(raw).toHaveAttribute("href", "https://docs.python.org/3/library/dis.html");
+});
