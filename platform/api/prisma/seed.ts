@@ -81,7 +81,10 @@ async function main() {
       ? await prisma.quiz.update({ where: { id: existingQuiz.id }, data: { description: pack.quiz.description, published: true, maxAttempts: null } })
       : await prisma.quiz.create({ data: { courseId: course.id, title: pack.quiz.title, description: pack.quiz.description, published: true, maxAttempts: null } });
     for (let i = 0; i < pack.quiz.questions.length; i++) {
-      const [prompt, options, correctAnswer, explanation] = pack.quiz.questions[i];
+      const prompt = pack.quiz.questions[i][0] as string;
+      const options = pack.quiz.questions[i][1] as string[];
+      const correctAnswer = pack.quiz.questions[i][2] as string;
+      const explanation = pack.quiz.questions[i][3] as string;
       await prisma.quizQuestion.upsert({
         where: { quizId_position: { quizId: quiz.id, position: i + 1 } },
         update: { prompt, options, correctAnswer, explanation, points: 2 },
