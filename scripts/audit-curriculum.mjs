@@ -47,7 +47,7 @@ for (const course of curriculum) {
       const referenceMatch = referenceHeading.exec(body);
       const referenceBody = referenceMatch ? body.slice(referenceMatch.index) : "";
       const resourceUrls = (referenceBody.match(/https:\/\/[^\s)]+/g) || []).length;
-      const referenceEntries = (referenceBody.match(/^\s*[-*]\s+.+/gm) || []).length;
+      const referenceEntries = (referenceBody.match(/^\s*(?:[-*]|\d+[.)])\s+.+/gm) || []).length;
       const accessNotes = (referenceBody.match(/\b(?:free|paid|audit|registration|library access|access|licen[cs]e|subscription|preview)\b/gi) || []).length;
       all.push({ year: course.year, file, title: current.title, chars: body.length, checks, templateFlags, resourceUrls, referenceEntries, accessNotes });
     };
