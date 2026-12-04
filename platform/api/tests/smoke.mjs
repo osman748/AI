@@ -141,7 +141,7 @@ try {
   const dashboard = await request("/api/me/dashboard", { token: learnerToken });
   assert(dashboard.courseProgress?.some(item => item.courseId === courseId && item.totalLessons === 2 && item.acceptedEvidenceLessons === 2), "Learner dashboard did not include the enrolled programme.");
   assert(dashboard.quizAttempts?.length === 1 && dashboard.submissions?.length === 1, "Learner dashboard did not include assessment history.");
-  assert(dashboard.evidence?.some(item => item.id === evidence.evidence.id && item.status === "ACCEPTED"), "Learner dashboard did not include reviewed lesson evidence.");
+  assert(dashboard.evidence?.some(item => item.id === duplicateEvidence.evidence.id && item.status === "ACCEPTED"), "Learner dashboard did not include the currently accepted lesson evidence.");
   await prisma.user.update({ where: { id: instructorId }, data: { role: "ADMIN" } });
   const adminLogin = await request("/api/auth/login", { method: "POST", body: { email: instructorEmail, password } });
   const fileRecord = await request("/api/files", { method: "POST", token: learnerToken, body: { fileName: "integration-notes.pdf", contentType: "application/pdf", sizeBytes: 1234 } });
