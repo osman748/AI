@@ -113,6 +113,15 @@ try {
   const duplicateDashboard = await request("/api/me/dashboard", { token: learnerToken });
   const duplicateCourseProgress = duplicateDashboard.courseProgress?.find(item => item.courseId === courseId);
   assert(duplicateCourseProgress?.acceptedEvidenceLessons === 1 && duplicateCourseProgress?.totalLessons === 2, "Multiple accepted artifacts for one lesson must count as evidence for only one lesson.");
+  await request("/api/instructor/evidence/" + evidence.evidence.id + "/review", { method: "PATCH", token: instructorToken, body: { status: "REVIEWED", score: 70, feedback: "Review updated." } });
+  const remainingEvidenceProgress = await request("/api/me/progress", { token: learnerToken });
+  assert(remainingEvidenceProgress.progress?.some(item => item.lesson.id === lesson.lesson.id && item.completed), "One remaining accepted artifact must preserve mastery.");
+  await request("/api/instructor/evidence/" + duplicateEvidence.evidence.id + "/review", { method: "PATCH", token: instructorToken, body: { status: "REVIEWED", score: 70, feedback: "Review updated." } });
+  const revokedEvidenceProgress = await request("/api/me/progress", { token: learnerToken });
+  assert(!revokedEvidenceProgress.progress?.some(item => item.lesson.id === lesson.lesson.id && item.completed), "Mastery must be revoked when no accepted artifact remains.");
+  await request("/api/instructor/evidence/" + duplicateEvidence.evidence.id + "/review", { method: "PATCH", token: instructorToken, body: { status: "ACCEPTED", score: 96, feedback: "Evidence accepted again." } });
+  const restoredEvidenceProgress = await request(`/api/courses/${courseId}/lessons/1/complete`, { method: "POST", token: learnerToken });
+  assert(restoredEvidenceProgress.progress?.completed === true, "Accepted evidence must unlock mastery again.");
   const secondLessonEvidence = await request(`/api/lessons/${secondLesson.lesson.id}/evidence`, { method: "POST", token: learnerToken, body: { kind: "PRACTICAL", content: "Implemented the second lesson task, included a reproducible test and explained the result." } });
   const secondLessonBeforeReview = await fetch(base + `/api/courses/${courseId}/lessons/2/complete`, { method: "POST", headers: { authorization: "Bearer " + learnerToken } });
   assert(secondLessonBeforeReview.status === 403, "Pending evidence must not unlock lesson mastery.");
