@@ -351,6 +351,10 @@ app.patch("/api/instructor/evidence/:evidenceId/review", authenticate, allowRole
     where: { id: existing.id },
     data: { status: parsed.data.status, feedback: parsed.data.feedback, score: parsed.data.score ?? null, reviewedById: req.user!.id, reviewedAt: new Date() }
   });
+  if (evidence.status !== "ACCEPTED") {
+    const otherAccepted = await prisma.lessonEvidence.findFirst({ where: { userId: existing.userId, lessonId: existing.lessonId, status: "ACCEPTED" }, select: { id: true } });
+    if (!otherAccepted) await prisma.lessonProgress.deleteMany({ where: { userId: existing.userId, lessonId: existing.lessonId } });
+  }
   await audit(req, "LESSON_EVIDENCE_REVIEWED", "LessonEvidence", evidence.id, { status: evidence.status });
   return res.json({ evidence });
 }));
@@ -400,6 +404,8 @@ app.post("/api/courses/:courseId/lessons/:position/complete", authenticate, asyn
   if (!lesson) return res.status(404).json({ error: "Lesson not found." });
   const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: req.user!.id, courseId: course.id } } });
   if (!enrollment && req.user!.role === "LEARNER") return res.status(403).json({ error: "Course enrolment required." });
+  const acceptedEvidence = await prisma.lessonEvidence.findFirst({ where: { userId: req.user!.id, lessonId: lesson.id, status: "ACCEPTED" }, select: { id: true } });
+  if (!acceptedEvidence) return res.status(403).json({ error: "Mastery cannot be recorded until an instructor accepts evidence for this lesson." });
   const progress = await prisma.lessonProgress.upsert({ where: { userId_lessonId: { userId: req.user!.id, lessonId: lesson.id } }, create: { userId: req.user!.id, lessonId: lesson.id, completed: true, completedAt: new Date() }, update: { completed: true, completedAt: new Date() } });
   await audit(req, "LESSON_COMPLETED", "Lesson", lesson.id);
   return res.json({ progress });
