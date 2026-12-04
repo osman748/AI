@@ -3,10 +3,15 @@ import React from 'react';
 // Small, dependency-free Markdown renderer for instructor-authored lesson bodies.
 // Supports headings, paragraphs, ordered/unordered lists, fenced code and inline code/bold.
 function inline(text) {
-  const parts = String(text).split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
+  const pattern = /(`[^`]+`|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|\*\*[^*]+\*\*|\*[^*]+\*|https?:\/\/[^\s)]+)/g;
+  const parts = String(text).split(pattern);
   return parts.map((part, index) => {
     if (part.startsWith('`') && part.endsWith('`')) return <code key={index}>{part.slice(1, -1)}</code>;
     if (part.startsWith('**') && part.endsWith('**')) return <strong key={index}>{part.slice(2, -2)}</strong>;
+    if (part.startsWith('*') && part.endsWith('*')) return <em key={index}>{part.slice(1, -1)}</em>;
+    const markdownLink = part.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+    if (markdownLink) return <a key={index} href={markdownLink[2]} target="_blank" rel="noopener noreferrer">{markdownLink[1]}</a>;
+    if (/^https?:\/\//.test(part)) return <a key={index} href={part} target="_blank" rel="noopener noreferrer">{part}</a>;
     return part;
   });
 }
