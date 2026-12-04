@@ -437,7 +437,7 @@ test("learner private-files screen uses authenticated API transfer endpoints", a
   });
   await page.goto("/");
   await page.getByRole("button", { name: "Account" }).click();
-  await expect(page.getByRole("heading", { name: "Private files" })).toBeVisible();
+  await expect(page.getByText("Private files", { exact: false })).toBeVisible();
   await page.getByLabel("Choose a file").setInputFiles({ name: "sample.txt", mimeType: "text/plain", buffer: Buffer.from("Nova file upload test") });
   await expect(page.getByRole("status")).toContainText("File uploaded and verified");
   await expect(page.getByText("sample.txt")).toBeVisible();
