@@ -186,3 +186,30 @@ test("learner can trace a TCP handshake and data acknowledgement", async ({ page
   await page.getByRole("button", { name: "Next packet" }).click();
   await expect(page.locator(".saved-note")).toContainText("1121");
 });
+
+
+test("learner can reason about Raft quorum under a network partition", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "course-y3",
+    slug: "year-3-operating-systems-networks",
+    year: 3,
+    title: "Operating Systems, Deep Networks and Distributed Fabrics",
+    description: "Distributed systems.",
+    lessons: [{ id: "lesson-raft", title: "Raft consensus, elections and replicated logs", summary: "Understand majority quorum.", body: "## Raft\\n\\nA majority is required to commit." }]
+  }] } }));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Raft election and log-replication simulator" })).toBeVisible();
+  await page.getByLabel("Unavailable follower(s)").selectOption("A,C");
+  await page.getByRole("button", { name: "Next step" }).click();
+  await page.getByRole("button", { name: "Next step" }).click();
+  await expect(page.locator(".saved-note").last()).toContainText("No leader");
+  await page.getByRole("button", { name: "Next step" }).click();
+  await expect(page.locator(".saved-note").last()).toContainText("No quorum");
+  await page.getByLabel("Unavailable follower(s)").selectOption("C");
+  await page.getByRole("button", { name: "Next step" }).click();
+  await page.getByRole("button", { name: "Next step" }).click();
+  await page.getByRole("button", { name: "Next step" }).click();
+  await page.getByRole("button", { name: "Next step" }).click();
+  await page.getByRole("button", { name: "Next step" }).click();
+  await expect(page.locator(".saved-note").last()).toContainText("committed");
+});
