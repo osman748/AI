@@ -252,3 +252,22 @@ test("learner can inspect TF-IDF statistics and ranked search results", async ({
   await expect(page.locator(".search-ranking li").first()).toContainText("Database systems");
   await expect(page.locator(".lesson-table-wrap").first()).toContainText("database");
 });
+
+
+test("learner can execute a DFA and inspect acceptance", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "course-y4",
+    slug: "year-4-computation-language-engineering",
+    year: 4,
+    title: "Computation and Language Engineering",
+    description: "Formal languages and automata.",
+    lessons: [{ id: "lesson-dfa", title: "Automata and regular languages", summary: "Trace a finite automaton.", body: "## DFA\\n\\nA finite automaton recognizes a regular language." }]
+  }] } }));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Deterministic finite automaton (DFA) simulator" })).toBeVisible();
+  await page.getByRole("button", { name: "Run to end" }).click();
+  await expect(page.getByRole("status")).toContainText("Accepted");
+  await page.getByLabel("Binary input string").fill("1100");
+  await page.getByRole("button", { name: "Run to end" }).click();
+  await expect(page.getByRole("status")).toContainText("Rejected");
+});
