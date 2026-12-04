@@ -485,3 +485,18 @@ test("learner can attempt an enrolled programme quiz and review explanations", a
   await expect(page.getByText("Correct answer: A correct answer")).toBeVisible();
   await expect(page.getByText(/The correct option follows from the definition/)).toBeVisible();
 });
+
+test("Physics pathway provides a working projectile-motion workspace", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "physics-foundations", slug: "physics-foundations", year: 1, discipline: "Physics",
+    title: "Physics Foundations", description: "Mechanics, waves and electromagnetism.",
+    lessons: [{ id: "physics-1", title: "Projectile motion and vectors", summary: "Resolve launch velocity into components.", body: "## Projectile motion\n\nAssume constant gravity and negligible air resistance." }]
+  }] } }));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Projectile motion and vectors" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Model, calculate and check physical predictions" })).toBeVisible();
+  await expect(page.locator(".physics-results")).toContainText("Horizontal range");
+  await expect(page.locator(".physics-results")).toContainText("35.311");
+  await page.getByLabel("Launch speed (m/s)").fill("10");
+  await expect(page.locator(".physics-results")).toContainText("8.828");
+});
