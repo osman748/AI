@@ -312,3 +312,23 @@ test("learner can calculate a global DNA sequence alignment", async ({ page }) =
   await expect(page.locator(".saved-note")).toContainText("5");
   await expect(page.locator(".lesson-table-wrap table tbody tr")).toHaveCount(5);
 });
+
+
+test("learner can manipulate embedded register bits safely in a simulator", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "course-y7",
+    slug: "year-7-specialisation-research",
+    year: 7,
+    title: "Specialisation and Research",
+    description: "Embedded systems.",
+    lessons: [{ id: "lesson-register", title: "TRACK-C2 · Day 2: C and Rust embedded foundations — memory-mapped I/O and safe interfaces", summary: "Explore register bit masks.", body: "## Registers\\n\\nSet and clear register bits using masks." }]
+  }] } }));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "8-bit register and bit-mask simulator" })).toBeVisible();
+  await page.getByLabel("Bit index (0 = least significant bit)").fill("1");
+  await page.getByLabel("Operation").selectOption("set");
+  await expect(page.locator(".saved-note").last()).toContainText("46");
+  await page.getByLabel("Operation").selectOption("test");
+  await page.getByLabel("Bit index (0 = least significant bit)").fill("2");
+  await expect(page.getByRole("status")).toContainText("HIGH");
+});
