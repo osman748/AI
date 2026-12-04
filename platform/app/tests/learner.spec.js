@@ -369,3 +369,44 @@ test("learner can compose 2D graphics transformations", async ({ page }) => {
   await expect(page.locator(".algorithm-metrics")).toContainText("3.0000");
   await expect(page.locator(".algorithm-metrics")).toContainText("6.0000");
 });
+
+
+test("lesson mastery stays locked until instructor accepts submitted evidence", async ({ page }) => {
+  let evidenceStatus = "PENDING";
+  let savedEvidence = null;
+  await page.addInitScript(() => {
+    localStorage.setItem("nova_token", "test-learner-token");
+    localStorage.setItem("nova_user", JSON.stringify({ id: "learner-1", name: "Test Learner", email: "learner@example.test", role: "LEARNER" }));
+  });
+  await page.route("**/api/auth/me", route => route.fulfill({ json: { user: { id: "learner-1", name: "Test Learner", email: "learner@example.test", role: "LEARNER" } } }));
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "course-y1",
+    slug: "year-1-programming-foundations",
+    year: 1,
+    title: "Programming Foundations",
+    description: "Python programming.",
+    lessons: [
+      { id: "lesson-intro", title: "Python environment and first program", summary: "Start Python.", body: "## Python\\n\\nRun a first program." },
+      { id: "lesson-loops", title: "Loops, iteration and loop invariants", summary: "Repeat work safely.", body: "## Loops\\n\\nTrace an iteration." }
+    ]
+  }] } }));
+  await page.route("**/api/me/courses", route => route.fulfill({ json: { enrollments: [{ course: { slug: "year-1-programming-foundations" } }] } }));
+  await page.route("**/api/me/progress", route => route.fulfill({ json: { progress: [] } }));
+  await page.route("**/api/me/dashboard", route => route.fulfill({ json: { courseProgress: [], submissions: [], quizAttempts: [], evidence: savedEvidence ? [{ id: savedEvidence.id, status: evidenceStatus, lesson: { id: "lesson-loops", title: "Loops, iteration and loop invariants", course: { title: "Programming Foundations", year: 1 } }, kind: "PRACTICAL", submittedAt: new Date().toISOString() }] : [] } }));
+  await page.route("**/api/me/evidence", route => route.fulfill({ json: { evidence: savedEvidence ? [{ ...savedEvidence, status: evidenceStatus, lesson: { id: "lesson-loops" } }] : [] } }));
+  await page.route("**/api/lessons/lesson-loops/evidence", route => route.fulfill({ json: { evidence: savedEvidence || (savedEvidence = { id: "evidence-1", lesson: { id: "lesson-loops" }, kind: "PRACTICAL", content: "Implemented an iteration example, explained the invariant and supplied a passing test." , status: "PENDING", submittedAt: new Date().toISOString() }) } }));
+  await page.route("**/api/courses/year-1-programming-foundations/lessons/2/complete", route => route.fulfill({ json: { progress: { completed: true } } }));
+  await page.goto("/");
+  await page.getByRole("button", { name: /Loops, iteration and loop invariants/ }).click();
+  const masteryButton = page.getByRole("button", { name: /Awaiting accepted evidence/ });
+  await expect(masteryButton).toBeDisabled();
+  await page.getByPlaceholder(/Describe what you built or solved/).fill("Implemented an iteration example, explained the invariant and supplied a passing test.");
+  await page.getByRole("button", { name: "Submit for review" }).click();
+  await expect(page.getByText(/submitted for instructor review/i)).toBeVisible();
+  evidenceStatus = "ACCEPTED";
+  await page.getByRole("button", { name: "Refresh review status" }).click();
+  const unlocked = page.getByRole("button", { name: /Record mastery/ });
+  await expect(unlocked).toBeEnabled();
+  await unlocked.click();
+  await expect(page.locator(".lesson-row.selected")).toContainText("Completed");
+});
