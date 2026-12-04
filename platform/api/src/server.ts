@@ -377,7 +377,7 @@ app.get("/api/me/dashboard", authenticate, asyncRoute(async (req, res) => {
     }),
     prisma.lessonProgress.findMany({ where: { userId, completed: true }, include: { lesson: { select: { id: true, title: true, courseId: true, course: { select: { title: true, year: true } } } } }, orderBy: { updatedAt: "desc" } }),
     prisma.submission.findMany({ where: { learnerId: userId }, include: { assignment: { select: { title: true, maxPoints: true, course: { select: { title: true, year: true } } } } }, orderBy: { submittedAt: "desc" }, take: 20 }),
-    prisma.quizAttempt.findMany({ where: { userId }, include: { quiz: { select: { title: true, course: { select: { title: true, year: true } } } } }, orderBy: { submittedAt: "desc" }, take: 20 }),
+    prisma.quizAttempt.findMany({ where: { userId }, include: { quiz: { select: { title: true, course: { select: { title: true, year: true } } } }, answers: { include: { question: { select: { prompt: true, explanation: true, correctAnswer: true, position: true } } } } }, orderBy: { submittedAt: "desc" }, take: 20 }),
     prisma.lessonEvidence.findMany({ where: { userId }, include: { lesson: { select: { id: true, title: true, course: { select: { id: true, title: true, year: true } } } }, reviewer: { select: { name: true } } }, orderBy: { submittedAt: "desc" }, take: 50 }),
     prisma.lessonEvidence.findMany({ where: { userId, status: "ACCEPTED" }, select: { lessonId: true }, distinct: ["lessonId"] })
   ]);
@@ -497,7 +497,7 @@ app.get("/api/me/quiz-attempts", authenticate, asyncRoute(async (req, res) => {
     where: { userId: req.user!.id },
     include: {
       quiz: { select: { title: true, course: { select: { id: true, title: true, slug: true, year: true } } } },
-      answers: { include: { question: { select: { prompt: true, explanation: true, points: true, position: true } } } }
+      answers: { include: { question: { select: { prompt: true, explanation: true, correctAnswer: true, points: true, position: true } } } }
     },
     orderBy: { submittedAt: "desc" }
   });
