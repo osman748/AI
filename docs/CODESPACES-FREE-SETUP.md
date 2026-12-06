@@ -8,25 +8,26 @@ Do not create a Codespace until all of these are true:
 
 1. The GitHub account has no payment method available for Codespaces or other usage-based billing.
 2. GitHub's Billing page confirms the account's included Codespaces allowance and current usage.
-3. You understand that the included allowance is finite; once it is exhausted, stop using Codespaces for the rest of the monthly cycle.
+3. GitHub Free personal accounts currently include 120 compute core-hours and 15 GB-month of Codespaces storage per month. On a 2-core machine, 120 core-hours is approximately 60 active clock-hours. The allowance resets each billing cycle.
 4. You will select the smallest available machine (2 cores), avoid additional storage, and stop the Codespace when finished.
 5. You will not enable a paid plan, paid trial, spending above $0, or billing authorization.
 
-If GitHub requires a payment method or does not clearly show that overage is blocked, do not create a Codespace. Use a local editor or a browser-based terminal with a clearly stated free allowance instead.
+If there is no valid payment method on the account, GitHub documents that Codespaces usage is blocked when the included quota is exhausted. If any valid payment method is listed, do not create a Codespace until a Codespaces product-level budget of $0 with “Stop usage when budget limit is reached” is confirmed. If the budget controls are unavailable or unclear, do not create a Codespace. Use a local editor or another browser-based environment with a clearly stated free allowance instead.
 
 ## Create a Codespace only after the checklist passes
 
-1. Open the repository and select Code → Codespaces → Create codespace on `setup/codespaces-free-devcontainer`.
-2. Select the smallest machine type offered.
-3. Wait for the container setup to install dependencies.
-4. Start the frontend from the terminal:
+1. Open GitHub Billing at https://github.com/settings/billing and select **Budgets and alerts**. If available, choose **New budget → Product-level budget → Codespaces**, set the amount to **$0**, and enable **Stop usage when budget limit is reached**. This is the hard-stop setting; email alerts alone do not stop usage.
+2. Only after the hard stop is confirmed (or you have verified that no valid payment method is on file), open the repository and select Code → Codespaces → Create codespace on `setup/codespaces-free-devcontainer`.
+3. Select the smallest machine type offered (2 cores).
+4. Wait for the container setup to install dependencies.
+5. Start the frontend from the terminal:
 
    ```bash
    cd platform/app
    npm run dev
    ```
 
-5. The forwarded port 5173 opens the Nova learner app preview.
+6. The forwarded port 5173 opens the Nova learner app preview.
 
 The API requires local environment configuration and a database connection. Do not paste production database credentials into chat, commit them, or use the production database for development. Use a separate development database/branch and local-only environment variables.
 
