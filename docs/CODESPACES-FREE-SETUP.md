@@ -6,7 +6,7 @@ This repository includes a development-container definition at `.devcontainer/de
 
 Do not create a Codespace until all of these are true:
 
-1. The GitHub account has no payment method available for Codespaces or other usage-based billing.
+1. Either no valid payment method is on the GitHub account, or a Codespaces product-level budget of $0 is configured with “Stop usage when budget limit is reached” enabled.
 2. GitHub's Billing page confirms the account's included Codespaces allowance and current usage.
 3. GitHub Free personal accounts currently include 120 compute core-hours and 15 GB-month of Codespaces storage per month. On a 2-core machine, 120 core-hours is approximately 60 active clock-hours. The allowance resets each billing cycle.
 4. You will select the smallest available machine (2 cores), avoid additional storage, and stop the Codespace when finished.
