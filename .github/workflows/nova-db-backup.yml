@@ -24,6 +24,8 @@ jobs:
           BACKUP_PASSPHRASE: ${{ secrets.NOVA_BACKUP_PASSPHRASE }}
         run: |
           set -euo pipefail
+          # Keep plaintext dumps, decrypted verification copies and passphrase files private.
+          umask 077
           if [ -z "${DATABASE_URL}" ] || [ -z "${BACKUP_PASSPHRASE}" ]; then
             echo "::error::Set NOVA_BACKUP_DATABASE_URL and NOVA_BACKUP_PASSPHRASE in repository secrets."
             exit 1
