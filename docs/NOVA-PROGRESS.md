@@ -1,6 +1,6 @@
 # Nova engineering progress
 
-Last reviewed: 2026-12-07
+Last reviewed: 2026-12-09
 
 ## Repository and deployment baseline
 
@@ -8,8 +8,9 @@ Last reviewed: 2026-12-07
 - Learner web app: https://nova-web-qqwc.onrender.com
 - API readiness endpoint: https://nova-api-nnq6.onrender.com/api/health/ready
 - Public information/resource site: https://novase1.wordpress.com/
-- Render services observed: `nova-api` (web service), `nova-web` (static site), and `Tiltalk` (web service). The free Render service may sleep; do not rely on it for guaranteed always-on execution.
-- Neon has two projects named `Nova`. One has an active `production` branch with recent usage; the other has a separate idle `production` branch. Do not assume they are interchangeable. Confirm which project is referenced by the deployed API without printing or copying connection strings. No Neon branches, compute, data or secrets were changed during this review.
+- Render services observed: `nova-api` (web service), `nova-web` (static site), and `Tiltalk` (web service). No Nova Render background worker or cron job is present. The free Render API may sleep; do not rely on it for guaranteed always-on execution.
+- `nova-api` deploys from `main` with root `platform/api`; its configured startup command runs Prisma migrations, seed, curriculum import and then starts the API. Treat restarts as potentially running those steps again.
+- Neon has two projects named `Nova`, each with a `production` branch. `wandering-rice-17424128` has recent compute activity and a 36.2 MB logical branch size; `green-poetry-03567433` has no recent compute activity and a 32.5 MB logical branch size. This does not prove which project the deployed API uses. Do not guess, query application data, or change either project. Resolve the association using non-secret deployment metadata only.
 
 ## Current code and quality baseline
 
@@ -20,29 +21,33 @@ Last reviewed: 2026-12-07
 
 ## CI and pull requests reviewed
 
-- Latest main platform CI run reviewed: 2026-12-04, run 570, failed. The next focused PR #14 corrects the Physics projectile-motion test expectation from 35.311 to the UI's displayed 35.312.
-- PR #14 is open as a draft; its branch CI runs 571 and 572 completed successfully on 2026-12-06. Do not merge autonomously.
+- Latest reported main platform CI run remains run 570, failed on 2026-12-04.
+- PR #14's branch CI runs 571 and 572 succeeded on 2026-12-06. PR #14 remains an open draft; do not merge autonomously.
 - PR #10 remains open as a draft and is not mergeable according to the latest repository listing. Do not merge autonomously.
-- Scheduled encrypted database backup run #2 failed on 2026-12-06 during encrypted archive verification; see `docs/BACKUP-OPERATIONS.md`. No encrypted artifact was uploaded by that run. A code correction is proposed on branch `ops/backup-restore-validation-fix`; it is not yet verified by a fresh run.
+- PR #15 remains an open draft. Its scheduled backup run #2 failed on 2026-12-06 during encrypted archive verification; no artifact was uploaded. The corrected workflow is on `ops/backup-restore-validation-fix`. No workflow run for the latest PR #15 head commit was returned at the time of this review.
+- PR #16 remains an open draft for Render free-tier operations documentation. No standalone open issues were returned.
 
-## Zero-cost operating constraints
+## Scheduler and zero-cost operating constraints
 
+- GitHub Actions owns the periodic encrypted database backup workflow. It is scheduled weekly, Sunday at 02:17 UTC (`17 2 * * 0`), and only runs when repository variable `NOVA_BACKUP_ENABLED == 'true'`. The required backup URL and passphrase are repository secrets. The schedule does not prove the gate is enabled or that a recoverable artifact exists.
+- The existing daily coordinator is periodic only. It is not a persistent worker, 24/7 monitor or Render service.
 - Hard budget: $0 additional monthly cost. Do not enable billing, add payment methods, start trials, upgrade plans, provision paid compute or invoke metered APIs.
-- Prefer free GitHub-native checks available to this public repository, but monitor included quotas and artifact storage. Do not manually dispatch long-running or storage-producing workflows without confirming the free allowance.
-- Codespaces must not be created until the account's no-payment-method block or an enforceable $0 hard-stop budget is verified. A prior account billing check could not locate the budget controls; the user has not confirmed the payment-information state.
-- The daily coordinator is periodic, not continuous. No 24/7 virtual machine or always-on background process is provided by this automation.
+- GitHub Actions included quotas and artifact storage are finite. Although public repositories may qualify for free standard runners, current remaining account quota and Neon compute allowance have not been established. Do not run a database-connected backup until a dedicated safe non-production target and free allowance are confirmed.
+- Codespaces must not be created until the account's no-payment-method block or an enforceable $0 hard-stop budget is verified. Payment-method state remains unconfirmed.
 
 ## Changes in this review
 
-- Added a seekable-file verification path to the encrypted database backup workflow on `ops/backup-restore-validation-fix`; the previous direct GPG-to-`pg_restore` pipe failed with a broken-pipe error.
-- Added `docs/BACKUP-OPERATIONS.md` with secret handling, backup checks, isolated restore acceptance and the current failure status.
+- Added `umask 077` at the start of the backup shell step on `ops/backup-restore-validation-fix`. This makes newly created plaintext dumps, decrypted verification archives, passphrase files and temporary listing files owner-only by default on the runner, in addition to the explicit passphrase-file mode.
+- This is a defense-in-depth permissions improvement; it does not establish backup success, encryption correctness, artifact retention or restore capability.
 - No production database, Render service, Neon configuration, deployment secret or learner data was modified.
-- Validation still required: fresh workflow run and isolated disposable-database restore. Do not describe backups as operational until both have passed.
+- No application test or database workflow was run. GitHub Actions had not reported a new PR #15 workflow run for the updated commit at review time.
 
 ## Next priorities
 
-1. Review and validate the backup workflow change with a safe free CI run; then perform a disposable restore test.
-2. Complete the real authenticated learner upload/download acceptance test using disposable accounts and a small harmless file.
-3. Confirm the deployed API's Neon project identity without exposing credentials; resolve the duplicate project ambiguity before any operational changes.
-4. Review and remediate dependency vulnerabilities without upgrading to paid plans or introducing unreviewed breaking changes.
+1. Review PR #15; confirm the deployed Neon project and dedicated least-privilege backup target without exposing credentials. Only then run the corrected workflow if the database and Actions allowances are verified to remain within $0.
+2. Perform a full restore into an isolated disposable database and record the result. Do not restore over production.
+3. Complete the real authenticated learner upload/download acceptance test using disposable accounts and a small harmless file; no live learner account or data.
+4. Review and remediate dependency vulnerabilities without paid plans or unreviewed breaking changes.
 5. Complete independent CS academic review, references/licensing checks and mobile accessibility testing.
+
+The weekly backup schedule is periodic, not continuous. No 24/7 worker or always-on process is provided by this automation.
