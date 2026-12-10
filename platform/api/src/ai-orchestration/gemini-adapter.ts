@@ -104,3 +104,17 @@ export function createGeminiSpecialist(config: GeminiAdapterConfig, fetchImpl: t
 
   return { provider, adapter };
 }
+
+/** Read the provider credential and verification attestations from server environment only. */
+export function createGeminiSpecialistFromEnv(fetchImpl: typeof fetch = fetch) {
+  return createGeminiSpecialist({
+    apiKey: process.env.GEMINI_API_KEY,
+    model: process.env.GEMINI_MODEL,
+    enabled: process.env.GEMINI_ENABLED === "true",
+    accessVerified: process.env.GEMINI_ACCESS_VERIFIED === "true",
+    zeroCostVerified: process.env.GEMINI_ZERO_COST_VERIFIED === "true",
+    noOverageVerified: process.env.GEMINI_NO_OVERAGE_VERIFIED === "true",
+    privacyReviewed: process.env.GEMINI_PRIVACY_REVIEWED === "true",
+    verifiedAt: process.env.GEMINI_VERIFIED_AT
+  }, fetchImpl);
+}
