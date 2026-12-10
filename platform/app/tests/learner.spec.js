@@ -1,7 +1,5 @@
 import { test, expect } from "@playwright/test";
 
-import { test, expect } from "@playwright/test";
-
 test("learner can browse, enrol and find a programme", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Python environment and first program" })).toBeVisible();
