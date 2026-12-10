@@ -60,6 +60,38 @@ test("Gemini specialist calls only the pinned Google API host and passes abort s
   assert.equal(result.text, "Synthetic engineering finding.");
 });
 
+test("Gemini adapter redacts API keys from provider error messages", async () => {
+  const fakeFetch: typeof fetch = async () => new Response(JSON.stringify({
+    error: { message: "Rejected credential synthetic-test-key; check request." }
+  }), { status: 401, headers: { "content-type": "application/json" } });
+  const { adapter } = createGeminiSpecialist(verified, fakeFetch);
+  await assert.rejects(
+    () => adapter.analyse({
+      task: {
+        taskId: "a7a5b2f1-4b24-4f67-8b1d-7e1a6d1f2001",
+        objective: "Review a harmless synthetic example.",
+        baseCommit: "a".repeat(40),
+        scope: ["synthetic/example.ts"],
+        acceptanceCriteria: ["Return evidence-backed findings."],
+        dataClass: "public",
+        maxAgents: 1,
+        maxOutputCharacters: 1000,
+        requestedRoles: ["security-reviewer"]
+      },
+      role: "security-reviewer",
+      context: "Synthetic only",
+      maxOutputCharacters: 1000,
+      timeoutMs: 5000,
+      signal: new AbortController().signal
+    }),
+    (error: Error) => {
+      assert.match(error.message, /\[redacted\]/);
+      assert.doesNotMatch(error.message, /synthetic-test-key/);
+      return true;
+    }
+  );
+});
+
 test("Gemini adapter refuses a live request when configuration is not fully verified", async () => {
   const { adapter } = createGeminiSpecialist({ ...verified, noOverageVerified: false });
   await assert.rejects(() => adapter.analyse({
