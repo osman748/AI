@@ -1,6 +1,6 @@
 # Nova Autonomous Intelligence Network (NAIN)
 
-Status: implementation specification; no external NLP/LLM is currently connected to Nova's runtime.
+Status: initial fail-closed policy module and focused tests committed on the architecture branch; no external NLP/LLM is currently connected to Nova's runtime.
 Budget invariant: $0 additional spend. All provider calls remain disabled until cost, access, permissions and data handling are verified.
 
 ## 1. Purpose
@@ -131,7 +131,7 @@ P2: add a second independent model family and disagreement/critic workflow.
 P3: add specialist role templates and evidence dashboards.
 P4: consider background scheduling only after free quota, uptime and user expectations are verified.
 
-## 11. Current status and limitations
+## 11. Initial code delivered\n\nThe API now contains `src/ai-orchestration/policy.ts`, a provider-neutral, fail-closed control module. It validates bounded task envelopes, requires explicit owner approval and verified access/zero-cost/no-overage/privacy metadata, blocks confidential and restricted data, caps agent count/output/time, and runs only injected read-only analysis adapters. It does not expose tools, write to GitHub, call providers, or touch production.\n\nFocused tests were added at `platform/api/tests/ai-orchestration-policy.test.ts` with the `test:policy` script. The tests cover default-deny, owner approval, restricted-data denial and an approved synthetic adapter. These tests are committed but have not yet been executed in CI or a local checkout; do not treat them as passing until a workflow reports success.\n\n## 12. Current status and limitations
 
 - Existing Nova API is a Node.js 22 TypeScript/Express application. Its existing dependencies include Zod, suitable for validating task and provider contracts.
 - No provider inference credentials or confirmed no-overage model quota have been verified for Nova.
