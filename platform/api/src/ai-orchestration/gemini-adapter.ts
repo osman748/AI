@@ -21,6 +21,10 @@ type GeminiResponse = {
   error?: { message?: string };
 };
 
+function safeProviderDetail(value: string | undefined, apiKey: string): string {
+  return (value ?? "").replaceAll(apiKey, "[redacted]").slice(0, 300);
+}
+
 export function createGeminiSpecialist(config: GeminiAdapterConfig, fetchImpl: typeof fetch = fetch): {
   provider: ProviderRecord;
   adapter: ProviderAdapter;
@@ -85,14 +89,21 @@ export function createGeminiSpecialist(config: GeminiAdapterConfig, fetchImpl: t
         signal: input.signal
       });
 
-      const payload = await response.json() as GeminiResponse;
+      let payload: GeminiResponse;
+      try {
+        payload = await response.json() as GeminiResponse;
+      } catch {
+        throw new Error("Gemini returned an unreadable response (HTTP " + response.status + ").");
+      }
       if (!response.ok) {
-        throw new Error("Gemini request failed with HTTP " + response.status + (payload.error?.message ? ": " + payload.error.message.slice(0, 300) : "."));
+        const detail = safeProviderDetail(payload.error?.message, config.apiKey);
+        throw new Error("Gemini request failed with HTTP " + response.status + (detail ? ": " + detail : "."));
       }
       const text = payload.candidates?.[0]?.content?.parts?.map((part) => part.text ?? "").join("").trim();
       if (!text) {
-        throw new Error(payload.promptFeedback?.blockReason
-          ? "Gemini blocked the request: " + payload.promptFeedback.blockReason
+        const blockReason = safeProviderDetail(payload.promptFeedback?.blockReason, config.apiKey);
+        throw new Error(blockReason
+          ? "Gemini blocked the request: " + blockReason
           : "Gemini returned no text candidate.");
       }
       return {
