@@ -99,6 +99,7 @@ test("approved zero-cost provider can return a bounded read-only finding", async
     providerId: provider.id,
     async analyse(input) {
       assert.equal(input.role, "engineering-reviewer");
+      assert.ok(input.signal instanceof AbortSignal);
       return { text: "Verified synthetic finding.", model: "example-model", evidence: ["test-fixture"] };
     }
   };
@@ -112,4 +113,40 @@ test("approved zero-cost provider can return a bounded read-only finding", async
   assert.equal(result.status, "completed");
   assert.equal(result.findings[0]?.text, "Verified synthetic finding.");
   assert.equal(result.findings[0]?.role, "engineering-reviewer");
+});
+
+test("provider timeout aborts the adapter signal and records a denial", async () => {
+  const provider: ProviderRecord = {
+    ...disabledProvider,
+    status: "enabled_read_only",
+    zeroCostVerified: true,
+    noOverageVerified: true,
+    accessVerified: true,
+    privacyReviewed: true,
+    allowedDataClasses: ["public"],
+    endpointHost: "api.example.test"
+  };
+  let observedAbort = false;
+  const adapter: ProviderAdapter = {
+    providerId: provider.id,
+    analyse({ signal }) {
+      return new Promise((_, reject) => {
+        signal.addEventListener("abort", () => {
+          observedAbort = true;
+          reject(new Error("aborted by timeout"));
+        }, { once: true });
+      });
+    }
+  };
+  const result = await runReadOnlyReviewRound({
+    taskInput: task,
+    context: "Synthetic timeout test",
+    providers: [provider],
+    adapters: [adapter],
+    ownerApprovedProviderIds: [provider.id],
+    timeoutMs: 1000
+  });
+  assert.equal(observedAbort, true);
+  assert.equal(result.status, "blocked");
+  assert.match(result.denials[0]?.reason ?? "", /timeout/i);
 });
