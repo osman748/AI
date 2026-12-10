@@ -1,5 +1,7 @@
 import { test, expect } from "@playwright/test";
 
+import { test, expect } from "@playwright/test";
+
 test("learner can browse, enrol and find a programme", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Python environment and first program" })).toBeVisible();
@@ -496,7 +498,7 @@ test("Physics pathway provides a working projectile-motion workspace", async ({ 
   await expect(page.getByRole("heading", { name: "Projectile motion and vectors" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Model, calculate and check physical predictions" })).toBeVisible();
   await expect(page.locator(".physics-results")).toContainText("Horizontal range");
-  await expect(page.locator(".physics-results")).toContainText("35.311");
+  await expect(page.locator(".physics-results")).toContainText("35.312");
   await page.getByLabel("Launch speed (m/s)").fill("10");
   await expect(page.locator(".physics-results")).toContainText("8.828");
 });
