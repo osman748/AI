@@ -58,6 +58,8 @@ export type ProviderAdapter = {
     context: string;
     maxOutputCharacters: number;
     timeoutMs: number;
+    /** Adapters MUST pass this signal to their HTTP client/fetch call. */
+    signal: AbortSignal;
   }): Promise<{
     text: string;
     model: string;
@@ -183,7 +185,8 @@ export async function runReadOnlyReviewRound(input: {
           role,
           context: safeContext,
           maxOutputCharacters: task.maxOutputCharacters,
-          timeoutMs
+          timeoutMs,
+          signal: abort.signal
         }),
         new Promise<never>((_, reject) => {
           abort.signal.addEventListener("abort", () => reject(new Error("Provider request timed out.")), { once: true });
