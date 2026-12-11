@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 export default function LessonAssessment({ lessonId, apiBase, onUpdate = () => {} }) {
   const [assessment, setAssessment] = useState(null);
   const [mastery, setMastery] = useState(null);
+  const [attempt, setAttempt] = useState(null);
   const [answers, setAnswers] = useState({});
   const [loading, setLoading] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -15,6 +16,7 @@ export default function LessonAssessment({ lessonId, apiBase, onUpdate = () => {
       setLoading(true);
       setAssessment(null);
       setMastery(null);
+      setAttempt(null);
       setNotice('');
       try {
         const token = localStorage.getItem('nova_token');
@@ -55,6 +57,7 @@ export default function LessonAssessment({ lessonId, apiBase, onUpdate = () => {
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Could not submit the assessment.');
+      setAttempt(result.attempt);
       setMastery(result.mastery || null);
       const percentage = result.attempt.totalPoints > 0 ? Math.floor(result.attempt.score / result.attempt.totalPoints * 100) : 0;
       setNotice(result.mastery
@@ -85,6 +88,15 @@ export default function LessonAssessment({ lessonId, apiBase, onUpdate = () => {
         </label>)}
       </fieldset>)}
       <button className="primary" onClick={submit} disabled={busy || loading}>{busy ? 'Submitting…' : 'Submit lesson assessment'}</button>
+      {attempt && <div className="assessment-feedback" role="status">
+        <b>Attempt result: {attempt.score}/{attempt.totalPoints}</b>
+        {attempt.answers.slice().sort((a, b) => a.question.position - b.question.position).map((answer, index) => <p key={answer.id}>
+          <strong>{answer.isCorrect ? 'Correct' : 'Review'} · {index + 1}. {answer.question.prompt}</strong><br/>
+          Your answer: {answer.answer}<br/>
+          Correct answer: {answer.question.correctAnswer}<br/>
+          {answer.question.explanation}
+        </p>)}
+      </div>}
       {mastery && <p className="feedback" role="status">Mastery recorded · {mastery.assessmentScore}%</p>}
     </>}
     {notice && <p className="feedback" role="status">{notice}</p>}
