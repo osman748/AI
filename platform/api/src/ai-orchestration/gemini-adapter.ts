@@ -12,6 +12,7 @@ export type GeminiAdapterConfig = {
   zeroCostVerified: boolean;
   noOverageVerified: boolean;
   privacyReviewed: boolean;
+  dataUseOptOutVerified: boolean;
   verifiedAt?: string;
 };
 
@@ -33,7 +34,7 @@ export function createGeminiSpecialist(config: GeminiAdapterConfig, fetchImpl: t
   const modelIsValid = /^[a-zA-Z0-9._-]{1,100}$/.test(model);
   const credentialsPresent = Boolean(config.apiKey && config.apiKey.trim());
   const fullyVerified = config.enabled && credentialsPresent && modelIsValid &&
-    config.accessVerified && config.zeroCostVerified && config.noOverageVerified && config.privacyReviewed;
+    config.accessVerified && config.zeroCostVerified && config.noOverageVerified && config.privacyReviewed && config.dataUseOptOutVerified;
 
   const provider: ProviderRecord = {
     id: "google-gemini",
@@ -44,7 +45,7 @@ export function createGeminiSpecialist(config: GeminiAdapterConfig, fetchImpl: t
     zeroCostVerified: config.zeroCostVerified,
     noOverageVerified: config.noOverageVerified,
     accessVerified: config.accessVerified && credentialsPresent && modelIsValid,
-    privacyReviewed: config.privacyReviewed,
+    privacyReviewed: config.privacyReviewed && config.dataUseOptOutVerified,
     allowedDataClasses: fullyVerified ? ["public"] : [],
     verifiedAt: config.verifiedAt
   };
@@ -60,7 +61,7 @@ export function createGeminiSpecialist(config: GeminiAdapterConfig, fetchImpl: t
       signal: AbortSignal;
     }) {
       if (!fullyVerified || !config.apiKey || !modelIsValid) {
-        throw new Error("Gemini adapter is disabled until credentials, model identity, access, $0 quota, no-overage and privacy checks are verified.");
+        throw new Error("Gemini adapter is disabled until credentials, model identity, access, $0 quota, no-overage and privacy checks and provider data-use opt-out are verified.");
       }
 
       const url = GEMINI_API_BASE + encodeURIComponent(model) + ":generateContent";
@@ -126,6 +127,7 @@ export function createGeminiSpecialistFromEnv(fetchImpl: typeof fetch = fetch) {
     zeroCostVerified: process.env.GEMINI_ZERO_COST_VERIFIED === "true",
     noOverageVerified: process.env.GEMINI_NO_OVERAGE_VERIFIED === "true",
     privacyReviewed: process.env.GEMINI_PRIVACY_REVIEWED === "true",
+    dataUseOptOutVerified: process.env.GEMINI_DATA_USE_OPTOUT_VERIFIED === "true",
     verifiedAt: process.env.GEMINI_VERIFIED_AT
   }, fetchImpl);
 }
