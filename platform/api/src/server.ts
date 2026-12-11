@@ -481,7 +481,7 @@ app.get("/api/lessons/:lessonId", authenticate, asyncRoute(async (req, res) => {
 }));
 
 app.get("/api/lessons/:lessonId/assessment", authenticate, asyncRoute(async (req, res) => {
-  const lesson = await prisma.lesson.findFirst({ where: { id: req.params.lessonId, published: true, course: { published: true } }, select: { id: true, courseId: true, masteryThreshold: true, requiresPracticalEvidence: true, quiz: { where: { published: true }, select: { id: true, title: true, description: true, passingScore: true, questions: { orderBy: { position: "asc" }, select: { id: true, prompt: true, options: true, points: true, position: true } } } } } });
+  const lesson = await prisma.lesson.findFirst({ where: { id: req.params.lessonId, published: true, course: { published: true } }, select: { id: true, courseId: true, masteryThreshold: true, requiresPracticalEvidence: true, quiz: { select: { id: true, title: true, description: true, published: true, passingScore: true, questions: { orderBy: { position: "asc" }, select: { id: true, prompt: true, options: true, points: true, position: true } } } } } });
   if (!lesson) return res.status(404).json({ error: "Lesson not found." });
   const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: req.user!.id, courseId: lesson.courseId } } });
   if (!enrollment && req.user!.role === "LEARNER") return res.status(403).json({ error: "Course enrolment required." });
@@ -489,7 +489,7 @@ app.get("/api/lessons/:lessonId/assessment", authenticate, asyncRoute(async (req
     prisma.lessonMastery.findUnique({ where: { userId_lessonId: { userId: req.user!.id, lessonId: lesson.id } } }),
     prisma.lessonEvidence.findMany({ where: { userId: req.user!.id, lessonId: lesson.id }, orderBy: { submittedAt: "desc" }, select: { id: true, kind: true, status: true, feedback: true, score: true, submittedAt: true } })
   ]);
-  return res.json({ assessment: lesson.quiz, mastery, evidenceRequired: lesson.requiresPracticalEvidence, masteryThreshold: lesson.masteryThreshold, evidence });
+  return res.json({ assessment: lesson.quiz?.published ? lesson.quiz : null, mastery, evidenceRequired: lesson.requiresPracticalEvidence, masteryThreshold: lesson.masteryThreshold, evidence });
 }));
 
 app.post("/api/lessons/:lessonId/complete", authenticate, asyncRoute(async (req, res) => {
