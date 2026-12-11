@@ -1,58 +1,48 @@
 # Nova engineering progress
 
-Last reviewed: 2026-12-10
+Last reviewed: 2026-12-11
 
-## Repository and CI baseline
+## Repository and merged work
 
-- Repository: `osman748/AI`, public, default branch `main`; preserve its name and production architecture.
-- README describes Nova as a teacher-led learning platform, with a seven-year CS pathway containing 250 instructional sections. It explicitly distinguishes automated curriculum screening from independent academic review and does not claim accreditation.
-- Open draft PRs reviewed: #17 (Codespaces devcontainer), #16 (Render free-tier operations documentation), #15 (encrypted PostgreSQL backup verification), #14 (Physics rounding assertion), and #10 (classroom-first curriculum/platform expansion). No PR was merged.
-- PR #15 is currently reported by GitHub as mergeable (this supersedes the earlier not-mergeable observation). Its latest head is `90cb3da99ddb3a7345ba41b7fcd6f838e850157a`; no CI run for that head was found in the latest 30 Actions runs.
-- PR #16 head is `1b1b12e41bb760992c043f35316f6bb25755e183`; no CI run was found for that head.
-- PR #17 head is `e46cbd847078946dcd9eea822f1c3741f856eede`; no CI run was found for that head. Its devcontainer config installs frontend and API dependencies on Codespace creation. The configuration does not itself create a Codespace, but Codespaces must remain unused until the account's $0 hard-stop/payment-method conditions are verified.
-- PR #14 CI runs 571 and 572 succeeded on 2026-12-06. Main CI run 570 failed on 2026-12-04. Backup workflow run #2 failed on 2026-12-06. No new Actions run appeared in the latest repository run listing.
-- No open standalone issues were returned; open pull requests are tracked separately.
+- Repository: `osman748/AI`; preserve its name and existing production architecture.
+- Main now includes PR #14 (Physics rounding assertion; merge commit `7aa22dcd24b289634045dc79537283227223c282`), PR #22 (weekly Dependabot configuration; merge commit `305d35c7f02269e96e78a62d386dbab824a5a6d7`), and PR #24 (ECC-inspired specialist prompt pack; merge commit `1846c041c0d803f1f4428a97ee962dd8ca0112a0`).
+- Earlier merged work includes NAIN policy/orchestration, guarded Gemini adapter scaffolding, and curriculum-only CI triggering. Gemini remains disabled; no external model calls are authorized.
+- PR #10 remains open and not mergeable. Its branch is 67 commits ahead and 181 commits behind current main, with overlapping changes to curriculum, API schema/server, learner UI and tests. Its head `ed6fc3e13a0ceff570ca446784a9377a3ee1d009` passed CI run #630 (curriculum-quality, backend, frontend and deployed-smoke jobs), but that does not resolve branch divergence or prove production migration/deployment.
+- PR #15 (encrypted backup verification) remains unvalidated by fresh CI and a disposable restore. Mergeability is not evidence of a working backup.
+- PR #16 contains this status note and the Render free-tier guide. PR #17 proposes a Codespaces devcontainer; no Codespace was created.
+- GitHub Actions CI and scheduled jobs are finite, quota-bound automation; neither provides a persistent 24/7 engineering agent.
 
-## Hosting, scheduler and database observations
+## Hosting and database observations
 
-- Render lists `nova-api` (web service), `nova-web` (static site), and `Tiltalk` (web service). No separate Nova background worker or Render cron job is present.
-- Previously inspected Render configuration showed `nova-api` on the Free plan, deploying from `main` with root `platform/api`; `nova-web` is a static site from `platform/app`. Treat the API as sleep-capable and not guaranteed always-on.
-- GitHub Actions owns the periodic encrypted database backup workflow. Its schedule is weekly, Sunday at 02:17 UTC (`17 2 * * 0`), not daily or continuous. The job is gated by repository variable `NOVA_BACKUP_ENABLED == 'true'` and requires the backup URL and passphrase secrets. A configured schedule does not prove the job is enabled or that a recoverable backup exists.
-- The latest scheduled backup run (#2, 2026-12-06) failed on the main-branch workflow while verifying the encrypted archive. PR #15 changes verification to decrypt into a seekable temporary file, uses an exit cleanup trap, and sets `umask 077` so newly created temporary plaintext and passphrase files are owner-only by default. No successful fresh artifact or full disposable restore has been demonstrated.
-- Do not manually trigger a backup against production until the deployed Neon project, dedicated least-privilege backup credential, and genuinely free compute/storage allowance are confirmed. Do not expose secrets or print connection strings.
-- Neon has two projects named `Nova`, each with one ready `production` branch. `wandering-rice-17424128` reports approximately 36.2 MB logical size and recent activity; `green-poetry-03567433` reports approximately 32.5 MB and no recent compute activity. Both are under a 1 GiB branch logical-size limit shown by the project metadata. This does not establish remaining compute/transfer quota or identify which project the deployed API uses. Do not guess or change either project.
+- Previously observed Render topology: `nova-api` web service on Free plan from `platform/api`, and `nova-web` static site from `platform/app`; API URL https://nova-api-nnq6.onrender.com and web URL https://nova-web-qqwc.onrender.com.
+- Render Free services may sleep and are not guaranteed always-on. No dedicated Nova background worker or cron service was observed.
+- API readiness previously returned ready with database connected and private storage verified. This does not prove learner upload/download, email, or every authenticated workflow.
+- API startup currently runs Prisma migrations, seed and curriculum import before starting the server. Do not trigger production deploys or migrations as diagnostics; review idempotency before changing startup behavior.
+- Two Neon projects named Nova were observed, but available non-secret metadata did not establish which project the deployed API uses. Do not guess, inspect secret values, or modify either project.
+- The encrypted backup workflow is gated by `NOVA_BACKUP_ENABLED == 'true'` and requires dedicated database URL and passphrase secrets. A scheduled workflow does not prove it is enabled or that a recoverable backup exists. Do not enable or run it against production without an isolated target, verified free quota and explicit approval.
 
-## Learner acceptance and quality baseline
+## Learner acceptance and quality
 
-- The README reports that private files are proxied through authenticated API routes and that the storage startup self-test passed. The manual learner-facing acceptance test remains unexecuted.
-- `platform/api/tests/manual-smoke.md` already contains a detailed disposable-account test: register/sign in, enroll, verify role isolation, create file metadata, upload/download/byte-compare, check another learner receives 403, verify over-limit/wrong-size rejection, and delete the test object. The document clearly states it is a manual plan, not completed evidence. Do not repeat it against production without a disposable account and a safe test object.
-- API documentation states production email verification/password reset require a verified sender. MFA and refresh-token rotation remain outstanding.
-- The README reports automated curriculum depth checks for all 250 sections, but independent academic peer review and exact resource/licensing verification remain outstanding.
+- Private file storage startup verification passed previously; authenticated learner upload/download and cross-user denial acceptance remains outstanding.
+- Production email verification/password reset requires a verified sender. No verified sender configuration has been demonstrated.
+- MFA and refresh-token rotation remain outstanding.
+- Automated curriculum screening covers 250 CS instructional sections, but it is not independent academic peer review, complete resource/licensing verification, accreditation or degree-awarding authority.
+- Additional interactive tools, including full mathematics and digital-logic workspaces, need deeper end-to-end and accessibility validation.
 
-## Work completed this run
+## $0 and safety restrictions
 
-- Re-reviewed README, open PRs/issues, recent Actions runs, Render service inventory and both Neon production branches.
-- Corrected the operational status record: PR #15 is currently mergeable according to GitHub; this does not mean its backup change has passed CI or restore validation.
-- Recorded PR #17's development-container proposal and its cost gate. No Codespace was created.
-- No production service, deployment, environment variable, database, secret, or learner record was changed.
-- This run's durable change is documentation-only; no application tests were required or run.
+- No additional spend: no trials, upgrades, paid compute, paid database, metered APIs, billing changes or overages.
+- Do not create Codespaces until the account's included quota and enforceable $0 stop are verified. Merging a devcontainer file does not itself create a Codespace or guarantee unlimited free use.
+- Do not expose secrets, access private learner records, alter production data, run production migrations, deploy, or change service plans as part of routine engineering.
+- Use synthetic data and isolated test services. Record tests not run and distinguish verified facts from assumptions.
 
-## $0 restrictions and blockers
+## Next engineering priorities
 
-- Hard budget remains $0 additional monthly cost. No trials, upgrades, paid compute, paid database, metered API/model access, billing changes, or new paid services.
-- GitHub Actions included quotas and artifact-storage allowance are finite. Public-repository runner eligibility does not establish available Neon compute, transfer or artifact-storage headroom. Do not dispatch backup, load or long-running workflows until a safe non-production target and free allowance are confirmed.
-- Do not create Codespaces until account payment-method state and an enforceable $0 hard stop are confirmed. PR #17 is configuration/documentation only; merging it would not make Codespaces free or authorize starting one.
-- Backup workflow PR #15 has not demonstrated a successful encrypted artifact or full restore into a disposable database.
-- Manual authenticated learner file upload/download acceptance remains outstanding; the startup self-test is not equivalent.
-- Email sender verification, MFA, dependency remediation, academic peer review, source/licensing verification, monitoring, and mobile accessibility checks remain outstanding.
+1. Integrate PR #10's curriculum, API, mastery/certificate and learner UI changes onto current main without overwriting later work; rerun all CI.
+2. Validate PR #15's encrypted archive and full restore against a disposable non-production database after confirming zero-cost capacity.
+3. Complete authenticated learner file upload/download and ownership-boundary acceptance.
+4. Verify production email delivery only after a no-cost sender option and domain requirements are established.
+5. Complete security, mobile accessibility, academic accuracy, source provenance and licensing reviews.
+6. Verify release behavior only with explicit production-deployment and migration approval.
 
-## Next priorities
-
-1. Review PR #15 and validate only against an isolated non-production database after confirming the free Actions and database compute allowance; then perform a disposable restore test.
-2. Complete the authenticated learner upload/download acceptance test with a disposable learner and harmless small file.
-3. Identify the deployed API's Neon project using non-secret deployment metadata only.
-4. Inspect dependency audit results and remediate safe, compatible issues.
-5. Continue independent academic review and reference/licensing verification across all 250 CS sections.
-6. Test mobile keyboard navigation, focus visibility, form labels, and responsive learner workflows.
-
-The daily coordinator is periodic only. It does not run a persistent VM, worker, or 24/7 monitor.
+This record is an engineering status snapshot, not a claim that Nova is finished or continuously operated.
