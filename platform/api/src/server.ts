@@ -37,22 +37,26 @@ async function audit(req: AuthRequest, action: string, entity: string, entityId?
 }
 
 async function refreshLessonMastery(userId: string, lessonId: string) {
+  const revokeMastery = async () => {
+    await prisma.lessonMastery.deleteMany({ where: { userId, lessonId } });
+    return null;
+  };
   const lesson = await prisma.lesson.findUnique({ where: { id: lessonId }, select: { id: true, masteryThreshold: true, requiresPracticalEvidence: true, quizzes: { where: { published: true, lessonId }, select: { id: true, passingScore: true }, take: 1 } } });
-  if (!lesson?.quizzes.length) return null;
+  if (!lesson?.quizzes.length) return revokeMastery();
   const quiz = lesson.quizzes[0];
   const best = await prisma.quizAttempt.findFirst({ where: { userId, quizId: quiz.id }, orderBy: [{ score: "desc" }, { submittedAt: "desc" }] });
-  if (!best || best.totalPoints <= 0) return null;
+  if (!best || best.totalPoints <= 0) return revokeMastery();
   const scorePercent = Math.floor((best.score / best.totalPoints) * 100);
   const threshold = Math.max(lesson.masteryThreshold, quiz.passingScore);
-  if (scorePercent < threshold) return null;
+  if (scorePercent < threshold) return revokeMastery();
   if (lesson.requiresPracticalEvidence) {
     const approved = await prisma.lessonEvidence.findFirst({ where: { userId, lessonId, status: "APPROVED" }, select: { id: true } });
-    if (!approved) return null;
+    if (!approved) return revokeMastery();
   }
   return prisma.lessonMastery.upsert({
     where: { userId_lessonId: { userId, lessonId } },
     create: { userId, lessonId, assessmentScore: scorePercent, passingScore: threshold },
-    update: { assessmentScore: Math.max(scorePercent, (await prisma.lessonMastery.findUnique({ where: { userId_lessonId: { userId, lessonId } }, select: { assessmentScore: true } }))?.assessmentScore ?? 0), passingScore: threshold }
+    update: { assessmentScore: scorePercent, passingScore: threshold }
   });
 }
 
@@ -381,7 +385,7 @@ app.post("/api/instructor/lesson-evidence/:evidenceId/review", authenticate, all
   const existing = await prisma.lessonEvidence.findUnique({ where: { id: req.params.evidenceId } });
   if (!existing) return res.status(404).json({ error: "Evidence submission not found." });
   const evidence = await prisma.lessonEvidence.update({ where: { id: existing.id }, data: { status: parsed.data.status, feedback: parsed.data.feedback, reviewedById: req.user!.id, reviewedAt: new Date() } });
-  const mastery = parsed.data.status === "APPROVED" ? await refreshLessonMastery(existing.userId, existing.lessonId) : null;
+  const mastery = await refreshLessonMastery(existing.userId, existing.lessonId);
   await audit(req, "LESSON_EVIDENCE_REVIEWED", "LessonEvidence", evidence.id, { status: evidence.status, masteryAwarded: Boolean(mastery) });
   return res.json({ evidence, mastery });
 }));
