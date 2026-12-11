@@ -23,7 +23,8 @@ test("Gemini specialist stays disabled unless every verification gate is true", 
 test("Gemini specialist stays disabled without verified no-training/data-use opt-out", () => {
   const { provider } = createGeminiSpecialist({ ...verified, dataUseOptOutVerified: false });
   assert.equal(provider.status, "disabled");
-  assert.deepEqual(provider.allowedDataClasses, []);\n});
+  assert.deepEqual(provider.allowedDataClasses, []);
+});
 
 test("Gemini specialist calls only the pinned Google API host and passes abort signal", async () => {
   let observedUrl = "";
