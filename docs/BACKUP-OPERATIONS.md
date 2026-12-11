@@ -37,16 +37,19 @@ Perform this only against a disposable, isolated development database with a ded
 
 Do not restore over the production database as part of this acceptance procedure.
 
-## Current status — 2026-12-07
+## Current status — 2026-12-11
 
-- The scheduled backup run on 2026-12-06 failed in the encrypted-archive verification step. The logs showed GPG reporting a broken pipe while its output was piped directly into `pg_restore --list`. The run reached encryption and reported that the ciphertext was encrypted with a passphrase; no artifact was uploaded.
-- The workflow is changed on branch `ops/backup-restore-validation-fix` to decrypt into a temporary seekable file before invoking `pg_restore --list`, and to clean temporary plaintext material with an exit trap.
-- This is a targeted correction to the failing pipeline shape, not a confirmed root-cause diagnosis. It has not yet been run against the configured database and must pass a fresh workflow run before the backup control can be considered operational.
-- Do not claim that a valid recoverable backup exists until a successful encrypted artifact has been produced and a separate disposable restore has passed.
+- The scheduled backup run on 2026-12-06 failed during encrypted-archive verification. GPG reported a broken pipe while output was piped directly into `pg_restore --list`; no artifact was uploaded.
+- PR #34 contains the correction: decrypt into a protected, seekable temporary archive, then run `pg_restore --list` against that file. It also applies `umask 077` and an exit trap to remove plaintext and temporary verification files.
+- GitHub Actions run #707 passed the synthetic archive round trip: PostgreSQL 16 custom dump, GPG encryption/decryption, archive listing, restore into a disposable second database, and a query confirming restored Course rows. This verifies the archive/restore mechanics in CI, not a real production backup.
+- Both Neon projects named Nova currently report PostgreSQL 18. The deployed API's database target is not established from non-secret metadata, so do not infer which project a backup credential should point to.
+- No production backup has been run, no production backup secret was read, and the existing `NOVA_BACKUP_ENABLED` gate was not changed. No recoverable production artifact has been demonstrated.
 
+This remains a tested backup implementation, not an operationally proven production recovery control.
 ## Next steps
 
-1. Review the pull request for the workflow change.
-2. After approval, allow the next scheduled run or a controlled manual run to verify the updated path, subject to the public repository's free Actions quota.
-3. If it succeeds, perform the isolated restore acceptance procedure above.
-4. Investigate artifact retention/storage allowance and provider-level recovery options before treating this as a production backup strategy.
+1. Review PR #34 and authorize its merge only with awareness that Render auto-deploys from `main`; the backup workflow gate and repository secrets remain unchanged by this PR.
+2. Establish the actual backup target and PostgreSQL major version through approved, non-secret deployment metadata. Use a direct, non-pooled connection for `pg_dump` and `pg_restore`.
+3. Before any manual backup, verify that the target is dedicated and non-production (or follow a separately approved production maintenance procedure), and confirm the GitHub Actions and database allowances remain within the $0 limit.
+4. After a successful encrypted artifact is produced, perform the full restore acceptance procedure above against an isolated disposable database. Record the result without credentials or learner data.
+5. Do not claim production recoverability until the artifact and isolated restore have both succeeded.
