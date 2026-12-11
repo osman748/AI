@@ -67,13 +67,13 @@ try {
   }});
   courseId = created.course.id;
   const lesson = await request(`/api/instructor/courses/${courseId}/lessons`, { method: "POST", token: instructorToken, body: {
-    title: "Integration lesson", summary: "A valid lesson summary for testing.", body: "Test lesson body.", published: true
+    title: "Integration lesson", summary: "A valid lesson summary for testing.", body: "Test lesson body.", published: true, requiresPracticalEvidence: true, masteryThreshold: 80
   }});
   const assignment = await request(`/api/instructor/courses/${courseId}/assignments`, { method: "POST", token: instructorToken, body: {
     title: "Integration assignment", instructions: "Write a short response to validate submission and grading.", maxPoints: 10, published: true
   }});
   const quiz = await request(`/api/instructor/courses/${courseId}/quizzes`, { method: "POST", token: instructorToken, body: {
-    title: "Integration quiz", description: "A one-question integration quiz.", published: true,
+    title: "Integration quiz", description: "A one-question integration quiz.", published: true, lessonId: lesson.lesson.id,
     questions: [{ prompt: "Which value is correct?", options: ["A", "B"], correctAnswer: "A", explanation: "A is correct.", points: 2 }]
   }});
   await request(`/api/instructor/courses/${courseId}`, { method: "PATCH", token: instructorToken, body: { published: true } });
@@ -86,6 +86,24 @@ try {
   const question = publishedQuizzes.quizzes[0].questions[0];
   const attempt = await request(`/api/quizzes/${quiz.quiz.id}/attempts`, { method: "POST", token: learnerToken, body: { answers: [{ questionId: question.id, answer: "A" }] } });
   assert(attempt.attempt.score === 2, "Quiz scoring did not award expected points.");
+  const masteryBeforeEvidence = await prisma.lessonMastery.findUnique({ where: { userId_lessonId: { userId: learnerId, lessonId: lesson.lesson.id } } });
+  assert(!masteryBeforeEvidence, "A quiz pass must not award mastery before required practical evidence is approved.");
+  const evidenceOne = await request(`/api/lessons/${lesson.lesson.id}/evidence`, { method: "POST", token: learnerToken, body: { kind: "CODE_LAB", description: "First practical evidence submission.", artifactText: "print('first')" } });
+  const approvalOne = await request(`/api/instructor/lesson-evidence/${evidenceOne.evidence.id}/review`, { method: "POST", token: instructorToken, body: { status: "APPROVED", feedback: "Evidence meets the lesson requirements." } });
+  assert(approvalOne.mastery?.lessonId === lesson.lesson.id, "Approved practical evidence plus a passing quiz must award mastery.");
+  const evidenceTwo = await request(`/api/lessons/${lesson.lesson.id}/evidence`, { method: "POST", token: learnerToken, body: { kind: "PROJECT", description: "Second practical evidence submission.", artifactText: "print('second')" } });
+  const rejectionOne = await request(`/api/instructor/lesson-evidence/${evidenceOne.evidence.id}/review`, { method: "POST", token: instructorToken, body: { status: "REJECTED", feedback: "Superseded evidence is rejected for this test." } });
+  assert(!rejectionOne.mastery, "Rejecting the only approved evidence must revoke mastery.");
+  const masteryAfterFirstRejection = await prisma.lessonMastery.findUnique({ where: { userId_lessonId: { userId: learnerId, lessonId: lesson.lesson.id } } });
+  assert(!masteryAfterFirstRejection, "Revoked practical evidence must remove the persisted mastery record.");
+  const approvalTwo = await request(`/api/instructor/lesson-evidence/${evidenceTwo.evidence.id}/review`, { method: "POST", token: instructorToken, body: { status: "APPROVED", feedback: "Replacement evidence meets the requirements." } });
+  assert(approvalTwo.mastery?.lessonId === lesson.lesson.id, "A second approved evidence submission must restore mastery.");
+  const rejectionTwo = await request(`/api/instructor/lesson-evidence/${evidenceTwo.evidence.id}/review`, { method: "POST, token: instructorToken, body: { status: "REJECTED", feedback: "Final evidence rejection for certificate test." } });
+  assert(!rejectionTwo.mastery, "Rejecting the final approved evidence must revoke mastery again.");
+  const masteryAfterFinalRejection = await prisma.lessonMastery.findUnique({ where: { userId_lessonId: { userId: learnerId, lessonId: lesson.lesson.id } } });
+  assert(!masteryAfterFinalRejection, "Learner must not retain mastery after all qualifying evidence is rejected.");
+  const evidenceThree = await request(`/api/lessons/${lesson.lesson.id}/evidence`, { method: "POST", token: learnerToken, body: { kind: "CODE_LAB", description: "Final approved evidence for certificate issuance.", artifactText: "print('final')" } });
+  await request(`/api/instructor/lesson-evidence/${evidenceThree.evidence.id}/review`, { method: "POST", token: instructorToken, body: { status: "APPROVED", feedback: "Evidence approved for final certificate test." } });
   const submission = await request(`/api/assignments/${assignment.assignment.id}/submissions`, { method: "POST", token: learnerToken, body: { content: "Integration test response." } });
   await request(`/api/instructor/submissions/${submission.submission.id}/grade`, { method: "POST", token: instructorToken, body: { score: 9, feedback: "Good test submission." } });
   const dashboard = await request("/api/me/dashboard", { token: learnerToken });
