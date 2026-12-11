@@ -19,7 +19,7 @@ jobs:
   curriculum-quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Audit instructional depth across all seven CS years
         run: node scripts/audit-curriculum.mjs
       - name: Audit additional faculty pathways
@@ -31,7 +31,7 @@ jobs:
       run:
         working-directory: platform/app
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -63,7 +63,7 @@ jobs:
       DATABASE_URL: postgresql://nova:nova_test_password@localhost:5432/nova?schema=public
       JWT_SECRET: ci-only-not-a-production-secret-123456789
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
