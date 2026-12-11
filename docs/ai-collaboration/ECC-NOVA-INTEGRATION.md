@@ -33,6 +33,17 @@ The curated role set is:
 
 These roles can be run as separate review passes by the currently available coordinator or by a future verified runtime. They are not automatically parallelized and are not independent model families unless the runtime actually proves that they are.
 
+## Repository role prompt pack
+
+Reusable Nova prompt files now live in `agents/nova-ecc/`:
+
+- `README.md` — shared constraints, task envelope and role catalogue.
+- `architect.md`, `code-explorer.md`, `build-resolver.md`, `code-reviewer.md`.
+- `security-reviewer.md`, `database-reviewer.md`, `accessibility-reviewer.md`.
+- `simplifier.md`, `academic-reviewer.md`, `red-team-critic.md`.
+
+These are reusable prompt specifications that a compatible coordinator can load for separate review passes. They are not executable agent binaries, do not invoke a model, and do not establish independent reviewers by themselves. A single model using multiple prompts remains one reviewer. The current ChatGPT session can apply these role checklists sequentially, but cannot install a third-party Codex/Claude runtime inside this chat.
+
 ## Mandatory Nova execution loop
 
 For every engineering task, use this sequence:
