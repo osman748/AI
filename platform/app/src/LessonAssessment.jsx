@@ -13,6 +13,8 @@ export default function LessonAssessment({ lessonId, apiBase, onUpdate = () => {
     const load = async () => {
       if (!lessonId) return;
       setLoading(true);
+      setAssessment(null);
+      setMastery(null);
       setNotice('');
       try {
         const token = localStorage.getItem('nova_token');
