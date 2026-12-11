@@ -389,9 +389,8 @@ app.patch("/api/instructor/evidence/:evidenceId/review", authenticate, allowRole
   const lesson = await prisma.lesson.findUnique({ where: { id: existing.lessonId }, select: { courseId: true, quiz: { select: { id: true, published: true } } } });
   if (evidence.status !== "ACCEPTED") {
     const otherAccepted = await prisma.lessonEvidence.findFirst({ where: { userId: existing.userId, lessonId: existing.lessonId, status: "ACCEPTED" }, select: { id: true } });
-    if (!otherAccepted) {
-      await prisma.lessonProgress.deleteMany({ where: { userId: existing.userId, lessonId: existing.lessonId } });
-      if (lesson && !lesson.quiz) await prisma.certificate.updateMany({ where: { userId: existing.userId, courseId: lesson.courseId, revokedAt: null }, data: { revokedAt: new Date() } });
+    if (!otherAccepted && lesson && !lesson.quiz) {
+      await prisma.certificate.updateMany({ where: { userId: existing.userId, courseId: lesson.courseId, revokedAt: null }, data: { revokedAt: new Date() } });
     }
   }
   if (lesson?.quiz?.published && !mastery) {
@@ -447,8 +446,6 @@ app.post("/api/courses/:courseId/lessons/:position/complete", authenticate, asyn
   if (!lesson) return res.status(404).json({ error: "Lesson not found." });
   const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: req.user!.id, courseId: course.id } } });
   if (!enrollment && req.user!.role === "LEARNER") return res.status(403).json({ error: "Course enrolment required." });
-  const acceptedEvidence = await prisma.lessonEvidence.findFirst({ where: { userId: req.user!.id, lessonId: lesson.id, status: "ACCEPTED" }, select: { id: true } });
-  if (!acceptedEvidence) return res.status(403).json({ error: "Mastery cannot be recorded until an instructor accepts evidence for this lesson." });
   const progress = await prisma.lessonProgress.upsert({ where: { userId_lessonId: { userId: req.user!.id, lessonId: lesson.id } }, create: { userId: req.user!.id, lessonId: lesson.id, completed: true, completedAt: new Date() }, update: { completed: true, completedAt: new Date() } });
   await audit(req, "LESSON_COMPLETED", "Lesson", lesson.id);
   return res.json({ progress });
