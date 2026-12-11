@@ -386,7 +386,7 @@ app.patch("/api/instructor/evidence/:evidenceId/review", authenticate, allowRole
     data: { status: parsed.data.status, feedback: parsed.data.feedback, score: parsed.data.score ?? null, reviewedById: req.user!.id, reviewedAt: new Date() }
   });
   const mastery = await refreshLessonMastery(existing.userId, existing.lessonId);
-  const lesson = await prisma.lesson.findUnique({ where: { id: existing.lessonId }, select: { courseId: true, quiz: { select: { id: true } } } });
+  const lesson = await prisma.lesson.findUnique({ where: { id: existing.lessonId }, select: { courseId: true, quiz: { select: { id: true, published: true } } } });
   if (evidence.status !== "ACCEPTED") {
     const otherAccepted = await prisma.lessonEvidence.findFirst({ where: { userId: existing.userId, lessonId: existing.lessonId, status: "ACCEPTED" }, select: { id: true } });
     if (!otherAccepted) {
@@ -394,7 +394,7 @@ app.patch("/api/instructor/evidence/:evidenceId/review", authenticate, allowRole
       if (lesson && !lesson.quiz) await prisma.certificate.updateMany({ where: { userId: existing.userId, courseId: lesson.courseId, revokedAt: null }, data: { revokedAt: new Date() } });
     }
   }
-  if (lesson?.quiz && !mastery) {
+  if (lesson?.quiz?.published && !mastery) {
     await prisma.certificate.updateMany({ where: { userId: existing.userId, courseId: lesson.courseId, revokedAt: null }, data: { revokedAt: new Date() } });
   }
   await audit(req, "LESSON_EVIDENCE_REVIEWED", "LessonEvidence", evidence.id, { status: evidence.status, masteryAwarded: Boolean(mastery) });
