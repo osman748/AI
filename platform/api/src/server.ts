@@ -308,8 +308,8 @@ app.post("/api/instructor/courses/:courseId/lessons", authenticate, allowRoles("
   if (!course) return res.status(404).json({ error: "Course not found." });
   const latest = await prisma.lesson.aggregate({ where: { courseId: course.id }, _max: { position: true } });
   const lesson = await prisma.lesson.create({ data: { ...parsed.data, position: parsed.data.position ?? ((latest._max.position ?? 0) + 1), courseId: req.params.courseId } });
-  if (lesson.published) await prisma.certificate.updateMany({ where: { courseId: course.id, revokedAt: null }, data: { revokedAt: new Date() } });
-  await audit(req, "LESSON_CREATED", "Lesson", lesson.id, { published: lesson.published, revokedCertificates: lesson.published });
+  const revokedCertificates = lesson.published ? await prisma.certificate.updateMany({ where: { courseId: course.id, revokedAt: null }, data: { revokedAt: new Date() } }) : { count: 0 };
+  await audit(req, "LESSON_CREATED", "Lesson", lesson.id, { published: lesson.published, revokedCertificateCount: revokedCertificates.count });
   return res.status(201).json({ lesson });
 }));
 
@@ -514,8 +514,8 @@ app.post("/api/instructor/courses/:courseId/quizzes", authenticate, allowRoles("
   }
   for (const q of parsed.data.questions) if (!q.options.includes(q.correctAnswer)) return res.status(400).json({ error: "Each correct answer must exactly match one of its options." });
   const quiz = await prisma.quiz.create({ data: { course: { connect: { id: course.id } }, ...(parsed.data.lessonId ? { lesson: { connect: { id: parsed.data.lessonId } } } : {}), title: parsed.data.title, description: parsed.data.description, published: parsed.data.published, maxAttempts: parsed.data.maxAttempts, passingScore: parsed.data.passingScore, questions: { create: parsed.data.questions.map((q, i) => ({ ...q, position: i + 1 })) } }, include: { questions: { select: { id: true, prompt: true, options: true, explanation: true, points: true, position: true } } } });
-  if (parsed.data.lessonId && parsed.data.published) await prisma.certificate.updateMany({ where: { courseId: course.id, revokedAt: null }, data: { revokedAt: new Date() } });
-  await audit(req, "QUIZ_CREATED", "Quiz", quiz.id, { lessonId: parsed.data.lessonId ?? null, published: quiz.published });
+  const revokedCertificates = parsed.data.lessonId && parsed.data.published ? await prisma.certificate.updateMany({ where: { courseId: course.id, revokedAt: null }, data: { revokedAt: new Date() } }) : { count: 0 };
+  await audit(req, "QUIZ_CREATED", "Quiz", quiz.id, { lessonId: parsed.data.lessonId ?? null, published: quiz.published, revokedCertificateCount: revokedCertificates.count });
   return res.status(201).json({ quiz });
 }));
 
