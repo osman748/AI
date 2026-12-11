@@ -133,6 +133,9 @@ try {
   assert(secondLessonAcceptedProgress.progress?.completed === true, "Accepted second-lesson evidence did not unlock mastery progress.");
   const publishedQuizzes = await request(`/api/courses/${courseId}/quizzes`, { token: learnerToken });
   assert(publishedQuizzes.quizzes?.length === 1, "Learner cannot see the published quiz.");
+  const lessonAssessment = await request(`/api/lessons/${lesson.lesson.id}/assessment`, { token: learnerToken });
+  assert(lessonAssessment.assessment?.id === quiz.quiz.id && lessonAssessment.assessment.passingScore === 80, "Lesson assessment endpoint did not return its attached quiz.");
+  assert(!Object.prototype.hasOwnProperty.call(lessonAssessment.assessment.questions[0], "correctAnswer"), "Lesson assessment endpoint must not expose correct answers before submission.");
   const question = publishedQuizzes.quizzes[0].questions[0];
   const attempt = await request(`/api/quizzes/${quiz.quiz.id}/attempts`, { method: "POST", token: learnerToken, body: { answers: [{ questionId: question.id, answer: "A" }] } });
   assert(attempt.attempt.score === 2, "Quiz scoring did not award expected points.");
