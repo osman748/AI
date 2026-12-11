@@ -98,7 +98,7 @@ try {
   assert(!masteryAfterFirstRejection, "Revoked practical evidence must remove the persisted mastery record.");
   const approvalTwo = await request(`/api/instructor/lesson-evidence/${evidenceTwo.evidence.id}/review`, { method: "POST", token: instructorToken, body: { status: "APPROVED", feedback: "Replacement evidence meets the requirements." } });
   assert(approvalTwo.mastery?.lessonId === lesson.lesson.id, "A second approved evidence submission must restore mastery.");
-  const rejectionTwo = await request(`/api/instructor/lesson-evidence/${evidenceTwo.evidence.id}/review`, { method: "POST, token: instructorToken, body: { status: "REJECTED", feedback: "Final evidence rejection for certificate test." } });
+  const rejectionTwo = await request(`/api/instructor/lesson-evidence/${evidenceTwo.evidence.id}/review`, { method: "POST", token: instructorToken, body: { status: "REJECTED", feedback: "Final evidence rejection for certificate test." } });
   assert(!rejectionTwo.mastery, "Rejecting the final approved evidence must revoke mastery again.");
   const masteryAfterFinalRejection = await prisma.lessonMastery.findUnique({ where: { userId_lessonId: { userId: learnerId, lessonId: lesson.lesson.id } } });
   assert(!masteryAfterFinalRejection, "Learner must not retain mastery after all qualifying evidence is rejected.");
