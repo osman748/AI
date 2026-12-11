@@ -10,6 +10,7 @@ const verified = {
   zeroCostVerified: true,
   noOverageVerified: true,
   privacyReviewed: true,
+  dataUseOptOutVerified: true,
   verifiedAt: "2026-12-10T00:00:00.000Z"
 };
 
@@ -19,7 +20,7 @@ test("Gemini specialist stays disabled unless every verification gate is true", 
   assert.deepEqual(provider.allowedDataClasses, []);
 });
 
-test("Gemini specialist calls only the pinned Google API host and passes abort signal", async () => {
+test("Gemini specialist stays disabled without verified no-training/data-use opt-out", () => {\n  const { provider } = createGeminiSpecialist({ ...verified, dataUseOptOutVerified: false });\n  assert.equal(provider.status, "disabled");\n  assert.deepEqual(provider.allowedDataClasses, []);\n});\n\ntest("Gemini specialist calls only the pinned Google API host and passes abort signal", async () => {
   let observedUrl = "";
   let observedHeaders: HeadersInit | undefined;
   let observedSignal: AbortSignal | null | undefined;
