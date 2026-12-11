@@ -619,14 +619,14 @@ app.get("/api/me/certificates", authenticate, asyncRoute(async (req, res) => {
 app.post("/api/courses/:courseId/certificate", authenticate, asyncRoute(async (req, res) => {
   const course = await prisma.course.findFirst({
     where: { OR: [{ id: req.params.courseId }, { slug: req.params.courseId }], published: true },
-    include: { lessons: { where: { published: true }, select: { id: true, quiz: { select: { id: true } } } } }
+    include: { lessons: { where: { published: true }, select: { id: true, quiz: { select: { id: true, published: true } } } } }
   });
   if (!course) return res.status(404).json({ error: "Course not found." });
   if (!course.lessons.length) return res.status(409).json({ error: "This programme has no published lessons to certify." });
   const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: req.user!.id, courseId: course.id } } });
   if (!enrollment && req.user!.role === "LEARNER") return res.status(403).json({ error: "Course enrolment required." });
-  const assessedLessons = course.lessons.filter(lesson => lesson.quiz);
-  const legacyLessons = course.lessons.filter(lesson => !lesson.quiz);
+  const assessedLessons = course.lessons.filter(lesson => lesson.quiz?.published);
+  const legacyLessons = course.lessons.filter(lesson => !lesson.quiz?.published);
   const legacyIds = legacyLessons.map(lesson => lesson.id);
   const [masteredLessons, completed, acceptedEvidence] = await Promise.all([
     assessedLessons.length ? prisma.lessonMastery.count({ where: { userId: req.user!.id, lessonId: { in: assessedLessons.map(lesson => lesson.id) } } }) : Promise.resolve(0),
