@@ -531,7 +531,7 @@ app.get("/api/courses/:courseId/quizzes", authenticate, asyncRoute(async (req, r
 app.post("/api/quizzes/:quizId/attempts", authenticate, asyncRoute(async (req, res) => {
   const parsed = z.object({ answers: z.array(z.object({ questionId: z.string().min(1), answer: z.string().max(500) })).min(1).max(50) }).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Submit at least one valid answer." });
-  const quiz = await prisma.quiz.findFirst({ where: { id: req.params.quizId, published: true }, include: { questions: { orderBy: { position: "asc" } } } });
+  const quiz = await prisma.quiz.findFirst({ where: { id: req.params.quizId, published: true }, include: { questions: { orderBy: { position: "asc" } }, lesson: { select: { masteryThreshold: true, requiresPracticalEvidence: true } } } });
   if (!quiz) return res.status(404).json({ error: "Quiz not found." });
   const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: req.user!.id, courseId: quiz.courseId } } });
   if (!enrollment && req.user!.role === "LEARNER") return res.status(403).json({ error: "Course enrolment required." });
@@ -549,7 +549,7 @@ app.post("/api/quizzes/:quizId/attempts", authenticate, asyncRoute(async (req, r
   const attempt = await prisma.quizAttempt.create({ data: { quiz: { connect: { id: quiz.id } }, user: { connect: { id: req.user!.id } }, score, totalPoints, answers: { create: scored.map(({ questionId, ...answer }) => ({ ...answer, question: { connect: { id: questionId } } })) } }, include: { answers: { include: { question: { select: { prompt: true, explanation: true, correctAnswer: true, points: true, position: true } } } } } });
   const mastery = quiz.lessonId ? await refreshLessonMastery(req.user!.id, quiz.lessonId) : null;
   await audit(req, "QUIZ_ATTEMPT_SUBMITTED", "QuizAttempt", attempt.id, { score, totalPoints, masteryAwarded: Boolean(mastery) });
-  return res.status(201).json({ attempt, mastery, passed: Math.floor((score / Math.max(totalPoints, 1)) * 100) >= quiz.passingScore });
+  return res.status(201).json({ attempt, mastery, passed: Math.floor((score / Math.max(totalPoints, 1)) * 100) >= Math.max(quiz.passingScore, quiz.lesson?.masteryThreshold ?? 0) });
 }));
 
 app.get("/api/me/quiz-attempts", authenticate, asyncRoute(async (req, res) => {
