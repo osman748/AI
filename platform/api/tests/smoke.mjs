@@ -190,6 +190,26 @@ try {
   assert(reissuedCertificate.certificate?.certificateNumber === certificate.certificate.certificateNumber && reissuedCertificate.certificate?.revokedAt === null, "Re-earning mastery must reactivate the existing certificate number.");
   const reverifiedCertificate = await request("/api/certificates/" + certificate.certificate.certificateNumber + "/verify");
   assert(reverifiedCertificate.valid === true, "A reactivated certificate must verify successfully.");
+  const secondLessonQuiz = await request(`/api/instructor/courses/${courseId}/quizzes`, { method: "POST", token: instructorToken, body: {
+    title: "Second lesson mastery quiz", description: "A published assessment added after certification.", published: true, lessonId: secondLesson.lesson.id, passingScore: 80,
+    questions: [{ prompt: "Which value is correct?", options: ["A", "B"], correctAnswer: "A", explanation: "A is correct.", points: 2 }]
+  }});
+  const invalidatedByAssessment = await request(`/api/certificates/${certificate.certificate.certificateNumber}/verify`);
+  assert(invalidatedByAssessment.valid === false && Boolean(invalidatedByAssessment.certificate?.revokedAt), "Adding a published lesson assessment must invalidate an existing certificate until the new requirement is met.");
+  const secondAssessment = await request(`/api/lessons/${secondLesson.lesson.id}/assessment`, { token: learnerToken });
+  assert(secondAssessment.assessment?.id === secondLessonQuiz.quiz.id, "New lesson-linked assessment was not exposed to the enrolled learner.");
+  const secondAttempt = await request(`/api/quizzes/${secondLessonQuiz.quiz.id}/attempts`, { method: "POST", token: learnerToken, body: { answers: [{ questionId: secondAssessment.assessment.questions[0].id, answer: "A" }] } });
+  assert(secondAttempt.mastery?.lessonId === secondLesson.lesson.id, "A passing quiz should award mastery when the lesson does not require practical evidence.");
+  const reissuedAfterNewAssessment = await request(`/api/courses/${courseId}/certificate`, { method: "POST", token: learnerToken });
+  assert(reissuedAfterNewAssessment.certificate?.certificateNumber === certificate.certificate.certificateNumber && reissuedAfterNewAssessment.certificate?.revokedAt === null, "Completing a newly added assessment should reactivate the same certificate.");
+  const thirdLesson = await request(`/api/instructor/courses/${courseId}/lessons`, { method: "POST", token: instructorToken, body: {
+    title: "Third integration lesson", summary: "A newly published lesson invalidates the old certificate.", body: "New lesson body.", published: true
+  }});
+  assert(thirdLesson.lesson?.id, "A new published lesson could not be created.");
+  const invalidatedByNewLesson = await request(`/api/certificates/${certificate.certificate.certificateNumber}/verify`);
+  assert(invalidatedByNewLesson.valid === false && Boolean(invalidatedByNewLesson.certificate?.revokedAt), "Adding a new published lesson must invalidate previously issued course certificates.");
+  const blockedAfterNewLesson = await fetch(base + `/api/courses/${courseId}/certificate`, { method: "POST", headers: { Authorization: `Bearer ${learnerToken}` } });
+  assert(blockedAfterNewLesson.status === 409, "A new published lesson must block certificate re-issuance until its completion and evidence requirements are met.");
   const users = await request("/api/admin/users?limit=100", { token: adminLogin.token });
   assert(users.users?.some(user => user.id === learnerId), "Administrator user listing is missing the learner.");
   const changedRole = await request(`/api/admin/users/${learnerId}/role`, { method: "PATCH", token: adminLogin.token, body: { role: "INSTRUCTOR" } });
