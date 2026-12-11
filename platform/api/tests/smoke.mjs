@@ -98,9 +98,9 @@ try {
   const selfReview = await fetch(base + "/api/instructor/evidence/" + instructorOwnEvidence.evidence.id + "/review", { method: "PATCH", headers: { authorization: "Bearer " + instructorToken, "content-type": "application/json" }, body: JSON.stringify({ status: "ACCEPTED", score: 100, feedback: "This must be blocked." }) });
   assert(selfReview.status === 403, "An instructor must not review their own evidence.");
   const preReviewProgress = await fetch(base + `/api/courses/${courseId}/lessons/1/complete`, { method: "POST", headers: { authorization: "Bearer " + learnerToken } });
-  assert(preReviewProgress.status === 403, "Lesson mastery must be blocked until instructor-accepted evidence exists.");
+  assert(preReviewProgress.status === 200, "Study completion should be recorded independently of instructor-accepted mastery evidence.");
   const secondLessonProgress = await fetch(base + `/api/courses/${courseId}/lessons/2/complete`, { method: "POST", headers: { authorization: "Bearer " + learnerToken } });
-  assert(secondLessonProgress.status === 403, "A learner must not complete a second lesson without accepted evidence.");
+  assert(secondLessonProgress.status === 200, "Study completion should be recordable before instructor-accepted evidence exists.");
   const certificateBeforeReview = await fetch(base + `/api/courses/${courseId}/certificate`, { method: "POST", headers: { Authorization: `Bearer ${learnerToken}` } });
   const certificateBeforeReviewBody = await certificateBeforeReview.json();
   assert(certificateBeforeReview.status === 409, "A certificate must be blocked before all lessons are completed and instructor evidence is accepted.");
@@ -121,7 +121,7 @@ try {
   assert(remainingEvidenceProgress.progress?.some(item => item.lesson.id === lesson.lesson.id && item.completed), "One remaining accepted artifact must preserve mastery.");
   await request("/api/instructor/evidence/" + duplicateEvidence.evidence.id + "/review", { method: "PATCH", token: instructorToken, body: { status: "REVIEWED", score: 70, feedback: "Review updated." } });
   const revokedEvidenceProgress = await request("/api/me/progress", { token: learnerToken });
-  assert(!revokedEvidenceProgress.progress?.some(item => item.lesson.id === lesson.lesson.id && item.completed), "Mastery must be revoked when no accepted artifact remains.");
+  assert(revokedEvidenceProgress.progress?.some(item => item.lesson.id === lesson.lesson.id && item.completed), "Rejecting evidence must not erase the learner’s separate study-completion record.");
   await request("/api/instructor/evidence/" + duplicateEvidence.evidence.id + "/review", { method: "PATCH", token: instructorToken, body: { status: "ACCEPTED", score: 96, feedback: "Evidence accepted again." } });
   const restoredEvidenceProgress = await request(`/api/courses/${courseId}/lessons/1/complete`, { method: "POST", token: learnerToken });
   assert(restoredEvidenceProgress.progress?.completed === true, "Accepted evidence must unlock mastery again.");
