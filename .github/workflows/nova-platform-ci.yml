@@ -75,6 +75,8 @@ jobs:
       - run: npm run build
       - run: npm run test:policy
       - run: npm run test:smoke
+      - name: Verify encrypted backup archive listing and isolated restore
+        run: npm run test:backup-archive
 
   deployed-smoke:
     runs-on: ubuntu-latest
