@@ -131,6 +131,16 @@ try {
   assert(certificate.certificate?.certificateNumber?.startsWith("NOVA-"), "Course completion certificate was not issued.");
   const verified = await request(`/api/certificates/${certificate.certificate.certificateNumber}/verify`);
   assert(verified.valid === true && verified.certificate.learnerName === "Nova Test Learner", "Public certificate verification failed.");
+  const revokeAfterCertification = await request(`/api/instructor/lesson-evidence/${evidenceThree.evidence.id}/review`, { method: "POST", token: instructorToken, body: { status: "REJECTED", feedback: "Withdraw the only approved evidence after certificate issuance." } });
+  assert(!revokeAfterCertification.mastery, "Rejecting final approved evidence after certification must revoke mastery.");
+  const revokedCertificate = await request(`/api/certificates/${certificate.certificate.certificateNumber}/verify`);
+  assert(revokedCertificate.valid === false && Boolean(revokedCertificate.certificate?.revokedAt), "Public verification must reject a certificate after its supporting mastery is revoked.");
+  const restoreAfterCertification = await request(`/api/instructor/lesson-evidence/${evidenceThree.evidence.id}/review`, { method: "POST", token: instructorToken, body: { status: "APPROVED", feedback: "Restore approved practical evidence for re-certification." } });
+  assert(restoreAfterCertification.mastery?.lessonId === lesson.lesson.id, "Re-approval must restore lesson mastery.");
+  const reissuedCertificate = await request(`/api/courses/${courseId}/certificate`, { method: "POST", token: learnerToken });
+  assert(reissuedCertificate.certificate?.certificateNumber === certificate.certificate.certificateNumber && reissuedCertificate.certificate?.revokedAt === null, "A learner who regains mastery must be able to reactivate their existing certificate record.");
+  const reverifiedCertificate = await request(`/api/certificates/${certificate.certificate.certificateNumber}/verify`);
+  assert(reverifiedCertificate.valid === true, "Re-certified learner's certificate must verify again.");
   const users = await request("/api/admin/users?limit=100", { token: adminLogin.token });
   assert(users.users?.some(user => user.id === learnerId), "Administrator user listing is missing the learner.");
   const changedRole = await request(`/api/admin/users/${learnerId}/role`, { method: "PATCH", token: adminLogin.token, body: { role: "INSTRUCTOR" } });
