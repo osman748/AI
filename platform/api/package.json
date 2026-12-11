@@ -13,6 +13,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:import-curricula": "tsx prisma/import-curricula.ts",
     "test:smoke": "npm run db:import-curricula && node tests/smoke.mjs",
+    "test:backup-archive": "bash tests/backup-archive-smoke.sh",
     "test:policy": "tsx --test tests/ai-orchestration-policy.test.ts tests/ai-orchestration-gemini.test.ts"
   },
   "dependencies": {
