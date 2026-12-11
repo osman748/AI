@@ -1,5 +1,9 @@
 name: Nova platform CI
 
+# CI only reads source and runs tests; do not grant the default token write access.
+permissions:
+  contents: read
+
 on:
   push:
     paths:
