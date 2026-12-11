@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 export default function LessonAssessment({ lessonId, apiBase, onUpdate = () => {} }) {
   const [assessment, setAssessment] = useState(null);
   const [mastery, setMastery] = useState(null);
+  const [masteryThreshold, setMasteryThreshold] = useState(80);
   const [attempt, setAttempt] = useState(null);
   const [answers, setAnswers] = useState({});
   const [loading, setLoading] = useState(false);
@@ -16,6 +17,7 @@ export default function LessonAssessment({ lessonId, apiBase, onUpdate = () => {
       setLoading(true);
       setAssessment(null);
       setMastery(null);
+      setMasteryThreshold(80);
       setAttempt(null);
       setNotice('');
       try {
@@ -28,6 +30,7 @@ export default function LessonAssessment({ lessonId, apiBase, onUpdate = () => {
         if (!active) return;
         setAssessment(result.assessment);
         setMastery(result.mastery);
+        setMasteryThreshold(result.masteryThreshold || 80);
         setAnswers({});
       } catch (error) {
         if (active) setNotice(error.message || 'Could not load this lesson assessment.');
@@ -79,7 +82,7 @@ export default function LessonAssessment({ lessonId, apiBase, onUpdate = () => {
     {loading && <p>Loading assessment…</p>}
     
     {assessment && <>
-      <p>{assessment.title} · Pass threshold {assessment.passingScore}%</p>
+      <p>{assessment.title} · Pass threshold {Math.max(assessment.passingScore || 80, masteryThreshold)}%</p>
       {assessment.questions.map((question, index) => <fieldset className="lesson-question" key={question.id}>
         <legend>{index + 1}. {question.prompt} <small>({question.points} point{question.points === 1 ? '' : 's'})</small></legend>
         {question.options.map(option => <label className="answer-option" key={option}>
