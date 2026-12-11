@@ -386,6 +386,13 @@ app.post("/api/instructor/lesson-evidence/:evidenceId/review", authenticate, all
   if (!existing) return res.status(404).json({ error: "Evidence submission not found." });
   const evidence = await prisma.lessonEvidence.update({ where: { id: existing.id }, data: { status: parsed.data.status, feedback: parsed.data.feedback, reviewedById: req.user!.id, reviewedAt: new Date() } });
   const mastery = await refreshLessonMastery(existing.userId, existing.lessonId);
+  if (!mastery) {
+    const lesson = await prisma.lesson.findUnique({ where: { id: existing.lessonId }, select: { courseId: true } });
+    if (lesson) await prisma.certificate.updateMany({
+      where: { userId: existing.userId, courseId: lesson.courseId, revokedAt: null },
+      data: { revokedAt: new Date() }
+    });
+  }
   await audit(req, "LESSON_EVIDENCE_REVIEWED", "LessonEvidence", evidence.id, { status: evidence.status, masteryAwarded: Boolean(mastery) });
   return res.json({ evidence, mastery });
 }));
@@ -527,7 +534,7 @@ app.post("/api/courses/:courseId/certificate", authenticate, asyncRoute(async (r
   const certificate = await prisma.certificate.upsert({
     where: { userId_courseId: { userId: req.user!.id, courseId: course.id } },
     create: { userId: req.user!.id, courseId: course.id, certificateNumber: "NOVA-" + randomUUID().toUpperCase() },
-    update: {},
+    update: { revokedAt: null },
     include: { course: { select: { title: true, year: true } }, user: { select: { name: true } } }
   });
   await audit(req, "CERTIFICATE_ISSUED", "Certificate", certificate.id);
@@ -540,6 +547,7 @@ app.get("/api/certificates/:certificateNumber/verify", asyncRoute(async (req, re
     include: { course: { select: { title: true, year: true } }, user: { select: { name: true } } }
   });
   if (!certificate) return res.status(404).json({ valid: false, error: "Certificate not found." });
+  if (certificate.revokedAt) return res.json({ valid: false, error: "This certificate has been revoked because the learner no longer meets the programme mastery requirements.", certificate: { certificateNumber: certificate.certificateNumber, learnerName: certificate.user.name, courseTitle: certificate.course.title, year: certificate.course.year, issuedAt: certificate.issuedAt, revokedAt: certificate.revokedAt } });
   return res.json({ valid: true, certificate: { certificateNumber: certificate.certificateNumber, learnerName: certificate.user.name, courseTitle: certificate.course.title, year: certificate.course.year, issuedAt: certificate.issuedAt } });
 }));
 
