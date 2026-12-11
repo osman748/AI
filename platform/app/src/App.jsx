@@ -192,7 +192,7 @@ function CourseAuthoring({courses}){
    payload={title,description,published,lessonId:lessonId||undefined,passingScore:Number(passingScore),questions:[{prompt:question,options:choices,correctAnswer:correct,explanation,points:Number(points)}]};
   }
   setBusy(true);setNotice('');
-  try{const r=await fetch(api+path,{method:'POST',headers,body:JSON.stringify(payload)});const j=await r.json();if(!r.ok)throw Error(j.error||'Could not create content.');setNotice('Created successfully'+(published?' and published.':'.'));setTitle('');setDescription('');setBody('');setQuestion('');setCorrect('');setExplanation('');}
+  try{const r=await fetch(api+path,{method:'POST',headers,body:JSON.stringify(payload)});const j=await r.json();if(!r.ok)throw Error(j.error||'Could not create content.');await loadCourses();setLessonId('');setNotice('Created successfully'+(published?' and published.':'.'));setTitle('');setDescription('');setBody('');setQuestion('');setCorrect('');setExplanation('');}
   catch(e){setNotice(e.message||'Request failed.');}
   finally{setBusy(false);}
  };
