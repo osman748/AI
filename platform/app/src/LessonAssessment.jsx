@@ -70,11 +70,11 @@ export default function LessonAssessment({ lessonId, apiBase, onUpdate = () => {
     }
   };
 
-  if (!lessonId) return null;
+  if (!lessonId || (!loading && !assessment && !notice)) return null;
   return <section className="lesson-assessment-panel" aria-live="polite">
     <h3>Lesson assessment</h3>
     {loading && <p>Loading assessment…</p>}
-    {!loading && !assessment && <p className="muted">No lesson-specific quiz is attached yet. Course-level quizzes remain available in the Assessment Centre.</p>}
+    
     {assessment && <>
       <p>{assessment.title} · Pass threshold {assessment.passingScore}%</p>
       {assessment.questions.map((question, index) => <fieldset className="lesson-question" key={question.id}>
