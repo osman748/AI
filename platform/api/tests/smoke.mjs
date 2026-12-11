@@ -67,7 +67,7 @@ try {
   }});
   courseId = created.course.id;
   const lesson = await request(`/api/instructor/courses/${courseId}/lessons`, { method: "POST", token: instructorToken, body: {
-    title: "Integration lesson", summary: "A valid lesson summary for testing.", body: "Test lesson body.", published: true, requiresPracticalEvidence: true, masteryThreshold: 80
+    title: "Integration lesson", summary: "A valid lesson summary for testing.", body: "Test lesson body.", published: true, requiresPracticalEvidence: true, masteryThreshold: 90
   }});
   const secondLesson = await request(`/api/instructor/courses/${courseId}/lessons`, { method: "POST", token: instructorToken, body: {
     title: "Second integration lesson", summary: "A second published lesson for certificate evidence coverage.", body: "Second test lesson body.", published: true
@@ -77,7 +77,7 @@ try {
   }});
   const quiz = await request(`/api/instructor/courses/${courseId}/quizzes`, { method: "POST", token: instructorToken, body: {
     title: "Integration quiz", description: "A one-question integration quiz.", published: true, lessonId: lesson.lesson.id, passingScore: 80,
-    questions: [{ prompt: "Which value is correct?", options: ["A", "B"], correctAnswer: "A", explanation: "A is correct.", points: 2 }]
+    questions: [{ prompt: "Which value is correct?", options: ["A", "B"], correctAnswer: "A", explanation: "A is correct.", points: 17 }, { prompt: "Which statement is correct?", options: ["A", "B"], correctAnswer: "A", explanation: "A is also correct.", points: 3 }]
   }});
   await request(`/api/instructor/courses/${courseId}`, { method: "PATCH", token: instructorToken, body: { published: true } });
   const catalogue = await request("/api/courses");
@@ -134,17 +134,19 @@ try {
   const publishedQuizzes = await request(`/api/courses/${courseId}/quizzes`, { token: learnerToken });
   assert(publishedQuizzes.quizzes?.length === 1, "Learner cannot see the published quiz.");
   const lessonAssessment = await request(`/api/lessons/${lesson.lesson.id}/assessment`, { token: learnerToken });
-  assert(lessonAssessment.assessment?.id === quiz.quiz.id && lessonAssessment.assessment.passingScore === 80, "Lesson assessment endpoint did not return its attached quiz.");
+  assert(lessonAssessment.assessment?.id === quiz.quiz.id && lessonAssessment.assessment.passingScore === 80 && lessonAssessment.masteryThreshold === 90, "Lesson assessment endpoint did not return its attached quiz and effective threshold.");
   assert(!Object.prototype.hasOwnProperty.call(lessonAssessment.assessment.questions[0], "correctAnswer"), "Lesson assessment endpoint must not expose correct answers before submission.");
   const question = publishedQuizzes.quizzes[0].questions[0];
-  const attempt = await request(`/api/quizzes/${quiz.quiz.id}/attempts`, { method: "POST", token: learnerToken, body: { answers: [{ questionId: question.id, answer: "A" }] } });
-  assert(attempt.attempt.score === 2, "Quiz scoring did not award expected points.");
+  const belowThreshold = await request(`/api/quizzes/${quiz.quiz.id}/attempts`, { method: "POST", token: learnerToken, body: { answers: [{ questionId: question.id, answer: "A" }, { questionId: lessonAssessment.assessment.questions[1].id, answer: "B" }] } });
+  assert(belowThreshold.attempt.score === 17 && belowThreshold.passed === false && !belowThreshold.mastery, "A score below the lesson mastery threshold must not be reported as passing or award mastery.");
+  const attempt = await request(`/api/quizzes/${quiz.quiz.id}/attempts`, { method: "POST", token: learnerToken, body: { answers: [{ questionId: question.id, answer: "A" }, { questionId: lessonAssessment.assessment.questions[1].id, answer: "A" }] } });
+  assert(attempt.attempt.score === 20 && attempt.passed === true, "Quiz scoring did not honor the effective lesson mastery threshold.");
   assert(attempt.mastery?.lessonId === lesson.lesson.id && attempt.mastery.assessmentScore === 100, "A passing lesson quiz plus accepted practical evidence must award mastery.");
   const submission = await request(`/api/assignments/${assignment.assignment.id}/submissions`, { method: "POST", token: learnerToken, body: { content: "Integration test response." } });
   await request(`/api/instructor/submissions/${submission.submission.id}/grade`, { method: "POST", token: instructorToken, body: { score: 9, feedback: "Good test submission." } });
   const dashboard = await request("/api/me/dashboard", { token: learnerToken });
   assert(dashboard.courseProgress?.some(item => item.courseId === courseId && item.totalLessons === 2 && item.acceptedEvidenceLessons === 2), "Learner dashboard did not include the enrolled programme.");
-  assert(dashboard.quizAttempts?.length === 1 && dashboard.submissions?.length === 1, "Learner dashboard did not include assessment history.");
+  assert(dashboard.quizAttempts?.length === 2 && dashboard.submissions?.length === 1, "Learner dashboard did not include assessment history.");
   assert(dashboard.evidence?.some(item => item.id === duplicateEvidence.evidence.id && item.status === "ACCEPTED"), "Learner dashboard did not include the currently accepted lesson evidence.");
   await prisma.user.update({ where: { id: instructorId }, data: { role: "ADMIN" } });
   const adminLogin = await request("/api/auth/login", { method: "POST", body: { email: instructorEmail, password } });
@@ -171,7 +173,7 @@ try {
   const deniedFile = await fetch(base + "/api/files/" + fileRecord.asset.id, { headers: { Authorization: "Bearer " + adminLogin.token } });
   assert(deniedFile.status === 200, "Administrator file access should be allowed.");
   const history = await request("/api/me/quiz-attempts", { token: learnerToken });
-  assert(history.attempts?.[0]?.answers?.length === 1, "Quiz attempt review data is missing.");
+  assert(history.attempts?.[0]?.answers?.length === 2, "Quiz attempt review data is missing.");
   const grades = await request("/api/me/submissions", { token: learnerToken });
   assert(grades.submissions?.[0]?.score === 9 && grades.submissions?.[0]?.feedback === "Good test submission.", "Learner cannot retrieve grading feedback.");
   const progress = await request(`/api/courses/${courseId}/lessons/1/complete`, { method: "POST", token: learnerToken });
