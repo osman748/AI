@@ -23,7 +23,8 @@ The adapter is **disabled by default**. A live provider record is enabled only w
 - `GEMINI_ACCESS_VERIFIED=true`
 - `GEMINI_ZERO_COST_VERIFIED=true`
 - `GEMINI_NO_OVERAGE_VERIFIED=true`
-- `GEMINI_PRIVACY_REVIEWED=true`\n- `GEMINI_DATA_USE_OPTOUT_VERIFIED=true` — provider terms/settings explicitly confirm no training or product-improvement use of Nova submissions
+- `GEMINI_PRIVACY_REVIEWED=true`
+- `GEMINI_DATA_USE_OPTOUT_VERIFIED=true` — provider terms/settings explicitly confirm no training or product-improvement use of Nova submissions
 - `GEMINI_VERIFIED_AT` — ISO-8601 verification timestamp
 
 These switches are attestations, not automatic proof. Do not set the cost/access/privacy attestations until the current account entitlement and official terms have been checked. Keep the flags false if any uncertainty remains. Google's published Gemini API terms currently say free-tier content may be used to improve Google products. Therefore Gemini 4 Hydrogen's free tier does **not** satisfy Nova's requested opt-out on the currently documented terms. Do not activate Hydrogen on the free tier. A paid tier is not an acceptable workaround under Nova's strict $0 rule. Reassess only if Google provides an applicable no-training setting or contractual option that preserves the $0 requirement. No API call occurs during application startup.
