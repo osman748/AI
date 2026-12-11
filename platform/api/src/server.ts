@@ -78,6 +78,39 @@ const asyncRoute = (fn: (req: AuthRequest, res: express.Response) => Promise<unk
 const registerSchema = z.object({ name: z.string().trim().min(2).max(80), email: z.string().trim().email().max(254), password: z.string().min(12).max(128) });
 const loginSchema = z.object({ email: z.string().email(), password: z.string().min(1).max(128) });
 const safeUser = (u: { id: string; name: string; email: string; role: UserRole }) => ({ id: u.id, name: u.name, email: u.email, role: u.role });
+
+async function refreshLessonMastery(userId: string, lessonId: string) {
+  const revoke = async () => {
+    await prisma.lessonMastery.deleteMany({ where: { userId, lessonId } });
+    return null;
+  };
+  const lesson = await prisma.lesson.findUnique({
+    where: { id: lessonId },
+    select: { id: true, masteryThreshold: true, requiresPracticalEvidence: true, quiz: { select: { id: true, passingScore: true, published: true } } }
+  });
+  if (!lesson?.quiz?.published) return revoke();
+  const quiz = lesson.quiz;
+  const best = await prisma.quizAttempt.findFirst({
+    where: { userId, quizId: quiz.id },
+    orderBy: [{ score: "desc" }, { submittedAt: "desc" }]
+  });
+  if (!best || best.totalPoints <= 0) return revoke();
+  const scorePercent = Math.floor((best.score / best.totalPoints) * 100);
+  const threshold = Math.max(lesson.masteryThreshold, quiz.passingScore);
+  if (scorePercent < threshold) return revoke();
+  if (lesson.requiresPracticalEvidence) {
+    const approved = await prisma.lessonEvidence.findFirst({
+      where: { userId, lessonId, status: "ACCEPTED", kind: { in: ["PRACTICAL", "PROOF"] } },
+      select: { id: true }
+    });
+    if (!approved) return revoke();
+  }
+  return prisma.lessonMastery.upsert({
+    where: { userId_lessonId: { userId, lessonId } },
+    create: { userId, lessonId, assessmentScore: scorePercent, passingScore: threshold },
+    update: { assessmentScore: scorePercent, passingScore: threshold }
+  });
+}
 function issueToken(user: { id: string; name: string; email: string; role: UserRole; sessionVersion?: number }) {
   const secret = process.env.JWT_SECRET;
   if (!secret || secret.length < 32) throw new Error("Set JWT_SECRET to a random value of at least 32 characters.");
@@ -269,7 +302,7 @@ app.patch("/api/instructor/courses/:courseId", authenticate, allowRoles("INSTRUC
 }));
 
 app.post("/api/instructor/courses/:courseId/lessons", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
-  const parsed = z.object({ title: z.string().trim().min(3).max(180), summary: z.string().trim().min(5).max(1000), body: z.string().max(50000).default(""), position: z.number().int().min(1).optional(), published: z.boolean().default(false) }).safeParse(req.body);
+  const parsed = z.object({ title: z.string().trim().min(3).max(180), summary: z.string().trim().min(5).max(1000), body: z.string().max(50000).default(""), position: z.number().int().min(1).optional(), published: z.boolean().default(false), requiresPracticalEvidence: z.boolean().default(false), masteryThreshold: z.number().int().min(50).max(100).default(80) }).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Invalid lesson details.", details: parsed.error.flatten() });
   const course = await prisma.course.findUnique({ where: { id: req.params.courseId } });
   if (!course) return res.status(404).json({ error: "Course not found." });
@@ -352,12 +385,20 @@ app.patch("/api/instructor/evidence/:evidenceId/review", authenticate, allowRole
     where: { id: existing.id },
     data: { status: parsed.data.status, feedback: parsed.data.feedback, score: parsed.data.score ?? null, reviewedById: req.user!.id, reviewedAt: new Date() }
   });
+  const mastery = await refreshLessonMastery(existing.userId, existing.lessonId);
+  const lesson = await prisma.lesson.findUnique({ where: { id: existing.lessonId }, select: { courseId: true, quiz: { select: { id: true } } } });
   if (evidence.status !== "ACCEPTED") {
     const otherAccepted = await prisma.lessonEvidence.findFirst({ where: { userId: existing.userId, lessonId: existing.lessonId, status: "ACCEPTED" }, select: { id: true } });
-    if (!otherAccepted) await prisma.lessonProgress.deleteMany({ where: { userId: existing.userId, lessonId: existing.lessonId } });
+    if (!otherAccepted) {
+      await prisma.lessonProgress.deleteMany({ where: { userId: existing.userId, lessonId: existing.lessonId } });
+      if (!lesson?.quiz) await prisma.certificate.updateMany({ where: { userId: existing.userId, courseId: lesson?.courseId, revokedAt: null }, data: { revokedAt: new Date() } });
+    }
   }
-  await audit(req, "LESSON_EVIDENCE_REVIEWED", "LessonEvidence", evidence.id, { status: evidence.status });
-  return res.json({ evidence });
+  if (lesson?.quiz && !mastery) {
+    await prisma.certificate.updateMany({ where: { userId: existing.userId, courseId: lesson.courseId, revokedAt: null }, data: { revokedAt: new Date() } });
+  }
+  await audit(req, "LESSON_EVIDENCE_REVIEWED", "LessonEvidence", evidence.id, { status: evidence.status, masteryAwarded: Boolean(mastery) });
+  return res.json({ evidence, mastery });
 }));
 
 app.get("/api/me/dashboard", authenticate, asyncRoute(async (req, res) => {
@@ -450,12 +491,18 @@ app.post("/api/lessons/:lessonId/complete", authenticate, asyncRoute(async (req,
 
 app.post("/api/instructor/courses/:courseId/quizzes", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
   const questionSchema = z.object({ prompt: z.string().trim().min(5).max(2000), options: z.array(z.string().trim().min(1).max(500)).min(2).max(8), correctAnswer: z.string().min(1).max(500), explanation: z.string().max(2000).default(""), points: z.number().int().min(1).max(100).default(1) });
-  const parsed = z.object({ title: z.string().trim().min(3).max(180), description: z.string().max(2000).default(""), published: z.boolean().default(false), maxAttempts: z.number().int().min(1).max(100).nullable().optional(), questions: z.array(questionSchema).min(1).max(50) }).safeParse(req.body);
+  const parsed = z.object({ title: z.string().trim().min(3).max(180), description: z.string().max(2000).default(""), published: z.boolean().default(false), maxAttempts: z.number().int().min(1).max(100).nullable().optional(), lessonId: z.string().min(1).nullable().optional(), passingScore: z.number().int().min(50).max(100).default(80), questions: z.array(questionSchema).min(1).max(50) }).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Invalid quiz details.", details: parsed.error.flatten() });
   const course = await prisma.course.findUnique({ where: { id: req.params.courseId }, select: { id: true } });
   if (!course) return res.status(404).json({ error: "Course not found." });
+  if (parsed.data.lessonId) {
+    const lesson = await prisma.lesson.findFirst({ where: { id: parsed.data.lessonId, courseId: course.id }, select: { id: true } });
+    if (!lesson) return res.status(400).json({ error: "The selected lesson does not belong to this programme." });
+    const existingQuiz = await prisma.quiz.findUnique({ where: { lessonId: lesson.id }, select: { id: true } });
+    if (existingQuiz) return res.status(409).json({ error: "This lesson already has an attached quiz." });
+  }
   for (const q of parsed.data.questions) if (!q.options.includes(q.correctAnswer)) return res.status(400).json({ error: "Each correct answer must exactly match one of its options." });
-  const quiz = await prisma.quiz.create({ data: { course: { connect: { id: course.id } }, title: parsed.data.title, description: parsed.data.description, published: parsed.data.published, maxAttempts: parsed.data.maxAttempts, questions: { create: parsed.data.questions.map((q, i) => ({ ...q, position: i + 1 })) } }, include: { questions: { select: { id: true, prompt: true, options: true, explanation: true, points: true, position: true } } } });
+  const quiz = await prisma.quiz.create({ data: { course: { connect: { id: course.id } }, ...(parsed.data.lessonId ? { lesson: { connect: { id: parsed.data.lessonId } } } : {}), title: parsed.data.title, description: parsed.data.description, published: parsed.data.published, maxAttempts: parsed.data.maxAttempts, passingScore: parsed.data.passingScore, questions: { create: parsed.data.questions.map((q, i) => ({ ...q, position: i + 1 })) } }, include: { questions: { select: { id: true, prompt: true, options: true, explanation: true, points: true, position: true } } } });
   await audit(req, "QUIZ_CREATED", "Quiz", quiz.id);
   return res.status(201).json({ quiz });
 }));
@@ -488,8 +535,9 @@ app.post("/api/quizzes/:quizId/attempts", authenticate, asyncRoute(async (req, r
   const score = scored.reduce((n, a) => n + a.pointsAwarded, 0);
   const totalPoints = quiz.questions.reduce((n, q) => n + q.points, 0);
   const attempt = await prisma.quizAttempt.create({ data: { quiz: { connect: { id: quiz.id } }, user: { connect: { id: req.user!.id } }, score, totalPoints, answers: { create: scored.map(({ questionId, ...answer }) => ({ ...answer, question: { connect: { id: questionId } } })) } }, include: { answers: { include: { question: { select: { prompt: true, explanation: true, correctAnswer: true, points: true, position: true } } } } } });
-  await audit(req, "QUIZ_ATTEMPT_SUBMITTED", "QuizAttempt", attempt.id, { score, totalPoints });
-  return res.status(201).json({ attempt });
+  const mastery = quiz.lessonId ? await refreshLessonMastery(req.user!.id, quiz.lessonId) : null;
+  await audit(req, "QUIZ_ATTEMPT_SUBMITTED", "QuizAttempt", attempt.id, { score, totalPoints, masteryAwarded: Boolean(mastery) });
+  return res.status(201).json({ attempt, mastery, passed: Math.floor((score / Math.max(totalPoints, 1)) * 100) >= quiz.passingScore });
 }));
 
 app.get("/api/me/quiz-attempts", authenticate, asyncRoute(async (req, res) => {
@@ -558,30 +606,27 @@ app.get("/api/me/certificates", authenticate, asyncRoute(async (req, res) => {
 app.post("/api/courses/:courseId/certificate", authenticate, asyncRoute(async (req, res) => {
   const course = await prisma.course.findFirst({
     where: { OR: [{ id: req.params.courseId }, { slug: req.params.courseId }], published: true },
-    include: { lessons: { where: { published: true }, select: { id: true } } }
+    include: { lessons: { where: { published: true }, select: { id: true, quiz: { select: { id: true } } } } }
   });
   if (!course) return res.status(404).json({ error: "Course not found." });
   if (!course.lessons.length) return res.status(409).json({ error: "This programme has no published lessons to certify." });
   const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: req.user!.id, courseId: course.id } } });
   if (!enrollment && req.user!.role === "LEARNER") return res.status(403).json({ error: "Course enrolment required." });
-  const completed = await prisma.lessonProgress.count({
-    where: { userId: req.user!.id, completed: true, lessonId: { in: course.lessons.map(lesson => lesson.id) } }
-  });
-  if (completed !== course.lessons.length) return res.status(409).json({ error: "Complete every published lesson before requesting a certificate.", completedLessons: completed, totalLessons: course.lessons.length });
-  const acceptedEvidence = await prisma.lessonEvidence.findMany({
-    where: { userId: req.user!.id, status: "ACCEPTED", lessonId: { in: course.lessons.map(lesson => lesson.id) } },
-    select: { lessonId: true },
-    distinct: ["lessonId"]
-  });
-  if (acceptedEvidence.length !== course.lessons.length) return res.status(409).json({
-    error: "Instructor-accepted evidence is required for every published lesson before a certificate can be issued.",
-    acceptedEvidenceLessons: acceptedEvidence.length,
-    totalLessons: course.lessons.length
-  });
+  const assessedLessons = course.lessons.filter(lesson => lesson.quiz);
+  const legacyLessons = course.lessons.filter(lesson => !lesson.quiz);
+  const legacyIds = legacyLessons.map(lesson => lesson.id);
+  const [masteredLessons, completed, acceptedEvidence] = await Promise.all([
+    assessedLessons.length ? prisma.lessonMastery.count({ where: { userId: req.user!.id, lessonId: { in: assessedLessons.map(lesson => lesson.id) } } }) : Promise.resolve(0),
+    legacyIds.length ? prisma.lessonProgress.count({ where: { userId: req.user!.id, completed: true, lessonId: { in: legacyIds } } }) : Promise.resolve(0),
+    legacyIds.length ? prisma.lessonEvidence.findMany({ where: { userId: req.user!.id, status: "ACCEPTED", lessonId: { in: legacyIds } }, select: { lessonId: true }, distinct: ["lessonId"] }) : Promise.resolve([])
+  ]);
+  if (masteredLessons !== assessedLessons.length) return res.status(409).json({ error: "Demonstrate mastery of every lesson with an attached assessment before requesting a certificate.", masteredLessons, totalAssessedLessons: assessedLessons.length });
+  if (completed !== legacyLessons.length) return res.status(409).json({ error: "Complete every lesson without an attached assessment before requesting a certificate.", completedLessons: completed, totalLegacyLessons: legacyLessons.length });
+  if (acceptedEvidence.length !== legacyLessons.length) return res.status(409).json({ error: "Instructor-accepted evidence is required for every lesson without an attached assessment.", acceptedEvidenceLessons: acceptedEvidence.length, totalLegacyLessons: legacyLessons.length });
   const certificate = await prisma.certificate.upsert({
     where: { userId_courseId: { userId: req.user!.id, courseId: course.id } },
     create: { userId: req.user!.id, courseId: course.id, certificateNumber: "NOVA-" + randomUUID().toUpperCase() },
-    update: {},
+    update: { revokedAt: null },
     include: { course: { select: { title: true, year: true } }, user: { select: { name: true } } }
   });
   await audit(req, "CERTIFICATE_ISSUED", "Certificate", certificate.id);
@@ -594,6 +639,7 @@ app.get("/api/certificates/:certificateNumber/verify", asyncRoute(async (req, re
     include: { course: { select: { title: true, year: true } }, user: { select: { name: true } } }
   });
   if (!certificate) return res.status(404).json({ valid: false, error: "Certificate not found." });
+  if (certificate.revokedAt) return res.json({ valid: false, error: "This certificate has been revoked because the learner no longer meets the programme requirements.", certificate: { certificateNumber: certificate.certificateNumber, learnerName: certificate.user.name, courseTitle: certificate.course.title, year: certificate.course.year, issuedAt: certificate.issuedAt, revokedAt: certificate.revokedAt } });
   return res.json({ valid: true, certificate: { certificateNumber: certificate.certificateNumber, learnerName: certificate.user.name, courseTitle: certificate.course.title, year: certificate.course.year, issuedAt: certificate.issuedAt } });
 }));
 
