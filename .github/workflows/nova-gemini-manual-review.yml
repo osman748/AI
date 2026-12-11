@@ -43,7 +43,7 @@ jobs:
         working-directory: platform/api
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-4-hydrogen' }}
           GEMINI_ENABLED: ${{ vars.GEMINI_ENABLED }}
           GEMINI_ACCESS_VERIFIED: ${{ vars.GEMINI_ACCESS_VERIFIED }}
           GEMINI_ZERO_COST_VERIFIED: ${{ vars.GEMINI_ZERO_COST_VERIFIED }}
