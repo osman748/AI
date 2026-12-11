@@ -206,7 +206,7 @@ function CourseAuthoring({courses}){
    <button className="primary" onClick={createCourse} disabled={busy||!courseTitle.trim()}>Create programme draft</button>
   </div>
   <div className="authoring-form">
-  <label>Programme<select value={courseId} onChange={e=>setCourseId(e.target.value)}><option value="">Choose a programme…</option>{remoteCourses.map(c=><option key={c.id} value={c.id}>{c.discipline||"Computer Science"} · Year {c.year} — {c.title}</option>)}</select></label>
+  <label>Programme<select value={courseId} onChange={e=>{setCourseId(e.target.value);setLessonId('');}}><option value="">Choose a programme…</option>{remoteCourses.map(c=><option key={c.id} value={c.id}>{c.discipline||"Computer Science"} · Year {c.year} — {c.title}</option>)}</select></label>
   <button className="secondary" onClick={publishCourse} disabled={busy||!courseId}>Publish selected programme</button>
   <label>Content type<select value={kind} onChange={e=>setKind(e.target.value)}><option value="lesson">Lesson</option><option value="quiz">Multiple-choice quiz</option><option value="assignment">Assignment</option></select></label>
   <label>Title<input value={title} onChange={e=>setTitle(e.target.value)} placeholder="Content title"/></label>
