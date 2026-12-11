@@ -1,0 +1,56 @@
+name: Nova manual Gemini specialist review
+
+on:
+  workflow_dispatch:
+    inputs:
+      objective:
+        description: "What should Gemini review?"
+        required: true
+        type: string
+      file_path:
+        description: "Repository file path (only platform/api/src, platform/app/src or docs)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nova-gemini-manual-review
+  cancel-in-progress: false
+
+jobs:
+  specialist-review:
+    name: Read-only Gemini review
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out selected branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: platform/api/package-lock.json
+
+      - name: Install API dependencies
+        working-directory: platform/api
+        run: npm ci
+
+      - name: Run manually requested review
+        working-directory: platform/api
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-4-hydrogen' }}
+          GEMINI_ENABLED: ${{ vars.GEMINI_ENABLED }}
+          GEMINI_ACCESS_VERIFIED: ${{ vars.GEMINI_ACCESS_VERIFIED }}
+          GEMINI_ZERO_COST_VERIFIED: ${{ vars.GEMINI_ZERO_COST_VERIFIED }}
+          GEMINI_NO_OVERAGE_VERIFIED: ${{ vars.GEMINI_NO_OVERAGE_VERIFIED }}
+          GEMINI_PRIVACY_REVIEWED: ${{ vars.GEMINI_PRIVACY_REVIEWED }}
+          GEMINI_DATA_USE_OPTOUT_VERIFIED: ${{ vars.GEMINI_DATA_USE_OPTOUT_VERIFIED }}
+          GEMINI_VERIFIED_AT: ${{ vars.GEMINI_VERIFIED_AT }}
+          REVIEW_OBJECTIVE: ${{ inputs.objective }}
+          REVIEW_PATH: ${{ inputs.file_path }}
+        run: npx tsx scripts/gemini-review.ts
