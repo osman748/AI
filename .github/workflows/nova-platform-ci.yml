@@ -74,7 +74,7 @@ jobs:
           node-version: 22
       - run: npm install
       - name: Start isolated MinIO object storage
-        run: docker run -d --name nova-minio -p 9000:9000 -e MINIO_ROOT_USER=nova-ci-access -e MINIO_ROOT_PASSWORD=nova-ci-secret-password minio/minio:latest server /data
+        run: docker run -d --name nova-minio -p 9000:9000 -e MINIO_ROOT_USER=nova-ci-access -e MINIO_ROOT_PASSWORD=nova-ci-secret-password quay.io/minio/minio:latest server /data
       - name: Create isolated CI object-storage bucket
         run: |
           node --input-type=module <<'NODE'
