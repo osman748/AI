@@ -208,10 +208,17 @@ app.get("/api/auth/verify-email", asyncRoute(async (req, res) => {
   if (!parsed.success) return res.status(400).send("Invalid verification link.");
   const record = await prisma.authToken.findUnique({ where: { tokenHash: hashAuthToken(parsed.data.token) } });
   if (!record || record.type !== "EMAIL_VERIFICATION" || record.usedAt || record.expiresAt <= new Date()) return res.status(400).send("This verification link is invalid or has expired. Request a new one from Nova.");
-  await prisma.$transaction([
-    prisma.user.update({ where: { id: record.userId }, data: { emailVerifiedAt: new Date() } }),
-    prisma.authToken.update({ where: { id: record.id }, data: { usedAt: new Date() } })
-  ]);
+  const now = new Date();
+  const consumed = await prisma.$transaction(async tx => {
+    const claimed = await tx.authToken.updateMany({
+      where: { id: record.id, type: "EMAIL_VERIFICATION", usedAt: null, expiresAt: { gt: now } },
+      data: { usedAt: now }
+    });
+    if (claimed.count !== 1) return false;
+    await tx.user.update({ where: { id: record.userId }, data: { emailVerifiedAt: now } });
+    return true;
+  });
+  if (!consumed) return res.status(400).send("This verification link is invalid or has expired. Request a new one from Nova.");
   return res.status(200).type("html").send("<!doctype html><html><head><meta charset=\"utf-8\"><title>Nova email verified</title></head><body style=\"font-family:Arial,sans-serif;max-width:560px;margin:4rem auto;padding:1rem\"><h1>Email verified</h1><p>Your Nova email address has been verified. You can now return to Nova and sign in.</p><a href=\"" + frontendPublicUrl() + "\">Open Nova</a></body></html>");
 }));
 
@@ -247,12 +254,19 @@ app.post("/api/auth/reset-password", asyncRoute(async (req, res) => {
   const record = await prisma.authToken.findUnique({ where: { tokenHash: hashAuthToken(parsed.data.token) } });
   if (!record || record.type !== "PASSWORD_RESET" || record.usedAt || record.expiresAt <= new Date()) return res.status(400).json({ error: "This password reset link is invalid or has expired." });
   const passwordHash = await bcrypt.hash(parsed.data.password, 12);
-  await prisma.$transaction([
-    prisma.user.update({ where: { id: record.userId }, data: { passwordHash, sessionVersion: { increment: 1 } } }),
-    prisma.authToken.update({ where: { id: record.id }, data: { usedAt: new Date() } }),
-    prisma.authToken.updateMany({ where: { userId: record.userId, type: "PASSWORD_RESET", usedAt: null }, data: { usedAt: new Date() } })
-  ]);
-  await prisma.auditEvent.create({ data: { actorId: record.userId, action: "PASSWORD_RESET", entity: "User", entityId: record.userId } });
+  const now = new Date();
+  const consumed = await prisma.$transaction(async tx => {
+    const claimed = await tx.authToken.updateMany({
+      where: { id: record.id, type: "PASSWORD_RESET", usedAt: null, expiresAt: { gt: now } },
+      data: { usedAt: now }
+    });
+    if (claimed.count !== 1) return false;
+    await tx.user.update({ where: { id: record.userId }, data: { passwordHash, sessionVersion: { increment: 1 } } });
+    await tx.authToken.updateMany({ where: { userId: record.userId, type: "PASSWORD_RESET", usedAt: null }, data: { usedAt: now } });
+    await tx.auditEvent.create({ data: { actorId: record.userId, action: "PASSWORD_RESET", entity: "User", entityId: record.userId } });
+    return true;
+  });
+  if (!consumed) return res.status(400).json({ error: "This password reset link is invalid or has expired." });
   return res.json({ message: "Password updated. Sign in with your new password." });
 }));
 
