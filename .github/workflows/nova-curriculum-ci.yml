@@ -5,11 +5,13 @@ on:
     paths:
       - "lessons/**"
       - "scripts/audit-curriculum.mjs"
+      - "scripts/audit-disciplinary-curricula.mjs"
       - ".github/workflows/nova-curriculum-ci.yml"
   pull_request:
     paths:
       - "lessons/**"
       - "scripts/audit-curriculum.mjs"
+      - "scripts/audit-disciplinary-curricula.mjs"
       - ".github/workflows/nova-curriculum-ci.yml"
 
 jobs:
@@ -20,5 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate the seven-year curriculum structure and report teaching gaps
+      - name: Validate the seven-year computer science curriculum structure and report teaching gaps
         run: node scripts/audit-curriculum.mjs
+      - name: Audit additional faculty pathways
+        run: node scripts/audit-disciplinary-curricula.mjs
