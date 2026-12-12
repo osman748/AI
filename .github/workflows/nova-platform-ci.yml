@@ -12,6 +12,8 @@ on:
     paths:
       - "platform/app/**"
       - "platform/api/**"
+      - "lessons/**"
+      - "scripts/**"
       - ".github/workflows/nova-platform-ci.yml"
   workflow_dispatch:
 
