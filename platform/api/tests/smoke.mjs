@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { spawn } from "node:child_process";
 import { setTimeout as sleep } from "node:timers/promises";
 import { PrismaClient } from "@prisma/client";
@@ -67,7 +68,7 @@ try {
   }});
   courseId = created.course.id;
   const lesson = await request(`/api/instructor/courses/${courseId}/lessons`, { method: "POST", token: instructorToken, body: {
-    title: "Integration lesson", summary: "A valid lesson summary for testing.", body: "Test lesson body.", published: true
+    title: "Integration lesson", summary: "A valid lesson summary for testing.", body: "Test lesson body.", published: true, requiresPracticalEvidence: true, masteryThreshold: 90
   }});
   const secondLesson = await request(`/api/instructor/courses/${courseId}/lessons`, { method: "POST", token: instructorToken, body: {
     title: "Second integration lesson", summary: "A second published lesson for certificate evidence coverage.", body: "Second test lesson body.", published: true
@@ -76,8 +77,8 @@ try {
     title: "Integration assignment", instructions: "Write a short response to validate submission and grading.", maxPoints: 10, published: true
   }});
   const quiz = await request(`/api/instructor/courses/${courseId}/quizzes`, { method: "POST", token: instructorToken, body: {
-    title: "Integration quiz", description: "A one-question integration quiz.", published: true,
-    questions: [{ prompt: "Which value is correct?", options: ["A", "B"], correctAnswer: "A", explanation: "A is correct.", points: 2 }]
+    title: "Integration quiz", description: "A one-question integration quiz.", published: true, lessonId: lesson.lesson.id, passingScore: 80,
+    questions: [{ prompt: "Which value is correct?", options: ["A", "B"], correctAnswer: "A", explanation: "A is correct.", points: 17 }, { prompt: "Which statement is correct?", options: ["A", "B"], correctAnswer: "A", explanation: "A is also correct.", points: 3 }]
   }});
   await request(`/api/instructor/courses/${courseId}`, { method: "PATCH", token: instructorToken, body: { published: true } });
   const catalogue = await request("/api/courses");
@@ -98,9 +99,9 @@ try {
   const selfReview = await fetch(base + "/api/instructor/evidence/" + instructorOwnEvidence.evidence.id + "/review", { method: "PATCH", headers: { authorization: "Bearer " + instructorToken, "content-type": "application/json" }, body: JSON.stringify({ status: "ACCEPTED", score: 100, feedback: "This must be blocked." }) });
   assert(selfReview.status === 403, "An instructor must not review their own evidence.");
   const preReviewProgress = await fetch(base + `/api/courses/${courseId}/lessons/1/complete`, { method: "POST", headers: { authorization: "Bearer " + learnerToken } });
-  assert(preReviewProgress.status === 403, "Lesson mastery must be blocked until instructor-accepted evidence exists.");
+  assert(preReviewProgress.status === 200, "Study completion should be recorded independently of instructor-accepted mastery evidence.");
   const secondLessonProgress = await fetch(base + `/api/courses/${courseId}/lessons/2/complete`, { method: "POST", headers: { authorization: "Bearer " + learnerToken } });
-  assert(secondLessonProgress.status === 403, "A learner must not complete a second lesson without accepted evidence.");
+  assert(secondLessonProgress.status === 200, "Study completion should be recordable before instructor-accepted evidence exists.");
   const certificateBeforeReview = await fetch(base + `/api/courses/${courseId}/certificate`, { method: "POST", headers: { Authorization: `Bearer ${learnerToken}` } });
   const certificateBeforeReviewBody = await certificateBeforeReview.json();
   assert(certificateBeforeReview.status === 409, "A certificate must be blocked before all lessons are completed and instructor evidence is accepted.");
@@ -118,29 +119,35 @@ try {
   assert(duplicateCourseProgress?.acceptedEvidenceLessons === 1 && duplicateCourseProgress?.totalLessons === 2, "Multiple accepted artifacts for one lesson must count as evidence for only one lesson.");
   await request("/api/instructor/evidence/" + evidence.evidence.id + "/review", { method: "PATCH", token: instructorToken, body: { status: "REVIEWED", score: 70, feedback: "Review updated." } });
   const remainingEvidenceProgress = await request("/api/me/progress", { token: learnerToken });
-  assert(remainingEvidenceProgress.progress?.some(item => item.lesson.id === lesson.lesson.id && item.completed), "One remaining accepted artifact must preserve mastery.");
+  assert(remainingEvidenceProgress.progress?.some(item => item.lesson.id === lesson.lesson.id && item.completed), "One remaining accepted artifact must not erase separate study completion.");
   await request("/api/instructor/evidence/" + duplicateEvidence.evidence.id + "/review", { method: "PATCH", token: instructorToken, body: { status: "REVIEWED", score: 70, feedback: "Review updated." } });
   const revokedEvidenceProgress = await request("/api/me/progress", { token: learnerToken });
-  assert(!revokedEvidenceProgress.progress?.some(item => item.lesson.id === lesson.lesson.id && item.completed), "Mastery must be revoked when no accepted artifact remains.");
+  assert(revokedEvidenceProgress.progress?.some(item => item.lesson.id === lesson.lesson.id && item.completed), "Rejecting evidence must not erase the learner’s separate study-completion record.");
   await request("/api/instructor/evidence/" + duplicateEvidence.evidence.id + "/review", { method: "PATCH", token: instructorToken, body: { status: "ACCEPTED", score: 96, feedback: "Evidence accepted again." } });
   const restoredEvidenceProgress = await request(`/api/courses/${courseId}/lessons/1/complete`, { method: "POST", token: learnerToken });
-  assert(restoredEvidenceProgress.progress?.completed === true, "Accepted evidence must unlock mastery again.");
+  assert(restoredEvidenceProgress.progress?.completed === true, "Study completion must remain available after evidence is re-approved.");
   const secondLessonEvidence = await request(`/api/lessons/${secondLesson.lesson.id}/evidence`, { method: "POST", token: learnerToken, body: { kind: "PRACTICAL", content: "Implemented the second lesson task, included a reproducible test and explained the result." } });
   const secondLessonBeforeReview = await fetch(base + `/api/courses/${courseId}/lessons/2/complete`, { method: "POST", headers: { authorization: "Bearer " + learnerToken } });
-  assert(secondLessonBeforeReview.status === 403, "Pending evidence must not unlock lesson mastery.");
+  assert(secondLessonBeforeReview.status === 200, "Study completion must be independent of pending instructor evidence.");
   await request("/api/instructor/evidence/" + secondLessonEvidence.evidence.id + "/review", { method: "PATCH", token: instructorToken, body: { status: "ACCEPTED", score: 90, feedback: "Second lesson evidence meets the stated criteria." } });
   const secondLessonAcceptedProgress = await request(`/api/courses/${courseId}/lessons/2/complete`, { method: "POST", token: learnerToken });
-  assert(secondLessonAcceptedProgress.progress?.completed === true, "Accepted second-lesson evidence did not unlock mastery progress.");
+  assert(secondLessonAcceptedProgress.progress?.completed === true, "Second-lesson study completion did not persist after evidence review.");
   const publishedQuizzes = await request(`/api/courses/${courseId}/quizzes`, { token: learnerToken });
   assert(publishedQuizzes.quizzes?.length === 1, "Learner cannot see the published quiz.");
+  const lessonAssessment = await request(`/api/lessons/${lesson.lesson.id}/assessment`, { token: learnerToken });
+  assert(lessonAssessment.assessment?.id === quiz.quiz.id && lessonAssessment.assessment.passingScore === 80 && lessonAssessment.masteryThreshold === 90, "Lesson assessment endpoint did not return its attached quiz and effective threshold.");
+  assert(!Object.prototype.hasOwnProperty.call(lessonAssessment.assessment.questions[0], "correctAnswer"), "Lesson assessment endpoint must not expose correct answers before submission.");
   const question = publishedQuizzes.quizzes[0].questions[0];
-  const attempt = await request(`/api/quizzes/${quiz.quiz.id}/attempts`, { method: "POST", token: learnerToken, body: { answers: [{ questionId: question.id, answer: "A" }] } });
-  assert(attempt.attempt.score === 2, "Quiz scoring did not award expected points.");
+  const belowThreshold = await request(`/api/quizzes/${quiz.quiz.id}/attempts`, { method: "POST", token: learnerToken, body: { answers: [{ questionId: question.id, answer: "A" }, { questionId: lessonAssessment.assessment.questions[1].id, answer: "B" }] } });
+  assert(belowThreshold.attempt.score === 17 && belowThreshold.passed === false && !belowThreshold.mastery, "A score below the lesson mastery threshold must not be reported as passing or award mastery.");
+  const attempt = await request(`/api/quizzes/${quiz.quiz.id}/attempts`, { method: "POST", token: learnerToken, body: { answers: [{ questionId: question.id, answer: "A" }, { questionId: lessonAssessment.assessment.questions[1].id, answer: "A" }] } });
+  assert(attempt.attempt.score === 20 && attempt.passed === true, "Quiz scoring did not honor the effective lesson mastery threshold.");
+  assert(attempt.mastery?.lessonId === lesson.lesson.id && attempt.mastery.assessmentScore === 100, "A passing lesson quiz plus accepted practical evidence must award mastery.");
   const submission = await request(`/api/assignments/${assignment.assignment.id}/submissions`, { method: "POST", token: learnerToken, body: { content: "Integration test response." } });
   await request(`/api/instructor/submissions/${submission.submission.id}/grade`, { method: "POST", token: instructorToken, body: { score: 9, feedback: "Good test submission." } });
   const dashboard = await request("/api/me/dashboard", { token: learnerToken });
   assert(dashboard.courseProgress?.some(item => item.courseId === courseId && item.totalLessons === 2 && item.acceptedEvidenceLessons === 2), "Learner dashboard did not include the enrolled programme.");
-  assert(dashboard.quizAttempts?.length === 1 && dashboard.submissions?.length === 1, "Learner dashboard did not include assessment history.");
+  assert(dashboard.quizAttempts?.length === 2 && dashboard.submissions?.length === 1, "Learner dashboard did not include assessment history.");
   assert(dashboard.evidence?.some(item => item.id === duplicateEvidence.evidence.id && item.status === "ACCEPTED"), "Learner dashboard did not include the currently accepted lesson evidence.");
   await prisma.user.update({ where: { id: instructorId }, data: { role: "ADMIN" } });
   const adminLogin = await request("/api/auth/login", { method: "POST", body: { email: instructorEmail, password } });
@@ -161,13 +168,15 @@ try {
   const uploadBytes = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { method: "PUT", headers: { Authorization: "Bearer " + learnerToken, "content-type": "application/octet-stream" }, body: Buffer.alloc(1234, "x") });
   assert(uploadBytes.status === 503, "Private file proxy must fail closed when storage credentials are absent in CI.");
   const outsiderUploadBytes = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { method: "PUT", headers: { Authorization: "Bearer " + outsider.token, "content-type": "application/octet-stream" }, body: Buffer.alloc(1234, "x") });
-  assert(outsiderUploadBytes.status === 403, "A different learner must not upload bytes to another learner's file.");
+  assert(outsiderUploadBytes.status === 403, "A different learner must not upload bytes to another learner file.");
   const outsiderDownloadBytes = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { headers: { Authorization: "Bearer " + outsider.token } });
+  assert(outsiderDownloadBytes.status === 403, "A different learner must not download another learner private file bytes.");
+  assert(outsiderDownloadBytes.status === 403, "A different learner must not download another learner private file bytes.");
   assert(outsiderDownloadBytes.status === 403, "A different learner must not download another learner's file bytes.");
   const deniedFile = await fetch(base + "/api/files/" + fileRecord.asset.id, { headers: { Authorization: "Bearer " + adminLogin.token } });
   assert(deniedFile.status === 200, "Administrator file access should be allowed.");
   const history = await request("/api/me/quiz-attempts", { token: learnerToken });
-  assert(history.attempts?.[0]?.answers?.length === 1, "Quiz attempt review data is missing.");
+  assert(history.attempts?.[0]?.answers?.length === 2, "Quiz attempt review data is missing.");
   const grades = await request("/api/me/submissions", { token: learnerToken });
   assert(grades.submissions?.[0]?.score === 9 && grades.submissions?.[0]?.feedback === "Good test submission.", "Learner cannot retrieve grading feedback.");
   const progress = await request(`/api/courses/${courseId}/lessons/1/complete`, { method: "POST", token: learnerToken });
@@ -176,12 +185,62 @@ try {
   assert(certificate.certificate?.certificateNumber?.startsWith("NOVA-"), "Course completion certificate was not issued.");
   const verified = await request(`/api/certificates/${certificate.certificate.certificateNumber}/verify`);
   assert(verified.valid === true && verified.certificate.learnerName === "Nova Test Learner", "Public certificate verification failed.");
+  const revokedEvidence = await request("/api/instructor/evidence/" + duplicateEvidence.evidence.id + "/review", { method: "PATCH", token: instructorToken, body: { status: "RETURNED", score: 0, feedback: "Revoke the final qualifying practical evidence for the certificate test." } });
+  assert(revokedEvidence.mastery === null, "Returning the final approved practical evidence must revoke lesson mastery.");
+  const invalidCertificate = await request("/api/certificates/" + certificate.certificate.certificateNumber + "/verify");
+  assert(invalidCertificate.valid === false && Boolean(invalidCertificate.certificate?.revokedAt), "Public verification must reject a certificate after supporting mastery is revoked.");
+  const restoredEvidence = await request("/api/instructor/evidence/" + duplicateEvidence.evidence.id + "/review", { method: "PATCH", token: instructorToken, body: { status: "ACCEPTED", score: 96, feedback: "Practical evidence re-approved after correction." } });
+  assert(restoredEvidence.mastery?.lessonId === lesson.lesson.id, "Re-approving practical evidence must restore mastery when the learner has a passing quiz.");
+  const reissuedCertificate = await request("/api/courses/" + courseId + "/certificate", { method: "POST", token: learnerToken });
+  assert(reissuedCertificate.certificate?.certificateNumber === certificate.certificate.certificateNumber && reissuedCertificate.certificate?.revokedAt === null, "Re-earning mastery must reactivate the existing certificate number.");
+  const reverifiedCertificate = await request("/api/certificates/" + certificate.certificate.certificateNumber + "/verify");
+  assert(reverifiedCertificate.valid === true, "A reactivated certificate must verify successfully.");
+  const secondLessonQuiz = await request(`/api/instructor/courses/${courseId}/quizzes`, { method: "POST", token: instructorToken, body: {
+    title: "Second lesson mastery quiz", description: "A published assessment added after certification.", published: true, lessonId: secondLesson.lesson.id, passingScore: 80,
+    questions: [{ prompt: "Which value is correct?", options: ["A", "B"], correctAnswer: "A", explanation: "A is correct.", points: 2 }]
+  }});
+  const invalidatedByAssessment = await request(`/api/certificates/${certificate.certificate.certificateNumber}/verify`);
+  assert(invalidatedByAssessment.valid === false && Boolean(invalidatedByAssessment.certificate?.revokedAt), "Adding a published lesson assessment must invalidate an existing certificate until the new requirement is met.");
+  const secondAssessment = await request(`/api/lessons/${secondLesson.lesson.id}/assessment`, { token: learnerToken });
+  assert(secondAssessment.assessment?.id === secondLessonQuiz.quiz.id, "New lesson-linked assessment was not exposed to the enrolled learner.");
+  const secondAttempt = await request(`/api/quizzes/${secondLessonQuiz.quiz.id}/attempts`, { method: "POST", token: learnerToken, body: { answers: [{ questionId: secondAssessment.assessment.questions[0].id, answer: "A" }] } });
+  assert(secondAttempt.mastery?.lessonId === secondLesson.lesson.id, "A passing quiz should award mastery when the lesson does not require practical evidence.");
+  const reissuedAfterNewAssessment = await request(`/api/courses/${courseId}/certificate`, { method: "POST", token: learnerToken });
+  assert(reissuedAfterNewAssessment.certificate?.certificateNumber === certificate.certificate.certificateNumber && reissuedAfterNewAssessment.certificate?.revokedAt === null, "Completing a newly added assessment should reactivate the same certificate.");
+  const thirdLesson = await request(`/api/instructor/courses/${courseId}/lessons`, { method: "POST", token: instructorToken, body: {
+    title: "Third integration lesson", summary: "A newly published lesson invalidates the old certificate.", body: "New lesson body.", published: true
+  }});
+  assert(thirdLesson.lesson?.id, "A new published lesson could not be created.");
+  const invalidatedByNewLesson = await request(`/api/certificates/${certificate.certificate.certificateNumber}/verify`);
+  assert(invalidatedByNewLesson.valid === false && Boolean(invalidatedByNewLesson.certificate?.revokedAt), "Adding a new published lesson must invalidate previously issued course certificates.");
+  const blockedAfterNewLesson = await fetch(base + `/api/courses/${courseId}/certificate`, { method: "POST", headers: { Authorization: `Bearer ${learnerToken}` } });
+  assert(blockedAfterNewLesson.status === 409, "A new published lesson must block certificate re-issuance until its completion and evidence requirements are met.");
   const users = await request("/api/admin/users?limit=100", { token: adminLogin.token });
   assert(users.users?.some(user => user.id === learnerId), "Administrator user listing is missing the learner.");
   const changedRole = await request(`/api/admin/users/${learnerId}/role`, { method: "PATCH", token: adminLogin.token, body: { role: "INSTRUCTOR" } });
   assert(changedRole.user?.role === "INSTRUCTOR", "Administrator role management did not update the account.");
   const audit = await request("/api/admin/audit-events?limit=50", { token: adminLogin.token });
   assert(audit.events?.some(event => event.action === "USER_ROLE_CHANGED"), "Administrator audit log is missing the role change.");
+  const resetToken = "nova-smoke-reset-token-" + suffix;
+  await prisma.authToken.create({ data: { userId: learnerId, type: "PASSWORD_RESET", tokenHash: createHash("sha256").update(resetToken).digest("hex"), expiresAt: new Date(Date.now() + 60_000) } });
+  const resetPassword = "NovaNewIntegrationPass456!";
+  const resetRequests = await Promise.all([1, 2].map(() => fetch(base + "/api/auth/reset-password", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ token: resetToken, password: resetPassword })
+  })));
+  assert(resetRequests.filter(response => response.status === 200).length === 1 && resetRequests.filter(response => response.status === 400).length === 1, "A password reset token must be consumed exactly once under concurrent requests.");
+  const newLogin = await request("/api/auth/login", { method: "POST", body: { email: learnerEmail, password: resetPassword } });
+  assert(newLogin.token, "The new password did not authenticate after a successful reset.");
+  const oldSession = await fetch(base + "/api/auth/me", { headers: { Authorization: "Bearer " + learnerToken } });
+  assert(oldSession.status === 401, "Password reset must revoke existing sessions.");
+  const verificationToken = "nova-smoke-verification-token-" + suffix;
+  await prisma.user.update({ where: { id: learnerId }, data: { emailVerifiedAt: null } });
+  await prisma.authToken.create({ data: { userId: learnerId, type: "EMAIL_VERIFICATION", tokenHash: createHash("sha256").update(verificationToken).digest("hex"), expiresAt: new Date(Date.now() + 60_000) } });
+  const verificationRequests = await Promise.all([1, 2].map(() => fetch(base + "/api/auth/verify-email?token=" + encodeURIComponent(verificationToken))));
+  assert(verificationRequests.filter(response => response.status === 200).length === 1 && verificationRequests.filter(response => response.status === 400).length === 1, "An email verification token must be consumed exactly once under concurrent requests.");
+  const verifiedUser = await prisma.user.findUnique({ where: { id: learnerId } });
+  assert(Boolean(verifiedUser?.emailVerifiedAt), "A successfully consumed email verification token must verify the account.");
+  console.log("PASS: atomic single-use password reset and email verification tokens under concurrent requests; password reset revokes existing sessions.");
   console.log("PASS: registration, roles, course/lesson/quiz/assignment authoring, publishing, enrolment, quiz scoring/history, assignment grading, accepted-evidence-gated mastery, instructor review, learner dashboard and lesson progress.");
 } catch (error) {
   console.error(error);

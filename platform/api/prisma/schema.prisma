@@ -54,6 +54,7 @@ model User {
   auditEvents    AuditEvent[] @relation("ActorEvents")
   fileAssets     FileAsset[]
   certificates   Certificate[]
+  lessonMastery  LessonMastery[]
   authTokens     AuthToken[]
 }
 
@@ -83,8 +84,12 @@ model Lesson {
   body        String           @default("")
   position    Int
   published   Boolean          @default(false)
+  masteryThreshold Int         @default(80)
+  requiresPracticalEvidence Boolean @default(false)
   progress    LessonProgress[]
   evidence    LessonEvidence[]
+  mastery     LessonMastery[]
+  quiz        Quiz?
   createdAt   DateTime         @default(now())
   updatedAt   DateTime         @updatedAt
   @@unique([courseId, position])
@@ -187,6 +192,9 @@ model Quiz {
   description String         @default("")
   published   Boolean        @default(false)
   maxAttempts Int?
+  lessonId    String? @unique
+  lesson      Lesson? @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+  passingScore Int @default(80)
   questions   QuizQuestion[]
   attempts    QuizAttempt[]
   createdAt   DateTime       @default(now())
@@ -252,10 +260,24 @@ model Certificate {
   courseId          String
   certificateNumber String   @unique
   issuedAt          DateTime @default(now())
+  revokedAt         DateTime?
   user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   course            Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
   @@unique([userId, courseId])
   @@index([userId, issuedAt])
+}
+
+model LessonMastery {
+  id              String @id @default(cuid())
+  userId          String
+  lessonId        String
+  assessmentScore Int
+  passingScore    Int
+  demonstratedAt  DateTime @default(now())
+  user            User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson          Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  @@unique([userId, lessonId])
+  @@index([userId, demonstratedAt])
 }
 
 model AuthToken {

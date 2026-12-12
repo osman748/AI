@@ -104,3 +104,15 @@
 .physics-result { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid var(--line, #d7dce3); border-radius: 10px; }
 .physics-result span { color: var(--muted, #667085); font-size: .85rem; }
 .physics-result strong { font-size: 1.05rem; }
+
+
+.lesson-assessment-panel{border:1px solid var(--line,#dfe3e8);border-radius:14px;padding:18px;margin:18px 0;background:var(--surface,#fff)}
+.lesson-question{border:1px solid var(--line,#dfe3e8);border-radius:10px;padding:14px;margin:14px 0;min-width:0}
+.lesson-question legend{font-weight:650;padding:0 6px}
+.lesson-question legend small{font-weight:400;color:var(--muted,#687385)}
+.answer-option{display:flex;align-items:flex-start;gap:9px;padding:8px 4px;cursor:pointer}
+.answer-option input{margin-top:4px}
+@media(max-width:640px){.lesson-assessment-panel{padding:14px}.lesson-question{padding:10px}}
+
+.assessment-feedback{background:var(--surface-muted,#f6f8fa);border-radius:10px;padding:12px;margin-top:14px}
+.assessment-feedback p{margin:8px 0}
