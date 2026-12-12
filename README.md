@@ -38,7 +38,7 @@ The importer logs the section count for every year and confirms the 250-section 
 - A live private-storage startup check that writes, heads, reads and deletes a temporary object in the private Neon bucket.
 - Interactive Python practice using browser-based WebAssembly execution, a Boolean gate simulator, a polynomial/derivative workspace, a step-by-step bubble/insertion sort visualizer, a CPU scheduling simulator (FCFS, non-preemptive SJF and Round Robin), a recursive-descent compiler/parser playground, a 2D graphics transformation workspace, a DNA sequence-alignment lab, a defensive STRIDE threat-modelling workspace, an embedded register/bit-mask simulator, a DFA automata simulator, a virtual-memory page-table/TLB simulator, a TF-IDF retrieval and ranking lab, a TCP handshake and sequence-number simulator, a Raft quorum and log-replication simulator, a linear-regression/gradient-descent workspace, and an isolated SQLite SQL studio.
 
-The API never exposes storage credentials or signed storage URLs to the browser. CI runs an isolated S3-compatible object store and verifies authenticated upload, exact-byte download, ownership isolation and deletion. The live storage connectivity self-test has passed. A manual learner-facing upload/download acceptance test is still required.
+The API never exposes storage credentials or signed storage URLs to the browser. The live storage connectivity self-test has passed. A manual learner-facing upload/download acceptance test is still required.
 
 ## Verification
 
