@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { spawn } from "node:child_process";
 import { setTimeout as sleep } from "node:timers/promises";
 import { PrismaClient } from "@prisma/client";
@@ -218,6 +219,26 @@ try {
   assert(changedRole.user?.role === "INSTRUCTOR", "Administrator role management did not update the account.");
   const audit = await request("/api/admin/audit-events?limit=50", { token: adminLogin.token });
   assert(audit.events?.some(event => event.action === "USER_ROLE_CHANGED"), "Administrator audit log is missing the role change.");
+  const resetToken = "nova-smoke-reset-token-" + suffix;
+  await prisma.authToken.create({ data: { userId: learnerId, type: "PASSWORD_RESET", tokenHash: createHash("sha256").update(resetToken).digest("hex"), expiresAt: new Date(Date.now() + 60_000) } });
+  const resetPassword = "NovaNewIntegrationPass456!";
+  const resetRequests = await Promise.all([1, 2].map(() => fetch(base + "/api/auth/reset-password", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ token: resetToken, password: resetPassword })
+  })));
+  assert(resetRequests.filter(response => response.status === 200).length === 1 && resetRequests.filter(response => response.status === 400).length === 1, "A password reset token must be consumed exactly once under concurrent requests.");
+  const newLogin = await request("/api/auth/login", { method: "POST", body: { email: learnerEmail, password: resetPassword } });
+  assert(newLogin.token, "The new password did not authenticate after a successful reset.");
+  const oldSession = await fetch(base + "/api/auth/me", { headers: { Authorization: "Bearer " + learnerToken } });
+  assert(oldSession.status === 401, "Password reset must revoke existing sessions.");
+  const verificationToken = "nova-smoke-verification-token-" + suffix;
+  await prisma.user.update({ where: { id: learnerId }, data: { emailVerifiedAt: null } });
+  await prisma.authToken.create({ data: { userId: learnerId, type: "EMAIL_VERIFICATION", tokenHash: createHash("sha256").update(verificationToken).digest("hex"), expiresAt: new Date(Date.now() + 60_000) } });
+  const verificationRequests = await Promise.all([1, 2].map(() => fetch(base + "/api/auth/verify-email?token=" + encodeURIComponent(verificationToken))));
+  assert(verificationRequests.filter(response => response.status === 200).length === 1 && verificationRequests.filter(response => response.status === 400).length === 1, "An email verification token must be consumed exactly once under concurrent requests.");
+  const verifiedUser = await prisma.user.findUnique({ where: { id: learnerId } });
+  assert(Boolean(verifiedUser?.emailVerifiedAt), "A successfully consumed email verification token must verify the account.");
+  console.log("PASS: atomic single-use password reset and email verification tokens under concurrent requests; password reset revokes existing sessions.");
   console.log("PASS: registration, roles, course/lesson/quiz/assignment authoring, publishing, enrolment, quiz scoring/history, assignment grading, accepted-evidence-gated mastery, instructor review, learner dashboard and lesson progress.");
 } catch (error) {
   console.error(error);
