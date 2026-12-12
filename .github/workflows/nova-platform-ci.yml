@@ -62,42 +62,12 @@ jobs:
     env:
       DATABASE_URL: postgresql://nova:nova_test_password@localhost:5432/nova?schema=public
       JWT_SECRET: ci-only-not-a-production-secret-123456789
-      AWS_ENDPOINT_URL_S3: http://localhost:9000
-      AWS_REGION: us-east-1
-      AWS_ACCESS_KEY_ID: nova-ci-access
-      AWS_SECRET_ACCESS_KEY: nova-ci-secret-password
-      NOVA_STORAGE_BUCKET: nova-ci-files
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install
-      - name: Start isolated MinIO object storage
-        run: docker run -d --name nova-minio -p 9000:9000 -e MINIO_ROOT_USER=nova-ci-access -e MINIO_ROOT_PASSWORD=nova-ci-secret-password quay.io/minio/minio:latest server /data
-      - name: Create isolated CI object-storage bucket
-        run: |
-          node --input-type=module <<'NODE'
-          import { CreateBucketCommand, S3Client } from "@aws-sdk/client-s3";
-          const client = new S3Client({
-            endpoint: process.env.AWS_ENDPOINT_URL_S3,
-            region: process.env.AWS_REGION,
-            forcePathStyle: true,
-            credentials: { accessKeyId: process.env.AWS_ACCESS_KEY_ID, secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY }
-          });
-          let lastError;
-          for (let attempt = 1; attempt <= 30; attempt++) {
-            try {
-              await client.send(new CreateBucketCommand({ Bucket: process.env.NOVA_STORAGE_BUCKET }));
-              console.log("Created isolated MinIO bucket for API smoke tests.");
-              process.exit(0);
-            } catch (error) {
-              lastError = error;
-              await new Promise(resolve => setTimeout(resolve, 1000));
-            }
-          }
-          throw lastError;
-          NODE
       - run: npx prisma validate
       - run: npm run db:generate
       - run: npm run db:migrate
