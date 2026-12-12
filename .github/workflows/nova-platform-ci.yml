@@ -56,19 +56,6 @@ jobs:
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
-      minio:
-        image: minio/minio:latest
-        env:
-          MINIO_ROOT_USER: nova-ci-access
-          MINIO_ROOT_PASSWORD: nova-ci-secret-password
-        ports:
-          - 9000:9000
-        options: >-
-          --health-cmd "curl -f http://localhost:9000/minio/health/live || exit 1"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 20
-        command: server /data
     defaults:
       run:
         working-directory: platform/api
@@ -86,6 +73,8 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - name: Start isolated MinIO object storage
+        run: docker run -d --name nova-minio -p 9000:9000 -e MINIO_ROOT_USER=nova-ci-access -e MINIO_ROOT_PASSWORD=nova-ci-secret-password minio/minio:latest server /data
       - name: Create isolated CI object-storage bucket
         run: |
           node --input-type=module <<'NODE'
