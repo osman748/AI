@@ -1,6 +1,6 @@
 # Nova interdisciplinary Year 5 curricula
 
-**Open resources:** [Nova's curated open academic resource catalogue](../../docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](../../docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
+**Open resources:** [Nova's curated open academic resource catalogue](../../../docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](../../../docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
 
 
 Each faculty pathway contains four thematic blocks, expanded into three daily lessons each (12 lessons per course). The sequence moves from conceptual foundations to analysis and applied evaluation. Open resources are suggestions; verify edition, access terms, local regulations and current data before assigning them.
