@@ -64,7 +64,7 @@ async function main() {
       const markdown = await readFile(path.join(repoRoot, relative), "utf8");
       const prefix = spec.prefix || (spec.year === 7 ? `${path.basename(relative, ".md").toUpperCase()} · ` : "");
       const disciplineMarkdown = spec.discipline
-        ? markdown.split(/^## /m).filter(section => section.startsWith(`${spec.discipline} · Day `)).map(section => `## ${section}`).join("\\n")
+        ? markdown.split(/^## /m).filter(section => section.startsWith(`${spec.discipline} · Day `)).map(section => `## ${section}`).join("\n")
         : markdown;
       sections.push(...extractSections(disciplineMarkdown, spec.mode, prefix));
     }
