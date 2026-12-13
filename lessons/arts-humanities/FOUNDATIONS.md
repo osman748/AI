@@ -1,6 +1,6 @@
 # Arts and Humanities Foundations — 21-Day Interdisciplinary Curriculum
 
-**Open resources:** [Nova's curated open academic resource catalogue](../../docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](../../docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
+**Open resources:** [Nova's curated open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](https://github.com/osman748/AI/blob/main/docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
 
 
 **Programme position:** Introductory interdisciplinary pathway across history, philosophy, literature, languages, cultural studies, religion, art, music, media and creative practice. It is not an accredited degree or professional qualification.
