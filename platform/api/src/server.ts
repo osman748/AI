@@ -935,11 +935,19 @@ app.post("/api/forums/:slug/threads/:threadId/replies", authenticate, forumLimit
 app.post("/api/forums/reports", authenticate, forumLimiter, asyncRoute(async (req, res) => {
   const parsed = forumReportSchema.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Provide a valid target and a clear report reason." });
-  const target = parsed.data.targetType === "THREAD"
-    ? await prisma.forumThread.findUnique({ where: { id: parsed.data.targetId }, select: { id: true } })
-    : await prisma.forumReply.findUnique({ where: { id: parsed.data.targetId }, select: { id: true, thread: { select: { id: true } } } });
-  if (!target) return res.status(404).json({ error: "Reported content was not found." });
-  const report = await prisma.forumReport.create({ data: { reporterId: req.user!.id, targetType: parsed.data.targetType, reason: parsed.data.reason, threadId: parsed.data.targetType === "THREAD" ? target.id : (target as { thread: { id: string } }).thread.id, replyId: parsed.data.targetType === "REPLY" ? target.id : null } });
+  let threadId: string;
+  let replyId: string | null = null;
+  if (parsed.data.targetType === "THREAD") {
+    const target = await prisma.forumThread.findUnique({ where: { id: parsed.data.targetId }, select: { id: true } });
+    if (!target) return res.status(404).json({ error: "Reported content was not found." });
+    threadId = target.id;
+  } else {
+    const target = await prisma.forumReply.findUnique({ where: { id: parsed.data.targetId }, select: { id: true, thread: { select: { id: true } } } });
+    if (!target) return res.status(404).json({ error: "Reported content was not found." });
+    threadId = target.thread.id;
+    replyId = target.id;
+  }
+  const report = await prisma.forumReport.create({ data: { reporterId: req.user!.id, targetType: parsed.data.targetType, reason: parsed.data.reason, threadId, replyId } });
   await audit(req, "FORUM_CONTENT_REPORTED", "ForumReport", report.id, { targetType: parsed.data.targetType });
   return res.status(201).json({ report: { id: report.id, status: report.status } });
 }));
