@@ -830,7 +830,7 @@ app.post("/api/support", authenticate, supportLimiter, asyncRoute(async (req, re
         method: "POST",
         headers: { Authorization: "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json" },
         body: JSON.stringify({
-          from: process.env.EMAIL_FROM,
+          from: novaEmailFrom(),
           to: [process.env.NOVA_SUPPORT_EMAIL],
           subject: "[Nova support] " + parsed.data.subject,
           text: `Ticket: ${ticketId}\nFrom: ${req.user!.name} <${req.user!.email}>\nCategory: ${parsed.data.category}\n\n${parsed.data.message}`
