@@ -11,7 +11,7 @@ The WordPress site is the public information/resource site. The React applicatio
 
 ## Current Computer Science programme
 
-The repository contains a seven-year CS pathway with **250 instructional sections** imported into seven programme records. The initial additional faculty pathways include 20-day Mathematics and Physics foundations, followed by a 23-day Engineering Foundations pathway and a 22-day Chemistry Foundations pathway and a 22-day Biology Foundations pathway:
+The repository contains a seven-year CS pathway with **250 instructional sections** imported into seven programme records. The initial additional faculty pathways include 20-day Mathematics and Physics foundations, followed by a 23-day Engineering Foundations pathway and a 22-day Chemistry Foundations pathway and a 22-day Biology Foundations pathway and a 20-day Arts and Humanities Foundations pathway:
 
 | Year | Sections | Main emphasis |
 |---|---:|---|
