@@ -65,7 +65,7 @@ courses.push({ slug: "chemistry-foundations", year: 1, discipline: "Chemistry", 
 ] });
 
 
-courses.push({ slug: "biology-foundations", year: 1, discipline: "Biology", title: "Biology Foundations", description: "A 20-day life-sciences pathway covering cells, macromolecules, metabolism, genetics, evolution, ecology, physiology, microbiology, immunology, biotechnology, bioinformatics and conservation.", lessons: [
+courses.push({ slug: "biology-foundations", year: 1, discipline: "Biology", title: "Biology Foundations", description: "A 22-day life-sciences pathway covering cells, macromolecules, metabolism, genetics, evolution, ecology, physiology, microbiology, immunology, biotechnology, bioinformatics and conservation.", lessons: [
  ["Biology as a science", "Evaluate biological evidence, systems and levels of organisation."],
  ["Cell theory and cell organisation", "Compare prokaryotic and eukaryotic cell structures."],
  ["Biological macromolecules", "Connect carbohydrates, lipids, proteins and nucleic acids to function."],
