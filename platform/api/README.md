@@ -4,7 +4,7 @@ Express + TypeScript API, PostgreSQL and Prisma. This is the first persistent ba
 
 ## REST API reference
 
-The API is documented in the OpenAPI 3.1 specification at [openapi.json](./openapi.json). It inventories all 56 registered operations across 50 paths, including authentication, courses, lessons, quizzes, assignments, evidence, certificates, private files, research, support and administration. The specification is an endpoint inventory; endpoint-specific field validation and response contracts remain authoritative in the implementation and tests.
+The API is documented in the OpenAPI 3.1 specification at [openapi.json](./openapi.json). It inventories all 57 registered operations across 51 paths, including authentication, courses, lessons, quizzes, assignments, evidence, certificates, private files, research, support and administration. The specification is served publicly at `GET /api/openapi.json`. The specification is an endpoint inventory; endpoint-specific field validation and response contracts remain authoritative in the implementation and tests.
 
 Production base URL: https://nova-api-nnq6.onrender.com
 
