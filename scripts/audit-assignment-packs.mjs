@@ -2,8 +2,8 @@ import { readFile } from "node:fs/promises";
 
 const source = await readFile("platform/api/prisma/extended-assignment-packs.ts", "utf8");
 const keys = [...source.matchAll(/^\s+\["([^"]+)", \{$/gm)].map(match => match[1]);
-const titles = [...source.matchAll(/^\s+title: ("(?:[^"\\]|\\.)*"),?$/gm)].map(match => JSON.parse(match[1]));
-const instructions = [...source.matchAll(/^\s+instructions: ("(?:[^"\\]|\\.)*"),$/gm)].map(match => JSON.parse(match[1]));
+const titles = source.split("\n").filter(line => line.trimStart().startsWith("title: ")).map(line => JSON.parse(line.trim().slice(7).replace(/,$/, "")));
+const instructions = source.split("\n").filter(line => line.trimStart().startsWith("instructions: ")).map(line => JSON.parse(line.trim().slice(14).replace(/,$/, "")));
 const required = ["Purpose and task","Required submission","Academic standards","Resources and access","Assessment rubric (100 points)","Accessibility and integrity"];
 let failed = false;
 if (keys.length !== 40 || new Set(keys).size !== 40) { console.error("Expected 40 unique faculty/year assignment keys; found " + keys.length); failed = true; }
