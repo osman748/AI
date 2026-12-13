@@ -2,6 +2,7 @@ import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
 import { extendedCourses } from "./extended-courses.js";
 import { extendedAssignmentPacks } from "./extended-assignment-packs.js";
+import { extendedCourseAssessmentPacks } from "./extended-course-assessment-packs.js";
 const prisma = new PrismaClient();
 
 const courses: Array<{ slug: string; year: number; discipline?: string; title: string; description: string; lessons: string[][] }> = [
@@ -305,26 +306,22 @@ async function main() {
       update: { year: c.year, title: c.title, description: c.description, discipline: c.discipline, published: true },
       create: { slug: c.slug, year: c.year, title: c.title, description: c.description, discipline: c.discipline, published: true }
     });
+    const assessmentPack = extendedCourseAssessmentPacks[`${c.discipline}:${c.year}`];
+    if (!assessmentPack || assessmentPack.questions.length !== 3) throw new Error(`Missing targeted course assessment for ${c.discipline} Year ${c.year}`);
     const quizTitle = `${c.discipline} Year ${c.year} Programme Mastery Check`;
     const quizFound = await prisma.quiz.findFirst({ where: { courseId: course.id, title: quizTitle } });
     const quiz = quizFound
-      ? await prisma.quiz.update({ where: { id: quizFound.id }, data: { published: true, description: "Programme-level synthesis check: evidence, method, reproducibility, limitations and ethical practice." } })
-      : await prisma.quiz.create({ data: { courseId: course.id, title: quizTitle, description: "Programme-level synthesis check: evidence, method, reproducibility, limitations and ethical practice.", published: true, passingScore: 80 } });
-    const questions = [
-      [`What makes a ${c.discipline} conclusion defensible?`, ["A clear question, appropriate method, traceable evidence and stated limitations.", "A confident statement without evidence.", "A result selected only because it supports an initial opinion.", "A conclusion that hides assumptions."], "A clear question, appropriate method, traceable evidence and stated limitations.", "A defensible conclusion is supported by appropriate evidence and transparent reasoning."],
-      ["Why should assumptions be stated?", ["They define the scope and conditions under which reasoning or a model is valid.", "They guarantee that a result is correct.", "They can replace evidence.", "They are only needed when a calculation fails."], "They define the scope and conditions under which reasoning or a model is valid.", "Assumptions determine how a method should be interpreted and where it may fail."],
-      ["Which practice improves reproducibility?", ["Record sources, versions, inputs, methods and transformations.", "Keep data cleaning undocumented.", "Report only the preferred result.", "Remove all uncertainty estimates."], "Record sources, versions, inputs, methods and transformations.", "A transparent record allows others to inspect and repeat the work."],
-      ["How should conflicting evidence be handled?", ["Compare quality, context and methods, then explain uncertainty.", "Ignore evidence that disagrees.", "Average incompatible measurements without analysis.", "Claim that disagreement proves all views are equally valid."], "Compare quality, context and methods, then explain uncertainty.", "Evidence must be evaluated by its relevance, reliability and limitations."],
-      ["What belongs in an ethical project review?", ["Potential harms, consent or permissions, privacy, fairness and accountability.", "Only the expected grade.", "Only the project budget.", "Nothing if the work is online."], "Potential harms, consent or permissions, privacy, fairness and accountability.", "Ethical practice considers impacts on people, communities, data subjects and the environment."]
-    ];
-    for (let i = 0; i < questions.length; i++) {
-      const [prompt, options, correctAnswer, explanation] = questions[i] as [string, string[], string, string];
+      ? await prisma.quiz.update({ where: { id: quizFound.id }, data: { published: true, description: assessmentPack.description, passingScore: 80 } })
+      : await prisma.quiz.create({ data: { courseId: course.id, title: quizTitle, description: assessmentPack.description, published: true, passingScore: 80 } });
+    for (let i = 0; i < assessmentPack.questions.length; i++) {
+      const question = assessmentPack.questions[i];
       await prisma.quizQuestion.upsert({
         where: { quizId_position: { quizId: quiz.id, position: i + 1 } },
-        update: { prompt, options, correctAnswer, explanation, points: 2 },
-        create: { quizId: quiz.id, prompt, options, correctAnswer, explanation, points: 2, position: i + 1 }
+        update: { prompt: question.prompt, options: question.options, correctAnswer: question.correctAnswer, explanation: question.explanation, points: 2 },
+        create: { quizId: quiz.id, prompt: question.prompt, options: question.options, correctAnswer: question.correctAnswer, explanation: question.explanation, points: 2, position: i + 1 }
       });
     }
+    await prisma.quizQuestion.deleteMany({ where: { quizId: quiz.id, position: { gt: assessmentPack.questions.length } } });
     const assignmentPack = extendedAssignmentPacks[`${c.discipline}:${c.year}`];
     if (!assignmentPack) throw new Error(`Missing course-specific assignment brief for ${c.discipline} Year ${c.year}`);
     const assignment = await prisma.assignment.findFirst({ where: { courseId: course.id } });
