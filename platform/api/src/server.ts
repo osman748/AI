@@ -864,6 +864,8 @@ const forumReplySchema = z.object({ body: z.string().trim().min(2).max(10000) })
 const forumReportSchema = z.object({ targetType: z.enum(["THREAD", "REPLY"]), targetId: z.string().min(1).max(80), reason: z.string().trim().min(10).max(2000) });
 const requireCourseForumAccess = async (userId: string, category: { kind: string; courseId: string | null }) => {
   if (category.kind !== "COURSE" || !category.courseId) return true;
+  const member = await prisma.user.findUnique({ where: { id: userId }, select: { role: true } });
+  if (member?.role === "ADMIN" || member?.role === "INSTRUCTOR") return true;
   const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId, courseId: category.courseId } }, select: { status: true } });
   return enrollment?.status === "ACTIVE" || enrollment?.status === "COMPLETED";
 };
@@ -880,9 +882,14 @@ app.post("/api/forums/policy/accept", authenticate, asyncRoute(async (req, res) 
   return res.json({ policyVersion: currentForumPolicyVersion, accepted: true, acceptedAt: user.forumPolicyAcceptedAt });
 }));
 
-app.get("/api/forums", authenticate, asyncRoute(async (_req, res) => {
+app.get("/api/forums", authenticate, asyncRoute(async (req, res) => {
   await ensureForumCategories();
+  const member = await prisma.user.findUnique({ where: { id: req.user!.id }, select: { role: true } });
+  const courseIds = member?.role === "ADMIN" || member?.role === "INSTRUCTOR"
+    ? undefined
+    : (await prisma.enrollment.findMany({ where: { userId: req.user!.id, status: { in: ["ACTIVE", "COMPLETED"] } }, select: { courseId: true } })).map(item => item.courseId);
   const categories = await prisma.forumCategory.findMany({
+    where: courseIds === undefined ? undefined : { OR: [{ kind: { not: "COURSE" } }, { courseId: { in: courseIds } }] },
     orderBy: [{ kind: "asc" }, { name: "asc" }],
     include: { _count: { select: { threads: true } }, course: { select: { id: true, slug: true, title: true, discipline: true, year: true } } }
   });
