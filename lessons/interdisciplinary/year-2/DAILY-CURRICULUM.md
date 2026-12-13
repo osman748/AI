@@ -255,6 +255,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Explain the difference between a need and a specification.
 **Study references:** NASA Systems Engineering Handbook; INCOSE systems engineering overview.
 
+**Extended instruction and practical:** Translate stakeholder language into measurable acceptance criteria and trace each requirement to a design element and verification method. Distinguish functional requirements from constraints, interfaces and non-functional requirements. **Evidence:** submit a context diagram, requirements traceability matrix and three testable acceptance criteria for a Ghana-relevant water-monitoring or energy system. **Further study:** [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/).
+
 ## Engineering · Day 02: Engineering materials and selection
 **Learning outcomes:** compare materials using properties, environment and lifecycle constraints.
 **Core study:** Material selection balances stiffness, strength, toughness, corrosion resistance, manufacturability, cost and environmental impacts.
@@ -262,6 +264,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Build a weighted decision matrix and test how changing weights changes the result.
 **Check:** Why is the material with the highest strength not always the best choice?
 **Study references:** *Materials Science and Engineering* (Callister & Rethwisch); MIT OCW materials courses.
+
+**Extended instruction and practical:** Compare stiffness, strength, toughness, density, corrosion behaviour, joining and lifecycle cost rather than selecting by one property. State service temperature, loading and environmental exposure before ranking candidate materials. **Evidence:** submit a weighted decision matrix and sensitivity test showing whether the preferred material changes when cost or durability is prioritised. **Further study:** [MIT OpenCourseWare Materials Science](https://ocw.mit.edu/) and [Engineering LibreTexts](https://eng.libretexts.org/).
 
 ## Engineering · Day 03: Solid mechanics and failure
 **Learning outcomes:** calculate stress/strain and identify failure modes.
@@ -271,6 +275,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why can a slender column fail below material yield stress?
 **Study references:** OpenStax *University Physics*; MIT OCW mechanics of materials.
 
+**Extended instruction and practical:** Draw a free-body diagram before calculating axial stress, strain or bending response. Compare yielding, brittle fracture, fatigue and buckling, and explain why a nominal stress calculation alone cannot establish safe design. **Evidence:** submit a worked loading case, a failure-mode table and an explicit safety-factor assumption. **Further study:** [MIT Mechanical Engineering](https://catalog.mit.edu/degree-charts/mechanical-engineering-course-2/) and [FreeCAD](https://www.freecad.org/).
+
 ## Engineering · Day 04: Thermofluids and energy systems
 **Learning outcomes:** apply conservation of mass and energy to simple flow/thermal systems.
 **Core study:** Control-volume analysis tracks mass and energy crossing system boundaries. Real devices include losses and non-ideal behaviour.
@@ -278,6 +284,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Draw a boundary around a pump or heat exchanger and list energy interactions.
 **Check:** Why must system boundaries be explicit?
 **Study references:** NPTEL thermodynamics and fluid mechanics courses; OpenStax physics.
+
+**Extended instruction and practical:** Define the control volume and sign convention before applying mass and energy balances. Compare conduction, convection and radiation, then use continuity and pressure/height terms to analyse a simple flow system. **Evidence:** submit a labelled control-volume diagram, a calculation with units and a short statement of model assumptions. **Further study:** [OpenModelica](https://openmodelica.org/) and [OpenStax University Physics](https://openstax.org/details/books/university-physics-volume-2).
 
 ## Engineering · Day 05: Circuits, sensors and signal conditioning
 **Learning outcomes:** design a safe measurement chain from sensor to recorded value.
@@ -287,6 +295,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Distinguish resolution from accuracy.
 **Study references:** All About Circuits; NPTEL instrumentation courses.
 
+**Extended instruction and practical:** Trace the complete measurement chain from physical quantity to sensor, conditioning, analogue-to-digital conversion and recorded value. Include sensor range, calibration, noise, resolution and grounding; do not treat a displayed number as automatically accurate. **Evidence:** produce a block diagram and a calibration table using a simulated low-voltage sensor. **Further study:** [KiCad](https://www.kicad.org/) and [Qucs-S](https://ra3xdh.github.io/).
+
 ## Engineering · Day 06: Control systems
 **Learning outcomes:** explain feedback, stability and controller trade-offs.
 **Core study:** A feedback controller compares measured output with a setpoint. Proportional, integral and derivative actions have different effects on error and response.
@@ -294,6 +304,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Sketch a block diagram and identify sensor, controller, actuator, plant and disturbance.
 **Check:** Why can excessive controller gain cause oscillation?
 **Study references:** MIT OCW control systems; NPTEL control engineering.
+
+**Extended instruction and practical:** Distinguish open-loop from closed-loop control and identify the plant, sensor, controller, actuator and feedback signal. Use a first-order response to interpret time constant, overshoot and settling time before tuning gains. **Evidence:** submit a block diagram, step-response plot and explanation of one stability/performance trade-off. **Further study:** [Scilab/Xcos](https://www.scilab.org/) and [GNU Octave](https://octave.org/).
 
 ## Engineering · Day 07: CAD, drawings and tolerances
 **Learning outcomes:** communicate design intent through dimensioned drawings and tolerance schemes.
@@ -303,6 +315,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why does tighter tolerance usually increase cost?
 **Study references:** NPTEL engineering drawing; ASME Y14 overview (consult licensed standards where required).
 
+**Extended instruction and practical:** Model a simple part with constrained sketches and parametric features, then communicate it through orthographic views, dimensions and a tolerance scheme. Explain how datum choice and tolerance stack-up affect assembly. **Evidence:** submit a native CAD file, a dimensioned drawing and a short design-intent note. **Further study:** [FreeCAD](https://www.freecad.org/) and [LibreCAD](https://librecad.org/).
+
 ## Engineering · Day 08: Manufacturing and process planning
 **Learning outcomes:** select a manufacturing process based on geometry, material, volume and quality.
 **Core study:** Casting, machining, forming, joining and additive processes have different design limits, costs and quality controls.
@@ -310,6 +324,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Create a process plan with inspection gates and likely defects.
 **Check:** Why should design for manufacture be considered early?
 **Study references:** NPTEL manufacturing processes; MIT manufacturing resources.
+
+**Extended instruction and practical:** Select a manufacturing route by geometry, material, batch size, tolerance, finish, tooling and quality requirements. Compare subtractive, forming, joining and additive processes; identify inspection points and likely defects. **Evidence:** submit a process flow, operation sequence and inspection plan for a small component. **Further study:** [MIT OpenCourseWare Mechanical Engineering](https://ocw.mit.edu/) and [Engineering LibreTexts](https://eng.libretexts.org/).
 
 ## Engineering · Day 09: Reliability, safety and risk
 **Learning outcomes:** identify hazards and prioritise risk reduction.
@@ -319,6 +335,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why is PPE lower in the hierarchy than elimination?
 **Study references:** OSHA hierarchy of controls; NASA risk management handbook.
 
+**Extended instruction and practical:** Use a hazard register and failure-mode-and-effects analysis to separate severity, likelihood and detectability. Apply the hierarchy of controls and show how design changes reduce risk before relying on warnings or personal protective equipment. **Evidence:** submit an FMEA with ranked risks, mitigations, owners and residual-risk statements. **Further study:** [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/).
+
 ## Engineering · Day 10: Software, data and digital engineering
 **Learning outcomes:** explain how simulation, version control and data provenance support engineering.
 **Core study:** Models and simulations are only as reliable as assumptions, input data, validation and implementation. Versioned design records improve traceability.
@@ -327,6 +345,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Distinguish verification from validation.
 **Study references:** NASA Systems Engineering Handbook; NPTEL computational engineering.
 
+**Extended instruction and practical:** Treat engineering software as part of the evidence chain: document version, inputs, units, assumptions and validation checks. Compare analytical estimates with a numerical model and test sensitivity to mesh, time step or solver tolerance where applicable. **Evidence:** submit a reproducible calculation notebook and a verification note. **Further study:** [GNU Octave](https://octave.org/), [Python](https://www.python.org/) and [Jupyter](https://jupyter.org/).
+
 ## Engineering · Day 11: Sustainability and lifecycle thinking
 **Learning outcomes:** compare design alternatives across lifecycle stages.
 **Core study:** Lifecycle assessment considers extraction, production, transport, use and end-of-life. Functional units and system boundaries determine what comparisons mean.
@@ -334,6 +354,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Identify burden shifting in a product redesign.
 **Check:** Why can a product with lower use-phase energy still have higher total impact?
 **Study references:** UNEP lifecycle initiative; openLCA learning resources.
+
+**Extended instruction and practical:** Evaluate a design across material extraction, manufacture, transport, operation, maintenance and end-of-life. Avoid claiming that one option is greener without declaring the functional unit and system boundary. **Evidence:** submit a simplified lifecycle comparison and identify data gaps that could reverse the result. **Further study:** [UNEP Life Cycle Initiative](https://www.lifecycleinitiative.org/) and [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/).
 
 ## Engineering · Day 12: Integrated design review
 **Learning outcomes:** present a traceable concept with evidence, risks and test strategy.
@@ -344,6 +366,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Assessment:** Team or individual design dossier with explicit assumptions and review response.
 **Study references:** NASA Systems Engineering Handbook; INCOSE overview.
 
+**Extended instruction and practical:** Present a design as a traceable response to requirements, not as a collection of attractive drawings. Review interfaces, manufacturability, maintainability, safety, cost, verification and unresolved assumptions. **Evidence:** submit a design-review pack containing drawings, risk register, bill of materials, test plan and decision log. **Further study:** [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/).
+
 ## Chemistry · Day 01: Chemical thermodynamics
 **Learning outcomes:** distinguish enthalpy, entropy and Gibbs energy.
 **Core study:** Thermodynamics describes energy and spontaneity. A negative Gibbs energy change indicates thermodynamic favourability under stated conditions, not necessarily a fast reaction.
@@ -351,6 +375,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Interpret signs of ΔH and ΔS at different temperatures using ΔG=ΔH−TΔS.
 **Check:** Why does thermodynamic favourability not specify reaction rate?
 **Study references:** OpenStax *Chemistry 2e*; MIT OCW 5.60.
+
+**Extended instruction and practical:** Define the system and surroundings, select a sign convention and distinguish state functions from path-dependent heat and work. Use Gibbs energy to discuss spontaneity only at the stated temperature, pressure and composition; kinetics determines how quickly change occurs. **Evidence:** solve a ΔG calculation and explain why a favourable reaction may be slow. **Further study:** [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e) and [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/).
 
 ## Chemistry · Day 02: Molecular structure and spectroscopy
 **Learning outcomes:** connect molecular energy levels to absorption spectra.
@@ -360,6 +386,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why should a spectrum be interpreted with reference standards and sample context?
 **Study references:** OpenStax *Chemistry 2e*; LibreTexts analytical chemistry.
 
+**Extended instruction and practical:** Connect molecular symmetry and bond environment to spectral features. Compare UV-Vis electronic transitions with IR vibrational modes and explain why sample preparation, concentration and reference spectra matter. **Evidence:** annotate a supplied IR spectrum and justify two candidate functional groups while identifying one ambiguity. **Further study:** [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/) and [Chemistry LibreTexts](https://chem.libretexts.org/).
+
 ## Chemistry · Day 03: Reaction mechanisms and kinetics
 **Learning outcomes:** infer rate laws from data and distinguish mechanisms from net equations.
 **Core study:** Mechanisms are sequences of elementary steps. The experimentally determined rate law is not generally obtained by reading coefficients from the overall balanced equation.
@@ -367,6 +395,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Propose a mechanism consistent with a supplied rate law and identify what experiment could distinguish alternatives.
 **Check:** What is the rate-determining step in a simplified mechanism?
 **Study references:** OpenStax *Chemistry 2e*; MIT OCW 5.60.
+
+**Extended instruction and practical:** Distinguish an overall balanced equation from a proposed sequence of elementary steps. Use initial-rate data to infer reaction orders, then identify what additional experiment could distinguish two plausible mechanisms. **Evidence:** submit a rate-law derivation, units for the rate constant and a mechanism-evidence note. **Further study:** [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e) and [Chemistry LibreTexts](https://chem.libretexts.org/).
 
 ## Chemistry · Day 04: Advanced equilibrium and acid-base systems
 **Learning outcomes:** analyse coupled equilibria and buffer capacity qualitatively.
@@ -376,6 +406,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why is pH not a direct measure of total acid concentration?
 **Study references:** OpenStax *Chemistry 2e*; LibreTexts analytical chemistry.
 
+**Extended instruction and practical:** Compare reaction quotient Q with equilibrium constant K and predict the direction of net change. For buffer systems, state the valid range of the Henderson–Hasselbalch approximation and explain why dilution and strong-acid addition affect capacity differently. **Evidence:** calculate a buffer pH before and after a small addition and discuss the model limits. **Further study:** [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e) and [ChemCollective](https://chemcollective.org/).
+
 ## Chemistry · Day 05: Electrochemistry and energy storage
 **Learning outcomes:** connect cell potential, free energy and electrochemical operation.
 **Core study:** Cell voltage reflects redox driving force under defined conditions. Concentration, temperature and electrode state affect real-cell performance.
@@ -383,6 +415,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Compare battery capacity, voltage, energy density, power and cycle life as distinct metrics.
 **Check:** Why is voltage alone insufficient to compare batteries?
 **Study references:** OpenStax *Chemistry 2e*; NPTEL electrochemistry.
+
+**Extended instruction and practical:** Balance oxidation and reduction half-reactions, identify anode/cathode and relate cell potential to Gibbs energy. Compare ideal cell voltage with practical battery constraints such as internal resistance, capacity, cycle life and safety. **Evidence:** submit a galvanic-cell diagram, balanced reaction and a comparison of two storage chemistries. **Further study:** [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e) and [PubChem](https://pubchem.ncbi.nlm.nih.gov/).
 
 ## Chemistry · Day 06: Organic reaction pathways
 **Learning outcomes:** recognise functional-group transformations and reason about selectivity.
@@ -392,6 +426,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why should reaction conditions accompany a proposed mechanism?
 **Study references:** OpenStax *Organic Chemistry*; LibreTexts organic chemistry.
 
+**Extended instruction and practical:** Track electron movement using curved-arrow notation and identify nucleophile, electrophile, leaving group and reaction conditions. Compare substitution and elimination pathways while stating how substrate structure, solvent and temperature affect the outcome. **Evidence:** submit a mechanism with arrows, products and a brief selectivity explanation. **Further study:** [Chemistry LibreTexts Organic Chemistry](https://chem.libretexts.org/Bookshelves/Organic_Chemistry) and [OpenStax Organic Chemistry](https://openstax.org/subjects/science).
+
 ## Chemistry · Day 07: Stereochemistry and biomolecular chemistry
 **Learning outcomes:** interpret stereoisomers and explain why three-dimensional structure matters.
 **Core study:** Enantiomers and diastereomers differ in their spatial relationships; biological systems can respond differently to stereoisomers.
@@ -399,6 +435,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Identify chiral centres in supplied structures and discuss a biological consequence of stereospecific binding.
 **Check:** Are all molecules with a chiral centre optically active mixtures? Explain.
 **Study references:** OpenStax Organic Chemistry; OpenStax Biochemistry.
+
+**Extended instruction and practical:** Assign stereochemical descriptors from a three-dimensional structure and distinguish enantiomers, diastereomers and constitutional isomers. Relate molecular shape and non-covalent interactions to binding without assuming that a drawing alone proves biological activity. **Evidence:** submit labelled stereochemical structures and an explanation of one structure–function relationship. **Further study:** [Avogadro](https://avogadro.cc/) and [RCSB Protein Data Bank](https://www.rcsb.org/).
 
 ## Chemistry · Day 08: Analytical method validation
 **Learning outcomes:** evaluate calibration, selectivity, precision, accuracy and detection limits.
@@ -408,6 +446,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why does high R² not establish absence of bias?
 **Study references:** Eurachem method validation guide; IUPAC analytical terminology.
 
+**Extended instruction and practical:** Distinguish accuracy, precision, selectivity, sensitivity, detection limit, quantification limit and recovery. Use a calibration curve to estimate an unknown and inspect residuals before accepting a linear model. **Evidence:** submit calibration data, regression, residual plot and a validation checklist. **Further study:** [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/) and [PubChem](https://pubchem.ncbi.nlm.nih.gov/).
+
 ## Chemistry · Day 09: Environmental and green chemistry
 **Learning outcomes:** assess chemical processes through hazard, waste and lifecycle lenses.
 **Core study:** Green chemistry prioritises prevention, safer solvents, energy efficiency and renewable feedstocks where feasible. Hazard and exposure are related but distinct.
@@ -415,6 +455,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Redesign a process to reduce hazardous inputs without hiding trade-offs.
 **Check:** Why is “natural” not equivalent to “safe”?
 **Study references:** US EPA green chemistry; ACS Green Chemistry Institute.
+
+**Extended instruction and practical:** Evaluate a chemical process using atom economy, waste, hazard, solvent choice and energy demand. Distinguish hazard from exposure and avoid describing a substance as safe without context. **Evidence:** compare two hypothetical synthesis routes using a transparent metric table and identify missing environmental data. **Further study:** [Royal Society of Chemistry Education](https://edu.rsc.org/) and [UNEP](https://www.unep.org/).
 
 ## Chemistry · Day 10: Materials and polymer chemistry
 **Learning outcomes:** connect structure, processing and properties in materials.
@@ -424,6 +466,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why can recycling a polymer be technically difficult even when it is thermoplastic?
 **Study references:** OpenStax Chemistry; MIT OCW materials science.
 
+**Extended instruction and practical:** Relate monomer structure, chain architecture, crystallinity and cross-linking to polymer properties. Compare thermoplastics, thermosets and elastomers and connect material choice to temperature, load, degradation and recycling constraints. **Evidence:** submit a structure–property comparison for a packaging or water-system application. **Further study:** [Materials Project](https://materialsproject.org/) and [Chemistry LibreTexts](https://chem.libretexts.org/).
+
 ## Chemistry · Day 11: Computational chemistry and data literacy
 **Learning outcomes:** interpret model outputs and understand limits of computational prediction.
 **Core study:** Molecular models depend on approximations, parameterisation and validation. Visualisation is not experimental proof.
@@ -431,6 +475,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Document inputs, method, software version and uncertainty for a small open-source modelling exercise.
 **Check:** Why must a computational result be benchmarked?
 **Study references:** NIST Chemistry WebBook; Avogadro documentation; computational chemistry open course notes.
+
+**Extended instruction and practical:** Treat computational outputs as model-dependent predictions. Record molecular geometry, method, basis set or software assumptions where available, and compare predicted properties with experimental evidence. **Evidence:** build and inspect a small molecule in Avogadro and submit a reproducible record of the input and output. **Further study:** [Avogadro](https://avogadro.cc/) and [PubChem](https://pubchem.ncbi.nlm.nih.gov/).
 
 ## Chemistry · Day 12: Integrated analytical investigation
 **Learning outcomes:** design a safe, reproducible chemical investigation and communicate uncertainty.
@@ -440,6 +486,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Identify the strongest limitation in your method and how to reduce it.
 **Assessment:** Evidence-based analytical report; no hazardous synthesis or unsupervised wet-lab activity.
 **Study references:** Eurachem; NIST Chemistry WebBook; OpenStax Chemistry 2e.
+
+**Extended instruction and practical:** Design a bounded investigation that combines sample preparation, calibration, measurement, uncertainty and interpretation. Include blanks, standards, replicates and contamination controls; no hazardous wet-lab work should be attempted without qualified supervision. **Evidence:** submit a method plan, risk assessment, sample data analysis and limitations statement. **Further study:** [ChemCollective](https://chemcollective.org/) and [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/).
 
 ## Biology · Day 01: Molecular genetics and genome organisation
 **Learning outcomes:** explain genome structure, gene regulation and variation.
@@ -1149,6 +1197,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Compare transient and steady-state response and relate pole locations to stability for a simple linear system. Test how proportional gain changes speed and overshoot, and explain why integral action can remove steady-state error while increasing instability risk. **Evidence:** submit a simulated step response and a justified controller choice. **Further study:** [Scilab/Xcos](https://www.scilab.org/) and [GNU Octave](https://octave.org/).
+
 
 ## Engineering · Day 14: Manufacturing process selection: Applied problem-solving and evidence review
 
@@ -1165,6 +1215,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Select a process using a decision matrix that includes material, geometry, quantity, tolerance, surface finish, lead time and local capability. Identify one process that appears attractive but fails a stated constraint. **Evidence:** submit a process-selection memo and a simple quality-control plan. **Further study:** [MIT Mechanical Engineering Course 2](https://catalog.mit.edu/degree-charts/mechanical-engineering-course-2/).
 
 
 ## Engineering · Day 15: Reliability, maintainability and failure analysis: Advanced concept and worked method
@@ -1183,6 +1235,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Distinguish reliability from availability and maintainability. Use a simple series-system model to calculate combined reliability, then identify how redundancy changes system behaviour and introduces common-cause failure concerns. **Evidence:** submit a reliability block diagram, calculation and maintenance recommendation. **Further study:** [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/).
+
 
 ## Engineering · Day 16: Engineering economics and lifecycle costing: Applied problem-solving and evidence review
 
@@ -1199,6 +1253,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Compare alternatives using initial cost, operating energy, maintenance, replacement and disposal over a stated analysis period. Discount future costs only after declaring the rate, price basis and uncertainty. **Evidence:** submit a lifecycle-cost spreadsheet and a sensitivity analysis for energy price and service life. **Further study:** [World Bank Open Data](https://data.worldbank.org/) for contextual energy and development indicators.
 
 
 ## Engineering · Day 17: Power conversion and electrical safety: Advanced concept and worked method
@@ -1217,6 +1273,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Trace energy through a simple rectifier or DC conversion model and calculate efficiency from input/output power. Identify shock, short-circuit, thermal and stored-energy hazards; practical work must remain low-voltage and supervised where physical circuits are used. **Evidence:** submit a circuit simulation, efficiency calculation and hazard checklist. **Further study:** [KiCad](https://www.kicad.org/) and [LTspice](https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html).
+
 
 ## Engineering · Day 18: Instrumentation calibration and uncertainty: Applied problem-solving and evidence review
 
@@ -1233,6 +1291,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Distinguish calibration, adjustment, resolution, repeatability and traceability. Use reference points to fit a calibration line, inspect residuals and estimate uncertainty over the instrument range. **Evidence:** submit raw readings, calibration plot, residual check and a statement of valid operating range. **Further study:** [NIST](https://www.nist.gov/) and [GNU Octave](https://octave.org/).
 
 
 ## Engineering · Day 19: Systems integration and verification: Advanced concept and worked method
@@ -1251,6 +1311,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Define interfaces between subsystems and test them at component, integration and system level. Distinguish verification (built to specification) from validation (meets stakeholder need), and plan for failure injection where safe. **Evidence:** submit an interface-control table, test cases and traceability from requirements to results. **Further study:** [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/).
+
 
 ## Engineering · Day 20: Sustainable design and risk assessment: Applied problem-solving and evidence review
 
@@ -1267,6 +1329,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Combine lifecycle thinking with hazard analysis and engineering trade-offs. State which impacts are quantified, which are qualitative and which remain unknown; do not hide safety or environmental risk inside a single weighted score. **Evidence:** submit a design recommendation, residual-risk register and monitoring plan. **Further study:** [UNEP Life Cycle Initiative](https://www.lifecycleinitiative.org/).
 
 
 ## Chemistry · Day 13: Organic functional groups and mechanisms: Advanced concept and worked method
@@ -1285,6 +1349,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Predict plausible reaction pathways from functional groups and conditions, then compare regioselectivity and stereoselectivity. Explain why a proposed mechanism is a hypothesis requiring evidence, not merely a plausible arrow-pushing diagram. **Evidence:** submit two competing mechanisms and identify a diagnostic experiment or spectral feature. **Further study:** [Chemistry LibreTexts](https://chem.libretexts.org/Bookshelves/Organic_Chemistry).
+
 
 ## Chemistry · Day 14: Spectroscopic identification of compounds: Applied problem-solving and evidence review
 
@@ -1301,6 +1367,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Combine IR, UV-Vis and available NMR evidence rather than assigning a structure from one peak. Record diagnostic signals, alternative assignments and missing information. **Evidence:** submit a spectrum table and a justified candidate structure with confidence limits. **Further study:** [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/).
 
 
 ## Chemistry · Day 15: Electrochemical cells and applications: Advanced concept and worked method
@@ -1319,6 +1387,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Use standard reduction potentials to calculate cell voltage and relate it to reaction spontaneity. Discuss how concentration, temperature, electrode materials and internal resistance change practical performance. **Evidence:** submit a cell diagram, Nernst-equation calculation and a battery-performance comparison. **Further study:** [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e).
+
 
 ## Chemistry · Day 16: Chemical kinetics and rate laws: Applied problem-solving and evidence review
 
@@ -1335,6 +1405,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Use concentration–time or initial-rate data to distinguish zero-, first- and second-order behaviour. Explain how temperature and catalysts affect activation energy without changing the equilibrium constant for a given thermodynamic state. **Evidence:** submit a rate plot, fitted order and a mechanism limitation. **Further study:** [ChemCollective](https://chemcollective.org/) and [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e).
 
 
 ## Chemistry · Day 17: Acid-base buffers and titration curves: Advanced concept and worked method
@@ -1353,6 +1425,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Identify equivalence and half-equivalence points and connect the curve shape to acid/base strength. State when an indicator is suitable and when instrumental pH measurement is needed. **Evidence:** annotate a titration curve, estimate pKa and explain uncertainty near the endpoint. **Further study:** [ChemCollective Virtual Labs](https://chemcollective.org/) and [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e).
+
 
 ## Chemistry · Day 18: Analytical calibration and validation: Applied problem-solving and evidence review
 
@@ -1369,6 +1443,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Compare external calibration, standard addition and internal-standard approaches. Check linearity, residuals, blank response and replicate precision before reporting a concentration. **Evidence:** submit a calibration model, residual plot, uncertainty estimate and a statement of method suitability. **Further study:** [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/).
 
 
 ## Chemistry · Day 19: Green chemistry metrics and solvent selection: Advanced concept and worked method
@@ -1387,6 +1463,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Compare reaction mass efficiency, atom economy, E-factor and solvent hazard using a stated process boundary. Explain why a lower waste mass does not automatically mean a lower overall environmental impact. **Evidence:** submit a transparent metric calculation and a solvent-selection justification. **Further study:** [Royal Society of Chemistry](https://edu.rsc.org/) and [UNEP](https://www.unep.org/).
+
 
 ## Chemistry · Day 20: Laboratory safety and reproducible reporting: Applied problem-solving and evidence review
 
@@ -1403,6 +1481,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Prepare a risk assessment that identifies chemical hazards, exposure routes, controls, waste handling and emergency response. Record reagent grade, quantities, instrument settings and deviations so another qualified learner could reproduce the method. **Evidence:** submit a lab notebook extract, safety checklist and reproducibility review. **Further study:** [PubChem](https://pubchem.ncbi.nlm.nih.gov/) and [NIST](https://www.nist.gov/).
 
 
 ## Biology · Day 13: Human and comparative physiology: Advanced concept and worked method
