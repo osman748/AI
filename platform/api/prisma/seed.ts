@@ -89,7 +89,7 @@ courses.push({ slug: "biology-foundations", year: 1, discipline: "Biology", titl
 ] });
 
 
-courses.push({ slug: "arts-humanities-foundations", year: 1, discipline: "Arts & Humanities", title: "Arts and Humanities Foundations", description: "A 20-day interdisciplinary pathway across history, philosophy, literature, languages, cultural studies, religion, visual art, music, media, creative practice and public humanities.", lessons: [
+courses.push({ slug: "arts-humanities-foundations", year: 1, discipline: "Arts & Humanities", title: "Arts and Humanities Foundations", description: "A 21-day interdisciplinary pathway across history, philosophy, literature, languages, cultural studies, religion, visual art, music, media, creative practice and public humanities.", lessons: [
  ["Humanities inquiry", "Interpret texts, objects and practices using evidence and context."],
  ["Critical reading and sources", "Evaluate provenance, argument, purpose and corroboration."],
  ["Historical methods", "Analyse chronology, archives and primary sources."],
