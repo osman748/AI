@@ -25,7 +25,7 @@ Keep a proof notebook. For every theorem, record (1) the exact hypotheses, (2) t
 
 **Core instruction**
 
-For a nonempty set $A\subseteq\mathbb R$, a number (u) is an upper bound when $x\leq u$ for every $x\in A$. The supremum is the *least* upper bound: it is an upper bound and no smaller number is an upper bound. It need not belong to (A). A maximum, by contrast, must be an element of (A). Completeness is the real-number property that every nonempty set bounded above has a supremum in $\mathbb R$. The rational numbers do not have this property: the rationals less than $\sqrt2$ have no rational supremum.
+For a nonempty set $A\subseteq\mathbb R$, a number $u$ is an upper bound when $x\leq u$ for every $x\in A$. The supremum is the *least* upper bound: it is an upper bound and no smaller number is an upper bound. It need not belong to $A$. A maximum, by contrast, must be an element of $A$. Completeness is the real-number property that every nonempty set bounded above has a supremum in $\mathbb R$. The rational numbers do not have this property: the rationals less than $\sqrt2$ have no rational supremum.
 
 **Worked example**
 
@@ -217,7 +217,7 @@ A set is compact if every open cover has a finite subcover. In $\mathbb R^n$, th
 
 **Worked example**
 
-The interval [0,1] is compact by Heine–Borel. The open interval (0,1) is bounded but not compact because it is not closed. The family $U_n=(-1,1-1/n)$, n≥2, covers (0,1) only after careful adjustment; use the standard cover $U_n=(1/n,1)$ together with a neighbourhood of points near 1 to demonstrate the lack of a finite subcover for a suitable cover of (0,1).
+The interval [0,1] is compact by Heine–Borel. The open interval (0,1) is bounded but not compact because it is not closed. The family $U_n=(1/n,1)$ for n≥2 is an open cover of (0,1): every x>0 belongs to some U_n. No finite subcollection covers (0,1), because the largest selected index N leaves all points in (0,1/N] uncovered.
 
 **Guided practice:** Decide whether [0,2], (0,2], and [0,∞) are compact in R. Justify each answer.
 
