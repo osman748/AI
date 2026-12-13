@@ -54,6 +54,9 @@
     },
     {
       "name": "Administration"
+    },
+    {
+      "name": "Community"
     }
   ],
   "components": {
@@ -3827,6 +3830,625 @@
                 "schema": {
                   "type": "object"
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/forums": {
+      "get": {
+        "operationId": "list_forum_categories",
+        "tags": [
+          "Community"
+        ],
+        "summary": "List university, faculty and course discussion spaces.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See API implementation for the response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Insufficient permission or course enrolment."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "423": {
+            "description": "Discussion is locked."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          }
+        }
+      }
+    },
+    "/api/forums/{slug}/threads": {
+      "get": {
+        "operationId": "list_forum_threads",
+        "tags": [
+          "Community"
+        ],
+        "summary": "List and search published discussions.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See API implementation for the response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Insufficient permission or course enrolment."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "423": {
+            "description": "Discussion is locked."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          }
+        }
+      },
+      "post": {
+        "operationId": "create_forum_thread",
+        "tags": [
+          "Community"
+        ],
+        "summary": "Create a discussion.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See API implementation for the response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Insufficient permission or course enrolment."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "423": {
+            "description": "Discussion is locked."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/forums/{slug}/threads/{threadId}": {
+      "get": {
+        "operationId": "get_forum_thread",
+        "tags": [
+          "Community"
+        ],
+        "summary": "Read a discussion and its replies.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "threadId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See API implementation for the response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Insufficient permission or course enrolment."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "423": {
+            "description": "Discussion is locked."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          }
+        }
+      }
+    },
+    "/api/forums/{slug}/threads/{threadId}/replies": {
+      "post": {
+        "operationId": "create_forum_reply",
+        "tags": [
+          "Community"
+        ],
+        "summary": "Reply to an unlocked discussion.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "threadId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See API implementation for the response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Insufficient permission or course enrolment."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "423": {
+            "description": "Discussion is locked."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/forums/reports": {
+      "post": {
+        "operationId": "report_forum_content",
+        "tags": [
+          "Community"
+        ],
+        "summary": "Privately report a discussion or reply.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See API implementation for the response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Insufficient permission or course enrolment."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "423": {
+            "description": "Discussion is locked."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/forums/threads/{threadId}/moderation": {
+      "patch": {
+        "operationId": "moderate_forum_thread",
+        "tags": [
+          "Community"
+        ],
+        "summary": "Moderate a discussion.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "threadId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See API implementation for the response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Insufficient permission or course enrolment."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "423": {
+            "description": "Discussion is locked."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/forums/replies/{replyId}/moderation": {
+      "patch": {
+        "operationId": "moderate_forum_reply",
+        "tags": [
+          "Community"
+        ],
+        "summary": "Hide or restore a reply.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "replyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See API implementation for the response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Insufficient permission or course enrolment."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "423": {
+            "description": "Discussion is locked."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/forums/moderation/reports": {
+      "get": {
+        "operationId": "list_forum_reports",
+        "tags": [
+          "Community"
+        ],
+        "summary": "List open reports for administrators.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See API implementation for the response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Insufficient permission or course enrolment."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "423": {
+            "description": "Discussion is locked."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          }
+        }
+      }
+    },
+    "/api/forums/moderation/reports/{reportId}": {
+      "patch": {
+        "operationId": "resolve_forum_report",
+        "tags": [
+          "Community"
+        ],
+        "summary": "Resolve or dismiss a report.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "reportId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See API implementation for the response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Insufficient permission or course enrolment."
+          },
+          "404": {
+            "description": "Not found."
+          },
+          "423": {
+            "description": "Discussion is locked."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
               }
             }
           }
