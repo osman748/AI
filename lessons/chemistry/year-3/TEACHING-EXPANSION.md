@@ -28,7 +28,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Independent work:** Use a hydrogen emission spectrum to calculate the energy difference for one identified transition, stating the initial and final energy levels.
 
-**Check:** Does a shorter wavelength photon carry more energy? **Answer:** Yes. Since \(E=hc/\lambda\), photon energy increases as wavelength decreases.
+**Check:** Does a shorter wavelength photon carry more energy? **Self-check answer:** Yes. Since \(E=hc/\lambda\), photon energy increases as wavelength decreases.
 
 **Study references:** MIT OpenCourseWare 5.111SC Principles of Chemical Science, Unit I: The Atom: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/pages/unit-i-the-atom/; OpenStax Chemistry 2e: https://openstax.org/details/books/chemistry-2e. Free-to-read resources; check item-level licence and attribution before reuse.
 
@@ -46,7 +46,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Independent work:** Compare 2s and 2p orbitals by radial and angular structure using an approved orbital visualiser; state what the diagrams do not show.
 
-**Check:** Is an orbital a fixed circular path around the nucleus? **Answer:** No. It is a quantum state represented by a wavefunction and associated probability distribution.
+**Check:** Is an orbital a fixed circular path around the nucleus? **Self-check answer:** No. It is a quantum state represented by a wavefunction and associated probability distribution.
 
 **Study references:** MIT OpenCourseWare 5.111SC Principles of Chemical Science: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/; MIT OpenCourseWare 3.091SC Introduction to Solid State Chemistry, Structure of the Atom: https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/structure-of-the-atom/. Free-to-read course materials; verify item-level licence.
 
@@ -64,7 +64,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Independent work:** Explain why the electron configuration helps predict common oxidation states but does not determine every compound's stability by itself.
 
-**Check:** When forming Fe²⁺, are the 3d electrons removed first? **Answer:** No. The 4s electrons are removed first in the usual ground-state ion configuration.
+**Check:** When forming Fe²⁺, are the 3d electrons removed first? **Self-check answer:** No. The 4s electrons are removed first in the usual ground-state ion configuration.
 
 **Study references:** MIT OpenCourseWare 3.091SC Introduction to Solid State Chemistry: https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/; OpenStax Chemistry 2e, electronic structure chapters: https://openstax.org/books/chemistry-2e/pages/index. Free-to-read resources; verify licence and edition.
 
@@ -82,7 +82,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Independent work:** Explain the first-ionisation-energy anomaly between oxygen and nitrogen using electron configuration and electron-electron repulsion.
 
-**Check:** Does effective nuclear charge generally increase from left to right across a period? **Answer:** Yes, although shielding and subshell details influence the quantitative trend.
+**Check:** Does effective nuclear charge generally increase from left to right across a period? **Self-check answer:** Yes, although shielding and subshell details influence the quantitative trend.
 
 **Study references:** MIT OpenCourseWare 3.091SC, The Periodic Table: https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/structure-of-the-atom/2-periodic-table/; OpenStax Chemistry 2e: https://openstax.org/details/books/chemistry-2e. Free-to-read resources; verify item-level licence.
 
@@ -100,7 +100,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Independent work:** Prepare a short evidence note that links one periodic trend to electron configuration and one experimental observation.
 
-**Check:** Does a photoelectron peak position directly equal an orbital radius? **Answer:** No. It indicates electron binding energy, not a direct spatial radius measurement.
+**Check:** Does a photoelectron peak position directly equal an orbital radius? **Self-check answer:** No. It indicates electron binding energy, not a direct spatial radius measurement.
 
 **Study references:** MIT OpenCourseWare 5.111SC Principles of Chemical Science: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/; NIST Atomic Spectra Database: https://www.nist.gov/pml/atomic-spectra-database. Free-to-read resources; check dataset citation and use terms.
 
@@ -122,7 +122,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Independent work:** Compare two proposed structures for a polyatomic ion and justify the more important resonance contributors.
 
-**Check:** Is a resonance hybrid rapidly alternating between Lewis structures? **Answer:** No. The structures are bookkeeping contributors to one delocalised electronic state.
+**Check:** Is a resonance hybrid rapidly alternating between Lewis structures? **Self-check answer:** No. The structures are bookkeeping contributors to one delocalised electronic state.
 
 **Study references:** MIT OpenCourseWare 5.111SC, Unit II Chemical Bonding & Structure: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/pages/unit-ii-chemical-bonding-structure; OpenStax Chemistry 2e: https://openstax.org/details/books/chemistry-2e. Free-to-read materials; verify item-level licence.
 
@@ -140,7 +140,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Independent work:** Use a molecular-shape simulation to construct molecules with up to six electron domains. Record the model's assumptions and compare with experimental geometry where data are available.
 
-**Check:** Does a tetrahedral electron-domain arrangement always mean a tetrahedral molecular shape? **Answer:** No. Lone pairs are electron domains but are not atoms in the molecular-shape description.
+**Check:** Does a tetrahedral electron-domain arrangement always mean a tetrahedral molecular shape? **Self-check answer:** No. Lone pairs are electron domains but are not atoms in the molecular-shape description.
 
 **Study references:** MIT OpenCourseWare 5.111SC Lecture 12, Shapes of Molecules: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/pages/unit-ii-chemical-bonding-structure/lecture-12; PhET Molecule Shapes: https://phet.colorado.edu/en/simulations/molecule-shapes. Free-to-read resources; check item-level licence.
 
@@ -158,7 +158,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Independent work:** Explain why removing an electron from an antibonding orbital can increase bond order.
 
-**Check:** What is the bond order if bonding and antibonding electron counts are equal? **Answer:** Zero, under the bond-order definition.
+**Check:** What is the bond order if bonding and antibonding electron counts are equal? **Self-check answer:** Zero, under the bond-order definition.
 
 **Study references:** MIT OpenCourseWare 5.111SC, Unit II Chemical Bonding & Structure: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/pages/unit-ii-chemical-bonding-structure; OpenStax Chemistry 2e: https://openstax.org/details/books/chemistry-2e. Free-to-read; verify assigned coverage and licence.
 
@@ -176,7 +176,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Independent work:** Predict relative solubility of two molecular solutes in water and a nonpolar solvent, stating the limitations of the “like dissolves like” heuristic.
 
-**Check:** Can a molecule contain polar bonds and still be nonpolar overall? **Answer:** Yes. Symmetry can cause the bond dipoles to cancel, as in CO₂.
+**Check:** Can a molecule contain polar bonds and still be nonpolar overall? **Self-check answer:** Yes. Symmetry can cause the bond dipoles to cancel, as in CO₂.
 
 **Study references:** OpenStax Chemistry 2e: https://openstax.org/details/books/chemistry-2e; MIT OpenCourseWare 5.111SC Principles of Chemical Science: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/. Free-to-read resources; verify item-level licence.
 
@@ -194,7 +194,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Independent work:** Select a material for an electrical contact and justify the choice using bonding, conductivity, corrosion and mechanical requirements.
 
-**Check:** Why does molten NaCl conduct while solid NaCl does not? **Answer:** The ions are mobile in the melt but fixed in the solid lattice.
+**Check:** Why does molten NaCl conduct while solid NaCl does not? **Self-check answer:** The ions are mobile in the melt but fixed in the solid lattice.
 
 **Study references:** MIT OpenCourseWare 3.091SC Introduction to Solid State Chemistry: https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/; OpenStax Chemistry 2e: https://openstax.org/details/books/chemistry-2e. Free-to-read resources; verify item-level licence.
 
@@ -216,7 +216,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Independent work:** Calculate the mass of product from a supplied reactant amount and identify the stoichiometric assumption.
 
-**Check:** Do balanced coefficients represent grams? **Answer:** No. They represent relative numbers of particles or moles.
+**Check:** Do balanced coefficients represent grams? **Self-check answer:** No. They represent relative numbers of particles or moles.
 
 **Study references:** OpenStax Chemistry 2e, Stoichiometry: https://openstax.org/books/chemistry-2e/pages/4-introduction; MIT OpenCourseWare 5.111SC Principles of Chemical Science: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/. Free-to-read; verify item-level licence.
 
@@ -234,7 +234,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Independent work:** Analyse a published or simulated reaction dataset and report limiting reagent, theoretical yield, actual yield and uncertainty.
 
-**Check:** Is the reagent with the smaller mass always limiting? **Answer:** No. Compare available moles with the stoichiometric ratio.
+**Check:** Is the reagent with the smaller mass always limiting? **Self-check answer:** No. Compare available moles with the stoichiometric ratio.
 
 **Study references:** OpenStax Chemistry 2e, Reaction Stoichiometry: https://openstax.org/books/chemistry-2e/pages/4-4-reaction-stoichiometry; MIT OpenCourseWare 5.111SC: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/. Free-to-read; verify item-level licence.
 
@@ -252,7 +252,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Independent work:** Analyse a titration curve, identify buffer region, equivalence point and a suitable indicator range.
 
-**Check:** Does the indicator endpoint always exactly equal the equivalence point? **Answer:** No. Indicator colour change occurs over a range and should be selected to minimise the difference.
+**Check:** Does the indicator endpoint always exactly equal the equivalence point? **Self-check answer:** No. Indicator colour change occurs over a range and should be selected to minimise the difference.
 
 **Study references:** OpenStax Chemistry 2e, Solutions and Acid-Base Equilibria: https://openstax.org/details/books/chemistry-2e; MIT OpenCourseWare 5.111SC: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/. Free-to-read resources; verify licence.
 
@@ -270,7 +270,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Independent work:** Use a tabulated enthalpy dataset to calculate one reaction enthalpy and discuss uncertainty and standard-state assumptions.
 
-**Check:** Does a catalyst change the equilibrium constant? **Answer:** No. It changes the rates of forward and reverse reactions, not the equilibrium composition at fixed temperature.
+**Check:** Does a catalyst change the equilibrium constant? **Self-check answer:** No. It changes the rates of forward and reverse reactions, not the equilibrium composition at fixed temperature.
 
 **Study references:** MIT OpenCourseWare 5.60 Thermodynamics & Kinetics: https://ocw.mit.edu/courses/chemistry/5-60-thermodynamics-kinetics-spring-2008/; NIST Chemistry WebBook: https://webbook.nist.gov/chemistry/. Free-to-read resources; check data citations and use terms.
 
@@ -288,7 +288,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Independent work:** Explain how a buffer responds to a small addition of acid, using the reaction with its conjugate base.
 
-**Check:** Does a concentrated weak acid necessarily have a higher pH than a dilute strong acid? **Answer:** Not necessarily. pH depends on concentration and degree of ionisation; compare the actual equilibrium.
+**Check:** Does a concentrated weak acid necessarily have a higher pH than a dilute strong acid? **Self-check answer:** Not necessarily. pH depends on concentration and degree of ionisation; compare the actual equilibrium.
 
 **Study references:** MIT OpenCourseWare 5.111SC Principles of Chemical Science: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/; OpenStax Chemistry 2e: https://openstax.org/details/books/chemistry-2e. Free-to-read; verify assigned sections and licence.
 
@@ -310,7 +310,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Independent work:** Plot ln(k) against 1/T for supplied data and estimate activation energy from the slope, stating assumptions.
 
-**Check:** Can reaction orders always be read from balanced coefficients? **Answer:** No. They must be determined experimentally unless the step is known to be elementary.
+**Check:** Can reaction orders always be read from balanced coefficients? **Self-check answer:** No. They must be determined experimentally unless the step is known to be elementary.
 
 **Study references:** MIT OpenCourseWare 5.60 Thermodynamics & Kinetics: https://ocw.mit.edu/courses/chemistry/5-60-thermodynamics-kinetics-spring-2008/; OpenStax Chemistry 2e, Chemical Kinetics: https://openstax.org/books/chemistry-2e/pages/12-introduction. Free-to-read; verify licence and assigned material.
 
@@ -328,7 +328,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Independent work:** Compare ideal-gas and van der Waals predictions for a supplied gas at two conditions. Explain why the correction matters more in one case.
 
-**Check:** Is the ideal-gas law exact for all real gases and conditions? **Answer:** No. It is an approximation that becomes less accurate at high pressure and near condensation.
+**Check:** Is the ideal-gas law exact for all real gases and conditions? **Self-check answer:** No. It is an approximation that becomes less accurate at high pressure and near condensation.
 
 **Study references:** OpenStax Chemistry 2e, Gases: https://openstax.org/books/chemistry-2e/pages/9-introduction; PhET Gas Properties: https://phet.colorado.edu/en/simulations/gas-properties. Free-to-read; check item-level licence.
 
@@ -346,7 +346,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Independent work:** Use a published vapour-pressure dataset to estimate enthalpy of vaporisation from a Clausius–Clapeyron plot over a suitable temperature range.
 
-**Check:** Does a liquid boil only at 100°C? **Answer:** No. Water boils near 100°C at 1 atm; boiling temperature changes with external pressure and liquid composition.
+**Check:** Does a liquid boil only at 100°C? **Self-check answer:** No. Water boils near 100°C at 1 atm; boiling temperature changes with external pressure and liquid composition.
 
 **Study references:** NIST Chemistry WebBook: https://webbook.nist.gov/chemistry/; OpenStax Chemistry 2e: https://openstax.org/details/books/chemistry-2e. Free-to-read data/text; cite species, conditions and dataset source.
 
@@ -364,7 +364,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Independent work:** Interpret a one-component pressure-temperature phase diagram and explain the triple point and critical point.
 
-**Check:** Does an amorphous solid have the same long-range periodic structure as a crystal? **Answer:** No. It lacks long-range translational order.
+**Check:** Does an amorphous solid have the same long-range periodic structure as a crystal? **Self-check answer:** No. It lacks long-range translational order.
 
 **Study references:** MIT OpenCourseWare 3.091SC Introduction to Solid State Chemistry: https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/; NIST Chemistry WebBook phase-change data: https://webbook.nist.gov/chemistry/guide. Free-to-read; verify data citation and reuse terms.
 
@@ -396,7 +396,7 @@ Choose a safe, well-documented system from a published dataset or approved micro
 
 **Independent work:** Prepare a full investigation report for a different safe dataset or simulation, including balanced equations, calculations, plots, uncertainties, safety statement and references.
 
-**Check:** Why must a chemistry report distinguish a model prediction from a measured value? **Answer:** They have different evidential status; a model depends on assumptions, while a measurement depends on instrument, method and uncertainty.
+**Check:** Why must a chemistry report distinguish a model prediction from a measured value? **Self-check answer:** They have different evidential status; a model depends on assumptions, while a measurement depends on instrument, method and uncertainty.
 
 **Study references:** MIT OpenCourseWare 5.111SC Principles of Chemical Science: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/; MIT OpenCourseWare 5.60 Thermodynamics & Kinetics: https://ocw.mit.edu/courses/chemistry/5-60-thermodynamics-kinetics-spring-2008/; NIST Chemistry WebBook: https://webbook.nist.gov/chemistry/. Free-to-read resources; verify item-level licence and data terms.
 
