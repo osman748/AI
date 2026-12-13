@@ -120,7 +120,14 @@ async function audit(req: AuthRequest, action: string, entity: string, entityId?
   await prisma.auditEvent.create({ data: { actorId: req.user?.id, action, entity, entityId, metadata, ipAddress: req.ip ?? null } });
 }
 
-const emailConfigured = () => Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM && process.env.FRONTEND_ORIGIN);
+const novaEmailFrom = () => {
+  const configured = process.env.EMAIL_FROM?.trim();
+  if (!configured) return "";
+  const address = configured.match(/<([^<>]+)>/)?.[1]?.trim() || configured;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) return "";
+  return `Nova <${address}>`;
+};
+const emailConfigured = () => Boolean(process.env.RESEND_API_KEY && novaEmailFrom() && process.env.FRONTEND_ORIGIN);
 const apiPublicUrl = () => (process.env.API_PUBLIC_URL || "https://nova-api-nnq6.onrender.com").replace(/\/$/, "");
 const frontendPublicUrl = () => (process.env.FRONTEND_ORIGIN || "https://nova-web-qqwc.onrender.com").split(",")[0].trim().replace(/\/$/, "");
 const hashAuthToken = (token: string) => createHash("sha256").update(token).digest("hex");
@@ -130,7 +137,7 @@ async function deliverAuthEmail(to: string, subject: string, link: string, actio
     method: "POST",
     headers: { Authorization: "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: process.env.EMAIL_FROM,
+      from: novaEmailFrom(),
       to: [to],
       subject,
       html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto"><h2>Nova account security</h2><p>Use the link below to ${action}. It expires automatically and can be used only once.</p><p><a href="${link}">Continue to Nova</a></p><p>If you did not request this, ignore this email.</p></div>`
@@ -147,7 +154,7 @@ async function createAuthToken(userId: string, type: "EMAIL_VERIFICATION" | "PAS
 app.get("/api/health", (_req, res) => res.json({ status: "ok", service: "nova-api" }));
 app.get("/api/health/ready", asyncRoute(async (_req, res) => {
   await prisma.$queryRaw`SELECT 1`;
-  return res.json({ status: "ready", database: "connected", features: { privateStorageConfigured: Boolean(process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY && process.env.AWS_ENDPOINT_URL_S3 && process.env.NOVA_STORAGE_BUCKET), privateStorageVerified } });
+  return res.json({ status: "ready", database: "connected", features: { privateStorageConfigured: Boolean(process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY && process.env.AWS_ENDPOINT_URL_S3 && process.env.NOVA_STORAGE_BUCKET), privateStorageVerified, emailConfigured: emailConfigured(), supportForwardingConfigured: Boolean(emailConfigured() && process.env.NOVA_SUPPORT_EMAIL) } });
 }));
 
 const researchLimiter = rateLimit({ windowMs: 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false });
