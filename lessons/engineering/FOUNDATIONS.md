@@ -1,5 +1,8 @@
 # Engineering Foundations — 20-Day Applied Engineering Curriculum
 
+**Open resources:** [Nova's curated open academic resource catalogue](../../docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](../../docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
+
+
 **Programme position:** Introductory interdisciplinary pathway. This is a foundations course, not a substitute for an accredited engineering degree, laboratory supervision, professional registration or code-compliant design review.
 
 **Delivery model:** 20 instructional days. Each day includes prerequisite knowledge, conceptual instruction, a worked example, guided practice, independent practice, a knowledge check and assessable evidence. Learners may use paper, spreadsheets, browser simulators and locally available low-voltage equipment. No paid cloud service is required.
