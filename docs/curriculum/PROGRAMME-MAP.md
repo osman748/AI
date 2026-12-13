@@ -5,6 +5,7 @@ Nova offers seven-year learning pathways across Computer Science and eight addit
 ## Curriculum quality and resources
 - [Academic quality review standard](./ACADEMIC-QUALITY-REVIEW.md)
 - [Open academic resource catalogue](./OPEN-RESOURCE-CATALOGUE.md)
+- [Ghana-centred applied case bank](./GHANA-APPLIED-CASE-BANK.md)
 
 ## Additional faculties — Years 3–7
 
