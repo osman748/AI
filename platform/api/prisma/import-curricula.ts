@@ -1,5 +1,6 @@
 import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
+import { extendedCourses } from "./extended-courses.js";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -34,6 +35,9 @@ const courses: Array<{ year: number; slug: string; files: string[]; mode: "day";
   { year: 2, slug: "social-sciences-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Social Sciences" },
   { year: 2, slug: "business-management-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Business & Management" }
 ];
+for (const course of extendedCourses) {
+  courses.push({ year: course.year, slug: course.slug, files: [`lessons/interdisciplinary/year-${course.year}/DAILY-CURRICULUM.md`], mode: "day", discipline: course.discipline });
+}
 
 function extractSections(markdown, mode, prefix = "") {
   const lines = markdown.replace(/\r\n/g, "\n").split("\n");
@@ -74,10 +78,23 @@ async function main() {
     }
     for (let i = 0; i < sections.length; i++) {
       const section = sections[i];
-      await prisma.lesson.upsert({
+      const lesson = await prisma.lesson.upsert({
         where: { courseId_position: { courseId: course.id, position: i + 1 } },
         update: { title: section.title, summary: section.body.split("\n").find(x => x.trim() && !x.startsWith("#"))?.slice(0, 500) || section.title, body: section.body, published: true },
         create: { courseId: course.id, title: section.title, summary: section.body.split("\n").find(x => x.trim() && !x.startsWith("#"))?.slice(0, 500) || section.title, body: section.body, position: i + 1, published: true }
+      });
+      const check = section.body.match(/\*\*Check:\*\*\s*([^\n]+)/i)?.[1]?.trim() || `Which method best demonstrates understanding of ${section.title}?`;
+      const answer = section.body.match(/\*\*Self-check answer:\*\*\s*([^\n]+)/i)?.[1]?.trim() || "State assumptions, show the reasoning, verify the result and acknowledge limitations.";
+      const lessonQuiz = await prisma.quiz.upsert({
+        where: { lessonId: lesson.id },
+        update: { title: `${section.title} — knowledge check`, description: "Lesson-linked formative check based on this lesson's own self-check prompt.", published: true, passingScore: 80 },
+        create: { courseId: course.id, lessonId: lesson.id, title: `${section.title} — knowledge check`, description: "Lesson-linked formative check based on this lesson's own self-check prompt.", published: true, passingScore: 80 }
+      });
+      const options = [answer, "Skip the assumptions and accept the first plausible conclusion.", "Use an unrelated example without explaining its relevance.", "Present a result without evidence, working or limitations."];
+      await prisma.quizQuestion.upsert({
+        where: { quizId_position: { quizId: lessonQuiz.id, position: 1 } },
+        update: { prompt: check, options, correctAnswer: answer, explanation: "The strongest response is the one that makes its assumptions explicit, supports its reasoning and tests its limits.", points: 2 },
+        create: { quizId: lessonQuiz.id, prompt: check, options, correctAnswer: answer, explanation: "The strongest response is the one that makes its assumptions explicit, supports its reasoning and tests its limits.", points: 2, position: 1 }
       });
     }
     total += sections.length;
