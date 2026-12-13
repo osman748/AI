@@ -76,26 +76,47 @@ async function main() {
       console.warn(`No importable instructional sections found for year ${spec.year}; existing records left intact.`);
       continue;
     }
+    const existingLessons = await prisma.lesson.findMany({
+      where: { courseId: course.id },
+      select: {
+        id: true, title: true, body: true, position: true, published: true,
+        quiz: { select: { id: true, title: true, description: true, published: true, passingScore: true, questions: { orderBy: { position: "asc" }, take: 1, select: { prompt: true, options: true, correctAnswer: true, explanation: true, points: true, position: true } } } }
+      }
+    });
+    const existingByPosition = new Map(existingLessons.map(lesson => [lesson.position, lesson]));
     for (let i = 0; i < sections.length; i++) {
       const section = sections[i];
-      const lesson = await prisma.lesson.upsert({
-        where: { courseId_position: { courseId: course.id, position: i + 1 } },
-        update: { title: section.title, summary: section.body.split("\n").find(x => x.trim() && !x.startsWith("#"))?.slice(0, 500) || section.title, body: section.body, published: true },
-        create: { courseId: course.id, title: section.title, summary: section.body.split("\n").find(x => x.trim() && !x.startsWith("#"))?.slice(0, 500) || section.title, body: section.body, position: i + 1, published: true }
-      });
-      const check = section.body.match(/\*\*Check:\*\*\s*([^\n]+)/i)?.[1]?.trim() || `Which method best demonstrates understanding of ${section.title}?`;
-      const answer = section.body.match(/\*\*Self-check answer:\*\*\s*([^\n]+)/i)?.[1]?.trim() || "State assumptions, show the reasoning, verify the result and acknowledge limitations.";
-      const lessonQuiz = await prisma.quiz.upsert({
-        where: { lessonId: lesson.id },
-        update: { title: `${section.title} — knowledge check`, description: "Lesson-linked formative check based on this lesson's own self-check prompt.", published: true, passingScore: 80 },
-        create: { courseId: course.id, lessonId: lesson.id, title: `${section.title} — knowledge check`, description: "Lesson-linked formative check based on this lesson's own self-check prompt.", published: true, passingScore: 80 }
-      });
+      const position = i + 1;
+      const summary = section.body.split("\\n").find(x => x.trim() && !x.startsWith("#"))?.slice(0, 500) || section.title;
+      const existing = existingByPosition.get(position);
+      const lesson = existing && existing.title === section.title && existing.body === section.body && existing.published
+        ? existing
+        : await prisma.lesson.upsert({
+            where: { courseId_position: { courseId: course.id, position } },
+            update: { title: section.title, summary, body: section.body, published: true },
+            create: { courseId: course.id, title: section.title, summary, body: section.body, position, published: true }
+          });
+      const check = section.body.match(/\\*\\*Check:\\*\\*\\s*([^\\n]+)/i)?.[1]?.trim() || `Which method best demonstrates understanding of ${section.title}?`;
+      const answer = section.body.match(/\\*\\*Self-check answer:\\*\\*\\s*([^\\n]+)/i)?.[1]?.trim() || "State assumptions, show the reasoning, verify the result and acknowledge limitations.";
+      const title = `${section.title} — knowledge check`;
+      const description = "Lesson-linked formative check based on this lesson's own self-check prompt.";
       const options = [answer, "Skip the assumptions and accept the first plausible conclusion.", "Use an unrelated example without explaining its relevance.", "Present a result without evidence, working or limitations."];
-      await prisma.quizQuestion.upsert({
-        where: { quizId_position: { quizId: lessonQuiz.id, position: 1 } },
-        update: { prompt: check, options, correctAnswer: answer, explanation: "The strongest response is the one that makes its assumptions explicit, supports its reasoning and tests its limits.", points: 2 },
-        create: { quizId: lessonQuiz.id, prompt: check, options, correctAnswer: answer, explanation: "The strongest response is the one that makes its assumptions explicit, supports its reasoning and tests its limits.", points: 2, position: 1 }
-      });
+      const explanation = "The strongest response is the one that makes its assumptions explicit, supports its reasoning and tests its limits.";
+      const currentQuiz = existing?.quiz;
+      const currentQuestion = currentQuiz?.questions?.[0];
+      const quizIsCurrent = Boolean(currentQuiz && currentQuiz.title === title && currentQuiz.description === description && currentQuiz.published && currentQuiz.passingScore === 80 && currentQuestion && currentQuestion.position === 1 && currentQuestion.prompt === check && JSON.stringify(currentQuestion.options) === JSON.stringify(options) && currentQuestion.correctAnswer === answer && currentQuestion.explanation === explanation && currentQuestion.points === 2);
+      if (!quizIsCurrent) {
+        const lessonQuiz = await prisma.quiz.upsert({
+          where: { lessonId: lesson.id },
+          update: { title, description, published: true, passingScore: 80 },
+          create: { courseId: course.id, lessonId: lesson.id, title, description, published: true, passingScore: 80 }
+        });
+        await prisma.quizQuestion.upsert({
+          where: { quizId_position: { quizId: lessonQuiz.id, position: 1 } },
+          update: { prompt: check, options, correctAnswer: answer, explanation, points: 2 },
+          create: { quizId: lessonQuiz.id, prompt: check, options, correctAnswer: answer, explanation, points: 2, position: 1 }
+        });
+      }
     }
     total += sections.length;
     console.log(`Imported ${sections.length} instructional sections for ${course.discipline} / ${course.title}.`);
