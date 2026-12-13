@@ -1,5 +1,8 @@
 # Year 1 — Mathematical Rigor & the Imperative Paradigm
 
+**Open resources:** [Nova's curated open academic resource catalogue](../../docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](../../docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
+
+
 **Source alignment:** Python 3.x, LEGB scope, CPython execution, Boolean logic, predicate reasoning, iterators/generators, pytest, dictionaries/lists/abstract structures, Calculus I, Discrete Mathematics I and Nand2Tetris digital logic. The original PDF groups Days 1–5, 6–10 and 11–20 into themes; this page expands those ranges into an explicit 20-day classroom sequence. The added order is a teaching interpretation, not extra claims about the original PDF.
 
 **Suggested daily rhythm (about 60 minutes):** 10 min retrieval/prerequisite review; 15 min concept explanation; 15 min worked example; 15 min practical exercise; 5 min exit check. Longer labs may span multiple study sessions.
