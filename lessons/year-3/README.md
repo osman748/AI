@@ -1,6 +1,6 @@
 # Year 3 — Operating Systems, Deep Networks & Distributed Fabrics
 
-**Open resources:** [Nova's curated open academic resource catalogue](../../docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](../../docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
+**Open resources:** [Nova's curated open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](https://github.com/osman748/AI/blob/main/docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
 
 
 **20-day guided sequence.** This preserves the supplied semester structure. The lesson activities and assessments are instructional expansions. Verify tool access before requiring software; Packet Tracer access is not yet confirmed.
