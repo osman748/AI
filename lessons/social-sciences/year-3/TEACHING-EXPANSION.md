@@ -212,7 +212,7 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence:** Submit a theory or method note, an annotated source or data table, a worked interpretation and one limitation.
 
-## Day 12: Social movements, collective action and civil society
+## Day 11: Social movements, collective action and civil society
 
 **Learning outcomes:** Explain collective-action problems; compare resource-mobilisation, political-opportunity and framing approaches; analyse the role of civic organisations and social movements.
 
@@ -232,7 +232,7 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence:** Submit a movement map, a short theory comparison and a note on evidence gaps and participant safety.
 
-## Day 11: Public policy, development and programme evaluation
+## Day 12: Public policy, development and programme evaluation
 
 **Learning outcomes:** Trace policy design and implementation; distinguish outputs, outcomes and impacts; assess causal claims in evaluation.
 
