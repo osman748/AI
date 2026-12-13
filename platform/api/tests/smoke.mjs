@@ -102,7 +102,6 @@ function assert(condition, message) { if (!condition) throw new Error(message); 
 let learnerId;
 let instructorId;
 let outsiderId;
-let forumAdminId;
 let courseId;
 try {
   let ready = false;
@@ -158,25 +157,23 @@ try {
   assert(instructorReports.status === 403, 'Instructor accounts must not access the administrator-only moderation queue.');
   const instructorModeration = await fetch(base + '/api/forums/threads/' + forumThread.thread.id + '/moderation', { method: 'PATCH', headers: { authorization: 'Bearer ' + instructorToken, 'content-type': 'application/json' }, body: JSON.stringify({ action: 'pin' }) });
   assert(instructorModeration.status === 403, 'Instructor accounts must not receive global forum moderation privileges.');
-  const forumAdminEmail = 'nova-forum-admin-' + suffix + '@example.test';
-  const forumAdmin = await request('/api/auth/register', { method: 'POST', body: { name: 'Nova Forum Administrator', email: forumAdminEmail, password } });
-  forumAdminId = forumAdmin.user.id;
-  await prisma.user.update({ where: { id: forumAdminId }, data: { role: 'ADMIN' } });
-  const forumAdminLogin = await request('/api/auth/login', { method: 'POST', body: { email: forumAdminEmail, password } });
-  const moderationQueue = await request('/api/forums/moderation/reports', { token: forumAdminLogin.token });
+  await prisma.user.update({ where: { id: instructorId }, data: { role: 'ADMIN' } });
+  const forumAdminToken = instructorToken;
+  const moderationQueue = await request('/api/forums/moderation/reports', { token: forumAdminToken });
   assert(moderationQueue.reports?.some(item => item.id), 'Administrators must be able to review reported discussion content.');
-  await request('/api/forums/replies/' + forumReply.reply.id + '/moderation', { method: 'PATCH', token: forumAdminLogin.token, body: { action: 'hide' } });
+  await request('/api/forums/replies/' + forumReply.reply.id + '/moderation', { method: 'PATCH', token: forumAdminToken, body: { action: 'hide' } });
   const forumAfterHide = await request('/api/forums/university-commons/threads/' + forumThread.thread.id, { token: learnerToken });
   assert(!forumAfterHide.thread.replies.some(item => item.id === forumReply.reply.id), 'Hidden replies must not appear in learner discussion views.');
-  await request('/api/forums/threads/' + forumThread.thread.id + '/moderation', { method: 'PATCH', token: forumAdminLogin.token, body: { action: 'lock' } });
+  await request('/api/forums/threads/' + forumThread.thread.id + '/moderation', { method: 'PATCH', token: forumAdminToken, body: { action: 'lock' } });
   const lockedReply = await fetch(base + '/api/forums/university-commons/threads/' + forumThread.thread.id + '/replies', { method: 'POST', headers: { authorization: 'Bearer ' + learnerToken, 'content-type': 'application/json' }, body: JSON.stringify({ body: 'This reply must be blocked because the thread is locked.' }) });
   assert(lockedReply.status === 423, 'Locked discussions must reject new replies.');
-  await request('/api/forums/threads/' + forumThread.thread.id + '/moderation', { method: 'PATCH', token: forumAdminLogin.token, body: { action: 'hide' } });
+  await request('/api/forums/threads/' + forumThread.thread.id + '/moderation', { method: 'PATCH', token: forumAdminToken, body: { action: 'hide' } });
   const hiddenThread = await fetch(base + '/api/forums/university-commons/threads/' + forumThread.thread.id, { headers: { authorization: 'Bearer ' + learnerToken } });
   assert(hiddenThread.status === 404, 'Hidden discussions must not appear to learners.');
-  await request('/api/forums/threads/' + forumThread.thread.id + '/moderation', { method: 'PATCH', token: forumAdminLogin.token, body: { action: 'restore' } });
+  await request('/api/forums/threads/' + forumThread.thread.id + '/moderation', { method: 'PATCH', token: forumAdminToken, body: { action: 'restore' } });
   const restoredThread = await request('/api/forums/university-commons/threads/' + forumThread.thread.id, { token: learnerToken });
   assert(restoredThread.thread.status === 'PUBLISHED', 'Administrators must be able to restore a hidden discussion.');
+  await prisma.user.update({ where: { id: instructorId }, data: { role: 'INSTRUCTOR' } });
   const lesson = await request(`/api/instructor/courses/${courseId}/lessons`, { method: "POST", token: instructorToken, body: {
     title: "Integration lesson", summary: "A valid lesson summary for testing.", body: "Test lesson body.", published: true, requiresPracticalEvidence: true, masteryThreshold: 90
   }});
@@ -378,7 +375,6 @@ try {
   if (learnerId) await prisma.user.deleteMany({ where: { id: learnerId } }).catch(() => {});
   if (instructorId) await prisma.user.deleteMany({ where: { id: instructorId } }).catch(() => {});
   if (outsiderId) await prisma.user.deleteMany({ where: { id: outsiderId } }).catch(() => {});
-  if (forumAdminId) await prisma.user.deleteMany({ where: { id: forumAdminId } }).catch(() => {});
   server.kill("SIGTERM");
   storageServer.close();
   storedObjects.clear();
