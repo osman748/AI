@@ -14,7 +14,7 @@ The API checks for a configured Google Apps Script bridge first, then falls back
 2. Open https://script.google.com/home/start and create an Apps Script project named **Nova Learning Mail Bridge**.
 3. Replace the editor contents with the code in the repository file scripts/google-apps-script-mail-bridge.gs.
 4. In Project Settings → Script Properties, add:
-   - Property: GOOGLE_MAIL_BRIDGE_SECRET
+   - Property: NOVA_MAIL_SECRET
    - Value: a newly generated random secret of at least 32 characters. Generate it locally (for example, openssl rand -hex 32). Do not reuse the Render JWT secret.
 5. Save the project.
 6. Choose Deploy → New deployment → Web app.
