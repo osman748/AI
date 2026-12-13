@@ -827,6 +827,165 @@ app.delete("/api/files/:fileId", authenticate, asyncRoute(async (req, res) => {
   }
 }));
 
+
+const forumLimiter = rateLimit({ windowMs: 60 * 1000, limit: 12, standardHeaders: true, legacyHeaders: false });
+const forumFacultySpaces = [
+  { slug: "university-commons", name: "University Commons", kind: "GENERAL", description: "University-wide announcements, introductions, study groups, interdisciplinary questions and social engagement." },
+  { slug: "arts-humanities", name: "Arts & Humanities", kind: "FACULTY", description: "Languages, literature, history, philosophy, arts, media and cultural studies." },
+  { slug: "business-management", name: "Business & Management", kind: "FACULTY", description: "Accounting, economics, finance, marketing, operations, strategy and entrepreneurship." },
+  { slug: "computer-science", name: "Computer Science", kind: "FACULTY", description: "Programming, algorithms, systems, software engineering, AI, data and cybersecurity." },
+  { slug: "engineering", name: "Engineering", kind: "FACULTY", description: "Engineering design, modelling, laboratories, systems and professional practice." },
+  { slug: "life-sciences", name: "Life Sciences & Biology", kind: "FACULTY", description: "Biology, genetics, ecology, physiology, biotechnology and bioinformatics." },
+  { slug: "mathematics", name: "Mathematics", kind: "FACULTY", description: "Pure and applied mathematics, statistics, proofs, modelling and computation." },
+  { slug: "physical-sciences", name: "Physical Sciences", kind: "FACULTY", description: "Physics, chemistry, materials, experiments and computational science." },
+  { slug: "social-sciences", name: "Social Sciences", kind: "FACULTY", description: "Sociology, psychology, economics, politics, public policy and research methods." }
+];
+async function ensureForumCategories() {
+  for (const category of forumFacultySpaces) {
+    await prisma.forumCategory.upsert({ where: { slug: category.slug }, create: category, update: { name: category.name, description: category.description, kind: category.kind } });
+  }
+  const courses = await prisma.course.findMany({ select: { id: true, slug: true, title: true, discipline: true } });
+  for (const course of courses) {
+    const slug = "course-" + course.slug;
+    await prisma.forumCategory.upsert({
+      where: { slug },
+      create: { slug, name: course.title + " — Course discussion", kind: "COURSE", courseId: course.id, description: "Questions, explanations and peer learning for " + course.title + " (" + course.discipline + ")." },
+      update: { name: course.title + " — Course discussion", description: "Questions, explanations and peer learning for " + course.title + " (" + course.discipline + ")." }
+    });
+  }
+}
+const forumThreadSchema = z.object({ title: z.string().trim().min(5).max(160), body: z.string().trim().min(10).max(12000) });
+const forumReplySchema = z.object({ body: z.string().trim().min(2).max(10000) });
+const forumReportSchema = z.object({ targetType: z.enum(["THREAD", "REPLY"]), targetId: z.string().min(1).max(80), reason: z.string().trim().min(10).max(2000) });
+const requireCourseForumAccess = async (userId: string, category: { kind: string; courseId: string | null }) => {
+  if (category.kind !== "COURSE" || !category.courseId) return true;
+  const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId, courseId: category.courseId } }, select: { status: true } });
+  return enrollment?.status === "ACTIVE" || enrollment?.status === "COMPLETED";
+};
+
+app.get("/api/forums", authenticate, asyncRoute(async (_req, res) => {
+  await ensureForumCategories();
+  const categories = await prisma.forumCategory.findMany({
+    orderBy: [{ kind: "asc" }, { name: "asc" }],
+    include: { _count: { select: { threads: true } }, course: { select: { id: true, slug: true, title: true, discipline: true, year: true } } }
+  });
+  return res.json({ categories });
+}));
+
+app.get("/api/forums/:slug/threads", authenticate, forumLimiter, asyncRoute(async (req, res) => {
+  await ensureForumCategories();
+  const parsed = z.object({ q: z.string().trim().max(160).optional(), page: z.coerce.number().int().min(1).max(1000).default(1) }).safeParse(req.query);
+  if (!parsed.success) return res.status(400).json({ error: "Invalid discussion search." });
+  const category = await prisma.forumCategory.findUnique({ where: { slug: String(req.params.slug) } });
+  if (!category) return res.status(404).json({ error: "Discussion space not found." });
+  if (!(await requireCourseForumAccess(req.user!.id, category))) return res.status(403).json({ error: "Enrol in this course to view its private discussion space." });
+  const q = parsed.data.q;
+  const threads = await prisma.forumThread.findMany({
+    where: { categoryId: category.id, status: "PUBLISHED", ...(q ? { OR: [{ title: { contains: q, mode: "insensitive" } }, { body: { contains: q, mode: "insensitive" } }] } : {}) },
+    orderBy: [{ pinned: "desc" }, { createdAt: "desc" }],
+    skip: (parsed.data.page - 1) * 30,
+    take: 30,
+    include: { author: { select: { id: true, name: true } }, _count: { select: { replies: true } } }
+  });
+  return res.json({ threads, page: parsed.data.page, pageSize: 30 });
+}));
+
+app.get("/api/forums/:slug/threads/:threadId", authenticate, asyncRoute(async (req, res) => {
+  const category = await prisma.forumCategory.findUnique({ where: { slug: String(req.params.slug) } });
+  if (!category) return res.status(404).json({ error: "Discussion space not found." });
+  if (!(await requireCourseForumAccess(req.user!.id, category))) return res.status(403).json({ error: "Enrol in this course to view its private discussion space." });
+  const thread = await prisma.forumThread.findFirst({
+    where: { id: String(req.params.threadId), categoryId: category.id, status: "PUBLISHED" },
+    include: { author: { select: { id: true, name: true } }, replies: { where: { status: "PUBLISHED" }, orderBy: { createdAt: "asc" }, include: { author: { select: { id: true, name: true } } } } }
+  });
+  if (!thread) return res.status(404).json({ error: "Discussion not found." });
+  return res.json({ thread });
+}));
+
+app.post("/api/forums/:slug/threads", authenticate, forumLimiter, asyncRoute(async (req, res) => {
+  const parsed = forumThreadSchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Enter a title and a message with sufficient detail." });
+  await ensureForumCategories();
+  const category = await prisma.forumCategory.findUnique({ where: { slug: String(req.params.slug) } });
+  if (!category) return res.status(404).json({ error: "Discussion space not found." });
+  if (!(await requireCourseForumAccess(req.user!.id, category))) return res.status(403).json({ error: "Enrol in this course before posting in its discussion space." });
+  const recent = await prisma.forumThread.count({ where: { authorId: req.user!.id, createdAt: { gte: new Date(Date.now() - 60 * 60 * 1000) } } });
+  if (recent >= 10) return res.status(429).json({ error: "You have reached the discussion posting limit. Please try again later." });
+  const thread = await prisma.forumThread.create({ data: { categoryId: category.id, authorId: req.user!.id, title: parsed.data.title, body: parsed.data.body }, include: { author: { select: { id: true, name: true } }, _count: { select: { replies: true } } } });
+  await audit(req, "FORUM_THREAD_CREATED", "ForumThread", thread.id, { category: category.slug });
+  return res.status(201).json({ thread });
+}));
+
+app.post("/api/forums/:slug/threads/:threadId/replies", authenticate, forumLimiter, asyncRoute(async (req, res) => {
+  const parsed = forumReplySchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Enter a reply between 2 and 10,000 characters." });
+  const category = await prisma.forumCategory.findUnique({ where: { slug: String(req.params.slug) } });
+  if (!category) return res.status(404).json({ error: "Discussion space not found." });
+  if (!(await requireCourseForumAccess(req.user!.id, category))) return res.status(403).json({ error: "Enrol in this course before replying." });
+  const thread = await prisma.forumThread.findFirst({ where: { id: String(req.params.threadId), categoryId: category.id, status: "PUBLISHED" } });
+  if (!thread) return res.status(404).json({ error: "Discussion not found." });
+  if (thread.locked) return res.status(423).json({ error: "This discussion is locked by a moderator." });
+  const recent = await prisma.forumReply.count({ where: { authorId: req.user!.id, createdAt: { gte: new Date(Date.now() - 60 * 60 * 1000) } } });
+  if (recent >= 30) return res.status(429).json({ error: "You have reached the reply limit. Please try again later." });
+  const reply = await prisma.forumReply.create({ data: { threadId: thread.id, authorId: req.user!.id, body: parsed.data.body }, include: { author: { select: { id: true, name: true } } } });
+  await audit(req, "FORUM_REPLY_CREATED", "ForumReply", reply.id, { threadId: thread.id });
+  return res.status(201).json({ reply });
+}));
+
+app.post("/api/forums/reports", authenticate, forumLimiter, asyncRoute(async (req, res) => {
+  const parsed = forumReportSchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Provide a valid target and a clear report reason." });
+  let threadId: string;
+  let replyId: string | null = null;
+  if (parsed.data.targetType === "THREAD") {
+    const target = await prisma.forumThread.findUnique({ where: { id: parsed.data.targetId }, select: { id: true } });
+    if (!target) return res.status(404).json({ error: "Reported content was not found." });
+    threadId = target.id;
+  } else {
+    const target = await prisma.forumReply.findUnique({ where: { id: parsed.data.targetId }, select: { id: true, thread: { select: { id: true } } } });
+    if (!target) return res.status(404).json({ error: "Reported content was not found." });
+    threadId = target.thread.id;
+    replyId = target.id;
+  }
+  const report = await prisma.forumReport.create({ data: { reporterId: req.user!.id, targetType: parsed.data.targetType, reason: parsed.data.reason, threadId, replyId } });
+  await audit(req, "FORUM_CONTENT_REPORTED", "ForumReport", report.id, { targetType: parsed.data.targetType });
+  return res.status(201).json({ report: { id: report.id, status: report.status } });
+}));
+
+app.patch("/api/forums/threads/:threadId/moderation", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({ action: z.enum(["pin", "unpin", "lock", "unlock", "hide", "restore"]) }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Invalid moderation action." });
+  const existing = await prisma.forumThread.findUnique({ where: { id: String(req.params.threadId) } });
+  if (!existing) return res.status(404).json({ error: "Discussion not found." });
+  const action = parsed.data.action;
+  const thread = await prisma.forumThread.update({ where: { id: existing.id }, data: { pinned: action === "pin" ? true : action === "unpin" ? false : existing.pinned, locked: action === "lock" ? true : action === "unlock" ? false : existing.locked, status: action === "hide" ? "HIDDEN" : action === "restore" ? "PUBLISHED" : existing.status }, include: { author: { select: { id: true, name: true } }, _count: { select: { replies: true } } } });
+  await audit(req, "FORUM_MODERATION_" + action.toUpperCase(), "ForumThread", thread.id);
+  return res.json({ thread });
+}));
+
+app.patch("/api/forums/replies/:replyId/moderation", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({ action: z.enum(["hide", "restore"]) }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Invalid reply moderation action." });
+  const existing = await prisma.forumReply.findUnique({ where: { id: String(req.params.replyId) } });
+  if (!existing) return res.status(404).json({ error: "Reply not found." });
+  const reply = await prisma.forumReply.update({ where: { id: existing.id }, data: { status: parsed.data.action === "hide" ? "HIDDEN" : "PUBLISHED" }, include: { author: { select: { id: true, name: true } } } });
+  await audit(req, "FORUM_REPLY_" + parsed.data.action.toUpperCase(), "ForumReply", reply.id);
+  return res.json({ reply });
+}));
+
+app.get("/api/forums/moderation/reports", authenticate, allowRoles("ADMIN"), asyncRoute(async (_req, res) => {
+  const reports = await prisma.forumReport.findMany({ where: { status: "OPEN" }, orderBy: { createdAt: "asc" }, take: 100, include: { reporter: { select: { id: true, name: true, email: true } }, thread: { select: { id: true, title: true, body: true } }, reply: { select: { id: true, body: true, thread: { select: { id: true, title: true } } } } } });
+  return res.json({ reports });
+}));
+
+app.patch("/api/forums/moderation/reports/:reportId", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({ action: z.enum(["resolve", "dismiss"]), resolution: z.string().trim().max(2000).optional() }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Invalid report resolution." });
+  const report = await prisma.forumReport.update({ where: { id: String(req.params.reportId) }, data: { status: parsed.data.action === "resolve" ? "RESOLVED" : "DISMISSED", moderatorId: req.user!.id, resolution: parsed.data.resolution || null, resolvedAt: new Date() } });
+  await audit(req, "FORUM_REPORT_" + parsed.data.action.toUpperCase(), "ForumReport", report.id);
+  return res.json({ report: { id: report.id, status: report.status } });
+}));
+
 app.post("/api/support", authenticate, supportLimiter, asyncRoute(async (req, res) => {
   const parsed = z.object({
     category: z.enum(["ACCOUNT", "COURSE", "ASSIGNMENT", "UPLOAD", "ACCESSIBILITY", "OTHER"]),
