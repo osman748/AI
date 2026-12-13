@@ -25,6 +25,8 @@ The repository contains a seven-year CS pathway with **250 instructional section
 
 The importer logs the section count for every year and confirms the 250-section import. Automated curriculum checks screen instructional depth and missing components. Passing these checks does **not** mean every lesson has been independently peer-reviewed or that the programme is an accredited degree.
 
+**Academic review evidence:** [Two-pass CS academic review](docs/curriculum/CS-TWO-PASS-ACADEMIC-REVIEW.md) and [250-lesson verification register](docs/curriculum/CS-LESSON-VERIFICATION-REGISTER.md). These documents record findings and outstanding tests; they do not claim external academic peer review.
+
 ## Learning and platform capabilities
 
 - Learner accounts, authentication, programme enrolment and role-based API authorization.
