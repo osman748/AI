@@ -16,7 +16,7 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 # Unit 1 — Engineering mathematics and modelling
 
-## Day 1 — Engineering models, dimensions and units
+## Day 01: Engineering models, dimensions and units
 
 **Learning outcomes:** distinguish a physical system from its mathematical model; use SI units and dimensional homogeneity; identify assumptions and model validity.
 
@@ -28,13 +28,15 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Independent work:** Create a unit register for a simple beam model. Identify each symbol, dimension, SI unit, source and uncertainty.
 
-**Check:** Does dimensional consistency prove an equation is correct? **Answer:** No. It is necessary for a valid physical equation but many incorrect equations can still be dimensionally consistent.
+**Check:** Does dimensional consistency prove an equation is correct?
+
+**Self-check answer:** No. It is necessary for a valid physical equation but many incorrect equations can still be dimensionally consistent.
 
 **Study references:** MIT OpenCourseWare 2.001 Mechanics & Materials I: https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/; MIT OpenCourseWare 2.086 Numerical Computation for Mechanical Engineers: https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2012/. Free-to-read course materials; verify item-level licence and assigned lecture.
 
 **Evidence:** A dimensionally checked model statement and unit register.
 
-## Day 2 — Linear systems, matrices and engineering constraints
+## Day 02: Linear systems, matrices and engineering constraints
 
 **Learning outcomes:** express coupled engineering equations in matrix form; solve a small linear system; interpret singularity and conditioning.
 
@@ -46,13 +48,15 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Independent work:** Solve a 3×3 system numerically, report the residual and compare with a hand calculation or independent solver.
 
-**Check:** Does a very small residual always guarantee an accurate solution? **Answer:** No. Ill-conditioning can make the solution sensitive even when the residual is small.
+**Check:** Does a very small residual always guarantee an accurate solution?
+
+**Self-check answer:** No. Ill-conditioning can make the solution sensitive even when the residual is small.
 
 **Study references:** MIT OpenCourseWare 2.086 Numerical Computation for Mechanical Engineers: https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2012/; MIT OpenCourseWare 18.06 Linear Algebra: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/. Free-to-read materials; check item-level reuse terms.
 
 **Evidence:** Matrix formulation, solution method, residual and conditioning discussion.
 
-## Day 3 — Numerical modelling, interpolation and error
+## Day 03: Numerical modelling, interpolation and error
 
 **Learning outcomes:** distinguish truncation, round-off and measurement error; use interpolation responsibly; compare numerical output with an analytic check.
 
@@ -64,13 +68,15 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Independent work:** Implement bisection to solve \(x^3-x-1=0\) on [1,2]. Record the bracket after each iteration and a stopping criterion.
 
-**Check:** Does interpolation create new measured evidence? **Answer:** No. It estimates between observations under a stated model.
+**Check:** Does interpolation create new measured evidence?
+
+**Self-check answer:** No. It estimates between observations under a stated model.
 
 **Study references:** MIT OpenCourseWare 2.086 Numerical Computation for Mechanical Engineers: https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2012/; MIT OpenCourseWare 18.335J Introduction to Numerical Methods: https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/. Free-to-read materials; verify item-level licence.
 
 **Evidence:** Reproducible calculation or notebook with error and interpolation limits.
 
-## Day 4 — Engineering statics and free-body diagrams
+## Day 04: Engineering statics and free-body diagrams
 
 **Learning outcomes:** isolate a body; draw a complete free-body diagram; apply force and moment equilibrium in two dimensions.
 
@@ -82,13 +88,15 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Independent work:** Analyse a simply supported beam with a point load away from midspan. Solve reactions using both force and moment equations.
 
-**Check:** Can a force be omitted from a free-body diagram because it is inconvenient? **Answer:** No. Every external force acting on the isolated body must be represented.
+**Check:** Can a force be omitted from a free-body diagram because it is inconvenient?
+
+**Self-check answer:** No. Every external force acting on the isolated body must be represented.
 
 **Study references:** MIT OpenCourseWare 2.001 Mechanics & Materials I: https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/; MIT OpenCourseWare 2.007 Design and Manufacturing I: https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/. Free-to-read materials; verify item-level licence.
 
 **Evidence:** Fully labelled free-body diagram and equilibrium solution.
 
-## Day 5 — Trusses, frames and internal force paths
+## Day 05: Trusses, frames and internal force paths
 
 **Learning outcomes:** analyse a simple pin-jointed truss; apply method of joints or sections; distinguish a two-force member from a general frame member.
 
@@ -100,7 +108,9 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Independent work:** Solve a three-member truss by joints, then verify one member force using a section cut.
 
-**Check:** Are ideal truss member forces always purely axial in a real fabricated structure? **Answer:** No. Eccentric connections, member self-weight and joint stiffness can introduce bending.
+**Check:** Are ideal truss member forces always purely axial in a real fabricated structure?
+
+**Self-check answer:** No. Eccentric connections, member self-weight and joint stiffness can introduce bending.
 
 **Study references:** MIT OpenCourseWare 2.001 Mechanics & Materials I: https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes; Hibbeler, *Engineering Mechanics: Statics* (paid/library textbook; confirm current edition). Free-to-read course notes plus paid/library text.
 
@@ -110,7 +120,7 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 # Unit 2 — Statics and mechanics of materials
 
-## Day 6 — Stress, strain and linear elasticity
+## Day 06: Stress, strain and linear elasticity
 
 **Learning outcomes:** calculate average normal stress and engineering strain; interpret a stress-strain curve; state the limits of Hooke's law.
 
@@ -122,13 +132,15 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Independent work:** Calculate elongation of a prismatic bar using \(\delta=FL/(AE)\). State why the result is only valid under the uniform axial, linear-elastic assumptions.
 
-**Check:** Is strain measured in pascals? **Answer:** No. Strain is a dimensionless ratio; stress has units of pressure.
+**Check:** Is strain measured in pascals?
+
+**Self-check answer:** No. Strain is a dimensionless ratio; stress has units of pressure.
 
 **Study references:** MIT OpenCourseWare 2.001 Mechanics & Materials I: https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/; MIT OCW lecture notes on stress and deformation: https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes. Free-to-read; verify item-level licence.
 
 **Evidence:** Stress-strain interpretation and an elongation calculation with assumptions.
 
-## Day 7 — Axial loading, torsion and combined stress
+## Day 07: Axial loading, torsion and combined stress
 
 **Learning outcomes:** calculate axial deformation; use the elastic torsion relation for a circular shaft; distinguish normal and shear stress.
 
@@ -140,13 +152,15 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Independent work:** Determine axial elongation and torsional twist for a shaft under specified load, then identify which assumptions need verification.
 
-**Check:** Can the circular-shaft torsion formula be applied unchanged to any noncircular section? **Answer:** No. Noncircular sections warp and require different analysis.
+**Check:** Can the circular-shaft torsion formula be applied unchanged to any noncircular section?
+
+**Self-check answer:** No. Noncircular sections warp and require different analysis.
 
 **Study references:** MIT OpenCourseWare 2.001 Mechanics & Materials I: https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/; Hibbeler, *Mechanics of Materials* (paid/library access; verify edition and assigned sections).
 
 **Evidence:** Axial and torsional calculations with geometry and assumptions stated.
 
-## Day 8 — Shear force, bending moment and beam stress
+## Day 08: Shear force, bending moment and beam stress
 
 **Learning outcomes:** construct shear-force and bending-moment diagrams; calculate flexural stress for a prismatic beam; identify neutral axis and section modulus.
 
@@ -158,13 +172,15 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Independent work:** Compare two beam cross-sections with equal area but different second moments of area. Explain which is stiffer in bending and why.
 
-**Check:** Does a larger second moment of area reduce bending stress for the same moment and extreme-fibre distance? **Answer:** Yes, according to \(\sigma=Mc/I\), within the elastic beam model.
+**Check:** Does a larger second moment of area reduce bending stress for the same moment and extreme-fibre distance?
+
+**Self-check answer:** Yes, according to \(\sigma=Mc/I\), within the elastic beam model.
 
 **Study references:** MIT OpenCourseWare 2.001 Mechanics & Materials I lecture notes: https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes; Hibbeler, *Mechanics of Materials* (paid/library access).
 
 **Evidence:** Shear/moment diagrams and a section-property comparison.
 
-## Day 9 — Deflection, buckling and failure modes
+## Day 09: Deflection, buckling and failure modes
 
 **Learning outcomes:** distinguish strength from stiffness; estimate elastic beam deflection for a standard case; explain Euler buckling and its limitations.
 
@@ -176,13 +192,15 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Independent work:** Calculate an ideal buckling load for a specified slender column and then list the checks required before any real design decision.
 
-**Check:** Is Euler's formula a safe design load? **Answer:** No. It is an ideal elastic critical load, not an allowable load; design codes, imperfections and safety factors are required.
+**Check:** Is Euler's formula a safe design load?
+
+**Self-check answer:** No. It is an ideal elastic critical load, not an allowable load; design codes, imperfections and safety factors are required.
 
 **Study references:** MIT OpenCourseWare 2.001 Mechanics & Materials I: https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/; MIT OpenCourseWare 2.007 Design and Manufacturing I: https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/. Free-to-read; verify item-level licence.
 
 **Evidence:** A buckling calculation explicitly labelled as an ideal estimate, not a certified design.
 
-## Day 10 — Failure theories, fatigue and fracture awareness
+## Day 10: Failure theories, fatigue and fracture awareness
 
 **Learning outcomes:** distinguish yielding, ultimate failure, fatigue and fracture; apply a basic ductile-yield criterion; explain why cyclic loading requires separate assessment.
 
@@ -194,7 +212,9 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Independent work:** Prepare a failure-mode table for a bracket: yielding, buckling, fatigue, fracture and corrosion. For each, identify a prevention or inspection measure.
 
-**Check:** Can a component that survives one static proof load still fail in service? **Answer:** Yes. Fatigue, corrosion, wear and changing load conditions can cause later failure.
+**Check:** Can a component that survives one static proof load still fail in service?
+
+**Self-check answer:** Yes. Fatigue, corrosion, wear and changing load conditions can cause later failure.
 
 **Study references:** MIT OpenCourseWare 2.001 Mechanics & Materials I: https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/; NIST materials and measurement resources: https://www.nist.gov/. Free-to-read institutional materials; use a current design code for any real design.
 
@@ -204,7 +224,7 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 # Unit 3 — Engineering materials and selection
 
-## Day 11 — Material classes, structure and properties
+## Day 11: Material classes, structure and properties
 
 **Learning outcomes:** compare metals, polymers, ceramics and composites; connect microstructure with properties; distinguish stiffness, strength, toughness and hardness.
 
@@ -216,13 +236,15 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Independent work:** Build a material-property matrix with at least five properties and evidence source for three candidate materials.
 
-**Check:** Is hardness the same as toughness? **Answer:** No. Hardness concerns indentation resistance; toughness concerns energy absorption before fracture.
+**Check:** Is hardness the same as toughness?
+
+**Self-check answer:** No. Hardness concerns indentation resistance; toughness concerns energy absorption before fracture.
 
 **Study references:** MIT OpenCourseWare 2.001 Mechanics & Materials I: https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/; MatWeb materials database: https://www.matweb.com/. MatWeb access may require registration and has terms governing data reuse; verify individual datasheets.
 
 **Evidence:** A sourced property matrix with units, condition and uncertainty.
 
-## Day 12 — Material selection, Ashby-style indices and constraints
+## Day 12: Material selection, Ashby-style indices and constraints
 
 **Learning outcomes:** translate design requirements into constraints and objectives; compare candidate materials using property indices; explain trade-offs and uncertainty.
 
@@ -234,13 +256,15 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Independent work:** Prepare a weighted decision matrix for a bicycle component, documenting weights, data provenance and sensitivity to changed assumptions.
 
-**Check:** Is the material with the highest strength always the best choice? **Answer:** No. Density, stiffness, toughness, cost, manufacturability, environment and lifecycle constraints also matter.
+**Check:** Is the material with the highest strength always the best choice?
+
+**Self-check answer:** No. Density, stiffness, toughness, cost, manufacturability, environment and lifecycle constraints also matter.
 
 **Study references:** MIT OpenCourseWare 2.001 Mechanics & Materials I: https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/; MatWeb: https://www.matweb.com/. Datasheets may have access and reuse restrictions; do not redistribute database content without permission.
 
 **Evidence:** A transparent selection report with constraints, objective, index and sensitivity test.
 
-## Day 13 — Processing, heat treatment and phase diagrams
+## Day 13: Processing, heat treatment and phase diagrams
 
 **Learning outcomes:** interpret a basic binary phase diagram; explain how processing changes microstructure; connect heat treatment with mechanical properties.
 
@@ -252,13 +276,15 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Independent work:** Compare annealing, quenching and tempering conceptually. State which property trade-offs each process is intended to influence and what data are needed for a specific alloy.
 
-**Check:** Does a phase diagram alone tell you the strength of a finished component? **Answer:** No. Processing, microstructure, defects, geometry and test condition also matter.
+**Check:** Does a phase diagram alone tell you the strength of a finished component?
+
+**Self-check answer:** No. Processing, microstructure, defects, geometry and test condition also matter.
 
 **Study references:** MIT OpenCourseWare 3.091 Introduction to Solid-State Chemistry: https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/; DoITPoMS University of Cambridge teaching resources: https://www.doitpoms.ac.uk/. Free-to-read learning resources; verify reuse terms.
 
 **Evidence:** Annotated phase diagram and processing/property comparison.
 
-## Day 14 — Corrosion, degradation and lifecycle thinking
+## Day 14: Corrosion, degradation and lifecycle thinking
 
 **Learning outcomes:** distinguish common corrosion mechanisms; identify environmental and galvanic risks; compare lifecycle impacts without reducing sustainability to one metric.
 
@@ -270,13 +296,15 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Independent work:** Compare two candidate materials over a defined service life, including mass, maintenance, repairability, recyclability and uncertainty in assumptions.
 
-**Check:** Does a corrosion-resistant material eliminate all degradation risk? **Answer:** No. Local chemistry, stress, temperature, wear and design details can still cause failure.
+**Check:** Does a corrosion-resistant material eliminate all degradation risk?
+
+**Self-check answer:** No. Local chemistry, stress, temperature, wear and design details can still cause failure.
 
 **Study references:** NIST materials and measurement resources: https://www.nist.gov/; MatWeb material datasheets: https://www.matweb.com/. Data access and reuse conditions vary; confirm grade and environmental test conditions.
 
 **Evidence:** A degradation-risk register and lifecycle comparison.
 
-## Day 15 — Materials data, testing and uncertainty
+## Day 15: Materials data, testing and uncertainty
 
 **Learning outcomes:** distinguish datasheet values from measured batch properties; interpret a stress-strain test; report uncertainty and provenance.
 
@@ -288,7 +316,9 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Independent work:** Prepare a one-page materials-data evidence sheet recording supplier/grade, temper, standard, test condition, property range, source date and reuse status.
 
-**Check:** Can a typical datasheet value be used as a guaranteed design minimum without checking? **Answer:** No. The material specification and applicable design standard must establish the allowable or guaranteed value.
+**Check:** Can a typical datasheet value be used as a guaranteed design minimum without checking?
+
+**Self-check answer:** No. The material specification and applicable design standard must establish the allowable or guaranteed value.
 
 **Study references:** MatWeb: https://www.matweb.com/; NIST: https://www.nist.gov/. MatWeb may require registration and has data licensing terms; NIST resources vary by dataset and publication.
 
@@ -298,7 +328,7 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 # Unit 4 — Technical drawing, CAD and design verification
 
-## Day 16 — Engineering drawings, projections and datums
+## Day 16: Engineering drawings, projections and datums
 
 **Learning outcomes:** interpret orthographic views; select a datum reference frame; distinguish dimensions from tolerances; communicate design intent.
 
@@ -310,13 +340,15 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Independent work:** Produce a dimensioned drawing for a non-safety-critical mounting plate, including material, units, datums and a realistic tolerance scheme.
 
-**Check:** Is a nominal dimension the same as an allowed tolerance range? **Answer:** No. The nominal is the target dimension; tolerance defines permitted variation.
+**Check:** Is a nominal dimension the same as an allowed tolerance range?
+
+**Self-check answer:** No. The nominal is the target dimension; tolerance defines permitted variation.
 
 **Study references:** MIT OpenCourseWare 2.007 Design and Manufacturing I: https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/; FreeCAD PartDesign documentation: https://wiki.freecad.org/PartDesign_Workbench. Free-to-read materials; verify current version and reuse notices.
 
 **Evidence:** Orthographic drawing with datums, dimensions and revision.
 
-## Day 17 — Parametric CAD and feature-based modelling
+## Day 17: Parametric CAD and feature-based modelling
 
 **Learning outcomes:** build a parametric solid from constrained sketches; use a feature tree; explain design intent and dependency risks.
 
@@ -328,13 +360,15 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Independent work:** Model a simple bracket with a base, upright and two holes. Provide the feature tree, fully constrained sketches and an exported STEP file.
 
-**Check:** Does a visually correct sketch have to be fully constrained? **Answer:** No. It may still contain unintended degrees of freedom and change unpredictably.
+**Check:** Does a visually correct sketch have to be fully constrained?
+
+**Self-check answer:** No. It may still contain unintended degrees of freedom and change unpredictably.
 
 **Study references:** FreeCAD PartDesign Workbench: https://wiki.freecad.org/PartDesign_Workbench; FreeCAD PartDesign tutorial: https://wiki.freecad.org/PartDesign_tutorial/en. FreeCAD is open-source software; documentation reuse and software licensing should be checked separately.
 
 **Evidence:** Native CAD file, feature-tree screenshots and a short design-intent explanation.
 
-## Day 18 — Assemblies, tolerances and design for manufacture
+## Day 18: Assemblies, tolerances and design for manufacture
 
 **Learning outcomes:** interpret clearance and interference fits; explain tolerance stack-up; select a manufacturing process based on geometry, material, volume and capability.
 
@@ -346,13 +380,15 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Independent work:** Create a tolerance stack for a three-part assembly and identify which dimension most strongly controls final clearance.
 
-**Check:** Does a nominally equal hole and shaft guarantee a sliding fit? **Answer:** No. Tolerances determine whether the actual parts have clearance or interference.
+**Check:** Does a nominally equal hole and shaft guarantee a sliding fit?
+
+**Self-check answer:** No. Tolerances determine whether the actual parts have clearance or interference.
 
 **Study references:** MIT OpenCourseWare 2.007 Design and Manufacturing I: https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/; FreeCAD documentation: https://wiki.freecad.org/. Free-to-read resources; manufacturing process capability must be checked locally.
 
 **Evidence:** Tolerance analysis and a process-selection memo.
 
-## Day 19 — Finite-element analysis and verification discipline
+## Day 19: Finite-element analysis and verification discipline
 
 **Learning outcomes:** explain the finite-element method at a conceptual level; define loads, constraints and mesh; perform a mesh-sensitivity check; distinguish verification from validation.
 
@@ -364,13 +400,15 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Independent work:** Prepare a verification note for a simple beam or plate model, including element type, mesh size, boundary conditions, material properties, convergence evidence and comparison with an analytical estimate.
 
-**Check:** Does mesh refinement fix incorrect boundary conditions? **Answer:** No. It may produce a more precise solution to the wrong model.
+**Check:** Does mesh refinement fix incorrect boundary conditions?
+
+**Self-check answer:** No. It may produce a more precise solution to the wrong model.
 
 **Study references:** MIT OpenCourseWare 2.001 Mechanics & Materials I: https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/; MIT OpenCourseWare 2.086 Numerical Computation for Mechanical Engineers: https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2012/. Free-to-read course materials; verify item-level licence.
 
 **Evidence:** A model-verification report with analytic comparison and mesh-sensitivity evidence.
 
-## Day 20 — Integrated engineering design review capstone
+## Day 20: Integrated engineering design review capstone
 
 **Learning outcomes:** translate stakeholder needs into measurable requirements; select a material and process; justify structural calculations; present a traceable CAD and verification package.
 
@@ -396,7 +434,9 @@ Design a non-safety-critical, low-load mounting bracket for a specified instrume
 
 **Independent work:** Produce a complete design review pack for a different non-safety-critical component and defend one major trade-off.
 
-**Check:** What makes a design review technically defensible? **Answer:** Traceable requirements, explicit assumptions, verified calculations, appropriate evidence, documented risks and honest limits on what has not been tested.
+**Check:** What makes a design review technically defensible?
+
+**Self-check answer:** Traceable requirements, explicit assumptions, verified calculations, appropriate evidence, documented risks and honest limits on what has not been tested.
 
 **Study references:** MIT OpenCourseWare 2.001 Mechanics & Materials I: https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/; MIT OpenCourseWare 2.007 Design and Manufacturing I: https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/; FreeCAD documentation: https://wiki.freecad.org/PartDesign_Workbench. Free-to-read resources; check item-level licence and local manufacturing capability.
 
