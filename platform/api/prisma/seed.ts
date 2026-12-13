@@ -65,6 +65,30 @@ courses.push({ slug: "chemistry-foundations", year: 1, discipline: "Chemistry", 
 ] });
 
 
+courses.push({ slug: "biology-foundations", year: 1, discipline: "Biology", title: "Biology Foundations", description: "A 20-day life-sciences pathway covering cells, macromolecules, metabolism, genetics, evolution, ecology, physiology, microbiology, immunology, biotechnology, bioinformatics and conservation.", lessons: [
+ ["Biology as a science", "Evaluate biological evidence, systems and levels of organisation."],
+ ["Cell theory and cell organisation", "Compare prokaryotic and eukaryotic cell structures."],
+ ["Biological macromolecules", "Connect carbohydrates, lipids, proteins and nucleic acids to function."],
+ ["Membranes and transport", "Explain diffusion, osmosis and active transport."],
+ ["Enzymes and metabolism", "Interpret enzyme activity and metabolic energy transfer."],
+ ["Respiration and photosynthesis", "Trace cellular energy and carbon transformations."],
+ ["DNA and chromosomes", "Explain DNA structure, replication and genome organisation."],
+ ["Gene expression", "Trace transcription, translation and regulation."],
+ ["Cell division and inheritance", "Compare mitosis, meiosis and Mendelian inheritance."],
+ ["Evolution and population genetics", "Explain selection, drift, mutation and gene flow."],
+ ["Biodiversity and phylogeny", "Interpret taxonomy, classification and evolutionary trees."],
+ ["Ecology", "Analyse populations, communities, food webs and ecosystems."],
+ ["Microbiology", "Compare microbial groups and interpret growth models."],
+ ["Immunology", "Explain innate/adaptive responses and immunological memory."],
+ ["Human physiology", "Model homeostasis and integrated body systems."],
+ ["Plant biology", "Explain photosynthesis, transport and development."],
+ ["Neuroscience", "Describe neural signalling and nervous-system organisation."],
+ ["Developmental biology", "Connect gene regulation, signalling and cell differentiation."],
+ ["Biotechnology and bioinformatics", "Explain PCR, sequencing, genome editing and sequence analysis."],
+ ["Conservation biology capstone", "Prepare an evidence-based biology investigation proposal."]
+] });
+
+
 const assessmentBank = [
   { slug:"year-1-programming-foundations", quiz:{title:"Year 1 Foundations Mastery Check",description:"Formative check on Python execution, data, logic and introductory computer systems. Review explanations and revisit lessons after incorrect answers.",questions:[
     ["What is the most accurate description of a Python interpreter executing a script?",["It executes the program according to Python's language and runtime rules.","It converts every program into native machine code before it runs.","It guarantees the program has no logical errors.","It stores all variables permanently in the operating system."],"It executes the program according to Python's language and runtime rules.","The interpreter executes the program according to Python's language and runtime rules. Successful execution does not prove logical correctness."],
@@ -146,6 +170,14 @@ const assessmentBank = [
     ["What changes the equilibrium constant K for a given reaction?",["Temperature.","Adding a catalyst.","Adding more reactant at fixed temperature.","Changing the amount of product at fixed temperature."],"Temperature.","A catalyst changes the rate of reaching equilibrium, while concentration disturbances change Q and composition but not K at fixed temperature."],
     ["Why is a safety assessment needed even when a safety data sheet is available?",["The assessment considers the actual procedure, exposure, facility, controls and waste; the data sheet alone does not authorise the activity.","The data sheet is always incorrect.","The assessment is only needed for industrial plants.","A data sheet removes the need for supervision."],"The assessment considers the actual procedure, exposure, facility, controls and waste; the data sheet alone does not authorise the activity.","Hazards must be assessed in the context of the specific activity and facility."]
   ]},assignment:{title:"Chemistry Investigation Proposal and Data Portfolio",maxPoints:100,instructions:"Prepare a chemistry investigation proposal using a public dataset or simulation. Include a bounded research question; chemical species and model; balanced equation or equilibrium expression where relevant; variables and assumptions; data provenance; calibration and quality-control plan; uncertainty; safety and waste review; analysis plan; limitations; and reproducible calculations/plots. Clearly label simulated data and do not claim wet-lab work. Rubric: chemical accuracy 20; model/calculations 20; data quality 15; safety/ethics 15; source evaluation 10; analysis/limitations 10; reproducibility/communication 10."}}
+
+  { slug:"biology-foundations", quiz:{title:"Biology Foundations Mastery Check",description:"Formative check on cells, genetics, evolution, ecology and biological evidence.",questions:[
+    ["What does cell theory state?",["Cells are the basic unit of life and arise from pre-existing cells.","All cells contain a membrane-bound nucleus.","Viruses are cells.","All organisms are multicellular."],"Cells are the basic unit of life and arise from pre-existing cells.","Cell theory identifies cells as the basic unit of life and states that cells arise from existing cells."],
+    ["What is the main role of DNA?",["Store hereditary information in nucleotide sequences.","Catalyse every cellular reaction directly.","Transport oxygen in all organisms.","Generate ATP by itself."],"Store hereditary information in nucleotide sequences.","DNA carries hereditary information; its expression depends on cellular machinery and regulation."],
+    ["What does natural selection require?",["Heritable variation associated with differences in reproductive success in a particular environment.","All individuals to mutate in the same direction.","Organisms to choose traits they need.","A population to stop changing."],"Heritable variation associated with differences in reproductive success in a particular environment.","Selection changes heritable variant frequencies when reproductive success differs in a given environment."],
+    ["Why does correlation not establish causation in biological research?",["Confounding, reverse causation and sampling effects can explain an association.","Correlation always means the variables are unrelated.","Only laboratory experiments produce valid biological data.","Causation cannot be studied scientifically."],"Confounding, reverse causation and sampling effects can explain an association.","Research design and converging evidence are needed to support causal interpretation."],
+    ["Which practice is required before work involving human participants or biological samples?",["Obtain the appropriate ethics and biosafety review and follow approved procedures.","Collect data first and request consent later.","Publish identifiable data to improve reproducibility.","Assume public interest removes consent requirements."],"Obtain the appropriate ethics and biosafety review and follow approved procedures.","Human-subject and biological-sample work requires prior review, consent and suitable governance."]
+  ]},assignment:{title:"Biology Research Proposal and Evidence Portfolio",maxPoints:100,instructions:"Prepare a biology research proposal using a public or synthetic dataset. Include a bounded question; biological context; sampling unit and variables; data provenance; method and controls; ethical/biosafety boundary; analysis plan; uncertainty; limitations; and reproducibility record. Clearly label synthetic/simulated data. Do not conduct human/animal experiments, pathogen culture or genetic modification. Rubric: biological accuracy 20; research design 20; data/statistical reasoning 15; ethics/biosafety 15; source evaluation 10; analysis/limitations 10; reproducibility/communication 10."}}
 
 ];
 
