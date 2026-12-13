@@ -1,5 +1,8 @@
 # Year 4 — Theory of Computation, Language Paradigms & Parallel Runtimes
 
+**Open resources:** [Nova's curated open academic resource catalogue](../../docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](../../docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
+
+
 **20-day guided sequence.** This is an instructional expansion aligned with the supplied curriculum scope. It does not replace the source PDF or imply every cloud/tool feature is free.
 
 ## Day 1: Mathematical foundations of computation — sets, strings and formal languages
