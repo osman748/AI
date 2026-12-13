@@ -5,6 +5,30 @@
 
 **Delivery plan:** 20 modules × 5 focused study days = 100 instructional days. Each day assumes a guided 5–6 hour studio block, adjustable to the learner's access to hardware. All cloud, GPU and security exercises have local or simulated alternatives. Never scan or test systems without explicit authorization.
 
+## Entry readiness and statistics bridge — complete before Module 1
+
+**Required background:** Linux command-line use; C/C++ or Go fundamentals; CPU, memory and process concepts; introductory statistics. Years 2–3 provide much of the programming and systems background, but learners should verify these skills before starting the advanced studio.
+
+### Statistics readiness (required if not already mastered)
+
+**Target time:** 2–3 hours. Use a spreadsheet, calculator or a short Python script.
+
+You should be able to:
+1. Distinguish a population from a sample and explain why a sample statistic is not automatically the population parameter.
+2. Calculate and interpret mean, median, range and sample variance/standard deviation.
+3. Explain percentiles and why the 50th, 95th and 99th percentiles are useful for latency measurements.
+4. Read a histogram and identify skew, outliers and multimodality.
+5. Explain that correlation does not establish causation and that repeated measurements may not be independent.
+6. Describe a confidence interval as a procedure with a stated coverage interpretation, not as a probability that a fixed parameter moves around after observing the data.
+
+**Worked mini-example:** For the measurements 10, 12, 12, 14 and 22, the mean is 14, the median is 12, and the range is 12. The mean is pulled upward by the largest value; reporting only the mean hides the distribution. For an even number of observations, the median is the average of the two middle ordered values. Do not infer a stable tail-latency percentile from five observations.
+
+**Readiness task:** calculate these summaries for a dataset of at least 30 observations, plot a histogram, report the sample size and measurement method, and explain one limitation. For performance experiments, retain raw observations and repeat runs; do not report a single best run as representative.
+
+Free preparation: [OpenStax Introductory Statistics](https://openstax.org/details/books/introductory-statistics) and [NIST/SEMATECH e-Handbook of Statistical Methods](https://www.itl.nist.gov/div898/handbook/). Check the relevant chapter and use the methods appropriate to the data.
+
+If the programming or Linux prerequisites are not secure, complete the relevant earlier-year lessons or an equivalent bridge before beginning. Do not skip the statistics readiness task simply because a benchmark tool produces a chart.
+
 ## Module 1: C++ ownership and atomics
 
 ### Module 1 — Day 1: RAII and deterministic lifetime
