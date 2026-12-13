@@ -1,0 +1,78 @@
+import React, {useEffect, useState} from 'react';
+
+export default function Forum({apiBase,account}){
+ const token=localStorage.getItem('nova_token');
+ const headers=token?{Authorization:'Bearer '+token}:{};
+ const [categories,setCategories]=useState([]);
+ const [selected,setSelected]=useState('');
+ const [threads,setThreads]=useState([]);
+ const [active,setActive]=useState(null);
+ const [replies,setReplies]=useState([]);
+ const [search,setSearch]=useState('');
+ const [title,setTitle]=useState('');
+ const [body,setBody]=useState('');
+ const [reply,setReply]=useState('');
+ const [message,setMessage]=useState('');
+ const [reports,setReports]=useState([]);
+ const [busy,setBusy]=useState(false);
+ const isModerator=account?.role==='ADMIN';
+ const loadReports=async()=>{if(!isModerator)return;try{const r=await fetch(apiBase+'/api/forums/moderation/reports',{headers});const j=await r.json();if(r.ok)setReports(j.reports||[]);}catch{}};
+ const resolveReport=async(id,action)=>{try{const r=await fetch(apiBase+'/api/forums/moderation/reports/'+id,{method:'PATCH',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({action,resolution:action==='resolve'?'Reviewed by Nova administrator.':'No conduct breach found after review.'})});const j=await r.json();if(!r.ok)throw Error(j.error||'Could not update report.');setMessage('Report '+action+'d.');await loadReports();}catch(e){setMessage(e.message);}};
+ const moderateReply=async(id,action)=>{try{const r=await fetch(apiBase+'/api/forums/replies/'+id+'/moderation',{method:'PATCH',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({action})});const j=await r.json();if(!r.ok)throw Error(j.error||'Could not moderate reply.');setReplies(p=>p.filter(x=>x.id!==id));setMessage('Reply '+action+'d.');}catch(e){setMessage(e.message);}};
+ const loadCategories=async()=>{
+  const r=await fetch(apiBase+'/api/forums',{headers});const j=await r.json();if(!r.ok)throw Error(j.error||'Could not load community spaces.');
+  setCategories(j.categories||[]);if(!selected&&j.categories?.length)setSelected(j.categories[0].slug);
+ };
+ const loadThreads=async(slug=selected)=>{
+  if(!slug)return;setBusy(true);
+  try{const r=await fetch(apiBase+'/api/forums/'+encodeURIComponent(slug)+'/threads?q='+encodeURIComponent(search),{headers});const j=await r.json();if(!r.ok)throw Error(j.error||'Could not load discussions.');setThreads(j.threads||[]);}
+  catch(e){setMessage(e.message);}finally{setBusy(false);}
+ };
+ const openThread=async(thread)=>{
+  setActive(thread);setReplies([]);
+  try{const r=await fetch(apiBase+'/api/forums/'+encodeURIComponent(selected)+'/threads/'+thread.id,{headers});const j=await r.json();if(!r.ok)throw Error(j.error||'Could not open discussion.');setActive(j.thread);setReplies(j.thread.replies||[]);}
+  catch(e){setMessage(e.message);}
+ };
+ useEffect(()=>{loadCategories().catch(e=>setMessage(e.message));loadReports();},[]);
+ useEffect(()=>{if(selected)loadThreads(selected);},[selected]);
+ const createThread=async()=>{
+  if(!account){setMessage('Sign in to participate in Nova discussions.');return;}
+  if(title.trim().length<5||body.trim().length<10){setMessage('Use a clear title (at least 5 characters) and a question or contribution (at least 10 characters).');return;}
+  setBusy(true);setMessage('');
+  try{const r=await fetch(apiBase+'/api/forums/'+encodeURIComponent(selected)+'/threads',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({title,body})});const j=await r.json();if(!r.ok)throw Error(j.error||'Could not publish discussion.');setTitle('');setBody('');setMessage('Discussion published.');await loadThreads();openThread(j.thread);}
+  catch(e){setMessage(e.message);}finally{setBusy(false);}
+ };
+ const postReply=async()=>{
+  if(!account){setMessage('Sign in to reply.');return;}
+  if(reply.trim().length<2){setMessage('Write a reply before posting.');return;}
+  setBusy(true);setMessage('');
+  try{const r=await fetch(apiBase+'/api/forums/'+encodeURIComponent(selected)+'/threads/'+active.id+'/replies',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({body:reply})});const j=await r.json();if(!r.ok)throw Error(j.error||'Could not post reply.');setReply('');setReplies(p=>[...p,j.reply]);setMessage('Reply posted.');}
+  catch(e){setMessage(e.message);}finally{setBusy(false);}
+ };
+ const report=async(type,id)=>{
+  if(!account){setMessage('Sign in to report content.');return;}
+  const reason=window.prompt('Briefly explain why this content should be reviewed (do not include private information):');
+  if(!reason)return;
+  try{const r=await fetch(apiBase+'/api/forums/reports',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({targetType:type,targetId:id,reason})});const j=await r.json();if(!r.ok)throw Error(j.error||'Could not submit report.');setMessage('Report submitted privately to moderators.');}
+  catch(e){setMessage(e.message);}
+ };
+ const moderate=async(action)=>{
+  if(!active)return;
+  setBusy(true);setMessage('');
+  try{const r=await fetch(apiBase+'/api/forums/threads/'+active.id+'/moderation',{method:'PATCH',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({action})});const j=await r.json();if(!r.ok)throw Error(j.error||'Moderation action failed.');setActive(j.thread);await loadThreads();}
+  catch(e){setMessage(e.message);}finally{setBusy(false);}
+ };
+ return <div className="community-page">
+  <div className="page-intro"><div className="eyebrow">NOVA KNOWLEDGE COMMONS</div><h1>Community & discussions</h1><p>Learning is interactive. Ask questions, share evidence, form study groups and learn across disciplines. Respectful disagreement is welcome; personal attacks are not.</p></div>
+  <section className="panel community-charter"><b>Community standard</b><p>Be courteous. Critique ideas, not people. No harassment, hate, threats, doxxing, spam, impersonation, plagiarism, contract cheating or pirated materials. Cite sources, respect privacy and copyright, and report harmful posts instead of retaliating. Moderation is proportionate and appealable.</p><a href="https://github.com/osman748/AI/blob/main/docs/community/FORUM-CHARTER-AND-MODERATION.md" target="_blank" rel="noopener noreferrer">Read the full forum charter ↗</a></section>
+  {message&&<p className="feedback" role="status">{message}</p>}
+  {isModerator&&<section className="panel" style={{marginBottom:18}}><div className="panel-title">Moderation queue <span>{reports.length} open reports</span></div>{reports.map(report=><article className="community-reply" key={report.id}><b>{report.targetType} report</b><p>{report.reason}</p><small>Reported by {report.reporter?.name||'Nova member'} · {new Date(report.createdAt).toLocaleString()}</small>{report.thread&&<p>Thread: {report.thread.title} — {report.thread.body.slice(0,240)}</p>}{report.reply&&<p>Reply in {report.reply.thread?.title||'discussion'}: {report.reply.body.slice(0,240)}</p>}<div className="community-actions"><button className="secondary" onClick={()=>resolveReport(report.id,'resolve')}>Resolve</button><button className="text-button" onClick={()=>resolveReport(report.id,'dismiss')}>Dismiss</button></div></article>)}{!reports.length&&<p className="muted">No reports are awaiting review.</p>}</section>}
+  <div className="community-layout">
+   <aside className="panel community-spaces"><div className="panel-title">Discussion spaces <span>{categories.length}</span></div>{categories.map(c=><button key={c.slug} className={'community-space '+(selected===c.slug?'selected':'')} onClick={()=>{setSelected(c.slug);setActive(null);}}><b>{c.name}</b><small>{c.description}</small><small>{c._count?.threads||0} discussions</small></button>)}</aside>
+   <section className="community-main">
+    {active?<section className="panel"><button className="text-button" onClick={()=>setActive(null)}>← Back to discussions</button><div className="panel-title">{active.title}<span>{active.author?.name} · {new Date(active.createdAt).toLocaleString()}</span></div><p className="community-post-body">{active.body}</p><div className="community-actions"><button className="text-button" onClick={()=>report('THREAD',active.id)}>Report post</button>{isModerator&&<><button className="secondary" onClick={()=>moderate('pin')}>{active.pinned?'Unpin':'Pin'}</button><button className="secondary" onClick={()=>moderate('lock')}>{active.locked?'Unlock':'Lock'}</button><button className="secondary" onClick={()=>moderate('hide')}>Hide</button></>}</div><h3>Replies ({replies.length})</h3>{replies.map(r=><article className="community-reply" key={r.id}><b>{r.author?.name||'Nova member'}</b><small>{new Date(r.createdAt).toLocaleString()}</small><p>{r.body}</p><button className="text-button" onClick={()=>report('REPLY',r.id)}>Report reply</button></article>)}{!active.locked?<div className="community-compose"><label>Join the discussion<textarea value={reply} onChange={e=>setReply(e.target.value)} maxLength={10000} placeholder="Respond constructively. Explain your reasoning and cite sources where appropriate."/></label><button className="primary" disabled={busy||!reply.trim()} onClick={postReply}>Post reply</button></div>:<p className="muted">This discussion is locked by a moderator.</p>}</section>
+    :<><section className="panel"><div className="panel-title">Discussions <span>{threads.length} shown</span></div><div className="search-controls"><input value={search} onChange={e=>setSearch(e.target.value)} onKeyDown={e=>e.key==='Enter'&&loadThreads()} placeholder="Search this discussion space…"/><button className="secondary" onClick={()=>loadThreads()} disabled={busy}>Search</button></div>{threads.map(t=><button className="community-thread" key={t.id} onClick={()=>openThread(t)}><span>{t.pinned?'📌 ':''}{t.title}</span><small>{t.author?.name||'Nova member'} · {new Date(t.createdAt).toLocaleDateString()} · {t._count?.replies||0} replies {t.locked?'· Locked':''}</small></button>)}{!threads.length&&!busy&&<p className="muted">No discussions here yet. Start with a thoughtful question or useful explanation.</p>}</section><section className="panel"><div className="panel-title">Start a discussion <span>{account?'Signed in':'Sign in required'}</span></div><label>Discussion title<input value={title} onChange={e=>setTitle(e.target.value)} maxLength={160} placeholder="A clear, specific question or topic"/></label><label>Message<textarea value={body} onChange={e=>setBody(e.target.value)} maxLength={12000} placeholder="Add context, what you have tried, sources consulted and what you would like to understand."/></label><button className="primary" onClick={createThread} disabled={busy||!account}>Publish discussion</button></section></>}
+   </section>
+  </div>
+ </div>;
+}
