@@ -31,7 +31,7 @@ The importer logs the section count for every year and confirms the 250-section 
 - Teacher-led lesson navigation, saved progress, knowledge checks and assessment history.
 - Assignment submission, instructor grading and feedback.
 - Lesson-specific evidence submission, instructor review/scoring and learner feedback history.
-- Lesson mastery completion is locked until an instructor accepts evidence for that lesson; returning the last accepted artifact revokes its completion record. Course certificates are gated by both completed lessons and instructor-accepted evidence for every published lesson.
+- Study-completion records are separate from formal lesson mastery. A lesson with a published attached quiz requires the effective mastery threshold; when practical evidence is configured, an instructor must also accept a PRACTICAL or PROOF submission. A lesson without a published attached quiz uses the legacy certificate path of study completion plus instructor-accepted evidence. Withdrawing the final qualifying evidence revokes mastery and affected certificates; after requirements are met again, the same certificate record can be reactivated.
 - Instructor authoring and review workflows, admin/audit views and learner dashboards.
 - Research discovery through Crossref and Semantic Scholar integrations, plus learner research notes.
 - Private file metadata, authenticated API-proxied upload/download/delete, ownership checks and a 20 MB per-file limit.
@@ -56,7 +56,7 @@ These checks validate software behavior. They do not replace academic review, so
 
 1. **Academic quality:** independent review of all 250 sections, worked examples, assessments, answer rationales and references against the teaching-quality standard.
 2. **Research and licensing:** verify exact chapters/sections, current access conditions and redistribution licences for every recommended resource.
-3. **Teaching tools:** expand beyond the current Python activity, Boolean gate simulator, polynomial calculus workspace, sorting visualizer and CPU scheduling simulator; provide appropriate safe execution/simulation for additional languages and technical subjects.
+3. **Teaching tools:** deepen assessment coverage, accessibility and worked explanations in the existing Python, logic, mathematics, algorithms, operating-systems, compiler, machine-learning, SQL, networking, distributed-systems, virtual-memory, bioinformatics, embedded-systems, graphics and security labs; add further discipline-specific tools after academic review.
 4. **Learner acceptance:** complete a real authenticated learner upload/download test through the deployed Private Files interface.
 5. **Email and identity:** production email delivery requires a verified sender domain; MFA and additional account-security controls remain future work.
 6. **Operations:** add a separate private-object-storage backup process, dependency vulnerability remediation, monitoring/alerting and production-grade hosting capacity. The current Render free service may sleep and is not sized for public-scale use.

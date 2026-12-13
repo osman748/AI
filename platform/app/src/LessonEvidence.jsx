@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-export default function LessonEvidence({ lessonId, apiBase }) {
+export default function LessonEvidence({ lessonId, apiBase, refreshKey = '' }) {
   const [kind, setKind] = useState('PRACTICAL');
   const [content, setContent] = useState('');
   const [items, setItems] = useState([]);
@@ -15,7 +15,7 @@ export default function LessonEvidence({ lessonId, apiBase }) {
     setItems((data.evidence || []).filter(item => item.lesson.id === lessonId));
   };
 
-  useEffect(() => { load().catch(error => setMessage(error.message)); }, [lessonId]);
+  useEffect(() => { load().catch(error => setMessage(error.message)); }, [lessonId, refreshKey]);
 
   const submit = async () => {
     if (content.trim().length < 20) { setMessage('Provide at least 20 characters of evidence.'); return; }
