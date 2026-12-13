@@ -124,7 +124,7 @@ const novaEmailFrom = () => {
   const configured = process.env.EMAIL_FROM?.trim();
   if (!configured) return "";
   const address = configured.match(/<([^<>]+)>/)?.[1]?.trim() || configured;
-  if (!/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(address)) return "";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) return "";
   return `Nova <${address}>`;
 };
 const emailConfigured = () => Boolean(process.env.RESEND_API_KEY && novaEmailFrom() && process.env.FRONTEND_ORIGIN);
