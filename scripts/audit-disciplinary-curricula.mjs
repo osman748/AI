@@ -5,7 +5,7 @@ const pathways = [
   { discipline: "Mathematics", file: "lessons/mathematics/FOUNDATIONS.md", expected: 20 },
   { discipline: "Physics", file: "lessons/physics/FOUNDATIONS.md", expected: 20 },
   { discipline: "Engineering", file: "lessons/engineering/FOUNDATIONS.md", expected: 23 },
-  { discipline: "Chemistry", file: "lessons/chemistry/FOUNDATIONS.md", expected: 20 }
+  { discipline: "Chemistry", file: "lessons/chemistry/FOUNDATIONS.md", expected: 22 }
 ];
 const criteria = [
   ["learning outcomes", /learning outcomes|what you will be able to do|objectives/i],
