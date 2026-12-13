@@ -22,7 +22,7 @@ async function main() {
         failures.push(`Missing published course: ${discipline}, Year ${year}`);
         continue;
       }
-      if (course.lessons.length < 12) failures.push(`${course.slug}: expected at least 12 published lessons, found ${course.lessons.length}`);
+      if (course.lessons.length < 20) failures.push(`${course.slug}: expected at least 12 published lessons, found ${course.lessons.length}`);
       const withoutQuiz = course.lessons.filter(lesson => !lesson.quiz || !lesson.quiz.published);
       if (withoutQuiz.length) failures.push(`${course.slug}: ${withoutQuiz.length} published lessons lack a published lesson-linked quiz`);
       if (!course.quizzes.some(quiz => quiz.lessonId === null)) failures.push(`${course.slug}: missing course-level mastery quiz`);
@@ -34,6 +34,6 @@ async function main() {
     for (const failure of failures) console.error("FAIL: " + failure);
     throw new Error(`${failures.length} curriculum integrity issue(s) found.`);
   }
-  console.log("PASS: seven years across nine disciplines; each course has at least 12 lessons, lesson-linked checks, a course mastery quiz and an assignment.");
+  console.log("PASS: seven years across nine disciplines; each course has at least 20 lessons, lesson-linked checks, a course mastery quiz and an assignment.");
 }
 main().catch(error => { console.error(error); process.exitCode = 1; }).finally(async () => prisma.$disconnect());
