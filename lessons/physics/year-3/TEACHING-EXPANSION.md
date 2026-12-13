@@ -342,7 +342,7 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Check:** Is electric potential a vector?
 
-**Self-check answer:** No; it is a scalar.
+**Self-check answer:** No. Electric potential is a scalar quantity, whereas electric field is a vector quantity.
 
 **Study references:** MIT OpenCourseWare 8.02 Physics II: Electricity and Magnetism (foundational revision; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/; OpenStax University Physics Volume 2: https://openstax.org/details/books/university-physics-volume-2.
 
@@ -428,7 +428,7 @@ Choose one safe, measurable or simulatable system: a mass-spring oscillator, a s
 7. Discuss at least two sources of discrepancy and one model limitation.
 8. Present a five-minute oral defence and answer two questions about validity.
 
-**Worked example**
+**Worked example:**
 
 For a mass-spring oscillator, measure the period for several attached masses. The ideal relation is \(T=2\pi\sqrt{m/k}\). Plot \(T^2\) against m; the ideal slope is \(4\pi^2/k\). A straight-line fit estimates k, while residual curvature may indicate spring mass, nonlinearity, damping or timing error. Do not claim the fit proves the ideal model exactly.
 
