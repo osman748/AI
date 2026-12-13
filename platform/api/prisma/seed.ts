@@ -17,7 +17,7 @@ courses.push({ slug: "mathematics-foundations", year: 1, discipline: "Mathematic
 courses.push({ slug: "physics-foundations", year: 1, discipline: "Physics", title: "Physics Foundations", description: "Measurement, mechanics, fluids, waves, thermodynamics, electricity, magnetism and optics.", lessons: [["Measurement and uncertainty","Use SI units and quantify measurement uncertainty."],["Kinematics and motion","Model one-dimensional and projectile motion."],["Newtonian mechanics","Analyse forces, momentum and energy."],["Waves and thermodynamics","Model oscillations, heat and energy transfer."],["Electricity and optics","Analyse circuits, fields and image formation."]] });
 
 
-courses.push({ slug: "engineering-foundations", year: 1, discipline: "Engineering", title: "Engineering Foundations", description: "A 20-day interdisciplinary introduction to engineering requirements, mechanics, materials, energy, fluids, circuits, control, manufacturing, safety, sustainability and verification.", lessons: [
+courses.push({ slug: "engineering-foundations", year: 1, discipline: "Engineering", title: "Engineering Foundations", description: "A 23-day interdisciplinary introduction to engineering requirements, mechanics, materials, energy, fluids, circuits, control, manufacturing, safety, sustainability and verification.", lessons: [
   ["Engineering problem framing", "Translate stakeholder needs into measurable requirements and constraints."],
   ["Measurement and uncertainty", "Use SI units, dimensional analysis, calibration and uncertainty."],
   ["Statics and equilibrium", "Draw free-body diagrams and solve force and moment balance."],
