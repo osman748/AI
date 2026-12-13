@@ -2,12 +2,26 @@
 
 Express + TypeScript API, PostgreSQL and Prisma. This is the first persistent backend slice for Nova's independent learning platform.
 
+## REST API reference
+
+The API is documented in the OpenAPI 3.1 specification at [openapi.json](./openapi.json). It inventories all 57 registered operations across 51 paths, including authentication, courses, lessons, quizzes, assignments, evidence, certificates, private files, research, support and administration. The specification is served publicly at `GET /api/openapi.json`. The specification is an endpoint inventory; endpoint-specific field validation and response contracts remain authoritative in the implementation and tests.
+
+Production base URL: https://nova-api-nnq6.onrender.com
+
+- Liveness: `GET /api/health`
+- Readiness (database and feature flags): `GET /api/health/ready`
+- Authentication: register or log in, then send `Authorization: Bearer <token>` to protected endpoints.
+- CORS: set `FRONTEND_ORIGIN` to the exact trusted frontend origin(s), comma-separated.
+- Public scholarly search: `GET /api/research/search?q=<query>` uses Crossref and Semantic Scholar; provider availability can vary.
+
+The API is already deployed as a Render web service. Do not expose database or object-storage credentials in browser code. Use HTTPS and keep all secrets in the hosting provider's environment settings.
+
 ## Local setup
 1. Install Node.js 22+ and Docker.
 2. Copy `.env.example` to `.env`; set a unique random `JWT_SECRET` of at least 32 characters.
 3. Start PostgreSQL: `docker compose up -d db`.
 4. Install and prepare: `npm install && npm run db:generate && npm run db:dev -- --name initial`.
-5. Seed the seven curriculum course shells: `npm run db:seed`.
+5. Seed the current discipline course shells and assessment templates: `npm run db:seed`.
 6. Run the API: `npm run dev`. Liveness: `GET http://localhost:4000/api/health`; database readiness: `GET http://localhost:4000/api/health/ready`.
 
 For a one-command container deployment, set `POSTGRES_PASSWORD`, `JWT_SECRET` and `FRONTEND_ORIGIN`, then run `docker compose up --build -d`. The API container applies committed Prisma migrations at startup. Create and commit a migration before first deployment; do not use `prisma db push` for production.
@@ -57,4 +71,4 @@ Replace the email with the exact account address. Verify the account owner befor
 See [manual deployment smoke-test checklist](tests/manual-smoke.md) for registration, role isolation, enrolment, lesson progress, evidence review, evidence-gated certificates, private object-storage upload/download/delete, quizzes, assignment grading and research persistence checks. Automated integration tests cover API authorization and persistence. The live private-storage startup test has passed its write/head/read/delete round-trip; a separate authenticated learner-interface upload/download acceptance test remains.
 
 ## Current scope limitations
-This is an initial backend foundation, not a finished production LMS. The quiz engine currently supports single-answer multiple-choice assessments only; timed exams, question banks, randomized variants and rubric-based assignment grading remain outstanding. Lesson evidence now supports instructor feedback and acceptance, but discipline-specific automated mastery rules, richer rubrics and a complete accessibility review remain outstanding. Email verification and password reset still require a verified production sender; refresh-token rotation and MFA remain outstanding. The current browser-based labs cover Python, Boolean gates and polynomial calculus; further discipline-specific workspaces, accessibility review and broader discipline curricula remain to be built. The seed creates course shells and short starter lesson descriptions only; it does not replace the full published curriculum workbooks.
+This is an initial backend foundation, not a finished production LMS. The quiz engine currently supports single-answer multiple-choice assessments only; timed exams, question banks, randomized variants and rubric-based assignment grading remain outstanding. Lesson evidence now supports instructor feedback and acceptance, but discipline-specific automated mastery rules, richer rubrics and a complete accessibility review remain outstanding. Email verification and password reset still require a verified production sender; refresh-token rotation and MFA remain outstanding. The current browser-based labs cover Python, Boolean gates and polynomial calculus; further discipline-specific workspaces, accessibility review and broader discipline curricula remain to be built. The current deployment imports 418 instructional sections across Computer Science and eight additional disciplines. Automated curriculum audits verify structural depth and coverage; they are not independent academic peer review, accreditation or a substitute for the user's planned academic review and course-document uploads.

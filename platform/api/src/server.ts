@@ -1,5 +1,6 @@
 import "dotenv/config";
 import { createHash, randomUUID } from "node:crypto";
+import { resolve } from "node:path";
 import { DeleteObjectCommand, GetObjectCommand, HeadObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import express from "express";
 import cors from "cors";
@@ -151,6 +152,7 @@ async function createAuthToken(userId: string, type: "EMAIL_VERIFICATION" | "PAS
   return token;
 }
 
+app.get("/api/openapi.json", (_req, res) => res.sendFile(resolve(process.cwd(), "openapi.json")));
 app.get("/api/health", (_req, res) => res.json({ status: "ok", service: "nova-api" }));
 app.get("/api/health/ready", asyncRoute(async (_req, res) => {
   await prisma.$queryRaw`SELECT 1`;
