@@ -2,7 +2,7 @@
 
 **Review date:** 13 December 2026  
 **Reviewed source:** main branch curriculum snapshot before corrections, with corrections separately recorded below.  
-**Review scope:** Year 1–6 daily curriculum and Year 7 specialist tracks A, B, C1, C2 and C3.  
+**Initial review scope:** Year 1–6 daily curriculum and Year 7 specialist tracks A, B, C1, C2 and C3. The 20-day shared Year 7 common core was added after the initial review and received its own two-pass review addendum below.  
 **Review method:** two independent review passes. Pass 1 evaluates academic structure and teaching quality; Pass 2 evaluates technical correctness, prerequisites, assessment integrity, references, safety and learner access. Whole-file structural checks were applied to every reviewed file; detailed technical spot checks were performed on representative lessons from each year and all five Year 7 tracks. This is an AI-assisted review, not external academic peer review.
 
 ## Executive decision
@@ -24,8 +24,9 @@ The review does not certify that all factual claims, code samples or assessment 
 | Year 5 | `lessons/year-5/README.md` | 20 | 104,955 characters | Broad enterprise/full-stack sequence; risk of breadth outrunning depth and paid/cloud tool assumptions. |
 | Year 6 | `lessons/year-6/DAILY-CURRICULUM.md` | 100 | 334,004 characters | 20 modules × 5 days; ambitious advanced systems/AI/reliability programme. Workload and evidence quality need validation. |
 | Year 7 | `lessons/year-7/track-a.md`, `track-b.md`, `track-c1.md`, `track-c2.md`, `track-c3.md` | 50 total | 227,101 characters | Five 10-day specialist studio choices; each needs a substantial defended capstone and access plan. |
+| Year 7 common core | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | 20 | 28,361 characters | Added after the initial review; separately screened in two passes. Shared research/capstone spine is now present, but source pinpoints, project-specific assessment moderation and human review remain pending. |
 
-The inventory records sections, not an equivalence to academic credits or contact hours.
+The reviewed corpus now contains 270 sections: 20 days in each of Years 1–5, 100 in Year 6, 50 optional Year 7 studio days, and 20 shared Year 7 core days. The initial two-pass review applied to the 250 original sections; the common core was reviewed separately in the addendum. The inventory records sections, not an equivalence to academic credits or contact hours.
 
 ---
 
@@ -148,3 +149,32 @@ The inspected technical samples are generally careful and frequently correct, bu
 ## Review limitation
 
 This is a two-pass AI-assisted academic review of the repository corpus with detailed checks on representative lessons. It is not a credentialed faculty review, external accreditation decision, or evidence that every code sample has been executed. The next stage must convert these findings into lesson-specific corrections and test evidence.
+
+
+## Addendum — separate two-pass review of the shared Year 7 core
+
+**File reviewed:** `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` (20 days; 28,361 characters).
+
+### Addendum Pass 1 — structure and academic progression
+
+- Confirmed 20 sequential daily lessons, each with outcomes, teacher-led instruction, a worked example, guided practice, independent task, knowledge check and evidence requirement.
+- Confirmed progression from problem definition and literature review through ethics, reproducibility, requirements, architecture, evaluation, implementation, testing, security, accessibility, reporting, release readiness and oral defense.
+- Confirmed a shared common core followed by one selected specialist studio, rather than requiring all five specialist tracks.
+- Confirmed a weighted assessment scheme with a 70% overall threshold and non-waivable safety, ethics, verification and reproducibility requirements.
+- Finding: the sequence is coherent as a research/capstone spine. It is not a substitute for the selected specialist track's technical depth or supervised physical/clinical work.
+
+### Addendum Pass 2 — conceptual correctness and assessment safeguards
+
+- Checked the statistical explanations for mean/median, percentile interpretation, sample size, uncertainty and limits of tiny samples. The worked examples are internally consistent.
+- Checked the research-method distinctions between topic/problem, question/hypothesis/requirement, primary source/standard/vendor documentation, result/generalisation and example test/proof/invariant.
+- Checked the ethics/security safeguards: authorisation before external testing, synthetic/public data preference, privacy/data minimisation, IP/licensing review, and safe handling of sensitive or physical systems.
+- Checked the reproducibility and evaluation guidance: versioned environments, raw data retention, baseline definition, test oracles, failure recovery and honest limitations.
+- Checked accessibility and technical-writing expectations, including keyboard/assistive-technology checks, citation provenance and artifact manifests.
+- Finding: no critical conceptual contradiction was identified in this AI review pass. This is not evidence that the references have been checked line-by-line or that every project-specific assessment has been moderated.
+
+### Remaining actions for the common core
+
+1. Add pinpoint chapter/section references to the daily lessons, not only a course-level reference list.
+2. Create a project-specific marking rubric and moderation guide for the selected track's technical artefact.
+3. Have a qualified human reviewer assess research methods, ethics and capstone standards.
+4. Test the course on a low-spec device and mobile browser; the common core is designed to be hardware-light, but this still requires acceptance testing.
