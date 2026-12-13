@@ -565,6 +565,12 @@ Let f:[a,b]→R be continuous. Prepare a short proof portfolio establishing that
 
 For f(x)=x²−2x on [−1,2], the derivative is 2x−2, so the only interior critical point is x=1. Evaluate f(−1)=3, f(1)=−1 and f(2)=0. The minimum is −1 and maximum is 3. The theorem guarantees extrema exist; the derivative calculation identifies their locations for this example.
 
+**Check:** Why does continuity on a compact interval guarantee that a maximum and minimum are attained, rather than merely approached?
+
+**Self-check answer:** The extreme value theorem states that a continuous real-valued function on a compact set attains both its maximum and minimum; compactness is the key hypothesis.
+
+**Study references:** MIT OpenCourseWare 18.100B Real Analysis (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/; MIT OpenCourseWare 18.01SC Single Variable Calculus (revision): https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/.
+
 **Assessment:** The proof, not merely the numerical answer, is the principal evidence.
 
 ## Course assessment rubric
