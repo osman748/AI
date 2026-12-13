@@ -41,14 +41,14 @@ const facultyYearThreeExpansions: Record<string, string> = {
 };
 
 for (const course of extendedCourses) {
-  const facultyExpansion = course.year === 3 ? facultyYearThreeExpansions[course.discipline] : undefined;
+  const facultyExpansion = course.year === 3 && course.discipline ? facultyYearThreeExpansions[course.discipline] : undefined;
   courses.push({
     year: course.year,
     slug: course.slug,
     files: [facultyExpansion || `lessons/interdisciplinary/year-${course.year}/DAILY-CURRICULUM.md`],
     mode: "day",
     discipline: facultyExpansion ? undefined : course.discipline,
-    prefix: facultyExpansion ? `${course.discipline} · ` : undefined
+    prefix: facultyExpansion && course.discipline ? `${course.discipline} · ` : undefined
   });
 }
 
