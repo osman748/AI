@@ -73,33 +73,11 @@
         "tags": [
           "Operations"
         ],
-        "summary": "GET GET health",
+        "summary": "Get health",
         "parameters": [],
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -139,33 +117,11 @@
         "tags": [
           "Operations"
         ],
-        "summary": "GET GET health ready",
+        "summary": "Get health ready",
         "parameters": [],
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -205,33 +161,22 @@
         "tags": [
           "Research"
         ],
-        "summary": "GET GET research search",
-        "parameters": [],
+        "summary": "Get research search",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Search query text.",
+            "schema": {
+              "type": "string",
+              "minLength": 2
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -271,7 +216,7 @@
         "tags": [
           "Authentication"
         ],
-        "summary": "POST POST auth register",
+        "summary": "Post auth register",
         "parameters": [],
         "responses": {
           "200": {
@@ -348,7 +293,7 @@
         "tags": [
           "Authentication"
         ],
-        "summary": "POST POST auth login",
+        "summary": "Post auth login",
         "parameters": [],
         "responses": {
           "200": {
@@ -425,33 +370,11 @@
         "tags": [
           "Authentication"
         ],
-        "summary": "GET GET auth verify-email",
+        "summary": "Get auth verify email",
         "parameters": [],
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -491,7 +414,7 @@
         "tags": [
           "Authentication"
         ],
-        "summary": "POST POST auth resend-verification",
+        "summary": "Post auth resend verification",
         "parameters": [],
         "responses": {
           "200": {
@@ -568,7 +491,7 @@
         "tags": [
           "Authentication"
         ],
-        "summary": "POST POST auth forgot-password",
+        "summary": "Post auth forgot password",
         "parameters": [],
         "responses": {
           "200": {
@@ -645,7 +568,7 @@
         "tags": [
           "Authentication"
         ],
-        "summary": "POST POST auth reset-password",
+        "summary": "Post auth reset password",
         "parameters": [],
         "responses": {
           "200": {
@@ -722,33 +645,11 @@
         "tags": [
           "Authentication"
         ],
-        "summary": "GET GET auth me",
+        "summary": "Get auth me",
         "parameters": [],
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -793,33 +694,11 @@
         "tags": [
           "Courses"
         ],
-        "summary": "GET GET courses",
+        "summary": "Get courses",
         "parameters": [],
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -859,7 +738,7 @@
         "tags": [
           "Courses"
         ],
-        "summary": "GET GET courses courseId",
+        "summary": "Get courses courseId",
         "parameters": [
           {
             "name": "courseId",
@@ -873,28 +752,6 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -934,33 +791,11 @@
         "tags": [
           "Instructor"
         ],
-        "summary": "GET GET instructor courses",
+        "summary": "Get instructor courses",
         "parameters": [],
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1003,7 +838,7 @@
         "tags": [
           "Instructor"
         ],
-        "summary": "POST POST instructor courses",
+        "summary": "Post instructor courses",
         "parameters": [],
         "responses": {
           "200": {
@@ -1085,7 +920,7 @@
         "tags": [
           "Instructor"
         ],
-        "summary": "PATCH PATCH instructor courses courseId",
+        "summary": "Patch instructor courses courseId",
         "parameters": [
           {
             "name": "courseId",
@@ -1176,7 +1011,7 @@
         "tags": [
           "Instructor"
         ],
-        "summary": "POST POST instructor courses courseId lessons",
+        "summary": "Post instructor courses courseId lessons",
         "parameters": [
           {
             "name": "courseId",
@@ -1267,7 +1102,7 @@
         "tags": [
           "Instructor"
         ],
-        "summary": "POST POST instructor courses courseId assignments",
+        "summary": "Post instructor courses courseId assignments",
         "parameters": [
           {
             "name": "courseId",
@@ -1358,7 +1193,7 @@
         "tags": [
           "Courses"
         ],
-        "summary": "POST POST courses courseId enroll",
+        "summary": "Post courses courseId enroll",
         "parameters": [
           {
             "name": "courseId",
@@ -1449,33 +1284,11 @@
         "tags": [
           "Learner"
         ],
-        "summary": "GET GET me progress",
+        "summary": "Get me progress",
         "parameters": [],
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1520,33 +1333,11 @@
         "tags": [
           "Lessons and evidence"
         ],
-        "summary": "GET GET me evidence",
+        "summary": "Get me evidence",
         "parameters": [],
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1591,7 +1382,7 @@
         "tags": [
           "Lessons and evidence"
         ],
-        "summary": "POST POST lessons lessonId evidence",
+        "summary": "Post lessons lessonId evidence",
         "parameters": [
           {
             "name": "lessonId",
@@ -1682,33 +1473,11 @@
         "tags": [
           "Instructor"
         ],
-        "summary": "GET GET instructor evidence",
+        "summary": "Get instructor evidence",
         "parameters": [],
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1753,7 +1522,7 @@
         "tags": [
           "Instructor"
         ],
-        "summary": "PATCH PATCH instructor evidence evidenceId review",
+        "summary": "Patch instructor evidence evidenceId review",
         "parameters": [
           {
             "name": "evidenceId",
@@ -1844,33 +1613,11 @@
         "tags": [
           "Learner"
         ],
-        "summary": "GET GET me dashboard",
+        "summary": "Get me dashboard",
         "parameters": [],
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1915,7 +1662,7 @@
         "tags": [
           "Lessons and evidence"
         ],
-        "summary": "POST POST courses courseId lessons position complete",
+        "summary": "Post courses courseId lessons position complete",
         "parameters": [
           {
             "name": "courseId",
@@ -1930,7 +1677,8 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "integer",
+              "minimum": 1
             }
           }
         ],
@@ -2012,7 +1760,7 @@
         "tags": [
           "Lessons and evidence"
         ],
-        "summary": "DELETE DELETE courses courseId lessons position complete",
+        "summary": "Delete courses courseId lessons position complete",
         "parameters": [
           {
             "name": "courseId",
@@ -2027,7 +1775,8 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "integer",
+              "minimum": 1
             }
           }
         ],
@@ -2070,33 +1819,11 @@
         "tags": [
           "Learner"
         ],
-        "summary": "GET GET me courses",
+        "summary": "Get me courses",
         "parameters": [],
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2141,7 +1868,7 @@
         "tags": [
           "Lessons and evidence"
         ],
-        "summary": "GET GET lessons lessonId",
+        "summary": "Get lessons lessonId",
         "parameters": [
           {
             "name": "lessonId",
@@ -2155,28 +1882,6 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2221,7 +1926,7 @@
         "tags": [
           "Assessments"
         ],
-        "summary": "GET GET lessons lessonId assessment",
+        "summary": "Get lessons lessonId assessment",
         "parameters": [
           {
             "name": "lessonId",
@@ -2235,28 +1940,6 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2301,7 +1984,7 @@
         "tags": [
           "Lessons and evidence"
         ],
-        "summary": "POST POST lessons lessonId complete",
+        "summary": "Post lessons lessonId complete",
         "parameters": [
           {
             "name": "lessonId",
@@ -2392,7 +2075,7 @@
         "tags": [
           "Instructor"
         ],
-        "summary": "POST POST instructor courses courseId quizzes",
+        "summary": "Post instructor courses courseId quizzes",
         "parameters": [
           {
             "name": "courseId",
@@ -2483,7 +2166,7 @@
         "tags": [
           "Assessments"
         ],
-        "summary": "GET GET courses courseId quizzes",
+        "summary": "Get courses courseId quizzes",
         "parameters": [
           {
             "name": "courseId",
@@ -2497,28 +2180,6 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2563,7 +2224,7 @@
         "tags": [
           "Assessments"
         ],
-        "summary": "POST POST quizzes quizId attempts",
+        "summary": "Post quizzes quizId attempts",
         "parameters": [
           {
             "name": "quizId",
@@ -2654,33 +2315,11 @@
         "tags": [
           "Assessments"
         ],
-        "summary": "GET GET me quiz-attempts",
+        "summary": "Get me quiz attempts",
         "parameters": [],
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2725,7 +2364,7 @@
         "tags": [
           "Instructor"
         ],
-        "summary": "GET GET instructor quizzes quizId attempts",
+        "summary": "Get instructor quizzes quizId attempts",
         "parameters": [
           {
             "name": "quizId",
@@ -2739,28 +2378,6 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2805,7 +2422,7 @@
         "tags": [
           "Assignments"
         ],
-        "summary": "POST POST assignments assignmentId submissions",
+        "summary": "Post assignments assignmentId submissions",
         "parameters": [
           {
             "name": "assignmentId",
@@ -2896,33 +2513,11 @@
         "tags": [
           "Assignments"
         ],
-        "summary": "GET GET me submissions",
+        "summary": "Get me submissions",
         "parameters": [],
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2967,33 +2562,11 @@
         "tags": [
           "Instructor"
         ],
-        "summary": "GET GET instructor submissions",
+        "summary": "Get instructor submissions",
         "parameters": [],
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3038,7 +2611,7 @@
         "tags": [
           "Instructor"
         ],
-        "summary": "POST POST instructor submissions submissionId grade",
+        "summary": "Post instructor submissions submissionId grade",
         "parameters": [
           {
             "name": "submissionId",
@@ -3129,33 +2702,11 @@
         "tags": [
           "Certificates"
         ],
-        "summary": "GET GET me certificates",
+        "summary": "Get me certificates",
         "parameters": [],
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3200,7 +2751,7 @@
         "tags": [
           "Certificates"
         ],
-        "summary": "POST POST courses courseId certificate",
+        "summary": "Post courses courseId certificate",
         "parameters": [
           {
             "name": "courseId",
@@ -3291,7 +2842,7 @@
         "tags": [
           "Certificates"
         ],
-        "summary": "GET GET certificates certificateNumber verify",
+        "summary": "Get certificates certificateNumber verify",
         "parameters": [
           {
             "name": "certificateNumber",
@@ -3305,28 +2856,6 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3366,7 +2895,7 @@
         "tags": [
           "Private files"
         ],
-        "summary": "POST POST files",
+        "summary": "Post files",
         "parameters": [],
         "responses": {
           "200": {
@@ -3446,33 +2975,11 @@
         "tags": [
           "Private files"
         ],
-        "summary": "GET GET files",
+        "summary": "Get files",
         "parameters": [],
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3517,7 +3024,7 @@
         "tags": [
           "Private files"
         ],
-        "summary": "GET GET files fileId",
+        "summary": "Get files fileId",
         "parameters": [
           {
             "name": "fileId",
@@ -3531,28 +3038,6 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3595,7 +3080,7 @@
         "tags": [
           "Private files"
         ],
-        "summary": "DELETE DELETE files fileId",
+        "summary": "Delete files fileId",
         "parameters": [
           {
             "name": "fileId",
@@ -3645,7 +3130,7 @@
         "tags": [
           "Private files"
         ],
-        "summary": "POST POST files fileId confirm",
+        "summary": "Post files fileId confirm",
         "parameters": [
           {
             "name": "fileId",
@@ -3736,7 +3221,7 @@
         "tags": [
           "Private files"
         ],
-        "summary": "PUT PUT files fileId content",
+        "summary": "Put files fileId content",
         "parameters": [
           {
             "name": "fileId",
@@ -3825,7 +3310,7 @@
         "tags": [
           "Private files"
         ],
-        "summary": "GET GET files fileId content",
+        "summary": "Get files fileId content",
         "parameters": [
           {
             "name": "fileId",
@@ -3883,7 +3368,7 @@
         "tags": [
           "Support"
         ],
-        "summary": "POST POST support",
+        "summary": "Post support",
         "parameters": [],
         "responses": {
           "200": {
@@ -3965,33 +3450,11 @@
         "tags": [
           "Research"
         ],
-        "summary": "GET GET research-notes",
+        "summary": "Get research notes",
         "parameters": [],
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4034,7 +3497,7 @@
         "tags": [
           "Research"
         ],
-        "summary": "POST POST research-notes",
+        "summary": "Post research notes",
         "parameters": [],
         "responses": {
           "200": {
@@ -4116,7 +3579,7 @@
         "tags": [
           "Research"
         ],
-        "summary": "DELETE DELETE research-notes noteId",
+        "summary": "Delete research notes noteId",
         "parameters": [
           {
             "name": "noteId",
@@ -4166,33 +3629,11 @@
         "tags": [
           "Administration"
         ],
-        "summary": "GET GET admin users",
+        "summary": "Get admin users",
         "parameters": [],
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4237,7 +3678,7 @@
         "tags": [
           "Administration"
         ],
-        "summary": "PATCH PATCH admin users userId role",
+        "summary": "Patch admin users userId role",
         "parameters": [
           {
             "name": "userId",
@@ -4328,33 +3769,11 @@
         "tags": [
           "Administration"
         ],
-        "summary": "GET GET admin audit-events",
+        "summary": "Get admin audit events",
         "parameters": [],
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "202": {
-            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4399,7 +3818,7 @@
         "tags": [
           "Operations"
         ],
-        "summary": "Get the OpenAPI 3.1 REST API contract",
+        "summary": "Get openapi.json",
         "responses": {
           "200": {
             "description": "OpenAPI 3.1 JSON document.",
