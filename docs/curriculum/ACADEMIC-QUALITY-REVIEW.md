@@ -17,6 +17,8 @@ Every published lesson should contain:
 10. Clear distinction between established knowledge, contested interpretation and instructor-authored synthesis.
 
 ## Programme progression
+
+**Minimum annual course structure:** 20 daily lessons per course, with each lesson linked to a formative knowledge check, plus one course-level mastery assessment and one applied assignment. Advanced CS years retain longer research and specialisation sequences.
 - Year 1: foundational literacy, core concepts, quantitative/research skills and supervised practice.
 - Year 2: intermediate theory, methods, analysis and discipline-specific applications.
 - Year 3: advanced disciplinary methods, integration and evidence-based projects.
