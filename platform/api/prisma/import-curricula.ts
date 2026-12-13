@@ -35,8 +35,27 @@ const courses: Array<{ year: number; slug: string; files: string[]; mode: "day";
   { year: 2, slug: "social-sciences-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Social Sciences" },
   { year: 2, slug: "business-management-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Business & Management" }
 ];
+const facultyYearThreeExpansions: Record<string, string> = {
+  Mathematics: "lessons/mathematics/year-3/TEACHING-EXPANSION.md",
+  Chemistry: "lessons/chemistry/year-3/TEACHING-EXPANSION.md",
+  Biology: "lessons/biology/year-3/TEACHING-EXPANSION.md",
+  "Arts & Humanities": "lessons/arts-humanities/year-3/TEACHING-EXPANSION.md",
+  "Social Sciences": "lessons/social-sciences/year-3/TEACHING-EXPANSION.md",
+  "Business & Management": "lessons/business-management/year-3/TEACHING-EXPANSION.md",
+  Physics: "lessons/physics/year-3/TEACHING-EXPANSION.md",
+  Engineering: "lessons/engineering/year-3/TEACHING-EXPANSION.md"
+};
+
 for (const course of extendedCourses) {
-  courses.push({ year: course.year, slug: course.slug, files: [`lessons/interdisciplinary/year-${course.year}/DAILY-CURRICULUM.md`], mode: "day", discipline: course.discipline });
+  const facultyExpansion = course.year === 3 && course.discipline ? facultyYearThreeExpansions[course.discipline] : undefined;
+  courses.push({
+    year: course.year,
+    slug: course.slug,
+    files: [facultyExpansion || `lessons/interdisciplinary/year-${course.year}/DAILY-CURRICULUM.md`],
+    mode: "day",
+    discipline: facultyExpansion ? undefined : course.discipline,
+    prefix: facultyExpansion && course.discipline ? `${course.discipline} · ` : undefined
+  });
 }
 
 function extractSections(markdown, mode, prefix = "") {
@@ -46,10 +65,14 @@ function extractSections(markdown, mode, prefix = "") {
   const isHeading = mode === "day"
     ? /^#{2,3}\s+.*\bDay\s+\d+\s*:/i
     : /^##\s+(?:(?:Module|Quarter|Track|Specialisation|Specialization|Capstone|Research)\b|\d+\.)/i;
+  const isCourseBoundary = /^#{1,2}\s+(?:Unit\s+\d+|Integrated capstone|Assessment rubric|Course assessment rubric|References and access notes|Faculty release checklist)\b/i;
   for (const line of lines) {
     if (isHeading.test(line)) {
       if (current && current.body.trim()) sections.push(current);
       current = { title: prefix + line.replace(/^#{2,3}\s+/, "").trim(), body: line + "\n" };
+    } else if (current && isCourseBoundary.test(line)) {
+      sections.push(current);
+      current = null;
     } else if (current) {
       current.body += line + "\n";
     }

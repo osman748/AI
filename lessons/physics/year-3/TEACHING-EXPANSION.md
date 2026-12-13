@@ -1,0 +1,477 @@
+# Physics — Year 3: Classical Mechanics, Waves, Thermal Physics and Electromagnetism
+## Twenty-day faculty teaching expansion
+
+**Programme level:** Advanced undergraduate, Year 3  
+**Status:** Nova-authored teaching draft aligned to the Year 3 Physics pathway. It is not an accredited syllabus or a substitute for faculty approval.  
+**Expected workload:** 90–120 minutes per day, including derivations, problem solving and practical evidence.  
+**Prerequisites:** Calculus I–II, vectors, introductory mechanics, introductory electricity and magnetism, algebraic manipulation and basic uncertainty analysis.
+
+## Course method and safety
+
+For each model, identify the system boundary, assumptions, governing law, units and validity range. Derive before substituting numbers. Report significant figures consistently and distinguish measurement uncertainty from model error. Use simulations and public datasets when physical apparatus is unavailable. Practical work involving electricity must use low-voltage, current-limited educational equipment; never work on mains wiring, exposed power supplies or high-energy capacitors. Any laboratory activity must follow the institution's safety rules and be supervised where required.
+
+**Evidence:** four laboratory/problem portfolios (Days 1–5, 6–10, 11–15, 16–20), a cumulative examination and a short oral defence. A practical can be completed with a validated simulation if equipment is unavailable; the learner must state the simulation's limits.
+
+---
+
+# Unit 1 — Classical mechanics and analytical dynamics
+
+## Day 01: Modelling, vectors and Newton's laws
+
+**Learning outcomes:** define a system and inertial frame; resolve vectors into components; construct a free-body diagram; apply Newton's second law with consistent signs.
+
+**Core study:** Newton's second law is a vector relation, \(\sum\vec F=m\vec a\), for a constant-mass system in an inertial frame. A free-body diagram includes only forces acting *on* the selected body. Resolve forces along axes chosen to simplify the constraints. Normal force, tension and friction are interaction forces, not automatic synonyms for weight or motion.
+
+**Worked example:** A 2 kg block rests on a horizontal frictionless table and is pulled horizontally by 6 N. The net horizontal force is 6 N, so \(a=F/m=3\,\mathrm{m\,s^{-2}}\). Vertically, normal force and weight cancel: \(N=mg\), assuming no vertical acceleration.
+
+**Guided practice:** Draw the free-body diagram for a block on a frictionless incline and resolve weight parallel and perpendicular to the plane.
+
+**Independent work:** A 5 kg object experiences a 20 N horizontal force and a 5 N opposing force. Find acceleration and state the chosen positive direction.
+
+**Check:** Does the normal force always equal mg?
+
+**Self-check answer:** No; it equals mg only in particular situations, such as a horizontal surface with no other vertical forces and zero vertical acceleration.
+
+**Study references:** MIT OpenCourseWare 8.09 Classical Mechanics III (advanced undergraduate; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/; 8.01SC Classical Mechanics (prerequisite revision): https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/.
+
+**Evidence:** A labelled diagram, vector equations and unit-checked solution.
+
+## Day 02: Work, energy and conservative forces
+
+**Learning outcomes:** calculate work from a constant force; use the work-energy theorem; distinguish conservative and non-conservative forces; define potential energy relative to a reference.
+
+**Core study:** Work is \(W=\int\vec F\cdot d\vec r\). The net work equals the change in kinetic energy. For a conservative force, work is path-independent and can be represented by a potential-energy function. Friction usually transfers mechanical energy into internal energy, so mechanical energy alone is not conserved.
+
+**Worked example:** A 4 kg cart speeds up from 2 to 5 m/s. Its kinetic-energy change is \(\Delta K=\tfrac12(4)(25-4)=42\,\mathrm J\). The net work on the cart is 42 J, regardless of the detailed force history.
+
+**Guided practice:** A constant 10 N force acts through 3 m at 60° to the displacement. Calculate the work and explain the sign.
+
+**Independent work:** A 1 kg object falls 2 m from rest, neglecting air resistance. Compare the loss of gravitational potential energy with the gain in kinetic energy.
+
+**Check:** Is friction's work always negative?
+
+**Self-check answer:** Not in every possible system description; the sign depends on the displacement of the point of application and the system boundary.
+
+**Study references:** MIT OpenCourseWare 8.09 Classical Mechanics III (advanced undergraduate; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/; 8.01SC Classical Mechanics (prerequisite revision): https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/.
+
+**Evidence:** Energy accounting with a stated reference level and assumptions.
+
+## Day 03: Momentum, impulse and collisions
+
+**Learning outcomes:** use linear momentum and impulse; apply momentum conservation to an isolated system; distinguish elastic and inelastic collisions; explain centre-of-mass motion.
+
+**Core study:** Momentum is \(\vec p=m\vec v\); impulse is the time integral of net force and equals momentum change. Total momentum is conserved when the net external impulse on the chosen system is negligible. Kinetic energy is conserved in an elastic collision, but not in a perfectly inelastic collision.
+
+**Worked example:** A 1 kg cart moving at 4 m/s collides and sticks to a stationary 3 kg cart. With negligible external impulse, final velocity is \(v=(1\cdot4+3\cdot0)/(1+3)=1\,\mathrm{m\,s^{-1}}\). The carts share one final velocity; kinetic energy is not conserved.
+
+**Guided practice:** Draw before-and-after momentum diagrams for two carts moving in opposite directions.
+
+**Independent work:** A 0.15 kg ball changes velocity from +12 m/s to −8 m/s. Calculate impulse and average force if contact lasts 0.02 s.
+
+**Check:** What must be small for momentum conservation to be a good approximation?
+
+**Self-check answer:** The net external impulse during the collision interval.
+
+**Study references:** MIT OpenCourseWare 8.09 Classical Mechanics III (advanced undergraduate; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/; 8.01SC Classical Mechanics (prerequisite revision): https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/.
+
+**Evidence:** A collision analysis with a system boundary and momentum ledger.
+
+## Day 04: Rotation, torque and angular momentum
+
+**Learning outcomes:** calculate torque about a stated origin; relate angular acceleration to net torque; use angular momentum conservation; compare translational and rotational variables.
+
+**Core study:** For a rigid body about a fixed axis, \(\sum\tau=I\alpha\). Torque depends on the force, lever arm and angle. Angular momentum for a rigid body rotating about a principal fixed axis is \(L=I\omega\). Conservation applies when net external torque is zero or negligible.
+
+**Worked example:** A 0.20 m wrench is pulled perpendicularly with 30 N. The torque magnitude about the bolt is \(\tau=rF=6\,\mathrm{N\,m}\). If the force is parallel to the wrench, the torque is zero.
+
+**Guided practice:** Compare two equal forces applied at different perpendicular lever arms.
+
+**Independent work:** A uniform solid disk of mass 2 kg and radius 0.5 m has \(I=\tfrac12MR^2\). Find its moment of inertia and angular acceleration under a 1 N m net torque.
+
+**Check:** Does a larger force always produce a larger torque?
+
+**Self-check answer:** Not if the perpendicular lever arm or force angle changes.
+
+**Study references:** MIT OpenCourseWare 8.09 Classical Mechanics III (advanced undergraduate; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/; 8.01SC Classical Mechanics (prerequisite revision): https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/.
+
+**Evidence:** Torque diagrams and a rotation calculation with units.
+
+## Day 05: Lagrangian mechanics and constrained motion
+
+**Learning outcomes:** define kinetic and potential energy for a simple system; construct a Lagrangian; derive an equation of motion using Euler–Lagrange; state the limits of the chosen coordinates.
+
+**Core study:** The Lagrangian is \(\mathcal L=T-V\). For a generalised coordinate q, the Euler–Lagrange equation is \(\frac{d}{dt}(\partial\mathcal L/\partial\dot q)-\partial\mathcal L/\partial q=0\) for conservative systems without explicitly modelled non-conservative generalised forces. Generalised coordinates can encode constraints and reduce unnecessary reaction-force calculations.
+
+**Worked example:** For a one-dimensional mass-spring system, \(T=\tfrac12m\dot x^2\) and \(V=\tfrac12kx^2\). The Euler–Lagrange equation gives \(m\ddot x+kx=0\), with angular frequency \(\omega=\sqrt{k/m}\).
+
+**Guided practice:** Derive the equation for a simple pendulum using angle theta and \(V=mgl(1-\cos\theta)\).
+
+**Independent work:** Explain why the small-angle approximation \(\sin\theta\approx\theta\) changes the pendulum equation into a linear oscillator and identify the approximation's range of validity.
+
+**Check:** Does the Lagrangian method eliminate the need to state assumptions?
+
+**Self-check answer:** No; coordinates, constraints, energy terms and force model still require justification.
+
+**Study references:** MIT OpenCourseWare 8.09 Classical Mechanics III (advanced undergraduate; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/; 8.01SC Classical Mechanics (prerequisite revision): https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/.
+
+**Evidence:** A derivation with coordinate definition and approximation statement.
+
+---
+
+# Unit 2 — Oscillations and wave physics
+
+## Day 06: Simple harmonic motion
+
+**Learning outcomes:** solve the ideal mass-spring equation; relate amplitude, angular frequency, phase and period; interpret energy exchange in an oscillator.
+
+**Core study:** Simple harmonic motion follows \(\ddot x+\omega^2x=0\), with solution \(x(t)=A\cos(\omega t+\phi)\). The period is \(T=2\pi/\omega\). For a mass-spring system, \(\omega=\sqrt{k/m}\). The model assumes linear restoring force and negligible damping.
+
+**Worked example:** A 0.5 kg mass on a spring with k=8 N/m has \(\omega=4\,\mathrm{rad\,s^{-1}}\) and period \(T=\pi/2\,\mathrm s\). Increasing amplitude does not change the period in this ideal linear model.
+
+**Guided practice:** From a displacement-time graph, estimate amplitude, period and phase.
+
+**Independent work:** For amplitude 0.10 m and angular frequency 5 rad/s, calculate maximum speed and maximum acceleration.
+
+**Check:** Does a larger amplitude change the ideal spring period?
+
+**Self-check answer:** No, not in the linear Hooke-law model.
+
+**Study references:** MIT OpenCourseWare 8.03SC Physics III: Vibrations and Waves (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/.
+
+**Evidence:** A plotted oscillator with labelled phase and energy curves.
+
+## Day 07: Damped and driven oscillations; resonance
+
+**Learning outcomes:** distinguish underdamped, critically damped and overdamped responses; interpret a driven oscillator; explain resonance and quality factor qualitatively.
+
+**Core study:** A damped oscillator may be modelled by \(m\ddot x+b\dot x+kx=0\). A periodic drive adds a forcing term. In steady state, amplitude depends on driving frequency and damping. Resonance is a response peak near a system's natural frequency; damping limits the amplitude. Avoid treating resonance as an unlimited response.
+
+**Worked example:** A lightly damped system driven near its natural frequency exhibits a larger steady-state amplitude than when driven far below resonance. Increasing damping broadens and lowers the resonance peak.
+
+**Guided practice:** Compare three simulated response curves with different damping coefficients; identify transient and steady-state behaviour.
+
+**Independent work:** Explain why a real bridge, building or machine cannot be assessed by matching a forcing frequency alone; discuss damping, mode shape, coupling and safety factors.
+
+**Check:** Does resonance require zero damping?
+
+**Self-check answer:** No; resonance occurs in damped systems too, with a finite response.
+
+**Study references:** MIT OpenCourseWare 8.03SC Physics III: Vibrations and Waves (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/.
+
+**Evidence:** Annotated frequency-response plot and a short interpretation of model limits.
+
+## Day 08: Travelling waves and the wave equation
+
+**Learning outcomes:** interpret wavelength, frequency, phase speed and amplitude; use the wave relation; derive the one-dimensional wave equation for an ideal string at a conceptual level.
+
+**Core study:** A travelling sinusoidal wave can be written \(y(x,t)=A\cos(kx-\omega t+\phi)\), where \(k=2\pi/\lambda\), \(\omega=2\pi f\) and phase speed \(v=\omega/k=f\lambda\). For a taut uniform string, the ideal speed is \(v=\sqrt{T/\mu}\), with tension T and linear mass density mu.
+
+**Worked example:** A wave has frequency 50 Hz and wavelength 0.40 m. Its phase speed is 20 m/s. If the medium is unchanged, changing amplitude does not change this ideal phase speed.
+
+**Guided practice:** Sketch two snapshots of a right-moving wave separated by one-quarter period.
+
+**Independent work:** A string has tension 80 N and linear density 0.020 kg/m. Calculate ideal wave speed and state two assumptions.
+
+**Check:** Does wave speed equal the speed of a marked piece of string?
+
+**Self-check answer:** No; the wave pattern propagates while string elements oscillate locally.
+
+**Study references:** MIT OpenCourseWare 8.03SC Physics III: Vibrations and Waves (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/.
+
+**Evidence:** A labelled wave diagram and a parameter calculation.
+
+## Day 09: Superposition, standing waves and normal modes
+
+**Learning outcomes:** apply linear superposition; derive the condition for standing waves on a string fixed at both ends; identify harmonics and nodes.
+
+**Core study:** In a linear medium, overlapping waves add. Two equal-frequency waves travelling in opposite directions can form a standing wave. For a string of length L fixed at both ends, allowed wavelengths satisfy \(\lambda_n=2L/n\), and frequencies are \(f_n=nv/(2L)\). These ideal modes assume uniform tension and linear small-amplitude behaviour.
+
+**Worked example:** A 1.2 m string has wave speed 120 m/s. Its fundamental frequency is \(f_1=v/(2L)=50\,\mathrm{Hz}\); the third harmonic is 150 Hz.
+
+**Guided practice:** Draw the first three standing-wave modes and count internal nodes and antinodes.
+
+**Independent work:** Explain how changing string tension affects all harmonic frequencies if linear density and length stay fixed.
+
+**Check:** Are antinodes points of zero displacement?
+
+**Self-check answer:** No; they are points of maximum oscillation amplitude.
+
+**Study references:** MIT OpenCourseWare 8.03SC Physics III: Vibrations and Waves (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/.
+
+**Evidence:** Mode sketches, boundary-condition explanation and harmonic calculation.
+
+## Day 10: Interference, beats, sound and Fourier ideas
+
+**Learning outcomes:** distinguish constructive and destructive interference; calculate beat frequency; explain the role of Fourier decomposition in analysing periodic signals.
+
+**Core study:** Phase difference determines interference. For two close frequencies, the beat frequency is the absolute difference of the frequencies. Fourier analysis represents a suitable signal as a sum of sinusoidal components; it is a mathematical representation, not a claim that every measured signal is perfectly periodic.
+
+**Worked example:** Two tones at 440 Hz and 444 Hz produce a beat frequency of 4 Hz. The amplitude envelope varies four times per second.
+
+**Guided practice:** Predict the result of combining equal-amplitude waves with phase differences 0, pi/2 and pi.
+
+**Independent work:** Analyse a recorded or simulated waveform: estimate dominant frequency, identify noise and explain how window length affects frequency resolution.
+
+**Check:** Does a beat frequency equal the average of the two tone frequencies?
+
+**Self-check answer:** No; it is the magnitude of their difference.
+
+**Study references:** MIT OpenCourseWare 8.03SC Physics III: Vibrations and Waves (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/.
+
+**Evidence:** A spectrum or hand-drawn frequency decomposition with method and limitations.
+
+---
+
+# Unit 3 — Thermal physics and statistical ideas
+
+## Day 11: Temperature, heat and the first law
+
+**Learning outcomes:** distinguish temperature, heat and internal energy; apply the first law with a declared sign convention; calculate heat transfer in a simple calorimetry problem.
+
+**Core study:** Heat is energy transferred because of a temperature difference; it is not a substance stored in a body. With work W done *on* a system, one common convention is \(\Delta U=Q+W\). Always state the convention before substituting. Specific heat capacity links heat transfer to mass and temperature change when phase changes are absent.
+
+**Worked example:** Heating 0.5 kg of water by 10 K requires approximately \(Q=mc\Delta T=0.5\times4180\times10=20.9\,\mathrm{kJ}\), neglecting container losses and temperature dependence of c.
+
+**Guided practice:** Draw an energy-flow diagram for a gas compressed in an insulated piston.
+
+**Independent work:** A system absorbs 300 J of heat and has 120 J of work done on it. Find the internal-energy change under the stated convention.
+
+**Check:** Is heat a state function?
+
+**Self-check answer:** No; heat is a path-dependent transfer, while internal energy is a state function.
+
+**Study references:** MIT OpenCourseWare 8.044 Statistical Physics I (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; OpenStax University Physics Volume 2 (free online textbook; check book-page licence): https://openstax.org/details/books/university-physics-volume-2.
+
+**Evidence:** A first-law calculation with sign convention and system boundary.
+
+## Day 12: Thermodynamic processes and ideal gases
+
+**Learning outcomes:** use the ideal-gas equation within its validity range; compare isothermal, isobaric, isochoric and adiabatic processes; interpret a p–V diagram.
+
+**Core study:** The ideal-gas model is \(pV=nRT\). An isothermal ideal-gas process has constant temperature; an isochoric process has constant volume; an isobaric process has constant pressure; an adiabatic process has no heat transfer. For a reversible adiabatic ideal gas, \(pV^\gamma\) is constant. Real gases depart from ideal behaviour at high density or near condensation.
+
+**Worked example:** One mole of ideal gas at 300 K occupies about \(V=nRT/p\). At 1.00×10^5 Pa, using R=8.314 J mol⁻¹ K⁻¹, V≈0.0249 m³. Check units: Pa·m³ equals joules.
+
+**Guided practice:** Sketch the qualitative p–V curves for isothermal and adiabatic expansion from the same initial state.
+
+**Independent work:** Explain why the reversible adiabatic curve is steeper than the isothermal curve for an ideal gas with gamma greater than one.
+
+**Check:** Does adiabatic mean constant temperature?
+
+**Self-check answer:** No; it means zero heat transfer.
+
+**Study references:** MIT OpenCourseWare 8.044 Statistical Physics I (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; OpenStax University Physics Volume 2 (free online textbook; check book-page licence): https://openstax.org/details/books/university-physics-volume-2.
+
+**Evidence:** A p–V diagram with process labels and a worked ideal-gas calculation.
+
+## Day 13: Entropy and the second law
+
+**Learning outcomes:** define entropy change for a reversible heat transfer; state the second law; distinguish system entropy change from total entropy production.
+
+**Core study:** For a reversible transfer, \(dS=\delta Q_{rev}/T\). The second law states that the total entropy of an isolated system does not decrease. A subsystem's entropy can decrease if the surroundings' entropy increases by more. Entropy is not simply a measure of disorder; it is a state function connected to multiplicity and energy dispersal.
+
+**Worked example:** A reservoir at constant 300 K receives 600 J reversibly. Its entropy change is \(\Delta S=Q/T=2\,\mathrm{J\,K^{-1}}\). For an irreversible process, entropy production must also be considered.
+
+**Guided practice:** Compare heat flowing spontaneously from hot to cold with the reverse process; explain the total entropy change.
+
+**Independent work:** Analyse an ideal heat engine operating between 500 K and 300 K. Calculate the Carnot efficiency and explain why a real engine cannot exceed it.
+
+**Check:** Can the entropy of one subsystem decrease?
+
+**Self-check answer:** Yes, provided the total entropy of an isolated whole does not decrease.
+
+**Study references:** MIT OpenCourseWare 8.044 Statistical Physics I (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; OpenStax University Physics Volume 2 (free online textbook; check book-page licence): https://openstax.org/details/books/university-physics-volume-2.
+
+**Evidence:** An entropy ledger for a heat-transfer process and a Carnot-efficiency calculation.
+
+## Day 14: Kinetic theory and statistical distributions
+
+**Learning outcomes:** connect microscopic molecular motion with macroscopic pressure and temperature; interpret a Maxwell–Boltzmann speed distribution qualitatively; explain the role of statistical ensembles.
+
+**Core study:** Kinetic theory links ideal-gas pressure to molecular momentum transfer. For a monatomic ideal gas, average translational kinetic energy per particle is \(\tfrac32k_BT\). A Maxwell–Boltzmann distribution describes a spread of speeds, not one speed shared by every molecule. An ensemble is a statistical collection of possible microscopic states under specified constraints.
+
+**Worked example:** At fixed particle type, increasing temperature shifts the Maxwell speed distribution toward higher characteristic speeds and broadens it. The most probable, mean and root-mean-square speeds are different quantities.
+
+**Guided practice:** Label the most probable speed and explain why the distribution has a long high-speed tail.
+
+**Independent work:** Compare two gases at the same temperature but different molecular masses. Predict which has the higher typical molecular speed and justify using the mass dependence.
+
+**Check:** Do all molecules in a gas have the same speed at equilibrium?
+
+**Self-check answer:** No; their speeds follow a distribution.
+
+**Study references:** MIT OpenCourseWare 8.044 Statistical Physics I (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; OpenStax University Physics Volume 2 (free online textbook; check book-page licence): https://openstax.org/details/books/university-physics-volume-2.
+
+**Evidence:** A labelled distribution plot and a short explanation of ensemble assumptions.
+
+## Day 15: Phase changes, heat engines and thermodynamic cycles
+
+**Learning outcomes:** interpret latent heat; read a simple thermodynamic cycle; calculate efficiency and coefficient of performance; identify irreversible losses.
+
+**Core study:** During a phase change at fixed pressure, energy can change phase without changing temperature. Latent heat is energy per unit mass associated with the transition. A heat engine converts some heat input into work; a refrigerator uses work to move heat from a colder reservoir to a warmer one. Real devices have friction, finite temperature differences and other irreversibilities.
+
+**Worked example:** Melting 0.20 kg of ice at 0°C requires \(Q=mL_f\). With \(L_f\approx334\,\mathrm{kJ\,kg^{-1}}\), Q≈66.8 kJ, neglecting warming the ice or meltwater.
+
+**Guided practice:** Draw an energy-flow diagram for a refrigerator and label work input, heat removed from the cold space and heat rejected.
+
+**Independent work:** A heat engine absorbs 800 J and delivers 200 J of work. Calculate efficiency and heat rejected; explain why the result is below a reversible limit for realistic finite-temperature reservoirs.
+
+**Check:** Can a heat engine convert all absorbed heat into work in a cyclic process?
+
+**Self-check answer:** No; the second law forbids 100% conversion for a cyclic engine.
+
+**Study references:** MIT OpenCourseWare 8.044 Statistical Physics I (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; OpenStax University Physics Volume 2 (free online textbook; check book-page licence): https://openstax.org/details/books/university-physics-volume-2.
+
+**Evidence:** A phase-change calculation and a thermodynamic-cycle diagram.
+
+---
+
+# Unit 4 — Electricity, magnetism and circuits
+
+## Day 16: Electric fields, potential and Gauss's law
+
+**Learning outcomes:** distinguish electric field from electric potential; calculate the field of a point charge; use Gauss's law when symmetry permits.
+
+**Core study:** The electric field is force per unit positive test charge. Electric potential is potential energy per unit charge. Gauss's law relates flux through a closed surface to enclosed charge. It is most useful for highly symmetric charge distributions; symmetry is a condition for simplifying the field, not a substitute for the law.
+
+**Worked example:** A point charge Q produces field magnitude \(E=k|Q|/r^2\) in vacuum. Doubling r reduces the field magnitude to one quarter. Direction is radially outward for positive Q and inward for negative Q.
+
+**Guided practice:** Compare the field and potential of a point charge as distance doubles.
+
+**Independent work:** Use a spherical Gaussian surface to derive the field outside a uniformly charged spherical distribution, explaining why the external field matches that of a point charge at the centre.
+
+**Check:** Is electric potential a vector?
+
+**Self-check answer:** No. Electric potential is a scalar quantity, whereas electric field is a vector quantity.
+
+**Study references:** MIT OpenCourseWare 8.02 Physics II: Electricity and Magnetism (foundational revision; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/; OpenStax University Physics Volume 2: https://openstax.org/details/books/university-physics-volume-2.
+
+**Evidence:** A field-line sketch, a potential comparison and a symmetry-based derivation.
+
+## Day 17: Capacitance, dielectrics and energy storage
+
+**Learning outcomes:** calculate capacitance for an ideal parallel-plate capacitor; relate charge, voltage and stored energy; explain the role of a dielectric.
+
+**Core study:** Capacitance is \(C=Q/V\). For an ideal parallel-plate capacitor in vacuum, \(C=\varepsilon_0A/d\), neglecting fringing. A dielectric changes the effective permittivity and field response. Stored energy is \(U=\tfrac12CV^2=Q^2/(2C)\). Practical capacitors have voltage, polarity, leakage and energy limits.
+
+**Worked example:** A 2 μF capacitor charged to 5 V stores \(U=\tfrac12(2\times10^{-6})(25)=25\,\mu\mathrm J\). The calculation does not imply the component is safe to handle at every voltage.
+
+**Guided practice:** Predict how capacitance changes if plate area doubles or separation doubles.
+
+**Independent work:** Compare series and parallel capacitor combinations and derive the equivalent capacitance expressions.
+
+**Check:** Does a dielectric always increase capacitance for a fixed geometry when it fills the gap?
+
+**Self-check answer:** For an ordinary linear dielectric with relative permittivity greater than one, yes, under the ideal parallel-plate model.
+
+**Study references:** MIT OpenCourseWare 8.02 Physics II: Electricity and Magnetism (foundational revision; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/; OpenStax University Physics Volume 2: https://openstax.org/details/books/university-physics-volume-2.
+
+**Evidence:** A capacitor network solution and a low-voltage safety note.
+
+## Day 18: Current, resistance and Kirchhoff's laws
+
+**Learning outcomes:** distinguish current, potential difference and resistance; apply Ohm's law to an ohmic component; use Kirchhoff's current and voltage laws.
+
+**Core study:** Current is charge flow rate. Ohm's law V=IR describes an ohmic element under conditions where resistance is approximately constant. Kirchhoff's current law follows charge conservation at a node; Kirchhoff's voltage law follows energy conservation around a lumped circuit loop. Components and measurement instruments must be used within their ratings.
+
+**Worked example:** A 12 V source across a 6 Ω resistor gives I=2 A and dissipates P=VI=24 W. A real resistor must be rated to dissipate that power with suitable thermal margin.
+
+**Guided practice:** Solve a two-resistor series circuit and verify that the voltage drops sum to the source voltage.
+
+**Independent work:** Analyse a two-loop DC circuit using a consistent sign convention. Check node currents and loop voltages independently.
+
+**Check:** Does current get used up by a resistor?
+
+**Self-check answer:** No; energy is transferred, while charge is conserved in the steady-state circuit.
+
+**Study references:** MIT OpenCourseWare 8.02 Physics II: Electricity and Magnetism (foundational revision; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/; OpenStax University Physics Volume 2: https://openstax.org/details/books/university-physics-volume-2.
+
+**Evidence:** A labelled circuit diagram, equations and component-power check. Use only a current-limited low-voltage teaching supply or a simulator.
+
+## Day 19: Magnetic forces, induction and Maxwell's synthesis
+
+**Learning outcomes:** determine the direction of magnetic force on a moving charge; calculate force magnitude for simple geometry; apply Faraday's law qualitatively and quantitatively; explain Lenz's law.
+
+**Core study:** A moving charge experiences magnetic force \(\vec F=q\vec v\times\vec B\). Magnetic force is perpendicular to velocity and does no work on a point charge in a static magnetic field. Faraday's law relates induced emf to the rate of change of magnetic flux; Lenz's law gives the direction opposing the change in flux. Maxwell's equations unify electric and magnetic fields and predict electromagnetic waves.
+
+**Worked example:** A positive charge moving perpendicular to a uniform magnetic field experiences force magnitude \(F=qvB\). Doubling speed doubles the force magnitude; reversing velocity reverses the force direction.
+
+**Guided practice:** Use the right-hand rule for a positive charge and then reverse the direction for a negative charge.
+
+**Independent work:** A coil's magnetic flux changes uniformly from 0.02 Wb to 0.08 Wb in 0.03 s. Calculate the magnitude of average induced emf for 100 turns and state the sign/direction information still needed.
+
+**Check:** Does a static magnetic force change a charged particle's kinetic energy?
+
+**Self-check answer:** No; it is perpendicular to the instantaneous velocity.
+
+**Study references:** MIT OpenCourseWare 8.02 Physics II: Electricity and Magnetism (foundational revision; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/; OpenStax University Physics Volume 2: https://openstax.org/details/books/university-physics-volume-2.
+
+**Evidence:** A vector-direction sketch and an induction calculation with flux convention.
+
+## Day 20: Integrated physics investigation and oral defence
+
+**Learning outcomes:** select a physical model; combine mechanics, waves, thermal physics or electromagnetism; quantify uncertainty; defend assumptions and limits.
+
+**Core study:** A defensible investigation connects a physical law to a measurement procedure. Independent and dependent variables, calibration, repeatability, uncertainty and model assumptions must be specified before data collection. Simulations are useful for controlled exploration but are not empirical measurements of a physical apparatus.
+
+**Capstone brief**
+
+Choose one safe, measurable or simulatable system: a mass-spring oscillator, a standing-wave string, a low-voltage RC circuit, a cooling process, or a simple pendulum. Form a testable question, derive a model, identify independent and dependent variables, collect or generate data, estimate uncertainty and compare results with theory.
+
+**Required stages**
+1. State the research question, system boundary and safety constraints.
+2. Derive the governing relation before fitting data.
+3. Identify assumptions and a parameter range in which the model should work.
+4. Collect at least 10 observations or use a clearly identified open dataset/simulation.
+5. Plot data with labelled axes and units; include uncertainty where possible.
+6. Compare model and observation using residuals or a quantitative error measure.
+7. Discuss at least two sources of discrepancy and one model limitation.
+8. Present a five-minute oral defence and answer two questions about validity.
+
+**Worked example:**
+
+For a mass-spring oscillator, measure the period for several attached masses. The ideal relation is \(T=2\pi\sqrt{m/k}\). Plot \(T^2\) against m; the ideal slope is \(4\pi^2/k\). A straight-line fit estimates k, while residual curvature may indicate spring mass, nonlinearity, damping or timing error. Do not claim the fit proves the ideal model exactly.
+
+**Guided practice:** For a mass-spring oscillator, identify the independent variable, dependent variable, controlled variables and at least two sources of timing uncertainty. Predict the form of a T²-versus-m graph.
+
+**Independent work:** Design an alternative safe investigation using a cooling process or a simulated low-voltage RC circuit. State the governing equation, data plan, uncertainty method and one limitation.
+
+**Check:** Why is agreement between a simulation and a theoretical curve not, by itself, proof that the physical system obeys the model?
+
+**Self-check answer:** Both may share the same assumptions or parameter choices; validation requires independent evidence, uncertainty analysis, residual checks and consideration of alternative models.
+
+**Study references:** MIT OpenCourseWare 8.09 Classical Mechanics III: https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/; 8.03SC Vibrations and Waves: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/; 8.044 Statistical Physics I: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; 8.02 Physics II: https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/. Free-to-read institutional materials; verify item-level licence and assigned lecture.
+
+## Assessment rubric
+
+| Criterion | Weight | Full-credit evidence |
+|---|---:|---|
+| Physical model and assumptions | 20% | Correct system boundary, laws and validity range |
+| Derivation and quantitative work | 20% | Traceable steps, correct units and sign conventions |
+| Experimental or computational method | 20% | Reproducible procedure, safe practice and appropriate data |
+| Uncertainty and critical analysis | 20% | Error sources, residual interpretation and limitations |
+| Communication and defence | 10% | Clear diagrams, plots and oral reasoning |
+| Research integrity | 10% | Sources, data provenance and no overclaiming |
+
+**Suggested mastery threshold:** 70%, with no zero in safety, model assumptions or quantitative reasoning. Provide targeted remediation and reassessment where needed.
+
+## References and access notes
+
+1. MIT OpenCourseWare, [8.09 Classical Mechanics III](https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/). Advanced undergraduate lecture notes covering Lagrangian and Hamiltonian mechanics, constraints and rigid-body dynamics; free-to-read materials. The [8.01SC Classical Mechanics](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/) course is a useful prerequisite/revision source, not the principal advanced reference.
+2. MIT OpenCourseWare, [8.03SC Physics III: Vibrations and Waves](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/). Free-to-read course materials for oscillations, waves and normal modes.
+3. MIT OpenCourseWare, [8.044 Statistical Physics I](https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/). Free-to-read course materials for statistical physics and thermal foundations.
+4. MIT OpenCourseWare, [8.02 Physics II: Electricity and Magnetism](https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/). Free-to-read foundational course materials for fields, circuits and induction; use as a prerequisite/revision source and supplement with more advanced faculty-selected readings.
+5. OpenStax, [University Physics Volume 1](https://openstax.org/details/books/university-physics-volume-1), [Volume 2](https://openstax.org/details/books/university-physics-volume-2), and [Volume 3](https://openstax.org/details/books/university-physics-volume-3). Free online textbooks with the reuse terms stated on each book page; check the licence and attribution conditions before adapting material.
+
+**Resource integrity:** These are institutional or publisher landing pages. Confirm exact lecture coverage, version, access date and item-level licence before assigning or reusing material. Free-to-read access is not automatically the same as an open licence.
+
+## Faculty release checklist
+
+- [ ] A physics lecturer independently checks all derivations, numerical examples and exercise solutions.
+- [ ] A second reviewer verifies signs, units, limiting cases and model assumptions.
+- [ ] Laboratory activities are checked against local safety requirements and equipment ratings.
+- [ ] Simulation activities disclose model assumptions and cannot be presented as direct experimental measurements.
+- [ ] Accessibility review checks diagrams, equations, plots and screen-reader alternatives.
+- [ ] Resource links, exact assigned sections, access conditions and licences are verified.
+- [ ] Answer keys are withheld until learner attempts and feedback is provided after submission.
+- [ ] No accreditation or professional-practice claim is made without formal authority.

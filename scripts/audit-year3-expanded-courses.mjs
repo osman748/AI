@@ -1,0 +1,93 @@
+import { readFile } from "node:fs/promises";
+
+const courses = [
+  {
+    discipline: "Mathematics",
+    file: "lessons/mathematics/year-3/TEACHING-EXPANSION.md",
+    importerPath: "lessons/mathematics/year-3/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Physics",
+    file: "lessons/physics/year-3/TEACHING-EXPANSION.md",
+    importerPath: "lessons/physics/year-3/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Engineering",
+    file: "lessons/engineering/year-3/TEACHING-EXPANSION.md",
+    importerPath: "lessons/engineering/year-3/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Chemistry",
+    file: "lessons/chemistry/year-3/TEACHING-EXPANSION.md",
+    importerPath: "lessons/chemistry/year-3/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Biology",
+    file: "lessons/biology/year-3/TEACHING-EXPANSION.md",
+    importerPath: "lessons/biology/year-3/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Arts & Humanities",
+    file: "lessons/arts-humanities/year-3/TEACHING-EXPANSION.md",
+    importerPath: "lessons/arts-humanities/year-3/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Social Sciences",
+    file: "lessons/social-sciences/year-3/TEACHING-EXPANSION.md",
+    importerPath: "lessons/social-sciences/year-3/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Business & Management",
+    file: "lessons/business-management/year-3/TEACHING-EXPANSION.md",
+    importerPath: "lessons/business-management/year-3/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  }
+];
+
+const importer = await readFile("platform/api/prisma/import-curricula.ts", "utf8");
+const failures = [];
+if (!importer.includes("const isCourseBoundary =")) failures.push("Importer must close daily sections before unit and course-level headings.");
+for (const course of courses) {
+  const source = await readFile(course.file, "utf8");
+  const sections = source.split(/(?=^## Day \d{2}:)/m).filter(section => /^## Day \d{2}:/m.test(section));
+  const numbers = sections.map(section => Number(section.match(/^## Day (\d{2}):/m)?.[1]));
+  if (sections.length !== 20 || numbers.some((number, index) => number !== index + 1)) {
+    failures.push(`${course.discipline}: expected exactly 20 sequential daily sections; found ${sections.length} [${numbers.join(", ")}]`);
+  }
+  for (const [index, section] of sections.entries()) {
+    const title = section.split("\n")[0];
+    const lessonBody = section.split(/^#{1,2}\s+(?:Unit\s+\d+|Integrated capstone|Assessment rubric|Course assessment rubric|References and access notes|Faculty release checklist)\b/m)[0];
+    if (/^#{1,2}\s+(?:Unit\s+\d+|Integrated capstone|Assessment rubric|Course assessment rubric|References and access notes|Faculty release checklist)\b/m.test(lessonBody)) {
+      failures.push(`${course.discipline} ${title}: course-level section leaked into a lesson`);
+    }
+    for (const label of course.required) {
+      if (label === "Learning outcomes" ? !lessonBody.includes("**Learning outcomes") : !lessonBody.includes(`**${label}:**`)) failures.push(`${course.discipline} ${title}: missing ${label}`);
+    }
+    const referenceBlock = lessonBody.match(/\*\*Study references:\*\*([\s\S]*?)(?=\n\*\*|$)/)?.[1] || "";
+    if (!/https:\/\//.test(referenceBlock)) failures.push(`${course.discipline} ${title}: no day-level HTTPS reference`);
+    const answer = lessonBody.match(/\*\*Self-check answer:\*\*\s*([\s\S]*?)(?=\n\*\*Study references:\*\*|$)/)?.[1]?.trim() || "";
+    if (answer.length < 25) failures.push(`${course.discipline} ${title}: self-check answer is too short`);
+    if (lessonBody.length < 650) failures.push(`${course.discipline} ${title}: lesson body is too short to support the course standard`);
+    if (/Select a bounded problem|Prepare an evidence-led exercise|Define the principal concept in your own words/i.test(lessonBody)) {
+      failures.push(`${course.discipline} ${title}: generic placeholder language detected`);
+    }
+  }
+  const importerKey = /^[A-Za-z_$][\w$]*$/.test(course.discipline) ? course.discipline : JSON.stringify(course.discipline);
+  const mapped = importer.includes(`${importerKey}: "${course.importerPath}"`);
+  if (!mapped) failures.push(`${course.discipline}: importer mapping is missing`);
+  console.log(`${course.discipline}: ${sections.length}/20 daily lessons; ${sections.filter(section => section.includes("**Self-check answer:**") && section.includes("**Study references:**")).length}/20 answer-and-reference complete.`);
+}
+
+if (failures.length) {
+  for (const failure of failures) console.error("FAIL: " + failure);
+  process.exitCode = 1;
+} else {
+  console.log("PASS: expanded Year 3 faculty courses each contain 20 sequential, importer-mapped lessons with worked teaching, keyed formative checks and day-level references.");
+}

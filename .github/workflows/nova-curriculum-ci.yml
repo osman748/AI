@@ -6,12 +6,14 @@ on:
       - "lessons/**"
       - "scripts/audit-curriculum.mjs"
       - "scripts/audit-disciplinary-curricula.mjs"
+      - "scripts/audit-year3-expanded-courses.mjs"
       - ".github/workflows/nova-curriculum-ci.yml"
   pull_request:
     paths:
       - "lessons/**"
       - "scripts/audit-curriculum.mjs"
       - "scripts/audit-disciplinary-curricula.mjs"
+      - "scripts/audit-year3-expanded-courses.mjs"
       - ".github/workflows/nova-curriculum-ci.yml"
 
 jobs:
@@ -26,3 +28,5 @@ jobs:
         run: node scripts/audit-curriculum.mjs
       - name: Audit additional faculty pathways
         run: node scripts/audit-disciplinary-curricula.mjs
+      - name: Audit expanded Year 3 Mathematics and Physics teaching courses
+        run: node scripts/audit-year3-expanded-courses.mjs
