@@ -1,8 +1,8 @@
-# Arts and Humanities Foundations — 20-Day Interdisciplinary Curriculum
+# Arts and Humanities Foundations — 21-Day Interdisciplinary Curriculum
 
 **Programme position:** Introductory interdisciplinary pathway across history, philosophy, literature, languages, cultural studies, religion, art, music, media and creative practice. It is not an accredited degree or professional qualification.
 
-**Delivery model:** 20 instructional days. Each day includes prerequisites, conceptual instruction, a worked example, guided and independent practice, a knowledge check, mastery evidence and open reference starting points.
+**Delivery model:** 21 instructional days. Each day includes prerequisites, conceptual instruction, a worked example, guided and independent practice, a knowledge check, mastery evidence and open reference starting points.
 
 **Study rhythm:** 60–90 minutes per day using reading, public collections, close observation, writing, listening, visual analysis and creative exercises.
 
