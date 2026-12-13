@@ -67,7 +67,7 @@ for (const course of courses) {
       failures.push(`${course.discipline} ${title}: generic placeholder language detected`);
     }
   }
-  const importerKey = /^[A-Za-z_$][\\w$]*$/.test(course.discipline) ? course.discipline : JSON.stringify(course.discipline);
+  const importerKey = /^[A-Za-z_$][\w$]*$/.test(course.discipline) ? course.discipline : JSON.stringify(course.discipline);
   const mapped = importer.includes(`${importerKey}: "${course.importerPath}"`);
   if (!mapped) failures.push(`${course.discipline}: importer mapping is missing`);
   console.log(`${course.discipline}: ${sections.length}/20 daily lessons; ${sections.filter(section => section.includes("**Self-check answer:**") && section.includes("**Study references:**")).length}/20 answer-and-reference complete.`);
