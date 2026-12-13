@@ -259,7 +259,7 @@ function AssessmentCentre({account,courses}){
   }catch(e){setMessage(e.message||'Could not load assessment data.');}
   finally{setBusy(false);}
  };
- useEffect(()=>{load();},[account?.id,account?.role]);
+ useEffect(()=>{load();},[account?.id,account?.role,courses]);
  const submitQuiz=async quiz=>{
   const selected=answers[quiz.id]||{};
   const payload={answers:quiz.questions.map(q=>({questionId:q.id,answer:selected[q.id]||''}))};
@@ -275,11 +275,13 @@ function AssessmentCentre({account,courses}){
   if(existing.length+files.length>5){setMessage('You can attach up to five files to one assignment.');return;}
   setBusy(true);setMessage('');
   const added=[];
+  const createdAssets=[];
   try{
    for(const file of files){
     if(file.size<1||file.size>20*1024*1024)throw Error('Each attachment must be between 1 byte and 20 MB.');
     const created=await fetch(api+'/api/files',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({fileName:file.name,contentType:file.type||'',sizeBytes:file.size})});
     const record=await created.json();if(!created.ok)throw Error(record.error||'Could not register attachment.');
+    createdAssets.push(record.asset);
     const uploaded=await fetch(api+'/api/files/'+record.asset.id+'/content',{method:'PUT',headers:{...headers,'Content-Type':'application/octet-stream'},body:file});
     const result=await uploaded.json();if(!uploaded.ok)throw Error(result.error||'Attachment upload failed.');
     added.push(record.asset);
@@ -287,7 +289,7 @@ function AssessmentCentre({account,courses}){
    setAssignmentFiles(p=>({...p,[assignment.id]:[...(p[assignment.id]||[]),...added]}));
    setMessage(added.length+' attachment(s) uploaded and ready to submit.');
   }catch(e){
-   await Promise.all(added.map(file=>fetch(api+'/api/files/'+file.id,{method:'DELETE',headers}).catch(()=>{})));
+   await Promise.all(createdAssets.map(file=>fetch(api+'/api/files/'+file.id,{method:'DELETE',headers}).catch(()=>{})));
    setMessage(e.message||'Attachment upload failed.');
   }finally{setBusy(false);}
  };
