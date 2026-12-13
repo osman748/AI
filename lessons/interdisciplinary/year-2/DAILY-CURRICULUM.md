@@ -14,6 +14,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Precalculus*; MIT OpenCourseWare 18.06 and proof-oriented discrete mathematics materials.
 
 **Extended instruction and practical:** Separate a statement's hypotheses from its conclusion before attempting a proof. Practise direct proof, contrapositive, contradiction and induction, and identify which method fits the logical form. In a proof clinic, annotate every inference and mark where a definition is used. **Evidence:** submit two complete proofs and one counterexample, each with a short explanation of why the argument is valid. **Further study:** [Book of Proof](https://www.people.vcu.edu/~rhammack/BookOfProof/) (free online text) and [MIT 6.042J Mathematics for Computer Science](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Rewrite the theorem using explicit quantifiers, then identify whether the proof depends on a hidden assumption such as non-zero denominator or integer domain. Exchange proofs for peer review and ask the reviewer to find the first unsupported inference. Marking criteria: logical validity, definition use, notation and counterexample quality.
 
@@ -26,6 +27,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** 3Blue1Brown *Essence of Linear Algebra*; MIT OCW 18.06.
 
 **Extended instruction and practical:** Test whether a proposed set is a subspace by checking the zero vector, closure under addition and closure under scalar multiplication. Connect span, basis and dimension: a basis is an independent spanning set, not merely a convenient list of vectors. Use row reduction to verify independence. **Evidence:** submit a subspace test, a basis for a stated span and a geometric sketch. **Further study:** [MIT 18.06 Linear Algebra](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) and [3Blue1Brown Linear Algebra](https://www.3blue1brown.com/topics/linear-algebra/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare a spanning set with a basis by removing dependent vectors and checking whether the span changes. Relate the number of basis vectors to dimension, and explain why different bases can represent the same vector space. Submit a basis-reduction table and a geometric interpretation.
 
@@ -38,6 +40,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Calculus Volume 3*; MIT OCW 18.06.
 
 **Extended instruction and practical:** Use Gaussian elimination to classify a system as having one solution, no solution or infinitely many solutions. Explain the role of pivots, free variables and rank; do not infer uniqueness merely because a matrix is square. Repeat the calculation in GNU Octave and compare exact row operations with floating-point output. **Evidence:** provide the augmented matrix, row-reduction steps and a check by substitution. **Further study:** [GNU Octave](https://octave.org/) and [MIT 18.06](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Connect pivot positions to rank and free variables, then explain the rank condition for consistency. Test the solution with substitution and use a numerical solver only as a cross-check, not as a replacement for reasoning. Submit row operations, rank and solution classification.
 
@@ -50,6 +53,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** MIT OCW 18.06; 3Blue1Brown linear algebra series.
 
 **Extended instruction and practical:** Interpret an eigenvector as a direction preserved by a linear transformation and an eigenvalue as its scale factor. Calculate eigenpairs for a 2×2 matrix, then test diagonalisation and explain what changes when eigenvalues repeat or the matrix is not diagonalisable. Apply the idea to a simple transition matrix. **Evidence:** submit the characteristic polynomial, eigenvectors and a short stability interpretation. **Further study:** [MIT 18.06 eigenvalue lectures](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) and [GNU Octave](https://octave.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare diagonalisation with repeated matrix multiplication and explain when an eigenbasis simplifies a recurrence. Use a small transition matrix to inspect long-run behaviour, while checking whether the matrix is stochastic under the chosen convention. Submit a short stability note.
 
@@ -62,6 +66,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Calculus Volume 3*; MIT OCW 18.02.
 
 **Extended instruction and practical:** Interpret a partial derivative as a rate of change while other variables are held fixed. Compare partial derivatives with the total differential and directional derivative; use contour plots to connect the gradient to the direction of steepest increase. **Evidence:** calculate a gradient at a point, estimate a directional derivative and explain the units of each quantity. **Further study:** [OpenStax Calculus Volume 3](https://openstax.org/details/books/calculus-volume-3) and [GeoGebra 3D Calculator](https://www.geogebra.org/3d).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Apply the multivariable chain rule to a composite function and compare the result with a numerical finite-difference estimate. Explain the role of the gradient and the conditions under which a local linear approximation is useful. Submit symbolic steps and an error comparison.
 
@@ -74,6 +79,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Calculus Volume 3*; MIT OCW optimisation notes.
 
 **Extended instruction and practical:** Distinguish an unconstrained stationary point from a constrained optimum. Use the Hessian to classify local behaviour and Lagrange multipliers to handle an equality constraint; state when boundary checks are also required. Model a simple resource-allocation problem and test how the solution changes when a constraint is tightened. **Evidence:** submit the objective, constraints, stationary conditions and a reasonableness check. **Further study:** [MIT 18.06](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) and [SageMath](https://www.sagemath.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare an unconstrained optimum with the best feasible point when a boundary is active. State whether the objective is convex and whether the feasible region is convex before claiming a global optimum. Submit a plot, candidate points and a reasoned optimality statement.
 
@@ -86,6 +92,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Introductory Statistics*; Harvard Stat 110.
 
 **Extended instruction and practical:** Identify the support, parameters, expectation and variance of discrete and continuous random variables. Compare Bernoulli, binomial, Poisson and normal models, and explain why a distributional assumption must be justified by the data-generating process. **Evidence:** choose a model for a stated scenario, calculate a probability and explain one limitation. **Further study:** [OpenIntro Statistics](https://www.openintro.org/book/os/) and [R Project](https://www.r-project.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Use a probability mass or density plot to explain support, tail behaviour and parameter changes. Calculate expectation as a weighted average and variance as spread around the mean. Compare a theoretical probability with a simulated estimate and explain sampling variation.
 
@@ -98,6 +105,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenIntro *Statistics*; OpenStax *Introductory Statistics*.
 
 **Extended instruction and practical:** Distinguish a population parameter from a sample statistic. Build and interpret a confidence interval, state the null and alternative hypotheses, and explain what a p-value does and does not mean. Check assumptions before interpreting a test; statistical significance is not the same as practical importance. **Evidence:** submit a short analysis with assumptions, interval, test result and plain-language conclusion. **Further study:** [OpenIntro Statistics](https://www.openintro.org/book/os/) and [JASP](https://jasp-stats.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Distinguish confidence-interval coverage from the probability that a fixed parameter lies in one realised interval. State the sampling and model assumptions behind a test, and report effect size alongside uncertainty. Submit a plain-language interpretation that avoids the phrase 'probability the null is true'.
 
@@ -110,6 +118,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** *Fundamentals of Numerical Computation* (Driscoll & Braun); MIT OCW numerical methods.
 
 **Extended instruction and practical:** Compare bisection and Newton's method for root finding, and explain convergence, stopping criteria, conditioning and round-off. Use a deliberately ill-conditioned example to show why a small residual does not always imply a small error in the solution. **Evidence:** submit iteration tables, an error estimate and a method-selection justification. **Further study:** [GNU Octave](https://octave.org/) and [NIST Digital Library of Mathematical Functions](https://dlmf.nist.gov/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Separate truncation error, round-off and conditioning. Compare absolute and relative error and explain why tolerance should reflect the scale and purpose of the calculation. Submit a short numerical-method note identifying the stopping rule and one failure mode.
 
@@ -122,6 +131,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** MIT OCW 6.042J; *Discrete Mathematics and Its Applications* (Rosen).
 
 **Extended instruction and practical:** Represent a network using vertices, edges, adjacency lists and matrices. Compare breadth-first search, depth-first search and shortest-path reasoning, and distinguish a tree from a general connected graph. **Evidence:** model a small Ghanaian transport or campus network, calculate a shortest route and discuss how an unavailable edge changes the result. **Further study:** [OpenDSA](https://opendsa-server.cs.vt.edu/) and [MIT 6.042J](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare adjacency-list and adjacency-matrix storage for sparse and dense graphs. Estimate the time cost of breadth-first search and explain why the representation affects memory use. Submit a small graph, traversal trace and complexity explanation.
 
@@ -134,6 +144,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** SIAM educational modelling resources; OpenStax quantitative texts.
 
 **Extended instruction and practical:** Translate a real question into variables, parameters, equations and explicit assumptions. Perform dimensional checks and vary one parameter at a time to identify sensitivity; distinguish uncertainty in inputs from uncertainty in model structure. **Evidence:** submit a one-page model card containing assumptions, parameter ranges, sensitivity results and limitations. **Further study:** [OpenStax Calculus](https://openstax.org/subjects/math) and [R Project](https://www.r-project.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Perform a one-at-a-time parameter sweep, then explain why interactions between parameters may require a joint sensitivity analysis. Identify which assumptions are empirical and which are structural. Submit a model card and a short recommendation about what data would improve the model.
 
@@ -147,6 +158,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenIntro Statistics; MIT OCW 18.06/18.02; *Fundamentals of Numerical Computation*.
 
 **Extended instruction and practical:** Combine proof, linear algebra, probability, inference and numerical computation in one small investigation. Keep source data, assumptions, calculations and plots in a reproducible notebook; another learner should be able to rerun the work and obtain the same result. **Evidence:** submit the notebook, a concise report and a reflection identifying one limitation. **Further study:** [Jupyter](https://jupyter.org/) and [Zotero](https://www.zotero.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Include a clear research question, a mathematical method, a validation check and a reproducibility statement. Ask a peer to rerun the notebook from a clean session and record any missing dependency or undocumented step. Submit the notebook, report and peer-review response.
 
@@ -159,6 +171,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *University Physics Volume 1*; MIT OCW 8.01.
 
 **Extended instruction and practical:** Choose a coordinate system before resolving vectors and state the idealisations in the model (point mass, rigid body, negligible drag or steady state). Use dimensional analysis to detect inconsistent equations, then explain why dimensional agreement alone cannot prove a model. **Evidence:** submit a free-body diagram, unit check and assumptions table. **Further study:** [OpenStax University Physics](https://openstax.org/details/books/university-physics-volume-1) and [PhET](https://phet.colorado.edu/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare two models of the same motion, such as constant acceleration and drag-influenced motion, and state which assumptions change the prediction. Check limiting cases and units before interpreting results. Submit a model-selection paragraph supported by a calculation.
 
@@ -171,6 +184,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *University Physics Volume 1*; MIT OCW 8.01.
 
 **Extended instruction and practical:** Relate torque to angular acceleration through the moment of inertia and distinguish torque from angular momentum. Compare a solid disk and a hoop with equal mass and radius, then explain how mass distribution changes rotational response. **Evidence:** submit a free-body diagram, torque balance and calculation with SI units. **Further study:** [OpenStax University Physics Volume 1](https://openstax.org/details/books/university-physics-volume-1) and [Tracker](https://physlets.org/tracker/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Apply conservation of angular momentum to a system whose moment of inertia changes, and distinguish external torque from internal redistribution. Use a diagram to state the system boundary. Submit an energy-versus-angular-momentum comparison and explain when rotational kinetic energy changes.
 
@@ -183,6 +197,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *University Physics Volume 1*; MIT OCW 8.03.
 
 **Extended instruction and practical:** Compare free, damped and driven oscillations. Identify how damping changes amplitude and resonance width; do not treat resonance as unlimited growth because real systems dissipate energy. **Evidence:** use a spring-mass or pendulum simulation to plot displacement against time and estimate period and damping. **Further study:** [PhET](https://phet.colorado.edu/) and [OpenStax University Physics](https://openstax.org/details/books/university-physics-volume-1).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare amplitude and phase across driving frequencies and identify the resonance region for a damped oscillator. Explain why the maximum response shifts with damping and why the ideal undamped model is not a realistic prediction. Submit a frequency-response plot and interpretation.
 
@@ -195,6 +210,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *University Physics Volume 1*; MIT OCW 8.03.
 
 **Extended instruction and practical:** Connect wavelength, frequency, phase and propagation speed, then interpret superposition and standing-wave boundary conditions. Use a simple Fourier decomposition to show how a complex periodic signal can be represented by sinusoidal components. **Evidence:** submit a labelled wave diagram and a short spectrum interpretation. **Further study:** [PhET Wave Interference](https://phet.colorado.edu/en/simulations/wave-interference) and [MIT OCW 8.03](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare a pure sinusoid with a composite waveform and identify the frequencies present in its spectrum. Explain how boundary conditions select allowed standing-wave modes. Submit a waveform, spectrum and a statement of what the model omits.
 
@@ -207,6 +223,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *University Physics Volume 2*; MIT OCW 2.005.
 
 **Extended instruction and practical:** State the system boundary and sign convention before applying the first law. Distinguish heat, work and internal energy, and use the second law to explain why energy conservation does not imply that all energy is available for useful work. **Evidence:** solve a simple cycle and annotate energy transfers on a PV diagram. **Further study:** [OpenStax University Physics Volume 2](https://openstax.org/details/books/university-physics-volume-2) and [MIT OCW thermodynamics](https://ocw.mit.edu/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Draw a system boundary for an engine or refrigerator and label heat and work transfers. Compare an ideal reversible cycle with an irreversible process and explain where entropy is generated. Submit an energy balance and a second-law explanation.
 
@@ -219,6 +236,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *University Physics Volume 2*; MIT OCW 8.02.
 
 **Extended instruction and practical:** Distinguish electric field as force per unit charge from electric potential as energy per unit charge. Use equipotential lines to infer field direction and compare the field of a point charge with a parallel-plate approximation. **Evidence:** submit field-line and equipotential sketches with a calculation and boundary assumptions. **Further study:** [PhET Charges and Fields](https://phet.colorado.edu/en/simulations/charges-and-fields) and [OpenStax University Physics Volume 2](https://openstax.org/details/books/university-physics-volume-2).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Use symmetry and superposition to predict the field at a selected point, then compare the result with a potential-based argument. Explain why field is a vector and potential is a scalar. Submit a diagram with a sign convention and limiting-case check.
 
@@ -231,6 +249,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *University Physics Volume 2*; MIT OCW 8.02.
 
 **Extended instruction and practical:** Apply Kirchhoff's laws with a consistent current direction, then interpret the time constant of an RC circuit as the scale over which voltage changes. Compare the ideal model with component tolerance and measurement loading. **Evidence:** simulate a low-voltage RC response and submit a labelled graph with fitted time constant. **Further study:** [Falstad Circuit Simulator](https://www.falstad.com/circuit/) and [PhET Circuit Construction Kit](https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare charging and discharging curves and estimate the RC time constant from both the component values and graph. Explain the initial and final conditions and how measurement loading could alter the response. Submit a fit and residual note.
 
@@ -243,6 +262,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *University Physics Volume 2*; MIT OCW 8.02.
 
 **Extended instruction and practical:** Use the right-hand rule to establish magnetic-force direction and Faraday's law to relate changing magnetic flux to induced emf. Explain Lenz's law as a consequence of energy conservation rather than a memorised direction rule. **Evidence:** model a coil-and-magnet experiment and predict how speed, turns and orientation affect the induced signal. **Further study:** [PhET Faraday's Electromagnetic Lab](https://phet.colorado.edu/en/simulations/faradays-electromagnetic-lab) and [OpenStax University Physics Volume 2](https://openstax.org/details/books/university-physics-volume-2).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Change one factor at a time—coil turns, magnet speed or orientation—and predict the induced emf before inspecting a simulation. Relate the direction to Lenz's law and energy conservation. Submit a prediction table and an explanation of any mismatch.
 
@@ -255,6 +275,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *University Physics Volume 3*.
 
 **Extended instruction and practical:** Distinguish ray optics from wave optics and state when each approximation is valid. Use the thin-lens equation with a sign convention, then explain diffraction and interference where aperture size is comparable to wavelength. **Evidence:** construct a ray diagram and interpret a double-slit or diffraction simulation. **Further study:** [PhET Bending Light](https://phet.colorado.edu/en/simulations/bending-light) and [OpenStax University Physics Volume 3](https://openstax.org/details/books/university-physics-volume-3).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare image size and position from a ray diagram with the resolution limit introduced by diffraction. State the approximation under which the thin-lens model is valid. Submit a lens calculation and a short discussion of why apertures matter.
 
@@ -267,6 +288,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *University Physics Volume 3*; MIT OCW 8.04.
 
 **Extended instruction and practical:** Explain why classical models fail for selected atomic and photoelectric observations. Relate photon energy to frequency and distinguish a model's predictive success from a complete physical explanation. **Evidence:** interpret a photoelectric-effect dataset and identify which observations support the quantum model. **Further study:** [PhET Photoelectric Effect](https://phet.colorado.edu/en/simulations/photoelectric) and [OpenStax University Physics Volume 3](https://openstax.org/details/books/university-physics-volume-3).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare classical and quantum predictions for a photoelectric observation and identify which measured variable discriminates between them. State the role of frequency, intensity and work function. Submit a claim-evidence-reasoning response using the supplied data.
 
@@ -279,6 +301,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** NIST measurement uncertainty guidance; OpenStax laboratory materials.
 
 **Extended instruction and practical:** Separate random uncertainty, systematic bias and instrument resolution. Plan repeated measurements, calculate mean and spread, and propagate uncertainty through a derived quantity using an appropriate approximation. **Evidence:** submit a lab notebook page, uncertainty budget and a graph with units and error bars. **Further study:** [NIST measurement resources](https://www.nist.gov/pml) and [OpenStax University Physics](https://openstax.org/details/books/university-physics-volume-1).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Design repeated measurements that can reveal random variation while identifying a possible systematic bias. Explain why increasing repeats does not remove a calibration error. Submit a measurement plan with uncertainty sources ranked by likely impact.
 
@@ -292,6 +315,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax University Physics; NIST uncertainty guidance.
 
 **Extended instruction and practical:** Frame a testable question, identify independent/dependent variables and specify controls before collecting or simulating data. Compare a theoretical prediction with observed values and discuss model limitations. **Evidence:** submit a reproducible mini-report with method, raw data, calculations, uncertainty and conclusion. **Further study:** [Tracker Video Analysis](https://physlets.org/tracker/) and [PhET](https://phet.colorado.edu/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Separate observation, calculation and interpretation in the report. Include a graph with axis units, uncertainty and an appropriate fit; explain whether the evidence supports the original hypothesis. Submit a reproducible report and a one-paragraph limitations statement.
 
@@ -304,6 +328,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** NASA Systems Engineering Handbook; INCOSE systems engineering overview.
 
 **Extended instruction and practical:** Translate stakeholder language into measurable acceptance criteria and trace each requirement to a design element and verification method. Distinguish functional requirements from constraints, interfaces and non-functional requirements. **Evidence:** submit a context diagram, requirements traceability matrix and three testable acceptance criteria for a Ghana-relevant water-monitoring or energy system. **Further study:** [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Convert a vague requirement into a measurable threshold, test method and acceptance condition. Trace one requirement through function, subsystem and interface, then identify a verification risk. Submit a requirements-to-test matrix and a short design review note.
 
@@ -316,6 +341,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** *Materials Science and Engineering* (Callister & Rethwisch); MIT OCW materials courses.
 
 **Extended instruction and practical:** Compare stiffness, strength, toughness, density, corrosion behaviour, joining and lifecycle cost rather than selecting by one property. State service temperature, loading and environmental exposure before ranking candidate materials. **Evidence:** submit a weighted decision matrix and sensitivity test showing whether the preferred material changes when cost or durability is prioritised. **Further study:** [MIT OpenCourseWare Materials Science](https://ocw.mit.edu/) and [Engineering LibreTexts](https://eng.libretexts.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare two candidate materials under the actual loading and environment rather than using generic property rankings. Include availability, repairability and end-of-life. Submit a material-selection record that explains trade-offs and names the evidence needed before procurement.
 
@@ -328,6 +354,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *University Physics*; MIT OCW mechanics of materials.
 
 **Extended instruction and practical:** Draw a free-body diagram before calculating axial stress, strain or bending response. Compare yielding, brittle fracture, fatigue and buckling, and explain why a nominal stress calculation alone cannot establish safe design. **Evidence:** submit a worked loading case, a failure-mode table and an explicit safety-factor assumption. **Further study:** [MIT Mechanical Engineering](https://catalog.mit.edu/degree-charts/mechanical-engineering-course-2/) and [FreeCAD](https://www.freecad.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare a simple axial member with a bending member and identify where stress is non-uniform. Explain why a stress concentration or fatigue cycle may invalidate a simple static calculation. Submit a free-body diagram and a list of assumptions requiring verification.
 
@@ -340,6 +367,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** NPTEL thermodynamics and fluid mechanics courses; OpenStax physics.
 
 **Extended instruction and practical:** Define the control volume and sign convention before applying mass and energy balances. Compare conduction, convection and radiation, then use continuity and pressure/height terms to analyse a simple flow system. **Evidence:** submit a labelled control-volume diagram, a calculation with units and a short statement of model assumptions. **Further study:** [OpenModelica](https://openmodelica.org/) and [OpenStax University Physics](https://openstax.org/details/books/university-physics-volume-2).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare an ideal energy balance with a real system that loses heat or pressure. State whether the flow is steady, incompressible and one-dimensional before using simplified equations. Submit a control-volume diagram and a sensitivity check for one assumed parameter.
 
@@ -352,6 +380,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** All About Circuits; NPTEL instrumentation courses.
 
 **Extended instruction and practical:** Trace the complete measurement chain from physical quantity to sensor, conditioning, analogue-to-digital conversion and recorded value. Include sensor range, calibration, noise, resolution and grounding; do not treat a displayed number as automatically accurate. **Evidence:** produce a block diagram and a calibration table using a simulated low-voltage sensor. **Further study:** [KiCad](https://www.kicad.org/) and [Qucs-S](https://ra3xdh.github.io/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare sensor resolution, accuracy, range and response time for a defined application. Identify where noise, grounding or poor calibration could dominate the measured signal. Submit a sensor-selection note and a calibration plan with reference points.
 
@@ -364,6 +393,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** MIT OCW control systems; NPTEL control engineering.
 
 **Extended instruction and practical:** Distinguish open-loop from closed-loop control and identify the plant, sensor, controller, actuator and feedback signal. Use a first-order response to interpret time constant, overshoot and settling time before tuning gains. **Evidence:** submit a block diagram, step-response plot and explanation of one stability/performance trade-off. **Further study:** [Scilab/Xcos](https://www.scilab.org/) and [GNU Octave](https://octave.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare proportional-only and PI control on the same simulated plant. Explain the trade-off between response speed, overshoot and steady-state error, and state why controller tuning must be validated on the actual system. Submit plots and a tuning rationale.
 
@@ -376,6 +406,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** NPTEL engineering drawing; ASME Y14 overview (consult licensed standards where required).
 
 **Extended instruction and practical:** Model a simple part with constrained sketches and parametric features, then communicate it through orthographic views, dimensions and a tolerance scheme. Explain how datum choice and tolerance stack-up affect assembly. **Evidence:** submit a native CAD file, a dimensioned drawing and a short design-intent note. **Further study:** [FreeCAD](https://www.freecad.org/) and [LibreCAD](https://librecad.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Calculate a simple tolerance stack and explain how worst-case and statistical approaches differ. Identify a datum scheme and inspect whether the drawing communicates manufacturing intent. Submit a dimensioned drawing and a fit/function review.
 
@@ -388,6 +419,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** NPTEL manufacturing processes; MIT manufacturing resources.
 
 **Extended instruction and practical:** Select a manufacturing route by geometry, material, batch size, tolerance, finish, tooling and quality requirements. Compare subtractive, forming, joining and additive processes; identify inspection points and likely defects. **Evidence:** submit a process flow, operation sequence and inspection plan for a small component. **Further study:** [MIT OpenCourseWare Mechanical Engineering](https://ocw.mit.edu/) and [Engineering LibreTexts](https://eng.libretexts.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Identify a critical-to-quality feature and choose an inspection method suitable for its tolerance. Compare prototype and production routes, including tooling and repeatability. Submit a process plan with inspection frequency and defect response.
 
@@ -400,6 +432,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OSHA hierarchy of controls; NASA risk management handbook.
 
 **Extended instruction and practical:** Use a hazard register and failure-mode-and-effects analysis to separate severity, likelihood and detectability. Apply the hierarchy of controls and show how design changes reduce risk before relying on warnings or personal protective equipment. **Evidence:** submit an FMEA with ranked risks, mitigations, owners and residual-risk statements. **Further study:** [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Distinguish hazard, hazardous situation and harm, then trace a mitigation to a verification activity. Reassess residual risk after controls rather than assuming the risk is eliminated. Submit an updated risk register and a safety-case claim with supporting evidence.
 
@@ -412,6 +445,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** NASA Systems Engineering Handbook; NPTEL computational engineering.
 
 **Extended instruction and practical:** Treat engineering software as part of the evidence chain: document version, inputs, units, assumptions and validation checks. Compare analytical estimates with a numerical model and test sensitivity to mesh, time step or solver tolerance where applicable. **Evidence:** submit a reproducible calculation notebook and a verification note. **Further study:** [GNU Octave](https://octave.org/), [Python](https://www.python.org/) and [Jupyter](https://jupyter.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Record code or model version, dependency versions, input data and solver settings. Compare simulation output with an analytical estimate or independent check and identify the source of any difference. Submit a reproducibility manifest and verification note.
 
@@ -424,6 +458,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** UNEP lifecycle initiative; openLCA learning resources.
 
 **Extended instruction and practical:** Evaluate a design across material extraction, manufacture, transport, operation, maintenance and end-of-life. Avoid claiming that one option is greener without declaring the functional unit and system boundary. **Evidence:** submit a simplified lifecycle comparison and identify data gaps that could reverse the result. **Further study:** [UNEP Life Cycle Initiative](https://www.lifecycleinitiative.org/) and [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare alternatives using the same functional unit and system boundary. Test how transport distance, service life or repair rate changes the preferred design. Submit a lifecycle sensitivity chart and state which data are measured versus assumed.
 
@@ -437,6 +472,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** NASA Systems Engineering Handbook; INCOSE overview.
 
 **Extended instruction and practical:** Present a design as a traceable response to requirements, not as a collection of attractive drawings. Review interfaces, manufacturability, maintainability, safety, cost, verification and unresolved assumptions. **Evidence:** submit a design-review pack containing drawings, risk register, bill of materials, test plan and decision log. **Further study:** [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Conduct a design gate review: requirements met, interfaces controlled, hazards reduced, tests passed and unresolved issues assigned. Distinguish a design presentation from evidence of design validation. Submit a decision log and action register.
 
@@ -449,6 +485,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Chemistry 2e*; MIT OCW 5.60.
 
 **Extended instruction and practical:** Define the system and surroundings, select a sign convention and distinguish state functions from path-dependent heat and work. Use Gibbs energy to discuss spontaneity only at the stated temperature, pressure and composition; kinetics determines how quickly change occurs. **Evidence:** solve a ΔG calculation and explain why a favourable reaction may be slow. **Further study:** [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e) and [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Use a reaction energy diagram to distinguish thermodynamic favourability from activation barrier. Explain how temperature affects the Gibbs-energy term and why a catalyst changes rate without changing the equilibrium position. Submit a concise comparison of thermodynamics and kinetics.
 
@@ -461,6 +498,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Chemistry 2e*; LibreTexts analytical chemistry.
 
 **Extended instruction and practical:** Connect molecular symmetry and bond environment to spectral features. Compare UV-Vis electronic transitions with IR vibrational modes and explain why sample preparation, concentration and reference spectra matter. **Evidence:** annotate a supplied IR spectrum and justify two candidate functional groups while identifying one ambiguity. **Further study:** [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/) and [Chemistry LibreTexts](https://chem.libretexts.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare a spectrum with a reference and identify at least one overlapping or ambiguous feature. Explain how concentration, path length and instrument baseline affect interpretation. Submit a peak table with evidence strength and alternative assignments.
 
@@ -473,6 +511,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Chemistry 2e*; MIT OCW 5.60.
 
 **Extended instruction and practical:** Distinguish an overall balanced equation from a proposed sequence of elementary steps. Use initial-rate data to infer reaction orders, then identify what additional experiment could distinguish two plausible mechanisms. **Evidence:** submit a rate-law derivation, units for the rate constant and a mechanism-evidence note. **Further study:** [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e) and [Chemistry LibreTexts](https://chem.libretexts.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare two mechanisms that produce the same overall equation and identify which rate or intermediate observation could distinguish them. State the conditions under which a steady-state or pre-equilibrium approximation is used. Submit a mechanism critique.
 
@@ -485,6 +524,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Chemistry 2e*; LibreTexts analytical chemistry.
 
 **Extended instruction and practical:** Compare reaction quotient Q with equilibrium constant K and predict the direction of net change. For buffer systems, state the valid range of the Henderson–Hasselbalch approximation and explain why dilution and strong-acid addition affect capacity differently. **Evidence:** calculate a buffer pH before and after a small addition and discuss the model limits. **Further study:** [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e) and [ChemCollective](https://chemcollective.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare buffer capacity with pH and explain why a buffer is most effective near its pKa. Interpret a titration curve and identify the region where an indicator would give a reliable endpoint. Submit a curve annotation and a short uncertainty note.
 
@@ -497,6 +537,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Chemistry 2e*; NPTEL electrochemistry.
 
 **Extended instruction and practical:** Balance oxidation and reduction half-reactions, identify anode/cathode and relate cell potential to Gibbs energy. Compare ideal cell voltage with practical battery constraints such as internal resistance, capacity, cycle life and safety. **Evidence:** submit a galvanic-cell diagram, balanced reaction and a comparison of two storage chemistries. **Further study:** [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e) and [PubChem](https://pubchem.ncbi.nlm.nih.gov/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Connect cell potential, electron transfer and free-energy change, then distinguish voltage from capacity and power. Explain why battery chemistry selection must also consider safety, cycle life and supply chain. Submit a comparison matrix for two storage technologies.
 
@@ -509,6 +550,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Organic Chemistry*; LibreTexts organic chemistry.
 
 **Extended instruction and practical:** Track electron movement using curved-arrow notation and identify nucleophile, electrophile, leaving group and reaction conditions. Compare substitution and elimination pathways while stating how substrate structure, solvent and temperature affect the outcome. **Evidence:** submit a mechanism with arrows, products and a brief selectivity explanation. **Further study:** [Chemistry LibreTexts Organic Chemistry](https://chem.libretexts.org/Bookshelves/Organic_Chemistry) and [OpenStax Organic Chemistry](https://openstax.org/subjects/science).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Draw curved arrows from electron-rich to electron-poor sites and check formal charges after each step. Compare kinetic and thermodynamic product formation under stated conditions. Submit a mechanism with stereochemical outcome and an explanation of selectivity.
 
@@ -521,6 +563,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax Organic Chemistry; OpenStax Biochemistry.
 
 **Extended instruction and practical:** Assign stereochemical descriptors from a three-dimensional structure and distinguish enantiomers, diastereomers and constitutional isomers. Relate molecular shape and non-covalent interactions to binding without assuming that a drawing alone proves biological activity. **Evidence:** submit labelled stereochemical structures and an explanation of one structure–function relationship. **Further study:** [Avogadro](https://avogadro.cc/) and [RCSB Protein Data Bank](https://www.rcsb.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Rotate a molecular representation and verify whether two drawings are identical, enantiomeric or diastereomeric. Relate stereochemistry to receptor recognition while separating a plausible binding model from experimental proof. Submit labelled structures and a short structure–function critique.
 
@@ -533,6 +576,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Eurachem method validation guide; IUPAC analytical terminology.
 
 **Extended instruction and practical:** Distinguish accuracy, precision, selectivity, sensitivity, detection limit, quantification limit and recovery. Use a calibration curve to estimate an unknown and inspect residuals before accepting a linear model. **Evidence:** submit calibration data, regression, residual plot and a validation checklist. **Further study:** [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/) and [PubChem](https://pubchem.ncbi.nlm.nih.gov/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Explain why a high correlation coefficient alone does not validate a calibration model. Inspect residuals, replicate precision, blank response and recovery; identify the concentration range where the method is defensible. Submit a method-validation summary.
 
@@ -545,6 +589,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** US EPA green chemistry; ACS Green Chemistry Institute.
 
 **Extended instruction and practical:** Evaluate a chemical process using atom economy, waste, hazard, solvent choice and energy demand. Distinguish hazard from exposure and avoid describing a substance as safe without context. **Evidence:** compare two hypothetical synthesis routes using a transparent metric table and identify missing environmental data. **Further study:** [Royal Society of Chemistry Education](https://edu.rsc.org/) and [UNEP](https://www.unep.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare hazard, exposure and risk for a solvent or reagent and identify substitution opportunities. Explain why atom economy, toxicity and lifecycle impacts answer different questions. Submit a process improvement proposal with a transparent metric and limitation.
 
@@ -557,6 +602,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax Chemistry; MIT OCW materials science.
 
 **Extended instruction and practical:** Relate monomer structure, chain architecture, crystallinity and cross-linking to polymer properties. Compare thermoplastics, thermosets and elastomers and connect material choice to temperature, load, degradation and recycling constraints. **Evidence:** submit a structure–property comparison for a packaging or water-system application. **Further study:** [Materials Project](https://materialsproject.org/) and [Chemistry LibreTexts](https://chem.libretexts.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Relate polymer chain mobility and intermolecular forces to glass transition, melting and mechanical behaviour. Compare recycling challenges for thermoplastics and thermosets. Submit a material choice for a stated use and explain the end-of-life pathway.
 
@@ -569,6 +615,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** NIST Chemistry WebBook; Avogadro documentation; computational chemistry open course notes.
 
 **Extended instruction and practical:** Treat computational outputs as model-dependent predictions. Record molecular geometry, method, basis set or software assumptions where available, and compare predicted properties with experimental evidence. **Evidence:** build and inspect a small molecule in Avogadro and submit a reproducible record of the input and output. **Further study:** [Avogadro](https://avogadro.cc/) and [PubChem](https://pubchem.ncbi.nlm.nih.gov/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare a predicted molecular property with an experimental database value and record differences in structure, conditions and method. Explain why a computational model is not a direct measurement. Submit an input/output record and an uncertainty statement.
 
@@ -582,6 +629,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Eurachem; NIST Chemistry WebBook; OpenStax Chemistry 2e.
 
 **Extended instruction and practical:** Design a bounded investigation that combines sample preparation, calibration, measurement, uncertainty and interpretation. Include blanks, standards, replicates and contamination controls; no hazardous wet-lab work should be attempted without qualified supervision. **Evidence:** submit a method plan, risk assessment, sample data analysis and limitations statement. **Further study:** [ChemCollective](https://chemcollective.org/) and [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Plan blank, standard, sample and replicate measurements before interpreting an unknown. Define acceptance criteria for calibration and explain how contamination or sample degradation could bias the result. Submit a method plan and a data-quality checklist.
 
@@ -594,6 +642,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Biology 2e*; NCBI Bookshelf.
 
 **Extended instruction and practical:** Distinguish gene, allele, regulatory element, chromosome and genome, and trace how transcription and translation depend on cell type and regulation. Compare a reference genome with variation data without treating a reference sequence as a universal human norm. **Evidence:** annotate a gene model and explain one regulatory variant cautiously. **Further study:** [NCBI](https://www.ncbi.nlm.nih.gov/) and [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Trace a variant from DNA sequence to possible RNA/protein consequence, then identify regulatory and environmental factors that prevent a deterministic one-gene/one-trait conclusion. Submit a labelled pathway and a statement separating known evidence from hypothesis.
 
@@ -606,6 +655,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax Biology 2e; NCBI Bookshelf cell biology.
 
 **Extended instruction and practical:** Map receptor activation, second messengers, kinase cascades and feedback. Compare endocrine, paracrine and autocrine signalling, and explain how receptor expression and pathway cross-talk can change a cell's response. **Evidence:** produce a pathway diagram with one amplification and one negative-feedback point. **Further study:** [NCBI Bookshelf](https://www.ncbi.nlm.nih.gov/books/) and [HHMI BioInteractive](https://www.biointeractive.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare a receptor mutation with a downstream signalling defect and predict how each could alter pathway response. Identify a control that would distinguish receptor abundance from pathway activity. Submit a pathway diagram and a testable prediction.
 
@@ -618,6 +668,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax Biology 2e; Understanding Evolution (UC Berkeley).
 
 **Extended instruction and practical:** Compare natural selection, genetic drift, mutation and gene flow using population-level examples. Read a phylogenetic tree as a hypothesis of shared ancestry and distinguish a node from a taxon or a measure of progress. **Evidence:** interpret a tree and explain how sampling or gene choice could alter the inference. **Further study:** [Understanding Evolution — UC Berkeley](https://evolution.berkeley.edu/) and [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare selection and drift in populations of different sizes and explain how sampling changes inferred allele frequencies. Identify why a phylogenetic tree is sensitive to gene choice and model assumptions. Submit a short inference with uncertainty.
 
@@ -630,6 +681,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax Microbiology; NCBI Bookshelf.
 
 **Extended instruction and practical:** Distinguish commensalism, mutualism, competition and pathogenic interaction, while recognising that host–microbe relationships can depend on context. Use a food-web or microbiome dataset to identify sampling bias and avoid inferring causation from association alone. **Evidence:** submit an interaction map and a critique of one dataset's limitations. **Further study:** [NCBI](https://www.ncbi.nlm.nih.gov/) and [Microbiology Society](https://microbiologysociety.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare microbiome composition with microbial function and explain why relative abundance data can be compositional. Identify confounders such as diet, environment and medication in a host–microbe association. Submit a cautious interpretation of a supplied dataset.
 
@@ -642,6 +694,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax Microbiology; WHO public-health learning resources.
 
 **Extended instruction and practical:** Compare innate and adaptive immunity, antigen recognition, immune memory and population-level prevention. Separate laboratory evidence, clinical evidence and public-health inference; do not use classroom activities to diagnose or prescribe treatment. **Evidence:** create a labelled immune-response sequence and interpret a public-health dataset with uncertainty. **Further study:** [WHO](https://www.who.int/) and [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Trace antigen presentation, lymphocyte activation and immune memory at a conceptual level. Compare individual protection with population-level transmission effects and state the limitations of a simple herd-immunity calculation. Submit a labelled immune sequence.
 
@@ -654,6 +707,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Anatomy and Physiology*.
 
 **Extended instruction and practical:** Model homeostasis as feedback control, identifying sensor, integrator, effector and regulated variable. Compare negative and positive feedback and explain how a system can compensate before clinical symptoms appear. **Evidence:** diagram thermoregulation or blood-glucose regulation and predict the effect of disrupting one component. **Further study:** [OpenStax Anatomy and Physiology](https://openstax.org/details/books/anatomy-and-physiology-2e) and [NCBI Bookshelf](https://www.ncbi.nlm.nih.gov/books/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Use a feedback diagram to predict how a system responds to a perturbation and distinguish compensation from restoration. Compare short-term regulation with long-term adaptation. Submit a case analysis of one homeostatic variable and a feedback diagram.
 
@@ -666,6 +720,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax Biology 2e; FAO open learning resources.
 
 **Extended instruction and practical:** Relate water potential, transpiration, stomatal control, photosynthesis and nutrient availability to plant performance. Compare a controlled experiment with field observations and identify weather, soil and cultivar as possible confounders. **Evidence:** design a low-risk plant-growth investigation with control, measurement schedule and data table. **Further study:** [FAO](https://www.fao.org/) and [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare photosynthetic rate, stomatal conductance and water-use efficiency under changing light or water availability. Identify why one measurement cannot represent whole-plant productivity. Submit a simple experiment design and a data interpretation.
 
@@ -678,6 +733,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** IPBES assessments; OpenStax Biology 2e.
 
 **Extended instruction and practical:** Interpret population, community and ecosystem measures and distinguish species richness from evenness. Evaluate conservation claims using sampling effort, habitat fragmentation, climate trends and local livelihood context. **Evidence:** analyse a biodiversity dataset and propose a conservation action with measurable indicators. **Further study:** [GBIF](https://www.gbif.org/) and [Our World in Data — Biodiversity](https://ourworldindata.org/biodiversity).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare species richness, abundance and evenness and explain why survey effort must be standardised. Identify a local habitat pressure and propose an indicator that can be measured repeatedly. Submit a conservation monitoring plan.
 
@@ -690,6 +746,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** NCBI training; EMBL-EBI training.
 
 **Extended instruction and practical:** Compare PCR, sequencing, gene expression analysis and genome editing at the level of purpose, evidence and limitations. Explain why off-target effects, contamination, sample identity and ethical consent matter. **Evidence:** prepare a method-comparison table and interpret a provided sequence or expression result; no wet-lab genetic modification is authorised by this lesson. **Further study:** [NCBI](https://www.ncbi.nlm.nih.gov/) and [Ensembl](https://www.ensembl.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare PCR amplification with sequencing and gene-expression assays by the question each can answer. Identify positive, negative and no-template controls and explain how contamination can create false evidence. Submit a method decision table.
 
@@ -702,6 +759,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** EMBL-EBI training; NCBI BLAST tutorials.
 
 **Extended instruction and practical:** Document database version, accession, search parameters, reference genome and analysis software. Distinguish sequence similarity from proof of identical function and record uncertainty in annotation. **Evidence:** submit a reproducible sequence-search workflow with source identifiers and interpretation. **Further study:** [Ensembl](https://www.ensembl.org/), [UniProt](https://www.uniprot.org/) and [NCBI](https://www.ncbi.nlm.nih.gov/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Record the exact database, accession, reference build and search parameters so another learner can reproduce the result. Compare alignment quality with biological plausibility and flag missing or low-quality sequence regions. Submit a reproducibility checklist.
 
@@ -714,6 +772,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** WHO Laboratory Biosafety Manual; institutional ethics guidance; NCBI research integrity resources.
 
 **Extended instruction and practical:** Assess risk before handling biological materials and distinguish biosafety containment from biosecurity. For human/animal research, address consent, privacy, welfare, ethics approval and data minimisation. **Evidence:** complete a scenario-based risk assessment and ethics checklist; no pathogen culture or unsupervised human/animal experimentation. **Further study:** [WHO Laboratory Biosafety Manual](https://www.who.int/publications/i/item/9789240011311) and [NCBI](https://www.ncbi.nlm.nih.gov/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Work through a risk scenario by identifying agent/material, exposure route, likelihood, consequence and control. Distinguish ethical approval from biosafety approval and state when institutional supervision is mandatory. Submit a risk decision with escalation conditions.
 
@@ -727,6 +786,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** NCBI; EMBL-EBI; WHO biosafety resources.
 
 **Extended instruction and practical:** Frame a biological question, define variables and controls, choose a defensible sample and specify analysis before collecting data. Distinguish biological variation from technical error and report null or ambiguous results honestly. **Evidence:** submit a protocol, data table, analysis and limitations statement. **Further study:** [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e) and [JASP](https://jasp-stats.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Build an investigation from question to variables, sampling, control, analysis and communication. Include a plan for unexpected or null results and explain how they will be reported. Submit a protocol synopsis and an evidence-quality reflection.
 
@@ -739,6 +799,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Stanford Encyclopedia of Philosophy; OpenLearn humanities courses.
 
 **Extended instruction and practical:** Compare formalist, historical, feminist, postcolonial and reception-based readings without treating any lens as a substitute for evidence. Identify the claim, textual/material evidence and interpretive assumption in each reading. **Evidence:** submit a thesis-led close reading with one counter-reading and cited passages. **Further study:** [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) and [OpenLearn Arts and Humanities](https://www.open.edu/openlearn/history-the-arts).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Separate an interpretive claim from the evidence that supports it and identify what would count against the reading. Compare two theoretical approaches without forcing them into a false consensus. Submit an annotated passage and a counter-reading.
 
@@ -751,6 +812,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** UNESCO Memory of the World; OpenLearn history courses.
 
 **Extended instruction and practical:** Record creator, date, provenance, intended audience, preservation context and access conditions for each source. Distinguish archival silence from evidence of absence and handle oral testimony with consent and contextual care. **Evidence:** submit a source provenance table and a paragraph identifying whose perspectives are missing. **Further study:** [UNESCO Memory of the World](https://www.unesco.org/en/memory-world) and [Europeana](https://www.europeana.eu/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare primary and secondary sources and explain how authorship, purpose, preservation and access shape the historical record. Identify one archival silence and propose a responsible way to investigate it. Submit a provenance note and source hierarchy.
 
@@ -763,6 +825,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenLearn literature; public-domain texts at Project Gutenberg.
 
 **Extended instruction and practical:** Compare genre, voice, form, translation choices, historical circulation and unequal power relations. Avoid treating translated wording as transparent access to the original. **Evidence:** submit a comparative close reading that cites both the translation and translator/editor notes. **Further study:** [Project Gutenberg](https://www.gutenberg.org/) and [Perseus Digital Library](https://www.perseus.tufts.edu/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare narrative voice, genre, imagery and historical context across two texts, then identify where translation changes tone or ambiguity. Submit a comparative paragraph with precise textual references and a note on translation limits.
 
@@ -775,6 +838,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenLearn linguistics; Linguistic Society of America resources.
 
 **Extended instruction and practical:** Analyse register, audience, code-switching, language ideology and institutional power without labelling dialects as deficient. Use a small ethical text sample and anonymise personal identifiers. **Evidence:** submit a discourse annotation and a reflection on positionality and sampling. **Further study:** [CNRTL](https://www.cnrtl.fr/), [WordReference](https://www.wordreference.com/) and [RFI Savoirs](https://savoirs.rfi.fr/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Annotate a short public text for register, stance, metaphor and implied audience. Explain how language choices can signal identity or institutional authority without making assumptions about an individual speaker. Submit an anonymised discourse annotation.
 
@@ -787,6 +851,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Stanford Encyclopedia of Philosophy; OpenLearn philosophy.
 
 **Extended instruction and practical:** Distinguish empirical evidence, logical validity, explanation and interpretation. Compare falsifiability, underdetermination and the role of background assumptions using a specific scientific case. **Evidence:** submit an argument map with premises, conclusion, counterexample and a reasoned response. **Further study:** [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) and [OpenLearn Philosophy](https://www.open.edu/openlearn/history-the-arts).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Reconstruct an argument as premises and conclusion, then test validity separately from truth of premises. Identify one counterexample or alternative explanation. Submit an argument map and a paragraph explaining what evidence would change your view.
 
@@ -799,6 +864,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Stanford Encyclopedia of Philosophy; OpenLearn ethics.
 
 **Extended instruction and practical:** Compare consequentialist, deontological, virtue-ethical and care-based reasoning, then apply each to a public cultural or artistic decision. Separate moral judgement from factual claims and identify whose interests are represented. **Evidence:** submit a structured argument with a counterargument and response. **Further study:** [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) and [Internet Encyclopedia of Philosophy](https://iep.utm.edu/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare two ethical frameworks on the same cultural-policy dilemma and identify where their assumptions differ. Include affected stakeholders and foreseeable consequences. Submit a balanced argument that acknowledges the strongest objection.
 
@@ -811,6 +877,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Smarthistory; UNESCO cultural heritage resources.
 
 **Extended instruction and practical:** Analyse composition, scale, medium, material, patronage, display context and provenance. Do not infer artist intention or cultural meaning from an image alone; corroborate with catalogue records and scholarship. **Evidence:** submit a visual analysis using a rights-cleared image and source citation. **Further study:** [The Met Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access) and [Smithsonian Open Access](https://www.si.edu/openaccess).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Describe observable features before interpreting symbolism or intention. Verify creator, date, medium and provenance using a collection record and distinguish catalogue facts from scholarly interpretation. Submit a visual analysis with rights/attribution details.
 
@@ -823,6 +890,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenLearn music; Smithsonian Folkways educational resources.
 
 **Extended instruction and practical:** Listen for rhythm, timbre, texture, form and performance context. Distinguish score-based analysis from recorded performance and consider how recording technology changes what is heard. **Evidence:** submit a timestamped listening analysis using a lawful recording or public-domain example. **Further study:** [Sonic Visualiser](https://www.sonicvisualiser.org/) and [MuseScore](https://musescore.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare a score, performance and recording as different forms of evidence. Identify tempo, timbre, texture and production choices and explain how context changes interpretation. Submit a timestamped listening log and a short analytical claim.
 
@@ -835,6 +903,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** UNESCO media and information literacy resources; First Draft archive materials.
 
 **Extended instruction and practical:** Analyse claim, audience, framing, visual evidence, platform incentives and source provenance. Use lateral reading to verify an image or claim before sharing it, and distinguish persuasion from proof. **Evidence:** submit a media-analysis worksheet with two independent source checks. **Further study:** [Stanford History Education Group](https://sheg.stanford.edu/) and [Wikimedia Commons](https://commons.wikimedia.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Trace a media claim to its earliest accessible source and compare headline, image and full context. Identify emotional framing and missing evidence without assuming that all persuasion is misinformation. Submit a lateral-reading verification record.
 
@@ -847,6 +916,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** UNESCO 1970 Convention materials; ICOM resources.
 
 **Extended instruction and practical:** Examine provenance, acquisition history, ownership, community authority and legal/ethical claims without reducing restitution to a simple property question. Include source communities and affected stakeholders in the analysis. **Evidence:** submit a case brief with competing claims, evidence gaps and respectful engagement questions. **Further study:** [UNESCO Culture](https://www.unesco.org/en/culture) and [The Met Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Separate legal title, ethical legitimacy, community authority and conservation arguments. Identify the evidence needed to evaluate an object's acquisition history and avoid speaking on behalf of source communities. Submit a balanced case note.
 
@@ -859,6 +929,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenLearn; Humanities Commons.
 
 **Extended instruction and practical:** Treat creative work as a research process: define a question, document sources, explain methods and reflect on audience. Distinguish inspiration from appropriation and obtain permission where required. **Evidence:** submit a small creative artefact with process notes, source log and public-facing explanation. **Further study:** [OpenLearn Arts and Humanities](https://www.open.edu/openlearn/history-the-arts) and [Inkscape](https://inkscape.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Document the research question, source material, creative decisions and revision history behind an artefact. Explain how permission, attribution and cultural context affect reuse. Submit a process log and a short public-facing interpretation.
 
@@ -872,6 +943,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Humanities Commons; UNESCO; Stanford Encyclopedia of Philosophy.
 
 **Extended instruction and practical:** Develop a research question that can be answered with accessible primary and secondary sources. Plan a claim-evidence structure, bibliography, ethical considerations and revision schedule before drafting. **Evidence:** submit a proposal, annotated bibliography and a sample analytical section. **Further study:** [Zotero](https://www.zotero.org/) and [DOAB](https://www.doabooks.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Narrow the topic to a question that can be answered with accessible sources in the available time. Draft a provisional thesis, outline counterarguments and schedule feedback and revision. Submit a proposal and annotated bibliography.
 
@@ -884,6 +956,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Research Methods in Psychology*; World Bank DIME resources.
 
 **Extended instruction and practical:** Define unit of analysis, target population, treatment/exposure, outcome and estimand before choosing a method. Draw a causal diagram and identify confounders, mediators and colliders rather than adding every available variable to a regression. **Evidence:** submit a one-page research design for a Ghana-relevant policy question. **Further study:** [World Bank DIME](https://www.worldbank.org/en/research/dime) and [OpenIntro Statistics](https://www.openintro.org/book/os/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Distinguish a descriptive estimate from a causal effect and state the counterfactual needed for the latter. Identify the target population and time horizon before choosing a design. Submit a research question and causal diagram.
 
@@ -896,6 +969,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenIntro Statistics; World Bank survey methods resources.
 
 **Extended instruction and practical:** Compare probability and non-probability sampling, frame coverage, nonresponse and weighting. Assess whether an indicator measures the intended construct and whether respondents interpret the question consistently. **Evidence:** draft a short questionnaire, sampling plan and measurement-validity note. **Further study:** [Ghana Statistical Service](https://statsghana.gov.gh/) and [OpenIntro Statistics](https://www.openintro.org/book/os/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare sampling error with non-sampling error and explain why weighting cannot repair every form of bias. Pilot a survey item for ambiguity and response burden. Submit a revised question and a sampling limitation note.
 
@@ -908,6 +982,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenIntro Statistics; UCLA IDRE regression resources.
 
 **Extended instruction and practical:** Interpret coefficients in units and with a defined reference group; inspect residuals, leverage and heteroskedasticity. Explain why a regression coefficient is not automatically a causal effect. **Evidence:** submit a reproducible model summary and diagnostic plots using a public dataset. **Further study:** [R Project](https://www.r-project.org/) and [UCLA IDRE](https://stats.oarc.ucla.edu/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Interpret a coefficient with units, reference category and uncertainty. Compare statistical significance with effect size and policy relevance, then identify a plausible omitted variable. Submit a model interpretation and a diagnostic limitation.
 
@@ -920,6 +995,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** SAGE Research Methods open resources; OpenLearn social science.
 
 **Extended instruction and practical:** Compare interviews, focus groups, observation and document analysis by question, sampling and researcher role. Explain coding, reflexivity, saturation debates and how qualitative and quantitative evidence can be integrated without forcing agreement. **Evidence:** prepare a mock coding framework and a mixed-methods joint display. **Further study:** [SAGE Research Methods](https://methods.sagepub.com/) and [OpenLearn](https://www.open.edu/openlearn/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Explain how researcher positionality affects access, questioning and interpretation. Compare thematic coding with a priori coding and identify how a negative case can refine a theme. Submit a reflexive memo and a small codebook.
 
@@ -932,6 +1008,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Introduction to Sociology 3e*; World Inequality Database.
 
 **Extended instruction and practical:** Distinguish individual-level explanations from structural and institutional accounts of inequality. Examine how class, gender, ethnicity, disability, place and policy interact without assuming a single causal pathway. **Evidence:** submit a concept map and an evidence-based short essay using official statistics. **Further study:** [LSE Sociology](https://www.lse.ac.uk/study-at-lse/undergraduate/bsc-sociology) and [Ghana Statistical Service](https://statsghana.gov.gh/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare individual, organisational and structural explanations for an observed inequality. Identify how institutional rules and resource distribution can create unequal outcomes even without explicit discriminatory intent. Submit an evidence-based case note.
 
@@ -944,6 +1021,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Principles of Economics 3e*; CORE Econ.
 
 **Extended instruction and practical:** Identify incentives, externalities, public goods, information asymmetry and distributional effects in a policy intervention. Distinguish efficiency from equity and identify who bears costs and who receives benefits. **Evidence:** submit a policy option table with assumptions and a simple welfare analysis. **Further study:** [World Bank Open Data](https://data.worldbank.org/) and [OpenStax Economics](https://openstax.org/subjects/social-sciences).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Identify the relevant market failure or distributional concern and compare policy instruments by incentives, administrative burden and unintended effects. Submit a policy comparison table with beneficiaries, costs and implementation risks.
 
@@ -956,6 +1034,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *American Government* (conceptual use only); International IDEA resources.
 
 **Extended instruction and practical:** Compare formal rules with informal institutions and examine accountability, representation, state capacity and legitimacy. Use primary legal/policy sources and distinguish descriptive institutional analysis from normative judgement. **Evidence:** prepare a comparative governance brief with cited primary documents. **Further study:** [LSE](https://www.lse.ac.uk/) and [World Bank Governance](https://www.worldbank.org/en/publication/worldwide-governance-indicators).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Trace how formal authority, informal networks and enforcement shape an institutional outcome. Compare constitutional or statutory rules with observed implementation using primary sources. Submit a short institutional analysis and a counterargument.
 
@@ -968,6 +1047,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Psychology 2e*; Psychological Science Accelerator resources.
 
 **Extended instruction and practical:** Distinguish experimental, observational and correlational evidence and identify demand characteristics, sampling bias and measurement reliability. Avoid turning group-level findings into diagnoses of individuals. **Evidence:** critique a published behavioural study using a structured validity checklist. **Further study:** [OpenStax Psychology](https://openstax.org/details/books/psychology-2e) and [PsyArXiv](https://psyarxiv.com/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Distinguish reliability, construct validity and external validity in a behavioural study. Identify whether the sample and context support generalisation beyond the study. Submit a structured critique and one replication question.
 
@@ -980,6 +1060,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** QGIS Training Manual; WorldPop data documentation.
 
 **Extended instruction and practical:** Interpret scale, spatial autocorrelation, boundary effects and the modifiable areal unit problem. Explain why maps can mislead when denominators, projections or geographic units differ. **Evidence:** create a QGIS map using a public dataset and add a note on spatial limitations. **Further study:** [QGIS](https://qgis.org/) and [World Bank Data](https://data.worldbank.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare raw counts with population-standardised rates and explain how map classification can alter visual impressions. State projection, boundary and missing-data limitations. Submit a map caption that prevents a misleading interpretation.
 
@@ -992,6 +1073,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** UNDP Human Development Reports; World Bank Open Data.
 
 **Extended instruction and practical:** Compare economic, social and environmental indicators and examine trade-offs across time and population groups. Check source definitions, base years and missing data before drawing a trend. **Evidence:** submit a Ghana-focused indicator brief with a chart and data provenance. **Further study:** [Our World in Data](https://ourworldindata.org/) and [Ghana Statistical Service](https://statsghana.gov.gh/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare national averages with regional and household-level distributions. Explain how a development indicator's definition and collection method affect cross-country comparison. Submit a chart with metadata and a short data-quality note.
 
@@ -1004,6 +1086,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Belmont Report; UK Data Service ethics resources; World Bank DIME.
 
 **Extended instruction and practical:** Apply informed consent, confidentiality, data minimisation and harm reduction to a proposed study. Separate monitoring from causal evaluation and explain when a comparison group or counterfactual is needed. **Evidence:** submit an ethics checklist and a policy-evaluation logic model. **Further study:** [World Bank DIME](https://www.worldbank.org/en/research/dime) and [UK Data Service](https://ukdataservice.ac.uk/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Identify direct and indirect identifiers in a dataset and assess re-identification risk. Distinguish consent to participate from permission for future data reuse. Submit a data-management plan and an evaluation ethics checklist.
 
@@ -1017,6 +1100,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** World Bank DIME; UNDP; OpenIntro Statistics.
 
 **Extended instruction and practical:** Translate an empirical finding into a policy recommendation while stating uncertainty, feasibility, distributional impact and implementation risks. Identify what additional evidence would change the recommendation. **Evidence:** submit a two-page policy brief, a chart and a source appendix. **Further study:** [World Bank Open Data](https://data.worldbank.org/) and [Ghana Statistical Service](https://statsghana.gov.gh/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Make the recommendation conditional on evidence strength and implementation capacity. Identify a monitoring indicator, an unintended consequence and a trigger for policy revision. Submit a policy brief with a one-paragraph uncertainty statement.
 
@@ -1029,6 +1113,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Principles of Accounting*; IFRS educational materials.
 
 **Extended instruction and practical:** Link the income statement, balance sheet and cash-flow statement and explain how accrual accounting creates timing differences. Compare liquidity, profitability and leverage ratios without treating any one ratio as a complete diagnosis. **Evidence:** analyse a synthetic Ghanaian SME statement and identify two questions requiring notes/disclosures. **Further study:** [OpenStax Principles of Accounting](https://openstax.org/details/books/principles-financial-accounting) and [IFRS](https://www.ifrs.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Trace one transaction through the accounting equation and explain its effects on profit, assets and cash. Compare accrual and cash-basis interpretations and inspect notes before drawing a conclusion. Submit a reconciled mini-case and a question for management.
 
@@ -1041,6 +1126,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax managerial accounting; MIT OCW management accounting.
 
 **Extended instruction and practical:** Separate relevant from sunk costs and distinguish contribution margin, break-even volume and margin of safety. State the relevant range and qualitative constraints before recommending make-or-buy or product-mix decisions. **Evidence:** submit a decision worksheet with sensitivity to price, variable cost and demand. **Further study:** [OpenStax Managerial Accounting](https://openstax.org/details/books/principles-managerial-accounting).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Identify avoidable and unavoidable costs for a short-run decision and explain why allocated fixed overhead may be irrelevant. Test the recommendation under a demand or capacity change. Submit a decision memo with quantitative and qualitative factors.
 
@@ -1053,6 +1139,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Principles of Finance*; Corporate Finance Institute free concepts.
 
 **Extended instruction and practical:** Compare net present value, internal rate of return and payback while explaining why NPV is generally the clearest value-add measure under consistent assumptions. Test cash-flow, discount-rate and project-life uncertainty. **Evidence:** submit a spreadsheet with transparent formulas and a sensitivity table. **Further study:** [OpenStax Principles of Finance](https://openstax.org/details/books/principles-finance) and [Bank of Ghana](https://www.bog.gov.gh/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare nominal and real cash flows and ensure the discount rate is consistent with the cash-flow basis. Explain how working capital and terminal assumptions affect NPV. Submit a model audit checklist and downside scenario.
 
@@ -1065,6 +1152,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Principles of Marketing*; Strategyzer free resources.
 
 **Extended instruction and practical:** Distinguish market size, target segment, positioning and customer insight. Design research questions that reduce leading wording and separate stated preference from observed behaviour. **Evidence:** submit a customer interview guide, sampling note and a one-page insight summary. **Further study:** [OpenStax Principles of Marketing](https://openstax.org/details/books/principles-marketing) and [Google Trends](https://trends.google.com/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Separate exploratory research from measurement and causal testing. Identify selection bias in online surveys and compare stated purchase intent with observed behaviour. Submit a research design with a clear target segment and limitation.
 
@@ -1077,6 +1165,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Principles of Management*; MIT OCW operations management.
 
 **Extended instruction and practical:** Map a process from customer request to delivery and calculate throughput, cycle time and bottleneck capacity. Distinguish local utilisation from whole-system performance; improving a non-bottleneck step may not increase output. **Evidence:** submit a process map, baseline measures and one testable improvement. **Further study:** [OpenStax Principles of Management](https://openstax.org/details/books/principles-management).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Calculate capacity at each process step and identify the bottleneck under current demand. Explain why adding capacity elsewhere may increase work-in-progress without improving delivery. Submit a before/after process map and test metric.
 
@@ -1089,6 +1178,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenLearn supply chain management; World Bank procurement framework.
 
 **Extended instruction and practical:** Compare lead time, demand variability, inventory cost, supplier concentration and service level. Use a simple reorder-point model and explain why safety stock depends on uncertainty and target service. **Evidence:** submit a supplier scorecard and a small inventory policy calculation. **Further study:** [OpenStax Principles of Management](https://openstax.org/details/books/principles-management) and [World Bank Logistics](https://lpi.worldbank.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare supplier price with total cost of ownership, including quality, lead time, reliability and currency risk. Identify ethical sourcing and continuity concerns. Submit a supplier evaluation matrix with a contingency option.
 
@@ -1101,6 +1191,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Principles of Management*; OpenLearn strategy.
 
 **Extended instruction and practical:** Analyse industry structure, resources, capabilities, value chain and stakeholder context. Distinguish a sustainable advantage from a temporary tactic and test the strategy against competitor response and implementation capacity. **Evidence:** submit a strategy canvas and a one-page recommendation with assumptions. **Further study:** [OpenStax Principles of Management](https://openstax.org/details/books/principles-management) and [Wharton](https://undergrad.wharton.upenn.edu/academics/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Distinguish resources, capabilities and activities and test whether they create value that competitors cannot easily replicate. Include customer evidence and implementation constraints. Submit a strategy recommendation with one plausible competitor response.
 
@@ -1113,6 +1204,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Organizational Behavior*; CIPD open resources.
 
 **Extended instruction and practical:** Compare motivation, job design, team dynamics, organisational culture and performance feedback. Address fairness, inclusion, power and worker wellbeing rather than reducing management to output targets. **Evidence:** prepare a case analysis and a fair performance-feedback plan. **Further study:** [OpenStax Organizational Behavior](https://openstax.org/details/books/organizational-behavior).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare individual performance with team and system outcomes. Identify how unclear goals, workload, incentives or bias may distort appraisal. Submit a feedback plan with observable behaviours, support and a fair review process.
 
@@ -1125,6 +1217,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Strategyzer; MIT entrepreneurship open materials.
 
 **Extended instruction and practical:** Separate a business idea from evidence of customer need. Test assumptions through interviews, landing-page or prototype experiments, and calculate unit economics before projecting scale. **Evidence:** submit a lean business model, validation log and a decision to pivot, persist or stop. **Further study:** [MIT OpenCourseWare Entrepreneurship](https://ocw.mit.edu/) and [OpenStax Entrepreneurship](https://openstax.org/subjects/business).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Rank business-model assumptions by uncertainty and consequence, then design the cheapest ethical experiment that could disprove the riskiest assumption. Submit a validation log with result, decision and next test.
 
@@ -1137,6 +1230,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OECD corporate governance principles; Ghana Revenue Authority and Office of the Registrar of Companies official guidance.
 
 **Extended instruction and practical:** Distinguish board oversight, management control, compliance, fiduciary responsibility and ethical judgement. Use Ghana-specific regulatory sources and avoid treating a general learning module as legal advice. **Evidence:** submit a governance map and a case-based conflict-of-interest analysis. **Further study:** [Ghana Revenue Authority](https://gra.gov.gh/) and [Bank of Ghana](https://www.bog.gov.gh/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Identify who has authority to approve, monitor and challenge a decision. Distinguish a policy document from evidence that controls operate in practice. Submit a control map and a case response that records escalation.
 
@@ -1149,6 +1243,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OECD digital economy resources; Google Analytics demo data documentation; UN SDGs.
 
 **Extended instruction and practical:** Link digital business models to data governance, privacy, cybersecurity, platform incentives and measurable sustainability impacts. Distinguish correlation in dashboards from causal evidence and check the quality of source data. **Evidence:** submit a simple KPI dashboard specification and a data/privacy risk note. **Further study:** [World Bank Open Data](https://data.worldbank.org/) and [R Project](https://www.r-project.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Define each KPI, its data source, update frequency and owner. Check for privacy, security, accessibility and incentive effects before using a metric to reward performance. Submit a dashboard specification and data-governance note.
 
@@ -1162,6 +1257,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax accounting/finance/management; Strategyzer; OECD governance resources.
 
 **Extended instruction and practical:** Combine customer evidence, operations, financial projections, people, governance and risk into a coherent business case. State assumptions, downside scenarios and what evidence would invalidate the proposal. **Evidence:** submit a portfolio with an executive summary, model, validation log and presentation. **Further study:** [OpenStax Business](https://openstax.org/subjects/business) and [Zotero](https://www.zotero.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Test consistency between customer demand, capacity, staffing, cash flow and governance assumptions. Identify the condition under which the venture should not proceed. Submit a decision-ready portfolio with risks and evidence gaps.
 
@@ -1182,6 +1278,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Compare gradient-based stationary conditions with constrained Lagrange conditions. Work a two-variable problem, check the Hessian and test boundary points before claiming a global optimum. **Evidence:** submit a fully annotated derivation and a plot of the feasible region. **Further study:** [SageMath](https://www.sagemath.org/) and [GeoGebra](https://www.geogebra.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Mathematics · Day 14: Probability distributions and expectation: Applied problem-solving and evidence review
@@ -1201,6 +1298,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Derive expectation and variance for a discrete example, then compare a binomial model with a Poisson approximation and state the conditions under which the approximation is reasonable. **Evidence:** submit calculations, a simulation and a brief comparison between theoretical and simulated frequencies. **Further study:** [OpenIntro Statistics](https://www.openintro.org/book/os/) and [R](https://www.r-project.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Mathematics · Day 15: Statistical estimation and confidence intervals: Advanced concept and worked method
@@ -1220,6 +1318,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Compare point estimates with interval estimates and explain how sample size and variability affect interval width. Use a bootstrap resampling exercise to explore uncertainty without treating resamples as new independent observations. **Evidence:** submit the estimate, interval, assumptions and a bootstrap plot. **Further study:** [OpenIntro Statistics](https://www.openintro.org/book/os/) and [JASP](https://jasp-stats.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Mathematics · Day 16: Numerical integration and root finding: Applied problem-solving and evidence review
@@ -1239,6 +1338,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Compare trapezoidal and Simpson integration on a smooth function and discuss how step size affects approximation error. For root finding, compare bisection's reliability with Newton's faster local convergence. **Evidence:** provide a convergence table and justify a stopping tolerance for the problem. **Further study:** [GNU Octave](https://octave.org/) and [NIST DLMF](https://dlmf.nist.gov/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Mathematics · Day 17: Differential equations and stability: Advanced concept and worked method
@@ -1258,6 +1358,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Interpret a first-order differential equation as a rule for how a state changes over time. Solve a simple linear model, identify equilibrium points and use a direction field to discuss stability. **Evidence:** submit an analytic solution, a numerical approximation and a comparison of their errors. **Further study:** [OpenStax Calculus Volume 3](https://openstax.org/details/books/calculus-volume-3) and [GNU Octave](https://octave.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Mathematics · Day 18: Linear transformations and eigenstructure: Applied problem-solving and evidence review
@@ -1277,6 +1378,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Connect matrix multiplication to composition of transformations. Use eigenstructure to explain invariant directions and repeated application of a matrix; test a transition matrix while checking whether its entries and column/row convention are consistent. **Evidence:** submit a diagram, eigen-analysis and interpretation of long-run behaviour. **Further study:** [MIT 18.06](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) and [3Blue1Brown](https://www.3blue1brown.com/topics/linear-algebra/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Mathematics · Day 19: Mathematical modelling and sensitivity analysis: Advanced concept and worked method
@@ -1296,6 +1398,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Use local sensitivity, scenario analysis and parameter sweeps to distinguish robust conclusions from fragile ones. Record the range over which the model remains meaningful and identify when a nonlinear effect invalidates a linear approximation. **Evidence:** submit a sensitivity chart, parameter table and limitations statement. **Further study:** [R](https://www.r-project.org/) and [Jupyter](https://jupyter.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Mathematics · Day 20: Proof writing and counterexamples: Applied problem-solving and evidence review
@@ -1315,6 +1418,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Revise a proof for logical completeness, not rhetorical confidence. Test a universal claim by identifying its quantifiers and constructing the smallest counterexample; use induction only after defining the base case and induction hypothesis precisely. **Evidence:** submit one polished proof, one refutation and a peer-review checklist. **Further study:** [Book of Proof](https://www.people.vcu.edu/~rhammack/BookOfProof/) and [MIT 6.042J](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Physics · Day 13: Electrostatic fields and potential: Advanced concept and worked method
@@ -1334,6 +1438,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Use superposition to combine fields from multiple charges and distinguish the vector sum of fields from the scalar sum of potentials. Test a symmetric arrangement before attempting a general configuration. **Evidence:** submit a field map and an explanation of symmetry assumptions. **Further study:** [PhET Charges and Fields](https://phet.colorado.edu/en/simulations/charges-and-fields) and [OpenStax University Physics Volume 2](https://openstax.org/details/books/university-physics-volume-2).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Physics · Day 14: Magnetic forces and induction: Applied problem-solving and evidence review
@@ -1353,6 +1458,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Apply magnetic force to a moving charge and current-carrying wire, then calculate induced emf from a changing flux. State orientation and sign conventions explicitly. **Evidence:** submit a diagram, numerical solution and a prediction for how changing coil turns affects the result. **Further study:** [PhET Faraday's Electromagnetic Lab](https://phet.colorado.edu/en/simulations/faradays-electromagnetic-lab).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Physics · Day 15: Geometrical and wave optics: Advanced concept and worked method
@@ -1372,6 +1478,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Compare image formation in lenses with interference and diffraction patterns. Use a ray approximation for imaging, then identify where the wave model is necessary to explain resolution limits. **Evidence:** submit a lens calculation and a diffraction interpretation using stated wavelength and aperture. **Further study:** [PhET Bending Light](https://phet.colorado.edu/en/simulations/bending-light) and [OpenStax University Physics Volume 3](https://openstax.org/details/books/university-physics-volume-3).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Physics · Day 16: Quantum models and atomic spectra: Applied problem-solving and evidence review
@@ -1391,6 +1498,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Relate discrete spectral lines to quantised energy differences and use ΔE=hf to calculate photon frequency or wavelength. Explain why an emission spectrum is a fingerprint of allowed transitions, while avoiding claims that one line alone uniquely identifies a sample. **Evidence:** analyse a simple spectrum and document uncertainty. **Further study:** [NIST Atomic Spectra Database](https://physics.nist.gov/asd) and [PhET Models of the Hydrogen Atom](https://phet.colorado.edu/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Physics · Day 17: Thermodynamic cycles and entropy: Advanced concept and worked method
@@ -1410,6 +1518,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Compare reversible and irreversible processes and interpret entropy change for a system and surroundings. Use a heat-engine cycle to calculate efficiency and explain why no real engine reaches the ideal limit. **Evidence:** submit a PV-cycle sketch, energy balance and an efficiency comparison. **Further study:** [OpenStax University Physics Volume 2](https://openstax.org/details/books/university-physics-volume-2) and [MIT OCW](https://ocw.mit.edu/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Physics · Day 18: Measurement uncertainty and error propagation: Applied problem-solving and evidence review
@@ -1429,6 +1538,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Propagate independent uncertainties through products, quotients and powers using relative uncertainty, and explain when correlated errors require a different treatment. Distinguish significant figures from uncertainty itself. **Evidence:** submit an uncertainty calculation and a short interpretation of whether two measured values agree within uncertainty. **Further study:** [NIST measurement resources](https://www.nist.gov/pml).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Physics · Day 19: Computational modelling of physical systems: Advanced concept and worked method
@@ -1448,6 +1558,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Translate a physical law into a numerical update rule, check units and compare time-step sensitivity. Identify numerical instability and distinguish discretisation error from model error. **Evidence:** submit code or spreadsheet, parameter table, convergence comparison and a plot. **Further study:** [GNU Octave](https://octave.org/) and [Jupyter](https://jupyter.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Physics · Day 20: Experimental design and technical reporting: Applied problem-solving and evidence review
@@ -1467,6 +1578,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Write a method that another learner could reproduce, including apparatus or simulation settings, calibration, variables, safety, raw-data handling and uncertainty analysis. Present results without overstating causality or precision. **Evidence:** submit a concise lab report with abstract, method, results, discussion, limitations and references. **Further study:** [NIST](https://www.nist.gov/pml) and [Tracker](https://physlets.org/tracker/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Engineering · Day 13: Control-system response and stability: Advanced concept and worked method
@@ -1486,6 +1598,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Compare transient and steady-state response and relate pole locations to stability for a simple linear system. Test how proportional gain changes speed and overshoot, and explain why integral action can remove steady-state error while increasing instability risk. **Evidence:** submit a simulated step response and a justified controller choice. **Further study:** [Scilab/Xcos](https://www.scilab.org/) and [GNU Octave](https://octave.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Engineering · Day 14: Manufacturing process selection: Applied problem-solving and evidence review
@@ -1505,6 +1618,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Select a process using a decision matrix that includes material, geometry, quantity, tolerance, surface finish, lead time and local capability. Identify one process that appears attractive but fails a stated constraint. **Evidence:** submit a process-selection memo and a simple quality-control plan. **Further study:** [MIT Mechanical Engineering Course 2](https://catalog.mit.edu/degree-charts/mechanical-engineering-course-2/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Engineering · Day 15: Reliability, maintainability and failure analysis: Advanced concept and worked method
@@ -1524,6 +1638,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Distinguish reliability from availability and maintainability. Use a simple series-system model to calculate combined reliability, then identify how redundancy changes system behaviour and introduces common-cause failure concerns. **Evidence:** submit a reliability block diagram, calculation and maintenance recommendation. **Further study:** [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Engineering · Day 16: Engineering economics and lifecycle costing: Applied problem-solving and evidence review
@@ -1543,6 +1658,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Compare alternatives using initial cost, operating energy, maintenance, replacement and disposal over a stated analysis period. Discount future costs only after declaring the rate, price basis and uncertainty. **Evidence:** submit a lifecycle-cost spreadsheet and a sensitivity analysis for energy price and service life. **Further study:** [World Bank Open Data](https://data.worldbank.org/) for contextual energy and development indicators.
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Engineering · Day 17: Power conversion and electrical safety: Advanced concept and worked method
@@ -1562,6 +1678,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Trace energy through a simple rectifier or DC conversion model and calculate efficiency from input/output power. Identify shock, short-circuit, thermal and stored-energy hazards; practical work must remain low-voltage and supervised where physical circuits are used. **Evidence:** submit a circuit simulation, efficiency calculation and hazard checklist. **Further study:** [KiCad](https://www.kicad.org/) and [LTspice](https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Engineering · Day 18: Instrumentation calibration and uncertainty: Applied problem-solving and evidence review
@@ -1581,6 +1698,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Distinguish calibration, adjustment, resolution, repeatability and traceability. Use reference points to fit a calibration line, inspect residuals and estimate uncertainty over the instrument range. **Evidence:** submit raw readings, calibration plot, residual check and a statement of valid operating range. **Further study:** [NIST](https://www.nist.gov/) and [GNU Octave](https://octave.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Engineering · Day 19: Systems integration and verification: Advanced concept and worked method
@@ -1600,6 +1718,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Define interfaces between subsystems and test them at component, integration and system level. Distinguish verification (built to specification) from validation (meets stakeholder need), and plan for failure injection where safe. **Evidence:** submit an interface-control table, test cases and traceability from requirements to results. **Further study:** [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Engineering · Day 20: Sustainable design and risk assessment: Applied problem-solving and evidence review
@@ -1619,6 +1738,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Combine lifecycle thinking with hazard analysis and engineering trade-offs. State which impacts are quantified, which are qualitative and which remain unknown; do not hide safety or environmental risk inside a single weighted score. **Evidence:** submit a design recommendation, residual-risk register and monitoring plan. **Further study:** [UNEP Life Cycle Initiative](https://www.lifecycleinitiative.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Chemistry · Day 13: Organic functional groups and mechanisms: Advanced concept and worked method
@@ -1638,6 +1758,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Predict plausible reaction pathways from functional groups and conditions, then compare regioselectivity and stereoselectivity. Explain why a proposed mechanism is a hypothesis requiring evidence, not merely a plausible arrow-pushing diagram. **Evidence:** submit two competing mechanisms and identify a diagnostic experiment or spectral feature. **Further study:** [Chemistry LibreTexts](https://chem.libretexts.org/Bookshelves/Organic_Chemistry).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Chemistry · Day 14: Spectroscopic identification of compounds: Applied problem-solving and evidence review
@@ -1657,6 +1778,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Combine IR, UV-Vis and available NMR evidence rather than assigning a structure from one peak. Record diagnostic signals, alternative assignments and missing information. **Evidence:** submit a spectrum table and a justified candidate structure with confidence limits. **Further study:** [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Chemistry · Day 15: Electrochemical cells and applications: Advanced concept and worked method
@@ -1676,6 +1798,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Use standard reduction potentials to calculate cell voltage and relate it to reaction spontaneity. Discuss how concentration, temperature, electrode materials and internal resistance change practical performance. **Evidence:** submit a cell diagram, Nernst-equation calculation and a battery-performance comparison. **Further study:** [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Chemistry · Day 16: Chemical kinetics and rate laws: Applied problem-solving and evidence review
@@ -1695,6 +1818,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Use concentration–time or initial-rate data to distinguish zero-, first- and second-order behaviour. Explain how temperature and catalysts affect activation energy without changing the equilibrium constant for a given thermodynamic state. **Evidence:** submit a rate plot, fitted order and a mechanism limitation. **Further study:** [ChemCollective](https://chemcollective.org/) and [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Chemistry · Day 17: Acid-base buffers and titration curves: Advanced concept and worked method
@@ -1714,6 +1838,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Identify equivalence and half-equivalence points and connect the curve shape to acid/base strength. State when an indicator is suitable and when instrumental pH measurement is needed. **Evidence:** annotate a titration curve, estimate pKa and explain uncertainty near the endpoint. **Further study:** [ChemCollective Virtual Labs](https://chemcollective.org/) and [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Chemistry · Day 18: Analytical calibration and validation: Applied problem-solving and evidence review
@@ -1733,6 +1858,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Compare external calibration, standard addition and internal-standard approaches. Check linearity, residuals, blank response and replicate precision before reporting a concentration. **Evidence:** submit a calibration model, residual plot, uncertainty estimate and a statement of method suitability. **Further study:** [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Chemistry · Day 19: Green chemistry metrics and solvent selection: Advanced concept and worked method
@@ -1752,6 +1878,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Compare reaction mass efficiency, atom economy, E-factor and solvent hazard using a stated process boundary. Explain why a lower waste mass does not automatically mean a lower overall environmental impact. **Evidence:** submit a transparent metric calculation and a solvent-selection justification. **Further study:** [Royal Society of Chemistry](https://edu.rsc.org/) and [UNEP](https://www.unep.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Chemistry · Day 20: Laboratory safety and reproducible reporting: Applied problem-solving and evidence review
@@ -1771,6 +1898,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Prepare a risk assessment that identifies chemical hazards, exposure routes, controls, waste handling and emergency response. Record reagent grade, quantities, instrument settings and deviations so another qualified learner could reproduce the method. **Evidence:** submit a lab notebook extract, safety checklist and reproducibility review. **Further study:** [PubChem](https://pubchem.ncbi.nlm.nih.gov/) and [NIST](https://www.nist.gov/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Biology · Day 13: Human and comparative physiology: Advanced concept and worked method
@@ -1790,6 +1918,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Compare how two organisms regulate the same physiological variable under different environmental constraints. Relate structure to function while avoiding claims that one species is a direct model for another without evidence. **Evidence:** submit a comparative table and a feedback-system diagram. **Further study:** [OpenStax Anatomy and Physiology](https://openstax.org/details/books/anatomy-and-physiology-2e).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Biology · Day 14: Immune response and vaccination evidence: Applied problem-solving and evidence review
@@ -1809,6 +1938,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Distinguish individual immune response from population-level vaccine effectiveness and explain confounding, selection and time effects in observational data. Use official surveillance evidence and communicate uncertainty without giving personal medical advice. **Evidence:** submit a graph interpretation and an evidence-quality appraisal. **Further study:** [WHO Immunization](https://www.who.int/health-topics/vaccines-and-immunization) and [Our World in Data](https://ourworldindata.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Biology · Day 15: Plant transport and stress physiology: Advanced concept and worked method
@@ -1828,6 +1958,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Relate xylem transport, phloem translocation and stomatal regulation to water stress. Compare short-term physiological response with longer-term acclimation and genetic adaptation. **Evidence:** design a controlled drought-response dataset exercise and identify at least two confounders. **Further study:** [FAO](https://www.fao.org/) and [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Biology · Day 16: Population ecology and conservation: Applied problem-solving and evidence review
@@ -1847,6 +1978,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Compare exponential and logistic growth and identify the assumptions behind carrying capacity. Interpret a species-occurrence dataset while considering sampling bias, spatial scale and missing observations. **Evidence:** submit a population model, sensitivity test and conservation recommendation. **Further study:** [GBIF](https://www.gbif.org/) and [IUCN Red List](https://www.iucnredlist.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Biology · Day 17: Microbial growth and antimicrobial resistance: Advanced concept and worked method
@@ -1866,6 +1998,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Interpret microbial growth curves and distinguish resistance, tolerance and persistence. Explain selection pressure and the limits of inferring resistance mechanisms from a single phenotype. Classroom work uses published datasets or simulations only; no pathogen culture or antibiotic susceptibility testing outside an approved supervised laboratory. **Evidence:** analyse a supplied growth/resistance dataset. **Further study:** [WHO AMR](https://www.who.int/health-topics/antimicrobial-resistance) and [NCBI](https://www.ncbi.nlm.nih.gov/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Biology · Day 18: Biotechnology and genetic tools: Applied problem-solving and evidence review
@@ -1885,6 +2018,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Compare the purpose and limitations of PCR, sequencing, cloning and genome editing, with emphasis on controls, reproducibility and ethical boundaries. Identify what a technique can measure and what it cannot establish. **Evidence:** produce a decision tree for selecting a method for a defined research question. **Further study:** [NCBI](https://www.ncbi.nlm.nih.gov/) and [Ensembl](https://www.ensembl.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Biology · Day 19: Bioinformatics sequence interpretation: Advanced concept and worked method
@@ -1904,6 +2038,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Interpret alignment coverage, identity, gaps and database annotations. Explain why a high-scoring sequence match does not automatically prove a protein's biological role. **Evidence:** submit an annotated alignment with accession identifiers, database date and a cautious functional inference. **Further study:** [BLAST at NCBI](https://blast.ncbi.nlm.nih.gov/Blast.cgi) and [UniProt](https://www.uniprot.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Biology · Day 20: Experimental design and biological statistics: Applied problem-solving and evidence review
@@ -1923,6 +2058,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Define experimental unit, biological replicate and technical replicate; choose a design that avoids pseudoreplication. State inclusion/exclusion rules and analysis before interpreting outcomes. **Evidence:** submit a protocol, sample-size rationale, data dictionary and analysis plan. **Further study:** [JASP](https://jasp-stats.org/) and [OpenIntro Statistics](https://www.openintro.org/book/os/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Arts & Humanities · Day 13: Comparative rhetoric and persuasive argument: Advanced concept and worked method
@@ -1942,6 +2078,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Identify ethos, pathos, logos, framing, evidence selection and omitted alternatives in a public argument. Evaluate whether the rhetorical strategy is fair and whether its factual claims are verifiable. **Evidence:** annotate two contrasting arguments and write a reasoned comparative judgement. **Further study:** [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) and [OpenLearn](https://www.open.edu/openlearn/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Arts & Humanities · Day 14: Translation, adaptation and cultural context: Applied problem-solving and evidence review
@@ -1961,6 +2098,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Compare literal, idiomatic and adaptive translation choices and document register, audience and cultural references. Use a bilingual dictionary and a monolingual reference rather than relying on machine translation alone. **Evidence:** submit a short annotated translation with alternatives and translator's note. **Further study:** [Collins French–English](https://www.collinsdictionary.com/dictionary/english-french), [Le Robert](https://www.lerobert.com/) and [CNRTL](https://www.cnrtl.fr/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Arts & Humanities · Day 15: Philosophy of science and evidence: Advanced concept and worked method
@@ -1980,6 +2118,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Evaluate how observation, measurement, model choice and background theory shape scientific claims. Distinguish a model's predictive usefulness from proof that it is the only possible explanation. **Evidence:** submit an argument map and a critique of one scientific model's assumptions. **Further study:** [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Arts & Humanities · Day 16: Media literacy and visual analysis: Applied problem-solving and evidence review
@@ -1999,6 +2138,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Verify image origin, date, cropping, caption and publication context before interpreting a visual claim. Use reverse-search alternatives or metadata where available, and avoid presenting uncertain identification as fact. **Evidence:** submit an image provenance report and a visual rhetoric analysis. **Further study:** [Wikimedia Commons](https://commons.wikimedia.org/) and [Europeana](https://www.europeana.eu/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Arts & Humanities · Day 17: Archives, provenance and oral history ethics: Advanced concept and worked method
@@ -2018,6 +2158,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Draft an oral-history consent script, storage plan and anonymisation approach. Explain ownership, withdrawal, access restrictions and the risk of retraumatisation; participation must be voluntary. **Evidence:** submit an ethics protocol and a mock interview guide without collecting real testimony for this exercise. **Further study:** [UNESCO Memory of the World](https://www.unesco.org/en/memory-world).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Arts & Humanities · Day 18: African intellectual histories and decolonial critique: Applied problem-solving and evidence review
@@ -2037,6 +2178,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Compare primary texts and scholarship from African intellectual traditions while attending to language, colonial archives, translation and historical context. Avoid treating Africa as culturally or intellectually uniform. **Evidence:** submit a comparative source analysis that includes at least one African-authored primary or scholarly source. **Further study:** [SOAS](https://www.soas.ac.uk/) and [DOAB](https://www.doabooks.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Arts & Humanities · Day 19: Digital humanities and textual interpretation: Advanced concept and worked method
@@ -2056,6 +2198,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Compare close reading with corpus-based pattern discovery and explain why frequency is not equivalent to meaning. Document corpus selection, tokenisation, stop words and limitations. **Evidence:** submit a small reproducible text-analysis notebook and a close-reading check of its result. **Further study:** [Voyant Tools](https://voyant-tools.org/) and [Project Gutenberg](https://www.gutenberg.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Arts & Humanities · Day 20: Public scholarship and critical communication: Applied problem-solving and evidence review
@@ -2075,6 +2218,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Translate a research finding for a non-specialist audience without removing uncertainty or changing its meaning. Provide context, define terms, cite sources and separate established evidence from interpretation. **Evidence:** submit a 700-word public explainer and a short note describing editorial choices. **Further study:** [Zotero](https://www.zotero.org/) and [OpenLearn](https://www.open.edu/openlearn/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Social Sciences · Day 13: Causal diagrams and confounding: Advanced concept and worked method
@@ -2094,6 +2238,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Draw directed acyclic graphs for confounding, mediation and collider bias. Use the graph to justify a minimal adjustment set and explain why controlling for a collider can create a spurious association. **Evidence:** submit two alternative DAGs and defend the adjustment strategy. **Further study:** [DAGitty](https://www.dagitty.net/) and [World Bank DIME](https://www.worldbank.org/en/research/dime).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Social Sciences · Day 14: Regression interpretation and diagnostics: Applied problem-solving and evidence review
@@ -2113,6 +2258,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Compare linear and logistic model interpretation and inspect residuals, influential observations and functional form. State the target population and avoid causal language when the design does not support it. **Evidence:** submit a reproducible R analysis with diagnostics and cautious interpretation. **Further study:** [R Project](https://www.r-project.org/) and [UCLA IDRE](https://stats.oarc.ucla.edu/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Social Sciences · Day 15: Survey design, sampling and weighting: Advanced concept and worked method
@@ -2132,6 +2278,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Build a sampling plan that addresses strata, clusters, nonresponse and unequal selection probabilities. Explain how weights affect estimates and variance, and document questionnaire translation and pilot testing. **Evidence:** submit a sampling protocol and a data dictionary. **Further study:** [Ghana Statistical Service](https://statsghana.gov.gh/) and [UK Data Service](https://ukdataservice.ac.uk/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Social Sciences · Day 16: Qualitative coding and thematic analysis: Applied problem-solving and evidence review
@@ -2151,6 +2298,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Create an initial codebook, apply it consistently to a short anonymised text sample and revise codes when evidence does not fit. Document reflexivity, disagreements and negative cases rather than forcing consensus. **Evidence:** submit the codebook, coded excerpt and analytic memo. **Further study:** [SAGE Research Methods](https://methods.sagepub.com/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Social Sciences · Day 17: Policy implementation and evaluation: Advanced concept and worked method
@@ -2170,6 +2318,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Distinguish policy design from implementation and identify actors, resources, incentives and bottlenecks. Build a logic model linking inputs, activities, outputs and outcomes, then define measurable indicators. **Evidence:** submit an implementation map and an evaluation question with a defensible comparison strategy. **Further study:** [World Bank DIME](https://www.worldbank.org/en/research/dime).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Social Sciences · Day 18: Development indicators and inequality: Applied problem-solving and evidence review
@@ -2189,6 +2338,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Compare absolute and relative poverty, inequality measures and multidimensional indicators. Explain how aggregation can hide regional, gender or age differences and inspect disaggregation before making claims. **Evidence:** submit a Ghana data dashboard or chart with source notes and limitations. **Further study:** [Ghana Statistical Service](https://statsghana.gov.gh/) and [World Bank Data](https://data.worldbank.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Social Sciences · Day 19: Governance, institutions and accountability: Advanced concept and worked method
@@ -2208,6 +2358,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Analyse accountability through rules, information, enforcement and citizen voice. Compare formal oversight mechanisms with practical implementation and distinguish an institutional indicator from direct evidence of individual conduct. **Evidence:** submit a governance case brief supported by primary documents and a counterargument. **Further study:** [World Bank Worldwide Governance Indicators](https://www.worldbank.org/en/publication/worldwide-governance-indicators).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Social Sciences · Day 20: Research ethics and mixed-method synthesis: Applied problem-solving and evidence review
@@ -2227,6 +2378,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Integrate quantitative patterns with qualitative explanation while preserving contradictions and uncertainty. Protect identities, minimise sensitive data and obtain ethics review before real human-subject recruitment. **Evidence:** submit a mixed-methods synthesis matrix and a protocol appendix. **Further study:** [UK Data Service](https://ukdataservice.ac.uk/) and [World Bank DIME](https://www.worldbank.org/en/research/dime).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Business & Management · Day 13: Financial ratio and cash-flow analysis: Advanced concept and worked method
@@ -2246,6 +2398,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Compare current, quick, gross-margin, operating-margin and leverage ratios across time and peer context. Explain how accounting policy and seasonality can distort comparisons. **Evidence:** submit a ratio dashboard with a cash-flow interpretation and two caveats. **Further study:** [OpenStax Principles of Accounting](https://openstax.org/details/books/principles-financial-accounting).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Business & Management · Day 14: Capital budgeting and net present value: Applied problem-solving and evidence review
@@ -2265,6 +2418,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Build project cash flows with initial investment, working capital, tax assumptions and terminal value where appropriate. Test optimistic, base and downside cases and explain why an IRR can mis-rank mutually exclusive projects. **Evidence:** submit a model with sensitivity analysis and a recommendation. **Further study:** [OpenStax Principles of Finance](https://openstax.org/details/books/principles-finance).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Business & Management · Day 15: Market segmentation and positioning: Advanced concept and worked method
@@ -2284,6 +2438,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Segment by needs and behaviour as well as demographics, assess segment attractiveness and choose a clear positioning proposition. Test whether the proposed differentiation is credible and relevant to the target customer. **Evidence:** submit a segmentation table, positioning statement and evidence plan. **Further study:** [OpenStax Principles of Marketing](https://openstax.org/details/books/principles-marketing).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Business & Management · Day 16: Operations bottlenecks and quality control: Applied problem-solving and evidence review
@@ -2303,6 +2458,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Identify the constraint that limits throughput and distinguish common-cause variation from special-cause signals. Use a simple control chart cautiously and explain what action should follow a signal. **Evidence:** submit a process map, control chart and improvement hypothesis. **Further study:** [OpenStax Principles of Management](https://openstax.org/details/books/principles-management).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Business & Management · Day 17: Supply-chain risk and inventory policy: Advanced concept and worked method
@@ -2322,6 +2478,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Compare reorder point, safety stock and periodic review under demand and lead-time uncertainty. Assess supplier concentration, transport disruption, currency exposure and ethical sourcing. **Evidence:** submit an inventory calculation and a risk mitigation matrix. **Further study:** [World Bank Logistics Performance Index](https://lpi.worldbank.org/) and [Ghana Statistical Service](https://statsghana.gov.gh/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Business & Management · Day 18: Human-resource performance and inclusion: Applied problem-solving and evidence review
@@ -2341,6 +2498,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Design performance measures that are relevant, controllable and fair. Check for bias in recruitment, evaluation and promotion and consider reasonable accommodation and employee voice. **Evidence:** submit a balanced scorecard and an inclusion audit checklist. **Further study:** [OpenStax Organizational Behavior](https://openstax.org/details/books/organizational-behavior) and [ILO](https://www.ilo.org/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Business & Management · Day 19: Corporate governance and business ethics: Advanced concept and worked method
@@ -2360,6 +2518,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Analyse conflicts of interest, disclosure, accountability and stakeholder duties in a realistic case. Distinguish legal compliance from ethical responsibility and document how decisions are escalated. **Evidence:** submit a board-level case memo and a conflict-of-interest register. **Further study:** [OECD Corporate Governance](https://www.oecd.org/corporate/) and [Ghana SEC](https://sec.gov.gh/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
 ## Business & Management · Day 20: Strategy execution and performance measurement: Applied problem-solving and evidence review
@@ -2379,4 +2538,5 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
 **Extended instruction and practical:** Translate strategy into objectives, leading and lagging indicators, owners, milestones and review cadence. Avoid KPI gaming by pairing quantity with quality, customer and risk measures. **Evidence:** submit a strategy map, balanced scorecard and quarterly review agenda. **Further study:** [OpenStax Principles of Management](https://openstax.org/details/books/principles-management) and [Wharton Academics](https://undergrad.wharton.upenn.edu/academics/).
+**Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
