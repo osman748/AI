@@ -1,9 +1,4 @@
 // Course-specific mastery questions for the eight non-CS faculties, Years 3–7.
-const q = (prompt: string, answer: string, distractors: string[], explanation: string) => {
-  const options = [...distractors];
-  options.splice(prompt.length % 4, 0, answer);
-  return { prompt, options, correctAnswer: answer, explanation };
-};
 export const extendedCourseAssessmentPacks = Object.fromEntries([
   ["Mathematics:3", {
     description: "Course mastery assessment for Mathematics Year 3: Real analysis and metric spaces. Three targeted questions test core theory, application and responsible interpretation. Passing score: 80%.",
