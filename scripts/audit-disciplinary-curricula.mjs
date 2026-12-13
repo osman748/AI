@@ -61,4 +61,39 @@ for (const pathway of pathways) {
     for (const lesson of incomplete) console.log("NEEDS WORK [" + pathway.discipline + "] " + lesson.title + " — " + lesson.chars + " chars; " + lesson.missing.join(", ") + (lesson.template ? "; generic template phrase" : ""));
   }
 }
+
+const yearTwoFile = "lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md";
+const yearTwoSource = await readFile(path.join(process.cwd(), yearTwoFile), "utf8");
+const yearTwoDisciplines = ["Mathematics", "Physics", "Engineering", "Chemistry", "Biology", "Arts & Humanities", "Social Sciences", "Business & Management"];
+const yearTwoSections = yearTwoSource.split(/(?=^## .*· Day \\d+:)/m).filter(section => /^## .*· Day \\d+:/m.test(section));
+for (const discipline of yearTwoDisciplines) {
+  const lessons = yearTwoSections.filter(section => section.startsWith("## " + discipline + " · Day "));
+  const incomplete = [];
+  for (const lesson of lessons) {
+    const missing = [];
+    const checks = [
+      ["learning outcomes", /\\*\\*Learning outcomes:\\*\\*/i],
+      ["core study", /\\*\\*Core study:\\*\\*/i],
+      ["worked application", /\\*\\*Worked application:\\*\\*/i],
+      ["practice", /\\*\\*Practice:\\*\\*/i],
+      ["knowledge check", /\\*\\*Check:\\*\\*/i],
+      ["study references", /\\*\\*Study references:\\*\\*/i],
+      ["extended instruction and practical", /\\*\\*Extended instruction and practical:\\*\\*/i],
+      ["further study links", /\\*\\*Further study:\\*\\*/i],
+      ["access note", /\\*\\*Access note:\\*\\*/i]
+    ];
+    for (const [name, pattern] of checks) if (!pattern.test(lesson)) missing.push(name);
+    const urls = (lesson.match(/https:\\/\\/[^\\s)]+/g) || []).length;
+    if (urls < 1) missing.push("at least one HTTPS resource link");
+    if (lesson.length < 1250) missing.push("minimum 1,250 characters of teaching content");
+    if (generic.some(pattern => pattern.test(lesson))) missing.push("generic template phrase");
+    if (missing.length) incomplete.push({ title: lesson.split("\\n")[0], missing, chars: lesson.length });
+  }
+  console.log("Year 2 " + discipline + ": " + (lessons.length - incomplete.length) + "/" + lessons.length + " lesson-quality candidates; expected 20.");
+  if (lessons.length !== 20 || incomplete.length) {
+    failed = true;
+    for (const lesson of incomplete) console.log("NEEDS WORK [Year 2 " + discipline + "] " + lesson.title + " — " + lesson.chars + " chars; " + lesson.missing.join(", "));
+  }
+}
+
 if (failed) process.exitCode = 1;
