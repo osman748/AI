@@ -1,6 +1,6 @@
 # Mathematical Sciences Foundations: A 20-Day Guided Programme
 
-**Open resources:** [Nova's curated open academic resource catalogue](../../docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](../../docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
+**Open resources:** [Nova's curated open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](https://github.com/osman748/AI/blob/main/docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
 
 
 This programme develops the quantitative reasoning used across computing, natural sciences, engineering, economics and social research. It is a first-year foundation pathway, not a substitute for the learner's later specialist mathematics sequence. Every day includes instruction, a worked calculation, guided and independent work, a knowledge check, evidence and topic-specific references. Use a calculator only after writing down the mathematical model and expected direction of the result.
