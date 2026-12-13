@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
 import { extendedCourses } from "./extended-courses.js";
+import { extendedAssignmentPacks } from "./extended-assignment-packs.js";
 const prisma = new PrismaClient();
 
 const courses: Array<{ slug: string; year: number; discipline?: string; title: string; description: string; lessons: string[][] }> = [
@@ -324,11 +325,14 @@ async function main() {
         create: { quizId: quiz.id, prompt, options, correctAnswer, explanation, points: 2, position: i + 1 }
       });
     }
-    const assignmentTitle = `${c.discipline} Year ${c.year} Applied Research and Practice Portfolio`;
-    const assignmentInstructions = `Prepare a portfolio grounded in the Year ${c.year} ${c.discipline} curriculum. Include: (1) a bounded question or design brief; (2) a literature or evidence review using at least five credible sources, prioritising open academic or institutional material; (3) methods, assumptions and reproducible working; (4) an applied case, calculation, analysis or artefact; (5) ethical, safety, privacy or community considerations relevant to the discipline; (6) limitations and alternative interpretations; and (7) a concise communication for a non-specialist audience. Cite every external source and distinguish evidence from opinion. Rubric: conceptual accuracy 20; method and reasoning 20; application and evidence 20; source quality 10; ethics and safety 10; limitations and reflection 10; communication and reproducibility 10.`;
-    const assignment = await prisma.assignment.findFirst({ where: { courseId: course.id, title: assignmentTitle } });
-    if (assignment) await prisma.assignment.update({ where: { id: assignment.id }, data: { instructions: assignmentInstructions, maxPoints: 100, published: true } });
-    else await prisma.assignment.create({ data: { courseId: course.id, title: assignmentTitle, instructions: assignmentInstructions, maxPoints: 100, published: true } });
+    const assignmentPack = extendedAssignmentPacks[`${c.discipline}:${c.year}`];
+    if (!assignmentPack) throw new Error(`Missing course-specific assignment brief for ${c.discipline} Year ${c.year}`);
+    const assignment = await prisma.assignment.findFirst({ where: { courseId: course.id } });
+    if (assignment) {
+      await prisma.assignment.update({ where: { id: assignment.id }, data: { title: assignmentPack.title, instructions: assignmentPack.instructions, maxPoints: 100, published: true } });
+    } else {
+      await prisma.assignment.create({ data: { courseId: course.id, title: assignmentPack.title, instructions: assignmentPack.instructions, maxPoints: 100, published: true } });
+    }
   }
   for (const pack of assessmentBank) {
     const course = await prisma.course.findUnique({ where: { slug: pack.slug } });
