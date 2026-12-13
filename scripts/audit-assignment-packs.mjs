@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 
 const source = await readFile("platform/api/prisma/extended-assignment-packs.ts", "utf8");
 const keys = [...source.matchAll(/^\s+\["([^"]+)", \{$/gm)].map(match => match[1]);
-const titles = [...source.matchAll(/^\s+title: ("(?:[^"\\]|\\.)*"),$/gm)].map(match => JSON.parse(match[1]));
+const titles = [...source.matchAll(/^\s+title: ("(?:[^"\\]|\\.)*"),?$/gm)].map(match => JSON.parse(match[1]));
 const instructions = [...source.matchAll(/^\s+instructions: ("(?:[^"\\]|\\.)*"),$/gm)].map(match => JSON.parse(match[1]));
 const required = ["Purpose and task","Required submission","Academic standards","Resources and access","Assessment rubric (100 points)","Accessibility and integrity"];
 let failed = false;
