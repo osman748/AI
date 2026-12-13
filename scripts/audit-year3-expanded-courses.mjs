@@ -42,6 +42,12 @@ const courses = [
     file: "lessons/social-sciences/year-3/TEACHING-EXPANSION.md",
     importerPath: "lessons/social-sciences/year-3/TEACHING-EXPANSION.md",
     required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Business & Management",
+    file: "lessons/business-management/year-3/TEACHING-EXPANSION.md",
+    importerPath: "lessons/business-management/year-3/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
   }
 ];
 
