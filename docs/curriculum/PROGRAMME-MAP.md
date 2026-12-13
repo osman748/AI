@@ -7,6 +7,15 @@ Nova offers seven-year learning pathways across Computer Science and eight addit
 - [Open academic resource catalogue](./OPEN-RESOURCE-CATALOGUE.md)
 - [Ghana-centred applied case bank](./GHANA-APPLIED-CASE-BANK.md)
 
+## Year 3 faculty teaching expansions
+
+The following expanded course files are the current import sources for their corresponding Year 3 courses. They replace the generic daily teaching sections for these two courses when the API curriculum importer runs:
+
+- [Mathematics — Year 3, 20-day teaching expansion](../../lessons/mathematics/year-3/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/mathematics/year-3/REVIEW-LOG.md)
+- [Physics — Year 3, 20-day teaching expansion](../../lessons/physics/year-3/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/physics/year-3/REVIEW-LOG.md)
+
+These remain instructional drafts pending qualified faculty verification. The generic interdisciplinary file remains the import source for the other six Year 3 faculties until their dedicated teaching expansions are completed.
+
 ## Additional faculties — Years 3–7
 
 | Faculty | Year 3 | Year 4 | Year 5 | Year 6 | Year 7 |
