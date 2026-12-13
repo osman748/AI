@@ -1,6 +1,6 @@
 # Biology Foundations — 22-Day Life Sciences Curriculum
 
-**Open resources:** [Nova's curated open academic resource catalogue](../../docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](../../docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
+**Open resources:** [Nova's curated open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](https://github.com/osman748/AI/blob/main/docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
 
 
 **Programme position:** Introductory biology pathway for life sciences, health-science preparation, environmental science and biotechnology. It is not a clinical qualification, an accredited biology degree or a substitute for supervised laboratory training.
