@@ -38,6 +38,7 @@ const courses: Array<{ year: number; slug: string; files: string[]; mode: "day";
 const facultyYearThreeExpansions: Record<string, string> = {
   Mathematics: "lessons/mathematics/year-3/TEACHING-EXPANSION.md",
   Chemistry: "lessons/chemistry/year-3/TEACHING-EXPANSION.md",
+  Biology: "lessons/biology/year-3/TEACHING-EXPANSION.md",
   Physics: "lessons/physics/year-3/TEACHING-EXPANSION.md",
   Engineering: "lessons/engineering/year-3/TEACHING-EXPANSION.md"
 };
