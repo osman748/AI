@@ -18,6 +18,12 @@ const courses = [
     file: "lessons/engineering/year-3/TEACHING-EXPANSION.md",
     importerPath: "lessons/engineering/year-3/TEACHING-EXPANSION.md",
     required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Chemistry",
+    file: "lessons/chemistry/year-3/TEACHING-EXPANSION.md",
+    importerPath: "lessons/chemistry/year-3/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
   }
 ];
 
