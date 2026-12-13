@@ -30,6 +30,7 @@ Open the [Nova API Environment page in Render](https://dashboard.render.com/web/
 - GOOGLE_APPS_SCRIPT_MAIL_URL = the deployed /exec URL
 - GOOGLE_APPS_SCRIPT_SHARED_SECRET = the generated random secret
 - REQUIRE_EMAIL_VERIFICATION = 0 for the first deployment and test
+- NOVA_SUPPORT_EMAIL = the inbox where Nova support requests should be forwarded (optional; use an inbox you control)
 
 Save changes and let Render deploy. Do not add a personal EMAIL_FROM or a domain; the bridge sets the visible sender name to **Nova Learning** and Gmail supplies the authenticated address.
 
@@ -39,7 +40,7 @@ Save changes and let Render deploy. Do not add a personal EMAIL_FROM or a domain
 2. Register a test learner using an email inbox you control, with a strong unique password. With verification still disabled this tests only registration, not outbound delivery.
 3. To test actual delivery, enable verification only after the deployment is healthy, register a fresh test account, and confirm that the verification message arrives and its single-use link works. Then test password recovery and expired/used-token rejection.
 4. If Gmail rejects the message or quotas are exhausted, keep REQUIRE_EMAIL_VERIFICATION=0; learners must not be locked out by an unavailable email service.
-5. Once successful, you may set REQUIRE_EMAIL_VERIFICATION=1 if you want verification mandatory. This is an explicit operational choice; it is not enabled automatically.
+5. Once successful, you may set REQUIRE_EMAIL_VERIFICATION=1 if you want verification mandatory. If NOVA_SUPPORT_EMAIL is configured, support tickets will also be forwarded through the same Gmail bridge; otherwise they remain in Nova's administrator support queue. This is an explicit operational choice; it is not enabled automatically.
 
 ## Important limitations and safeguards
 
