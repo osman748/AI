@@ -122,7 +122,7 @@ try {
   const readiness = await request("/api/health/ready");
   assert(readiness.features?.privateStorageVerified === true, "The API must verify its S3-compatible object-storage connection during startup.");
   assert(readiness.features?.emailConfigured === true, "The configured test mail bridge must be detected by API readiness.");
-  assert(readiness.features?.supportForwardingConfigured === true, "Support forwarding must remain off in CI without a destination and sender.");
+  assert(readiness.features?.supportForwardingConfigured === true, "Support forwarding must be detected when a destination and mail bridge are configured.");
 
   const learner = await request("/api/auth/register", { method: "POST", body: { name: "Nova Test Learner", email: learnerEmail, password } });
   learnerId = learner.user.id;
@@ -275,7 +275,8 @@ try {
   const grades = await request("/api/me/submissions", { token: learnerToken });
   assert(grades.submissions?.some(item => item.score === 9 && item.feedback === "Good test submission."), "Learner cannot retrieve grading feedback for an existing graded submission.");
   const support = await request("/api/support", { method: "POST", token: learnerToken, body: { category: "UPLOAD", subject: "Upload test", message: "The smoke test is checking Nova support request persistence." } });
-  assert(support.ticketId && support.emailQueued === false, "Support request should be stored and return a ticket even when email forwarding is not configured.");
+  assert(support.ticketId && support.emailQueued === true, "Support request should be stored and forwarded through the configured mail bridge.");
+  assert(deliveredMail.length === 3 && deliveredMail[2].to === supportEmail && deliveredMail[2].subject.includes("Upload test"), "The support ticket must be delivered to the configured support inbox.");
   const progress = await request(`/api/courses/${courseId}/lessons/1/complete`, { method: "POST", token: learnerToken });
   assert(progress.progress?.completed === true, "Lesson completion did not persist.");
   const certificate = await request(`/api/courses/${courseId}/certificate`, { method: "POST", token: learnerToken });
