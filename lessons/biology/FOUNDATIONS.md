@@ -1,8 +1,8 @@
-# Biology Foundations — 20-Day Life Sciences Curriculum
+# Biology Foundations — 22-Day Life Sciences Curriculum
 
 **Programme position:** Introductory biology pathway for life sciences, health-science preparation, environmental science and biotechnology. It is not a clinical qualification, an accredited biology degree or a substitute for supervised laboratory training.
 
-**Delivery model:** 20 instructional days. Each lesson includes prerequisites, conceptual instruction, a worked example, guided and independent practice, a knowledge check, mastery evidence and open reference starting points.
+**Delivery model:** 22 instructional days. Each lesson includes prerequisites, conceptual instruction, a worked example, guided and independent practice, a knowledge check, mastery evidence and open reference starting points.
 
 **Study rhythm:** 60–90 minutes daily using reading, diagrams, spreadsheets, simulations and public datasets. Wet-lab, human-subject, animal, pathogen and genetic-modification work is excluded unless separately approved by qualified instructors and the relevant ethics/biosafety authority.
 
