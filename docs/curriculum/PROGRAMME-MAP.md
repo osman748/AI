@@ -9,14 +9,15 @@ Nova offers seven-year learning pathways across Computer Science and eight addit
 
 ## Year 3 faculty teaching expansions
 
-The following expanded course files are the current import sources for their corresponding Year 3 courses. They replace the generic daily teaching sections for these four courses when the API curriculum importer runs:
+The following expanded course files are the current import sources for their corresponding Year 3 courses. They replace the generic daily teaching sections for these five courses when the API curriculum importer runs:
 
 - [Mathematics — Year 3, 20-day teaching expansion](../../lessons/mathematics/year-3/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/mathematics/year-3/REVIEW-LOG.md)
 - [Chemistry — Year 3, 20-day teaching expansion](../../lessons/chemistry/year-3/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/chemistry/year-3/REVIEW-LOG.md)
+- [Biology — Year 3, 20-day teaching expansion](../../lessons/biology/year-3/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/biology/year-3/REVIEW-LOG.md)
 - [Physics — Year 3, 20-day teaching expansion](../../lessons/physics/year-3/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/physics/year-3/REVIEW-LOG.md)
 - [Engineering — Year 3, 20-day teaching expansion](../../lessons/engineering/year-3/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/engineering/year-3/REVIEW-LOG.md)
 
-These remain instructional drafts pending qualified faculty verification. The generic interdisciplinary file remains the import source for Biology, Arts & Humanities, Social Sciences and Business & Management until their dedicated teaching expansions are completed.
+These remain instructional drafts pending qualified faculty verification. The generic interdisciplinary file remains the import source for Arts & Humanities, Social Sciences and Business & Management until their dedicated teaching expansions are completed.
 
 ## Additional faculties — Years 3–7
 
