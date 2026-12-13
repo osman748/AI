@@ -302,7 +302,7 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 
 **Guided practice:** Compare two translations of a short public-domain passage and identify differences in tone, imagery and cultural reference.
 
-**Independent work:** Translate a short passage or analyse two existing translations. Include a commentary on audience, register, losses and gains.
+**Independent work:** Translate a short passage or analyse two existing translations, then compare its circulation or reception with a related text from another linguistic or cultural tradition. Include a commentary on audience, register, historical context, evidence of influence (if claimed), and what is lost or gained in comparison.
 
 **Check:** Can a translation preserve every feature of an original text equally?
 
@@ -312,27 +312,7 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 
 **Evidence:** Submit an annotated source/object, a short analytical response, precise citations and a note identifying one limitation or alternative interpretation.
 
-## Day 16: Comparative literature and transnational reading
-
-**Learning outcomes:** Compare texts across languages, periods or traditions; distinguish influence from similarity; avoid false equivalence and decontextualised comparison.
-
-**Core study:** Comparative literature studies texts across linguistic, national and disciplinary boundaries. A valid comparison defines a shared question and explains why the works are commensurable while retaining their differences. Similar motifs may arise independently; influence claims need evidence of contact, circulation or reception. Translation and publication history are part of the comparison.
-
-**Worked example:** Two stories may feature a journey but use it for different social or spiritual purposes. Compare narrative function, genre and context rather than assuming a universal symbolic meaning.
-
-**Guided practice:** Develop a comparison matrix for two texts from different traditions using a shared analytical question.
-
-**Independent work:** Write a comparative essay with a clear rationale for selection, contextual research, close reading and a section on the limits of comparison.
-
-**Check:** Does thematic similarity prove that one author influenced another?
-
-**Self-check answer:** No. Influence requires evidence of access, transmission or acknowledged reception; similarity can have other explanations.
-
-**Study references:** MIT OpenCourseWare, literature: https://ocw.mit.edu/search/?d=Literature; Project Gutenberg: https://www.gutenberg.org/. Check edition, collection terms, translation notes and item-level reuse permissions before redistribution.
-
-**Evidence:** Submit an annotated source/object, a short analytical response, precise citations and a note identifying one limitation or alternative interpretation.
-
-## Day 17: Visual culture, material objects and art-historical method
+## Day 16: Visual culture, material objects and art-historical method
 
 **Learning outcomes:** Describe visual form and materiality; analyse patronage, circulation and display; distinguish object evidence from later interpretation.
 
@@ -352,7 +332,7 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 
 **Evidence:** Submit an annotated source/object, a short analytical response, precise citations and a note identifying one limitation or alternative interpretation.
 
-## Day 18: Museums, heritage, memory and restitution
+## Day 17: Museums, heritage, memory and restitution
 
 **Learning outcomes:** Explain tangible and intangible heritage; assess museum interpretation and provenance; evaluate restitution debates with affected communities.
 
@@ -372,7 +352,7 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 
 **Evidence:** Submit an annotated source/object, a short analytical response, precise citations and a note identifying one limitation or alternative interpretation.
 
-## Day 19: Postcolonial, decolonial and feminist approaches
+## Day 18: Postcolonial, decolonial and feminist approaches
 
 **Learning outcomes:** Explain positionality and knowledge production; analyse representation, empire and gender; compare theoretical approaches without treating them as interchangeable.
 
@@ -392,7 +372,7 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 
 **Evidence:** Submit an annotated source/object, a short analytical response, precise citations and a note identifying one limitation or alternative interpretation.
 
-## Day 20: Digital humanities, textual methods and reproducible scholarship
+## Day 19: Digital humanities, textual methods and reproducible scholarship
 
 **Learning outcomes:** Use a digital method to explore a humanities question; assess corpus construction, metadata and algorithmic bias; document reproducible workflows.
 
@@ -412,7 +392,7 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 
 **Evidence:** Submit an annotated source/object, a short analytical response, precise citations and a note identifying one limitation or alternative interpretation.
 
-## Day 21: Integrated humanities research project and oral defence
+## Day 20: Integrated humanities research project and oral defence
 
 **Learning outcomes:** Synthesize critical reading, source criticism, historical context, theory and communication; defend an evidence-based interpretation; reflect on positionality and limits.
 
