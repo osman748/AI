@@ -497,6 +497,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why does a gene's presence not guarantee its expression?
 **Study references:** OpenStax *Biology 2e*; NCBI Bookshelf.
 
+**Extended instruction and practical:** Distinguish gene, allele, regulatory element, chromosome and genome, and trace how transcription and translation depend on cell type and regulation. Compare a reference genome with variation data without treating a reference sequence as a universal human norm. **Evidence:** annotate a gene model and explain one regulatory variant cautiously. **Further study:** [NCBI](https://www.ncbi.nlm.nih.gov/) and [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e).
+
 ## Biology · Day 02: Cell signalling and regulation
 **Learning outcomes:** describe receptor signalling and feedback.
 **Core study:** Cells detect signals through receptors and transduction pathways. Amplification, feedback and cross-talk shape responses.
@@ -504,6 +506,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Compare endocrine and local signalling using distance, duration and target specificity.
 **Check:** How can the same signal produce different effects in different cell types?
 **Study references:** OpenStax Biology 2e; NCBI Bookshelf cell biology.
+
+**Extended instruction and practical:** Map receptor activation, second messengers, kinase cascades and feedback. Compare endocrine, paracrine and autocrine signalling, and explain how receptor expression and pathway cross-talk can change a cell's response. **Evidence:** produce a pathway diagram with one amplification and one negative-feedback point. **Further study:** [NCBI Bookshelf](https://www.ncbi.nlm.nih.gov/books/) and [HHMI BioInteractive](https://www.biointeractive.org/).
 
 ## Biology · Day 03: Evolutionary mechanisms and phylogenomics
 **Learning outcomes:** distinguish selection, drift, gene flow and mutation and interpret trees.
@@ -513,6 +517,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Does a longer branch necessarily mean an organism is “more evolved”?
 **Study references:** OpenStax Biology 2e; Understanding Evolution (UC Berkeley).
 
+**Extended instruction and practical:** Compare natural selection, genetic drift, mutation and gene flow using population-level examples. Read a phylogenetic tree as a hypothesis of shared ancestry and distinguish a node from a taxon or a measure of progress. **Evidence:** interpret a tree and explain how sampling or gene choice could alter the inference. **Further study:** [Understanding Evolution — UC Berkeley](https://evolution.berkeley.edu/) and [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e).
+
 ## Biology · Day 04: Microbial ecology and host interactions
 **Learning outcomes:** explain microbial communities and host-microbe interactions.
 **Core study:** Microbes participate in nutrient cycles and host ecosystems. Interactions range from mutualism to pathogenicity; context shapes outcomes.
@@ -520,6 +526,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Evaluate a microbiome claim and identify whether evidence is observational or experimental.
 **Check:** Why is correlation between a microbe and a disease insufficient to establish causation?
 **Study references:** OpenStax Microbiology; NCBI Bookshelf.
+
+**Extended instruction and practical:** Distinguish commensalism, mutualism, competition and pathogenic interaction, while recognising that host–microbe relationships can depend on context. Use a food-web or microbiome dataset to identify sampling bias and avoid inferring causation from association alone. **Evidence:** submit an interaction map and a critique of one dataset's limitations. **Further study:** [NCBI](https://www.ncbi.nlm.nih.gov/) and [Microbiology Society](https://microbiologysociety.org/).
 
 ## Biology · Day 05: Immunity, infection and public health
 **Learning outcomes:** compare immune mechanisms and interpret population-level prevention.
@@ -529,6 +537,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Distinguish individual protection from population-level impact.
 **Study references:** OpenStax Microbiology; WHO public-health learning resources.
 
+**Extended instruction and practical:** Compare innate and adaptive immunity, antigen recognition, immune memory and population-level prevention. Separate laboratory evidence, clinical evidence and public-health inference; do not use classroom activities to diagnose or prescribe treatment. **Evidence:** create a labelled immune-response sequence and interpret a public-health dataset with uncertainty. **Further study:** [WHO](https://www.who.int/) and [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e).
+
 ## Biology · Day 06: Human physiology and homeostasis
 **Learning outcomes:** model physiological regulation across organ systems.
 **Core study:** Homeostasis maintains variables within viable ranges through sensors, control centres and effectors. Physiological systems interact rather than operate independently.
@@ -536,6 +546,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Explain how respiratory and circulatory systems jointly support oxygen delivery.
 **Check:** Why is homeostasis dynamic rather than a perfectly fixed state?
 **Study references:** OpenStax *Anatomy and Physiology*.
+
+**Extended instruction and practical:** Model homeostasis as feedback control, identifying sensor, integrator, effector and regulated variable. Compare negative and positive feedback and explain how a system can compensate before clinical symptoms appear. **Evidence:** diagram thermoregulation or blood-glucose regulation and predict the effect of disrupting one component. **Further study:** [OpenStax Anatomy and Physiology](https://openstax.org/details/books/anatomy-and-physiology-2e) and [NCBI Bookshelf](https://www.ncbi.nlm.nih.gov/books/).
 
 ## Biology · Day 07: Plant physiology and agriculture
 **Learning outcomes:** connect plant transport, photosynthesis and environmental response.
@@ -545,6 +557,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why can fertiliser additions fail to increase yield?
 **Study references:** OpenStax Biology 2e; FAO open learning resources.
 
+**Extended instruction and practical:** Relate water potential, transpiration, stomatal control, photosynthesis and nutrient availability to plant performance. Compare a controlled experiment with field observations and identify weather, soil and cultivar as possible confounders. **Evidence:** design a low-risk plant-growth investigation with control, measurement schedule and data table. **Further study:** [FAO](https://www.fao.org/) and [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e).
+
 ## Biology · Day 08: Ecology, conservation and climate
 **Learning outcomes:** evaluate ecosystem change and conservation evidence.
 **Core study:** Ecosystem responses involve species interactions, habitat connectivity, disturbance and climate. Conservation decisions include social and governance dimensions.
@@ -552,6 +566,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Propose indicators for monitoring a local habitat without disturbing wildlife.
 **Check:** Why does non-detection not prove absence?
 **Study references:** IPBES assessments; OpenStax Biology 2e.
+
+**Extended instruction and practical:** Interpret population, community and ecosystem measures and distinguish species richness from evenness. Evaluate conservation claims using sampling effort, habitat fragmentation, climate trends and local livelihood context. **Evidence:** analyse a biodiversity dataset and propose a conservation action with measurable indicators. **Further study:** [GBIF](https://www.gbif.org/) and [Our World in Data — Biodiversity](https://ourworldindata.org/biodiversity).
 
 ## Biology · Day 09: Biotechnology and genome analysis
 **Learning outcomes:** explain PCR, sequencing and responsible interpretation of genomic data.
@@ -561,6 +577,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why is a sequence match not automatically a clinical diagnosis?
 **Study references:** NCBI training; EMBL-EBI training.
 
+**Extended instruction and practical:** Compare PCR, sequencing, gene expression analysis and genome editing at the level of purpose, evidence and limitations. Explain why off-target effects, contamination, sample identity and ethical consent matter. **Evidence:** prepare a method-comparison table and interpret a provided sequence or expression result; no wet-lab genetic modification is authorised by this lesson. **Further study:** [NCBI](https://www.ncbi.nlm.nih.gov/) and [Ensembl](https://www.ensembl.org/).
+
 ## Biology · Day 10: Bioinformatics and reproducible analysis
 **Learning outcomes:** use reference databases conceptually and document computational workflows.
 **Core study:** Bioinformatics combines biological questions with data structures, algorithms and statistical inference. Database version, metadata and preprocessing affect reproducibility.
@@ -569,6 +587,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why is “similarity” not interchangeable with “homology”?
 **Study references:** EMBL-EBI training; NCBI BLAST tutorials.
 
+**Extended instruction and practical:** Document database version, accession, search parameters, reference genome and analysis software. Distinguish sequence similarity from proof of identical function and record uncertainty in annotation. **Evidence:** submit a reproducible sequence-search workflow with source identifiers and interpretation. **Further study:** [Ensembl](https://www.ensembl.org/), [UniProt](https://www.uniprot.org/) and [NCBI](https://www.ncbi.nlm.nih.gov/).
+
 ## Biology · Day 11: Research ethics, biosafety and evidence
 **Learning outcomes:** identify ethical approval, consent, biosafety and data-integrity obligations.
 **Core study:** Research involving people, animals, pathogens or genetic modification requires appropriate oversight and facilities. Student work should use simulations, public data or approved low-risk activities.
@@ -576,6 +596,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Write a risk/ethics checklist for a public-data project.
 **Check:** Why is “educational purpose” not an exemption from safety rules?
 **Study references:** WHO Laboratory Biosafety Manual; institutional ethics guidance; NCBI research integrity resources.
+
+**Extended instruction and practical:** Assess risk before handling biological materials and distinguish biosafety containment from biosecurity. For human/animal research, address consent, privacy, welfare, ethics approval and data minimisation. **Evidence:** complete a scenario-based risk assessment and ethics checklist; no pathogen culture or unsupervised human/animal experimentation. **Further study:** [WHO Laboratory Biosafety Manual](https://www.who.int/publications/i/item/9789240011311) and [NCBI](https://www.ncbi.nlm.nih.gov/).
 
 ## Biology · Day 12: Integrative life-sciences investigation
 **Learning outcomes:** combine biological theory, data analysis, ethics and reproducibility.
@@ -586,6 +608,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Assessment:** Public-data or simulated-data project; no human/animal experimentation, pathogen culture or genetic modification.
 **Study references:** NCBI; EMBL-EBI; WHO biosafety resources.
 
+**Extended instruction and practical:** Frame a biological question, define variables and controls, choose a defensible sample and specify analysis before collecting data. Distinguish biological variation from technical error and report null or ambiguous results honestly. **Evidence:** submit a protocol, data table, analysis and limitations statement. **Further study:** [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e) and [JASP](https://jasp-stats.org/).
+
 ## Arts & Humanities · Day 01: Advanced interpretation and theory
 **Learning outcomes:** compare interpretive frameworks and justify a method.
 **Core study:** Interpretive frameworks foreground different questions; no framework removes the need for textual, historical and material evidence.
@@ -593,6 +617,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Write a thesis with evidence and a plausible counter-reading.
 **Check:** How does a theoretical lens shape what counts as relevant evidence?
 **Study references:** Stanford Encyclopedia of Philosophy; OpenLearn humanities courses.
+
+**Extended instruction and practical:** Compare formalist, historical, feminist, postcolonial and reception-based readings without treating any lens as a substitute for evidence. Identify the claim, textual/material evidence and interpretive assumption in each reading. **Evidence:** submit a thesis-led close reading with one counter-reading and cited passages. **Further study:** [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) and [OpenLearn Arts and Humanities](https://www.open.edu/openlearn/history-the-arts).
 
 ## Arts & Humanities · Day 02: Archives, memory and historiography
 **Learning outcomes:** assess archival silences, provenance and competing historical narratives.
@@ -602,6 +628,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** What can oral testimony contribute and what limits remain?
 **Study references:** UNESCO Memory of the World; OpenLearn history courses.
 
+**Extended instruction and practical:** Record creator, date, provenance, intended audience, preservation context and access conditions for each source. Distinguish archival silence from evidence of absence and handle oral testimony with consent and contextual care. **Evidence:** submit a source provenance table and a paragraph identifying whose perspectives are missing. **Further study:** [UNESCO Memory of the World](https://www.unesco.org/en/memory-world) and [Europeana](https://www.europeana.eu/).
+
 ## Arts & Humanities · Day 03: Comparative literature and world texts
 **Learning outcomes:** compare texts across contexts without flattening cultural differences.
 **Core study:** Comparative reading attends to translation, genre, circulation, historical setting and unequal power.
@@ -609,6 +637,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Prepare a comparative close reading with cited textual evidence.
 **Check:** Why should a translation be treated as an interpretation?
 **Study references:** OpenLearn literature; public-domain texts at Project Gutenberg.
+
+**Extended instruction and practical:** Compare genre, voice, form, translation choices, historical circulation and unequal power relations. Avoid treating translated wording as transparent access to the original. **Evidence:** submit a comparative close reading that cites both the translation and translator/editor notes. **Further study:** [Project Gutenberg](https://www.gutenberg.org/) and [Perseus Digital Library](https://www.perseus.tufts.edu/).
 
 ## Arts & Humanities · Day 04: Language, discourse and society
 **Learning outcomes:** analyse language variation, discourse and language ideology.
@@ -618,6 +648,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Distinguish descriptive linguistics from prescriptive judgement.
 **Study references:** OpenLearn linguistics; Linguistic Society of America resources.
 
+**Extended instruction and practical:** Analyse register, audience, code-switching, language ideology and institutional power without labelling dialects as deficient. Use a small ethical text sample and anonymise personal identifiers. **Evidence:** submit a discourse annotation and a reflection on positionality and sampling. **Further study:** [CNRTL](https://www.cnrtl.fr/), [WordReference](https://www.wordreference.com/) and [RFI Savoirs](https://savoirs.rfi.fr/).
+
 ## Arts & Humanities · Day 05: Philosophy of knowledge and science
 **Learning outcomes:** evaluate evidence, explanation and limits of knowledge claims.
 **Core study:** Epistemology examines knowledge and justification; philosophy of science studies models, explanation, evidence and theory change.
@@ -625,6 +657,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Reconstruct an argument and identify hidden premises.
 **Check:** Does a theory become true merely because it is widely accepted?
 **Study references:** Stanford Encyclopedia of Philosophy; OpenLearn philosophy.
+
+**Extended instruction and practical:** Distinguish empirical evidence, logical validity, explanation and interpretation. Compare falsifiability, underdetermination and the role of background assumptions using a specific scientific case. **Evidence:** submit an argument map with premises, conclusion, counterexample and a reasoned response. **Further study:** [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) and [OpenLearn Philosophy](https://www.open.edu/openlearn/history-the-arts).
 
 ## Arts & Humanities · Day 06: Ethics, aesthetics and public reasoning
 **Learning outcomes:** apply ethical frameworks and analyse aesthetic judgement.
@@ -634,6 +668,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why is disagreement not the same as “anything goes”?
 **Study references:** Stanford Encyclopedia of Philosophy; OpenLearn ethics.
 
+**Extended instruction and practical:** Compare consequentialist, deontological, virtue-ethical and care-based reasoning, then apply each to a public cultural or artistic decision. Separate moral judgement from factual claims and identify whose interests are represented. **Evidence:** submit a structured argument with a counterargument and response. **Further study:** [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) and [Internet Encyclopedia of Philosophy](https://iep.utm.edu/).
+
 ## Arts & Humanities · Day 07: Visual culture and material analysis
 **Learning outcomes:** analyse images and objects with attention to material, circulation and power.
 **Core study:** Visual analysis includes composition, medium, patronage, display, reproduction and reception.
@@ -641,6 +677,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Produce an accessible visual analysis with alt text and image-rights notes.
 **Check:** Why does provenance matter for cultural objects?
 **Study references:** Smarthistory; UNESCO cultural heritage resources.
+
+**Extended instruction and practical:** Analyse composition, scale, medium, material, patronage, display context and provenance. Do not infer artist intention or cultural meaning from an image alone; corroborate with catalogue records and scholarship. **Evidence:** submit a visual analysis using a rights-cleared image and source citation. **Further study:** [The Met Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access) and [Smithsonian Open Access](https://www.si.edu/openaccess).
 
 ## Arts & Humanities · Day 08: Music, performance and sound studies
 **Learning outcomes:** analyse performance as embodied, social and time-based practice.
@@ -650,6 +688,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** What is lost when performance is reduced to a recording?
 **Study references:** OpenLearn music; Smithsonian Folkways educational resources.
 
+**Extended instruction and practical:** Listen for rhythm, timbre, texture, form and performance context. Distinguish score-based analysis from recorded performance and consider how recording technology changes what is heard. **Evidence:** submit a timestamped listening analysis using a lawful recording or public-domain example. **Further study:** [Sonic Visualiser](https://www.sonicvisualiser.org/) and [MuseScore](https://musescore.org/).
+
 ## Arts & Humanities · Day 09: Media, rhetoric and digital publics
 **Learning outcomes:** evaluate framing, platform incentives and multimodal persuasion.
 **Core study:** Media messages combine language, image, sound and distribution systems. Engagement metrics do not establish accuracy or public value.
@@ -657,6 +697,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Create a source-verification checklist for a public claim.
 **Check:** Why is virality not a credibility signal?
 **Study references:** UNESCO media and information literacy resources; First Draft archive materials.
+
+**Extended instruction and practical:** Analyse claim, audience, framing, visual evidence, platform incentives and source provenance. Use lateral reading to verify an image or claim before sharing it, and distinguish persuasion from proof. **Evidence:** submit a media-analysis worksheet with two independent source checks. **Further study:** [Stanford History Education Group](https://sheg.stanford.edu/) and [Wikimedia Commons](https://commons.wikimedia.org/).
 
 ## Arts & Humanities · Day 10: Heritage, restitution and cultural rights
 **Learning outcomes:** assess heritage debates through law, ethics, community authority and provenance.
@@ -666,6 +708,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why should affected communities participate in decisions about their heritage?
 **Study references:** UNESCO 1970 Convention materials; ICOM resources.
 
+**Extended instruction and practical:** Examine provenance, acquisition history, ownership, community authority and legal/ethical claims without reducing restitution to a simple property question. Include source communities and affected stakeholders in the analysis. **Evidence:** submit a case brief with competing claims, evidence gaps and respectful engagement questions. **Further study:** [UNESCO Culture](https://www.unesco.org/en/culture) and [The Met Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access).
+
 ## Arts & Humanities · Day 11: Creative research and public scholarship
 **Learning outcomes:** combine research, creative practice and accessible communication.
 **Core study:** Practice-led research documents process and reflection; public scholarship adapts form without weakening evidence.
@@ -673,6 +717,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Include citations, rights clearance, accessibility and audience rationale.
 **Check:** How can creative form change interpretation?
 **Study references:** OpenLearn; Humanities Commons.
+
+**Extended instruction and practical:** Treat creative work as a research process: define a question, document sources, explain methods and reflect on audience. Distinguish inspiration from appropriation and obtain permission where required. **Evidence:** submit a small creative artefact with process notes, source log and public-facing explanation. **Further study:** [OpenLearn Arts and Humanities](https://www.open.edu/openlearn/history-the-arts) and [Inkscape](https://inkscape.org/).
 
 ## Arts & Humanities · Day 12: Humanities capstone studio
 **Learning outcomes:** produce a sourced, ethical and accessible interpretation.
@@ -683,6 +729,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Assessment:** Public-facing humanities portfolio with citation, consent and rights audit.
 **Study references:** Humanities Commons; UNESCO; Stanford Encyclopedia of Philosophy.
 
+**Extended instruction and practical:** Develop a research question that can be answered with accessible primary and secondary sources. Plan a claim-evidence structure, bibliography, ethical considerations and revision schedule before drafting. **Evidence:** submit a proposal, annotated bibliography and a sample analytical section. **Further study:** [Zotero](https://www.zotero.org/) and [DOAB](https://www.doabooks.org/).
+
 ## Social Sciences · Day 01: Research design and causal questions
 **Learning outcomes:** distinguish descriptive, associational and causal questions.
 **Core study:** Design begins with a question, unit of analysis, target population and estimand. Causal claims require explicit assumptions and defensible comparison.
@@ -690,6 +738,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Draw a causal diagram and identify plausible confounders.
 **Check:** Why does controlling for every available variable sometimes introduce bias?
 **Study references:** OpenStax *Research Methods in Psychology*; World Bank DIME resources.
+
+**Extended instruction and practical:** Define unit of analysis, target population, treatment/exposure, outcome and estimand before choosing a method. Draw a causal diagram and identify confounders, mediators and colliders rather than adding every available variable to a regression. **Evidence:** submit a one-page research design for a Ghana-relevant policy question. **Further study:** [World Bank DIME](https://www.worldbank.org/en/research/dime) and [OpenIntro Statistics](https://www.openintro.org/book/os/).
 
 ## Social Sciences · Day 02: Sampling and measurement
 **Learning outcomes:** evaluate sampling frames, nonresponse and construct validity.
@@ -699,6 +749,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why can a very large convenience sample be biased?
 **Study references:** OpenIntro Statistics; World Bank survey methods resources.
 
+**Extended instruction and practical:** Compare probability and non-probability sampling, frame coverage, nonresponse and weighting. Assess whether an indicator measures the intended construct and whether respondents interpret the question consistently. **Evidence:** draft a short questionnaire, sampling plan and measurement-validity note. **Further study:** [Ghana Statistical Service](https://statsghana.gov.gh/) and [OpenIntro Statistics](https://www.openintro.org/book/os/).
+
 ## Social Sciences · Day 03: Regression and statistical inference
 **Learning outcomes:** interpret regression coefficients, uncertainty and model diagnostics.
 **Core study:** Regression describes conditional relationships under model assumptions. Omitted variables, measurement error and selection threaten interpretation.
@@ -706,6 +758,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Inspect residual plots and explain one violation and its consequence.
 **Check:** Does statistical significance imply policy importance?
 **Study references:** OpenIntro Statistics; UCLA IDRE regression resources.
+
+**Extended instruction and practical:** Interpret coefficients in units and with a defined reference group; inspect residuals, leverage and heteroskedasticity. Explain why a regression coefficient is not automatically a causal effect. **Evidence:** submit a reproducible model summary and diagnostic plots using a public dataset. **Further study:** [R Project](https://www.r-project.org/) and [UCLA IDRE](https://stats.oarc.ucla.edu/).
 
 ## Social Sciences · Day 04: Qualitative methods and mixed methods
 **Learning outcomes:** compare interviews, observation, document analysis and mixed-method designs.
@@ -715,6 +769,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** What is the role of reflexivity?
 **Study references:** SAGE Research Methods open resources; OpenLearn social science.
 
+**Extended instruction and practical:** Compare interviews, focus groups, observation and document analysis by question, sampling and researcher role. Explain coding, reflexivity, saturation debates and how qualitative and quantitative evidence can be integrated without forcing agreement. **Evidence:** prepare a mock coding framework and a mixed-methods joint display. **Further study:** [SAGE Research Methods](https://methods.sagepub.com/) and [OpenLearn](https://www.open.edu/openlearn/).
+
 ## Social Sciences · Day 05: Sociology, inequality and institutions
 **Learning outcomes:** analyse social stratification and institutional mechanisms.
 **Core study:** Inequality is multidimensional and produced through interacting institutions, policies and histories. Avoid treating group averages as individual traits.
@@ -722,6 +778,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Critique an aggregate statistic and propose a disaggregated but privacy-safe analysis.
 **Check:** Explain ecological fallacy.
 **Study references:** OpenStax *Introduction to Sociology 3e*; World Inequality Database.
+
+**Extended instruction and practical:** Distinguish individual-level explanations from structural and institutional accounts of inequality. Examine how class, gender, ethnicity, disability, place and policy interact without assuming a single causal pathway. **Evidence:** submit a concept map and an evidence-based short essay using official statistics. **Further study:** [LSE Sociology](https://www.lse.ac.uk/study-at-lse/undergraduate/bsc-sociology) and [Ghana Statistical Service](https://statsghana.gov.gh/).
 
 ## Social Sciences · Day 06: Economics and public policy
 **Learning outcomes:** apply incentives, opportunity cost and market-failure concepts.
@@ -731,6 +789,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why does efficiency not settle every equity question?
 **Study references:** OpenStax *Principles of Economics 3e*; CORE Econ.
 
+**Extended instruction and practical:** Identify incentives, externalities, public goods, information asymmetry and distributional effects in a policy intervention. Distinguish efficiency from equity and identify who bears costs and who receives benefits. **Evidence:** submit a policy option table with assumptions and a simple welfare analysis. **Further study:** [World Bank Open Data](https://data.worldbank.org/) and [OpenStax Economics](https://openstax.org/subjects/social-sciences).
+
 ## Social Sciences · Day 07: Political institutions and governance
 **Learning outcomes:** compare institutions, accountability and collective-action problems.
 **Core study:** Governance includes formal rules and informal practices. Institutional comparisons require attention to historical and contextual differences.
@@ -738,6 +798,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Analyse a public policy document and distinguish stated objectives from implementation evidence.
 **Check:** Why is a written policy not proof of effective implementation?
 **Study references:** OpenStax *American Government* (conceptual use only); International IDEA resources.
+
+**Extended instruction and practical:** Compare formal rules with informal institutions and examine accountability, representation, state capacity and legitimacy. Use primary legal/policy sources and distinguish descriptive institutional analysis from normative judgement. **Evidence:** prepare a comparative governance brief with cited primary documents. **Further study:** [LSE](https://www.lse.ac.uk/) and [World Bank Governance](https://www.worldbank.org/en/publication/worldwide-governance-indicators).
 
 ## Social Sciences · Day 08: Psychology and behavioural evidence
 **Learning outcomes:** evaluate behavioural claims and research designs.
@@ -747,6 +809,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** What does replication add to confidence in a finding?
 **Study references:** OpenStax *Psychology 2e*; Psychological Science Accelerator resources.
 
+**Extended instruction and practical:** Distinguish experimental, observational and correlational evidence and identify demand characteristics, sampling bias and measurement reliability. Avoid turning group-level findings into diagnoses of individuals. **Evidence:** critique a published behavioural study using a structured validity checklist. **Further study:** [OpenStax Psychology](https://openstax.org/details/books/psychology-2e) and [PsyArXiv](https://psyarxiv.com/).
+
 ## Social Sciences · Day 09: Human geography and spatial analysis
 **Learning outcomes:** interpret spatial patterns and geographic data limitations.
 **Core study:** Spatial data reflect boundaries, scale, mobility and uneven measurement. Maps can create misleading impressions through classification and denominator choices.
@@ -754,6 +818,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Design a privacy-safe map using aggregated public data.
 **Check:** What is the modifiable areal unit problem?
 **Study references:** QGIS Training Manual; WorldPop data documentation.
+
+**Extended instruction and practical:** Interpret scale, spatial autocorrelation, boundary effects and the modifiable areal unit problem. Explain why maps can mislead when denominators, projections or geographic units differ. **Evidence:** create a QGIS map using a public dataset and add a note on spatial limitations. **Further study:** [QGIS](https://qgis.org/) and [World Bank Data](https://data.worldbank.org/).
 
 ## Social Sciences · Day 10: Development, environment and global systems
 **Learning outcomes:** analyse development indicators and environmental justice.
@@ -763,6 +829,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why is GDP not a complete welfare measure?
 **Study references:** UNDP Human Development Reports; World Bank Open Data.
 
+**Extended instruction and practical:** Compare economic, social and environmental indicators and examine trade-offs across time and population groups. Check source definitions, base years and missing data before drawing a trend. **Evidence:** submit a Ghana-focused indicator brief with a chart and data provenance. **Further study:** [Our World in Data](https://ourworldindata.org/) and [Ghana Statistical Service](https://statsghana.gov.gh/).
+
 ## Social Sciences · Day 11: Ethics, privacy and policy evaluation
 **Learning outcomes:** protect participants and evaluate policy evidence.
 **Core study:** Consent, confidentiality, minimisation, secure storage and equitable treatment matter. Evaluation design must consider spillovers and unintended effects.
@@ -770,6 +838,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Draft an ethics protocol for public-data analysis and a theory of change.
 **Check:** Why can de-identified data still carry re-identification risk?
 **Study references:** Belmont Report; UK Data Service ethics resources; World Bank DIME.
+
+**Extended instruction and practical:** Apply informed consent, confidentiality, data minimisation and harm reduction to a proposed study. Separate monitoring from causal evaluation and explain when a comparison group or counterfactual is needed. **Evidence:** submit an ethics checklist and a policy-evaluation logic model. **Further study:** [World Bank DIME](https://www.worldbank.org/en/research/dime) and [UK Data Service](https://ukdataservice.ac.uk/).
 
 ## Social Sciences · Day 12: Evidence-to-policy capstone
 **Learning outcomes:** produce a transparent research brief with proportionate recommendations.
@@ -780,6 +850,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Assessment:** Research and policy portfolio; no unapproved human-subject recruitment.
 **Study references:** World Bank DIME; UNDP; OpenIntro Statistics.
 
+**Extended instruction and practical:** Translate an empirical finding into a policy recommendation while stating uncertainty, feasibility, distributional impact and implementation risks. Identify what additional evidence would change the recommendation. **Evidence:** submit a two-page policy brief, a chart and a source appendix. **Further study:** [World Bank Open Data](https://data.worldbank.org/) and [Ghana Statistical Service](https://statsghana.gov.gh/).
+
 ## Business & Management · Day 01: Financial statements and accounting analysis
 **Learning outcomes:** interpret income statements, balance sheets and cash-flow statements.
 **Core study:** Accrual profit differs from cash. Accounting policies, estimates and reporting periods shape interpretation.
@@ -787,6 +859,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Calculate working capital and identify one liquidity warning from a synthetic set of statements.
 **Check:** How can profit rise while operating cash falls?
 **Study references:** OpenStax *Principles of Accounting*; IFRS educational materials.
+
+**Extended instruction and practical:** Link the income statement, balance sheet and cash-flow statement and explain how accrual accounting creates timing differences. Compare liquidity, profitability and leverage ratios without treating any one ratio as a complete diagnosis. **Evidence:** analyse a synthetic Ghanaian SME statement and identify two questions requiring notes/disclosures. **Further study:** [OpenStax Principles of Accounting](https://openstax.org/details/books/principles-financial-accounting) and [IFRS](https://www.ifrs.org/).
 
 ## Business & Management · Day 02: Managerial accounting and decisions
 **Learning outcomes:** use contribution margin, break-even and relevant-cost reasoning.
@@ -796,6 +870,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why can average cost mislead a short-run decision?
 **Study references:** OpenStax managerial accounting; MIT OCW management accounting.
 
+**Extended instruction and practical:** Separate relevant from sunk costs and distinguish contribution margin, break-even volume and margin of safety. State the relevant range and qualitative constraints before recommending make-or-buy or product-mix decisions. **Evidence:** submit a decision worksheet with sensitivity to price, variable cost and demand. **Further study:** [OpenStax Managerial Accounting](https://openstax.org/details/books/principles-managerial-accounting).
+
 ## Business & Management · Day 03: Corporate finance and investment appraisal
 **Learning outcomes:** explain time value of money, NPV and risk.
 **Core study:** Discounted cash flow compares cash flows at a common valuation date. Forecast uncertainty and discount-rate assumptions matter.
@@ -803,6 +879,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Sensitivity-test the NPV to lower revenue and higher cost assumptions.
 **Check:** Why is a positive NPV not a guarantee of realised returns?
 **Study references:** OpenStax *Principles of Finance*; Corporate Finance Institute free concepts.
+
+**Extended instruction and practical:** Compare net present value, internal rate of return and payback while explaining why NPV is generally the clearest value-add measure under consistent assumptions. Test cash-flow, discount-rate and project-life uncertainty. **Evidence:** submit a spreadsheet with transparent formulas and a sensitivity table. **Further study:** [OpenStax Principles of Finance](https://openstax.org/details/books/principles-finance) and [Bank of Ghana](https://www.bog.gov.gh/).
 
 ## Business & Management · Day 04: Marketing research and customer insight
 **Learning outcomes:** design ethical customer research and distinguish stated preference from behaviour.
@@ -812,6 +890,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why are compliments not equivalent to willingness to pay?
 **Study references:** OpenStax *Principles of Marketing*; Strategyzer free resources.
 
+**Extended instruction and practical:** Distinguish market size, target segment, positioning and customer insight. Design research questions that reduce leading wording and separate stated preference from observed behaviour. **Evidence:** submit a customer interview guide, sampling note and a one-page insight summary. **Further study:** [OpenStax Principles of Marketing](https://openstax.org/details/books/principles-marketing) and [Google Trends](https://trends.google.com/).
+
 ## Business & Management · Day 05: Operations and process improvement
 **Learning outcomes:** model process flow, capacity and bottlenecks.
 **Core study:** Throughput is constrained by bottlenecks; local efficiency improvements can worsen overall flow if they shift queues.
@@ -819,6 +899,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Map a service process and propose a measurable improvement with a balancing metric.
 **Check:** Why should quality and safety be balancing measures?
 **Study references:** OpenStax *Principles of Management*; MIT OCW operations management.
+
+**Extended instruction and practical:** Map a process from customer request to delivery and calculate throughput, cycle time and bottleneck capacity. Distinguish local utilisation from whole-system performance; improving a non-bottleneck step may not increase output. **Evidence:** submit a process map, baseline measures and one testable improvement. **Further study:** [OpenStax Principles of Management](https://openstax.org/details/books/principles-management).
 
 ## Business & Management · Day 06: Supply chains and procurement
 **Learning outcomes:** evaluate suppliers, inventory and resilience.
@@ -828,6 +910,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why is lowest unit price not always lowest total cost?
 **Study references:** OpenLearn supply chain management; World Bank procurement framework.
 
+**Extended instruction and practical:** Compare lead time, demand variability, inventory cost, supplier concentration and service level. Use a simple reorder-point model and explain why safety stock depends on uncertainty and target service. **Evidence:** submit a supplier scorecard and a small inventory policy calculation. **Further study:** [OpenStax Principles of Management](https://openstax.org/details/books/principles-management) and [World Bank Logistics](https://lpi.worldbank.org/).
+
 ## Business & Management · Day 07: Strategy and competitive analysis
 **Learning outcomes:** assess industry structure, capabilities and strategic fit.
 **Core study:** Frameworks organise inquiry but do not replace evidence. Competitive advantage depends on capabilities and context, not slogans.
@@ -835,6 +919,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Compare two strategic options with explicit assumptions and execution risks.
 **Check:** What evidence would disconfirm a proposed competitive advantage?
 **Study references:** OpenStax *Principles of Management*; OpenLearn strategy.
+
+**Extended instruction and practical:** Analyse industry structure, resources, capabilities, value chain and stakeholder context. Distinguish a sustainable advantage from a temporary tactic and test the strategy against competitor response and implementation capacity. **Evidence:** submit a strategy canvas and a one-page recommendation with assumptions. **Further study:** [OpenStax Principles of Management](https://openstax.org/details/books/principles-management) and [Wharton](https://undergrad.wharton.upenn.edu/academics/).
 
 ## Business & Management · Day 08: People management and organisational behaviour
 **Learning outcomes:** analyse motivation, teams, performance and organisational culture.
@@ -844,6 +930,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why can individual incentives undermine team outcomes?
 **Study references:** OpenStax *Organizational Behavior*; CIPD open resources.
 
+**Extended instruction and practical:** Compare motivation, job design, team dynamics, organisational culture and performance feedback. Address fairness, inclusion, power and worker wellbeing rather than reducing management to output targets. **Evidence:** prepare a case analysis and a fair performance-feedback plan. **Further study:** [OpenStax Organizational Behavior](https://openstax.org/details/books/organizational-behavior).
+
 ## Business & Management · Day 09: Entrepreneurship and business-model validation
 **Learning outcomes:** test assumptions before committing resources.
 **Core study:** A business model links customers, value, delivery and revenue. Experiments should test the riskiest assumptions at low cost.
@@ -851,6 +939,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Build a 90-day validation plan and cash runway model using conservative assumptions.
 **Check:** Why is early interest not the same as repeat demand?
 **Study references:** Strategyzer; MIT entrepreneurship open materials.
+
+**Extended instruction and practical:** Separate a business idea from evidence of customer need. Test assumptions through interviews, landing-page or prototype experiments, and calculate unit economics before projecting scale. **Evidence:** submit a lean business model, validation log and a decision to pivot, persist or stop. **Further study:** [MIT OpenCourseWare Entrepreneurship](https://ocw.mit.edu/) and [OpenStax Entrepreneurship](https://openstax.org/subjects/business).
 
 ## Business & Management · Day 10: Governance, law and responsible conduct
 **Learning outcomes:** identify governance duties, conflicts and compliance questions.
@@ -860,6 +950,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why is a generic online checklist not legal advice?
 **Study references:** OECD corporate governance principles; Ghana Revenue Authority and Office of the Registrar of Companies official guidance.
 
+**Extended instruction and practical:** Distinguish board oversight, management control, compliance, fiduciary responsibility and ethical judgement. Use Ghana-specific regulatory sources and avoid treating a general learning module as legal advice. **Evidence:** submit a governance map and a case-based conflict-of-interest analysis. **Further study:** [Ghana Revenue Authority](https://gra.gov.gh/) and [Bank of Ghana](https://www.bog.gov.gh/).
+
 ## Business & Management · Day 11: Digital business, analytics and sustainability
 **Learning outcomes:** use metrics responsibly and assess digital operating risks.
 **Core study:** Metrics can create perverse incentives. Data governance, cybersecurity, accessibility and lifecycle impacts are part of digital strategy.
@@ -867,6 +959,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Draft a dashboard specification with metric definitions, privacy safeguards and sustainability indicators.
 **Check:** How can a vanity metric conceal poor retention?
 **Study references:** OECD digital economy resources; Google Analytics demo data documentation; UN SDGs.
+
+**Extended instruction and practical:** Link digital business models to data governance, privacy, cybersecurity, platform incentives and measurable sustainability impacts. Distinguish correlation in dashboards from causal evidence and check the quality of source data. **Evidence:** submit a simple KPI dashboard specification and a data/privacy risk note. **Further study:** [World Bank Open Data](https://data.worldbank.org/) and [R Project](https://www.r-project.org/).
 
 ## Business & Management · Day 12: Integrated venture and management portfolio
 **Learning outcomes:** integrate customer evidence, operations, finance, governance and impact.
@@ -876,6 +970,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Name the three assumptions most likely to invalidate the plan.
 **Assessment:** Responsible venture portfolio using synthetic or consented low-risk evidence; no unsupported market-size claims.
 **Study references:** OpenStax accounting/finance/management; Strategyzer; OECD governance resources.
+
+**Extended instruction and practical:** Combine customer evidence, operations, financial projections, people, governance and risk into a coherent business case. State assumptions, downside scenarios and what evidence would invalidate the proposal. **Evidence:** submit a portfolio with an executive summary, model, validation log and presentation. **Further study:** [OpenStax Business](https://openstax.org/subjects/business) and [Zotero](https://www.zotero.org/).
 
 ## Mathematics · Day 13: Multivariable optimisation and constraints: Advanced concept and worked method
 
@@ -1501,6 +1597,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Compare how two organisms regulate the same physiological variable under different environmental constraints. Relate structure to function while avoiding claims that one species is a direct model for another without evidence. **Evidence:** submit a comparative table and a feedback-system diagram. **Further study:** [OpenStax Anatomy and Physiology](https://openstax.org/details/books/anatomy-and-physiology-2e).
+
 
 ## Biology · Day 14: Immune response and vaccination evidence: Applied problem-solving and evidence review
 
@@ -1517,6 +1615,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Distinguish individual immune response from population-level vaccine effectiveness and explain confounding, selection and time effects in observational data. Use official surveillance evidence and communicate uncertainty without giving personal medical advice. **Evidence:** submit a graph interpretation and an evidence-quality appraisal. **Further study:** [WHO Immunization](https://www.who.int/health-topics/vaccines-and-immunization) and [Our World in Data](https://ourworldindata.org/).
 
 
 ## Biology · Day 15: Plant transport and stress physiology: Advanced concept and worked method
@@ -1535,6 +1635,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Relate xylem transport, phloem translocation and stomatal regulation to water stress. Compare short-term physiological response with longer-term acclimation and genetic adaptation. **Evidence:** design a controlled drought-response dataset exercise and identify at least two confounders. **Further study:** [FAO](https://www.fao.org/) and [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e).
+
 
 ## Biology · Day 16: Population ecology and conservation: Applied problem-solving and evidence review
 
@@ -1551,6 +1653,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Compare exponential and logistic growth and identify the assumptions behind carrying capacity. Interpret a species-occurrence dataset while considering sampling bias, spatial scale and missing observations. **Evidence:** submit a population model, sensitivity test and conservation recommendation. **Further study:** [GBIF](https://www.gbif.org/) and [IUCN Red List](https://www.iucnredlist.org/).
 
 
 ## Biology · Day 17: Microbial growth and antimicrobial resistance: Advanced concept and worked method
@@ -1569,6 +1673,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Interpret microbial growth curves and distinguish resistance, tolerance and persistence. Explain selection pressure and the limits of inferring resistance mechanisms from a single phenotype. Classroom work uses published datasets or simulations only; no pathogen culture or antibiotic susceptibility testing outside an approved supervised laboratory. **Evidence:** analyse a supplied growth/resistance dataset. **Further study:** [WHO AMR](https://www.who.int/health-topics/antimicrobial-resistance) and [NCBI](https://www.ncbi.nlm.nih.gov/).
+
 
 ## Biology · Day 18: Biotechnology and genetic tools: Applied problem-solving and evidence review
 
@@ -1585,6 +1691,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Compare the purpose and limitations of PCR, sequencing, cloning and genome editing, with emphasis on controls, reproducibility and ethical boundaries. Identify what a technique can measure and what it cannot establish. **Evidence:** produce a decision tree for selecting a method for a defined research question. **Further study:** [NCBI](https://www.ncbi.nlm.nih.gov/) and [Ensembl](https://www.ensembl.org/).
 
 
 ## Biology · Day 19: Bioinformatics sequence interpretation: Advanced concept and worked method
@@ -1603,6 +1711,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Interpret alignment coverage, identity, gaps and database annotations. Explain why a high-scoring sequence match does not automatically prove a protein's biological role. **Evidence:** submit an annotated alignment with accession identifiers, database date and a cautious functional inference. **Further study:** [BLAST at NCBI](https://blast.ncbi.nlm.nih.gov/Blast.cgi) and [UniProt](https://www.uniprot.org/).
+
 
 ## Biology · Day 20: Experimental design and biological statistics: Applied problem-solving and evidence review
 
@@ -1619,6 +1729,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Define experimental unit, biological replicate and technical replicate; choose a design that avoids pseudoreplication. State inclusion/exclusion rules and analysis before interpreting outcomes. **Evidence:** submit a protocol, sample-size rationale, data dictionary and analysis plan. **Further study:** [JASP](https://jasp-stats.org/) and [OpenIntro Statistics](https://www.openintro.org/book/os/).
 
 
 ## Arts & Humanities · Day 13: Comparative rhetoric and persuasive argument: Advanced concept and worked method
@@ -1637,6 +1749,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Identify ethos, pathos, logos, framing, evidence selection and omitted alternatives in a public argument. Evaluate whether the rhetorical strategy is fair and whether its factual claims are verifiable. **Evidence:** annotate two contrasting arguments and write a reasoned comparative judgement. **Further study:** [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) and [OpenLearn](https://www.open.edu/openlearn/).
+
 
 ## Arts & Humanities · Day 14: Translation, adaptation and cultural context: Applied problem-solving and evidence review
 
@@ -1653,6 +1767,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Compare literal, idiomatic and adaptive translation choices and document register, audience and cultural references. Use a bilingual dictionary and a monolingual reference rather than relying on machine translation alone. **Evidence:** submit a short annotated translation with alternatives and translator's note. **Further study:** [Collins French–English](https://www.collinsdictionary.com/dictionary/english-french), [Le Robert](https://www.lerobert.com/) and [CNRTL](https://www.cnrtl.fr/).
 
 
 ## Arts & Humanities · Day 15: Philosophy of science and evidence: Advanced concept and worked method
@@ -1671,6 +1787,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Evaluate how observation, measurement, model choice and background theory shape scientific claims. Distinguish a model's predictive usefulness from proof that it is the only possible explanation. **Evidence:** submit an argument map and a critique of one scientific model's assumptions. **Further study:** [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/).
+
 
 ## Arts & Humanities · Day 16: Media literacy and visual analysis: Applied problem-solving and evidence review
 
@@ -1687,6 +1805,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Verify image origin, date, cropping, caption and publication context before interpreting a visual claim. Use reverse-search alternatives or metadata where available, and avoid presenting uncertain identification as fact. **Evidence:** submit an image provenance report and a visual rhetoric analysis. **Further study:** [Wikimedia Commons](https://commons.wikimedia.org/) and [Europeana](https://www.europeana.eu/).
 
 
 ## Arts & Humanities · Day 17: Archives, provenance and oral history ethics: Advanced concept and worked method
@@ -1705,6 +1825,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Draft an oral-history consent script, storage plan and anonymisation approach. Explain ownership, withdrawal, access restrictions and the risk of retraumatisation; participation must be voluntary. **Evidence:** submit an ethics protocol and a mock interview guide without collecting real testimony for this exercise. **Further study:** [UNESCO Memory of the World](https://www.unesco.org/en/memory-world).
+
 
 ## Arts & Humanities · Day 18: African intellectual histories and decolonial critique: Applied problem-solving and evidence review
 
@@ -1721,6 +1843,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Compare primary texts and scholarship from African intellectual traditions while attending to language, colonial archives, translation and historical context. Avoid treating Africa as culturally or intellectually uniform. **Evidence:** submit a comparative source analysis that includes at least one African-authored primary or scholarly source. **Further study:** [SOAS](https://www.soas.ac.uk/) and [DOAB](https://www.doabooks.org/).
 
 
 ## Arts & Humanities · Day 19: Digital humanities and textual interpretation: Advanced concept and worked method
@@ -1739,6 +1863,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Compare close reading with corpus-based pattern discovery and explain why frequency is not equivalent to meaning. Document corpus selection, tokenisation, stop words and limitations. **Evidence:** submit a small reproducible text-analysis notebook and a close-reading check of its result. **Further study:** [Voyant Tools](https://voyant-tools.org/) and [Project Gutenberg](https://www.gutenberg.org/).
+
 
 ## Arts & Humanities · Day 20: Public scholarship and critical communication: Applied problem-solving and evidence review
 
@@ -1755,6 +1881,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Translate a research finding for a non-specialist audience without removing uncertainty or changing its meaning. Provide context, define terms, cite sources and separate established evidence from interpretation. **Evidence:** submit a 700-word public explainer and a short note describing editorial choices. **Further study:** [Zotero](https://www.zotero.org/) and [OpenLearn](https://www.open.edu/openlearn/).
 
 
 ## Social Sciences · Day 13: Causal diagrams and confounding: Advanced concept and worked method
@@ -1773,6 +1901,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Draw directed acyclic graphs for confounding, mediation and collider bias. Use the graph to justify a minimal adjustment set and explain why controlling for a collider can create a spurious association. **Evidence:** submit two alternative DAGs and defend the adjustment strategy. **Further study:** [DAGitty](https://www.dagitty.net/) and [World Bank DIME](https://www.worldbank.org/en/research/dime).
+
 
 ## Social Sciences · Day 14: Regression interpretation and diagnostics: Applied problem-solving and evidence review
 
@@ -1789,6 +1919,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Compare linear and logistic model interpretation and inspect residuals, influential observations and functional form. State the target population and avoid causal language when the design does not support it. **Evidence:** submit a reproducible R analysis with diagnostics and cautious interpretation. **Further study:** [R Project](https://www.r-project.org/) and [UCLA IDRE](https://stats.oarc.ucla.edu/).
 
 
 ## Social Sciences · Day 15: Survey design, sampling and weighting: Advanced concept and worked method
@@ -1807,6 +1939,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Build a sampling plan that addresses strata, clusters, nonresponse and unequal selection probabilities. Explain how weights affect estimates and variance, and document questionnaire translation and pilot testing. **Evidence:** submit a sampling protocol and a data dictionary. **Further study:** [Ghana Statistical Service](https://statsghana.gov.gh/) and [UK Data Service](https://ukdataservice.ac.uk/).
+
 
 ## Social Sciences · Day 16: Qualitative coding and thematic analysis: Applied problem-solving and evidence review
 
@@ -1823,6 +1957,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Create an initial codebook, apply it consistently to a short anonymised text sample and revise codes when evidence does not fit. Document reflexivity, disagreements and negative cases rather than forcing consensus. **Evidence:** submit the codebook, coded excerpt and analytic memo. **Further study:** [SAGE Research Methods](https://methods.sagepub.com/).
 
 
 ## Social Sciences · Day 17: Policy implementation and evaluation: Advanced concept and worked method
@@ -1841,6 +1977,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Distinguish policy design from implementation and identify actors, resources, incentives and bottlenecks. Build a logic model linking inputs, activities, outputs and outcomes, then define measurable indicators. **Evidence:** submit an implementation map and an evaluation question with a defensible comparison strategy. **Further study:** [World Bank DIME](https://www.worldbank.org/en/research/dime).
+
 
 ## Social Sciences · Day 18: Development indicators and inequality: Applied problem-solving and evidence review
 
@@ -1857,6 +1995,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Compare absolute and relative poverty, inequality measures and multidimensional indicators. Explain how aggregation can hide regional, gender or age differences and inspect disaggregation before making claims. **Evidence:** submit a Ghana data dashboard or chart with source notes and limitations. **Further study:** [Ghana Statistical Service](https://statsghana.gov.gh/) and [World Bank Data](https://data.worldbank.org/).
 
 
 ## Social Sciences · Day 19: Governance, institutions and accountability: Advanced concept and worked method
@@ -1875,6 +2015,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Analyse accountability through rules, information, enforcement and citizen voice. Compare formal oversight mechanisms with practical implementation and distinguish an institutional indicator from direct evidence of individual conduct. **Evidence:** submit a governance case brief supported by primary documents and a counterargument. **Further study:** [World Bank Worldwide Governance Indicators](https://www.worldbank.org/en/publication/worldwide-governance-indicators).
+
 
 ## Social Sciences · Day 20: Research ethics and mixed-method synthesis: Applied problem-solving and evidence review
 
@@ -1891,6 +2033,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Integrate quantitative patterns with qualitative explanation while preserving contradictions and uncertainty. Protect identities, minimise sensitive data and obtain ethics review before real human-subject recruitment. **Evidence:** submit a mixed-methods synthesis matrix and a protocol appendix. **Further study:** [UK Data Service](https://ukdataservice.ac.uk/) and [World Bank DIME](https://www.worldbank.org/en/research/dime).
 
 
 ## Business & Management · Day 13: Financial ratio and cash-flow analysis: Advanced concept and worked method
@@ -1909,6 +2053,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Compare current, quick, gross-margin, operating-margin and leverage ratios across time and peer context. Explain how accounting policy and seasonality can distort comparisons. **Evidence:** submit a ratio dashboard with a cash-flow interpretation and two caveats. **Further study:** [OpenStax Principles of Accounting](https://openstax.org/details/books/principles-financial-accounting).
+
 
 ## Business & Management · Day 14: Capital budgeting and net present value: Applied problem-solving and evidence review
 
@@ -1925,6 +2071,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Build project cash flows with initial investment, working capital, tax assumptions and terminal value where appropriate. Test optimistic, base and downside cases and explain why an IRR can mis-rank mutually exclusive projects. **Evidence:** submit a model with sensitivity analysis and a recommendation. **Further study:** [OpenStax Principles of Finance](https://openstax.org/details/books/principles-finance).
 
 
 ## Business & Management · Day 15: Market segmentation and positioning: Advanced concept and worked method
@@ -1943,6 +2091,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Segment by needs and behaviour as well as demographics, assess segment attractiveness and choose a clear positioning proposition. Test whether the proposed differentiation is credible and relevant to the target customer. **Evidence:** submit a segmentation table, positioning statement and evidence plan. **Further study:** [OpenStax Principles of Marketing](https://openstax.org/details/books/principles-marketing).
+
 
 ## Business & Management · Day 16: Operations bottlenecks and quality control: Applied problem-solving and evidence review
 
@@ -1959,6 +2109,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Identify the constraint that limits throughput and distinguish common-cause variation from special-cause signals. Use a simple control chart cautiously and explain what action should follow a signal. **Evidence:** submit a process map, control chart and improvement hypothesis. **Further study:** [OpenStax Principles of Management](https://openstax.org/details/books/principles-management).
 
 
 ## Business & Management · Day 17: Supply-chain risk and inventory policy: Advanced concept and worked method
@@ -1977,6 +2129,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Compare reorder point, safety stock and periodic review under demand and lead-time uncertainty. Assess supplier concentration, transport disruption, currency exposure and ethical sourcing. **Evidence:** submit an inventory calculation and a risk mitigation matrix. **Further study:** [World Bank Logistics Performance Index](https://lpi.worldbank.org/) and [Ghana Statistical Service](https://statsghana.gov.gh/).
+
 
 ## Business & Management · Day 18: Human-resource performance and inclusion: Applied problem-solving and evidence review
 
@@ -1993,6 +2147,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Design performance measures that are relevant, controllable and fair. Check for bias in recruitment, evaluation and promotion and consider reasonable accommodation and employee voice. **Evidence:** submit a balanced scorecard and an inclusion audit checklist. **Further study:** [OpenStax Organizational Behavior](https://openstax.org/details/books/organizational-behavior) and [ILO](https://www.ilo.org/).
 
 
 ## Business & Management · Day 19: Corporate governance and business ethics: Advanced concept and worked method
@@ -2011,6 +2167,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Analyse conflicts of interest, disclosure, accountability and stakeholder duties in a realistic case. Distinguish legal compliance from ethical responsibility and document how decisions are escalated. **Evidence:** submit a board-level case memo and a conflict-of-interest register. **Further study:** [OECD Corporate Governance](https://www.oecd.org/corporate/) and [Ghana SEC](https://sec.gov.gh/).
+
 
 ## Business & Management · Day 20: Strategy execution and performance measurement: Applied problem-solving and evidence review
 
@@ -2027,4 +2185,6 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Translate strategy into objectives, leading and lagging indicators, owners, milestones and review cadence. Avoid KPI gaming by pairing quantity with quality, customer and risk measures. **Evidence:** submit a strategy map, balanced scorecard and quarterly review agenda. **Further study:** [OpenStax Principles of Management](https://openstax.org/details/books/principles-management) and [Wharton Academics](https://undergrad.wharton.upenn.edu/academics/).
 
