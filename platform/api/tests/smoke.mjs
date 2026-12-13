@@ -149,7 +149,7 @@ try {
   }});
   courseId = created.course.id;
   const forumSpaces = await request('/api/forums', { token: learnerToken });
-  assert(forumSpaces.categories?.some(item => item.slug === 'university-commons') && forumSpaces.categories?.some(item => item.slug === 'computer-science'), 'The forum directory must include Commons and faculty spaces.');
+  assert(forumSpaces.categories?.some(item => item.slug === 'university-commons') && forumSpaces.categories?.some(item => item.slug === 'computer-science') && forumSpaces.categories?.some(item => item.slug === 'physics') && forumSpaces.categories?.some(item => item.slug === 'chemistry'), 'The forum directory must include Commons and distinct faculty spaces for Physics and Chemistry.');
   const instructorForumSpaces = await request('/api/forums', { token: instructorToken });
   const courseForumSlug = 'course-' + created.course.slug;
   assert(instructorForumSpaces.categories?.some(item => item.slug === courseForumSlug), 'Faculty must be able to discover course discussion spaces.');

@@ -842,6 +842,8 @@ const forumFacultySpaces = [
   { slug: "engineering", name: "Engineering", kind: "FACULTY", description: "Engineering design, modelling, laboratories, systems and professional practice." },
   { slug: "life-sciences", name: "Life Sciences & Biology", kind: "FACULTY", description: "Biology, genetics, ecology, physiology, biotechnology and bioinformatics." },
   { slug: "mathematics", name: "Mathematics", kind: "FACULTY", description: "Pure and applied mathematics, statistics, proofs, modelling and computation." },
+  { slug: "physics", name: "Physics", kind: "FACULTY", description: "Mechanics, electromagnetism, waves, quantum theory, astrophysics, experiments and computational physics." },
+  { slug: "chemistry", name: "Chemistry", kind: "FACULTY", description: "Organic, inorganic, physical, analytical, materials and computational chemistry, laboratory practice and safety." },
   { slug: "physical-sciences", name: "Physical Sciences", kind: "FACULTY", description: "Physics, chemistry, materials, experiments and computational science." },
   { slug: "social-sciences", name: "Social Sciences", kind: "FACULTY", description: "Sociology, psychology, economics, politics, public policy and research methods." }
 ];
