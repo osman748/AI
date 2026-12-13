@@ -118,6 +118,7 @@ app.get("/api/health/ready", asyncRoute(async (_req, res) => {
 }));
 
 const researchLimiter = rateLimit({ windowMs: 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false });
+const supportLimiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 5, standardHeaders: true, legacyHeaders: false });
 app.get("/api/research/search", researchLimiter, asyncRoute(async (req, res) => {
   const parsed = z.object({ q: z.string().trim().min(2).max(300), source: z.enum(["both", "crossref", "semantic"]).default("both") }).safeParse(req.query);
   if (!parsed.success) return res.status(400).json({ error: "Provide a search query between 2 and 300 characters." });
@@ -510,14 +511,23 @@ app.get("/api/instructor/quizzes/:quizId/attempts", authenticate, allowRoles("IN
 }));
 
 app.post("/api/assignments/:assignmentId/submissions", authenticate, asyncRoute(async (req, res) => {
-  const parsed = z.object({ content: z.string().trim().min(1).max(50000) }).safeParse(req.body);
-  if (!parsed.success) return res.status(400).json({ error: "Submission content is required (maximum 50,000 characters)." });
+  const parsed = z.object({
+    content: z.string().trim().max(50000).default(""),
+    attachmentIds: z.array(z.string().trim().min(1).max(128)).max(5).default([])
+  }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Provide a response of up to 50,000 characters and no more than five attachments." });
+  const attachmentIds = [...new Set(parsed.data.attachmentIds)];
+  if (!parsed.data.content && attachmentIds.length === 0) return res.status(400).json({ error: "Write a response or attach at least one document before submitting." });
   const assignment = await prisma.assignment.findFirst({ where: { id: req.params.assignmentId, published: true } });
   if (!assignment) return res.status(404).json({ error: "Assignment not found." });
   const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: req.user!.id, courseId: assignment.courseId } } });
-  if (!enrollment && req.user!.role === "LEARNER") return res.status(403).json({ error: "Course enrolment required." });
-  const submission = await prisma.submission.create({ data: { assignmentId: assignment.id, learnerId: req.user!.id, content: parsed.data.content } });
-  await audit(req, "ASSIGNMENT_SUBMITTED", "Submission", submission.id);
+  if ((!enrollment || enrollment.status !== "ACTIVE") && req.user!.role === "LEARNER") return res.status(403).json({ error: "An active course enrolment is required." });
+  if (attachmentIds.length) {
+    const owned = await prisma.fileAsset.findMany({ where: { id: { in: attachmentIds }, ownerId: req.user!.id }, select: { id: true } });
+    if (owned.length !== attachmentIds.length) return res.status(403).json({ error: "One or more attachments are unavailable or do not belong to your account." });
+  }
+  const submission = await prisma.submission.create({ data: { assignmentId: assignment.id, learnerId: req.user!.id, content: parsed.data.content, attachmentIds } });
+  await audit(req, "ASSIGNMENT_SUBMITTED", "Submission", submission.id, { attachmentCount: attachmentIds.length });
   return res.status(201).json({ submission });
 }));
 
@@ -532,7 +542,10 @@ app.get("/api/me/submissions", authenticate, asyncRoute(async (req, res) => {
 
 app.get("/api/instructor/submissions", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (_req, res) => {
   const submissions = await prisma.submission.findMany({ include: { learner: { select: { id: true, name: true, email: true } }, assignment: { select: { id: true, title: true, maxPoints: true, course: { select: { title: true } } } } }, orderBy: { submittedAt: "asc" } });
-  return res.json({ submissions });
+  const attachmentIds = [...new Set(submissions.flatMap(item => item.attachmentIds))];
+  const assets = attachmentIds.length ? await prisma.fileAsset.findMany({ where: { id: { in: attachmentIds } }, select: { id: true, fileName: true, contentType: true, sizeBytes: true } }) : [];
+  const assetById = new Map(assets.map(asset => [asset.id, asset]));
+  return res.json({ submissions: submissions.map(item => ({ ...item, attachments: item.attachmentIds.map(id => assetById.get(id)).filter(Boolean) })) });
 }));
 
 app.post("/api/instructor/submissions/:submissionId/grade", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
@@ -598,16 +611,28 @@ app.get("/api/certificates/:certificateNumber/verify", asyncRoute(async (req, re
 }));
 
 const allowedFileTypes = ["application/pdf", "text/plain", "text/csv", "image/jpeg", "image/png", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"] as const;
+const fileTypeByExtension: Record<string, typeof allowedFileTypes[number]> = {
+  pdf: "application/pdf", txt: "text/plain", csv: "text/csv", jpg: "image/jpeg", jpeg: "image/jpeg",
+  png: "image/png", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+};
 app.post("/api/files", authenticate, asyncRoute(async (req, res) => {
   const parsed = z.object({
     fileName: z.string().trim().min(1).max(255),
-    contentType: z.enum(allowedFileTypes),
+    contentType: z.string().trim().max(255).default(""),
     sizeBytes: z.number().int().min(1).max(20 * 1024 * 1024)
   }).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Use a PDF, text, CSV, JPG, PNG, DOCX or XLSX file up to 20 MB." });
+  const extension = parsed.data.fileName.split(".").pop()?.toLowerCase() || "";
+  const inferredType = fileTypeByExtension[extension];
+  const declaredType = parsed.data.contentType;
+  const contentType = allowedFileTypes.includes(declaredType as typeof allowedFileTypes[number]) ? declaredType : inferredType;
+  if (!contentType || (declaredType && declaredType !== "application/octet-stream" && declaredType !== contentType)) {
+    return res.status(400).json({ error: "The file type is not supported. Choose a PDF, TXT, CSV, JPG, PNG, DOCX or XLSX file." });
+  }
   const safeName = parsed.data.fileName.replace(/[^a-zA-Z0-9._-]+/g, "_").slice(0, 120) || "attachment";
   const objectKey = `uploads/${req.user!.id}/${randomUUID()}-${safeName}`;
-  const asset = await prisma.fileAsset.create({ data: { ownerId: req.user!.id, objectKey, fileName: parsed.data.fileName, contentType: parsed.data.contentType, sizeBytes: parsed.data.sizeBytes } });
+  const asset = await prisma.fileAsset.create({ data: { ownerId: req.user!.id, objectKey, fileName: parsed.data.fileName, contentType, sizeBytes: parsed.data.sizeBytes } });
   await audit(req, "FILE_ASSET_CREATED", "FileAsset", asset.id, { contentType: asset.contentType, sizeBytes: asset.sizeBytes });
   return res.status(201).json({ asset: { id: asset.id, fileName: asset.fileName, contentType: asset.contentType, sizeBytes: asset.sizeBytes, createdAt: asset.createdAt } });
 }));
@@ -666,7 +691,11 @@ app.put("/api/files/:fileId/content", authenticate, express.raw({ type: "applica
 app.get("/api/files/:fileId/content", authenticate, asyncRoute(async (req, res) => {
   const asset = await prisma.fileAsset.findUnique({ where: { id: req.params.fileId } });
   if (!asset) return res.status(404).json({ error: "File not found." });
-  if (asset.ownerId !== req.user!.id && req.user!.role !== "ADMIN") return res.status(403).json({ error: "You cannot download this file." });
+  let permitted = asset.ownerId === req.user!.id || req.user!.role === "ADMIN";
+  if (!permitted && req.user!.role === "INSTRUCTOR") {
+    permitted = Boolean(await prisma.submission.findFirst({ where: { attachmentIds: { has: asset.id } }, select: { id: true } }));
+  }
+  if (!permitted) return res.status(403).json({ error: "You cannot download this file." });
   try {
     const downloaded = await s3.send(new GetObjectCommand({ Bucket: storageBucket, Key: asset.objectKey }));
     const bytes = Buffer.from(await downloaded.Body?.transformToByteArray() ?? []);
@@ -685,6 +714,8 @@ app.delete("/api/files/:fileId", authenticate, asyncRoute(async (req, res) => {
   const asset = await prisma.fileAsset.findUnique({ where: { id: req.params.fileId } });
   if (!asset) return res.status(404).json({ error: "File not found." });
   if (asset.ownerId !== req.user!.id && req.user!.role !== "ADMIN") return res.status(403).json({ error: "You cannot delete this file." });
+  const attached = await prisma.submission.findFirst({ where: { attachmentIds: { has: asset.id } }, select: { id: true } });
+  if (attached) return res.status(409).json({ error: "This file is attached to a submitted assignment and cannot be deleted." });
   try {
     await s3.send(new DeleteObjectCommand({ Bucket: storageBucket, Key: asset.objectKey }));
     await prisma.fileAsset.delete({ where: { id: asset.id } });
@@ -693,6 +724,46 @@ app.delete("/api/files/:fileId", authenticate, asyncRoute(async (req, res) => {
   } catch (error) {
     return res.status(503).json({ error: error instanceof Error ? error.message : "Private file storage is unavailable." });
   }
+}));
+
+app.post("/api/support", authenticate, supportLimiter, asyncRoute(async (req, res) => {
+  const parsed = z.object({
+    category: z.enum(["ACCOUNT", "COURSE", "ASSIGNMENT", "UPLOAD", "ACCESSIBILITY", "OTHER"]),
+    subject: z.string().trim().min(4).max(160),
+    message: z.string().trim().min(10).max(5000)
+  }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Choose a category and provide a subject and message (10–5,000 characters)." });
+  const ticketId = randomUUID();
+  await prisma.auditEvent.create({
+    data: {
+      actorId: req.user!.id, action: "SUPPORT_REQUESTED", entity: "SupportRequest", entityId: ticketId,
+      metadata: { category: parsed.data.category, subject: parsed.data.subject, message: parsed.data.message } as Prisma.InputJsonValue,
+      ipAddress: req.ip ?? null
+    }
+  });
+  let emailQueued = false;
+  if (emailConfigured() && process.env.NOVA_SUPPORT_EMAIL) {
+    try {
+      const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: process.env.EMAIL_FROM,
+          to: [process.env.NOVA_SUPPORT_EMAIL],
+          subject: "[Nova support] " + parsed.data.subject,
+          text: `Ticket: ${ticketId}\nFrom: ${req.user!.name} <${req.user!.email}>\nCategory: ${parsed.data.category}\n\n${parsed.data.message}`
+        })
+      });
+      emailQueued = response.ok;
+      if (!response.ok) console.error("Nova support email provider rejected a support request (HTTP " + response.status + ").");
+    } catch {
+      console.error("Nova support email delivery failed; request remains in the administrator support queue.");
+    }
+  }
+  return res.status(202).json({
+    ticketId, emailQueued,
+    message: emailQueued ? "Your message was sent to Nova support." : "Your message was saved to Nova's support queue. Email forwarding is not configured yet."
+  });
 }));
 
 app.get("/api/research-notes", authenticate, asyncRoute(async (req, res) => {
