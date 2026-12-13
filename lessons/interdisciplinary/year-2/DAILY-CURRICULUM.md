@@ -1,6 +1,6 @@
 # Nova interdisciplinary Year 2 curricula
 
-**Open resources:** [Nova's curated open academic resource catalogue](../../../docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](../../../docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
+**Open resources:** [Nova's curated open academic resource catalogue](../https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](../https://github.com/osman748/AI/blob/main/docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
 
 
 Year 2 assumes the Year 1 foundations in each discipline. Each study day includes a conceptual target, an applied task and a check for understanding. Instructors should adapt examples to local context and verify jurisdiction-specific requirements before teaching regulated practice.
