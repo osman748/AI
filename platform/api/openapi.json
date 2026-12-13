@@ -4454,6 +4454,66 @@
           }
         }
       }
+    },
+    "/api/forums/policy": {
+      "get": {
+        "operationId": "get_forum_policy_acceptance",
+        "tags": [
+          "Community"
+        ],
+        "summary": "Get the current community policy version and the authenticated user's acceptance status.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Policy status or acceptance recorded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required."
+          }
+        }
+      }
+    },
+    "/api/forums/policy/accept": {
+      "post": {
+        "operationId": "accept_forum_policy",
+        "tags": [
+          "Community"
+        ],
+        "summary": "Record acceptance of the current Nova Community Code of Conduct.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Policy status or acceptance recorded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required."
+          }
+        }
+      }
     }
   }
 }

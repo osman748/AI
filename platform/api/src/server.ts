@@ -829,6 +829,11 @@ app.delete("/api/files/:fileId", authenticate, asyncRoute(async (req, res) => {
 
 
 const forumLimiter = rateLimit({ windowMs: 60 * 1000, limit: 12, standardHeaders: true, legacyHeaders: false });
+const currentForumPolicyVersion = "2026-12-13";
+async function hasAcceptedForumPolicy(userId: string) {
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: { forumPolicyVersion: true, forumPolicyAcceptedAt: true } });
+  return user?.forumPolicyVersion === currentForumPolicyVersion && Boolean(user.forumPolicyAcceptedAt);
+}
 const forumFacultySpaces = [
   { slug: "university-commons", name: "University Commons", kind: "GENERAL", description: "University-wide announcements, introductions, study groups, interdisciplinary questions and social engagement." },
   { slug: "arts-humanities", name: "Arts & Humanities", kind: "FACULTY", description: "Languages, literature, history, philosophy, arts, media and cultural studies." },
@@ -862,6 +867,18 @@ const requireCourseForumAccess = async (userId: string, category: { kind: string
   const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId, courseId: category.courseId } }, select: { status: true } });
   return enrollment?.status === "ACTIVE" || enrollment?.status === "COMPLETED";
 };
+
+app.get("/api/forums/policy", authenticate, asyncRoute(async (req, res) => {
+  const user = await prisma.user.findUnique({ where: { id: req.user!.id }, select: { forumPolicyVersion: true, forumPolicyAcceptedAt: true } });
+  const accepted = user?.forumPolicyVersion === currentForumPolicyVersion && Boolean(user.forumPolicyAcceptedAt);
+  return res.json({ policyVersion: currentForumPolicyVersion, accepted, acceptedAt: accepted ? user!.forumPolicyAcceptedAt : null });
+}));
+
+app.post("/api/forums/policy/accept", authenticate, asyncRoute(async (req, res) => {
+  const user = await prisma.user.update({ where: { id: req.user!.id }, data: { forumPolicyVersion: currentForumPolicyVersion, forumPolicyAcceptedAt: new Date() }, select: { forumPolicyAcceptedAt: true } });
+  await audit(req, "FORUM_POLICY_ACCEPTED", "User", req.user!.id, { policyVersion: currentForumPolicyVersion });
+  return res.json({ policyVersion: currentForumPolicyVersion, accepted: true, acceptedAt: user.forumPolicyAcceptedAt });
+}));
 
 app.get("/api/forums", authenticate, asyncRoute(async (_req, res) => {
   await ensureForumCategories();
@@ -905,6 +922,7 @@ app.get("/api/forums/:slug/threads/:threadId", authenticate, asyncRoute(async (r
 app.post("/api/forums/:slug/threads", authenticate, forumLimiter, asyncRoute(async (req, res) => {
   const parsed = forumThreadSchema.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Enter a title and a message with sufficient detail." });
+  if (!(await hasAcceptedForumPolicy(req.user!.id))) return res.status(428).json({ error: "Review and accept the current Nova Community Code of Conduct before posting." });
   await ensureForumCategories();
   const category = await prisma.forumCategory.findUnique({ where: { slug: String(req.params.slug) } });
   if (!category) return res.status(404).json({ error: "Discussion space not found." });
@@ -919,6 +937,7 @@ app.post("/api/forums/:slug/threads", authenticate, forumLimiter, asyncRoute(asy
 app.post("/api/forums/:slug/threads/:threadId/replies", authenticate, forumLimiter, asyncRoute(async (req, res) => {
   const parsed = forumReplySchema.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Enter a reply between 2 and 10,000 characters." });
+  if (!(await hasAcceptedForumPolicy(req.user!.id))) return res.status(428).json({ error: "Review and accept the current Nova Community Code of Conduct before replying." });
   const category = await prisma.forumCategory.findUnique({ where: { slug: String(req.params.slug) } });
   if (!category) return res.status(404).json({ error: "Discussion space not found." });
   if (!(await requireCourseForumAccess(req.user!.id, category))) return res.status(403).json({ error: "Enrol in this course before replying." });

@@ -139,3 +139,5 @@
 @media(max-width:520px){.search-controls{grid-template-columns:1fr}.search-controls input{grid-column:auto}}
 
 .resource-cost{font-size:10px!important;color:#456b5e!important;background:#f1f6f2;padding:7px 9px;border-radius:6px;margin:0 0 8px!important}.resource-cost strong{font-weight:700;color:#345f52}
+
+.community-policy-accept{margin-bottom:18px;border-left:4px solid #397c65}.community-policy-accept p{font-size:12px;line-height:1.7;color:#667b73}.community-policy-check{display:flex;align-items:flex-start;gap:9px;margin:14px 0;font-size:12px;color:#38564c}.community-policy-check input{margin-top:2px;accent-color:#2b6b58}
