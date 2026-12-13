@@ -4,11 +4,19 @@ const courses = [
   {
     discipline: "Mathematics",
     file: "lessons/mathematics/year-3/TEACHING-EXPANSION.md",
+    importerPath: "lessons/mathematics/year-3/TEACHING-EXPANSION.md",
     required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
   },
   {
     discipline: "Physics",
     file: "lessons/physics/year-3/TEACHING-EXPANSION.md",
+    importerPath: "lessons/physics/year-3/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Engineering",
+    file: "lessons/engineering/year-3/TEACHING-EXPANSION.md",
+    importerPath: "lessons/engineering/year-3/TEACHING-EXPANSION.md",
     required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
   }
 ];
@@ -41,7 +49,7 @@ for (const course of courses) {
       failures.push(`${course.discipline} ${title}: generic placeholder language detected`);
     }
   }
-  const mapped = importer.includes(`${course.discipline}: "lessons/${course.discipline === "Mathematics" ? "mathematics" : "physics"}/year-3/TEACHING-EXPANSION.md"`);
+  const mapped = importer.includes(`${course.discipline}: "${course.importerPath}"`);
   if (!mapped) failures.push(`${course.discipline}: importer mapping is missing`);
   console.log(`${course.discipline}: ${sections.length}/20 daily lessons; ${sections.filter(section => section.includes("**Self-check answer:**") && section.includes("**Study references:**")).length}/20 answer-and-reference complete.`);
 }
@@ -50,5 +58,5 @@ if (failures.length) {
   for (const failure of failures) console.error("FAIL: " + failure);
   process.exitCode = 1;
 } else {
-  console.log("PASS: Year 3 Mathematics and Physics each contain 20 sequential, importer-mapped lessons with worked teaching, keyed formative checks and day-level references.");
+  console.log("PASS: expanded Year 3 faculty courses each contain 20 sequential, importer-mapped lessons with worked teaching, keyed formative checks and day-level references.");
 }
