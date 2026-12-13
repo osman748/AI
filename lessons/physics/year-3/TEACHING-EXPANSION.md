@@ -369,7 +369,7 @@ For a mass-spring oscillator, measure the period for several attached masses. Th
 
 ## References and access notes
 
-1. MIT OpenCourseWare, [8.01SC Classical Mechanics](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/). Free-to-read course materials; use the lectures relevant to Newtonian mechanics, energy, momentum and rotation.
+1. MIT OpenCourseWare, [8.09 Classical Mechanics III](https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/). Advanced undergraduate lecture notes covering Lagrangian and Hamiltonian mechanics, constraints and rigid-body dynamics; free-to-read materials. The [8.01SC Classical Mechanics](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/) course is a useful prerequisite/revision source, not the principal advanced reference.
 2. MIT OpenCourseWare, [8.03SC Physics III: Vibrations and Waves](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/). Free-to-read course materials for oscillations, waves and normal modes.
 3. MIT OpenCourseWare, [8.044 Statistical Physics I](https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/). Free-to-read course materials for statistical physics and thermal foundations.
 4. MIT OpenCourseWare, [8.02 Physics II: Electricity and Magnetism](https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/). Free-to-read foundational course materials for fields, circuits and induction; use as a prerequisite/revision source and supplement with more advanced faculty-selected readings.
