@@ -2,6 +2,20 @@
 
 Express + TypeScript API, PostgreSQL and Prisma. This is the first persistent backend slice for Nova's independent learning platform.
 
+## REST API reference
+
+The API is documented in the OpenAPI 3.1 specification at [openapi.json](./openapi.json). It inventories all 56 registered operations across 50 paths, including authentication, courses, lessons, quizzes, assignments, evidence, certificates, private files, research, support and administration. The specification is an endpoint inventory; endpoint-specific field validation and response contracts remain authoritative in the implementation and tests.
+
+Production base URL: https://nova-api-nnq6.onrender.com
+
+- Liveness: `GET /api/health`
+- Readiness (database and feature flags): `GET /api/health/ready`
+- Authentication: register or log in, then send `Authorization: Bearer <token>` to protected endpoints.
+- CORS: set `FRONTEND_ORIGIN` to the exact trusted frontend origin(s), comma-separated.
+- Public scholarly search: `GET /api/research/search?q=<query>` uses Crossref and Semantic Scholar; provider availability can vary.
+
+The API is already deployed as a Render web service. Do not expose database or object-storage credentials in browser code. Use HTTPS and keep all secrets in the hosting provider's environment settings.
+
 ## Local setup
 1. Install Node.js 22+ and Docker.
 2. Copy `.env.example` to `.env`; set a unique random `JWT_SECRET` of at least 32 characters.
