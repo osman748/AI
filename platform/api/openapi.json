@@ -1957,7 +1957,12 @@
           "500": {
             "description": "Unexpected server error."
           }
-        }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
       }
     },
     "/api/quizzes/{quizId}/attempts": {
