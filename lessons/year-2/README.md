@@ -1,5 +1,8 @@
 # Year 2 — Object-Oriented Architecture & Low-Level Memory Models
 
+**Open resources:** [Nova's curated open academic resource catalogue](../../docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](../../docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
+
+
 **Teaching sequence:** 20 instructional days, aligned to the supplied October 2026 curriculum. The source PDF defines the scope; lesson explanations, labs and assessments below are teaching expansions. Verify local tool availability and never submit private or unauthorized network captures.
 
 ## Learning outcomes
