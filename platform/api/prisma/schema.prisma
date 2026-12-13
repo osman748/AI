@@ -135,6 +135,7 @@ model Submission {
   assignmentId String
   learnerId    String
   content      String
+  attachmentIds String[] @default([])
   status       SubmissionStatus @default(SUBMITTED)
   score        Float?
   feedback     String?
