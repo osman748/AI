@@ -127,7 +127,7 @@ const novaEmailFrom = () => {
   if (!configured) return "";
   const address = configured.match(/<([^<>]+)>/)?.[1]?.trim() || configured;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) return "";
-  return `Nova Learning <${address}>`;
+  return "Nova Learning <" + address + ">";
 };
 const googleMailBridgeConfigured = () => Boolean(process.env.GOOGLE_APPS_SCRIPT_MAIL_URL && process.env.GOOGLE_APPS_SCRIPT_SHARED_SECRET && process.env.FRONTEND_ORIGIN);
 const resendConfigured = () => Boolean(process.env.RESEND_API_KEY && novaEmailFrom() && process.env.FRONTEND_ORIGIN);
@@ -137,16 +137,19 @@ const frontendPublicUrl = () => (process.env.FRONTEND_ORIGIN || "https://nova-we
 const hashAuthToken = (token: string) => createHash("sha256").update(token).digest("hex");
 async function deliverAuthEmail(to: string, subject: string, link: string, action: string) {
   if (!emailConfigured()) throw new Error("Email delivery is not configured. Configure the Nova Google mail bridge or Resend.");
-  const html = `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto"><h2>Nova account security</h2><p>Use the link below to ${action}. It expires automatically and can be used only once.</p><p><a href="${link}">Continue to Nova</a></p><p>If you did not request this, ignore this email.</p></div>`;
+  const html = '<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto"><h2>Nova account security</h2><p>Use the link below to ' + action + '. It expires automatically and can be used only once.</p><p><a href="' + link + '">Continue to Nova</a></p><p>If you did not request this, ignore this email.</p></div>';
   if (googleMailBridgeConfigured()) {
-    const response = await fetch(process.env.GOOGLE_APPS_SCRIPT_MAIL_URL!, {
+    const bridgeUrl = process.env.GOOGLE_APPS_SCRIPT_MAIL_URL || "";
+    const bridgeSecret = process.env.GOOGLE_APPS_SCRIPT_SHARED_SECRET || "";
+    const response = await fetch(bridgeUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: "Bearer " + process.env.GOOGLE_APPS_SCRIPT_SHARED_SECRET },
-      body: JSON.stringify({ secret: process.env.GOOGLE_APPS_SCRIPT_SHARED_SECRET, to, subject, html, text: `Use this link to ${action}: ${link}\n\nIf you did not request this, ignore this email.` })
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + bridgeSecret },
+      body: JSON.stringify({ secret: bridgeSecret, to, subject, html, text: "Use this link to " + action + ": " + link + "\\n\\nIf you did not request this, ignore this email." })
     });
     if (!response.ok) throw new Error("Google mail bridge rejected the message (HTTP " + response.status + ").");
-    const result = await response.json() as { ok?: boolean };
-    if (!result.ok) throw new Error("Google mail bridge did not confirm delivery acceptance.");
+    const resultText = await response.text();
+    const result = JSON.parse(resultText);
+    if (result.ok !== true) throw new Error("Google mail bridge did not confirm delivery acceptance.");
     return;
   }
   const response = await fetch("https://api.resend.com/emails", {
