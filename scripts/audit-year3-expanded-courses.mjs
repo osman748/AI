@@ -63,8 +63,8 @@ for (const course of courses) {
   }
   for (const [index, section] of sections.entries()) {
     const title = section.split("\n")[0];
-    const lessonBody = section.split(/^#{1,2}\s+(?:Unit\s+\d+|Course assessment rubric|References and access notes|Faculty release checklist)\b/m)[0];
-    if (/^#{1,2}\s+(?:Unit\s+\d+|Course assessment rubric|References and access notes|Faculty release checklist)\b/m.test(lessonBody)) {
+    const lessonBody = section.split(/^#{1,2}\s+(?:Unit\s+\d+|Integrated capstone|Assessment rubric|Course assessment rubric|References and access notes|Faculty release checklist)\b/m)[0];
+    if (/^#{1,2}\s+(?:Unit\s+\d+|Integrated capstone|Assessment rubric|Course assessment rubric|References and access notes|Faculty release checklist)\b/m.test(lessonBody)) {
       failures.push(`${course.discipline} ${title}: course-level section leaked into a lesson`);
     }
     for (const label of course.required) {
