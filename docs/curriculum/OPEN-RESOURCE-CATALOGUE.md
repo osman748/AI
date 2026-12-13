@@ -2,6 +2,17 @@
 
 This catalogue prioritises free-to-access, institutionally maintained learning material, open textbooks, public research databases and reproducible tools. "Free to read" does not always mean public domain or free to redistribute: respect each publisher's licence, archive access conditions, attribution rules and dataset terms. Nova should link to source material rather than copy copyrighted chapters.
 
+## Computer Science and Software Engineering
+- [MIT OpenCourseWare Computer Science](https://ocw.mit.edu/search/?d=Electrical%20Engineering%20and%20Computer%20Science) — algorithms, systems, theory, AI and engineering course materials.
+- [OpenDSA](https://opendsa-server.cs.vt.edu/) — interactive open data structures and algorithms modules.
+- [Open Source Society University](https://github.com/ossu/computer-science) — community-maintained CS curriculum map; verify each course's current availability and prerequisites.
+- [Python documentation](https://docs.python.org/3/) and [The Rust Book](https://doc.rust-lang.org/book/) — authoritative language references.
+- [MDN Web Docs](https://developer.mozilla.org/) — web platform, HTML, CSS and JavaScript reference.
+- [Operating Systems: Three Easy Pieces](https://ostep.org/) — free online systems textbook.
+- [OWASP Top 10](https://owasp.org/www-project-top-ten/) and [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework) — security awareness and risk-management frameworks.
+- [RISC-V specifications](https://riscv.org/technical/specifications/) — open instruction-set architecture specifications.
+- [Hugging Face Learn](https://huggingface.co/learn) — free learning materials for machine learning and language-model tooling; review model and service terms separately.
+
 ## Mathematics
 - [OpenStax Mathematics](https://openstax.org/subjects/math) — open textbooks and practice; check the level and edition.
 - [MIT OpenCourseWare Mathematics](https://ocw.mit.edu/search/?d=Mathematics) — lecture notes, assignments and selected solutions.
