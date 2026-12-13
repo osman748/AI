@@ -35,8 +35,21 @@ const courses: Array<{ year: number; slug: string; files: string[]; mode: "day";
   { year: 2, slug: "social-sciences-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Social Sciences" },
   { year: 2, slug: "business-management-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Business & Management" }
 ];
+const facultyYearThreeExpansions: Record<string, string> = {
+  Mathematics: "lessons/mathematics/year-3/TEACHING-EXPANSION.md",
+  Physics: "lessons/physics/year-3/TEACHING-EXPANSION.md"
+};
+
 for (const course of extendedCourses) {
-  courses.push({ year: course.year, slug: course.slug, files: [`lessons/interdisciplinary/year-${course.year}/DAILY-CURRICULUM.md`], mode: "day", discipline: course.discipline });
+  const facultyExpansion = course.year === 3 ? facultyYearThreeExpansions[course.discipline] : undefined;
+  courses.push({
+    year: course.year,
+    slug: course.slug,
+    files: [facultyExpansion || `lessons/interdisciplinary/year-${course.year}/DAILY-CURRICULUM.md`],
+    mode: "day",
+    discipline: facultyExpansion ? undefined : course.discipline,
+    prefix: facultyExpansion ? `${course.discipline} · ` : undefined
+  });
 }
 
 function extractSections(markdown, mode, prefix = "") {
