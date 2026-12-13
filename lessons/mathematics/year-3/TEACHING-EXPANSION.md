@@ -25,17 +25,17 @@ Keep a proof notebook. For every theorem, record (1) the exact hypotheses, (2) t
 
 **Core instruction**
 
-For a nonempty set (A\subseteq\mathbb R), a number (u) is an upper bound when (x\leq u) for every (x\in A). The supremum is the *least* upper bound: it is an upper bound and no smaller number is an upper bound. It need not belong to (A). A maximum, by contrast, must be an element of (A). Completeness is the real-number property that every nonempty set bounded above has a supremum in \(\mathbb R\). The rational numbers do not have this property: the rationals less than \(\sqrt2\) have no rational supremum.
+For a nonempty set $A\subseteq\mathbb R$, a number (u) is an upper bound when $x\leq u$ for every $x\in A$. The supremum is the *least* upper bound: it is an upper bound and no smaller number is an upper bound. It need not belong to (A). A maximum, by contrast, must be an element of (A). Completeness is the real-number property that every nonempty set bounded above has a supremum in $\mathbb R$. The rational numbers do not have this property: the rationals less than $\sqrt2$ have no rational supremum.
 
 **Worked example**
 
-Let \(A=\{x\in\mathbb R:0\leq x<3\}\). Every number at least 3 is an upper bound. If \(u<3\), choose \(x=(u+3)/2\) when \(u\geq0\); then \(u<x<3\), so \(u\) is not an upper bound. Thus \(\sup A=3\), but A has no maximum.
+Let $A=\{x\in\mathbb R:0\leq x<3\}$. Every number at least 3 is an upper bound. If $0\leq u<3$, choose $x=(u+3)/2$; then $u<x<3$. If $u<0$, the element $0\in A$ already satisfies $u<0$. Thus no number below 3 is an upper bound, so $\sup A=3$, but A has no maximum.
 
-**Guided practice:** Repeat the argument for \((0,1)\), \([0,1]\), and \(\{1-1/n:n\in\mathbb N\}\). Identify which sets have maxima.
+**Guided practice:** Repeat the argument for $(0,1)$, $[0,1]$, and $\{1-1/n:n\in\mathbb N\}$. Identify which sets have maxima.
 
-**Independent work:** Prove that if \(A\subseteq B\) and both are nonempty and bounded above, then \(\sup A\leq\sup B\). Give an example showing that equality can hold even when \(A\ne B\).
+**Independent work:** Prove that if $A\subseteq B$ and both are nonempty and bounded above, then $\sup A\leq\sup B$. Give an example showing that equality can hold even when $A\ne B$.
 
-**Exit check:** Is 3 a maximum of \([0,3)\)? **Answer:** No; it is the supremum but is not in the set.
+**Exit check:** Is 3 a maximum of $[0,3)$? **Answer:** No; it is the supremum but is not in the set.
 
 **Evidence:** Submit definitions in your own words and two complete supremum proofs. Do not rely on a graph as proof.
 
@@ -48,11 +48,11 @@ Let \(A=\{x\in\mathbb R:0\leq x<3\}\). Every number at least 3 is an upper bound
 
 **Core instruction**
 
-The Archimedean property says that for every real \(x\), some natural number \(n\) satisfies \(n>x\). A useful consequence is that for every \(\varepsilon>0\), there is an integer n with \(1/n<\varepsilon\). Density says that between any two distinct real numbers there is a rational number; it does not say that every bounded rational set has a rational supremum.
+The Archimedean property says that for every real $x$, some natural number $n$ satisfies $n>x$. A useful consequence is that for every $\varepsilon>0$, there is an integer n with $1/n<\varepsilon$. Density says that between any two distinct real numbers there is a rational number; it does not say that every bounded rational set has a rational supremum.
 
 **Worked example**
 
-Let \(a<b\). Choose n so that \(n(b-a)>1\). There is an integer m with \(na<m\leq na+1\) (choose the least integer strictly greater than na). Then \(na<m<nb\), so \(a<m/n<b\). The rational \(m/n\) lies strictly between a and b.
+Let $a<b$. Choose n so that $n(b-a)>1$. There is an integer m with $na<m\leq na+1$ (choose the least integer strictly greater than na). Then $na<m<nb$, so $a<m/n<b$. The rational $m/n$ lies strictly between a and b.
 
 **Guided practice:** Find a rational strictly between 2.31 and 2.32 without using a decimal approximation as the proof.
 
@@ -65,21 +65,21 @@ Let \(a<b\). Choose n so that \(n(b-a)>1\). There is an integer m with \(na<m\le
 ## Day 3 — Epsilon language and the definition of a limit
 
 **Learning outcomes**
-- State the \(\varepsilon\)-\(\delta\) definition of a finite limit.
+- State the $\varepsilon$-$\delta$ definition of a finite limit.
 - Translate a verbal tolerance requirement into inequalities.
 - Prove a basic linear limit directly.
 
 **Core instruction**
 
-We say \(\lim_{x\to a}f(x)=L\) if for every \(\varepsilon>0\) there exists \(\delta>0\) such that, whenever \(0<|x-a|<\delta\), then \(|f(x)-L|<\varepsilon\). The order of quantifiers matters: the challenger chooses epsilon first; the proof then supplies delta, which may depend on epsilon but not on x.
+We say $\lim_{x\to a}f(x)=L$ if for every $\varepsilon>0$ there exists $\delta>0$ such that, whenever $0<|x-a|<\delta$, then $|f(x)-L|<\varepsilon$. The order of quantifiers matters: the challenger chooses epsilon first; the proof then supplies delta, which may depend on epsilon but not on x.
 
 **Worked example**
 
-For \(f(x)=5x-2\), show \(\lim_{x\to2}f(x)=8\). Since \(|f(x)-8|=5|x-2|\), choose \(\delta=\varepsilon/5\). If \(0<|x-2|<\delta\), then \(|f(x)-8|<5\delta=\varepsilon\).
+For $f(x)=5x-2$, show $\lim_{x\to2}f(x)=8$. Since $|f(x)-8|=5|x-2|$, choose $\delta=\varepsilon/5$. If $0<|x-2|<\delta$, then $|f(x)-8|<5\delta=\varepsilon$.
 
-**Guided practice:** Write the quantifiers in words before attempting \(\lim_{x\to -1}(3x+4)=1\).
+**Guided practice:** Write the quantifiers in words before attempting $\lim_{x\to -1}(3x+4)=1$.
 
-**Independent work:** Prove \(\lim_{x\to a}(mx+c)=ma+c\) for arbitrary real m,c,a. Explain separately the case m=0.
+**Independent work:** Prove $\lim_{x\to a}(mx+c)=ma+c$ for arbitrary real m,c,a. Explain separately the case m=0.
 
 **Exit check:** May delta depend on x? **Answer:** No. It must work uniformly for every x satisfying the punctured-neighbourhood condition.
 
@@ -94,15 +94,15 @@ For \(f(x)=5x-2\), show \(\lim_{x\to2}f(x)=8\). Since \(|f(x)-8|=5|x-2|\), choos
 
 **Core instruction**
 
-The triangle inequality \(|u+v|\leq|u|+|v|\) converts separate error estimates into a combined one. For products, first bound one factor near the limiting point; for quotients, ensure the denominator is nonzero and bounded away from zero in a sufficiently small neighbourhood. State these conditions rather than invoking a rule mechanically.
+The triangle inequality $|u+v|\leq|u|+|v|$ converts separate error estimates into a combined one. For products, first bound one factor near the limiting point; for quotients, ensure the denominator is nonzero and bounded away from zero in a sufficiently small neighbourhood. State these conditions rather than invoking a rule mechanically.
 
 **Worked example**
 
-If \(f(x)\to2\) and \(g(x)\to-1\), then \(f(x)+g(x)\to1\): for a target epsilon, choose neighbourhoods making each error less than epsilon/2 and take the smaller delta. The triangle inequality gives total error less than epsilon.
+If $f(x)\to2$ and $g(x)\to-1$, then $f(x)+g(x)\to1$: for a target epsilon, choose neighbourhoods making each error less than epsilon/2 and take the smaller delta. The triangle inequality gives total error less than epsilon.
 
-**Guided practice:** For \(x\to1\), estimate \(|x^2-1|=|x-1||x+1|\). Restrict first to \(|x-1|<1\), so \(|x+1|<3\).
+**Guided practice:** For $x\to1$, estimate $|x^2-1|=|x-1||x+1|$. Restrict first to $|x-1|<1$, so $|x+1|<3$.
 
-**Independent work:** Prove \(\lim_{x\to1}x^2=1\) directly. Then prove the sum law from the definition.
+**Independent work:** Prove $\lim_{x\to1}x^2=1$ directly. Then prove the sum law from the definition.
 
 **Exit check:** Why is the quotient law not automatically valid if the denominator limit is zero? **Answer:** The denominator may approach zero, so no positive lower bound is available to control the quotient.
 
@@ -117,17 +117,17 @@ If \(f(x)\to2\) and \(g(x)\to-1\), then \(f(x)+g(x)\to1\): for a target epsilon,
 
 **Core instruction**
 
-A function is continuous at a if it is defined at a and its limit at a equals its value there. The sequential criterion says that \(f(x)\to L\) as x approaches a precisely when every sequence \(x_n\ne a\) with \(x_n\to a\) satisfies \(f(x_n)\to L\). A single sequence can disprove a proposed limit if its function values fail to approach the claimed value.
+A function is continuous at a if it is defined at a and its limit at a equals its value there. The sequential criterion says that $f(x)\to L$ as x approaches a precisely when every sequence $x_n\ne a$ with $x_n\to a$ satisfies $f(x_n)\to L$. A single sequence can disprove a proposed limit if its function values fail to approach the claimed value.
 
 **Worked example**
 
-Define \(f(x)=\sin x/x\) for x nonzero and \(f(0)=1\). The standard squeeze argument using \(\cos x\leq\sin x/x\leq1\) for sufficiently small positive x, with symmetry for negative x, establishes continuity at zero. The value at zero was chosen to match the limit.
+Define $f(x)=\sin x/x$ for x nonzero and $f(0)=1$. The standard squeeze argument using $\cos x\leq\sin x/x\leq1$ for sufficiently small positive x, with symmetry for negative x, establishes continuity at zero. The value at zero was chosen to match the limit.
 
-**Guided practice:** For \(f(x)=|x|/x\), compare sequences \(x_n=1/n\) and \(y_n=-1/n\).
+**Guided practice:** For $f(x)=|x|/x$, compare sequences $x_n=1/n$ and $y_n=-1/n$.
 
 **Independent work:** Give an example of a removable discontinuity and repair it by redefining one function value. Explain why a jump discontinuity cannot be repaired by changing only the value at the point.
 
-**Exit check:** Can a function be continuous at a without being differentiable there? **Answer:** Yes; \(f(x)=|x|\) is continuous but not differentiable at zero.
+**Exit check:** Can a function be continuous at a without being differentiable there? **Answer:** Yes; $f(x)=|x|$ is continuous but not differentiable at zero.
 
 **Evidence:** A one-page classification of three discontinuities, each supported by a limit argument.
 
@@ -144,17 +144,17 @@ Define \(f(x)=\sin x/x\) for x nonzero and \(f(0)=1\). The standard squeeze argu
 
 **Core instruction**
 
-A metric d on X is nonnegative, separates distinct points, is symmetric, and satisfies the triangle inequality. Different metrics can induce different notions of closeness on the same underlying set. In \(\mathbb R^n\), common examples are the Euclidean metric, the taxicab metric and the maximum metric.
+A metric d on X is nonnegative, separates distinct points, is symmetric, and satisfies the triangle inequality. Different metrics can induce different notions of closeness on the same underlying set. In $\mathbb R^n$, common examples are the Euclidean metric, the taxicab metric and the maximum metric.
 
 **Worked example**
 
-On \(\mathbb R^2\), let \(d_1((x_1,x_2),(y_1,y_2))=|x_1-y_1|+|x_2-y_2|\). Nonnegativity, identity and symmetry follow from absolute value. The triangle inequality follows by applying \(|a+b|\leq|a|+|b|\) to each coordinate and adding. The open unit ball around the origin is the diamond \(|x|+|y|<1\).
+On $\mathbb R^2$, let $d_1((x_1,x_2),(y_1,y_2))=|x_1-y_1|+|x_2-y_2|$. Nonnegativity, identity and symmetry follow from absolute value. The triangle inequality follows by applying $|a+b|\leq|a|+|b|$ to each coordinate and adding. The open unit ball around the origin is the diamond $|x|+|y|<1$.
 
 **Guided practice:** Sketch the open unit balls for Euclidean, taxicab and maximum metrics. Explain why their boundaries differ.
 
-**Independent work:** Prove that \(d_\infty(x,y)=\max_i|x_i-y_i|\) is a metric on \(\mathbb R^n\).
+**Independent work:** Prove that $d_\infty(x,y)=\max_i|x_i-y_i|$ is a metric on $\mathbb R^n$.
 
-**Exit check:** Is \(|x-y|^2\) a metric on R? **Answer:** No; it generally violates the triangle inequality, e.g. x=0, y=1, z=2.
+**Exit check:** Is $|x-y|^2$ a metric on R? **Answer:** No; it generally violates the triangle inequality, e.g. x=0, y=1, z=2.
 
 **Evidence:** A metric-axiom proof and three labelled ball sketches.
 
@@ -177,7 +177,7 @@ For A=(0,1) in R, the interior is (0,1), the closure is [0,1], and the boundary 
 
 **Independent work:** Prove that arbitrary unions of open sets are open and finite intersections of open sets are open. Find why the finite-intersection condition matters.
 
-**Exit check:** Is an infinite intersection of open sets necessarily open? **Answer:** No; \(\cap_{n=1}^\infty(-1/n,1/n)=\{0\}\), not open in R.
+**Exit check:** Is an infinite intersection of open sets necessarily open? **Answer:** No; $\cap_{n=1}^\infty(-1/n,1/n)=\{0\}$, not open in R.
 
 **Evidence:** Proofs of the two topological closure properties and a set-diagram explanation.
 
@@ -190,11 +190,11 @@ For A=(0,1) in R, the interior is (0,1), the closure is [0,1], and the boundary 
 
 **Core instruction**
 
-A sequence \((x_n)\) converges to x when for every epsilon there is N such that n≥N implies d(x_n,x)<epsilon. It is Cauchy when for every epsilon there is N such that m,n≥N implies d(x_m,x_n)<epsilon. Every convergent sequence is Cauchy by the triangle inequality. A metric space is complete if every Cauchy sequence converges to a point of that space.
+A sequence $(x_n)$ converges to x when for every epsilon there is N such that n≥N implies d(x_n,x)<epsilon. It is Cauchy when for every epsilon there is N such that m,n≥N implies d(x_m,x_n)<epsilon. Every convergent sequence is Cauchy by the triangle inequality. A metric space is complete if every Cauchy sequence converges to a point of that space.
 
 **Worked example**
 
-In Q with the usual distance, choose rational decimal truncations of \(\sqrt2\). They form a Cauchy sequence of rationals because their differences become arbitrarily small, but they do not converge in Q. This demonstrates incompleteness.
+In Q with the usual distance, choose rational decimal truncations of $\sqrt2$. They form a Cauchy sequence of rationals because their differences become arbitrarily small, but they do not converge in Q. This demonstrates incompleteness.
 
 **Guided practice:** Prove that a convergent sequence in any metric space is Cauchy, writing the epsilon/2 step.
 
@@ -213,11 +213,11 @@ In Q with the usual distance, choose rational decimal truncations of \(\sqrt2\).
 
 **Core instruction**
 
-A set is compact if every open cover has a finite subcover. In \(\mathbb R^n\), the Heine–Borel theorem says a set is compact exactly when it is closed and bounded. In metric spaces, compactness is equivalent to sequential compactness. These equivalences are powerful but must not be transferred to arbitrary topological spaces without checking the hypotheses.
+A set is compact if every open cover has a finite subcover. In $\mathbb R^n$, the Heine–Borel theorem says a set is compact exactly when it is closed and bounded. In metric spaces, compactness is equivalent to sequential compactness. These equivalences are powerful but must not be transferred to arbitrary topological spaces without checking the hypotheses.
 
 **Worked example**
 
-The interval [0,1] is compact by Heine–Borel. The open interval (0,1) is bounded but not compact because it is not closed. The family \(U_n=(-1,1-1/n)\), n≥2, covers (0,1) only after careful adjustment; use the standard cover \(U_n=(1/n,1)\) together with a neighbourhood of points near 1 to demonstrate the lack of a finite subcover for a suitable cover of (0,1).
+The interval [0,1] is compact by Heine–Borel. The open interval (0,1) is bounded but not compact because it is not closed. The family $U_n=(-1,1-1/n)$, n≥2, covers (0,1) only after careful adjustment; use the standard cover $U_n=(1/n,1)$ together with a neighbourhood of points near 1 to demonstrate the lack of a finite subcover for a suitable cover of (0,1).
 
 **Guided practice:** Decide whether [0,2], (0,2], and [0,∞) are compact in R. Justify each answer.
 
@@ -240,11 +240,11 @@ Continuity allows delta to depend on the point a; uniform continuity requires on
 
 **Worked example**
 
-For f(x)=x² on [0,2], \(|x²-y²|=|x-y||x+y|\leq4|x-y|\). Given epsilon, choose delta=epsilon/4; this proves uniform continuity. On R, x² is not uniformly continuous: take x_n=n and y_n=n+1/n. Their distance tends to zero, while \(|x_n²-y_n²|=2+1/n²\) does not.
+For f(x)=x² on [0,2], $|x²-y²|=|x-y||x+y|\leq4|x-y|$. Given epsilon, choose delta=epsilon/4; this proves uniform continuity. On R, x² is not uniformly continuous: take x_n=n and y_n=n+1/n. Their distance tends to zero, while $|x_n²-y_n²|=2+1/n²$ does not.
 
 **Guided practice:** Prove that f(x)=3x+1 is uniformly continuous on R.
 
-**Independent work:** Prove that \(\sqrt{x}\) is uniformly continuous on [0,∞) or provide a complete argument using \(|\sqrt{x}-\sqrt{y}|\leq\sqrt{|x-y|}\).
+**Independent work:** Prove that $\sqrt{x}$ is uniformly continuous on [0,∞) or provide a complete argument using $|\sqrt{x}-\sqrt{y}|\leq\sqrt{|x-y|}$.
 
 **Exit check:** What is the key difference in quantifier order? **Answer:** Uniform continuity chooses delta independently of the base point.
 
@@ -267,7 +267,7 @@ Every monotone increasing sequence that is bounded above converges to its suprem
 
 **Worked example**
 
-Let \(a_1=1\) and \(a_{n+1}=\sqrt{2+a_n}\). Show inductively that 1≤a_n≤2 and that the sequence is increasing. It therefore converges to L. Continuity of the square-root function gives L=\sqrt{2+L}, hence L=2 (the nonnegative solution).
+Let $a_1=1$ and $a_{n+1}=\sqrt{2+a_n}$. Show inductively that 1≤a_n≤2 and that the sequence is increasing. It therefore converges to L. Continuity of the square-root function gives L=\sqrt{2+L}, hence L=2 (the nonnegative solution).
 
 **Guided practice:** Verify the induction step for the upper bound a_n≤2 and the monotonicity claim.
 
@@ -286,15 +286,15 @@ Let \(a_1=1\) and \(a_{n+1}=\sqrt{2+a_n}\). Show inductively that 1≤a_n≤2 an
 
 **Core instruction**
 
-The series \(\sum a_n\) converges when its partial sums converge. The condition a_n→0 is necessary but not sufficient. Comparison tests require nonnegative terms (or an appropriate absolute-value comparison). The ratio test is inconclusive when its limit equals 1. Absolute convergence, \(\sum|a_n|<\infty\), implies convergence, but conditional convergence is possible.
+The series $\sum a_n$ converges when its partial sums converge. The condition a_n→0 is necessary but not sufficient. Comparison tests require nonnegative terms (or an appropriate absolute-value comparison). The ratio test is inconclusive when its limit equals 1. Absolute convergence, $\sum|a_n|<\infty$, implies convergence, but conditional convergence is possible.
 
 **Worked example**
 
-For \(\sum_{n=1}^\infty1/n^2\), compare with the p-series criterion p=2>1; the series converges. The harmonic series \(\sum1/n\) diverges even though its terms tend to zero.
+For $\sum_{n=1}^\infty1/n^2$, compare with the p-series criterion p=2>1; the series converges. The harmonic series $\sum1/n$ diverges even though its terms tend to zero.
 
-**Guided practice:** Apply the ratio test to \(\sum 3^n/n!\). Compute the limit of \(|a_{n+1}/a_n|\).
+**Guided practice:** Apply the ratio test to $\sum 3^n/n!$. Compute the limit of $|a_{n+1}/a_n|$.
 
-**Independent work:** Test \(\sum n/(n^3+1)\) by comparison with a suitable p-series. State the comparison inequalities for sufficiently large n.
+**Independent work:** Test $\sum n/(n^3+1)$ by comparison with a suitable p-series. State the comparison inequalities for sufficiently large n.
 
 **Exit check:** If the ratio-test limit is 1, have you proved convergence? **Answer:** No; the test is inconclusive.
 
@@ -309,15 +309,15 @@ For \(\sum_{n=1}^\infty1/n^2\), compare with the p-series criterion p=2>1; the s
 
 **Core instruction**
 
-A power series \(\sum a_n(x-c)^n\) has a radius R such that it converges absolutely for |x-c|<R and diverges for |x-c|>R; endpoint behaviour must be checked independently. Within the interval of convergence, standard theorems permit termwise differentiation and integration.
+A power series $\sum a_n(x-c)^n$ has a radius R such that it converges absolutely for |x-c|<R and diverges for |x-c|>R; endpoint behaviour must be checked independently. Within the interval of convergence, standard theorems permit termwise differentiation and integration.
 
 **Worked example**
 
-For \(\sum x^n/n\), n≥1, the ratio test gives radius R=1. At x=1 the harmonic series diverges; at x=-1 the alternating harmonic series converges conditionally. Thus the interval is [-1,1).
+For $\sum x^n/n$, n≥1, the ratio test gives radius R=1. At x=1 the harmonic series diverges; at x=-1 the alternating harmonic series converges conditionally. Thus the interval is [-1,1).
 
-**Guided practice:** Find the radius of \(\sum (x-2)^n/3^n\), then test both endpoints.
+**Guided practice:** Find the radius of $\sum (x-2)^n/3^n$, then test both endpoints.
 
-**Independent work:** Differentiate \(\sum_{n=1}^\infty x^n/n\) within its radius of convergence and identify the resulting geometric series.
+**Independent work:** Differentiate $\sum_{n=1}^\infty x^n/n$ within its radius of convergence and identify the resulting geometric series.
 
 **Exit check:** Can the ratio test determine endpoint convergence when R is finite? **Answer:** Not from the radius alone; endpoints need separate tests.
 
@@ -332,13 +332,13 @@ For \(\sum x^n/n\), n≥1, the ratio test gives radius R=1. At x=1 the harmonic 
 
 **Core instruction**
 
-A sequence of functions f_n converges uniformly to f when one N works for every x in the domain. Pointwise convergence permits N to depend on x. The M-test proves uniform convergence when |f_n(x)|≤M_n for every x and the numerical series \(\sum M_n\) converges. A uniform limit of continuous functions is continuous.
+A sequence of functions f_n converges uniformly to f when one N works for every x in the domain. Pointwise convergence permits N to depend on x. The M-test proves uniform convergence when |f_n(x)|≤M_n for every x and the numerical series $\sum M_n$ converges. A uniform limit of continuous functions is continuous.
 
 **Worked example**
 
 On [0,1], let f_n(x)=x^n. Pointwise, f_n(x) tends to 0 for x<1 and to 1 at x=1. The convergence is not uniform: for any n, the supremum of x^n over [0,1) is 1, so the error from the pointwise limit is not uniformly small.
 
-**Guided practice:** Apply the M-test to \(\sum x^n/2^n\) on [0,1].
+**Guided practice:** Apply the M-test to $\sum x^n/2^n$ on [0,1].
 
 **Independent work:** Explain why a uniform limit theorem matters when integrating or differentiating sequences of functions; identify the extra hypotheses required for differentiation.
 
@@ -359,7 +359,7 @@ A good convergence proof begins by identifying the object: a sequence, a numeric
 
 **Worked application**
 
-Investigate \(\sum_{n=1}^\infty(-1)^{n+1}/\sqrt n\). The terms decrease to zero, so the alternating-series test proves convergence. The absolute series \(\sum1/\sqrt n\) diverges by the p-series test. The original series is therefore conditionally convergent.
+Investigate $\sum_{n=1}^\infty(-1)^{n+1}/\sqrt n$. The terms decrease to zero, so the alternating-series test proves convergence. The absolute series $\sum1/\sqrt n$ diverges by the p-series test. The original series is therefore conditionally convergent.
 
 **Guided practice:** Estimate the alternating-series remainder after N terms and explain how the first omitted term bounds its magnitude.
 
@@ -382,11 +382,11 @@ Investigate \(\sum_{n=1}^\infty(-1)^{n+1}/\sqrt n\). The terms decrease to zero,
 
 **Core instruction**
 
-The derivative at a is \(f'(a)=\lim_{h\to0}[f(a+h)-f(a)]/h\), if the limit exists. Differentiability implies continuity, but continuity does not imply differentiability. The derivative measures the best first-order linear approximation near a.
+The derivative at a is $f'(a)=\lim_{h\to0}[f(a+h)-f(a)]/h$, if the limit exists. Differentiability implies continuity, but continuity does not imply differentiability. The derivative measures the best first-order linear approximation near a.
 
 **Worked example**
 
-For f(x)=x², the difference quotient is \(((a+h)^2-a^2)/h=2a+h\), which tends to 2a. Hence f'(a)=2a. At a=0, the tangent-line approximation is f(h)≈0+0h, but the quadratic remainder remains h².
+For f(x)=x², the difference quotient is $((a+h)^2-a^2)/h=2a+h$, which tends to 2a. Hence f'(a)=2a. At a=0, the tangent-line approximation is f(h)≈0+0h, but the quadratic remainder remains h².
 
 **Guided practice:** Derive the derivative of f(x)=3x+2 from the definition, not by quoting the power rule.
 
@@ -411,7 +411,7 @@ The mean value theorem requires continuity on a closed interval and differentiab
 
 For f(x)=x² on [1,3], the average rate of change is (9−1)/(3−1)=4. Since f'(x)=2x, c=2 satisfies f'(c)=4. This illustrates the theorem and its hypotheses.
 
-**Guided practice:** Use the mean value theorem to prove \(|\sin x-\sin y|\leq|x-y|\).
+**Guided practice:** Use the mean value theorem to prove $|\sin x-\sin y|\leq|x-y|$.
 
 **Independent work:** Approximate e^0.1 by a second-degree Taylor polynomial and provide a justified upper bound on the remainder using a suitable derivative bound.
 
@@ -432,7 +432,7 @@ A bounded function on [a,b] is Riemann integrable when its upper and lower sums 
 
 **Worked example**
 
-For f(x)=x on [0,1], use an equal partition into n subintervals. The lower sum is \((n-1)/(2n)\) and the upper sum is \((n+1)/(2n)\); their difference is 1/n, tending to zero. The integral is therefore 1/2.
+For f(x)=x on [0,1], use an equal partition into n subintervals. The lower sum is $(n-1)/(2n)$ and the upper sum is $(n+1)/(2n)$; their difference is 1/n, tending to zero. The integral is therefore 1/2.
 
 **Guided practice:** Repeat the upper/lower sum argument for f(x)=2x+1 on [0,1].
 
@@ -455,11 +455,11 @@ An integral over an unbounded interval or with an unbounded integrand is defined
 
 **Worked example**
 
-For p>1, \(\int_1^\infty x^{-p}\,dx=\lim_{R\to\infty}[x^{1-p}/(1-p)]_1^R=1/(p-1)\). For p≤1, the limit diverges. This is the integral analogue of the p-series threshold.
+For p>1, $\int_1^\infty x^{-p}\,dx=\lim_{R\to\infty}[x^{1-p}/(1-p)]_1^R=1/(p-1)$. For p≤1, the limit diverges. This is the integral analogue of the p-series threshold.
 
-**Guided practice:** Evaluate \(\int_1^\infty1/x^2\,dx\) and \(\int_1^\infty1/x\,dx\) from the definition.
+**Guided practice:** Evaluate $\int_1^\infty1/x^2\,dx$ and $\int_1^\infty1/x\,dx$ from the definition.
 
-**Independent work:** Approximate \(\int_0^1e^{-x^2}\,dx\) using a numerical method of your choice. Compare two step sizes and explain why agreement is not itself a proof of accuracy.
+**Independent work:** Approximate $\int_0^1e^{-x^2}\,dx$ using a numerical method of your choice. Compare two step sizes and explain why agreement is not itself a proof of accuracy.
 
 **Exit check:** What makes an improper integral converge? **Answer:** The defining limit exists and is finite.
 
