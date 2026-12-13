@@ -16,7 +16,7 @@ Keep a proof notebook. For every theorem, record (1) the exact hypotheses, (2) t
 
 # Unit 1 — Real analysis and rigorous limits
 
-## Day 1 — The real number system, bounds and completeness
+## Day 01: The real number system, bounds and completeness
 
 **Learning outcomes**
 - Distinguish an upper bound, a supremum, a maximum, a lower bound and an infimum.
@@ -35,11 +35,15 @@ Let $A=\{x\in\mathbb R:0\leq x<3\}$. Every number at least 3 is an upper bound. 
 
 **Independent work:** Prove that if $A\subseteq B$ and both are nonempty and bounded above, then $\sup A\leq\sup B$. Give an example showing that equality can hold even when $A\ne B$.
 
-**Exit check:** Is 3 a maximum of $[0,3)$? **Answer:** No; it is the supremum but is not in the set.
+**Check:** Is 3 a maximum of $[0,3)$?
+
+**Self-check answer:** No; it is the supremum but is not in the set.
+
+**Study references:** MIT OpenCourseWare, 18.100B Real Analysis (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/; Abbott, Understanding Analysis (paid/library access).
 
 **Evidence:** Submit definitions in your own words and two complete supremum proofs. Do not rely on a graph as proof.
 
-## Day 2 — The Archimedean property and density
+## Day 02: The Archimedean property and density
 
 **Learning outcomes**
 - Use the Archimedean property to choose a sufficiently large natural number.
@@ -58,11 +62,15 @@ Let $a<b$. Choose n so that $n(b-a)>1$. There is an integer m with $na<m\leq na+
 
 **Independent work:** Prove that every open interval contains infinitely many rationals. Hint: first find one rational, then use density repeatedly in a smaller interval.
 
-**Exit check:** Does density imply completeness? **Answer:** No. The rationals are dense in the reals but are not complete.
+**Check:** Does density imply completeness?
+
+**Self-check answer:** No. The rationals are dense in the reals but are not complete.
+
+**Study references:** MIT OpenCourseWare, 18.100B Real Analysis (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/; Abbott, Understanding Analysis (paid/library access).
 
 **Evidence:** A proof using the Archimedean property, with the integer-selection step made explicit.
 
-## Day 3 — Epsilon language and the definition of a limit
+## Day 03: Epsilon language and the definition of a limit
 
 **Learning outcomes**
 - State the $\varepsilon$-$\delta$ definition of a finite limit.
@@ -81,11 +89,15 @@ For $f(x)=5x-2$, show $\lim_{x\to2}f(x)=8$. Since $|f(x)-8|=5|x-2|$, choose $\de
 
 **Independent work:** Prove $\lim_{x\to a}(mx+c)=ma+c$ for arbitrary real m,c,a. Explain separately the case m=0.
 
-**Exit check:** May delta depend on x? **Answer:** No. It must work uniformly for every x satisfying the punctured-neighbourhood condition.
+**Check:** May delta depend on x?
+
+**Self-check answer:** No. It must work uniformly for every x satisfying the punctured-neighbourhood condition.
+
+**Study references:** MIT OpenCourseWare, 18.100B Real Analysis (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/; Abbott, Understanding Analysis (paid/library access).
 
 **Evidence:** One fully annotated epsilon-delta proof and a quantifier-order explanation.
 
-## Day 4 — Limit laws and proof by estimates
+## Day 04: Limit laws and proof by estimates
 
 **Learning outcomes**
 - Apply sum, product and scalar-multiple limit laws.
@@ -104,11 +116,15 @@ If $f(x)\to2$ and $g(x)\to-1$, then $f(x)+g(x)\to1$: for a target epsilon, choos
 
 **Independent work:** Prove $\lim_{x\to1}x^2=1$ directly. Then prove the sum law from the definition.
 
-**Exit check:** Why is the quotient law not automatically valid if the denominator limit is zero? **Answer:** The denominator may approach zero, so no positive lower bound is available to control the quotient.
+**Check:** Why is the quotient law not automatically valid if the denominator limit is zero?
+
+**Self-check answer:** The denominator may approach zero, so no positive lower bound is available to control the quotient.
+
+**Study references:** MIT OpenCourseWare, 18.100B Real Analysis (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/; Abbott, Understanding Analysis (paid/library access).
 
 **Evidence:** A proof that explicitly identifies every bound and the final choice of delta.
 
-## Day 5 — Continuity, sequential limits and discontinuities
+## Day 05: Continuity, sequential limits and discontinuities
 
 **Learning outcomes**
 - Define continuity at a point.
@@ -127,7 +143,11 @@ Define $f(x)=\sin x/x$ for x nonzero and $f(0)=1$. The standard squeeze argument
 
 **Independent work:** Give an example of a removable discontinuity and repair it by redefining one function value. Explain why a jump discontinuity cannot be repaired by changing only the value at the point.
 
-**Exit check:** Can a function be continuous at a without being differentiable there? **Answer:** Yes; $f(x)=|x|$ is continuous but not differentiable at zero.
+**Check:** Can a function be continuous at a without being differentiable there?
+
+**Self-check answer:** Yes; $f(x)=|x|$ is continuous but not differentiable at zero.
+
+**Study references:** MIT OpenCourseWare, 18.100B Real Analysis (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/; Abbott, Understanding Analysis (paid/library access).
 
 **Evidence:** A one-page classification of three discontinuities, each supported by a limit argument.
 
@@ -135,7 +155,7 @@ Define $f(x)=\sin x/x$ for x nonzero and $f(0)=1$. The standard squeeze argument
 
 # Unit 2 — Metric spaces and continuity
 
-## Day 6 — Metrics, open balls and examples
+## Day 06: Metrics, open balls and examples
 
 **Learning outcomes**
 - Verify the four metric axioms.
@@ -154,11 +174,15 @@ On $\mathbb R^2$, let $d_1((x_1,x_2),(y_1,y_2))=|x_1-y_1|+|x_2-y_2|$. Nonnegativ
 
 **Independent work:** Prove that $d_\infty(x,y)=\max_i|x_i-y_i|$ is a metric on $\mathbb R^n$.
 
-**Exit check:** Is $|x-y|^2$ a metric on R? **Answer:** No; it generally violates the triangle inequality, e.g. x=0, y=1, z=2.
+**Check:** Is $|x-y|^2$ a metric on R?
+
+**Self-check answer:** No; it generally violates the triangle inequality, e.g. x=0, y=1, z=2.
+
+**Study references:** MIT OpenCourseWare, 18.901 Introduction to Topology (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/; 18.100B Real Analysis: https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/.
 
 **Evidence:** A metric-axiom proof and three labelled ball sketches.
 
-## Day 7 — Open and closed sets; interior, closure and boundary
+## Day 07: Open and closed sets; interior, closure and boundary
 
 **Learning outcomes**
 - Define open and closed sets using metric balls.
@@ -177,11 +201,15 @@ For A=(0,1) in R, the interior is (0,1), the closure is [0,1], and the boundary 
 
 **Independent work:** Prove that arbitrary unions of open sets are open and finite intersections of open sets are open. Find why the finite-intersection condition matters.
 
-**Exit check:** Is an infinite intersection of open sets necessarily open? **Answer:** No; $\cap_{n=1}^\infty(-1/n,1/n)=\{0\}$, not open in R.
+**Check:** Is an infinite intersection of open sets necessarily open?
+
+**Self-check answer:** No; $\cap_{n=1}^\infty(-1/n,1/n)=\{0\}$, not open in R.
+
+**Study references:** MIT OpenCourseWare, 18.901 Introduction to Topology (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/; 18.100B Real Analysis: https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/.
 
 **Evidence:** Proofs of the two topological closure properties and a set-diagram explanation.
 
-## Day 8 — Convergence and Cauchy sequences in metric spaces
+## Day 08: Convergence and Cauchy sequences in metric spaces
 
 **Learning outcomes**
 - State convergence and the Cauchy criterion in a metric space.
@@ -200,11 +228,15 @@ In Q with the usual distance, choose rational decimal truncations of $\sqrt2$. T
 
 **Independent work:** Construct a Cauchy sequence in (0,1) that has no limit in (0,1), and identify its limit in R.
 
-**Exit check:** Does every Cauchy sequence converge in every metric space? **Answer:** No; only in complete metric spaces.
+**Check:** Does every Cauchy sequence converge in every metric space?
+
+**Self-check answer:** No; only in complete metric spaces.
+
+**Study references:** MIT OpenCourseWare, 18.901 Introduction to Topology (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/; 18.100B Real Analysis: https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/.
 
 **Evidence:** A general proof plus one explicit incomplete-space example.
 
-## Day 9 — Compactness and sequential compactness
+## Day 09: Compactness and sequential compactness
 
 **Learning outcomes**
 - State compactness through open covers.
@@ -223,11 +255,15 @@ The interval [0,1] is compact by Heine–Borel. The open interval (0,1) is bound
 
 **Independent work:** Prove that a closed subset of a compact metric space is compact. State where closedness is used.
 
-**Exit check:** Is every bounded subset of R compact? **Answer:** No; closedness is also required.
+**Check:** Is every bounded subset of R compact?
+
+**Self-check answer:** No; closedness is also required.
+
+**Study references:** MIT OpenCourseWare, 18.901 Introduction to Topology (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/; 18.100B Real Analysis: https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/.
 
 **Evidence:** One proof using open covers and one Heine–Borel classification table.
 
-## Day 10 — Uniform continuity and function spaces
+## Day 10: Uniform continuity and function spaces
 
 **Learning outcomes**
 - Distinguish continuity from uniform continuity.
@@ -246,7 +282,11 @@ For f(x)=x² on [0,2], $|x²-y²|=|x-y||x+y|\leq4|x-y|$. Given epsilon, choose d
 
 **Independent work:** Prove that $\sqrt{x}$ is uniformly continuous on [0,∞) or provide a complete argument using $|\sqrt{x}-\sqrt{y}|\leq\sqrt{|x-y|}$.
 
-**Exit check:** What is the key difference in quantifier order? **Answer:** Uniform continuity chooses delta independently of the base point.
+**Check:** What is the key difference in quantifier order?
+
+**Self-check answer:** Uniform continuity chooses delta independently of the base point.
+
+**Study references:** MIT OpenCourseWare, 18.901 Introduction to Topology (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/; 18.100B Real Analysis: https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/.
 
 **Evidence:** One epsilon-delta proof and one sequence-based counterexample.
 
@@ -254,7 +294,7 @@ For f(x)=x² on [0,2], $|x²-y²|=|x-y||x+y|\leq4|x-y|$. Given epsilon, choose d
 
 # Unit 3 — Sequences, series and convergence
 
-## Day 11 — Monotone convergence and subsequences
+## Day 11: Monotone convergence and subsequences
 
 **Learning outcomes**
 - Apply the monotone convergence theorem.
@@ -273,11 +313,15 @@ Let $a_1=1$ and $a_{n+1}=\sqrt{2+a_n}$. Show inductively that 1≤a_n≤2 and th
 
 **Independent work:** Give a bounded nonconvergent sequence and identify two different convergent subsequences.
 
-**Exit check:** Does every bounded sequence converge? **Answer:** No; (-1)^n is bounded but does not converge.
+**Check:** Does every bounded sequence converge?
+
+**Self-check answer:** No; (-1)^n is bounded but does not converge.
+
+**Study references:** MIT OpenCourseWare, 18.100B Real Analysis (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/; OpenStax Calculus Volume 2 (free online textbook; see book-page licence): https://openstax.org/details/books/calculus-volume-2.
 
 **Evidence:** An induction proof, monotonicity argument and limit calculation.
 
-## Day 12 — Series, comparison and absolute convergence
+## Day 12: Series, comparison and absolute convergence
 
 **Learning outcomes**
 - Distinguish a sequence from its series.
@@ -296,11 +340,15 @@ For $\sum_{n=1}^\infty1/n^2$, compare with the p-series criterion p=2>1; the ser
 
 **Independent work:** Test $\sum n/(n^3+1)$ by comparison with a suitable p-series. State the comparison inequalities for sufficiently large n.
 
-**Exit check:** If the ratio-test limit is 1, have you proved convergence? **Answer:** No; the test is inconclusive.
+**Check:** If the ratio-test limit is 1, have you proved convergence?
+
+**Self-check answer:** No; the test is inconclusive.
+
+**Study references:** MIT OpenCourseWare, 18.100B Real Analysis (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/; OpenStax Calculus Volume 2 (free online textbook; see book-page licence): https://openstax.org/details/books/calculus-volume-2.
 
 **Evidence:** A convergence-test decision tree with hypotheses stated beside each test.
 
-## Day 13 — Power series and radius of convergence
+## Day 13: Power series and radius of convergence
 
 **Learning outcomes**
 - Determine a power series' radius of convergence.
@@ -319,11 +367,15 @@ For $\sum x^n/n$, n≥1, the ratio test gives radius R=1. At x=1 the harmonic se
 
 **Independent work:** Differentiate $\sum_{n=1}^\infty x^n/n$ within its radius of convergence and identify the resulting geometric series.
 
-**Exit check:** Can the ratio test determine endpoint convergence when R is finite? **Answer:** Not from the radius alone; endpoints need separate tests.
+**Check:** Can the ratio test determine endpoint convergence when R is finite?
+
+**Self-check answer:** Not from the radius alone; endpoints need separate tests.
+
+**Study references:** MIT OpenCourseWare, 18.100B Real Analysis (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/; OpenStax Calculus Volume 2 (free online textbook; see book-page licence): https://openstax.org/details/books/calculus-volume-2.
 
 **Evidence:** A complete radius-and-endpoint analysis.
 
-## Day 14 — Uniform convergence and interchange of limits
+## Day 14: Uniform convergence and interchange of limits
 
 **Learning outcomes**
 - State the definition of uniform convergence.
@@ -342,11 +394,15 @@ On [0,1], let f_n(x)=x^n. Pointwise, f_n(x) tends to 0 for x<1 and to 1 at x=1. 
 
 **Independent work:** Explain why a uniform limit theorem matters when integrating or differentiating sequences of functions; identify the extra hypotheses required for differentiation.
 
-**Exit check:** Does pointwise convergence preserve continuity? **Answer:** No; uniform convergence is a sufficient condition.
+**Check:** Does pointwise convergence preserve continuity?
+
+**Self-check answer:** No; uniform convergence is a sufficient condition.
+
+**Study references:** MIT OpenCourseWare, 18.100B Real Analysis (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/; OpenStax Calculus Volume 2 (free online textbook; see book-page licence): https://openstax.org/details/books/calculus-volume-2.
 
 **Evidence:** A pointwise-versus-uniform comparison with a rigorous counterexample.
 
-## Day 15 — Integrated sequence and series investigation
+## Day 15: Integrated sequence and series investigation
 
 **Learning outcomes**
 - Select an appropriate convergence method.
@@ -365,7 +421,11 @@ Investigate $\sum_{n=1}^\infty(-1)^{n+1}/\sqrt n$. The terms decrease to zero, s
 
 **Independent work:** Choose one series from a provided problem sheet, classify it as absolutely convergent, conditionally convergent or divergent, and include a proof plus a short computational check.
 
-**Exit check:** What does the alternating-series remainder bound require? **Answer:** Decreasing nonnegative term magnitudes tending to zero.
+**Check:** What does the alternating-series remainder bound require?
+
+**Self-check answer:** Decreasing nonnegative term magnitudes tending to zero.
+
+**Study references:** MIT OpenCourseWare, 18.100B Real Analysis (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/; OpenStax Calculus Volume 2 (free online textbook; see book-page licence): https://openstax.org/details/books/calculus-volume-2.
 
 **Evidence:** A two-page investigation with theorem selection, proof, numerical check and limitations.
 
@@ -373,7 +433,7 @@ Investigate $\sum_{n=1}^\infty(-1)^{n+1}/\sqrt n$. The terms decrease to zero, s
 
 # Unit 4 — Differentiation, integration and synthesis
 
-## Day 16 — Differentiability and the derivative as a limit
+## Day 16: Differentiability and the derivative as a limit
 
 **Learning outcomes**
 - Derive a derivative from the difference quotient.
@@ -392,11 +452,15 @@ For f(x)=x², the difference quotient is $((a+h)^2-a^2)/h=2a+h$, which tends to 
 
 **Independent work:** Prove that |x| is not differentiable at zero by comparing one-sided difference quotients.
 
-**Exit check:** Does differentiability imply continuity? **Answer:** Yes; use f(a+h)-f(a)=h times the difference quotient.
+**Check:** Does differentiability imply continuity?
+
+**Self-check answer:** Yes; use f(a+h)-f(a)=h times the difference quotient.
+
+**Study references:** MIT OpenCourseWare, 18.01SC Single Variable Calculus (free-to-read revision materials; verify item-level licence): https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/; 18.100B Real Analysis: https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/.
 
 **Evidence:** Two first-principles derivative proofs and one nondifferentiability argument.
 
-## Day 17 — Mean value theorem and Taylor approximation
+## Day 17: Mean value theorem and Taylor approximation
 
 **Learning outcomes**
 - Verify the hypotheses of Rolle's theorem and the mean value theorem.
@@ -415,11 +479,15 @@ For f(x)=x² on [1,3], the average rate of change is (9−1)/(3−1)=4. Since f'
 
 **Independent work:** Approximate e^0.1 by a second-degree Taylor polynomial and provide a justified upper bound on the remainder using a suitable derivative bound.
 
-**Exit check:** Can the mean value theorem be used if f is discontinuous at an endpoint? **Answer:** No; continuity on the closed interval is required.
+**Check:** Can the mean value theorem be used if f is discontinuous at an endpoint?
+
+**Self-check answer:** No; continuity on the closed interval is required.
+
+**Study references:** MIT OpenCourseWare, 18.01SC Single Variable Calculus (free-to-read revision materials; verify item-level licence): https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/; 18.100B Real Analysis: https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/.
 
 **Evidence:** A theorem-hypothesis checklist and one error-bounded approximation.
 
-## Day 18 — Riemann integration and the fundamental theorem
+## Day 18: Riemann integration and the fundamental theorem
 
 **Learning outcomes**
 - Explain partitions, upper sums and lower sums.
@@ -438,11 +506,15 @@ For f(x)=x on [0,1], use an equal partition into n subintervals. The lower sum i
 
 **Independent work:** Explain why a bounded function with a single jump discontinuity is Riemann integrable; sketch partitions that isolate the jump.
 
-**Exit check:** Is every bounded function Riemann integrable? **Answer:** No; boundedness alone is insufficient.
+**Check:** Is every bounded function Riemann integrable?
+
+**Self-check answer:** No; boundedness alone is insufficient.
+
+**Study references:** MIT OpenCourseWare, 18.01SC Single Variable Calculus (free-to-read revision materials; verify item-level licence): https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/; 18.100B Real Analysis: https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/.
 
 **Evidence:** A Darboux-sum calculation and a written explanation of the theorem's hypotheses.
 
-## Day 19 — Improper integrals, numerical methods and error
+## Day 19: Improper integrals, numerical methods and error
 
 **Learning outcomes**
 - Define an improper integral as a limit.
@@ -461,11 +533,15 @@ For p>1, $\int_1^\infty x^{-p}\,dx=\lim_{R\to\infty}[x^{1-p}/(1-p)]_1^R=1/(p-1)$
 
 **Independent work:** Approximate $\int_0^1e^{-x^2}\,dx$ using a numerical method of your choice. Compare two step sizes and explain why agreement is not itself a proof of accuracy.
 
-**Exit check:** What makes an improper integral converge? **Answer:** The defining limit exists and is finite.
+**Check:** What makes an improper integral converge?
+
+**Self-check answer:** The defining limit exists and is finite.
+
+**Study references:** MIT OpenCourseWare, 18.01SC Single Variable Calculus (free-to-read revision materials; verify item-level licence): https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/; 18.100B Real Analysis: https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/.
 
 **Evidence:** A limit-based convergence proof and a reproducible numerical notebook or hand calculation.
 
-## Day 20 — Capstone: prove, model, test and defend
+## Day 20: Capstone: prove, model, test and defend
 
 **Learning outcomes**
 - Combine completeness, limits, compactness and calculus in one argument.
