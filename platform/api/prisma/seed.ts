@@ -41,7 +41,7 @@ courses.push({ slug: "engineering-foundations", year: 1, discipline: "Engineerin
 ] });
 
 
-courses.push({ slug: "chemistry-foundations", year: 1, discipline: "Chemistry", title: "Chemistry Foundations", description: "A 20-day general chemistry pathway covering matter, atomic structure, bonding, stoichiometry, thermochemistry, kinetics, equilibrium, acids and bases, electrochemistry, organic chemistry, analysis and green chemistry.", lessons: [
+courses.push({ slug: "chemistry-foundations", year: 1, discipline: "Chemistry", title: "Chemistry Foundations", description: "A 22-day general chemistry pathway covering matter, atomic structure, bonding, stoichiometry, thermochemistry, kinetics, equilibrium, acids and bases, electrochemistry, organic chemistry, analysis and green chemistry.", lessons: [
   ["Matter and measurement", "Classify matter and plan safe, unit-consistent measurements."],
   ["Atomic structure and isotopes", "Interpret nuclides, ions and electron configurations."],
   ["Periodic trends", "Explain chemical periodicity using effective nuclear charge and shielding."],
