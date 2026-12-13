@@ -75,7 +75,7 @@ Free preparation: [Beej's Guide to C Programming](https://beej.us/guide/bgc/) an
 ## Day 1: JVM execution model
 
 **Study time:** 90–120 minutes  
-**Prerequisites:** Basic Java syntax, variables, methods and the command line.  
+**Prerequisites:** Basic Java syntax, variables, methods and the command line; complete Required entry bridge A above if these are not already secure.  
 **Tools:** JDK 17 or later, terminal, text editor, and `javap` (included with the JDK). No paid service is required.
 
 ### Learning outcomes
@@ -1100,7 +1100,7 @@ Submit source code, benchmark harness, raw results, environment details, plots, 
 ## Day 11: C toolchain, compilation and the abstract machine
 
 **Study time:** 100–130 minutes  
-**Prerequisites:** Basic C syntax, command-line use, binary/hexadecimal notation and functions.  
+**Prerequisites:** Basic C syntax, command-line use, binary/hexadecimal notation and functions; complete Required entry bridge B above if these are not already secure.  
 **Tools:** GCC or Clang, shell, `nm`, `objdump`, `readelf` and a debugger where available.
 
 ### Learning outcomes
