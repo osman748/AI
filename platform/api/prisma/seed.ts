@@ -355,6 +355,38 @@ async function main() {
       await prisma.assignment.create({ data: { courseId: course.id, title: pack.assignment.title, instructions: pack.assignment.instructions, maxPoints: pack.assignment.maxPoints, published: true } });
     }
   }
+  const publishedCourses = await prisma.course.findMany({ where: { published: true } });
+  for (const course of publishedCourses) {
+    const courseQuiz = await prisma.quiz.findFirst({ where: { courseId: course.id, lessonId: null, published: true } });
+    if (!courseQuiz) {
+      const quiz = await prisma.quiz.create({
+        data: { courseId: course.id, title: `${course.title} — Course Mastery Check`, description: "Course-wide formative assessment covering evidence, methods, reproducibility, limitations and ethical practice.", published: true, passingScore: 80 }
+      });
+      const qs = [
+        ["Which answer best demonstrates mastery of the course?", ["A response that applies the course concepts accurately, shows reasoning and uses relevant evidence.", "A confident opinion without support.", "A copied definition without application.", "A conclusion that omits assumptions."], "A response that applies the course concepts accurately, shows reasoning and uses relevant evidence.", "Mastery requires accurate understanding, application and defensible evidence."],
+        ["Why should a learner identify assumptions?", ["Assumptions define the scope and conditions of a claim or model.", "Assumptions make evidence unnecessary.", "Assumptions guarantee the answer.", "Assumptions are only relevant in mathematics."], "Assumptions define the scope and conditions of a claim or model.", "Stated assumptions make reasoning transparent and help identify limits."],
+        ["What makes a source appropriate for academic work?", ["Credible authorship, relevant evidence, clear methods and traceable publication details.", "A high search ranking alone.", "A social media post with no supporting sources.", "An unattributed quotation."], "Credible authorship, relevant evidence, clear methods and traceable publication details.", "Source evaluation considers provenance, relevance, methods and traceability."],
+        ["How should uncertainty be communicated?", ["State what is known, what is estimated and what remains unresolved.", "Hide uncertainty to make the conclusion persuasive.", "Treat all sources as equally reliable.", "Choose only evidence that confirms the first idea."], "State what is known, what is estimated and what remains unresolved.", "Transparent uncertainty is essential to sound academic reasoning."],
+        ["What should a responsible applied assignment include?", ["A clear question, method, evidence, limitations and relevant ethical safeguards.", "Only a final answer.", "Unverified references and unsupported claims.", "No explanation of the process."], "A clear question, method, evidence, limitations and relevant ethical safeguards.", "A defensible assignment shows the process and evaluates its consequences."]
+      ];
+      for (let i = 0; i < qs.length; i++) {
+        const [prompt, options, correctAnswer, explanation] = qs[i] as [string, string[], string, string];
+        await prisma.quizQuestion.create({ data: { quizId: quiz.id, prompt, options, correctAnswer, explanation, points: 2, position: i + 1 } });
+      }
+    }
+    const courseAssignment = await prisma.assignment.findFirst({ where: { courseId: course.id, published: true } });
+    if (!courseAssignment) {
+      await prisma.assignment.create({
+        data: {
+          courseId: course.id,
+          title: `${course.title} — Applied Learning Portfolio`,
+          instructions: `Prepare an applied portfolio for ${course.title}. State a bounded question or problem; explain the relevant concepts; use at least three credible sources; show methods, working and evidence; include a practical application; discuss limitations and alternative interpretations; address discipline-relevant ethics, safety or privacy; and cite sources consistently. Rubric: conceptual accuracy 20; reasoning and method 20; application 20; source quality 10; ethics and limitations 15; communication and reproducibility 15.`,
+          maxPoints: 100,
+          published: true
+        }
+      });
+    }
+  }
   console.log("Seeded " + courses.length + " Nova courses, " + assessmentBank.length + " formative quizzes and " + assessmentBank.length + " applied assignments.");
 }
 main().finally(async () => prisma.$disconnect());
