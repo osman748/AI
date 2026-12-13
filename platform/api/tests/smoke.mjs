@@ -151,8 +151,10 @@ try {
   assert(dashboard.evidence?.some(item => item.id === duplicateEvidence.evidence.id && item.status === "ACCEPTED"), "Learner dashboard did not include the currently accepted lesson evidence.");
   await prisma.user.update({ where: { id: instructorId }, data: { role: "ADMIN" } });
   const adminLogin = await request("/api/auth/login", { method: "POST", body: { email: instructorEmail, password } });
-  const fileRecord = await request("/api/files", { method: "POST", token: learnerToken, body: { fileName: "integration-notes.pdf", contentType: "application/pdf", sizeBytes: 1234 } });
-  assert(fileRecord.asset?.fileName === "integration-notes.pdf", "Private file metadata could not be created.");
+  const fileRecord = await request("/api/files", { method: "POST", token: learnerToken, body: { fileName: "integration-notes.pdf", contentType: "", sizeBytes: 1234 } });
+  assert(fileRecord.asset?.fileName === "integration-notes.pdf" && fileRecord.asset.contentType === "application/pdf", "Private file metadata should infer supported MIME type from its extension when the browser omits it.");
+  const unuploadedAttachment = await fetch(base + `/api/assignments/${assignment.assignment.id}/submissions`, { method: "POST", headers: { authorization: "Bearer " + learnerToken, "content-type": "application/json" }, body: JSON.stringify({ content: "", attachmentIds: [fileRecord.asset.id] }) });
+  assert(unuploadedAttachment.status === 409, "An assignment must not accept a file whose upload has not completed.");
   const fileList = await request("/api/files", { token: learnerToken });
   assert(fileList.assets?.some(file => file.id === fileRecord.asset.id), "Learner cannot list their private file metadata.");
   const fileDetails = await request("/api/files/" + fileRecord.asset.id, { token: learnerToken });
@@ -179,6 +181,8 @@ try {
   assert(history.attempts?.[0]?.answers?.length === 2, "Quiz attempt review data is missing.");
   const grades = await request("/api/me/submissions", { token: learnerToken });
   assert(grades.submissions?.[0]?.score === 9 && grades.submissions?.[0]?.feedback === "Good test submission.", "Learner cannot retrieve grading feedback.");
+  const support = await request("/api/support", { method: "POST", token: learnerToken, body: { category: "UPLOAD", subject: "Upload test", message: "The smoke test is checking Nova support request persistence." } });
+  assert(support.ticketId && support.emailQueued === false, "Support request should be stored and return a ticket even when email forwarding is not configured.");
   const progress = await request(`/api/courses/${courseId}/lessons/1/complete`, { method: "POST", token: learnerToken });
   assert(progress.progress?.completed === true, "Lesson completion did not persist.");
   const certificate = await request(`/api/courses/${courseId}/certificate`, { method: "POST", token: learnerToken });

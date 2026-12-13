@@ -140,6 +140,7 @@ model Submission {
   assignmentId String
   learnerId    String
   content      String
+  attachmentIds String[] @default([])
   status       SubmissionStatus @default(SUBMITTED)
   score        Float?
   feedback     String?
@@ -249,6 +250,7 @@ model FileAsset {
   fileName    String
   contentType String
   sizeBytes   Int
+  uploadedAt  DateTime?
   createdAt   DateTime @default(now())
   owner       User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
   @@index([ownerId, createdAt])

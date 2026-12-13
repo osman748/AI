@@ -508,3 +508,56 @@ test("Physics pathway provides a working projectile-motion workspace", async ({ 
   await page.getByLabel("Launch speed (m/s)").fill("10");
   await expect(page.locator(".physics-results")).toContainText("8.828");
 });
+
+test("learner can attach a private document and submit an assignment without text", async ({ page }) => {
+  const asset = { id: "assignment-file-1", fileName: "solution.pdf", contentType: "application/pdf", sizeBytes: 12, createdAt: new Date().toISOString() };
+  let submittedBody = null;
+  await page.addInitScript(() => {
+    localStorage.setItem("nova_token", "test-learner-token");
+    localStorage.setItem("nova_user", JSON.stringify({ id: "learner-1", name: "Test Learner", email: "learner@example.test", role: "LEARNER" }));
+  });
+  await page.route("**/api/auth/me", route => route.fulfill({ json: { user: { id: "learner-1", name: "Test Learner", email: "learner@example.test", role: "LEARNER" } } }));
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{ id: "y1", slug: "year-1-programming-foundations", year: 1, title: "Programming Foundations", description: "Foundations.", lessons: [] }] } }));
+  await page.route("**/api/me/courses", route => route.fulfill({ json: { enrollments: [{ course: { slug: "year-1-programming-foundations" } }] } }));
+  await page.route("**/api/me/progress", route => route.fulfill({ json: { progress: [] } }));
+  await page.route("**/api/me/dashboard", route => route.fulfill({ json: { courseProgress: [], submissions: [], quizAttempts: [], evidence: [] } }));
+  await page.route("**/api/courses/year-1-programming-foundations", route => route.fulfill({ json: { course: { assignments: [{ id: "assignment-1", title: "Practical report", instructions: "Upload your completed report.", maxPoints: 100, dueAt: null }] } } }));
+  await page.route("**/api/courses/year-1-programming-foundations/quizzes", route => route.fulfill({ json: { quizzes: [] } }));
+  await page.route("**/api/files", async route => route.request().method() === "POST" ? route.fulfill({ status: 201, json: { asset } }) : route.fulfill({ json: { assets: [] } }));
+  await page.route("**/api/files/assignment-file-1/content", route => route.fulfill({ status: 201, json: { uploaded: true, asset } }));
+  await page.route("**/api/assignments/assignment-1/submissions", async route => { submittedBody = route.request().postDataJSON(); return route.fulfill({ status: 201, json: { submission: { id: "submission-1" } } }); });
+  await page.goto("/");
+  await expect(page.getByText("Authenticated account")).toBeVisible();
+  await page.locator(".sidebar nav").getByRole("button", { name: "Assessments" }).click();
+  await expect(page.getByText("Practical report")).toBeVisible();
+  await page.getByLabel(/Attach files/).setInputFiles({ name: "solution.pdf", mimeType: "application/pdf", buffer: Buffer.from("Nova PDF file") });
+  await expect(page.getByText("solution.pdf")).toBeVisible();
+  await page.getByRole("button", { name: "Submit assignment" }).click();
+  await expect(page.getByRole("status")).toContainText("Assignment submitted successfully");
+  expect(submittedBody).toEqual({ content: "", attachmentIds: ["assignment-file-1"] });
+});
+
+test("authenticated students can send a support request from the Help button", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("nova_token", "test-learner-token");
+    localStorage.setItem("nova_user", JSON.stringify({ id: "learner-1", name: "Test Learner", email: "learner@example.test", role: "LEARNER" }));
+  });
+  await page.route("**/api/auth/me", route => route.fulfill({ json: { user: { id: "learner-1", name: "Test Learner", email: "learner@example.test", role: "LEARNER" } } }));
+  await page.route("**/api/me/courses", route => route.fulfill({ json: { enrollments: [] } }));
+  await page.route("**/api/me/progress", route => route.fulfill({ json: { progress: [] } }));
+  await page.route("**/api/me/dashboard", route => route.fulfill({ json: { courseProgress: [], submissions: [], quizAttempts: [], evidence: [] } }));
+  await page.route("**/api/support", async route => {
+    const body = route.request().postDataJSON();
+    expect(body.subject).toBe("Upload problem");
+    expect(body.category).toBe("UPLOAD");
+    return route.fulfill({ status: 202, json: { ticketId: "ticket-123", emailQueued: false, message: "Your message was saved to Nova's support queue. Email forwarding is not configured yet." } });
+  });
+  await page.goto("/");
+  await expect(page.getByText("Authenticated account")).toBeVisible();
+  await page.getByRole("button", { name: "Help" }).click();
+  await page.getByLabel("Concern category").selectOption("UPLOAD");
+  await page.getByLabel("Subject").fill("Upload problem");
+  await page.getByLabel("Message").fill("I cannot upload my assignment document to the course.");
+  await page.getByRole("button", { name: "Send to Nova" }).click();
+  await expect(page.getByRole("status")).toContainText("ticket-123");
+});
