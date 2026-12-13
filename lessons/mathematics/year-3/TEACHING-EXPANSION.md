@@ -413,7 +413,7 @@ On [0,1], let f_n(x)=x^n. Pointwise, f_n(x) tends to 0 for x<1 and to 1 at x=1. 
 
 A good convergence proof begins by identifying the object: a sequence, a numerical series or a function series. Then state the theorem and check every hypothesis. Numerical partial sums can reveal likely behaviour but cannot replace proof, especially when convergence is slow or cancellation is substantial.
 
-**Worked application**
+**Worked example:**
 
 Investigate $\sum_{n=1}^\infty(-1)^{n+1}/\sqrt n$. The terms decrease to zero, so the alternating-series test proves convergence. The absolute series $\sum1/\sqrt n$ diverges by the p-series test. The original series is therefore conditionally convergent.
 
