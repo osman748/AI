@@ -66,12 +66,17 @@ function cleanAssessmentText(value: string, limit = 320): string {
 
 function extractCoreSummary(body: string): string {
   const core = body.match(/\*\*Core study:\*\*\s*([\s\S]*?)(?=\n\*\*(?:Worked application|Practice|Check|Self-check answer|Study references):\*\*|$)/i)?.[1];
+  const conceptual = body.match(/(?:^|\n)#{2,4}\s*(?:Conceptual instruction|Core instruction|Core concept|Instruction)\s*\n([\s\S]*?)(?=\n#{2,4}\s|$)/i)?.[1];
+  const boldConceptual = body.match(/\*\*(?:Conceptual instruction|Core instruction|Instruction)\.?\*\*\s*([\s\S]*?)(?=\n\*\*|\n#{2,4}\s|$)/i)?.[1];
   const instruction = body.match(/\*\*Instruction\.?\*\*\s*([\s\S]*?)(?=\n\*\*(?:Worked example|Guided practice|Independent practice|Knowledge check|Homework|References):?\*\*|$)/i)?.[1];
   const paragraph = body.split(/\n\s*\n/).map(part => part.trim()).find(part =>
-    part.length > 90 && !part.startsWith("#") && !part.startsWith("```") &&
+    part.length > 60 && !part.startsWith("#") && !part.startsWith("```") &&
     !/^\*\*(?:Estimated study time|Prerequisites|Tools|Learning outcomes|Knowledge check|Mastery evidence)/i.test(part)
   );
-  return cleanAssessmentText(core || instruction || paragraph || "", 300);
+  const plainText = body.replace(/^#{1,6}\s.*$/gm, " ").replace(/\*\*/g, " ").split(/\n+/).map(part => part.trim()).find(part =>
+    part.length > 60 && !/^(?:Estimated study time|Prerequisites|Tools|Learning outcomes|Knowledge check|Mastery evidence|References)/i.test(part)
+  );
+  return cleanAssessmentText(core || conceptual || boldConceptual || instruction || paragraph || plainText || "", 300);
 }
 
 function parseKnowledgeCheck(body: string): AssessmentQuestion[] {
