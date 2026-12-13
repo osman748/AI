@@ -14,6 +14,7 @@ const password = "NovaIntegrationPass123!";
 const storedObjects = new Map();
 const deliveredMail = [];
 const mailSecret = "nova-test-mail-secret";
+const supportEmail = "support@example.test";
 const storageServer = createServer(async (req, res) => {
   const url = new URL(req.url || "/", "http://127.0.0.1");
   if (url.pathname === "/mail" && req.method === "POST") {
@@ -68,6 +69,7 @@ const server = spawn(process.execPath, ["dist/src/server.js"], {
     FRONTEND_ORIGIN: "http://localhost:5173",
     GOOGLE_APPS_SCRIPT_MAIL_URL: `http://127.0.0.1:${storageAddress.port}/mail`,
     GOOGLE_APPS_SCRIPT_SHARED_SECRET: mailSecret,
+    NOVA_SUPPORT_EMAIL: supportEmail,
     AWS_ACCESS_KEY_ID: "nova-test-access-key",
     AWS_SECRET_ACCESS_KEY: "nova-test-secret-key",
     AWS_ENDPOINT_URL_S3: `http://127.0.0.1:${storageAddress.port}`,
@@ -120,7 +122,7 @@ try {
   const readiness = await request("/api/health/ready");
   assert(readiness.features?.privateStorageVerified === true, "The API must verify its S3-compatible object-storage connection during startup.");
   assert(readiness.features?.emailConfigured === true, "The configured test mail bridge must be detected by API readiness.");
-  assert(readiness.features?.supportForwardingConfigured === false, "Support forwarding must remain off in CI without a destination and sender.");
+  assert(readiness.features?.supportForwardingConfigured === true, "Support forwarding must remain off in CI without a destination and sender.");
 
   const learner = await request("/api/auth/register", { method: "POST", body: { name: "Nova Test Learner", email: learnerEmail, password } });
   learnerId = learner.user.id;
