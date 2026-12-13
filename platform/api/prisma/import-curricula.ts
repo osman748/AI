@@ -59,10 +59,14 @@ function extractSections(markdown, mode, prefix = "") {
   const isHeading = mode === "day"
     ? /^#{2,3}\s+.*\bDay\s+\d+\s*:/i
     : /^##\s+(?:(?:Module|Quarter|Track|Specialisation|Specialization|Capstone|Research)\b|\d+\.)/i;
+  const isCourseBoundary = /^#{1,2}\s+(?:Unit\s+\d+|Course assessment rubric|References and access notes|Faculty release checklist)\b/i;
   for (const line of lines) {
     if (isHeading.test(line)) {
       if (current && current.body.trim()) sections.push(current);
       current = { title: prefix + line.replace(/^#{2,3}\s+/, "").trim(), body: line + "\n" };
+    } else if (current && isCourseBoundary.test(line)) {
+      sections.push(current);
+      current = null;
     } else if (current) {
       current.body += line + "\n";
     }
