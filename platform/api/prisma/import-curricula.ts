@@ -61,7 +61,7 @@ function extractSections(markdown, mode, prefix = "") {
 type AssessmentQuestion = { prompt: string; answer: string; explanation: string; options: string[] };
 
 function cleanAssessmentText(value: string, limit = 320): string {
-  return value.replace(/\r/g, " ").replace(/\s+/g, " ").replace(/\*\*/g, "").trim().slice(0, limit);
+  return value.replace(/\r/g, " ").replace(/\s+/g, " ").replace(/\*\*/g, "").trim().slice(0, limit).trim();
 }
 
 function extractCoreSummary(body: string): string {
@@ -85,7 +85,8 @@ function parseKnowledgeCheck(body: string): AssessmentQuestion[] {
   const chunks = block.split(/(?=^\s*\d+\.\s+)/m).filter(chunk => /^\s*\d+\.\s+/.test(chunk));
   const questions: AssessmentQuestion[] = [];
   for (const chunk of chunks) {
-    const prompt = cleanAssessmentText(chunk.match(/^\s*\d+\.\s*([^\n]+)/)?.[1] || "", 500);
+    let prompt = cleanAssessmentText(chunk.match(/^\s*\d+\.\s*([^\n]+)/)?.[1] || "", 500);
+    if (prompt.length < 15) prompt = "Based on this lesson, " + prompt;
     if (!prompt) continue;
     const choices = [...chunk.matchAll(/^\s*-\s*([A-D])\.\s*(.+)$/gm)].map(match => ({ key: match[1], value: cleanAssessmentText(match[2], 300) }));
     const correct = chunk.match(/\*\*Correct:\s*([A-D])\.\*\*\s*([^\n]+)/i);
@@ -99,7 +100,10 @@ function parseKnowledgeCheck(body: string): AssessmentQuestion[] {
       answer = cleanAssessmentText(answerBlock, 500);
       explanation = answer;
     }
-    if (answer.length >= 8) questions.push({ prompt, answer, explanation, options: choices.map(choice => choice.value) });
+    if (answer.length >= 8) {
+      if (explanation.length < 20) explanation = `The lesson supports this answer: ${answer}`;
+      questions.push({ prompt, answer, explanation, options: choices.map(choice => choice.value) });
+    }
   }
   return questions;
 }
@@ -125,7 +129,8 @@ function makeAssessmentOptions(answer: string, candidates: string[], title: stri
 }
 
 function buildAssessmentQuestions(section: { title: string; body: string }, allSections: Array<{ title: string; body: string }>): AssessmentQuestion[] {
-  const check = section.body.match(/\*\*Check:\*\*\s*([^\n]+)/i)?.[1]?.trim();
+  let check = section.body.match(/\*\*Check:\*\*\s*([^\n]+)/i)?.[1]?.trim();
+  if (check && check.length < 15) check = "Based on this lesson, " + check;
   const selfAnswer = section.body.match(/\*\*Self-check answer:\*\*\s*([\s\S]*?)(?=\n\*\*Study references:\*\*|\n#{1,4}\s|$)/i)?.[1];
   const parsed = parseKnowledgeCheck(section.body);
   const pool = allSections.flatMap(other => {
