@@ -1,6 +1,6 @@
 # Physics Foundations: A 20-Day Guided Programme
 
-**Open resources:** [Nova's curated open academic resource catalogue](../../docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](../../docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
+**Open resources:** [Nova's curated open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](https://github.com/osman748/AI/blob/main/docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
 
 
 This first-year pathway builds a quantitative model of the physical world, from measurement and mechanics to waves, thermodynamics, electromagnetism and optics. Each lesson connects mathematical representations to physical interpretation. A numerical answer without units, assumptions and a reasonableness check is incomplete.
