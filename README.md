@@ -1,6 +1,6 @@
 # Nova — Open Learning, Research & Discovery Across Disciplines
 
-Nova is an independent, teacher-led learning platform being developed as a broad university-style knowledge commons. Computer Science is the first complete programme benchmark; additional disciplines are planned after the CS teaching standard has been academically reviewed and stabilized.
+Nova is an independent, teacher-led learning platform being developed as a broad university-style knowledge commons. Computer Science is the first programme benchmark and the first priority for full academic review. Eight additional faculties already have foundation teaching files, course maps and staged curriculum/assessment materials, but those materials do not yet constitute nine complete, independently reviewed seven-year programmes. The additional faculties must be expanded and reviewed in sequence against the same teaching standard; a map, course title or assignment brief is not a substitute for daily classroom teaching.
 
 - **Learner platform:** https://nova-web-qqwc.onrender.com
 - **API readiness:** https://nova-api-nnq6.onrender.com/api/health/ready
@@ -60,7 +60,7 @@ These checks validate software behavior. They do not replace academic review, so
 4. **Learner acceptance:** complete a real authenticated learner upload/download test through the deployed Private Files interface.
 5. **Email and identity:** production email delivery requires a verified sender domain and a Resend API key. Set `RESEND_API_KEY` as a Render secret, `EMAIL_FROM` to the verified sender mailbox (Nova automatically appears as the display name), `NOVA_SUPPORT_EMAIL` to the support destination, and confirm `FRONTEND_ORIGIN`. Enable `REQUIRE_EMAIL_VERIFICATION=1` only after a successful delivery test. The public readiness endpoint reports whether email and support forwarding are configured without exposing addresses or secrets. Do not paste API keys into chat. MFA and additional account-security controls remain future work.
 6. **Operations:** add a separate private-object-storage backup process, dependency vulnerability remediation, monitoring/alerting and production-grade hosting capacity. The current Render free service may sleep and is not sized for public-scale use.
-7. **University breadth:** expand into other disciplines only after the CS programme reaches the required academic standard.
+7. **University breadth:** after the CS programme has passed its academic release gate, complete the eight additional faculties in sequence. Their existing foundation files, course maps and assignment packs are starting evidence, not proof of complete seven-year daily teaching.
 
 Nova is an educational platform in development, not an accredited university or degree-awarding institution. Its certificates are platform completion records, not accredited qualifications. Content is educational and should not be treated as medical, legal or professional safety advice.
 
