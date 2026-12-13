@@ -50,6 +50,9 @@ try {
     await sleep(500);
   }
   assert(ready, "API did not become ready. " + serverOutput);
+  const readiness = await request("/api/health/ready");
+  assert(readiness.features?.emailConfigured === false, "Email must remain explicitly unconfigured in CI unless a provider is supplied.");
+  assert(readiness.features?.supportForwardingConfigured === false, "Support forwarding must remain off in CI without a destination and sender.");
 
   const learner = await request("/api/auth/register", { method: "POST", body: { name: "Nova Test Learner", email: learnerEmail, password } });
   learnerId = learner.user.id;
