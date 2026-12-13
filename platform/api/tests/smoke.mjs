@@ -12,8 +12,19 @@ const learnerEmail = `nova-learner-${suffix}@example.test`;
 const instructorEmail = `nova-instructor-${suffix}@example.test`;
 const password = "NovaIntegrationPass123!";
 const storedObjects = new Map();
+const deliveredMail = [];
+const mailSecret = "nova-test-mail-secret";
 const storageServer = createServer(async (req, res) => {
   const url = new URL(req.url || "/", "http://127.0.0.1");
+  if (url.pathname === "/mail" && req.method === "POST") {
+    const chunks = [];
+    for await (const chunk of req) chunks.push(Buffer.from(chunk));
+    const payload = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    if (payload.secret !== mailSecret) { res.writeHead(401).end(); return; }
+    deliveredMail.push(payload);
+    res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify({ ok: true }));
+    return;
+  }
   const segments = url.pathname.split("/").filter(Boolean);
   const key = decodeURIComponent(segments.slice(1).join("/"));
   if (segments.length < 2 || !key) { res.writeHead(404).end(); return; }
@@ -55,6 +66,8 @@ const server = spawn(process.execPath, ["dist/src/server.js"], {
     ...process.env,
     PORT: String(port),
     FRONTEND_ORIGIN: "http://localhost:5173",
+    GOOGLE_APPS_SCRIPT_MAIL_URL: `http://127.0.0.1:${storageAddress.port}/mail`,
+    GOOGLE_APPS_SCRIPT_SHARED_SECRET: mailSecret,
     AWS_ACCESS_KEY_ID: "nova-test-access-key",
     AWS_SECRET_ACCESS_KEY: "nova-test-secret-key",
     AWS_ENDPOINT_URL_S3: `http://127.0.0.1:${storageAddress.port}`,
@@ -106,11 +119,14 @@ try {
 
   const readiness = await request("/api/health/ready");
   assert(readiness.features?.privateStorageVerified === true, "The API must verify its S3-compatible object-storage connection during startup.");
-  assert(readiness.features?.emailConfigured === false, "Email must remain explicitly unconfigured in CI unless a provider is supplied.");
+  assert(readiness.features?.emailConfigured === true, "The configured test mail bridge must be detected by API readiness.");
   assert(readiness.features?.supportForwardingConfigured === false, "Support forwarding must remain off in CI without a destination and sender.");
 
   const learner = await request("/api/auth/register", { method: "POST", body: { name: "Nova Test Learner", email: learnerEmail, password } });
   learnerId = learner.user.id;
+  const forgot = await request("/api/auth/forgot-password", { method: "POST", body: { email: learnerEmail } });
+  assert(forgot.message && deliveredMail.length === 1, "Password recovery must dispatch through the configured mail bridge.");
+  assert(deliveredMail[0].to === learnerEmail && deliveredMail[0].subject.includes("Reset your Nova password") && deliveredMail[0].html.includes("resetToken="), "The mail bridge must receive the correct recipient, subject and single-use reset link.");
   const instructor = await request("/api/auth/register", { method: "POST", body: { name: "Nova Test Instructor", email: instructorEmail, password } });
   instructorId = instructor.user.id;
   const outsider = await request("/api/auth/register", { method: "POST", body: { name: "Nova Test Outsider", email: `nova-outsider-${suffix}@example.test`, password } });
