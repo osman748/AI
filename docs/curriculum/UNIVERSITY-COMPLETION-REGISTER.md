@@ -144,6 +144,8 @@ A task is closed only when the register links to:
 ## 9. Governing documents
 
 - [Academic quality review](./ACADEMIC-QUALITY-REVIEW.md)
+
+- [CS two-pass academic review](./CS-TWO-PASS-ACADEMIC-REVIEW.md) — AI-assisted review of Years 1–7, findings, corrections and remaining release blockers.
 - [Teaching quality standard](../TEACHING-QUALITY-STANDARD.md)
 - [Programme map](./PROGRAMME-MAP.md)
 - [Discipline benchmark and gap register](./DISCIPLINE-BENCHMARK-AND-GAP-REGISTER.md)
