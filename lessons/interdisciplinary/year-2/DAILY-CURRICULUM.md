@@ -15,6 +15,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Separate a statement's hypotheses from its conclusion before attempting a proof. Practise direct proof, contrapositive, contradiction and induction, and identify which method fits the logical form. In a proof clinic, annotate every inference and mark where a definition is used. **Evidence:** submit two complete proofs and one counterexample, each with a short explanation of why the argument is valid. **Further study:** [Book of Proof](https://www.people.vcu.edu/~rhammack/BookOfProof/) (free online text) and [MIT 6.042J Mathematics for Computer Science](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/).
 
+**Deepening activity and assessment:** Rewrite the theorem using explicit quantifiers, then identify whether the proof depends on a hidden assumption such as non-zero denominator or integer domain. Exchange proofs for peer review and ask the reviewer to find the first unsupported inference. Marking criteria: logical validity, definition use, notation and counterexample quality.
+
 ## Mathematics · Day 02: Linear algebra and vector spaces
 **Learning outcomes:** interpret vectors, linear combinations, span and linear independence.
 **Core study:** Vectors represent quantities with components. A linear combination scales and adds vectors; a set spans a space when every vector in that space can be expressed by such a combination.
@@ -24,6 +26,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** 3Blue1Brown *Essence of Linear Algebra*; MIT OCW 18.06.
 
 **Extended instruction and practical:** Test whether a proposed set is a subspace by checking the zero vector, closure under addition and closure under scalar multiplication. Connect span, basis and dimension: a basis is an independent spanning set, not merely a convenient list of vectors. Use row reduction to verify independence. **Evidence:** submit a subspace test, a basis for a stated span and a geometric sketch. **Further study:** [MIT 18.06 Linear Algebra](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) and [3Blue1Brown Linear Algebra](https://www.3blue1brown.com/topics/linear-algebra/).
+
+**Deepening activity and assessment:** Compare a spanning set with a basis by removing dependent vectors and checking whether the span changes. Relate the number of basis vectors to dimension, and explain why different bases can represent the same vector space. Submit a basis-reduction table and a geometric interpretation.
 
 ## Mathematics · Day 03: Matrices and linear systems
 **Learning outcomes:** perform matrix operations and interpret a system geometrically.
@@ -35,6 +39,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Use Gaussian elimination to classify a system as having one solution, no solution or infinitely many solutions. Explain the role of pivots, free variables and rank; do not infer uniqueness merely because a matrix is square. Repeat the calculation in GNU Octave and compare exact row operations with floating-point output. **Evidence:** provide the augmented matrix, row-reduction steps and a check by substitution. **Further study:** [GNU Octave](https://octave.org/) and [MIT 18.06](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/).
 
+**Deepening activity and assessment:** Connect pivot positions to rank and free variables, then explain the rank condition for consistency. Test the solution with substitution and use a numerical solver only as a cross-check, not as a replacement for reasoning. Submit row operations, rank and solution classification.
+
 ## Mathematics · Day 04: Eigenvalues and applications
 **Learning outcomes:** explain eigenvectors and eigenvalues and compute a simple example.
 **Core study:** For a square matrix A, a nonzero vector v is an eigenvector when Av=λv. The direction is preserved while its magnitude is scaled or reversed.
@@ -44,6 +50,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** MIT OCW 18.06; 3Blue1Brown linear algebra series.
 
 **Extended instruction and practical:** Interpret an eigenvector as a direction preserved by a linear transformation and an eigenvalue as its scale factor. Calculate eigenpairs for a 2×2 matrix, then test diagonalisation and explain what changes when eigenvalues repeat or the matrix is not diagonalisable. Apply the idea to a simple transition matrix. **Evidence:** submit the characteristic polynomial, eigenvectors and a short stability interpretation. **Further study:** [MIT 18.06 eigenvalue lectures](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) and [GNU Octave](https://octave.org/).
+
+**Deepening activity and assessment:** Compare diagonalisation with repeated matrix multiplication and explain when an eigenbasis simplifies a recurrence. Use a small transition matrix to inspect long-run behaviour, while checking whether the matrix is stochastic under the chosen convention. Submit a short stability note.
 
 ## Mathematics · Day 05: Multivariable functions and partial derivatives
 **Learning outcomes:** read a function of several variables and compute partial derivatives.
@@ -55,6 +63,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Interpret a partial derivative as a rate of change while other variables are held fixed. Compare partial derivatives with the total differential and directional derivative; use contour plots to connect the gradient to the direction of steepest increase. **Evidence:** calculate a gradient at a point, estimate a directional derivative and explain the units of each quantity. **Further study:** [OpenStax Calculus Volume 3](https://openstax.org/details/books/calculus-volume-3) and [GeoGebra 3D Calculator](https://www.geogebra.org/3d).
 
+**Deepening activity and assessment:** Apply the multivariable chain rule to a composite function and compare the result with a numerical finite-difference estimate. Explain the role of the gradient and the conditions under which a local linear approximation is useful. Submit symbolic steps and an error comparison.
+
 ## Mathematics · Day 06: Optimisation and constrained reasoning
 **Learning outcomes:** identify stationary points and explain the role of constraints.
 **Core study:** Optimisation seeks extrema of an objective over a feasible set. First-order conditions locate candidates; second-order analysis and boundary checks help classify them.
@@ -64,6 +74,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Calculus Volume 3*; MIT OCW optimisation notes.
 
 **Extended instruction and practical:** Distinguish an unconstrained stationary point from a constrained optimum. Use the Hessian to classify local behaviour and Lagrange multipliers to handle an equality constraint; state when boundary checks are also required. Model a simple resource-allocation problem and test how the solution changes when a constraint is tightened. **Evidence:** submit the objective, constraints, stationary conditions and a reasonableness check. **Further study:** [MIT 18.06](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) and [SageMath](https://www.sagemath.org/).
+
+**Deepening activity and assessment:** Compare an unconstrained optimum with the best feasible point when a boundary is active. State whether the objective is convex and whether the feasible region is convex before claiming a global optimum. Submit a plot, candidate points and a reasoned optimality statement.
 
 ## Mathematics · Day 07: Probability distributions
 **Learning outcomes:** distinguish discrete and continuous random variables and calculate expectations.
@@ -75,6 +87,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Identify the support, parameters, expectation and variance of discrete and continuous random variables. Compare Bernoulli, binomial, Poisson and normal models, and explain why a distributional assumption must be justified by the data-generating process. **Evidence:** choose a model for a stated scenario, calculate a probability and explain one limitation. **Further study:** [OpenIntro Statistics](https://www.openintro.org/book/os/) and [R Project](https://www.r-project.org/).
 
+**Deepening activity and assessment:** Use a probability mass or density plot to explain support, tail behaviour and parameter changes. Calculate expectation as a weighted average and variance as spread around the mean. Compare a theoretical probability with a simulated estimate and explain sampling variation.
+
 ## Mathematics · Day 08: Statistical inference
 **Learning outcomes:** interpret sampling distributions, confidence intervals and hypothesis tests.
 **Core study:** Inference quantifies uncertainty under a sampling model. A p-value is the probability, assuming the null and model, of data at least as extreme as observed; it is not the probability the null is true.
@@ -84,6 +98,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenIntro *Statistics*; OpenStax *Introductory Statistics*.
 
 **Extended instruction and practical:** Distinguish a population parameter from a sample statistic. Build and interpret a confidence interval, state the null and alternative hypotheses, and explain what a p-value does and does not mean. Check assumptions before interpreting a test; statistical significance is not the same as practical importance. **Evidence:** submit a short analysis with assumptions, interval, test result and plain-language conclusion. **Further study:** [OpenIntro Statistics](https://www.openintro.org/book/os/) and [JASP](https://jasp-stats.org/).
+
+**Deepening activity and assessment:** Distinguish confidence-interval coverage from the probability that a fixed parameter lies in one realised interval. State the sampling and model assumptions behind a test, and report effect size alongside uncertainty. Submit a plain-language interpretation that avoids the phrase 'probability the null is true'.
 
 ## Mathematics · Day 09: Numerical methods and error
 **Learning outcomes:** explain approximation error and apply a basic iterative method.
@@ -95,6 +111,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Compare bisection and Newton's method for root finding, and explain convergence, stopping criteria, conditioning and round-off. Use a deliberately ill-conditioned example to show why a small residual does not always imply a small error in the solution. **Evidence:** submit iteration tables, an error estimate and a method-selection justification. **Further study:** [GNU Octave](https://octave.org/) and [NIST Digital Library of Mathematical Functions](https://dlmf.nist.gov/).
 
+**Deepening activity and assessment:** Separate truncation error, round-off and conditioning. Compare absolute and relative error and explain why tolerance should reflect the scale and purpose of the calculation. Submit a short numerical-method note identifying the stopping rule and one failure mode.
+
 ## Mathematics · Day 10: Discrete structures and graph theory
 **Learning outcomes:** model networks with graphs and distinguish paths, cycles and connectivity.
 **Core study:** A graph consists of vertices and edges. Directed/undirected and weighted/unweighted choices encode different relationships.
@@ -105,6 +123,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Represent a network using vertices, edges, adjacency lists and matrices. Compare breadth-first search, depth-first search and shortest-path reasoning, and distinguish a tree from a general connected graph. **Evidence:** model a small Ghanaian transport or campus network, calculate a shortest route and discuss how an unavailable edge changes the result. **Further study:** [OpenDSA](https://opendsa-server.cs.vt.edu/) and [MIT 6.042J](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/).
 
+**Deepening activity and assessment:** Compare adjacency-list and adjacency-matrix storage for sparse and dense graphs. Estimate the time cost of breadth-first search and explain why the representation affects memory use. Submit a small graph, traversal trace and complexity explanation.
+
 ## Mathematics · Day 11: Mathematical modelling and sensitivity
 **Learning outcomes:** formulate a model, state assumptions and test parameter sensitivity.
 **Core study:** A model is a purposeful simplification, not reality itself. Sensitivity analysis asks how outputs change when inputs or assumptions change.
@@ -114,6 +134,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** SIAM educational modelling resources; OpenStax quantitative texts.
 
 **Extended instruction and practical:** Translate a real question into variables, parameters, equations and explicit assumptions. Perform dimensional checks and vary one parameter at a time to identify sensitivity; distinguish uncertainty in inputs from uncertainty in model structure. **Evidence:** submit a one-page model card containing assumptions, parameter ranges, sensitivity results and limitations. **Further study:** [OpenStax Calculus](https://openstax.org/subjects/math) and [R Project](https://www.r-project.org/).
+
+**Deepening activity and assessment:** Perform a one-at-a-time parameter sweep, then explain why interactions between parameters may require a joint sensitivity analysis. Identify which assumptions are empirical and which are structural. Submit a model card and a short recommendation about what data would improve the model.
 
 ## Mathematics · Day 12: Year 2 synthesis and reproducible investigation
 **Learning outcomes:** integrate proof, linear algebra, calculus, probability and computation in a defensible analysis.
@@ -126,6 +148,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Combine proof, linear algebra, probability, inference and numerical computation in one small investigation. Keep source data, assumptions, calculations and plots in a reproducible notebook; another learner should be able to rerun the work and obtain the same result. **Evidence:** submit the notebook, a concise report and a reflection identifying one limitation. **Further study:** [Jupyter](https://jupyter.org/) and [Zotero](https://www.zotero.org/).
 
+**Deepening activity and assessment:** Include a clear research question, a mathematical method, a validation check and a reproducibility statement. Ask a peer to rerun the notebook from a clean session and record any missing dependency or undocumented step. Submit the notebook, report and peer-review response.
+
 ## Physics · Day 01: Mathematical tools and physical modelling
 **Learning outcomes:** use vectors, dimensions and approximations to represent physical systems.
 **Core study:** Physical models connect measurable quantities through assumptions. Dimensional consistency is necessary but not sufficient for correctness.
@@ -135,6 +159,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *University Physics Volume 1*; MIT OCW 8.01.
 
 **Extended instruction and practical:** Choose a coordinate system before resolving vectors and state the idealisations in the model (point mass, rigid body, negligible drag or steady state). Use dimensional analysis to detect inconsistent equations, then explain why dimensional agreement alone cannot prove a model. **Evidence:** submit a free-body diagram, unit check and assumptions table. **Further study:** [OpenStax University Physics](https://openstax.org/details/books/university-physics-volume-1) and [PhET](https://phet.colorado.edu/).
+
+**Deepening activity and assessment:** Compare two models of the same motion, such as constant acceleration and drag-influenced motion, and state which assumptions change the prediction. Check limiting cases and units before interpreting results. Submit a model-selection paragraph supported by a calculation.
 
 ## Physics · Day 02: Rotational dynamics
 **Learning outcomes:** calculate torque and relate angular acceleration to moment of inertia.
@@ -146,6 +172,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Relate torque to angular acceleration through the moment of inertia and distinguish torque from angular momentum. Compare a solid disk and a hoop with equal mass and radius, then explain how mass distribution changes rotational response. **Evidence:** submit a free-body diagram, torque balance and calculation with SI units. **Further study:** [OpenStax University Physics Volume 1](https://openstax.org/details/books/university-physics-volume-1) and [Tracker](https://physlets.org/tracker/).
 
+**Deepening activity and assessment:** Apply conservation of angular momentum to a system whose moment of inertia changes, and distinguish external torque from internal redistribution. Use a diagram to state the system boundary. Submit an energy-versus-angular-momentum comparison and explain when rotational kinetic energy changes.
+
 ## Physics · Day 03: Oscillations and resonance
 **Learning outcomes:** model simple harmonic motion and identify resonance conditions.
 **Core study:** Restoring forces proportional to displacement produce simple harmonic motion. Damping removes energy; driving can amplify response near resonance.
@@ -155,6 +183,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *University Physics Volume 1*; MIT OCW 8.03.
 
 **Extended instruction and practical:** Compare free, damped and driven oscillations. Identify how damping changes amplitude and resonance width; do not treat resonance as unlimited growth because real systems dissipate energy. **Evidence:** use a spring-mass or pendulum simulation to plot displacement against time and estimate period and damping. **Further study:** [PhET](https://phet.colorado.edu/) and [OpenStax University Physics](https://openstax.org/details/books/university-physics-volume-1).
+
+**Deepening activity and assessment:** Compare amplitude and phase across driving frequencies and identify the resonance region for a damped oscillator. Explain why the maximum response shifts with damping and why the ideal undamped model is not a realistic prediction. Submit a frequency-response plot and interpretation.
 
 ## Physics · Day 04: Waves and Fourier ideas
 **Learning outcomes:** relate wave speed, frequency and wavelength and interpret superposition.
@@ -166,6 +196,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Connect wavelength, frequency, phase and propagation speed, then interpret superposition and standing-wave boundary conditions. Use a simple Fourier decomposition to show how a complex periodic signal can be represented by sinusoidal components. **Evidence:** submit a labelled wave diagram and a short spectrum interpretation. **Further study:** [PhET Wave Interference](https://phet.colorado.edu/en/simulations/wave-interference) and [MIT OCW 8.03](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/).
 
+**Deepening activity and assessment:** Compare a pure sinusoid with a composite waveform and identify the frequencies present in its spectrum. Explain how boundary conditions select allowed standing-wave modes. Submit a waveform, spectrum and a statement of what the model omits.
+
 ## Physics · Day 05: Thermodynamic laws
 **Learning outcomes:** apply energy conservation and distinguish state variables from path-dependent quantities.
 **Core study:** The first law relates internal-energy change to heat and work under a stated sign convention. The second law constrains spontaneous processes and entropy.
@@ -175,6 +207,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *University Physics Volume 2*; MIT OCW 2.005.
 
 **Extended instruction and practical:** State the system boundary and sign convention before applying the first law. Distinguish heat, work and internal energy, and use the second law to explain why energy conservation does not imply that all energy is available for useful work. **Evidence:** solve a simple cycle and annotate energy transfers on a PV diagram. **Further study:** [OpenStax University Physics Volume 2](https://openstax.org/details/books/university-physics-volume-2) and [MIT OCW thermodynamics](https://ocw.mit.edu/).
+
+**Deepening activity and assessment:** Draw a system boundary for an engine or refrigerator and label heat and work transfers. Compare an ideal reversible cycle with an irreversible process and explain where entropy is generated. Submit an energy balance and a second-law explanation.
 
 ## Physics · Day 06: Electric fields and potential
 **Learning outcomes:** distinguish field and potential and apply superposition.
@@ -186,6 +220,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Distinguish electric field as force per unit charge from electric potential as energy per unit charge. Use equipotential lines to infer field direction and compare the field of a point charge with a parallel-plate approximation. **Evidence:** submit field-line and equipotential sketches with a calculation and boundary assumptions. **Further study:** [PhET Charges and Fields](https://phet.colorado.edu/en/simulations/charges-and-fields) and [OpenStax University Physics Volume 2](https://openstax.org/details/books/university-physics-volume-2).
 
+**Deepening activity and assessment:** Use symmetry and superposition to predict the field at a selected point, then compare the result with a potential-based argument. Explain why field is a vector and potential is a scalar. Submit a diagram with a sign convention and limiting-case check.
+
 ## Physics · Day 07: Circuits and transient response
 **Learning outcomes:** analyse RC circuits and explain time constants.
 **Core study:** Kirchhoff's laws express charge conservation and energy conservation in lumped circuits. Capacitor voltage changes exponentially in a first-order RC response.
@@ -195,6 +231,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *University Physics Volume 2*; MIT OCW 8.02.
 
 **Extended instruction and practical:** Apply Kirchhoff's laws with a consistent current direction, then interpret the time constant of an RC circuit as the scale over which voltage changes. Compare the ideal model with component tolerance and measurement loading. **Evidence:** simulate a low-voltage RC response and submit a labelled graph with fitted time constant. **Further study:** [Falstad Circuit Simulator](https://www.falstad.com/circuit/) and [PhET Circuit Construction Kit](https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc).
+
+**Deepening activity and assessment:** Compare charging and discharging curves and estimate the RC time constant from both the component values and graph. Explain the initial and final conditions and how measurement loading could alter the response. Submit a fit and residual note.
 
 ## Physics · Day 08: Magnetism and induction
 **Learning outcomes:** explain magnetic forces and Faraday's law.
@@ -206,6 +244,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Use the right-hand rule to establish magnetic-force direction and Faraday's law to relate changing magnetic flux to induced emf. Explain Lenz's law as a consequence of energy conservation rather than a memorised direction rule. **Evidence:** model a coil-and-magnet experiment and predict how speed, turns and orientation affect the induced signal. **Further study:** [PhET Faraday's Electromagnetic Lab](https://phet.colorado.edu/en/simulations/faradays-electromagnetic-lab) and [OpenStax University Physics Volume 2](https://openstax.org/details/books/university-physics-volume-2).
 
+**Deepening activity and assessment:** Change one factor at a time—coil turns, magnet speed or orientation—and predict the induced emf before inspecting a simulation. Relate the direction to Lenz's law and energy conservation. Submit a prediction table and an explanation of any mismatch.
+
 ## Physics · Day 09: Geometrical and physical optics
 **Learning outcomes:** apply ray diagrams and explain interference/diffraction limits.
 **Core study:** Ray optics approximates propagation when features are large relative to wavelength. Wave optics explains interference and diffraction.
@@ -215,6 +255,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *University Physics Volume 3*.
 
 **Extended instruction and practical:** Distinguish ray optics from wave optics and state when each approximation is valid. Use the thin-lens equation with a sign convention, then explain diffraction and interference where aperture size is comparable to wavelength. **Evidence:** construct a ray diagram and interpret a double-slit or diffraction simulation. **Further study:** [PhET Bending Light](https://phet.colorado.edu/en/simulations/bending-light) and [OpenStax University Physics Volume 3](https://openstax.org/details/books/university-physics-volume-3).
+
+**Deepening activity and assessment:** Compare image size and position from a ray diagram with the resolution limit introduced by diffraction. State the approximation under which the thin-lens model is valid. Submit a lens calculation and a short discussion of why apertures matter.
 
 ## Physics · Day 10: Modern physics foundations
 **Learning outcomes:** interpret photon energy, matter waves and quantisation.
@@ -226,6 +268,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Explain why classical models fail for selected atomic and photoelectric observations. Relate photon energy to frequency and distinguish a model's predictive success from a complete physical explanation. **Evidence:** interpret a photoelectric-effect dataset and identify which observations support the quantum model. **Further study:** [PhET Photoelectric Effect](https://phet.colorado.edu/en/simulations/photoelectric) and [OpenStax University Physics Volume 3](https://openstax.org/details/books/university-physics-volume-3).
 
+**Deepening activity and assessment:** Compare classical and quantum predictions for a photoelectric observation and identify which measured variable discriminates between them. State the role of frequency, intensity and work function. Submit a claim-evidence-reasoning response using the supplied data.
+
 ## Physics · Day 11: Experimental design and uncertainty
 **Learning outcomes:** plan a controlled measurement and report uncertainty transparently.
 **Core study:** Random and systematic effects require different treatment. Calibration, repeated measurements, uncertainty propagation and clear plots support reproducibility.
@@ -235,6 +279,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** NIST measurement uncertainty guidance; OpenStax laboratory materials.
 
 **Extended instruction and practical:** Separate random uncertainty, systematic bias and instrument resolution. Plan repeated measurements, calculate mean and spread, and propagate uncertainty through a derived quantity using an appropriate approximation. **Evidence:** submit a lab notebook page, uncertainty budget and a graph with units and error bars. **Further study:** [NIST measurement resources](https://www.nist.gov/pml) and [OpenStax University Physics](https://openstax.org/details/books/university-physics-volume-1).
+
+**Deepening activity and assessment:** Design repeated measurements that can reveal random variation while identifying a possible systematic bias. Explain why increasing repeats does not remove a calibration error. Submit a measurement plan with uncertainty sources ranked by likely impact.
 
 ## Physics · Day 12: Physics investigation and synthesis
 **Learning outcomes:** connect a model, measurement, uncertainty and physical interpretation.
@@ -247,6 +293,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Frame a testable question, identify independent/dependent variables and specify controls before collecting or simulating data. Compare a theoretical prediction with observed values and discuss model limitations. **Evidence:** submit a reproducible mini-report with method, raw data, calculations, uncertainty and conclusion. **Further study:** [Tracker Video Analysis](https://physlets.org/tracker/) and [PhET](https://phet.colorado.edu/).
 
+**Deepening activity and assessment:** Separate observation, calculation and interpretation in the report. Include a graph with axis units, uncertainty and an appropriate fit; explain whether the evidence supports the original hypothesis. Submit a reproducible report and a one-paragraph limitations statement.
+
 ## Engineering · Day 01: Requirements and systems architecture
 **Learning outcomes:** translate stakeholder needs into verifiable engineering requirements.
 **Core study:** A requirement should be necessary, unambiguous, feasible and testable. Architecture decomposes a system into functions, interfaces and constraints.
@@ -256,6 +304,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** NASA Systems Engineering Handbook; INCOSE systems engineering overview.
 
 **Extended instruction and practical:** Translate stakeholder language into measurable acceptance criteria and trace each requirement to a design element and verification method. Distinguish functional requirements from constraints, interfaces and non-functional requirements. **Evidence:** submit a context diagram, requirements traceability matrix and three testable acceptance criteria for a Ghana-relevant water-monitoring or energy system. **Further study:** [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/).
+
+**Deepening activity and assessment:** Convert a vague requirement into a measurable threshold, test method and acceptance condition. Trace one requirement through function, subsystem and interface, then identify a verification risk. Submit a requirements-to-test matrix and a short design review note.
 
 ## Engineering · Day 02: Engineering materials and selection
 **Learning outcomes:** compare materials using properties, environment and lifecycle constraints.
@@ -267,6 +317,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Compare stiffness, strength, toughness, density, corrosion behaviour, joining and lifecycle cost rather than selecting by one property. State service temperature, loading and environmental exposure before ranking candidate materials. **Evidence:** submit a weighted decision matrix and sensitivity test showing whether the preferred material changes when cost or durability is prioritised. **Further study:** [MIT OpenCourseWare Materials Science](https://ocw.mit.edu/) and [Engineering LibreTexts](https://eng.libretexts.org/).
 
+**Deepening activity and assessment:** Compare two candidate materials under the actual loading and environment rather than using generic property rankings. Include availability, repairability and end-of-life. Submit a material-selection record that explains trade-offs and names the evidence needed before procurement.
+
 ## Engineering · Day 03: Solid mechanics and failure
 **Learning outcomes:** calculate stress/strain and identify failure modes.
 **Core study:** Normal stress approximates force per area; strain measures relative deformation. Design requires safety factors and attention to fatigue, buckling and fracture.
@@ -276,6 +328,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *University Physics*; MIT OCW mechanics of materials.
 
 **Extended instruction and practical:** Draw a free-body diagram before calculating axial stress, strain or bending response. Compare yielding, brittle fracture, fatigue and buckling, and explain why a nominal stress calculation alone cannot establish safe design. **Evidence:** submit a worked loading case, a failure-mode table and an explicit safety-factor assumption. **Further study:** [MIT Mechanical Engineering](https://catalog.mit.edu/degree-charts/mechanical-engineering-course-2/) and [FreeCAD](https://www.freecad.org/).
+
+**Deepening activity and assessment:** Compare a simple axial member with a bending member and identify where stress is non-uniform. Explain why a stress concentration or fatigue cycle may invalidate a simple static calculation. Submit a free-body diagram and a list of assumptions requiring verification.
 
 ## Engineering · Day 04: Thermofluids and energy systems
 **Learning outcomes:** apply conservation of mass and energy to simple flow/thermal systems.
@@ -287,6 +341,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Define the control volume and sign convention before applying mass and energy balances. Compare conduction, convection and radiation, then use continuity and pressure/height terms to analyse a simple flow system. **Evidence:** submit a labelled control-volume diagram, a calculation with units and a short statement of model assumptions. **Further study:** [OpenModelica](https://openmodelica.org/) and [OpenStax University Physics](https://openstax.org/details/books/university-physics-volume-2).
 
+**Deepening activity and assessment:** Compare an ideal energy balance with a real system that loses heat or pressure. State whether the flow is steady, incompressible and one-dimensional before using simplified equations. Submit a control-volume diagram and a sensitivity check for one assumed parameter.
+
 ## Engineering · Day 05: Circuits, sensors and signal conditioning
 **Learning outcomes:** design a safe measurement chain from sensor to recorded value.
 **Core study:** Sensors convert physical quantities into signals. Calibration, range, resolution, noise and loading affect measurement quality.
@@ -296,6 +352,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** All About Circuits; NPTEL instrumentation courses.
 
 **Extended instruction and practical:** Trace the complete measurement chain from physical quantity to sensor, conditioning, analogue-to-digital conversion and recorded value. Include sensor range, calibration, noise, resolution and grounding; do not treat a displayed number as automatically accurate. **Evidence:** produce a block diagram and a calibration table using a simulated low-voltage sensor. **Further study:** [KiCad](https://www.kicad.org/) and [Qucs-S](https://ra3xdh.github.io/).
+
+**Deepening activity and assessment:** Compare sensor resolution, accuracy, range and response time for a defined application. Identify where noise, grounding or poor calibration could dominate the measured signal. Submit a sensor-selection note and a calibration plan with reference points.
 
 ## Engineering · Day 06: Control systems
 **Learning outcomes:** explain feedback, stability and controller trade-offs.
@@ -307,6 +365,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Distinguish open-loop from closed-loop control and identify the plant, sensor, controller, actuator and feedback signal. Use a first-order response to interpret time constant, overshoot and settling time before tuning gains. **Evidence:** submit a block diagram, step-response plot and explanation of one stability/performance trade-off. **Further study:** [Scilab/Xcos](https://www.scilab.org/) and [GNU Octave](https://octave.org/).
 
+**Deepening activity and assessment:** Compare proportional-only and PI control on the same simulated plant. Explain the trade-off between response speed, overshoot and steady-state error, and state why controller tuning must be validated on the actual system. Submit plots and a tuning rationale.
+
 ## Engineering · Day 07: CAD, drawings and tolerances
 **Learning outcomes:** communicate design intent through dimensioned drawings and tolerance schemes.
 **Core study:** Drawings define geometry, datums, fits, surface finish and inspection requirements. Tolerances must reflect function and process capability.
@@ -316,6 +376,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** NPTEL engineering drawing; ASME Y14 overview (consult licensed standards where required).
 
 **Extended instruction and practical:** Model a simple part with constrained sketches and parametric features, then communicate it through orthographic views, dimensions and a tolerance scheme. Explain how datum choice and tolerance stack-up affect assembly. **Evidence:** submit a native CAD file, a dimensioned drawing and a short design-intent note. **Further study:** [FreeCAD](https://www.freecad.org/) and [LibreCAD](https://librecad.org/).
+
+**Deepening activity and assessment:** Calculate a simple tolerance stack and explain how worst-case and statistical approaches differ. Identify a datum scheme and inspect whether the drawing communicates manufacturing intent. Submit a dimensioned drawing and a fit/function review.
 
 ## Engineering · Day 08: Manufacturing and process planning
 **Learning outcomes:** select a manufacturing process based on geometry, material, volume and quality.
@@ -327,6 +389,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Select a manufacturing route by geometry, material, batch size, tolerance, finish, tooling and quality requirements. Compare subtractive, forming, joining and additive processes; identify inspection points and likely defects. **Evidence:** submit a process flow, operation sequence and inspection plan for a small component. **Further study:** [MIT OpenCourseWare Mechanical Engineering](https://ocw.mit.edu/) and [Engineering LibreTexts](https://eng.libretexts.org/).
 
+**Deepening activity and assessment:** Identify a critical-to-quality feature and choose an inspection method suitable for its tolerance. Compare prototype and production routes, including tooling and repeatability. Submit a process plan with inspection frequency and defect response.
+
 ## Engineering · Day 09: Reliability, safety and risk
 **Learning outcomes:** identify hazards and prioritise risk reduction.
 **Core study:** Risk analysis considers severity and likelihood but should not rely only on a numerical score. The hierarchy of controls prioritises elimination and engineering controls over warnings and PPE.
@@ -336,6 +400,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OSHA hierarchy of controls; NASA risk management handbook.
 
 **Extended instruction and practical:** Use a hazard register and failure-mode-and-effects analysis to separate severity, likelihood and detectability. Apply the hierarchy of controls and show how design changes reduce risk before relying on warnings or personal protective equipment. **Evidence:** submit an FMEA with ranked risks, mitigations, owners and residual-risk statements. **Further study:** [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/).
+
+**Deepening activity and assessment:** Distinguish hazard, hazardous situation and harm, then trace a mitigation to a verification activity. Reassess residual risk after controls rather than assuming the risk is eliminated. Submit an updated risk register and a safety-case claim with supporting evidence.
 
 ## Engineering · Day 10: Software, data and digital engineering
 **Learning outcomes:** explain how simulation, version control and data provenance support engineering.
@@ -347,6 +413,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Treat engineering software as part of the evidence chain: document version, inputs, units, assumptions and validation checks. Compare analytical estimates with a numerical model and test sensitivity to mesh, time step or solver tolerance where applicable. **Evidence:** submit a reproducible calculation notebook and a verification note. **Further study:** [GNU Octave](https://octave.org/), [Python](https://www.python.org/) and [Jupyter](https://jupyter.org/).
 
+**Deepening activity and assessment:** Record code or model version, dependency versions, input data and solver settings. Compare simulation output with an analytical estimate or independent check and identify the source of any difference. Submit a reproducibility manifest and verification note.
+
 ## Engineering · Day 11: Sustainability and lifecycle thinking
 **Learning outcomes:** compare design alternatives across lifecycle stages.
 **Core study:** Lifecycle assessment considers extraction, production, transport, use and end-of-life. Functional units and system boundaries determine what comparisons mean.
@@ -356,6 +424,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** UNEP lifecycle initiative; openLCA learning resources.
 
 **Extended instruction and practical:** Evaluate a design across material extraction, manufacture, transport, operation, maintenance and end-of-life. Avoid claiming that one option is greener without declaring the functional unit and system boundary. **Evidence:** submit a simplified lifecycle comparison and identify data gaps that could reverse the result. **Further study:** [UNEP Life Cycle Initiative](https://www.lifecycleinitiative.org/) and [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/).
+
+**Deepening activity and assessment:** Compare alternatives using the same functional unit and system boundary. Test how transport distance, service life or repair rate changes the preferred design. Submit a lifecycle sensitivity chart and state which data are measured versus assumed.
 
 ## Engineering · Day 12: Integrated design review
 **Learning outcomes:** present a traceable concept with evidence, risks and test strategy.
@@ -368,6 +438,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Present a design as a traceable response to requirements, not as a collection of attractive drawings. Review interfaces, manufacturability, maintainability, safety, cost, verification and unresolved assumptions. **Evidence:** submit a design-review pack containing drawings, risk register, bill of materials, test plan and decision log. **Further study:** [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/).
 
+**Deepening activity and assessment:** Conduct a design gate review: requirements met, interfaces controlled, hazards reduced, tests passed and unresolved issues assigned. Distinguish a design presentation from evidence of design validation. Submit a decision log and action register.
+
 ## Chemistry · Day 01: Chemical thermodynamics
 **Learning outcomes:** distinguish enthalpy, entropy and Gibbs energy.
 **Core study:** Thermodynamics describes energy and spontaneity. A negative Gibbs energy change indicates thermodynamic favourability under stated conditions, not necessarily a fast reaction.
@@ -377,6 +449,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Chemistry 2e*; MIT OCW 5.60.
 
 **Extended instruction and practical:** Define the system and surroundings, select a sign convention and distinguish state functions from path-dependent heat and work. Use Gibbs energy to discuss spontaneity only at the stated temperature, pressure and composition; kinetics determines how quickly change occurs. **Evidence:** solve a ΔG calculation and explain why a favourable reaction may be slow. **Further study:** [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e) and [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/).
+
+**Deepening activity and assessment:** Use a reaction energy diagram to distinguish thermodynamic favourability from activation barrier. Explain how temperature affects the Gibbs-energy term and why a catalyst changes rate without changing the equilibrium position. Submit a concise comparison of thermodynamics and kinetics.
 
 ## Chemistry · Day 02: Molecular structure and spectroscopy
 **Learning outcomes:** connect molecular energy levels to absorption spectra.
@@ -388,6 +462,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Connect molecular symmetry and bond environment to spectral features. Compare UV-Vis electronic transitions with IR vibrational modes and explain why sample preparation, concentration and reference spectra matter. **Evidence:** annotate a supplied IR spectrum and justify two candidate functional groups while identifying one ambiguity. **Further study:** [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/) and [Chemistry LibreTexts](https://chem.libretexts.org/).
 
+**Deepening activity and assessment:** Compare a spectrum with a reference and identify at least one overlapping or ambiguous feature. Explain how concentration, path length and instrument baseline affect interpretation. Submit a peak table with evidence strength and alternative assignments.
+
 ## Chemistry · Day 03: Reaction mechanisms and kinetics
 **Learning outcomes:** infer rate laws from data and distinguish mechanisms from net equations.
 **Core study:** Mechanisms are sequences of elementary steps. The experimentally determined rate law is not generally obtained by reading coefficients from the overall balanced equation.
@@ -397,6 +473,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Chemistry 2e*; MIT OCW 5.60.
 
 **Extended instruction and practical:** Distinguish an overall balanced equation from a proposed sequence of elementary steps. Use initial-rate data to infer reaction orders, then identify what additional experiment could distinguish two plausible mechanisms. **Evidence:** submit a rate-law derivation, units for the rate constant and a mechanism-evidence note. **Further study:** [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e) and [Chemistry LibreTexts](https://chem.libretexts.org/).
+
+**Deepening activity and assessment:** Compare two mechanisms that produce the same overall equation and identify which rate or intermediate observation could distinguish them. State the conditions under which a steady-state or pre-equilibrium approximation is used. Submit a mechanism critique.
 
 ## Chemistry · Day 04: Advanced equilibrium and acid-base systems
 **Learning outcomes:** analyse coupled equilibria and buffer capacity qualitatively.
@@ -408,6 +486,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Compare reaction quotient Q with equilibrium constant K and predict the direction of net change. For buffer systems, state the valid range of the Henderson–Hasselbalch approximation and explain why dilution and strong-acid addition affect capacity differently. **Evidence:** calculate a buffer pH before and after a small addition and discuss the model limits. **Further study:** [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e) and [ChemCollective](https://chemcollective.org/).
 
+**Deepening activity and assessment:** Compare buffer capacity with pH and explain why a buffer is most effective near its pKa. Interpret a titration curve and identify the region where an indicator would give a reliable endpoint. Submit a curve annotation and a short uncertainty note.
+
 ## Chemistry · Day 05: Electrochemistry and energy storage
 **Learning outcomes:** connect cell potential, free energy and electrochemical operation.
 **Core study:** Cell voltage reflects redox driving force under defined conditions. Concentration, temperature and electrode state affect real-cell performance.
@@ -417,6 +497,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Chemistry 2e*; NPTEL electrochemistry.
 
 **Extended instruction and practical:** Balance oxidation and reduction half-reactions, identify anode/cathode and relate cell potential to Gibbs energy. Compare ideal cell voltage with practical battery constraints such as internal resistance, capacity, cycle life and safety. **Evidence:** submit a galvanic-cell diagram, balanced reaction and a comparison of two storage chemistries. **Further study:** [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e) and [PubChem](https://pubchem.ncbi.nlm.nih.gov/).
+
+**Deepening activity and assessment:** Connect cell potential, electron transfer and free-energy change, then distinguish voltage from capacity and power. Explain why battery chemistry selection must also consider safety, cycle life and supply chain. Submit a comparison matrix for two storage technologies.
 
 ## Chemistry · Day 06: Organic reaction pathways
 **Learning outcomes:** recognise functional-group transformations and reason about selectivity.
@@ -428,6 +510,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Track electron movement using curved-arrow notation and identify nucleophile, electrophile, leaving group and reaction conditions. Compare substitution and elimination pathways while stating how substrate structure, solvent and temperature affect the outcome. **Evidence:** submit a mechanism with arrows, products and a brief selectivity explanation. **Further study:** [Chemistry LibreTexts Organic Chemistry](https://chem.libretexts.org/Bookshelves/Organic_Chemistry) and [OpenStax Organic Chemistry](https://openstax.org/subjects/science).
 
+**Deepening activity and assessment:** Draw curved arrows from electron-rich to electron-poor sites and check formal charges after each step. Compare kinetic and thermodynamic product formation under stated conditions. Submit a mechanism with stereochemical outcome and an explanation of selectivity.
+
 ## Chemistry · Day 07: Stereochemistry and biomolecular chemistry
 **Learning outcomes:** interpret stereoisomers and explain why three-dimensional structure matters.
 **Core study:** Enantiomers and diastereomers differ in their spatial relationships; biological systems can respond differently to stereoisomers.
@@ -437,6 +521,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax Organic Chemistry; OpenStax Biochemistry.
 
 **Extended instruction and practical:** Assign stereochemical descriptors from a three-dimensional structure and distinguish enantiomers, diastereomers and constitutional isomers. Relate molecular shape and non-covalent interactions to binding without assuming that a drawing alone proves biological activity. **Evidence:** submit labelled stereochemical structures and an explanation of one structure–function relationship. **Further study:** [Avogadro](https://avogadro.cc/) and [RCSB Protein Data Bank](https://www.rcsb.org/).
+
+**Deepening activity and assessment:** Rotate a molecular representation and verify whether two drawings are identical, enantiomeric or diastereomeric. Relate stereochemistry to receptor recognition while separating a plausible binding model from experimental proof. Submit labelled structures and a short structure–function critique.
 
 ## Chemistry · Day 08: Analytical method validation
 **Learning outcomes:** evaluate calibration, selectivity, precision, accuracy and detection limits.
@@ -448,6 +534,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Distinguish accuracy, precision, selectivity, sensitivity, detection limit, quantification limit and recovery. Use a calibration curve to estimate an unknown and inspect residuals before accepting a linear model. **Evidence:** submit calibration data, regression, residual plot and a validation checklist. **Further study:** [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/) and [PubChem](https://pubchem.ncbi.nlm.nih.gov/).
 
+**Deepening activity and assessment:** Explain why a high correlation coefficient alone does not validate a calibration model. Inspect residuals, replicate precision, blank response and recovery; identify the concentration range where the method is defensible. Submit a method-validation summary.
+
 ## Chemistry · Day 09: Environmental and green chemistry
 **Learning outcomes:** assess chemical processes through hazard, waste and lifecycle lenses.
 **Core study:** Green chemistry prioritises prevention, safer solvents, energy efficiency and renewable feedstocks where feasible. Hazard and exposure are related but distinct.
@@ -457,6 +545,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** US EPA green chemistry; ACS Green Chemistry Institute.
 
 **Extended instruction and practical:** Evaluate a chemical process using atom economy, waste, hazard, solvent choice and energy demand. Distinguish hazard from exposure and avoid describing a substance as safe without context. **Evidence:** compare two hypothetical synthesis routes using a transparent metric table and identify missing environmental data. **Further study:** [Royal Society of Chemistry Education](https://edu.rsc.org/) and [UNEP](https://www.unep.org/).
+
+**Deepening activity and assessment:** Compare hazard, exposure and risk for a solvent or reagent and identify substitution opportunities. Explain why atom economy, toxicity and lifecycle impacts answer different questions. Submit a process improvement proposal with a transparent metric and limitation.
 
 ## Chemistry · Day 10: Materials and polymer chemistry
 **Learning outcomes:** connect structure, processing and properties in materials.
@@ -468,6 +558,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Relate monomer structure, chain architecture, crystallinity and cross-linking to polymer properties. Compare thermoplastics, thermosets and elastomers and connect material choice to temperature, load, degradation and recycling constraints. **Evidence:** submit a structure–property comparison for a packaging or water-system application. **Further study:** [Materials Project](https://materialsproject.org/) and [Chemistry LibreTexts](https://chem.libretexts.org/).
 
+**Deepening activity and assessment:** Relate polymer chain mobility and intermolecular forces to glass transition, melting and mechanical behaviour. Compare recycling challenges for thermoplastics and thermosets. Submit a material choice for a stated use and explain the end-of-life pathway.
+
 ## Chemistry · Day 11: Computational chemistry and data literacy
 **Learning outcomes:** interpret model outputs and understand limits of computational prediction.
 **Core study:** Molecular models depend on approximations, parameterisation and validation. Visualisation is not experimental proof.
@@ -477,6 +569,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** NIST Chemistry WebBook; Avogadro documentation; computational chemistry open course notes.
 
 **Extended instruction and practical:** Treat computational outputs as model-dependent predictions. Record molecular geometry, method, basis set or software assumptions where available, and compare predicted properties with experimental evidence. **Evidence:** build and inspect a small molecule in Avogadro and submit a reproducible record of the input and output. **Further study:** [Avogadro](https://avogadro.cc/) and [PubChem](https://pubchem.ncbi.nlm.nih.gov/).
+
+**Deepening activity and assessment:** Compare a predicted molecular property with an experimental database value and record differences in structure, conditions and method. Explain why a computational model is not a direct measurement. Submit an input/output record and an uncertainty statement.
 
 ## Chemistry · Day 12: Integrated analytical investigation
 **Learning outcomes:** design a safe, reproducible chemical investigation and communicate uncertainty.
@@ -489,6 +583,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Design a bounded investigation that combines sample preparation, calibration, measurement, uncertainty and interpretation. Include blanks, standards, replicates and contamination controls; no hazardous wet-lab work should be attempted without qualified supervision. **Evidence:** submit a method plan, risk assessment, sample data analysis and limitations statement. **Further study:** [ChemCollective](https://chemcollective.org/) and [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/).
 
+**Deepening activity and assessment:** Plan blank, standard, sample and replicate measurements before interpreting an unknown. Define acceptance criteria for calibration and explain how contamination or sample degradation could bias the result. Submit a method plan and a data-quality checklist.
+
 ## Biology · Day 01: Molecular genetics and genome organisation
 **Learning outcomes:** explain genome structure, gene regulation and variation.
 **Core study:** Genomes include coding and non-coding regions, regulatory elements and structural variation. Gene expression depends on cellular context.
@@ -498,6 +594,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Biology 2e*; NCBI Bookshelf.
 
 **Extended instruction and practical:** Distinguish gene, allele, regulatory element, chromosome and genome, and trace how transcription and translation depend on cell type and regulation. Compare a reference genome with variation data without treating a reference sequence as a universal human norm. **Evidence:** annotate a gene model and explain one regulatory variant cautiously. **Further study:** [NCBI](https://www.ncbi.nlm.nih.gov/) and [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e).
+
+**Deepening activity and assessment:** Trace a variant from DNA sequence to possible RNA/protein consequence, then identify regulatory and environmental factors that prevent a deterministic one-gene/one-trait conclusion. Submit a labelled pathway and a statement separating known evidence from hypothesis.
 
 ## Biology · Day 02: Cell signalling and regulation
 **Learning outcomes:** describe receptor signalling and feedback.
@@ -509,6 +607,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Map receptor activation, second messengers, kinase cascades and feedback. Compare endocrine, paracrine and autocrine signalling, and explain how receptor expression and pathway cross-talk can change a cell's response. **Evidence:** produce a pathway diagram with one amplification and one negative-feedback point. **Further study:** [NCBI Bookshelf](https://www.ncbi.nlm.nih.gov/books/) and [HHMI BioInteractive](https://www.biointeractive.org/).
 
+**Deepening activity and assessment:** Compare a receptor mutation with a downstream signalling defect and predict how each could alter pathway response. Identify a control that would distinguish receptor abundance from pathway activity. Submit a pathway diagram and a testable prediction.
+
 ## Biology · Day 03: Evolutionary mechanisms and phylogenomics
 **Learning outcomes:** distinguish selection, drift, gene flow and mutation and interpret trees.
 **Core study:** Evolution changes heritable variation in populations. Phylogenetic trees represent hypotheses of shared ancestry, not ladders of progress.
@@ -518,6 +618,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax Biology 2e; Understanding Evolution (UC Berkeley).
 
 **Extended instruction and practical:** Compare natural selection, genetic drift, mutation and gene flow using population-level examples. Read a phylogenetic tree as a hypothesis of shared ancestry and distinguish a node from a taxon or a measure of progress. **Evidence:** interpret a tree and explain how sampling or gene choice could alter the inference. **Further study:** [Understanding Evolution — UC Berkeley](https://evolution.berkeley.edu/) and [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e).
+
+**Deepening activity and assessment:** Compare selection and drift in populations of different sizes and explain how sampling changes inferred allele frequencies. Identify why a phylogenetic tree is sensitive to gene choice and model assumptions. Submit a short inference with uncertainty.
 
 ## Biology · Day 04: Microbial ecology and host interactions
 **Learning outcomes:** explain microbial communities and host-microbe interactions.
@@ -529,6 +631,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Distinguish commensalism, mutualism, competition and pathogenic interaction, while recognising that host–microbe relationships can depend on context. Use a food-web or microbiome dataset to identify sampling bias and avoid inferring causation from association alone. **Evidence:** submit an interaction map and a critique of one dataset's limitations. **Further study:** [NCBI](https://www.ncbi.nlm.nih.gov/) and [Microbiology Society](https://microbiologysociety.org/).
 
+**Deepening activity and assessment:** Compare microbiome composition with microbial function and explain why relative abundance data can be compositional. Identify confounders such as diet, environment and medication in a host–microbe association. Submit a cautious interpretation of a supplied dataset.
+
 ## Biology · Day 05: Immunity, infection and public health
 **Learning outcomes:** compare immune mechanisms and interpret population-level prevention.
 **Core study:** Innate and adaptive immunity interact. Public-health interventions require evidence, equity analysis and careful risk communication.
@@ -538,6 +642,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax Microbiology; WHO public-health learning resources.
 
 **Extended instruction and practical:** Compare innate and adaptive immunity, antigen recognition, immune memory and population-level prevention. Separate laboratory evidence, clinical evidence and public-health inference; do not use classroom activities to diagnose or prescribe treatment. **Evidence:** create a labelled immune-response sequence and interpret a public-health dataset with uncertainty. **Further study:** [WHO](https://www.who.int/) and [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e).
+
+**Deepening activity and assessment:** Trace antigen presentation, lymphocyte activation and immune memory at a conceptual level. Compare individual protection with population-level transmission effects and state the limitations of a simple herd-immunity calculation. Submit a labelled immune sequence.
 
 ## Biology · Day 06: Human physiology and homeostasis
 **Learning outcomes:** model physiological regulation across organ systems.
@@ -549,6 +655,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Model homeostasis as feedback control, identifying sensor, integrator, effector and regulated variable. Compare negative and positive feedback and explain how a system can compensate before clinical symptoms appear. **Evidence:** diagram thermoregulation or blood-glucose regulation and predict the effect of disrupting one component. **Further study:** [OpenStax Anatomy and Physiology](https://openstax.org/details/books/anatomy-and-physiology-2e) and [NCBI Bookshelf](https://www.ncbi.nlm.nih.gov/books/).
 
+**Deepening activity and assessment:** Use a feedback diagram to predict how a system responds to a perturbation and distinguish compensation from restoration. Compare short-term regulation with long-term adaptation. Submit a case analysis of one homeostatic variable and a feedback diagram.
+
 ## Biology · Day 07: Plant physiology and agriculture
 **Learning outcomes:** connect plant transport, photosynthesis and environmental response.
 **Core study:** Plant function depends on water potential, stomatal regulation, light, carbon availability and nutrient status.
@@ -558,6 +666,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax Biology 2e; FAO open learning resources.
 
 **Extended instruction and practical:** Relate water potential, transpiration, stomatal control, photosynthesis and nutrient availability to plant performance. Compare a controlled experiment with field observations and identify weather, soil and cultivar as possible confounders. **Evidence:** design a low-risk plant-growth investigation with control, measurement schedule and data table. **Further study:** [FAO](https://www.fao.org/) and [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e).
+
+**Deepening activity and assessment:** Compare photosynthetic rate, stomatal conductance and water-use efficiency under changing light or water availability. Identify why one measurement cannot represent whole-plant productivity. Submit a simple experiment design and a data interpretation.
 
 ## Biology · Day 08: Ecology, conservation and climate
 **Learning outcomes:** evaluate ecosystem change and conservation evidence.
@@ -569,6 +679,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Interpret population, community and ecosystem measures and distinguish species richness from evenness. Evaluate conservation claims using sampling effort, habitat fragmentation, climate trends and local livelihood context. **Evidence:** analyse a biodiversity dataset and propose a conservation action with measurable indicators. **Further study:** [GBIF](https://www.gbif.org/) and [Our World in Data — Biodiversity](https://ourworldindata.org/biodiversity).
 
+**Deepening activity and assessment:** Compare species richness, abundance and evenness and explain why survey effort must be standardised. Identify a local habitat pressure and propose an indicator that can be measured repeatedly. Submit a conservation monitoring plan.
+
 ## Biology · Day 09: Biotechnology and genome analysis
 **Learning outcomes:** explain PCR, sequencing and responsible interpretation of genomic data.
 **Core study:** Molecular tools amplify or read nucleic acids but require controls, quality assessment and careful interpretation. Genetic information has privacy and equity implications.
@@ -578,6 +690,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** NCBI training; EMBL-EBI training.
 
 **Extended instruction and practical:** Compare PCR, sequencing, gene expression analysis and genome editing at the level of purpose, evidence and limitations. Explain why off-target effects, contamination, sample identity and ethical consent matter. **Evidence:** prepare a method-comparison table and interpret a provided sequence or expression result; no wet-lab genetic modification is authorised by this lesson. **Further study:** [NCBI](https://www.ncbi.nlm.nih.gov/) and [Ensembl](https://www.ensembl.org/).
+
+**Deepening activity and assessment:** Compare PCR amplification with sequencing and gene-expression assays by the question each can answer. Identify positive, negative and no-template controls and explain how contamination can create false evidence. Submit a method decision table.
 
 ## Biology · Day 10: Bioinformatics and reproducible analysis
 **Learning outcomes:** use reference databases conceptually and document computational workflows.
@@ -589,6 +703,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Document database version, accession, search parameters, reference genome and analysis software. Distinguish sequence similarity from proof of identical function and record uncertainty in annotation. **Evidence:** submit a reproducible sequence-search workflow with source identifiers and interpretation. **Further study:** [Ensembl](https://www.ensembl.org/), [UniProt](https://www.uniprot.org/) and [NCBI](https://www.ncbi.nlm.nih.gov/).
 
+**Deepening activity and assessment:** Record the exact database, accession, reference build and search parameters so another learner can reproduce the result. Compare alignment quality with biological plausibility and flag missing or low-quality sequence regions. Submit a reproducibility checklist.
+
 ## Biology · Day 11: Research ethics, biosafety and evidence
 **Learning outcomes:** identify ethical approval, consent, biosafety and data-integrity obligations.
 **Core study:** Research involving people, animals, pathogens or genetic modification requires appropriate oversight and facilities. Student work should use simulations, public data or approved low-risk activities.
@@ -598,6 +714,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** WHO Laboratory Biosafety Manual; institutional ethics guidance; NCBI research integrity resources.
 
 **Extended instruction and practical:** Assess risk before handling biological materials and distinguish biosafety containment from biosecurity. For human/animal research, address consent, privacy, welfare, ethics approval and data minimisation. **Evidence:** complete a scenario-based risk assessment and ethics checklist; no pathogen culture or unsupervised human/animal experimentation. **Further study:** [WHO Laboratory Biosafety Manual](https://www.who.int/publications/i/item/9789240011311) and [NCBI](https://www.ncbi.nlm.nih.gov/).
+
+**Deepening activity and assessment:** Work through a risk scenario by identifying agent/material, exposure route, likelihood, consequence and control. Distinguish ethical approval from biosafety approval and state when institutional supervision is mandatory. Submit a risk decision with escalation conditions.
 
 ## Biology · Day 12: Integrative life-sciences investigation
 **Learning outcomes:** combine biological theory, data analysis, ethics and reproducibility.
@@ -610,6 +728,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Frame a biological question, define variables and controls, choose a defensible sample and specify analysis before collecting data. Distinguish biological variation from technical error and report null or ambiguous results honestly. **Evidence:** submit a protocol, data table, analysis and limitations statement. **Further study:** [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e) and [JASP](https://jasp-stats.org/).
 
+**Deepening activity and assessment:** Build an investigation from question to variables, sampling, control, analysis and communication. Include a plan for unexpected or null results and explain how they will be reported. Submit a protocol synopsis and an evidence-quality reflection.
+
 ## Arts & Humanities · Day 01: Advanced interpretation and theory
 **Learning outcomes:** compare interpretive frameworks and justify a method.
 **Core study:** Interpretive frameworks foreground different questions; no framework removes the need for textual, historical and material evidence.
@@ -619,6 +739,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Stanford Encyclopedia of Philosophy; OpenLearn humanities courses.
 
 **Extended instruction and practical:** Compare formalist, historical, feminist, postcolonial and reception-based readings without treating any lens as a substitute for evidence. Identify the claim, textual/material evidence and interpretive assumption in each reading. **Evidence:** submit a thesis-led close reading with one counter-reading and cited passages. **Further study:** [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) and [OpenLearn Arts and Humanities](https://www.open.edu/openlearn/history-the-arts).
+
+**Deepening activity and assessment:** Separate an interpretive claim from the evidence that supports it and identify what would count against the reading. Compare two theoretical approaches without forcing them into a false consensus. Submit an annotated passage and a counter-reading.
 
 ## Arts & Humanities · Day 02: Archives, memory and historiography
 **Learning outcomes:** assess archival silences, provenance and competing historical narratives.
@@ -630,6 +752,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Record creator, date, provenance, intended audience, preservation context and access conditions for each source. Distinguish archival silence from evidence of absence and handle oral testimony with consent and contextual care. **Evidence:** submit a source provenance table and a paragraph identifying whose perspectives are missing. **Further study:** [UNESCO Memory of the World](https://www.unesco.org/en/memory-world) and [Europeana](https://www.europeana.eu/).
 
+**Deepening activity and assessment:** Compare primary and secondary sources and explain how authorship, purpose, preservation and access shape the historical record. Identify one archival silence and propose a responsible way to investigate it. Submit a provenance note and source hierarchy.
+
 ## Arts & Humanities · Day 03: Comparative literature and world texts
 **Learning outcomes:** compare texts across contexts without flattening cultural differences.
 **Core study:** Comparative reading attends to translation, genre, circulation, historical setting and unequal power.
@@ -639,6 +763,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenLearn literature; public-domain texts at Project Gutenberg.
 
 **Extended instruction and practical:** Compare genre, voice, form, translation choices, historical circulation and unequal power relations. Avoid treating translated wording as transparent access to the original. **Evidence:** submit a comparative close reading that cites both the translation and translator/editor notes. **Further study:** [Project Gutenberg](https://www.gutenberg.org/) and [Perseus Digital Library](https://www.perseus.tufts.edu/).
+
+**Deepening activity and assessment:** Compare narrative voice, genre, imagery and historical context across two texts, then identify where translation changes tone or ambiguity. Submit a comparative paragraph with precise textual references and a note on translation limits.
 
 ## Arts & Humanities · Day 04: Language, discourse and society
 **Learning outcomes:** analyse language variation, discourse and language ideology.
@@ -650,6 +776,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Analyse register, audience, code-switching, language ideology and institutional power without labelling dialects as deficient. Use a small ethical text sample and anonymise personal identifiers. **Evidence:** submit a discourse annotation and a reflection on positionality and sampling. **Further study:** [CNRTL](https://www.cnrtl.fr/), [WordReference](https://www.wordreference.com/) and [RFI Savoirs](https://savoirs.rfi.fr/).
 
+**Deepening activity and assessment:** Annotate a short public text for register, stance, metaphor and implied audience. Explain how language choices can signal identity or institutional authority without making assumptions about an individual speaker. Submit an anonymised discourse annotation.
+
 ## Arts & Humanities · Day 05: Philosophy of knowledge and science
 **Learning outcomes:** evaluate evidence, explanation and limits of knowledge claims.
 **Core study:** Epistemology examines knowledge and justification; philosophy of science studies models, explanation, evidence and theory change.
@@ -659,6 +787,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Stanford Encyclopedia of Philosophy; OpenLearn philosophy.
 
 **Extended instruction and practical:** Distinguish empirical evidence, logical validity, explanation and interpretation. Compare falsifiability, underdetermination and the role of background assumptions using a specific scientific case. **Evidence:** submit an argument map with premises, conclusion, counterexample and a reasoned response. **Further study:** [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) and [OpenLearn Philosophy](https://www.open.edu/openlearn/history-the-arts).
+
+**Deepening activity and assessment:** Reconstruct an argument as premises and conclusion, then test validity separately from truth of premises. Identify one counterexample or alternative explanation. Submit an argument map and a paragraph explaining what evidence would change your view.
 
 ## Arts & Humanities · Day 06: Ethics, aesthetics and public reasoning
 **Learning outcomes:** apply ethical frameworks and analyse aesthetic judgement.
@@ -670,6 +800,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Compare consequentialist, deontological, virtue-ethical and care-based reasoning, then apply each to a public cultural or artistic decision. Separate moral judgement from factual claims and identify whose interests are represented. **Evidence:** submit a structured argument with a counterargument and response. **Further study:** [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) and [Internet Encyclopedia of Philosophy](https://iep.utm.edu/).
 
+**Deepening activity and assessment:** Compare two ethical frameworks on the same cultural-policy dilemma and identify where their assumptions differ. Include affected stakeholders and foreseeable consequences. Submit a balanced argument that acknowledges the strongest objection.
+
 ## Arts & Humanities · Day 07: Visual culture and material analysis
 **Learning outcomes:** analyse images and objects with attention to material, circulation and power.
 **Core study:** Visual analysis includes composition, medium, patronage, display, reproduction and reception.
@@ -679,6 +811,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Smarthistory; UNESCO cultural heritage resources.
 
 **Extended instruction and practical:** Analyse composition, scale, medium, material, patronage, display context and provenance. Do not infer artist intention or cultural meaning from an image alone; corroborate with catalogue records and scholarship. **Evidence:** submit a visual analysis using a rights-cleared image and source citation. **Further study:** [The Met Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access) and [Smithsonian Open Access](https://www.si.edu/openaccess).
+
+**Deepening activity and assessment:** Describe observable features before interpreting symbolism or intention. Verify creator, date, medium and provenance using a collection record and distinguish catalogue facts from scholarly interpretation. Submit a visual analysis with rights/attribution details.
 
 ## Arts & Humanities · Day 08: Music, performance and sound studies
 **Learning outcomes:** analyse performance as embodied, social and time-based practice.
@@ -690,6 +824,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Listen for rhythm, timbre, texture, form and performance context. Distinguish score-based analysis from recorded performance and consider how recording technology changes what is heard. **Evidence:** submit a timestamped listening analysis using a lawful recording or public-domain example. **Further study:** [Sonic Visualiser](https://www.sonicvisualiser.org/) and [MuseScore](https://musescore.org/).
 
+**Deepening activity and assessment:** Compare a score, performance and recording as different forms of evidence. Identify tempo, timbre, texture and production choices and explain how context changes interpretation. Submit a timestamped listening log and a short analytical claim.
+
 ## Arts & Humanities · Day 09: Media, rhetoric and digital publics
 **Learning outcomes:** evaluate framing, platform incentives and multimodal persuasion.
 **Core study:** Media messages combine language, image, sound and distribution systems. Engagement metrics do not establish accuracy or public value.
@@ -699,6 +835,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** UNESCO media and information literacy resources; First Draft archive materials.
 
 **Extended instruction and practical:** Analyse claim, audience, framing, visual evidence, platform incentives and source provenance. Use lateral reading to verify an image or claim before sharing it, and distinguish persuasion from proof. **Evidence:** submit a media-analysis worksheet with two independent source checks. **Further study:** [Stanford History Education Group](https://sheg.stanford.edu/) and [Wikimedia Commons](https://commons.wikimedia.org/).
+
+**Deepening activity and assessment:** Trace a media claim to its earliest accessible source and compare headline, image and full context. Identify emotional framing and missing evidence without assuming that all persuasion is misinformation. Submit a lateral-reading verification record.
 
 ## Arts & Humanities · Day 10: Heritage, restitution and cultural rights
 **Learning outcomes:** assess heritage debates through law, ethics, community authority and provenance.
@@ -710,6 +848,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Examine provenance, acquisition history, ownership, community authority and legal/ethical claims without reducing restitution to a simple property question. Include source communities and affected stakeholders in the analysis. **Evidence:** submit a case brief with competing claims, evidence gaps and respectful engagement questions. **Further study:** [UNESCO Culture](https://www.unesco.org/en/culture) and [The Met Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access).
 
+**Deepening activity and assessment:** Separate legal title, ethical legitimacy, community authority and conservation arguments. Identify the evidence needed to evaluate an object's acquisition history and avoid speaking on behalf of source communities. Submit a balanced case note.
+
 ## Arts & Humanities · Day 11: Creative research and public scholarship
 **Learning outcomes:** combine research, creative practice and accessible communication.
 **Core study:** Practice-led research documents process and reflection; public scholarship adapts form without weakening evidence.
@@ -719,6 +859,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenLearn; Humanities Commons.
 
 **Extended instruction and practical:** Treat creative work as a research process: define a question, document sources, explain methods and reflect on audience. Distinguish inspiration from appropriation and obtain permission where required. **Evidence:** submit a small creative artefact with process notes, source log and public-facing explanation. **Further study:** [OpenLearn Arts and Humanities](https://www.open.edu/openlearn/history-the-arts) and [Inkscape](https://inkscape.org/).
+
+**Deepening activity and assessment:** Document the research question, source material, creative decisions and revision history behind an artefact. Explain how permission, attribution and cultural context affect reuse. Submit a process log and a short public-facing interpretation.
 
 ## Arts & Humanities · Day 12: Humanities capstone studio
 **Learning outcomes:** produce a sourced, ethical and accessible interpretation.
@@ -731,6 +873,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Develop a research question that can be answered with accessible primary and secondary sources. Plan a claim-evidence structure, bibliography, ethical considerations and revision schedule before drafting. **Evidence:** submit a proposal, annotated bibliography and a sample analytical section. **Further study:** [Zotero](https://www.zotero.org/) and [DOAB](https://www.doabooks.org/).
 
+**Deepening activity and assessment:** Narrow the topic to a question that can be answered with accessible sources in the available time. Draft a provisional thesis, outline counterarguments and schedule feedback and revision. Submit a proposal and annotated bibliography.
+
 ## Social Sciences · Day 01: Research design and causal questions
 **Learning outcomes:** distinguish descriptive, associational and causal questions.
 **Core study:** Design begins with a question, unit of analysis, target population and estimand. Causal claims require explicit assumptions and defensible comparison.
@@ -740,6 +884,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Research Methods in Psychology*; World Bank DIME resources.
 
 **Extended instruction and practical:** Define unit of analysis, target population, treatment/exposure, outcome and estimand before choosing a method. Draw a causal diagram and identify confounders, mediators and colliders rather than adding every available variable to a regression. **Evidence:** submit a one-page research design for a Ghana-relevant policy question. **Further study:** [World Bank DIME](https://www.worldbank.org/en/research/dime) and [OpenIntro Statistics](https://www.openintro.org/book/os/).
+
+**Deepening activity and assessment:** Distinguish a descriptive estimate from a causal effect and state the counterfactual needed for the latter. Identify the target population and time horizon before choosing a design. Submit a research question and causal diagram.
 
 ## Social Sciences · Day 02: Sampling and measurement
 **Learning outcomes:** evaluate sampling frames, nonresponse and construct validity.
@@ -751,6 +897,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Compare probability and non-probability sampling, frame coverage, nonresponse and weighting. Assess whether an indicator measures the intended construct and whether respondents interpret the question consistently. **Evidence:** draft a short questionnaire, sampling plan and measurement-validity note. **Further study:** [Ghana Statistical Service](https://statsghana.gov.gh/) and [OpenIntro Statistics](https://www.openintro.org/book/os/).
 
+**Deepening activity and assessment:** Compare sampling error with non-sampling error and explain why weighting cannot repair every form of bias. Pilot a survey item for ambiguity and response burden. Submit a revised question and a sampling limitation note.
+
 ## Social Sciences · Day 03: Regression and statistical inference
 **Learning outcomes:** interpret regression coefficients, uncertainty and model diagnostics.
 **Core study:** Regression describes conditional relationships under model assumptions. Omitted variables, measurement error and selection threaten interpretation.
@@ -760,6 +908,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenIntro Statistics; UCLA IDRE regression resources.
 
 **Extended instruction and practical:** Interpret coefficients in units and with a defined reference group; inspect residuals, leverage and heteroskedasticity. Explain why a regression coefficient is not automatically a causal effect. **Evidence:** submit a reproducible model summary and diagnostic plots using a public dataset. **Further study:** [R Project](https://www.r-project.org/) and [UCLA IDRE](https://stats.oarc.ucla.edu/).
+
+**Deepening activity and assessment:** Interpret a coefficient with units, reference category and uncertainty. Compare statistical significance with effect size and policy relevance, then identify a plausible omitted variable. Submit a model interpretation and a diagnostic limitation.
 
 ## Social Sciences · Day 04: Qualitative methods and mixed methods
 **Learning outcomes:** compare interviews, observation, document analysis and mixed-method designs.
@@ -771,6 +921,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Compare interviews, focus groups, observation and document analysis by question, sampling and researcher role. Explain coding, reflexivity, saturation debates and how qualitative and quantitative evidence can be integrated without forcing agreement. **Evidence:** prepare a mock coding framework and a mixed-methods joint display. **Further study:** [SAGE Research Methods](https://methods.sagepub.com/) and [OpenLearn](https://www.open.edu/openlearn/).
 
+**Deepening activity and assessment:** Explain how researcher positionality affects access, questioning and interpretation. Compare thematic coding with a priori coding and identify how a negative case can refine a theme. Submit a reflexive memo and a small codebook.
+
 ## Social Sciences · Day 05: Sociology, inequality and institutions
 **Learning outcomes:** analyse social stratification and institutional mechanisms.
 **Core study:** Inequality is multidimensional and produced through interacting institutions, policies and histories. Avoid treating group averages as individual traits.
@@ -780,6 +932,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Introduction to Sociology 3e*; World Inequality Database.
 
 **Extended instruction and practical:** Distinguish individual-level explanations from structural and institutional accounts of inequality. Examine how class, gender, ethnicity, disability, place and policy interact without assuming a single causal pathway. **Evidence:** submit a concept map and an evidence-based short essay using official statistics. **Further study:** [LSE Sociology](https://www.lse.ac.uk/study-at-lse/undergraduate/bsc-sociology) and [Ghana Statistical Service](https://statsghana.gov.gh/).
+
+**Deepening activity and assessment:** Compare individual, organisational and structural explanations for an observed inequality. Identify how institutional rules and resource distribution can create unequal outcomes even without explicit discriminatory intent. Submit an evidence-based case note.
 
 ## Social Sciences · Day 06: Economics and public policy
 **Learning outcomes:** apply incentives, opportunity cost and market-failure concepts.
@@ -791,6 +945,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Identify incentives, externalities, public goods, information asymmetry and distributional effects in a policy intervention. Distinguish efficiency from equity and identify who bears costs and who receives benefits. **Evidence:** submit a policy option table with assumptions and a simple welfare analysis. **Further study:** [World Bank Open Data](https://data.worldbank.org/) and [OpenStax Economics](https://openstax.org/subjects/social-sciences).
 
+**Deepening activity and assessment:** Identify the relevant market failure or distributional concern and compare policy instruments by incentives, administrative burden and unintended effects. Submit a policy comparison table with beneficiaries, costs and implementation risks.
+
 ## Social Sciences · Day 07: Political institutions and governance
 **Learning outcomes:** compare institutions, accountability and collective-action problems.
 **Core study:** Governance includes formal rules and informal practices. Institutional comparisons require attention to historical and contextual differences.
@@ -800,6 +956,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *American Government* (conceptual use only); International IDEA resources.
 
 **Extended instruction and practical:** Compare formal rules with informal institutions and examine accountability, representation, state capacity and legitimacy. Use primary legal/policy sources and distinguish descriptive institutional analysis from normative judgement. **Evidence:** prepare a comparative governance brief with cited primary documents. **Further study:** [LSE](https://www.lse.ac.uk/) and [World Bank Governance](https://www.worldbank.org/en/publication/worldwide-governance-indicators).
+
+**Deepening activity and assessment:** Trace how formal authority, informal networks and enforcement shape an institutional outcome. Compare constitutional or statutory rules with observed implementation using primary sources. Submit a short institutional analysis and a counterargument.
 
 ## Social Sciences · Day 08: Psychology and behavioural evidence
 **Learning outcomes:** evaluate behavioural claims and research designs.
@@ -811,6 +969,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Distinguish experimental, observational and correlational evidence and identify demand characteristics, sampling bias and measurement reliability. Avoid turning group-level findings into diagnoses of individuals. **Evidence:** critique a published behavioural study using a structured validity checklist. **Further study:** [OpenStax Psychology](https://openstax.org/details/books/psychology-2e) and [PsyArXiv](https://psyarxiv.com/).
 
+**Deepening activity and assessment:** Distinguish reliability, construct validity and external validity in a behavioural study. Identify whether the sample and context support generalisation beyond the study. Submit a structured critique and one replication question.
+
 ## Social Sciences · Day 09: Human geography and spatial analysis
 **Learning outcomes:** interpret spatial patterns and geographic data limitations.
 **Core study:** Spatial data reflect boundaries, scale, mobility and uneven measurement. Maps can create misleading impressions through classification and denominator choices.
@@ -820,6 +980,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** QGIS Training Manual; WorldPop data documentation.
 
 **Extended instruction and practical:** Interpret scale, spatial autocorrelation, boundary effects and the modifiable areal unit problem. Explain why maps can mislead when denominators, projections or geographic units differ. **Evidence:** create a QGIS map using a public dataset and add a note on spatial limitations. **Further study:** [QGIS](https://qgis.org/) and [World Bank Data](https://data.worldbank.org/).
+
+**Deepening activity and assessment:** Compare raw counts with population-standardised rates and explain how map classification can alter visual impressions. State projection, boundary and missing-data limitations. Submit a map caption that prevents a misleading interpretation.
 
 ## Social Sciences · Day 10: Development, environment and global systems
 **Learning outcomes:** analyse development indicators and environmental justice.
@@ -831,6 +993,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Compare economic, social and environmental indicators and examine trade-offs across time and population groups. Check source definitions, base years and missing data before drawing a trend. **Evidence:** submit a Ghana-focused indicator brief with a chart and data provenance. **Further study:** [Our World in Data](https://ourworldindata.org/) and [Ghana Statistical Service](https://statsghana.gov.gh/).
 
+**Deepening activity and assessment:** Compare national averages with regional and household-level distributions. Explain how a development indicator's definition and collection method affect cross-country comparison. Submit a chart with metadata and a short data-quality note.
+
 ## Social Sciences · Day 11: Ethics, privacy and policy evaluation
 **Learning outcomes:** protect participants and evaluate policy evidence.
 **Core study:** Consent, confidentiality, minimisation, secure storage and equitable treatment matter. Evaluation design must consider spillovers and unintended effects.
@@ -840,6 +1004,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Belmont Report; UK Data Service ethics resources; World Bank DIME.
 
 **Extended instruction and practical:** Apply informed consent, confidentiality, data minimisation and harm reduction to a proposed study. Separate monitoring from causal evaluation and explain when a comparison group or counterfactual is needed. **Evidence:** submit an ethics checklist and a policy-evaluation logic model. **Further study:** [World Bank DIME](https://www.worldbank.org/en/research/dime) and [UK Data Service](https://ukdataservice.ac.uk/).
+
+**Deepening activity and assessment:** Identify direct and indirect identifiers in a dataset and assess re-identification risk. Distinguish consent to participate from permission for future data reuse. Submit a data-management plan and an evaluation ethics checklist.
 
 ## Social Sciences · Day 12: Evidence-to-policy capstone
 **Learning outcomes:** produce a transparent research brief with proportionate recommendations.
@@ -852,6 +1018,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Translate an empirical finding into a policy recommendation while stating uncertainty, feasibility, distributional impact and implementation risks. Identify what additional evidence would change the recommendation. **Evidence:** submit a two-page policy brief, a chart and a source appendix. **Further study:** [World Bank Open Data](https://data.worldbank.org/) and [Ghana Statistical Service](https://statsghana.gov.gh/).
 
+**Deepening activity and assessment:** Make the recommendation conditional on evidence strength and implementation capacity. Identify a monitoring indicator, an unintended consequence and a trigger for policy revision. Submit a policy brief with a one-paragraph uncertainty statement.
+
 ## Business & Management · Day 01: Financial statements and accounting analysis
 **Learning outcomes:** interpret income statements, balance sheets and cash-flow statements.
 **Core study:** Accrual profit differs from cash. Accounting policies, estimates and reporting periods shape interpretation.
@@ -861,6 +1029,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Principles of Accounting*; IFRS educational materials.
 
 **Extended instruction and practical:** Link the income statement, balance sheet and cash-flow statement and explain how accrual accounting creates timing differences. Compare liquidity, profitability and leverage ratios without treating any one ratio as a complete diagnosis. **Evidence:** analyse a synthetic Ghanaian SME statement and identify two questions requiring notes/disclosures. **Further study:** [OpenStax Principles of Accounting](https://openstax.org/details/books/principles-financial-accounting) and [IFRS](https://www.ifrs.org/).
+
+**Deepening activity and assessment:** Trace one transaction through the accounting equation and explain its effects on profit, assets and cash. Compare accrual and cash-basis interpretations and inspect notes before drawing a conclusion. Submit a reconciled mini-case and a question for management.
 
 ## Business & Management · Day 02: Managerial accounting and decisions
 **Learning outcomes:** use contribution margin, break-even and relevant-cost reasoning.
@@ -872,6 +1042,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Separate relevant from sunk costs and distinguish contribution margin, break-even volume and margin of safety. State the relevant range and qualitative constraints before recommending make-or-buy or product-mix decisions. **Evidence:** submit a decision worksheet with sensitivity to price, variable cost and demand. **Further study:** [OpenStax Managerial Accounting](https://openstax.org/details/books/principles-managerial-accounting).
 
+**Deepening activity and assessment:** Identify avoidable and unavoidable costs for a short-run decision and explain why allocated fixed overhead may be irrelevant. Test the recommendation under a demand or capacity change. Submit a decision memo with quantitative and qualitative factors.
+
 ## Business & Management · Day 03: Corporate finance and investment appraisal
 **Learning outcomes:** explain time value of money, NPV and risk.
 **Core study:** Discounted cash flow compares cash flows at a common valuation date. Forecast uncertainty and discount-rate assumptions matter.
@@ -881,6 +1053,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Principles of Finance*; Corporate Finance Institute free concepts.
 
 **Extended instruction and practical:** Compare net present value, internal rate of return and payback while explaining why NPV is generally the clearest value-add measure under consistent assumptions. Test cash-flow, discount-rate and project-life uncertainty. **Evidence:** submit a spreadsheet with transparent formulas and a sensitivity table. **Further study:** [OpenStax Principles of Finance](https://openstax.org/details/books/principles-finance) and [Bank of Ghana](https://www.bog.gov.gh/).
+
+**Deepening activity and assessment:** Compare nominal and real cash flows and ensure the discount rate is consistent with the cash-flow basis. Explain how working capital and terminal assumptions affect NPV. Submit a model audit checklist and downside scenario.
 
 ## Business & Management · Day 04: Marketing research and customer insight
 **Learning outcomes:** design ethical customer research and distinguish stated preference from behaviour.
@@ -892,6 +1066,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Distinguish market size, target segment, positioning and customer insight. Design research questions that reduce leading wording and separate stated preference from observed behaviour. **Evidence:** submit a customer interview guide, sampling note and a one-page insight summary. **Further study:** [OpenStax Principles of Marketing](https://openstax.org/details/books/principles-marketing) and [Google Trends](https://trends.google.com/).
 
+**Deepening activity and assessment:** Separate exploratory research from measurement and causal testing. Identify selection bias in online surveys and compare stated purchase intent with observed behaviour. Submit a research design with a clear target segment and limitation.
+
 ## Business & Management · Day 05: Operations and process improvement
 **Learning outcomes:** model process flow, capacity and bottlenecks.
 **Core study:** Throughput is constrained by bottlenecks; local efficiency improvements can worsen overall flow if they shift queues.
@@ -901,6 +1077,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Principles of Management*; MIT OCW operations management.
 
 **Extended instruction and practical:** Map a process from customer request to delivery and calculate throughput, cycle time and bottleneck capacity. Distinguish local utilisation from whole-system performance; improving a non-bottleneck step may not increase output. **Evidence:** submit a process map, baseline measures and one testable improvement. **Further study:** [OpenStax Principles of Management](https://openstax.org/details/books/principles-management).
+
+**Deepening activity and assessment:** Calculate capacity at each process step and identify the bottleneck under current demand. Explain why adding capacity elsewhere may increase work-in-progress without improving delivery. Submit a before/after process map and test metric.
 
 ## Business & Management · Day 06: Supply chains and procurement
 **Learning outcomes:** evaluate suppliers, inventory and resilience.
@@ -912,6 +1090,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Compare lead time, demand variability, inventory cost, supplier concentration and service level. Use a simple reorder-point model and explain why safety stock depends on uncertainty and target service. **Evidence:** submit a supplier scorecard and a small inventory policy calculation. **Further study:** [OpenStax Principles of Management](https://openstax.org/details/books/principles-management) and [World Bank Logistics](https://lpi.worldbank.org/).
 
+**Deepening activity and assessment:** Compare supplier price with total cost of ownership, including quality, lead time, reliability and currency risk. Identify ethical sourcing and continuity concerns. Submit a supplier evaluation matrix with a contingency option.
+
 ## Business & Management · Day 07: Strategy and competitive analysis
 **Learning outcomes:** assess industry structure, capabilities and strategic fit.
 **Core study:** Frameworks organise inquiry but do not replace evidence. Competitive advantage depends on capabilities and context, not slogans.
@@ -921,6 +1101,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax *Principles of Management*; OpenLearn strategy.
 
 **Extended instruction and practical:** Analyse industry structure, resources, capabilities, value chain and stakeholder context. Distinguish a sustainable advantage from a temporary tactic and test the strategy against competitor response and implementation capacity. **Evidence:** submit a strategy canvas and a one-page recommendation with assumptions. **Further study:** [OpenStax Principles of Management](https://openstax.org/details/books/principles-management) and [Wharton](https://undergrad.wharton.upenn.edu/academics/).
+
+**Deepening activity and assessment:** Distinguish resources, capabilities and activities and test whether they create value that competitors cannot easily replicate. Include customer evidence and implementation constraints. Submit a strategy recommendation with one plausible competitor response.
 
 ## Business & Management · Day 08: People management and organisational behaviour
 **Learning outcomes:** analyse motivation, teams, performance and organisational culture.
@@ -932,6 +1114,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Compare motivation, job design, team dynamics, organisational culture and performance feedback. Address fairness, inclusion, power and worker wellbeing rather than reducing management to output targets. **Evidence:** prepare a case analysis and a fair performance-feedback plan. **Further study:** [OpenStax Organizational Behavior](https://openstax.org/details/books/organizational-behavior).
 
+**Deepening activity and assessment:** Compare individual performance with team and system outcomes. Identify how unclear goals, workload, incentives or bias may distort appraisal. Submit a feedback plan with observable behaviours, support and a fair review process.
+
 ## Business & Management · Day 09: Entrepreneurship and business-model validation
 **Learning outcomes:** test assumptions before committing resources.
 **Core study:** A business model links customers, value, delivery and revenue. Experiments should test the riskiest assumptions at low cost.
@@ -941,6 +1125,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** Strategyzer; MIT entrepreneurship open materials.
 
 **Extended instruction and practical:** Separate a business idea from evidence of customer need. Test assumptions through interviews, landing-page or prototype experiments, and calculate unit economics before projecting scale. **Evidence:** submit a lean business model, validation log and a decision to pivot, persist or stop. **Further study:** [MIT OpenCourseWare Entrepreneurship](https://ocw.mit.edu/) and [OpenStax Entrepreneurship](https://openstax.org/subjects/business).
+
+**Deepening activity and assessment:** Rank business-model assumptions by uncertainty and consequence, then design the cheapest ethical experiment that could disprove the riskiest assumption. Submit a validation log with result, decision and next test.
 
 ## Business & Management · Day 10: Governance, law and responsible conduct
 **Learning outcomes:** identify governance duties, conflicts and compliance questions.
@@ -952,6 +1138,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Extended instruction and practical:** Distinguish board oversight, management control, compliance, fiduciary responsibility and ethical judgement. Use Ghana-specific regulatory sources and avoid treating a general learning module as legal advice. **Evidence:** submit a governance map and a case-based conflict-of-interest analysis. **Further study:** [Ghana Revenue Authority](https://gra.gov.gh/) and [Bank of Ghana](https://www.bog.gov.gh/).
 
+**Deepening activity and assessment:** Identify who has authority to approve, monitor and challenge a decision. Distinguish a policy document from evidence that controls operate in practice. Submit a control map and a case response that records escalation.
+
 ## Business & Management · Day 11: Digital business, analytics and sustainability
 **Learning outcomes:** use metrics responsibly and assess digital operating risks.
 **Core study:** Metrics can create perverse incentives. Data governance, cybersecurity, accessibility and lifecycle impacts are part of digital strategy.
@@ -961,6 +1149,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OECD digital economy resources; Google Analytics demo data documentation; UN SDGs.
 
 **Extended instruction and practical:** Link digital business models to data governance, privacy, cybersecurity, platform incentives and measurable sustainability impacts. Distinguish correlation in dashboards from causal evidence and check the quality of source data. **Evidence:** submit a simple KPI dashboard specification and a data/privacy risk note. **Further study:** [World Bank Open Data](https://data.worldbank.org/) and [R Project](https://www.r-project.org/).
+
+**Deepening activity and assessment:** Define each KPI, its data source, update frequency and owner. Check for privacy, security, accessibility and incentive effects before using a metric to reward performance. Submit a dashboard specification and data-governance note.
 
 ## Business & Management · Day 12: Integrated venture and management portfolio
 **Learning outcomes:** integrate customer evidence, operations, finance, governance and impact.
@@ -972,6 +1162,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Study references:** OpenStax accounting/finance/management; Strategyzer; OECD governance resources.
 
 **Extended instruction and practical:** Combine customer evidence, operations, financial projections, people, governance and risk into a coherent business case. State assumptions, downside scenarios and what evidence would invalidate the proposal. **Evidence:** submit a portfolio with an executive summary, model, validation log and presentation. **Further study:** [OpenStax Business](https://openstax.org/subjects/business) and [Zotero](https://www.zotero.org/).
+
+**Deepening activity and assessment:** Test consistency between customer demand, capacity, staffing, cash flow and governance assumptions. Identify the condition under which the venture should not proceed. Submit a decision-ready portfolio with risks and evidence gaps.
 
 ## Mathematics · Day 13: Multivariable optimisation and constraints: Advanced concept and worked method
 
