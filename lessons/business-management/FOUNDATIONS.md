@@ -1,5 +1,8 @@
 # Business and Management Foundations — 20-Day Applied Curriculum
 
+**Open resources:** [Nova's curated open academic resource catalogue](../../docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](../../docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
+
+
 **Programme position:** Introductory pathway across entrepreneurship, accounting, management, marketing, operations, human resources, finance, governance, analytics and responsible business. It is not an accredited business degree, accounting qualification or legal/financial advice.
 
 **Delivery model:** 20 instructional days. Each day includes conceptual instruction, a worked example, guided and independent practice, a knowledge check and assessable mastery evidence.
