@@ -24,15 +24,19 @@ for (const course of courses) {
   }
   for (const [index, section] of sections.entries()) {
     const title = section.split("\n")[0];
-    for (const label of course.required) {
-      if (!section.includes(`**${label}:**`)) failures.push(`${course.discipline} ${title}: missing ${label}`);
+    const lessonBody = section.split(/^#{1,2}\\s+(?:Unit\\s+\\d+|Course assessment rubric|References and access notes|Faculty release checklist)\\b/m)[0];
+    if (/^#{1,2}\\s+(?:Unit\\s+\\d+|Course assessment rubric|References and access notes|Faculty release checklist)\\b/m.test(lessonBody)) {
+      failures.push(`${course.discipline} ${title}: course-level section leaked into a lesson`);
     }
-    const referenceBlock = section.match(/\*\*Study references:\*\*([\s\S]*?)(?=\n\*\*|$)/)?.[1] || "";
+    for (const label of course.required) {
+      if (!lessonBody.includes(`**${label}:**`)) failures.push(`${course.discipline} ${title}: missing ${label}`);
+    }
+    const referenceBlock = lessonBody.match(/\*\*Study references:\*\*([\s\S]*?)(?=\n\*\*|$)/)?.[1] || "";
     if (!/https:\/\//.test(referenceBlock)) failures.push(`${course.discipline} ${title}: no day-level HTTPS reference`);
-    const answer = section.match(/\*\*Self-check answer:\*\*\s*([\s\S]*?)(?=\n\*\*Study references:\*\*|$)/)?.[1]?.trim() || "";
+    const answer = lessonBody.match(/\*\*Self-check answer:\*\*\s*([\s\S]*?)(?=\n\*\*Study references:\*\*|$)/)?.[1]?.trim() || "";
     if (answer.length < 25) failures.push(`${course.discipline} ${title}: self-check answer is too short`);
-    if (section.length < 650) failures.push(`${course.discipline} ${title}: lesson body is too short to support the course standard`);
-    if (/Select a bounded problem|Prepare an evidence-led exercise|Define the principal concept in your own words/i.test(section)) {
+    if (lessonBody.length < 650) failures.push(`${course.discipline} ${title}: lesson body is too short to support the course standard`);
+    if (/Select a bounded problem|Prepare an evidence-led exercise|Define the principal concept in your own words/i.test(lessonBody)) {
       failures.push(`${course.discipline} ${title}: generic placeholder language detected`);
     }
   }
