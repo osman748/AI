@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { createServer } from "node:http";
 import { spawn } from "node:child_process";
 import { setTimeout as sleep } from "node:timers/promises";
 import { PrismaClient } from "@prisma/client";
@@ -10,8 +11,56 @@ const suffix = Date.now().toString(36);
 const learnerEmail = `nova-learner-${suffix}@example.test`;
 const instructorEmail = `nova-instructor-${suffix}@example.test`;
 const password = "NovaIntegrationPass123!";
+const storedObjects = new Map();
+const storageServer = createServer(async (req, res) => {
+  const url = new URL(req.url || "/", "http://127.0.0.1");
+  const segments = url.pathname.split("/").filter(Boolean);
+  const key = decodeURIComponent(segments.slice(1).join("/"));
+  if (segments.length < 2 || !key) { res.writeHead(404).end(); return; }
+  if (req.method === "PUT") {
+    const chunks = [];
+    for await (const chunk of req) chunks.push(Buffer.from(chunk));
+    const bytes = Buffer.concat(chunks);
+    storedObjects.set(key, { bytes, contentType: req.headers["content-type"] || "application/octet-stream" });
+    res.writeHead(200, { etag: '"nova-test-object"' }).end();
+    return;
+  }
+  const object = storedObjects.get(key);
+  if (req.method === "HEAD") {
+    if (!object) { res.writeHead(404).end(); return; }
+    res.writeHead(200, { "content-length": String(object.bytes.length), "content-type": object.contentType, etag: '"nova-test-object"' }).end();
+    return;
+  }
+  if (req.method === "GET") {
+    if (!object) { res.writeHead(404).end(); return; }
+    res.writeHead(200, { "content-length": String(object.bytes.length), "content-type": object.contentType, etag: '"nova-test-object"' });
+    res.end(object.bytes);
+    return;
+  }
+  if (req.method === "DELETE") {
+    storedObjects.delete(key);
+    res.writeHead(204).end();
+    return;
+  }
+  res.writeHead(405).end();
+});
+await new Promise((resolve, reject) => {
+  storageServer.once("error", reject);
+  storageServer.listen(0, "127.0.0.1", resolve);
+});
+const storageAddress = storageServer.address();
+if (!storageAddress || typeof storageAddress === "string") throw new Error("Local S3 test server did not bind.");
 const server = spawn(process.execPath, ["dist/src/server.js"], {
-  env: { ...process.env, PORT: String(port), FRONTEND_ORIGIN: "http://localhost:5173" },
+  env: {
+    ...process.env,
+    PORT: String(port),
+    FRONTEND_ORIGIN: "http://localhost:5173",
+    AWS_ACCESS_KEY_ID: "nova-test-access-key",
+    AWS_SECRET_ACCESS_KEY: "nova-test-secret-key",
+    AWS_ENDPOINT_URL_S3: `http://127.0.0.1:${storageAddress.port}`,
+    AWS_REGION: "us-east-2",
+    NOVA_STORAGE_BUCKET: "nova-test"
+  },
   stdio: ["ignore", "pipe", "pipe"]
 });
 let serverOutput = "";
@@ -51,6 +100,7 @@ try {
   }
   assert(ready, "API did not become ready. " + serverOutput);
   const readiness = await request("/api/health/ready");
+  assert(readiness.features?.privateStorageVerified === true, "The API must verify its S3-compatible object-storage connection during startup.");
   assert(readiness.features?.emailConfigured === false, "Email must remain explicitly unconfigured in CI unless a provider is supplied.");
   assert(readiness.features?.supportForwardingConfigured === false, "Support forwarding must remain off in CI without a destination and sender.");
 
@@ -78,6 +128,9 @@ try {
   }});
   const assignment = await request(`/api/instructor/courses/${courseId}/assignments`, { method: "POST", token: instructorToken, body: {
     title: "Integration assignment", instructions: "Write a short response to validate submission and grading.", maxPoints: 10, published: true
+  }});
+  const attachmentAssignment = await request(`/api/instructor/courses/${courseId}/assignments`, { method: "POST", token: instructorToken, body: {
+    title: "Document upload integration assignment", instructions: "Submit the supplied test document.", maxPoints: 10, published: true
   }});
   const quiz = await request(`/api/instructor/courses/${courseId}/quizzes`, { method: "POST", token: instructorToken, body: {
     title: "Integration quiz", description: "A one-question integration quiz.", published: true, lessonId: lesson.lesson.id, passingScore: 80,
@@ -152,11 +205,9 @@ try {
   assert(dashboard.courseProgress?.some(item => item.courseId === courseId && item.totalLessons === 2 && item.acceptedEvidenceLessons === 2), "Learner dashboard did not include the enrolled programme.");
   assert(dashboard.quizAttempts?.length === 2 && dashboard.submissions?.length === 1, "Learner dashboard did not include assessment history.");
   assert(dashboard.evidence?.some(item => item.id === duplicateEvidence.evidence.id && item.status === "ACCEPTED"), "Learner dashboard did not include the currently accepted lesson evidence.");
-  await prisma.user.update({ where: { id: instructorId }, data: { role: "ADMIN" } });
-  const adminLogin = await request("/api/auth/login", { method: "POST", body: { email: instructorEmail, password } });
   const fileRecord = await request("/api/files", { method: "POST", token: learnerToken, body: { fileName: "integration-notes.pdf", contentType: "", sizeBytes: 1234 } });
   assert(fileRecord.asset?.fileName === "integration-notes.pdf" && fileRecord.asset.contentType === "application/pdf", "Private file metadata should infer supported MIME type from its extension when the browser omits it.");
-  const unuploadedAttachment = await fetch(base + `/api/assignments/${assignment.assignment.id}/submissions`, { method: "POST", headers: { authorization: "Bearer " + learnerToken, "content-type": "application/json" }, body: JSON.stringify({ content: "", attachmentIds: [fileRecord.asset.id] }) });
+  const unuploadedAttachment = await fetch(base + `/api/assignments/${attachmentAssignment.assignment.id}/submissions`, { method: "POST", headers: { authorization: "Bearer " + learnerToken, "content-type": "application/json" }, body: JSON.stringify({ content: "", attachmentIds: [fileRecord.asset.id] }) });
   assert(unuploadedAttachment.status === 409, "An assignment must not accept a file whose upload has not completed.");
   const fileList = await request("/api/files", { token: learnerToken });
   assert(fileList.assets?.some(file => file.id === fileRecord.asset.id), "Learner cannot list their private file metadata.");
@@ -170,20 +221,31 @@ try {
   assert(outsiderUploadIntent.status === 404, "Browser-facing signed upload URL endpoint must not be exposed.");
   const outsiderDownloadIntent = await fetch(base + "/api/files/" + fileRecord.asset.id + "/download-url", { headers: { Authorization: "Bearer " + outsider.token } });
   assert(outsiderDownloadIntent.status === 404, "Browser-facing signed download URL endpoint must not be exposed.");
-  const uploadBytes = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { method: "PUT", headers: { Authorization: "Bearer " + learnerToken, "content-type": "application/octet-stream" }, body: Buffer.alloc(1234, "x") });
-  assert(uploadBytes.status === 503, "Private file proxy must fail closed when storage credentials are absent in CI.");
+  const expectedFileBytes = Buffer.alloc(1234, "x");
+  const uploadBytes = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { method: "PUT", headers: { Authorization: "Bearer " + learnerToken, "content-type": "application/octet-stream" }, body: expectedFileBytes });
+  assert(uploadBytes.status === 201, "A learner must be able to upload document bytes to private storage.");
+  const learnerDownload = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { headers: { Authorization: "Bearer " + learnerToken } });
+  assert(learnerDownload.status === 200 && Buffer.from(await learnerDownload.arrayBuffer()).equals(expectedFileBytes), "A learner must be able to download the exact uploaded document.");
+  const fileSubmission = await request(`/api/assignments/${attachmentAssignment.assignment.id}/submissions`, { method: "POST", token: learnerToken, body: { content: "", attachmentIds: [fileRecord.asset.id] } });
+  assert(fileSubmission.submission?.attachmentIds?.includes(fileRecord.asset.id), "A document-only assignment submission must persist its uploaded attachment.");
+  const instructorDownload = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { headers: { Authorization: "Bearer " + instructorToken } });
+  assert(instructorDownload.status === 200 && Buffer.from(await instructorDownload.arrayBuffer()).equals(expectedFileBytes), "The instructor must be able to download a learner document attached to a submitted assignment.");
+  const attachedDelete = await fetch(base + "/api/files/" + fileRecord.asset.id, { method: "DELETE", headers: { Authorization: "Bearer " + learnerToken } });
+  assert(attachedDelete.status === 409, "A document attached to submitted work must not be deletable.");
   const outsiderUploadBytes = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { method: "PUT", headers: { Authorization: "Bearer " + outsider.token, "content-type": "application/octet-stream" }, body: Buffer.alloc(1234, "x") });
   assert(outsiderUploadBytes.status === 403, "A different learner must not upload bytes to another learner file.");
   const outsiderDownloadBytes = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { headers: { Authorization: "Bearer " + outsider.token } });
   assert(outsiderDownloadBytes.status === 403, "A different learner must not download another learner private file bytes.");
   assert(outsiderDownloadBytes.status === 403, "A different learner must not download another learner private file bytes.");
   assert(outsiderDownloadBytes.status === 403, "A different learner must not download another learner's file bytes.");
+  await prisma.user.update({ where: { id: instructorId }, data: { role: "ADMIN" } });
+  const adminLogin = await request("/api/auth/login", { method: "POST", body: { email: instructorEmail, password } });
   const deniedFile = await fetch(base + "/api/files/" + fileRecord.asset.id, { headers: { Authorization: "Bearer " + adminLogin.token } });
   assert(deniedFile.status === 200, "Administrator file access should be allowed.");
   const history = await request("/api/me/quiz-attempts", { token: learnerToken });
   assert(history.attempts?.[0]?.answers?.length === 2, "Quiz attempt review data is missing.");
   const grades = await request("/api/me/submissions", { token: learnerToken });
-  assert(grades.submissions?.[0]?.score === 9 && grades.submissions?.[0]?.feedback === "Good test submission.", "Learner cannot retrieve grading feedback.");
+  assert(grades.submissions?.some(item => item.score === 9 && item.feedback === "Good test submission."), "Learner cannot retrieve grading feedback for an existing graded submission.");
   const support = await request("/api/support", { method: "POST", token: learnerToken, body: { category: "UPLOAD", subject: "Upload test", message: "The smoke test is checking Nova support request persistence." } });
   assert(support.ticketId && support.emailQueued === false, "Support request should be stored and return a ticket even when email forwarding is not configured.");
   const progress = await request(`/api/courses/${courseId}/lessons/1/complete`, { method: "POST", token: learnerToken });
@@ -259,5 +321,7 @@ try {
   if (instructorId) await prisma.user.deleteMany({ where: { id: instructorId } }).catch(() => {});
   if (outsiderId) await prisma.user.deleteMany({ where: { id: outsiderId } }).catch(() => {});
   server.kill("SIGTERM");
+  storageServer.close();
+  storedObjects.clear();
   await prisma.$disconnect();
 }
