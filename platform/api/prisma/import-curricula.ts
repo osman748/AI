@@ -102,7 +102,7 @@ function parseKnowledgeCheck(body: string): AssessmentQuestion[] {
 function makeAssessmentOptions(answer: string, candidates: string[], title: string, supplied: string[] = []): string[] {
   const options: string[] = [];
   for (const value of [answer, ...supplied, ...candidates]) {
-    const option = cleanAssessmentText(value, 300);
+    const option = value === answer ? answer.trim() : cleanAssessmentText(value, 300);
     if (option.length >= 8 && !options.some(existing => existing.toLowerCase() === option.toLowerCase())) options.push(option);
     if (options.length === 4) break;
   }
