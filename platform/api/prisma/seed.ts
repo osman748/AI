@@ -41,6 +41,30 @@ courses.push({ slug: "engineering-foundations", year: 1, discipline: "Engineerin
 ] });
 
 
+courses.push({ slug: "chemistry-foundations", year: 1, discipline: "Chemistry", title: "Chemistry Foundations", description: "A 22-day general chemistry pathway covering matter, atomic structure, bonding, stoichiometry, thermochemistry, kinetics, equilibrium, acids and bases, electrochemistry, organic chemistry, analysis and green chemistry.", lessons: [
+  ["Matter and measurement", "Classify matter and plan safe, unit-consistent measurements."],
+  ["Atomic structure and isotopes", "Interpret nuclides, ions and electron configurations."],
+  ["Periodic trends", "Explain chemical periodicity using effective nuclear charge and shielding."],
+  ["Chemical bonding", "Compare ionic, covalent and metallic bonding models."],
+  ["Molecular geometry and polarity", "Predict molecular shape, dipoles and intermolecular forces."],
+  ["Chemical formulae and nomenclature", "Name compounds and calculate formula composition."],
+  ["Moles and stoichiometry", "Use balanced equations and limiting-reagent analysis."],
+  ["Reaction classes and aqueous chemistry", "Predict precipitation and write net ionic equations."],
+  ["Gases and kinetic molecular theory", "Apply ideal-gas models and identify real-gas limits."],
+  ["Thermochemistry", "Analyse enthalpy, calorimetry and Hess's law."],
+  ["Chemical kinetics", "Interpret rate laws, mechanisms and activation energy."],
+  ["Chemical equilibrium", "Use Q, K and equilibrium models."],
+  ["Acids, bases and buffers", "Calculate pH and interpret buffer behaviour."],
+  ["Solubility equilibria", "Apply Ksp and precipitation analysis."],
+  ["Redox and electrochemical cells", "Balance redox reactions and analyse galvanic cells."],
+  ["Batteries and corrosion", "Compare electrochemical storage and corrosion processes."],
+  ["Organic chemistry", "Identify functional groups, structures and isomerism."],
+  ["Biomolecules and polymers", "Connect molecular architecture to biological and material function."],
+  ["Analytical and environmental chemistry", "Interpret calibration, spectroscopy, chromatography and environmental data."],
+  ["Green chemistry capstone", "Prepare a safe, evidence-based chemistry investigation proposal."]
+] });
+
+
 const assessmentBank = [
   { slug:"year-1-programming-foundations", quiz:{title:"Year 1 Foundations Mastery Check",description:"Formative check on Python execution, data, logic and introductory computer systems. Review explanations and revisit lessons after incorrect answers.",questions:[
     ["What is the most accurate description of a Python interpreter executing a script?",["It executes the program according to Python's language and runtime rules.","It converts every program into native machine code before it runs.","It guarantees the program has no logical errors.","It stores all variables permanently in the operating system."],"It executes the program according to Python's language and runtime rules.","The interpreter executes the program according to Python's language and runtime rules. Successful execution does not prove logical correctness."],
@@ -113,7 +137,15 @@ const assessmentBank = [
     ["For static equilibrium of a planar rigid body, which conditions are required?",["The net force and net moment must both be zero.","Only the vertical force must be zero.","The acceleration must be constant and non-zero.","The body must have no applied loads."],"The net force and net moment must both be zero.","Both translational and rotational equilibrium must be satisfied."],
     ["Why is a material's strength value not sufficient by itself to select it?",["Service environment, stiffness, fatigue, joining, manufacturing and lifecycle constraints also matter.","Strength is unrelated to mechanical behaviour.","Every grade of a material has identical properties.","A higher strength always gives the lowest lifecycle impact."],"Service environment, stiffness, fatigue, joining, manufacturing and lifecycle constraints also matter.","Selection is a multi-constraint decision and depends on grade, processing and service conditions."],
     ["What is the difference between verification and validation?",["Verification checks conformance to specified requirements; validation checks whether the system meets the intended need in context.","They are identical terms for a visual inspection.","Validation checks spelling and verification checks cost.","Neither requires evidence."],"Verification checks conformance to specified requirements; validation checks whether the system meets the intended need in context.","Both need defined evidence, but they answer different questions."]
-  ]},assignment:{title:"Engineering Design Brief and Verification Portfolio",maxPoints:100,instructions:"Select a bounded, low-risk engineering problem. Submit a stakeholder and needs statement; measurable requirements and constraints; system boundary and architecture; at least two alternatives and a documented trade study; one technically correct calculation with units and assumptions; material/process rationale; measurement and uncertainty plan; hazard/risk analysis; sustainability and lifecycle-cost considerations; verification matrix and safe test or simulation evidence; limitations and a short defence. Clearly label simulated results and do not claim professional certification. Rubric: problem and requirements 15; technical reasoning 20; architecture 15; safety and ethics 15; measurement and verification 15; sustainability and lifecycle trade-offs 10; reproducibility and communication 10."}}
+  ]},assignment:{title:"Engineering Design Brief and Verification Portfolio",maxPoints:100,instructions:"Select a bounded, low-risk engineering problem. Submit a stakeholder and needs statement; measurable requirements and constraints; system boundary and architecture; at least two alternatives and a documented trade study; one technically correct calculation with units and assumptions; material/process rationale; measurement and uncertainty plan; hazard/risk analysis; sustainability and lifecycle-cost considerations; verification matrix and safe test or simulation evidence; limitations and a short defence. Clearly label simulated results and do not claim professional certification. Rubric: problem and requirements 15; technical reasoning 20; architecture 15; safety and ethics 15; measurement and verification 15; sustainability and lifecycle trade-offs 10; reproducibility and communication 10."}},
+
+  { slug:"chemistry-foundations", quiz:{title:"Chemistry Foundations Mastery Check",description:"Formative check on atomic structure, bonding, stoichiometry, equilibrium and chemical safety.",questions:[
+    ["What determines the identity of an element?",["Its number of protons.","Its number of neutrons.","Its number of valence electrons only.","Its most common isotope mass."],"Its number of protons.","Atomic number is defined by proton count; isotopes differ in neutron count."],
+    ["What does a balanced chemical equation conserve?",["Atoms of each element and total charge.","The mass of each individual molecule.","The reaction rate.","The temperature of the system."],"Atoms of each element and total charge.","Balancing enforces conservation of atoms and charge; it does not specify rate or thermodynamic favourability."],
+    ["What identifies the limiting reagent?",["The reactant that is consumed first under the stoichiometric model and limits theoretical product.","The reactant with the greatest mass.","The reactant with the highest molar mass.","The reactant that is added last."],"The reactant that is consumed first under the stoichiometric model and limits theoretical product.","The limiting reagent is found by comparing available amounts against the balanced equation's mole ratios."],
+    ["What changes the equilibrium constant K for a given reaction?",["Temperature.","Adding a catalyst.","Adding more reactant at fixed temperature.","Changing the amount of product at fixed temperature."],"Temperature.","A catalyst changes the rate of reaching equilibrium, while concentration disturbances change Q and composition but not K at fixed temperature."],
+    ["Why is a safety assessment needed even when a safety data sheet is available?",["The assessment considers the actual procedure, exposure, facility, controls and waste; the data sheet alone does not authorise the activity.","The data sheet is always incorrect.","The assessment is only needed for industrial plants.","A data sheet removes the need for supervision."],"The assessment considers the actual procedure, exposure, facility, controls and waste; the data sheet alone does not authorise the activity.","Hazards must be assessed in the context of the specific activity and facility."]
+  ]},assignment:{title:"Chemistry Investigation Proposal and Data Portfolio",maxPoints:100,instructions:"Prepare a chemistry investigation proposal using a public dataset or simulation. Include a bounded research question; chemical species and model; balanced equation or equilibrium expression where relevant; variables and assumptions; data provenance; calibration and quality-control plan; uncertainty; safety and waste review; analysis plan; limitations; and reproducible calculations/plots. Clearly label simulated data and do not claim wet-lab work. Rubric: chemical accuracy 20; model/calculations 20; data quality 15; safety/ethics 15; source evaluation 10; analysis/limitations 10; reproducibility/communication 10."}}
 
 ];
 
