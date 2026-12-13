@@ -30,6 +30,8 @@ jobs:
         run: node scripts/audit-disciplinary-curricula.mjs
       - name: Audit Year 2 daily curriculum coverage across eight faculties
         run: node scripts/audit-year-2-faculties.mjs
+      - name: Audit Years 3–7 lesson depth and resources across eight faculties
+        run: node scripts/audit-years-3-to-7-faculties.mjs
 
   frontend:
     runs-on: ubuntu-latest
