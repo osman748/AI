@@ -3393,6 +3393,27 @@
           }
         ]
       }
+    },
+    "/api/openapi.json": {
+      "get": {
+        "operationId": "get_openapi_json",
+        "tags": [
+          "Operations"
+        ],
+        "summary": "Get the OpenAPI 3.1 REST API contract",
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.1 JSON document.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }
