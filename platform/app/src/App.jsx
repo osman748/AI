@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import HelpButton from './HelpButton.jsx';
 import LessonBody from './LessonBody.jsx';
 import PythonLab from './PythonLab.jsx';
 import LessonEvidence from './LessonEvidence.jsx';
@@ -106,7 +107,7 @@ function App(){
  const toggleDone=async(id,i)=>{const wasDone=!!done[id+'-'+i];if(!wasDone&&!canRecordMastery){setNotice(!account?'Sign in before submitting evidence and recording mastery.':!hasAcceptedEvidence?'Submit lesson evidence and wait for instructor acceptance before recording mastery.':'Complete the required practical lab and knowledge check before recording mastery.');return;}setDone(prev=>({...prev,[id+'-'+i]:!wasDone}));const token=localStorage.getItem('nova_token');if(token){const slug=courseSlugs[id]||courses.find(c=>c.id===id)?.slug;try{const r=await fetch(apiBase+'/api/courses/'+slug+'/lessons/'+(i+1)+'/complete',{method:wasDone?'DELETE':'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error();}catch{setDone(prev=>({...prev,[id+'-'+i]:wasDone}));setNotice('Could not sync mastery status. Confirm accepted evidence and check your connection.');}}};
  const enrollCourse=async id=>{const token=localStorage.getItem('nova_token');if(token){const slug=courseSlugs[id]||courses.find(c=>c.id===id)?.slug;if(!slug){setNotice('Programme identifier is unavailable.');return;}try{const r=await fetch(apiBase+'/api/courses/'+slug+'/enroll',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error();}catch{setNotice('Could not save enrolment to your account. Please sign in and try again.');return;}}setEnrolled(p=>p.includes(id)?p:[...p,id]);};
  const nav=[['course','Classroom','▣'],['overview','Overview','⌂'],['catalogue','Programme pathways','▦'], ['my-learning','My learning','◷'],['resources','Resource library','▤'],['research','Research centre','⌕'],['assessments','Assessments','✓'],['account','Account','♙'],...(role==='instructor'?[['manage','Course management','⚙']]:[]),...(account?.role==='ADMIN'?[['admin','Admin console','◆']]:[])];
- return <div className="app-shell">
+ return <div className="app-shell"><HelpButton apiBase={apiBase} account={account}/>
   <aside className="sidebar"><a className="brand" href="#" onClick={e=>{e.preventDefault();setPage('overview')}}><span className="brand-mark">N</span><span><b>nova</b><small>KNOWLEDGE COMMONS</small></span></a>
    <div className="workspace-label">WORKSPACE</div><nav>{nav.map(([id,label,icon])=><button key={id} className={'nav-item '+(page===id?'active':'')} onClick={()=>setPage(id)}><span>{icon}</span>{label}</button>)}</nav>
    <div className="sidebar-bottom"><div className="demo-chip"><i/> {account?'Authenticated account':'Demo environment'}</div><div className="profile"><div className="avatar">{account?.name?.slice(0,1)?.toUpperCase()||'N'}</div><div><b>{account?.name||'Nova Learner'}</b><small>{account?(account.role==='INSTRUCTOR'||account.role==='ADMIN'?'Instructor account':'Learner account'):(role==='learner'?'Learner demo preview':'Instructor demo preview')}</small></div></div></div>
@@ -225,6 +226,7 @@ function AssessmentCentre({account,courses}){
  const [answers,setAnswers]=useState({});
  const [quizResults,setQuizResults]=useState({});
  const [drafts,setDrafts]=useState({});
+ const [assignmentFiles,setAssignmentFiles]=useState({});
  const [busy,setBusy]=useState(false);
  const [message,setMessage]=useState('');
  const [grading,setGrading]=useState({});
@@ -266,12 +268,48 @@ function AssessmentCentre({account,courses}){
   try{const r=await fetch(api+'/api/quizzes/'+quiz.id+'/attempts',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(payload)});const j=await r.json();if(!r.ok)throw Error(j.error||'Quiz submission failed.');setQuizResults(p=>({...p,[quiz.id]:j.attempt}));setMessage('Quiz submitted. Score: '+j.attempt.score+' / '+j.attempt.totalPoints+'. Review each explanation below, then retry the quiz or revisit the lesson for any missed concept.');}
   catch(e){setMessage(e.message);}finally{setBusy(false);}
  };
+ const uploadAssignmentFiles=async(assignment,selectedFiles)=>{
+  const files=Array.from(selectedFiles||[]);
+  if(!files.length)return;
+  const existing=assignmentFiles[assignment.id]||[];
+  if(existing.length+files.length>5){setMessage('You can attach up to five files to one assignment.');return;}
+  setBusy(true);setMessage('');
+  const added=[];
+  try{
+   for(const file of files){
+    if(file.size<1||file.size>20*1024*1024)throw Error('Each attachment must be between 1 byte and 20 MB.');
+    const created=await fetch(api+'/api/files',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({fileName:file.name,contentType:file.type||'',sizeBytes:file.size})});
+    const record=await created.json();if(!created.ok)throw Error(record.error||'Could not register attachment.');
+    const uploaded=await fetch(api+'/api/files/'+record.asset.id+'/content',{method:'PUT',headers:{...headers,'Content-Type':'application/octet-stream'},body:file});
+    const result=await uploaded.json();if(!uploaded.ok)throw Error(result.error||'Attachment upload failed.');
+    added.push(record.asset);
+   }
+   setAssignmentFiles(p=>({...p,[assignment.id]:[...(p[assignment.id]||[]),...added]}));
+   setMessage(added.length+' attachment(s) uploaded and ready to submit.');
+  }catch(e){
+   await Promise.all(added.map(file=>fetch(api+'/api/files/'+file.id,{method:'DELETE',headers}).catch(()=>{})));
+   setMessage(e.message||'Attachment upload failed.');
+  }finally{setBusy(false);}
+ };
  const submitAssignment=async assignment=>{
   const content=drafts[assignment.id]||'';
-  if(!content.trim()){setMessage('Write your response before submitting.');return;}
+  const attachments=assignmentFiles[assignment.id]||[];
+  if(!content.trim()&&!attachments.length){setMessage('Write a response or attach at least one document before submitting.');return;}
   setBusy(true);setMessage('');
-  try{const r=await fetch(api+'/api/assignments/'+assignment.id+'/submissions',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({content})});const j=await r.json();if(!r.ok)throw Error(j.error||'Submission failed.');setMessage('Assignment submitted successfully.');setDrafts(p=>({...p,[assignment.id]:''}));}
-  catch(e){setMessage(e.message);}finally{setBusy(false);}
+  try{
+   const r=await fetch(api+'/api/assignments/'+assignment.id+'/submissions',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({content,attachmentIds:attachments.map(file=>file.id)})});
+   const j=await r.json();if(!r.ok)throw Error(j.error||'Submission failed.');
+   setMessage('Assignment submitted successfully with '+attachments.length+' attachment(s).');
+   setDrafts(p=>({...p,[assignment.id]:''}));setAssignmentFiles(p=>({...p,[assignment.id]:[]}));
+  }catch(e){setMessage(e.message);}finally{setBusy(false);}
+ };
+ const downloadAttachment=async file=>{
+  setBusy(true);setMessage('');
+  try{
+   const response=await fetch(api+'/api/files/'+file.id+'/content',{headers});
+   if(!response.ok){const info=await response.json();throw Error(info.error||'Could not download attachment.');}
+   const blob=await response.blob();const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=file.fileName;document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+  }catch(e){setMessage(e.message||'Attachment download failed.');}finally{setBusy(false);}
  };
  const grade=async submission=>{
   const g=grading[submission.id]||{};
@@ -285,13 +323,13 @@ function AssessmentCentre({account,courses}){
   {message&&<div className="feedback" role="status">{message}</div>}
   {busy&&<p className="muted">Loading or saving assessment data…</p>}
   {instructor?<><div className="section-heading"><div><div className="eyebrow">INSTRUCTOR REVIEW</div><h2>Submitted assignments</h2></div><button className="secondary" onClick={load}>Refresh</button></div>
-   {submissions.length===0?<p className="muted">No assignment submissions are waiting for review.</p>:submissions.map(s=><article className="panel" key={s.id} style={{marginBottom:14}}><div className="panel-title">{s.assignment.title}<span>{s.learner.name} · {s.assignment.course.title}</span></div><p>{s.content}</p><p className="muted">Submitted {new Date(s.submittedAt).toLocaleString()} · Maximum {s.assignment.maxPoints} points</p><label>Score<input type="number" min="0" max={s.assignment.maxPoints} value={grading[s.id]?.score??s.score??''} onChange={e=>setGrading(p=>({...p,[s.id]:{...p[s.id],score:e.target.value}}))}/></label><label>Feedback<textarea value={grading[s.id]?.feedback??s.feedback??''} onChange={e=>setGrading(p=>({...p,[s.id]:{...p[s.id],feedback:e.target.value}}))}/></label><button className="primary" onClick={()=>grade(s)} disabled={busy}>Save grade</button></article>)}</>
+   {submissions.length===0?<p className="muted">No assignment submissions are waiting for review.</p>:submissions.map(s=><article className="panel" key={s.id} style={{marginBottom:14}}><div className="panel-title">{s.assignment.title}<span>{s.learner.name} · {s.assignment.course.title}</span></div>{s.content&&<p>{s.content}</p>}{s.attachments?.length>0&&<div className="submission-attachments"><b>Attached documents</b>{s.attachments.map(file=><div key={file.id}><span>{file.fileName} · {(file.sizeBytes/1024).toFixed(1)} KB</span><button className="secondary" onClick={()=>downloadAttachment(file)} disabled={busy}>Download</button></div>)}</div>}<p className="muted">Submitted {new Date(s.submittedAt).toLocaleString()} · Maximum {s.assignment.maxPoints} points</p><label>Score<input type="number" min="0" max={s.assignment.maxPoints} value={grading[s.id]?.score??s.score??''} onChange={e=>setGrading(p=>({...p,[s.id]:{...p[s.id],score:e.target.value}}))}/></label><label>Feedback<textarea value={grading[s.id]?.feedback??s.feedback??''} onChange={e=>setGrading(p=>({...p,[s.id]:{...p[s.id],feedback:e.target.value}}))}/></label><button className="primary" onClick={()=>grade(s)} disabled={busy}>Save grade</button></article>)}</>
   :<><div className="section-heading"><div><div className="eyebrow">LEARNER WORKSPACE</div><h2>Quizzes and assignments</h2></div><button className="secondary" onClick={load}>Refresh</button></div>
    {items.length===0&&<p className="muted">You are not enrolled in a programme yet. Open the Classroom, choose a programme and enrol to access its quizzes and applied assignments.</p>}
    {items.length>0&&items.every(x=>!x.quizzes.length&&!x.assignments.length)&&<p className="muted">No published quizzes or assignments are available in your enrolled programmes yet. Instructors can publish them from Course management.</p>}
    {items.map(group=>(<section key={group.course.id} style={{marginBottom:24}}><h3>{group.course.year} — {group.course.title}</h3>
     {group.quizzes.map(q=><article className="panel" key={q.id} style={{marginBottom:12}}><div className="panel-title">{q.title}<span>Quiz · {q.questions.length} questions</span></div><p>{q.description}</p>{q.questions.map(question=><fieldset key={question.id} style={{border:'0',padding:'10px 0'}}><legend><b>{question.position}. {question.prompt}</b></legend>{question.options.map(option=><label className="answer-option" key={option}><input type="radio" name={q.id+'-'+question.id} checked={answers[q.id]?.[question.id]===option} onChange={()=>setAnswers(p=>({...p,[q.id]:{...p[q.id],[question.id]:option}}))}/>{option}</label>)}</fieldset>)}<button className="primary" onClick={()=>submitQuiz(q)} disabled={busy}>Submit quiz</button>{quizResults[q.id]&&<section className="learning-callout" role="status"><b>Attempt feedback: {quizResults[q.id].score} / {quizResults[q.id].totalPoints}</b>{quizResults[q.id].answers.slice().sort((a,b)=>a.question.position-b.question.position).map((answer,index)=><p key={answer.id}><strong>{answer.isCorrect?'Correct':'Review'} · {index+1}. {answer.question.prompt}</strong><br/>Your answer: {answer.answer}<br/>Correct answer: {answer.question.correctAnswer}<br/>{answer.question.explanation}</p>)}</section>}</article>)}
-    {group.assignments.map(a=><article className="panel" key={a.id} style={{marginBottom:12}}><div className="panel-title">{a.title}<span>Assignment · {a.maxPoints} points</span></div><p>{a.instructions}</p>{a.dueAt&&<p className="muted">Due {new Date(a.dueAt).toLocaleString()}</p>}<textarea value={drafts[a.id]||''} onChange={e=>setDrafts(p=>({...p,[a.id]:e.target.value}))} placeholder="Write your assignment response here…" maxLength={50000}/><button className="primary" onClick={()=>submitAssignment(a)} disabled={busy}>Submit assignment</button></article>)}
+    {group.assignments.map(a=><article className="panel" key={a.id} style={{marginBottom:12}}><div className="panel-title">{a.title}<span>Assignment · {a.maxPoints} points</span></div><p>{a.instructions}</p>{a.dueAt&&<p className="muted">Due {new Date(a.dueAt).toLocaleString()}</p>}<textarea value={drafts[a.id]||''} onChange={e=>setDrafts(p=>({...p,[a.id]:e.target.value}))} placeholder="Write your assignment response here (optional when attaching a file)…" maxLength={50000}/><label className="assignment-attachment-picker">Attach files (PDF, TXT, CSV, JPG, PNG, DOCX, XLSX · up to 20 MB each)<input type="file" multiple accept=".pdf,.txt,.csv,.jpg,.jpeg,.png,.docx,.xlsx" disabled={busy||(assignmentFiles[a.id]||[]).length>=5} onChange={e=>{uploadAssignmentFiles(a,e.target.files);e.target.value='';}}/></label>{(assignmentFiles[a.id]||[]).map(file=><div className="assignment-file" key={file.id}><span>{file.fileName}</span><small>{(file.sizeBytes/1024).toFixed(1)} KB</small></div>)}<button className="primary" onClick={()=>submitAssignment(a)} disabled={busy}>Submit assignment</button></article>)}
    </section>))}
   </>}
  </div>;
