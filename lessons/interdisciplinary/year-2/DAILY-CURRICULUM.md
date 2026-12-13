@@ -780,3 +780,1091 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Name the three assumptions most likely to invalidate the plan.
 **Assessment:** Responsible venture portfolio using synthetic or consented low-risk evidence; no unsupported market-size claims.
 **Study references:** OpenStax accounting/finance/management; Strategyzer; OECD governance resources.
+
+## Mathematics · Day 13: Multivariable optimisation and constraints: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of multivariable optimisation and constraints; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Define variables, domains and assumptions; show derivations, test edge cases and verify numerical results independently. Focus on **Multivariable optimisation and constraints**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Multivariable optimisation and constraints**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Multivariable optimisation and constraints**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying multivariable optimisation and constraints, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Mathematics · Day 14: Probability distributions and expectation: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of probability distributions and expectation; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Define variables, domains and assumptions; show derivations, test edge cases and verify numerical results independently. Focus on **Probability distributions and expectation**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Probability distributions and expectation**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Probability distributions and expectation**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying probability distributions and expectation, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Mathematics · Day 15: Statistical estimation and confidence intervals: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of statistical estimation and confidence intervals; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Define variables, domains and assumptions; show derivations, test edge cases and verify numerical results independently. Focus on **Statistical estimation and confidence intervals**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Statistical estimation and confidence intervals**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Statistical estimation and confidence intervals**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying statistical estimation and confidence intervals, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Mathematics · Day 16: Numerical integration and root finding: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of numerical integration and root finding; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Define variables, domains and assumptions; show derivations, test edge cases and verify numerical results independently. Focus on **Numerical integration and root finding**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Numerical integration and root finding**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Numerical integration and root finding**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying numerical integration and root finding, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Mathematics · Day 17: Differential equations and stability: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of differential equations and stability; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Define variables, domains and assumptions; show derivations, test edge cases and verify numerical results independently. Focus on **Differential equations and stability**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Differential equations and stability**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Differential equations and stability**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying differential equations and stability, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Mathematics · Day 18: Linear transformations and eigenstructure: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of linear transformations and eigenstructure; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Define variables, domains and assumptions; show derivations, test edge cases and verify numerical results independently. Focus on **Linear transformations and eigenstructure**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Linear transformations and eigenstructure**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Linear transformations and eigenstructure**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying linear transformations and eigenstructure, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Mathematics · Day 19: Mathematical modelling and sensitivity analysis: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of mathematical modelling and sensitivity analysis; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Define variables, domains and assumptions; show derivations, test edge cases and verify numerical results independently. Focus on **Mathematical modelling and sensitivity analysis**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Mathematical modelling and sensitivity analysis**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Mathematical modelling and sensitivity analysis**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying mathematical modelling and sensitivity analysis, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Mathematics · Day 20: Proof writing and counterexamples: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of proof writing and counterexamples; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Define variables, domains and assumptions; show derivations, test edge cases and verify numerical results independently. Focus on **Proof writing and counterexamples**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Proof writing and counterexamples**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Proof writing and counterexamples**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying proof writing and counterexamples, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Physics · Day 13: Electrostatic fields and potential: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of electrostatic fields and potential; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Relate the model to measurable quantities, check units and conservation laws, and state the approximation and uncertainty. Focus on **Electrostatic fields and potential**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Electrostatic fields and potential**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Electrostatic fields and potential**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying electrostatic fields and potential, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Physics · Day 14: Magnetic forces and induction: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of magnetic forces and induction; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Relate the model to measurable quantities, check units and conservation laws, and state the approximation and uncertainty. Focus on **Magnetic forces and induction**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Magnetic forces and induction**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Magnetic forces and induction**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying magnetic forces and induction, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Physics · Day 15: Geometrical and wave optics: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of geometrical and wave optics; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Relate the model to measurable quantities, check units and conservation laws, and state the approximation and uncertainty. Focus on **Geometrical and wave optics**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Geometrical and wave optics**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Geometrical and wave optics**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying geometrical and wave optics, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Physics · Day 16: Quantum models and atomic spectra: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of quantum models and atomic spectra; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Relate the model to measurable quantities, check units and conservation laws, and state the approximation and uncertainty. Focus on **Quantum models and atomic spectra**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Quantum models and atomic spectra**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Quantum models and atomic spectra**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying quantum models and atomic spectra, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Physics · Day 17: Thermodynamic cycles and entropy: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of thermodynamic cycles and entropy; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Relate the model to measurable quantities, check units and conservation laws, and state the approximation and uncertainty. Focus on **Thermodynamic cycles and entropy**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Thermodynamic cycles and entropy**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Thermodynamic cycles and entropy**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying thermodynamic cycles and entropy, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Physics · Day 18: Measurement uncertainty and error propagation: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of measurement uncertainty and error propagation; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Relate the model to measurable quantities, check units and conservation laws, and state the approximation and uncertainty. Focus on **Measurement uncertainty and error propagation**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Measurement uncertainty and error propagation**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Measurement uncertainty and error propagation**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying measurement uncertainty and error propagation, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Physics · Day 19: Computational modelling of physical systems: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of computational modelling of physical systems; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Relate the model to measurable quantities, check units and conservation laws, and state the approximation and uncertainty. Focus on **Computational modelling of physical systems**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Computational modelling of physical systems**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Computational modelling of physical systems**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying computational modelling of physical systems, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Physics · Day 20: Experimental design and technical reporting: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of experimental design and technical reporting; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Relate the model to measurable quantities, check units and conservation laws, and state the approximation and uncertainty. Focus on **Experimental design and technical reporting**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Experimental design and technical reporting**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Experimental design and technical reporting**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying experimental design and technical reporting, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Engineering · Day 13: Control-system response and stability: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of control-system response and stability; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Translate requirements into calculations and tests; include safety factors, failure modes, cost and lifecycle constraints. Focus on **Control-system response and stability**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Control-system response and stability**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Control-system response and stability**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying control-system response and stability, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Engineering · Day 14: Manufacturing process selection: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of manufacturing process selection; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Translate requirements into calculations and tests; include safety factors, failure modes, cost and lifecycle constraints. Focus on **Manufacturing process selection**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Manufacturing process selection**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Manufacturing process selection**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying manufacturing process selection, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Engineering · Day 15: Reliability, maintainability and failure analysis: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of reliability, maintainability and failure analysis; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Translate requirements into calculations and tests; include safety factors, failure modes, cost and lifecycle constraints. Focus on **Reliability, maintainability and failure analysis**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Reliability, maintainability and failure analysis**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Reliability, maintainability and failure analysis**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying reliability, maintainability and failure analysis, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Engineering · Day 16: Engineering economics and lifecycle costing: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of engineering economics and lifecycle costing; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Translate requirements into calculations and tests; include safety factors, failure modes, cost and lifecycle constraints. Focus on **Engineering economics and lifecycle costing**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Engineering economics and lifecycle costing**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Engineering economics and lifecycle costing**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying engineering economics and lifecycle costing, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Engineering · Day 17: Power conversion and electrical safety: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of power conversion and electrical safety; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Translate requirements into calculations and tests; include safety factors, failure modes, cost and lifecycle constraints. Focus on **Power conversion and electrical safety**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Power conversion and electrical safety**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Power conversion and electrical safety**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying power conversion and electrical safety, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Engineering · Day 18: Instrumentation calibration and uncertainty: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of instrumentation calibration and uncertainty; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Translate requirements into calculations and tests; include safety factors, failure modes, cost and lifecycle constraints. Focus on **Instrumentation calibration and uncertainty**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Instrumentation calibration and uncertainty**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Instrumentation calibration and uncertainty**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying instrumentation calibration and uncertainty, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Engineering · Day 19: Systems integration and verification: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of systems integration and verification; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Translate requirements into calculations and tests; include safety factors, failure modes, cost and lifecycle constraints. Focus on **Systems integration and verification**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Systems integration and verification**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Systems integration and verification**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying systems integration and verification, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Engineering · Day 20: Sustainable design and risk assessment: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of sustainable design and risk assessment; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Translate requirements into calculations and tests; include safety factors, failure modes, cost and lifecycle constraints. Focus on **Sustainable design and risk assessment**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Sustainable design and risk assessment**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Sustainable design and risk assessment**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying sustainable design and risk assessment, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Chemistry · Day 13: Organic functional groups and mechanisms: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of organic functional groups and mechanisms; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Balance atoms and charge, connect structure to reactivity, track units and uncertainty, and follow laboratory safety rules. Focus on **Organic functional groups and mechanisms**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Organic functional groups and mechanisms**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Organic functional groups and mechanisms**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying organic functional groups and mechanisms, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Chemistry · Day 14: Spectroscopic identification of compounds: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of spectroscopic identification of compounds; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Balance atoms and charge, connect structure to reactivity, track units and uncertainty, and follow laboratory safety rules. Focus on **Spectroscopic identification of compounds**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Spectroscopic identification of compounds**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Spectroscopic identification of compounds**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying spectroscopic identification of compounds, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Chemistry · Day 15: Electrochemical cells and applications: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of electrochemical cells and applications; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Balance atoms and charge, connect structure to reactivity, track units and uncertainty, and follow laboratory safety rules. Focus on **Electrochemical cells and applications**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Electrochemical cells and applications**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Electrochemical cells and applications**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying electrochemical cells and applications, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Chemistry · Day 16: Chemical kinetics and rate laws: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of chemical kinetics and rate laws; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Balance atoms and charge, connect structure to reactivity, track units and uncertainty, and follow laboratory safety rules. Focus on **Chemical kinetics and rate laws**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Chemical kinetics and rate laws**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Chemical kinetics and rate laws**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying chemical kinetics and rate laws, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Chemistry · Day 17: Acid-base buffers and titration curves: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of acid-base buffers and titration curves; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Balance atoms and charge, connect structure to reactivity, track units and uncertainty, and follow laboratory safety rules. Focus on **Acid-base buffers and titration curves**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Acid-base buffers and titration curves**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Acid-base buffers and titration curves**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying acid-base buffers and titration curves, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Chemistry · Day 18: Analytical calibration and validation: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of analytical calibration and validation; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Balance atoms and charge, connect structure to reactivity, track units and uncertainty, and follow laboratory safety rules. Focus on **Analytical calibration and validation**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Analytical calibration and validation**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Analytical calibration and validation**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying analytical calibration and validation, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Chemistry · Day 19: Green chemistry metrics and solvent selection: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of green chemistry metrics and solvent selection; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Balance atoms and charge, connect structure to reactivity, track units and uncertainty, and follow laboratory safety rules. Focus on **Green chemistry metrics and solvent selection**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Green chemistry metrics and solvent selection**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Green chemistry metrics and solvent selection**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying green chemistry metrics and solvent selection, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Chemistry · Day 20: Laboratory safety and reproducible reporting: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of laboratory safety and reproducible reporting; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Balance atoms and charge, connect structure to reactivity, track units and uncertainty, and follow laboratory safety rules. Focus on **Laboratory safety and reproducible reporting**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Laboratory safety and reproducible reporting**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Laboratory safety and reproducible reporting**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying laboratory safety and reproducible reporting, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Biology · Day 13: Human and comparative physiology: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of human and comparative physiology; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Connect mechanism to organismal or population outcomes, evaluate controls and replication, and distinguish association from causation. Focus on **Human and comparative physiology**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Human and comparative physiology**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Human and comparative physiology**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying human and comparative physiology, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Biology · Day 14: Immune response and vaccination evidence: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of immune response and vaccination evidence; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Connect mechanism to organismal or population outcomes, evaluate controls and replication, and distinguish association from causation. Focus on **Immune response and vaccination evidence**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Immune response and vaccination evidence**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Immune response and vaccination evidence**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying immune response and vaccination evidence, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Biology · Day 15: Plant transport and stress physiology: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of plant transport and stress physiology; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Connect mechanism to organismal or population outcomes, evaluate controls and replication, and distinguish association from causation. Focus on **Plant transport and stress physiology**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Plant transport and stress physiology**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Plant transport and stress physiology**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying plant transport and stress physiology, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Biology · Day 16: Population ecology and conservation: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of population ecology and conservation; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Connect mechanism to organismal or population outcomes, evaluate controls and replication, and distinguish association from causation. Focus on **Population ecology and conservation**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Population ecology and conservation**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Population ecology and conservation**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying population ecology and conservation, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Biology · Day 17: Microbial growth and antimicrobial resistance: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of microbial growth and antimicrobial resistance; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Connect mechanism to organismal or population outcomes, evaluate controls and replication, and distinguish association from causation. Focus on **Microbial growth and antimicrobial resistance**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Microbial growth and antimicrobial resistance**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Microbial growth and antimicrobial resistance**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying microbial growth and antimicrobial resistance, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Biology · Day 18: Biotechnology and genetic tools: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of biotechnology and genetic tools; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Connect mechanism to organismal or population outcomes, evaluate controls and replication, and distinguish association from causation. Focus on **Biotechnology and genetic tools**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Biotechnology and genetic tools**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Biotechnology and genetic tools**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying biotechnology and genetic tools, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Biology · Day 19: Bioinformatics sequence interpretation: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of bioinformatics sequence interpretation; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Connect mechanism to organismal or population outcomes, evaluate controls and replication, and distinguish association from causation. Focus on **Bioinformatics sequence interpretation**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Bioinformatics sequence interpretation**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Bioinformatics sequence interpretation**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying bioinformatics sequence interpretation, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Biology · Day 20: Experimental design and biological statistics: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of experimental design and biological statistics; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Connect mechanism to organismal or population outcomes, evaluate controls and replication, and distinguish association from causation. Focus on **Experimental design and biological statistics**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Experimental design and biological statistics**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Experimental design and biological statistics**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying experimental design and biological statistics, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Arts & Humanities · Day 13: Comparative rhetoric and persuasive argument: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of comparative rhetoric and persuasive argument; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Situate evidence in context, evaluate provenance and perspective, compare interpretations and cite primary material accurately. Focus on **Comparative rhetoric and persuasive argument**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Comparative rhetoric and persuasive argument**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Comparative rhetoric and persuasive argument**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying comparative rhetoric and persuasive argument, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Arts & Humanities · Day 14: Translation, adaptation and cultural context: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of translation, adaptation and cultural context; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Situate evidence in context, evaluate provenance and perspective, compare interpretations and cite primary material accurately. Focus on **Translation, adaptation and cultural context**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Translation, adaptation and cultural context**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Translation, adaptation and cultural context**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying translation, adaptation and cultural context, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Arts & Humanities · Day 15: Philosophy of science and evidence: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of philosophy of science and evidence; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Situate evidence in context, evaluate provenance and perspective, compare interpretations and cite primary material accurately. Focus on **Philosophy of science and evidence**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Philosophy of science and evidence**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Philosophy of science and evidence**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying philosophy of science and evidence, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Arts & Humanities · Day 16: Media literacy and visual analysis: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of media literacy and visual analysis; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Situate evidence in context, evaluate provenance and perspective, compare interpretations and cite primary material accurately. Focus on **Media literacy and visual analysis**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Media literacy and visual analysis**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Media literacy and visual analysis**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying media literacy and visual analysis, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Arts & Humanities · Day 17: Archives, provenance and oral history ethics: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of archives, provenance and oral history ethics; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Situate evidence in context, evaluate provenance and perspective, compare interpretations and cite primary material accurately. Focus on **Archives, provenance and oral history ethics**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Archives, provenance and oral history ethics**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Archives, provenance and oral history ethics**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying archives, provenance and oral history ethics, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Arts & Humanities · Day 18: African intellectual histories and decolonial critique: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of african intellectual histories and decolonial critique; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Situate evidence in context, evaluate provenance and perspective, compare interpretations and cite primary material accurately. Focus on **African intellectual histories and decolonial critique**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **African intellectual histories and decolonial critique**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **African intellectual histories and decolonial critique**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying african intellectual histories and decolonial critique, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Arts & Humanities · Day 19: Digital humanities and textual interpretation: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of digital humanities and textual interpretation; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Situate evidence in context, evaluate provenance and perspective, compare interpretations and cite primary material accurately. Focus on **Digital humanities and textual interpretation**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Digital humanities and textual interpretation**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Digital humanities and textual interpretation**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying digital humanities and textual interpretation, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Arts & Humanities · Day 20: Public scholarship and critical communication: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of public scholarship and critical communication; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Situate evidence in context, evaluate provenance and perspective, compare interpretations and cite primary material accurately. Focus on **Public scholarship and critical communication**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Public scholarship and critical communication**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Public scholarship and critical communication**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying public scholarship and critical communication, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Social Sciences · Day 13: Causal diagrams and confounding: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of causal diagrams and confounding; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Operationalise concepts, examine sampling and measurement, distinguish correlation from causation and address ethics. Focus on **Causal diagrams and confounding**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Causal diagrams and confounding**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Causal diagrams and confounding**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying causal diagrams and confounding, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Social Sciences · Day 14: Regression interpretation and diagnostics: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of regression interpretation and diagnostics; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Operationalise concepts, examine sampling and measurement, distinguish correlation from causation and address ethics. Focus on **Regression interpretation and diagnostics**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Regression interpretation and diagnostics**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Regression interpretation and diagnostics**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying regression interpretation and diagnostics, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Social Sciences · Day 15: Survey design, sampling and weighting: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of survey design, sampling and weighting; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Operationalise concepts, examine sampling and measurement, distinguish correlation from causation and address ethics. Focus on **Survey design, sampling and weighting**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Survey design, sampling and weighting**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Survey design, sampling and weighting**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying survey design, sampling and weighting, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Social Sciences · Day 16: Qualitative coding and thematic analysis: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of qualitative coding and thematic analysis; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Operationalise concepts, examine sampling and measurement, distinguish correlation from causation and address ethics. Focus on **Qualitative coding and thematic analysis**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Qualitative coding and thematic analysis**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Qualitative coding and thematic analysis**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying qualitative coding and thematic analysis, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Social Sciences · Day 17: Policy implementation and evaluation: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of policy implementation and evaluation; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Operationalise concepts, examine sampling and measurement, distinguish correlation from causation and address ethics. Focus on **Policy implementation and evaluation**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Policy implementation and evaluation**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Policy implementation and evaluation**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying policy implementation and evaluation, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Social Sciences · Day 18: Development indicators and inequality: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of development indicators and inequality; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Operationalise concepts, examine sampling and measurement, distinguish correlation from causation and address ethics. Focus on **Development indicators and inequality**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Development indicators and inequality**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Development indicators and inequality**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying development indicators and inequality, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Social Sciences · Day 19: Governance, institutions and accountability: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of governance, institutions and accountability; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Operationalise concepts, examine sampling and measurement, distinguish correlation from causation and address ethics. Focus on **Governance, institutions and accountability**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Governance, institutions and accountability**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Governance, institutions and accountability**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying governance, institutions and accountability, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Social Sciences · Day 20: Research ethics and mixed-method synthesis: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of research ethics and mixed-method synthesis; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Operationalise concepts, examine sampling and measurement, distinguish correlation from causation and address ethics. Focus on **Research ethics and mixed-method synthesis**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Research ethics and mixed-method synthesis**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Research ethics and mixed-method synthesis**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying research ethics and mixed-method synthesis, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Business & Management · Day 13: Financial ratio and cash-flow analysis: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of financial ratio and cash-flow analysis; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Connect customer value, financial performance and operations; disclose assumptions and evaluate governance and risk. Focus on **Financial ratio and cash-flow analysis**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Financial ratio and cash-flow analysis**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Financial ratio and cash-flow analysis**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying financial ratio and cash-flow analysis, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Business & Management · Day 14: Capital budgeting and net present value: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of capital budgeting and net present value; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Connect customer value, financial performance and operations; disclose assumptions and evaluate governance and risk. Focus on **Capital budgeting and net present value**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Capital budgeting and net present value**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Capital budgeting and net present value**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying capital budgeting and net present value, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Business & Management · Day 15: Market segmentation and positioning: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of market segmentation and positioning; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Connect customer value, financial performance and operations; disclose assumptions and evaluate governance and risk. Focus on **Market segmentation and positioning**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Market segmentation and positioning**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Market segmentation and positioning**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying market segmentation and positioning, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Business & Management · Day 16: Operations bottlenecks and quality control: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of operations bottlenecks and quality control; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Connect customer value, financial performance and operations; disclose assumptions and evaluate governance and risk. Focus on **Operations bottlenecks and quality control**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Operations bottlenecks and quality control**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Operations bottlenecks and quality control**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying operations bottlenecks and quality control, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Business & Management · Day 17: Supply-chain risk and inventory policy: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of supply-chain risk and inventory policy; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Connect customer value, financial performance and operations; disclose assumptions and evaluate governance and risk. Focus on **Supply-chain risk and inventory policy**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Supply-chain risk and inventory policy**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Supply-chain risk and inventory policy**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying supply-chain risk and inventory policy, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Business & Management · Day 18: Human-resource performance and inclusion: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of human-resource performance and inclusion; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Connect customer value, financial performance and operations; disclose assumptions and evaluate governance and risk. Focus on **Human-resource performance and inclusion**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Human-resource performance and inclusion**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Human-resource performance and inclusion**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying human-resource performance and inclusion, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Business & Management · Day 19: Corporate governance and business ethics: Advanced concept and worked method
+
+**Learning outcomes:** explain the principles of corporate governance and business ethics; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Connect customer value, financial performance and operations; disclose assumptions and evaluate governance and risk. Focus on **Corporate governance and business ethics**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Corporate governance and business ethics**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Corporate governance and business ethics**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying corporate governance and business ethics, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Business & Management · Day 20: Strategy execution and performance measurement: Applied problem-solving and evidence review
+
+**Learning outcomes:** explain the principles of strategy execution and performance measurement; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
+
+**Core study:** Connect customer value, financial performance and operations; disclose assumptions and evaluate governance and risk. Focus on **Strategy execution and performance measurement**. Define the key terms, state prerequisites, construct a model or evidence map, and compare the chosen method with at least one alternative. Note when a result is theoretical, simulated, estimated or directly observed.
+
+**Worked application:** For **Strategy execution and performance measurement**, define a representative problem, identify inputs and assumptions, select an appropriate method, show each calculation or interpretive step, and verify the result using an independent check or credible source. Explain what would change if one key assumption were relaxed.
+
+**Practice:** Complete a structured exercise on **Strategy execution and performance measurement**: one guided problem, one changed-parameter transfer problem and one short critique of a common error. Submit working, units or source provenance, a concise interpretation and limitations.
+
+**Check:** Which assumption or diagnostic is most important when applying strategy execution and performance measurement, and how would you detect a failure of that assumption?
+
+**Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
+
+**Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
