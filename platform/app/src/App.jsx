@@ -450,7 +450,7 @@ function AdminConsole({apiBase}){
    {!users.length&&!busy&&<p className="muted">No accounts match this search.</p>}
   </section>
   <section className="panel" style={{marginTop:18}}><div className="panel-title">Recent audit events <span>{events.length} shown</span></div>
-   {events.map(event=><div className="admin-course" key={event.id}><div><b>{event.action} · {event.entity}</b><span>{event.actor?.name||'System'} · {new Date(event.createdAt).toLocaleString()}</span></div><small>{event.entityId||''}</small></div>)}
+   {events.map(event=><div className="admin-course" key={event.id}><div><b>{event.action} · {event.entity}</b><span>{event.actor?.name||'System'} · {new Date(event.createdAt).toLocaleString()}</span>{event.entity==='SupportRequest'&&event.metadata&&<div className="support-ticket-detail"><strong>{event.metadata.category} · {event.metadata.subject}</strong><p>{event.metadata.message}</p><small>Ticket {event.entityId||''} · {event.actor?.email||''}</small></div>}</div><small>{event.entityId||''}</small></div>)}
    {!events.length&&!busy&&<p className="muted">No audit events recorded yet.</p>}
   </section>
  </div>;
