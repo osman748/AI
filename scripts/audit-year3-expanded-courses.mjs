@@ -15,6 +15,7 @@ const courses = [
 
 const importer = await readFile("platform/api/prisma/import-curricula.ts", "utf8");
 const failures = [];
+if (!importer.includes("const isCourseBoundary =")) failures.push("Importer must close daily sections before unit and course-level headings.");
 for (const course of courses) {
   const source = await readFile(course.file, "utf8");
   const sections = source.split(/(?=^## Day \d{2}:)/m).filter(section => /^## Day \d{2}:/m.test(section));
@@ -24,8 +25,8 @@ for (const course of courses) {
   }
   for (const [index, section] of sections.entries()) {
     const title = section.split("\n")[0];
-    const lessonBody = section.split(/^#{1,2}\\s+(?:Unit\\s+\\d+|Course assessment rubric|References and access notes|Faculty release checklist)\\b/m)[0];
-    if (/^#{1,2}\\s+(?:Unit\\s+\\d+|Course assessment rubric|References and access notes|Faculty release checklist)\\b/m.test(lessonBody)) {
+    const lessonBody = section.split(/^#{1,2}\s+(?:Unit\s+\d+|Course assessment rubric|References and access notes|Faculty release checklist)\b/m)[0];
+    if (/^#{1,2}\s+(?:Unit\s+\d+|Course assessment rubric|References and access notes|Faculty release checklist)\b/m.test(lessonBody)) {
       failures.push(`${course.discipline} ${title}: course-level section leaked into a lesson`);
     }
     for (const label of course.required) {
