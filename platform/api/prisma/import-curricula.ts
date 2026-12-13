@@ -58,6 +58,101 @@ function extractSections(markdown, mode, prefix = "") {
   return sections;
 }
 
+type AssessmentQuestion = { prompt: string; answer: string; explanation: string; options: string[] };
+
+function cleanAssessmentText(value: string, limit = 320): string {
+  return value.replace(/\r/g, " ").replace(/\s+/g, " ").replace(/\*\*/g, "").trim().slice(0, limit);
+}
+
+function extractCoreSummary(body: string): string {
+  const core = body.match(/\*\*Core study:\*\*\s*([\s\S]*?)(?=\n\*\*(?:Worked application|Practice|Check|Self-check answer|Study references):\*\*|$)/i)?.[1];
+  const instruction = body.match(/\*\*Instruction\.?\*\*\s*([\s\S]*?)(?=\n\*\*(?:Worked example|Guided practice|Independent practice|Knowledge check|Homework|References):?\*\*|$)/i)?.[1];
+  const paragraph = body.split(/\n\s*\n/).map(part => part.trim()).find(part =>
+    part.length > 90 && !part.startsWith("#") && !part.startsWith("```") &&
+    !/^\*\*(?:Estimated study time|Prerequisites|Tools|Learning outcomes|Knowledge check|Mastery evidence)/i.test(part)
+  );
+  return cleanAssessmentText(core || instruction || paragraph || "", 300);
+}
+
+function parseKnowledgeCheck(body: string): AssessmentQuestion[] {
+  const block = body.match(/(?:^|\n)#{2,4}\s*(?:\d+\.\s*)?Knowledge check\s*\n([\s\S]*?)(?=\n#{2,4}\s|\n\*\*Mastery evidence|\n\*\*Homework|\n\*\*Suggested open resources|$)/i)?.[1];
+  if (!block) return [];
+  const chunks = block.split(/(?=^\s*\d+\.\s+)/m).filter(chunk => /^\s*\d+\.\s+/.test(chunk));
+  const questions: AssessmentQuestion[] = [];
+  for (const chunk of chunks) {
+    const prompt = cleanAssessmentText(chunk.match(/^\s*\d+\.\s*([^\n]+)/)?.[1] || "", 500);
+    if (!prompt) continue;
+    const choices = [...chunk.matchAll(/^\s*-\s*([A-D])\.\s*(.+)$/gm)].map(match => ({ key: match[1], value: cleanAssessmentText(match[2], 300) }));
+    const correct = chunk.match(/\*\*Correct:\s*([A-D])\.\*\*\s*([^\n]+)/i);
+    const answerBlock = chunk.match(/\*\*Answer:\*\*\s*([\s\S]*?)(?=\n\s*\d+\.\s|$)/i)?.[1];
+    let answer = "";
+    let explanation = "";
+    if (correct && choices.length) {
+      answer = choices.find(choice => choice.key === correct[1].toUpperCase())?.value || "";
+      explanation = cleanAssessmentText(correct[2], 500);
+    } else if (answerBlock) {
+      answer = cleanAssessmentText(answerBlock, 500);
+      explanation = answer;
+    }
+    if (answer.length >= 8) questions.push({ prompt, answer, explanation, options: choices.map(choice => choice.value) });
+  }
+  return questions;
+}
+
+function makeAssessmentOptions(answer: string, candidates: string[], title: string, supplied: string[] = []): string[] {
+  const options: string[] = [];
+  for (const value of [answer, ...supplied, ...candidates]) {
+    const option = cleanAssessmentText(value, 300);
+    if (option.length >= 8 && !options.some(existing => existing.toLowerCase() === option.toLowerCase())) options.push(option);
+    if (options.length === 4) break;
+  }
+  const safeTitle = cleanAssessmentText(title, 100);
+  const fallbacks = [
+    `This explanation does not address the central concept of ${safeTitle}.`,
+    `This claim omits the assumptions and evidence needed for ${safeTitle}.`,
+    `This response confuses ${safeTitle} with an unrelated process.`
+  ];
+  for (const fallback of fallbacks) {
+    if (options.length === 4) break;
+    if (!options.includes(fallback) && fallback !== answer) options.push(fallback);
+  }
+  return options;
+}
+
+function buildAssessmentQuestions(section: { title: string; body: string }, allSections: Array<{ title: string; body: string }>): AssessmentQuestion[] {
+  const check = section.body.match(/\*\*Check:\*\*\s*([^\n]+)/i)?.[1]?.trim();
+  const selfAnswer = section.body.match(/\*\*Self-check answer:\*\*\s*([\s\S]*?)(?=\n\*\*Study references:\*\*|\n#{1,4}\s|$)/i)?.[1];
+  const parsed = parseKnowledgeCheck(section.body);
+  const pool = allSections.flatMap(other => {
+    const answers = parseKnowledgeCheck(other.body).map(question => question.answer);
+    const summary = extractCoreSummary(other.body);
+    return [...answers, summary].filter(Boolean);
+  });
+  if (check && selfAnswer && cleanAssessmentText(selfAnswer).length >= 8) {
+    const answer = cleanAssessmentText(selfAnswer, 500);
+    return [{
+      prompt: cleanAssessmentText(check, 500),
+      answer,
+      explanation: `The lesson's self-check answer is: ${answer}`,
+      options: makeAssessmentOptions(answer, pool, section.title)
+    }];
+  }
+  if (parsed.length) {
+    return parsed.map(question => ({
+      ...question,
+      options: makeAssessmentOptions(question.answer, pool, section.title, question.options)
+    }));
+  }
+  const answer = extractCoreSummary(section.body);
+  if (!answer) throw new Error(`No content-grounded assessment answer could be derived for lesson: ${section.title}`);
+  return [{
+    prompt: `Which statement best summarizes the central idea of ${section.title}?`,
+    answer,
+    explanation: `This answer is drawn from the lesson's own instructional explanation: ${answer}`,
+    options: makeAssessmentOptions(answer, pool, section.title)
+  }];
+}
+
 async function main() {
   let total = 0;
   for (const spec of courses) {
@@ -80,7 +175,7 @@ async function main() {
       where: { courseId: course.id },
       select: {
         id: true, title: true, body: true, position: true, published: true,
-        quiz: { select: { id: true, title: true, description: true, published: true, passingScore: true, questions: { orderBy: { position: "asc" }, take: 1, select: { prompt: true, options: true, correctAnswer: true, explanation: true, points: true, position: true } } } }
+        quiz: { select: { id: true, title: true, description: true, published: true, passingScore: true, questions: { orderBy: { position: "asc" }, select: { prompt: true, options: true, correctAnswer: true, explanation: true, points: true, position: true } } } }
       }
     });
     const existingByPosition = new Map(existingLessons.map(lesson => [lesson.position, lesson]));
@@ -96,26 +191,37 @@ async function main() {
             update: { title: section.title, summary, body: section.body, published: true },
             create: { courseId: course.id, title: section.title, summary, body: section.body, position, published: true }
           });
-      const check = section.body.match(/\*\*Check:\*\*\s*([^\n]+)/i)?.[1]?.trim() || `Which method best demonstrates understanding of ${section.title}?`;
-      const answer = section.body.match(/\*\*Self-check answer:\*\*\s*([^\n]+)/i)?.[1]?.trim() || "State assumptions, show the reasoning, verify the result and acknowledge limitations.";
       const title = `${section.title} — knowledge check`;
-      const description = "Lesson-linked formative check based on this lesson's own self-check prompt.";
-      const options = [answer, "Skip the assumptions and accept the first plausible conclusion.", "Use an unrelated example without explaining its relevance.", "Present a result without evidence, working or limitations."];
-      const explanation = "The strongest response is the one that makes its assumptions explicit, supports its reasoning and tests its limits.";
+      const description = "Lesson-specific formative assessment with content-derived answer keys and explanations.";
+      const assessmentQuestions = buildAssessmentQuestions(section, sections);
       const currentQuiz = existing?.quiz;
-      const currentQuestion = currentQuiz?.questions?.[0];
-      const quizIsCurrent = Boolean(currentQuiz && currentQuiz.title === title && currentQuiz.description === description && currentQuiz.published && currentQuiz.passingScore === 80 && currentQuestion && currentQuestion.position === 1 && currentQuestion.prompt === check && JSON.stringify(currentQuestion.options) === JSON.stringify(options) && currentQuestion.correctAnswer === answer && currentQuestion.explanation === explanation && currentQuestion.points === 2);
+      const currentQuestions = currentQuiz?.questions || [];
+      const quizIsCurrent = Boolean(
+        currentQuiz && currentQuiz.title === title && currentQuiz.description === description &&
+        currentQuiz.published && currentQuiz.passingScore === 80 &&
+        currentQuestions.length === assessmentQuestions.length &&
+        assessmentQuestions.every((question, index) => {
+          const current = currentQuestions[index];
+          return current && current.position === index + 1 && current.prompt === question.prompt &&
+            JSON.stringify(current.options) === JSON.stringify(question.options) &&
+            current.correctAnswer === question.answer && current.explanation === question.explanation && current.points === 2;
+        })
+      );
       if (!quizIsCurrent) {
         const lessonQuiz = await prisma.quiz.upsert({
           where: { lessonId: lesson.id },
           update: { title, description, published: true, passingScore: 80 },
           create: { courseId: course.id, lessonId: lesson.id, title, description, published: true, passingScore: 80 }
         });
-        await prisma.quizQuestion.upsert({
-          where: { quizId_position: { quizId: lessonQuiz.id, position: 1 } },
-          update: { prompt: check, options, correctAnswer: answer, explanation, points: 2 },
-          create: { quizId: lessonQuiz.id, prompt: check, options, correctAnswer: answer, explanation, points: 2, position: 1 }
-        });
+        for (let questionIndex = 0; questionIndex < assessmentQuestions.length; questionIndex++) {
+          const question = assessmentQuestions[questionIndex];
+          const position = questionIndex + 1;
+          await prisma.quizQuestion.upsert({
+            where: { quizId_position: { quizId: lessonQuiz.id, position } },
+            update: { prompt: question.prompt, options: question.options, correctAnswer: question.answer, explanation: question.explanation, points: 2 },
+            create: { quizId: lessonQuiz.id, prompt: question.prompt, options: question.options, correctAnswer: question.answer, explanation: question.explanation, points: 2, position }
+          });
+        }
       }
     }
     total += sections.length;
