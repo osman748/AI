@@ -17,6 +17,30 @@ courses.push({ slug: "mathematics-foundations", year: 1, discipline: "Mathematic
 courses.push({ slug: "physics-foundations", year: 1, discipline: "Physics", title: "Physics Foundations", description: "Measurement, mechanics, fluids, waves, thermodynamics, electricity, magnetism and optics.", lessons: [["Measurement and uncertainty","Use SI units and quantify measurement uncertainty."],["Kinematics and motion","Model one-dimensional and projectile motion."],["Newtonian mechanics","Analyse forces, momentum and energy."],["Waves and thermodynamics","Model oscillations, heat and energy transfer."],["Electricity and optics","Analyse circuits, fields and image formation."]] });
 
 
+courses.push({ slug: "engineering-foundations", year: 1, discipline: "Engineering", title: "Engineering Foundations", description: "A 23-day interdisciplinary introduction to engineering requirements, mechanics, materials, energy, fluids, circuits, control, manufacturing, safety, sustainability and verification.", lessons: [
+  ["Engineering problem framing", "Translate stakeholder needs into measurable requirements and constraints."],
+  ["Measurement and uncertainty", "Use SI units, dimensional analysis, calibration and uncertainty."],
+  ["Statics and equilibrium", "Draw free-body diagrams and solve force and moment balance."],
+  ["Kinematics and dynamics", "Model motion and relate net force to acceleration."],
+  ["Work, energy and power", "Track energy transfers, power and efficiency."],
+  ["Materials science", "Compare material structure, properties and service conditions."],
+  ["Stress, strain and failure", "Calculate nominal stress and interpret failure modes."],
+  ["Thermal systems", "Analyse conduction, convection and radiation."],
+  ["Fluid systems", "Apply hydrostatics, continuity and energy balances."],
+  ["Electrical circuits", "Analyse low-voltage circuits and safe measurement."],
+  ["Sensors and instrumentation", "Design a measurement chain and calibration plan."],
+  ["Feedback control", "Explain closed-loop control and dynamic response."],
+  ["Manufacturing and quality", "Select processes and analyse tolerances."],
+  ["Technical drawings and CAD", "Communicate geometry, datums and design intent."],
+  ["Systems architecture", "Define subsystem functions and interfaces."],
+  ["Reliability and FMEA", "Identify failure modes and prioritise risk controls."],
+  ["Safety and human factors", "Apply the hierarchy of controls and hazard analysis."],
+  ["Sustainable engineering", "Compare lifecycle impacts and circularity."],
+  ["Verification and validation", "Design reproducible tests against acceptance criteria."],
+  ["Integrated engineering capstone", "Prepare a traceable, safe and evidence-based design proposal."]
+] });
+
+
 const assessmentBank = [
   { slug:"year-1-programming-foundations", quiz:{title:"Year 1 Foundations Mastery Check",description:"Formative check on Python execution, data, logic and introductory computer systems. Review explanations and revisit lessons after incorrect answers.",questions:[
     ["What is the most accurate description of a Python interpreter executing a script?",["It executes the program according to Python's language and runtime rules.","It converts every program into native machine code before it runs.","It guarantees the program has no logical errors.","It stores all variables permanently in the operating system."],"It executes the program according to Python's language and runtime rules.","The interpreter executes the program according to Python's language and runtime rules. Successful execution does not prove logical correctness."],
@@ -81,7 +105,15 @@ const assessmentBank = [
     ["In an ideal isolated collision, which quantity is conserved even when kinetic energy is not?",["Total linear momentum","Each object's speed","Each object's kinetic energy","The direction of each object's velocity"],"Total linear momentum","Momentum is conserved when external impulse on the system is negligible; kinetic energy may be transformed in an inelastic collision."],
     ["A wave travels at 300 m/s with frequency 600 Hz. What is its wavelength?",["0.5 m","2 m","180000 m","900 m"],"0.5 m","Using v=fλ gives λ=300/600=0.5 m."],
     ["A 12 V source is connected to a 4 Ω resistor. What current flows in the ideal ohmic model?",["3 A","48 A","0.33 A","8 A"],"3 A","Ohm's law gives I=V/R=12/4=3 A."]
-  ]},assignment:{title:"Physics Experimental Modelling Portfolio",maxPoints:100,instructions:"Investigate one physical system: projectile motion, a pendulum, a spring, a DC circuit, thermal cooling or a lens. State the research question, system boundary, assumptions, apparatus/data source and safety review. Derive a prediction from the governing physical principles, record measurements with units and uncertainty, graph prediction against observation, analyse residuals and explain limitations. Submit raw data and reproducible calculations. Rubric: physical reasoning 25; experimental design and safety 20; measurement and uncertainty 20; validation and limitations 20; reproducibility and communication 15."}}
+  ]},assignment:{title:"Physics Experimental Modelling Portfolio",maxPoints:100,instructions:"Investigate one physical system: projectile motion, a pendulum, a spring, a DC circuit, thermal cooling or a lens. State the research question, system boundary, assumptions, apparatus/data source and safety review. Derive a prediction from the governing physical principles, record measurements with units and uncertainty, graph prediction against observation, analyse residuals and explain limitations. Submit raw data and reproducible calculations. Rubric: physical reasoning 25; experimental design and safety 20; measurement and uncertainty 20; validation and limitations 20; reproducibility and communication 15."}},
+
+  { slug:"engineering-foundations", quiz:{title:"Engineering Foundations Mastery Check",description:"Formative check on requirements, mechanics, measurement, energy, circuits, safety and verification.",questions:[
+    ["What distinguishes a measurable requirement from a design choice?",["A requirement states an outcome and acceptance criterion; a design choice proposes one way to achieve it.","A requirement names a preferred supplier.","A design choice is always a legal standard.","There is no distinction."],"A requirement states an outcome and acceptance criterion; a design choice proposes one way to achieve it.","Requirements describe verifiable outcomes; design choices are candidate implementations."],
+    ["What does dimensional analysis establish?",["Whether the dimensions on both sides of an equation are consistent.","That an equation is empirically correct in every operating condition.","That measurement uncertainty is zero.","That the selected system boundary is complete."],"Whether the dimensions on both sides of an equation are consistent.","Dimensional consistency is necessary but not sufficient to prove a physical model."],
+    ["For static equilibrium of a planar rigid body, which conditions are required?",["The net force and net moment must both be zero.","Only the vertical force must be zero.","The acceleration must be constant and non-zero.","The body must have no applied loads."],"The net force and net moment must both be zero.","Both translational and rotational equilibrium must be satisfied."],
+    ["Why is a material's strength value not sufficient by itself to select it?",["Service environment, stiffness, fatigue, joining, manufacturing and lifecycle constraints also matter.","Strength is unrelated to mechanical behaviour.","Every grade of a material has identical properties.","A higher strength always gives the lowest lifecycle impact."],"Service environment, stiffness, fatigue, joining, manufacturing and lifecycle constraints also matter.","Selection is a multi-constraint decision and depends on grade, processing and service conditions."],
+    ["What is the difference between verification and validation?",["Verification checks conformance to specified requirements; validation checks whether the system meets the intended need in context.","They are identical terms for a visual inspection.","Validation checks spelling and verification checks cost.","Neither requires evidence."],"Verification checks conformance to specified requirements; validation checks whether the system meets the intended need in context.","Both need defined evidence, but they answer different questions."]
+  ]},assignment:{title:"Engineering Design Brief and Verification Portfolio",maxPoints:100,instructions:"Select a bounded, low-risk engineering problem. Submit a stakeholder and needs statement; measurable requirements and constraints; system boundary and architecture; at least two alternatives and a documented trade study; one technically correct calculation with units and assumptions; material/process rationale; measurement and uncertainty plan; hazard/risk analysis; sustainability and lifecycle-cost considerations; verification matrix and safe test or simulation evidence; limitations and a short defence. Clearly label simulated results and do not claim professional certification. Rubric: problem and requirements 15; technical reasoning 20; architecture 15; safety and ethics 15; measurement and verification 15; sustainability and lifecycle trade-offs 10; reproducibility and communication 10."}}
 
 ];
 
