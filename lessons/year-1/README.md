@@ -1,4 +1,4 @@
-# Year 1 — Mathematical Rigor & the Imperative Paradigm
+# Year 1 — Computational Foundations: Programming, Logic & Digital Systems
 
 **Open resources:** [Nova's curated open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](https://github.com/osman748/AI/blob/main/docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
 
