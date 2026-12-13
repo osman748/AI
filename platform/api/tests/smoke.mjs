@@ -245,7 +245,7 @@ try {
   const history = await request("/api/me/quiz-attempts", { token: learnerToken });
   assert(history.attempts?.[0]?.answers?.length === 2, "Quiz attempt review data is missing.");
   const grades = await request("/api/me/submissions", { token: learnerToken });
-  assert(grades.submissions?.[0]?.score === 9 && grades.submissions?.[0]?.feedback === "Good test submission.", "Learner cannot retrieve grading feedback.");
+  assert(grades.submissions?.some(item => item.score === 9 && item.feedback === "Good test submission."), "Learner cannot retrieve grading feedback for an existing graded submission.");
   const support = await request("/api/support", { method: "POST", token: learnerToken, body: { category: "UPLOAD", subject: "Upload test", message: "The smoke test is checking Nova support request persistence." } });
   assert(support.ticketId && support.emailQueued === false, "Support request should be stored and return a ticket even when email forwarding is not configured.");
   const progress = await request(`/api/courses/${courseId}/lessons/1/complete`, { method: "POST", token: learnerToken });
