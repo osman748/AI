@@ -1,6 +1,6 @@
 # Engineering Foundations — 20-Day Applied Engineering Curriculum
 
-**Open resources:** [Nova's curated open academic resource catalogue](../../docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](../../docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
+**Open resources:** [Nova's curated open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](https://github.com/osman748/AI/blob/main/docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
 
 
 **Programme position:** Introductory interdisciplinary pathway. This is a foundations course, not a substitute for an accredited engineering degree, laboratory supervision, professional registration or code-compliant design review.
