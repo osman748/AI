@@ -18,16 +18,16 @@ Keep a proof notebook. For every theorem, record (1) the exact hypotheses, (2) t
 
 ## Day 01: The real number system, bounds and completeness
 
-**Learning outcomes**
+**Learning outcomes:**
 - Distinguish an upper bound, a supremum, a maximum, a lower bound and an infimum.
 - State the least-upper-bound property and explain why it matters.
 - Prove the supremum of a simple bounded set.
 
-**Core instruction**
+**Core study:**
 
 For a nonempty set $A\subseteq\mathbb R$, a number $u$ is an upper bound when $x\leq u$ for every $x\in A$. The supremum is the *least* upper bound: it is an upper bound and no smaller number is an upper bound. It need not belong to $A$. A maximum, by contrast, must be an element of $A$. Completeness is the real-number property that every nonempty set bounded above has a supremum in $\mathbb R$. The rational numbers do not have this property: the rationals less than $\sqrt2$ have no rational supremum.
 
-**Worked example**
+**Worked example:**
 
 Let $A=\{x\in\mathbb R:0\leq x<3\}$. Every number at least 3 is an upper bound. If $0\leq u<3$, choose $x=(u+3)/2$; then $u<x<3$. If $u<0$, the element $0\in A$ already satisfies $u<0$. Thus no number below 3 is an upper bound, so $\sup A=3$, but A has no maximum.
 
@@ -45,16 +45,16 @@ Let $A=\{x\in\mathbb R:0\leq x<3\}$. Every number at least 3 is an upper bound. 
 
 ## Day 02: The Archimedean property and density
 
-**Learning outcomes**
+**Learning outcomes:**
 - Use the Archimedean property to choose a sufficiently large natural number.
 - Prove that between any two distinct real numbers lies a rational number.
 - Explain the distinction between density and completeness.
 
-**Core instruction**
+**Core study:**
 
 The Archimedean property says that for every real $x$, some natural number $n$ satisfies $n>x$. A useful consequence is that for every $\varepsilon>0$, there is an integer n with $1/n<\varepsilon$. Density says that between any two distinct real numbers there is a rational number; it does not say that every bounded rational set has a rational supremum.
 
-**Worked example**
+**Worked example:**
 
 Let $a<b$. Choose n so that $n(b-a)>1$. There is an integer m with $na<m\leq na+1$ (choose the least integer strictly greater than na). Then $na<m<nb$, so $a<m/n<b$. The rational $m/n$ lies strictly between a and b.
 
@@ -72,16 +72,16 @@ Let $a<b$. Choose n so that $n(b-a)>1$. There is an integer m with $na<m\leq na+
 
 ## Day 03: Epsilon language and the definition of a limit
 
-**Learning outcomes**
+**Learning outcomes:**
 - State the $\varepsilon$-$\delta$ definition of a finite limit.
 - Translate a verbal tolerance requirement into inequalities.
 - Prove a basic linear limit directly.
 
-**Core instruction**
+**Core study:**
 
 We say $\lim_{x\to a}f(x)=L$ if for every $\varepsilon>0$ there exists $\delta>0$ such that, whenever $0<|x-a|<\delta$, then $|f(x)-L|<\varepsilon$. The order of quantifiers matters: the challenger chooses epsilon first; the proof then supplies delta, which may depend on epsilon but not on x.
 
-**Worked example**
+**Worked example:**
 
 For $f(x)=5x-2$, show $\lim_{x\to2}f(x)=8$. Since $|f(x)-8|=5|x-2|$, choose $\delta=\varepsilon/5$. If $0<|x-2|<\delta$, then $|f(x)-8|<5\delta=\varepsilon$.
 
@@ -99,16 +99,16 @@ For $f(x)=5x-2$, show $\lim_{x\to2}f(x)=8$. Since $|f(x)-8|=5|x-2|$, choose $\de
 
 ## Day 04: Limit laws and proof by estimates
 
-**Learning outcomes**
+**Learning outcomes:**
 - Apply sum, product and scalar-multiple limit laws.
 - Use the triangle inequality to combine error bounds.
 - Explain why a denominator must remain away from zero in a quotient limit.
 
-**Core instruction**
+**Core study:**
 
 The triangle inequality $|u+v|\leq|u|+|v|$ converts separate error estimates into a combined one. For products, first bound one factor near the limiting point; for quotients, ensure the denominator is nonzero and bounded away from zero in a sufficiently small neighbourhood. State these conditions rather than invoking a rule mechanically.
 
-**Worked example**
+**Worked example:**
 
 If $f(x)\to2$ and $g(x)\to-1$, then $f(x)+g(x)\to1$: for a target epsilon, choose neighbourhoods making each error less than epsilon/2 and take the smaller delta. The triangle inequality gives total error less than epsilon.
 
@@ -126,16 +126,16 @@ If $f(x)\to2$ and $g(x)\to-1$, then $f(x)+g(x)\to1$: for a target epsilon, choos
 
 ## Day 05: Continuity, sequential limits and discontinuities
 
-**Learning outcomes**
+**Learning outcomes:**
 - Define continuity at a point.
 - Use the sequential criterion for limits.
 - Classify removable, jump and unbounded discontinuities in examples.
 
-**Core instruction**
+**Core study:**
 
 A function is continuous at a if it is defined at a and its limit at a equals its value there. The sequential criterion says that $f(x)\to L$ as x approaches a precisely when every sequence $x_n\ne a$ with $x_n\to a$ satisfies $f(x_n)\to L$. A single sequence can disprove a proposed limit if its function values fail to approach the claimed value.
 
-**Worked example**
+**Worked example:**
 
 Define $f(x)=\sin x/x$ for x nonzero and $f(0)=1$. The standard squeeze argument using $\cos x\leq\sin x/x\leq1$ for sufficiently small positive x, with symmetry for negative x, establishes continuity at zero. The value at zero was chosen to match the limit.
 
@@ -157,16 +157,16 @@ Define $f(x)=\sin x/x$ for x nonzero and $f(0)=1$. The standard squeeze argument
 
 ## Day 06: Metrics, open balls and examples
 
-**Learning outcomes**
+**Learning outcomes:**
 - Verify the four metric axioms.
 - Compute open balls in standard metric spaces.
 - Explain how a metric defines the geometry of a space.
 
-**Core instruction**
+**Core study:**
 
 A metric d on X is nonnegative, separates distinct points, is symmetric, and satisfies the triangle inequality. Different metrics can induce different notions of closeness on the same underlying set. In $\mathbb R^n$, common examples are the Euclidean metric, the taxicab metric and the maximum metric.
 
-**Worked example**
+**Worked example:**
 
 On $\mathbb R^2$, let $d_1((x_1,x_2),(y_1,y_2))=|x_1-y_1|+|x_2-y_2|$. Nonnegativity, identity and symmetry follow from absolute value. The triangle inequality follows by applying $|a+b|\leq|a|+|b|$ to each coordinate and adding. The open unit ball around the origin is the diamond $|x|+|y|<1$.
 
@@ -184,16 +184,16 @@ On $\mathbb R^2$, let $d_1((x_1,x_2),(y_1,y_2))=|x_1-y_1|+|x_2-y_2|$. Nonnegativ
 
 ## Day 07: Open and closed sets; interior, closure and boundary
 
-**Learning outcomes**
+**Learning outcomes:**
 - Define open and closed sets using metric balls.
 - Determine interior, closure and boundary in simple subsets of R.
 - Distinguish a set from its closure.
 
-**Core instruction**
+**Core study:**
 
 A set U is open if every point in U has a ball contained in U. A set F is closed if it contains all of its limit points; equivalently, its complement is open. The closure of A is the smallest closed set containing A. The boundary consists of points every neighbourhood of which meets both A and its complement.
 
-**Worked example**
+**Worked example:**
 
 For A=(0,1) in R, the interior is (0,1), the closure is [0,1], and the boundary is {0,1}. The set is open but not closed. The set [0,1] is closed but not open in the usual metric.
 
@@ -211,16 +211,16 @@ For A=(0,1) in R, the interior is (0,1), the closure is [0,1], and the boundary 
 
 ## Day 08: Convergence and Cauchy sequences in metric spaces
 
-**Learning outcomes**
+**Learning outcomes:**
 - State convergence and the Cauchy criterion in a metric space.
 - Prove that every convergent sequence is Cauchy.
 - Explain why the converse requires completeness.
 
-**Core instruction**
+**Core study:**
 
 A sequence $(x_n)$ converges to x when for every epsilon there is N such that n≥N implies d(x_n,x)<epsilon. It is Cauchy when for every epsilon there is N such that m,n≥N implies d(x_m,x_n)<epsilon. Every convergent sequence is Cauchy by the triangle inequality. A metric space is complete if every Cauchy sequence converges to a point of that space.
 
-**Worked example**
+**Worked example:**
 
 In Q with the usual distance, choose rational decimal truncations of $\sqrt2$. They form a Cauchy sequence of rationals because their differences become arbitrarily small, but they do not converge in Q. This demonstrates incompleteness.
 
@@ -238,16 +238,16 @@ In Q with the usual distance, choose rational decimal truncations of $\sqrt2$. T
 
 ## Day 09: Compactness and sequential compactness
 
-**Learning outcomes**
+**Learning outcomes:**
 - State compactness through open covers.
 - Use the Heine–Borel theorem in Euclidean space.
 - Distinguish compactness from boundedness alone.
 
-**Core instruction**
+**Core study:**
 
 A set is compact if every open cover has a finite subcover. In $\mathbb R^n$, the Heine–Borel theorem says a set is compact exactly when it is closed and bounded. In metric spaces, compactness is equivalent to sequential compactness. These equivalences are powerful but must not be transferred to arbitrary topological spaces without checking the hypotheses.
 
-**Worked example**
+**Worked example:**
 
 The interval [0,1] is compact by Heine–Borel. The open interval (0,1) is bounded but not compact because it is not closed. The family $U_n=(1/n,1)$ for n≥2 is an open cover of (0,1): every x>0 belongs to some U_n. No finite subcollection covers (0,1), because the largest selected index N leaves all points in (0,1/N] uncovered.
 
@@ -265,16 +265,16 @@ The interval [0,1] is compact by Heine–Borel. The open interval (0,1) is bound
 
 ## Day 10: Uniform continuity and function spaces
 
-**Learning outcomes**
+**Learning outcomes:**
 - Distinguish continuity from uniform continuity.
 - Prove uniform continuity on a compact domain for a continuous real-valued function.
 - Test a standard function on an unbounded domain.
 
-**Core instruction**
+**Core study:**
 
 Continuity allows delta to depend on the point a; uniform continuity requires one delta to work for every pair of domain points. The Heine–Cantor theorem states that a continuous function on a compact metric space is uniformly continuous. On an unbounded domain this can fail: the rate of change may grow without bound.
 
-**Worked example**
+**Worked example:**
 
 For f(x)=x² on [0,2], $|x²-y²|=|x-y||x+y|\leq4|x-y|$. Given epsilon, choose delta=epsilon/4; this proves uniform continuity. On R, x² is not uniformly continuous: take x_n=n and y_n=n+1/n. Their distance tends to zero, while $|x_n²-y_n²|=2+1/n²$ does not.
 
@@ -296,16 +296,16 @@ For f(x)=x² on [0,2], $|x²-y²|=|x-y||x+y|\leq4|x-y|$. Given epsilon, choose d
 
 ## Day 11: Monotone convergence and subsequences
 
-**Learning outcomes**
+**Learning outcomes:**
 - Apply the monotone convergence theorem.
 - Identify convergent subsequences.
 - Use boundedness and monotonicity to establish convergence.
 
-**Core instruction**
+**Core study:**
 
 Every monotone increasing sequence that is bounded above converges to its supremum. Every bounded sequence in R has a convergent subsequence (Bolzano–Weierstrass). These theorems are not interchangeable: boundedness alone does not force the full sequence to converge.
 
-**Worked example**
+**Worked example:**
 
 Let $a_1=1$ and $a_{n+1}=\sqrt{2+a_n}$. Show inductively that 1≤a_n≤2 and that the sequence is increasing. It therefore converges to L. Continuity of the square-root function gives L=\sqrt{2+L}, hence L=2 (the nonnegative solution).
 
@@ -323,16 +323,16 @@ Let $a_1=1$ and $a_{n+1}=\sqrt{2+a_n}$. Show inductively that 1≤a_n≤2 and th
 
 ## Day 12: Series, comparison and absolute convergence
 
-**Learning outcomes**
+**Learning outcomes:**
 - Distinguish a sequence from its series.
 - Apply comparison and ratio tests with their hypotheses.
 - Explain why absolute convergence implies convergence.
 
-**Core instruction**
+**Core study:**
 
 The series $\sum a_n$ converges when its partial sums converge. The condition a_n→0 is necessary but not sufficient. Comparison tests require nonnegative terms (or an appropriate absolute-value comparison). The ratio test is inconclusive when its limit equals 1. Absolute convergence, $\sum|a_n|<\infty$, implies convergence, but conditional convergence is possible.
 
-**Worked example**
+**Worked example:**
 
 For $\sum_{n=1}^\infty1/n^2$, compare with the p-series criterion p=2>1; the series converges. The harmonic series $\sum1/n$ diverges even though its terms tend to zero.
 
@@ -350,16 +350,16 @@ For $\sum_{n=1}^\infty1/n^2$, compare with the p-series criterion p=2>1; the ser
 
 ## Day 13: Power series and radius of convergence
 
-**Learning outcomes**
+**Learning outcomes:**
 - Determine a power series' radius of convergence.
 - Test endpoints separately.
 - Explain termwise differentiation and integration within the open radius.
 
-**Core instruction**
+**Core study:**
 
 A power series $\sum a_n(x-c)^n$ has a radius R such that it converges absolutely for |x-c|<R and diverges for |x-c|>R; endpoint behaviour must be checked independently. Within the interval of convergence, standard theorems permit termwise differentiation and integration.
 
-**Worked example**
+**Worked example:**
 
 For $\sum x^n/n$, n≥1, the ratio test gives radius R=1. At x=1 the harmonic series diverges; at x=-1 the alternating harmonic series converges conditionally. Thus the interval is [-1,1).
 
@@ -377,16 +377,16 @@ For $\sum x^n/n$, n≥1, the ratio test gives radius R=1. At x=1 the harmonic se
 
 ## Day 14: Uniform convergence and interchange of limits
 
-**Learning outcomes**
+**Learning outcomes:**
 - State the definition of uniform convergence.
 - Use the Weierstrass M-test.
 - Explain a consequence for continuity of a limit function.
 
-**Core instruction**
+**Core study:**
 
 A sequence of functions f_n converges uniformly to f when one N works for every x in the domain. Pointwise convergence permits N to depend on x. The M-test proves uniform convergence when |f_n(x)|≤M_n for every x and the numerical series $\sum M_n$ converges. A uniform limit of continuous functions is continuous.
 
-**Worked example**
+**Worked example:**
 
 On [0,1], let f_n(x)=x^n. Pointwise, f_n(x) tends to 0 for x<1 and to 1 at x=1. The convergence is not uniform: for any n, the supremum of x^n over [0,1) is 1, so the error from the pointwise limit is not uniformly small.
 
@@ -404,12 +404,12 @@ On [0,1], let f_n(x)=x^n. Pointwise, f_n(x) tends to 0 for x<1 and to 1 at x=1. 
 
 ## Day 15: Integrated sequence and series investigation
 
-**Learning outcomes**
+**Learning outcomes:**
 - Select an appropriate convergence method.
 - Compare analytic proof with numerical exploration.
 - Communicate a complete convergence argument.
 
-**Core instruction**
+**Core study:**
 
 A good convergence proof begins by identifying the object: a sequence, a numerical series or a function series. Then state the theorem and check every hypothesis. Numerical partial sums can reveal likely behaviour but cannot replace proof, especially when convergence is slow or cancellation is substantial.
 
@@ -435,16 +435,16 @@ Investigate $\sum_{n=1}^\infty(-1)^{n+1}/\sqrt n$. The terms decrease to zero, s
 
 ## Day 16: Differentiability and the derivative as a limit
 
-**Learning outcomes**
+**Learning outcomes:**
 - Derive a derivative from the difference quotient.
 - Distinguish differentiability from continuity.
 - Interpret the derivative as a local linear approximation.
 
-**Core instruction**
+**Core study:**
 
 The derivative at a is $f'(a)=\lim_{h\to0}[f(a+h)-f(a)]/h$, if the limit exists. Differentiability implies continuity, but continuity does not imply differentiability. The derivative measures the best first-order linear approximation near a.
 
-**Worked example**
+**Worked example:**
 
 For f(x)=x², the difference quotient is $((a+h)^2-a^2)/h=2a+h$, which tends to 2a. Hence f'(a)=2a. At a=0, the tangent-line approximation is f(h)≈0+0h, but the quadratic remainder remains h².
 
@@ -462,16 +462,16 @@ For f(x)=x², the difference quotient is $((a+h)^2-a^2)/h=2a+h$, which tends to 
 
 ## Day 17: Mean value theorem and Taylor approximation
 
-**Learning outcomes**
+**Learning outcomes:**
 - Verify the hypotheses of Rolle's theorem and the mean value theorem.
 - Use the theorem to bound function changes.
 - Interpret Taylor's theorem and its remainder.
 
-**Core instruction**
+**Core study:**
 
 The mean value theorem requires continuity on a closed interval and differentiability on its interior. It guarantees a point c where the average rate of change equals f'(c). Taylor's theorem approximates a sufficiently differentiable function by a polynomial and includes a remainder term; the remainder is essential when making an error claim.
 
-**Worked example**
+**Worked example:**
 
 For f(x)=x² on [1,3], the average rate of change is (9−1)/(3−1)=4. Since f'(x)=2x, c=2 satisfies f'(c)=4. This illustrates the theorem and its hypotheses.
 
@@ -489,16 +489,16 @@ For f(x)=x² on [1,3], the average rate of change is (9−1)/(3−1)=4. Since f'
 
 ## Day 18: Riemann integration and the fundamental theorem
 
-**Learning outcomes**
+**Learning outcomes:**
 - Explain partitions, upper sums and lower sums.
 - Recognise standard sufficient conditions for Riemann integrability.
 - Apply the fundamental theorem of calculus with correct hypotheses.
 
-**Core instruction**
+**Core study:**
 
 A bounded function on [a,b] is Riemann integrable when its upper and lower sums can be made arbitrarily close. Continuous functions on a closed bounded interval are Riemann integrable. The fundamental theorem connects differentiation and integration: under continuity assumptions, an antiderivative computes the definite integral.
 
-**Worked example**
+**Worked example:**
 
 For f(x)=x on [0,1], use an equal partition into n subintervals. The lower sum is $(n-1)/(2n)$ and the upper sum is $(n+1)/(2n)$; their difference is 1/n, tending to zero. The integral is therefore 1/2.
 
@@ -516,16 +516,16 @@ For f(x)=x on [0,1], use an equal partition into n subintervals. The lower sum i
 
 ## Day 19: Improper integrals, numerical methods and error
 
-**Learning outcomes**
+**Learning outcomes:**
 - Define an improper integral as a limit.
 - Test a standard improper integral for convergence.
 - Compare a numerical approximation with an analytic error bound.
 
-**Core instruction**
+**Core study:**
 
 An integral over an unbounded interval or with an unbounded integrand is defined through a limit. The limit must exist and be finite for convergence. Numerical quadrature gives approximations; a responsible report identifies the method, mesh or tolerance, and an error estimate or limitation.
 
-**Worked example**
+**Worked example:**
 
 For p>1, $\int_1^\infty x^{-p}\,dx=\lim_{R\to\infty}[x^{1-p}/(1-p)]_1^R=1/(p-1)$. For p≤1, the limit diverges. This is the integral analogue of the p-series threshold.
 
@@ -543,7 +543,7 @@ For p>1, $\int_1^\infty x^{-p}\,dx=\lim_{R\to\infty}[x^{1-p}/(1-p)]_1^R=1/(p-1)$
 
 ## Day 20: Capstone: prove, model, test and defend
 
-**Learning outcomes**
+**Learning outcomes:**
 - Combine completeness, limits, compactness and calculus in one argument.
 - Identify assumptions and counterexamples.
 - Defend a proof orally and respond to a mathematical objection.
@@ -563,7 +563,7 @@ Let f:[a,b]→R be continuous. Prepare a short proof portfolio establishing that
 6. Give a counterexample showing why compactness of the domain cannot simply be omitted.
 7. Deliver a five-minute oral defence and answer two questions about hypotheses.
 
-**Worked example**
+**Worked example:**
 
 For f(x)=x²−2x on [−1,2], the derivative is 2x−2, so the only interior critical point is x=1. Evaluate f(−1)=3, f(1)=−1 and f(2)=0. The minimum is −1 and maximum is 3. The theorem guarantees extrema exist; the derivative calculation identifies their locations for this example.
 
