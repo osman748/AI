@@ -56,6 +56,10 @@ model User {
   certificates   Certificate[]
   lessonMastery  LessonMastery[]
   authTokens     AuthToken[]
+  forumThreads   ForumThread[]
+  forumReplies   ForumReply[]
+  forumReports   ForumReport[] @relation("ForumReporter")
+  moderatedForumReports ForumReport[] @relation("ForumModerator")
 }
 
 model Course {
@@ -73,6 +77,7 @@ model Course {
   quizzes     Quiz[]
   enrollments Enrollment[]
   certificates Certificate[]
+  forumCategory ForumCategory?
 }
 
 model Lesson {
@@ -325,4 +330,73 @@ model LessonEvidence {
   reviewer     User?               @relation("EvidenceReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
   @@index([userId, submittedAt])
   @@index([lessonId, status])
+}
+
+
+model ForumCategory {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String   @db.Text
+  kind        String   @default("FACULTY")
+  courseId    String?  @unique
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  course      Course?  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  threads     ForumThread[]
+  @@index([kind, name])
+}
+
+model ForumThread {
+  id         String   @id @default(cuid())
+  categoryId String
+  authorId   String
+  title      String
+  body       String   @db.Text
+  status     String   @default("PUBLISHED")
+  pinned     Boolean  @default(false)
+  locked     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  category   ForumCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  author     User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  replies    ForumReply[]
+  reports    ForumReport[]
+  @@index([categoryId, status, pinned, createdAt])
+  @@index([authorId, createdAt])
+}
+
+model ForumReply {
+  id        String   @id @default(cuid())
+  threadId  String
+  authorId  String
+  body      String   @db.Text
+  status    String   @default("PUBLISHED")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  thread    ForumThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  reports   ForumReport[]
+  @@index([threadId, status, createdAt])
+  @@index([authorId, createdAt])
+}
+
+model ForumReport {
+  id          String   @id @default(cuid())
+  reporterId  String
+  moderatorId String?
+  threadId    String?
+  replyId     String?
+  targetType  String
+  reason      String   @db.Text
+  status      String   @default("OPEN")
+  resolution  String?  @db.Text
+  createdAt   DateTime @default(now())
+  resolvedAt  DateTime?
+  reporter    User     @relation("ForumReporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  moderator   User?    @relation("ForumModerator", fields: [moderatorId], references: [id], onDelete: SetNull)
+  thread      ForumThread? @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  reply       ForumReply? @relation(fields: [replyId], references: [id], onDelete: Cascade)
+  @@index([status, createdAt])
+  @@index([reporterId, createdAt])
 }
