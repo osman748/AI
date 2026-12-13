@@ -1,0 +1,38 @@
+# Nova programme map
+
+Nova offers seven-year learning pathways across Computer Science and eight additional faculties. This map records the intended course sequence. Course availability in the live platform must be checked against the published course catalogue and API health status.
+
+## Curriculum quality and resources
+- [Academic quality review standard](./ACADEMIC-QUALITY-REVIEW.md)
+- [Open academic resource catalogue](./OPEN-RESOURCE-CATALOGUE.md)
+
+## Additional faculties — Years 3–7
+
+| Faculty | Year 3 | Year 4 | Year 5 | Year 6 | Year 7 |
+|---|---|---|---|---|---|
+| Mathematics | Mathematics: Real analysis and rigorous limits and Metric spaces and continuity | Mathematics: Abstract algebra and symmetry and Groups | Mathematics: Complex analysis and transforms and Partial differential equations | Mathematics: Topology and geometry and Measure theory and functional analysis | Mathematics: Advanced algebraic structures and Applied stochastic modelling |
+| Physics | Physics: Classical mechanics and analytical dynamics and Oscillations and wave physics | Physics: Electromagnetic fields and waves and Optics and photonics | Physics: Advanced quantum systems and Classical and quantum statistical mechanics | Physics: Fluid dynamics and continuum models and Plasma and astrophysical processes | Physics: Advanced theoretical or experimental specialisation and Instrumentation and data acquisition |
+| Engineering | Engineering: Engineering mathematics and modelling and Statics and mechanics of materials | Engineering: Dynamics and machine systems and Thermodynamics and fluid mechanics | Engineering: Control systems and automation and Electrical machines and power systems | Engineering: Embedded systems and industrial networks and Renewable energy and sustainable design | Engineering: Advanced multidisciplinary design and Safety |
+| Chemistry | Chemistry: Atomic structure and periodicity and Chemical bonding and molecular geometry | Chemistry: Thermodynamics and chemical equilibrium and Kinetics and reaction mechanisms | Chemistry: Organic reaction mechanisms and Spectroscopy and structure elucidation | Chemistry: Physical chemistry and quantum models and Biochemistry and molecular recognition | Chemistry: Advanced synthesis and catalysis and Instrumental analysis and chemometrics |
+| Biology | Biology: Cell biology and biological chemistry and Genetics and inheritance | Biology: Molecular biology and gene regulation and Microbiology and host interactions | Biology: Genomics and transcriptomics and proteomics | Biology: Bioinformatics and reproducible analysis and Biotechnology and synthetic biology | Biology: Advanced biological specialisation and Research ethics and biosafety |
+| Arts & Humanities | Arts & Humanities: Critical reading and argument and History | Arts & Humanities: Philosophical traditions and methods and Comparative literature and translation | Arts & Humanities: Ethics and political thought and aesthetics | Arts & Humanities: Advanced interpretation and theory and Postcolonial and decolonial inquiry | Arts & Humanities: Humanities research design and Edition |
+| Social Sciences | Social Sciences: Foundations of social theory and Institutions | Social Sciences: Research design and measurement and Statistics | Social Sciences: Causal inference and evaluation and Comparative politics and public policy | Social Sciences: Econometrics and computational social science and Mixed methods and participatory research | Social Sciences: Advanced disciplinary specialisation and Ethics |
+| Business & Management | Business & Management: Accounting and business numeracy and Microeconomics and market structures | Business & Management: Financial statements and managerial accounting and Corporate finance and investment appraisal | Business & Management: Strategy and competitive analysis and Human resources and organisational behaviour | Business & Management: Entrepreneurship and venture validation and Digital business and information systems | Business & Management: Advanced strategy and leadership and International business and trade |
+
+## Year 1 and Year 2 foundation courses
+
+The following faculty foundations and intermediate courses establish the progression into Years 3–7:
+| Faculty | Year 1 | Year 2 |
+|---|---|---|
+| Mathematics | Mathematical Sciences Foundations | Mathematics: Linear Algebra, Analysis and Inference |
+| Physics | Physics Foundations | Physics: Fields, Waves and Modern Foundations |
+| Engineering | Engineering Foundations | Engineering: Systems, Materials and Design |
+| Chemistry | Chemistry Foundations | Chemistry: Thermodynamics, Mechanisms and Analysis |
+| Biology | Biology Foundations | Biology: Molecular Systems, Ecology and Bioinformatics |
+| Arts & Humanities | Arts and Humanities Foundations | Arts and Humanities: Interpretation, Archives and Public Culture |
+| Social Sciences | Social Sciences Foundations | Social Sciences: Research Design, Policy and Inference |
+| Business & Management | Business and Management Foundations | Business and Management: Finance, Operations and Strategy |
+
+Computer Science retains its separate seven-year progression, including its Year 7 specialisation and research tracks.
+
+**Important:** This programme map is a curriculum design record, not an accreditation statement. Subject-matter review and local regulatory checks remain necessary, especially for clinical, laboratory, engineering safety, finance, law and other regulated practice.
