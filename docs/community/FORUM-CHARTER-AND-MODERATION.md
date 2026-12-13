@@ -1,6 +1,28 @@
 # Nova learning community: forum charter and moderation standard
 
-**Status:** Product and policy specification for implementation. The current API inventory did not show discussion/forum endpoints or discussion tables. This document defines the required behaviour; it does not claim that live forums are already deployed.
+**Status:** Governing policy and product standard. Core discussion functionality has since been implemented in the Nova API and web application. The feature-status register below distinguishes deployed behaviour from planned requirements; this document does not claim that every item in the full charter is already live.
+
+## Implementation status — 13 December 2026
+
+**Implemented in the current codebase**
+- University Commons plus faculty spaces for Arts & Humanities, Business & Management, Computer Science, Engineering, Life Sciences & Biology, Mathematics, Physics, Chemistry, Physical Sciences and Social Sciences.
+- Course discussion spaces generated from the published course catalogue (currently 63 course records).
+- Authenticated directory, thread listing/search, thread creation, replies and thread detail.
+- Versioned code-of-conduct acceptance recorded on the user account; creating a thread or reply is blocked until the current version is accepted.
+- Private reports for threads and replies, an administrator moderation queue, and administrator actions to pin, lock or hide threads and hide replies.
+- Course forum access is restricted to learners with active/completed enrolment; instructors and administrators can access course spaces.
+- API rate limiting and server-side role checks for moderation.
+
+**Not yet implemented; do not advertise as available**
+- User-facing appeal submission, appeal review and sanction-reversal workflow.
+- Learner editing/deletion of own posts and replies, reactions, bookmarks, mute/block controls, unread tracking and notification preferences.
+- Dedicated private faculty planning/assessment spaces and delegated faculty-moderator permissions. Current moderation endpoints are administrator-only.
+- Attachment uploads, advanced cross-forum search, and a formal retention/export interface.
+- Full safeguarding, privacy and moderation operations staffing/processes. Policy publication alone does not create a staffed safety response.
+
+**Operational note:** Faculty and course categories are provisioned by the API when the authenticated forum directory is first requested. The course list is refreshed during that provisioning path. A successful code build does not prove that every moderation or safeguarding process is staffed or legally approved.
+
+
 
 ## Community structure
 
