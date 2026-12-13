@@ -1,0 +1,525 @@
+# Mathematics — Year 3: Real Analysis, Metric Spaces and Calculus
+## Twenty-day faculty teaching expansion
+
+**Programme level:** Advanced undergraduate, Year 3  
+**Status:** Nova-authored teaching expansion aligned to the programme map; not an accredited syllabus or a substitute for a faculty-approved course specification.  
+**Expected workload:** 90–120 minutes per day, including reading, written proof practice and independent exercises.  
+**Prerequisites:** Single-variable calculus, elementary linear algebra, proof techniques, sets and functions, sequences, and basic real-number properties. Learners who cannot write a direct proof, contradiction or induction proof should complete a proof-writing bridge before Day 1.
+
+## How to use this course
+
+Keep a proof notebook. For every theorem, record (1) the exact hypotheses, (2) the conclusion, (3) the proof strategy, (4) where each hypothesis is used, and (5) one example showing why a hypothesis cannot simply be dropped. Numerical experiments can suggest a conjecture but do not prove a universal statement. Use a computer algebra system or a short script only to explore examples and check arithmetic; submit a mathematical argument.
+
+**Assessment evidence:** four short proof portfolios (Days 1–5, 6–10, 11–15, 16–20), a cumulative problem set, and a final written proof with an oral explanation. A suggested rubric appears at the end.
+
+---
+
+# Unit 1 — Real analysis and rigorous limits
+
+## Day 1 — The real number system, bounds and completeness
+
+**Learning outcomes**
+- Distinguish an upper bound, a supremum, a maximum, a lower bound and an infimum.
+- State the least-upper-bound property and explain why it matters.
+- Prove the supremum of a simple bounded set.
+
+**Core instruction**
+
+For a nonempty set (A\subseteq\mathbb R), a number (u) is an upper bound when (x\leq u) for every (x\in A). The supremum is the *least* upper bound: it is an upper bound and no smaller number is an upper bound. It need not belong to (A). A maximum, by contrast, must be an element of (A). Completeness is the real-number property that every nonempty set bounded above has a supremum in \(\mathbb R\). The rational numbers do not have this property: the rationals less than \(\sqrt2\) have no rational supremum.
+
+**Worked example**
+
+Let \(A=\{x\in\mathbb R:0\leq x<3\}\). Every number at least 3 is an upper bound. If \(u<3\), choose \(x=(u+3)/2\) when \(u\geq0\); then \(u<x<3\), so \(u\) is not an upper bound. Thus \(\sup A=3\), but A has no maximum.
+
+**Guided practice:** Repeat the argument for \((0,1)\), \([0,1]\), and \(\{1-1/n:n\in\mathbb N\}\). Identify which sets have maxima.
+
+**Independent work:** Prove that if \(A\subseteq B\) and both are nonempty and bounded above, then \(\sup A\leq\sup B\). Give an example showing that equality can hold even when \(A\ne B\).
+
+**Exit check:** Is 3 a maximum of \([0,3)\)? **Answer:** No; it is the supremum but is not in the set.
+
+**Evidence:** Submit definitions in your own words and two complete supremum proofs. Do not rely on a graph as proof.
+
+## Day 2 — The Archimedean property and density
+
+**Learning outcomes**
+- Use the Archimedean property to choose a sufficiently large natural number.
+- Prove that between any two distinct real numbers lies a rational number.
+- Explain the distinction between density and completeness.
+
+**Core instruction**
+
+The Archimedean property says that for every real \(x\), some natural number \(n\) satisfies \(n>x\). A useful consequence is that for every \(\varepsilon>0\), there is an integer n with \(1/n<\varepsilon\). Density says that between any two distinct real numbers there is a rational number; it does not say that every bounded rational set has a rational supremum.
+
+**Worked example**
+
+Let \(a<b\). Choose n so that \(n(b-a)>1\). There is an integer m with \(na<m\leq na+1\) (choose the least integer strictly greater than na). Then \(na<m<nb\), so \(a<m/n<b\). The rational \(m/n\) lies strictly between a and b.
+
+**Guided practice:** Find a rational strictly between 2.31 and 2.32 without using a decimal approximation as the proof.
+
+**Independent work:** Prove that every open interval contains infinitely many rationals. Hint: first find one rational, then use density repeatedly in a smaller interval.
+
+**Exit check:** Does density imply completeness? **Answer:** No. The rationals are dense in the reals but are not complete.
+
+**Evidence:** A proof using the Archimedean property, with the integer-selection step made explicit.
+
+## Day 3 — Epsilon language and the definition of a limit
+
+**Learning outcomes**
+- State the \(\varepsilon\)-\(\delta\) definition of a finite limit.
+- Translate a verbal tolerance requirement into inequalities.
+- Prove a basic linear limit directly.
+
+**Core instruction**
+
+We say \(\lim_{x\to a}f(x)=L\) if for every \(\varepsilon>0\) there exists \(\delta>0\) such that, whenever \(0<|x-a|<\delta\), then \(|f(x)-L|<\varepsilon\). The order of quantifiers matters: the challenger chooses epsilon first; the proof then supplies delta, which may depend on epsilon but not on x.
+
+**Worked example**
+
+For \(f(x)=5x-2\), show \(\lim_{x\to2}f(x)=8\). Since \(|f(x)-8|=5|x-2|\), choose \(\delta=\varepsilon/5\). If \(0<|x-2|<\delta\), then \(|f(x)-8|<5\delta=\varepsilon\).
+
+**Guided practice:** Write the quantifiers in words before attempting \(\lim_{x\to -1}(3x+4)=1\).
+
+**Independent work:** Prove \(\lim_{x\to a}(mx+c)=ma+c\) for arbitrary real m,c,a. Explain separately the case m=0.
+
+**Exit check:** May delta depend on x? **Answer:** No. It must work uniformly for every x satisfying the punctured-neighbourhood condition.
+
+**Evidence:** One fully annotated epsilon-delta proof and a quantifier-order explanation.
+
+## Day 4 — Limit laws and proof by estimates
+
+**Learning outcomes**
+- Apply sum, product and scalar-multiple limit laws.
+- Use the triangle inequality to combine error bounds.
+- Explain why a denominator must remain away from zero in a quotient limit.
+
+**Core instruction**
+
+The triangle inequality \(|u+v|\leq|u|+|v|\) converts separate error estimates into a combined one. For products, first bound one factor near the limiting point; for quotients, ensure the denominator is nonzero and bounded away from zero in a sufficiently small neighbourhood. State these conditions rather than invoking a rule mechanically.
+
+**Worked example**
+
+If \(f(x)\to2\) and \(g(x)\to-1\), then \(f(x)+g(x)\to1\): for a target epsilon, choose neighbourhoods making each error less than epsilon/2 and take the smaller delta. The triangle inequality gives total error less than epsilon.
+
+**Guided practice:** For \(x\to1\), estimate \(|x^2-1|=|x-1||x+1|\). Restrict first to \(|x-1|<1\), so \(|x+1|<3\).
+
+**Independent work:** Prove \(\lim_{x\to1}x^2=1\) directly. Then prove the sum law from the definition.
+
+**Exit check:** Why is the quotient law not automatically valid if the denominator limit is zero? **Answer:** The denominator may approach zero, so no positive lower bound is available to control the quotient.
+
+**Evidence:** A proof that explicitly identifies every bound and the final choice of delta.
+
+## Day 5 — Continuity, sequential limits and discontinuities
+
+**Learning outcomes**
+- Define continuity at a point.
+- Use the sequential criterion for limits.
+- Classify removable, jump and unbounded discontinuities in examples.
+
+**Core instruction**
+
+A function is continuous at a if it is defined at a and its limit at a equals its value there. The sequential criterion says that \(f(x)\to L\) as x approaches a precisely when every sequence \(x_n\ne a\) with \(x_n\to a\) satisfies \(f(x_n)\to L\). A single sequence can disprove a proposed limit if its function values fail to approach the claimed value.
+
+**Worked example**
+
+Define \(f(x)=\sin x/x\) for x nonzero and \(f(0)=1\). The standard squeeze argument using \(\cos x\leq\sin x/x\leq1\) for sufficiently small positive x, with symmetry for negative x, establishes continuity at zero. The value at zero was chosen to match the limit.
+
+**Guided practice:** For \(f(x)=|x|/x\), compare sequences \(x_n=1/n\) and \(y_n=-1/n\).
+
+**Independent work:** Give an example of a removable discontinuity and repair it by redefining one function value. Explain why a jump discontinuity cannot be repaired by changing only the value at the point.
+
+**Exit check:** Can a function be continuous at a without being differentiable there? **Answer:** Yes; \(f(x)=|x|\) is continuous but not differentiable at zero.
+
+**Evidence:** A one-page classification of three discontinuities, each supported by a limit argument.
+
+---
+
+# Unit 2 — Metric spaces and continuity
+
+## Day 6 — Metrics, open balls and examples
+
+**Learning outcomes**
+- Verify the four metric axioms.
+- Compute open balls in standard metric spaces.
+- Explain how a metric defines the geometry of a space.
+
+**Core instruction**
+
+A metric d on X is nonnegative, separates distinct points, is symmetric, and satisfies the triangle inequality. Different metrics can induce different notions of closeness on the same underlying set. In \(\mathbb R^n\), common examples are the Euclidean metric, the taxicab metric and the maximum metric.
+
+**Worked example**
+
+On \(\mathbb R^2\), let \(d_1((x_1,x_2),(y_1,y_2))=|x_1-y_1|+|x_2-y_2|\). Nonnegativity, identity and symmetry follow from absolute value. The triangle inequality follows by applying \(|a+b|\leq|a|+|b|\) to each coordinate and adding. The open unit ball around the origin is the diamond \(|x|+|y|<1\).
+
+**Guided practice:** Sketch the open unit balls for Euclidean, taxicab and maximum metrics. Explain why their boundaries differ.
+
+**Independent work:** Prove that \(d_\infty(x,y)=\max_i|x_i-y_i|\) is a metric on \(\mathbb R^n\).
+
+**Exit check:** Is \(|x-y|^2\) a metric on R? **Answer:** No; it generally violates the triangle inequality, e.g. x=0, y=1, z=2.
+
+**Evidence:** A metric-axiom proof and three labelled ball sketches.
+
+## Day 7 — Open and closed sets; interior, closure and boundary
+
+**Learning outcomes**
+- Define open and closed sets using metric balls.
+- Determine interior, closure and boundary in simple subsets of R.
+- Distinguish a set from its closure.
+
+**Core instruction**
+
+A set U is open if every point in U has a ball contained in U. A set F is closed if it contains all of its limit points; equivalently, its complement is open. The closure of A is the smallest closed set containing A. The boundary consists of points every neighbourhood of which meets both A and its complement.
+
+**Worked example**
+
+For A=(0,1) in R, the interior is (0,1), the closure is [0,1], and the boundary is {0,1}. The set is open but not closed. The set [0,1] is closed but not open in the usual metric.
+
+**Guided practice:** Find interior, closure and boundary of Q as a subset of R. Explain why Q has empty interior but closure R.
+
+**Independent work:** Prove that arbitrary unions of open sets are open and finite intersections of open sets are open. Find why the finite-intersection condition matters.
+
+**Exit check:** Is an infinite intersection of open sets necessarily open? **Answer:** No; \(\cap_{n=1}^\infty(-1/n,1/n)=\{0\}\), not open in R.
+
+**Evidence:** Proofs of the two topological closure properties and a set-diagram explanation.
+
+## Day 8 — Convergence and Cauchy sequences in metric spaces
+
+**Learning outcomes**
+- State convergence and the Cauchy criterion in a metric space.
+- Prove that every convergent sequence is Cauchy.
+- Explain why the converse requires completeness.
+
+**Core instruction**
+
+A sequence \((x_n)\) converges to x when for every epsilon there is N such that n≥N implies d(x_n,x)<epsilon. It is Cauchy when for every epsilon there is N such that m,n≥N implies d(x_m,x_n)<epsilon. Every convergent sequence is Cauchy by the triangle inequality. A metric space is complete if every Cauchy sequence converges to a point of that space.
+
+**Worked example**
+
+In Q with the usual distance, choose rational decimal truncations of \(\sqrt2\). They form a Cauchy sequence of rationals because their differences become arbitrarily small, but they do not converge in Q. This demonstrates incompleteness.
+
+**Guided practice:** Prove that a convergent sequence in any metric space is Cauchy, writing the epsilon/2 step.
+
+**Independent work:** Construct a Cauchy sequence in (0,1) that has no limit in (0,1), and identify its limit in R.
+
+**Exit check:** Does every Cauchy sequence converge in every metric space? **Answer:** No; only in complete metric spaces.
+
+**Evidence:** A general proof plus one explicit incomplete-space example.
+
+## Day 9 — Compactness and sequential compactness
+
+**Learning outcomes**
+- State compactness through open covers.
+- Use the Heine–Borel theorem in Euclidean space.
+- Distinguish compactness from boundedness alone.
+
+**Core instruction**
+
+A set is compact if every open cover has a finite subcover. In \(\mathbb R^n\), the Heine–Borel theorem says a set is compact exactly when it is closed and bounded. In metric spaces, compactness is equivalent to sequential compactness. These equivalences are powerful but must not be transferred to arbitrary topological spaces without checking the hypotheses.
+
+**Worked example**
+
+The interval [0,1] is compact by Heine–Borel. The open interval (0,1) is bounded but not compact because it is not closed. The family \(U_n=(-1,1-1/n)\), n≥2, covers (0,1) only after careful adjustment; use the standard cover \(U_n=(1/n,1)\) together with a neighbourhood of points near 1 to demonstrate the lack of a finite subcover for a suitable cover of (0,1).
+
+**Guided practice:** Decide whether [0,2], (0,2], and [0,∞) are compact in R. Justify each answer.
+
+**Independent work:** Prove that a closed subset of a compact metric space is compact. State where closedness is used.
+
+**Exit check:** Is every bounded subset of R compact? **Answer:** No; closedness is also required.
+
+**Evidence:** One proof using open covers and one Heine–Borel classification table.
+
+## Day 10 — Uniform continuity and function spaces
+
+**Learning outcomes**
+- Distinguish continuity from uniform continuity.
+- Prove uniform continuity on a compact domain for a continuous real-valued function.
+- Test a standard function on an unbounded domain.
+
+**Core instruction**
+
+Continuity allows delta to depend on the point a; uniform continuity requires one delta to work for every pair of domain points. The Heine–Cantor theorem states that a continuous function on a compact metric space is uniformly continuous. On an unbounded domain this can fail: the rate of change may grow without bound.
+
+**Worked example**
+
+For f(x)=x² on [0,2], \(|x²-y²|=|x-y||x+y|\leq4|x-y|\). Given epsilon, choose delta=epsilon/4; this proves uniform continuity. On R, x² is not uniformly continuous: take x_n=n and y_n=n+1/n. Their distance tends to zero, while \(|x_n²-y_n²|=2+1/n²\) does not.
+
+**Guided practice:** Prove that f(x)=3x+1 is uniformly continuous on R.
+
+**Independent work:** Prove that \(\sqrt{x}\) is uniformly continuous on [0,∞) or provide a complete argument using \(|\sqrt{x}-\sqrt{y}|\leq\sqrt{|x-y|}\).
+
+**Exit check:** What is the key difference in quantifier order? **Answer:** Uniform continuity chooses delta independently of the base point.
+
+**Evidence:** One epsilon-delta proof and one sequence-based counterexample.
+
+---
+
+# Unit 3 — Sequences, series and convergence
+
+## Day 11 — Monotone convergence and subsequences
+
+**Learning outcomes**
+- Apply the monotone convergence theorem.
+- Identify convergent subsequences.
+- Use boundedness and monotonicity to establish convergence.
+
+**Core instruction**
+
+Every monotone increasing sequence that is bounded above converges to its supremum. Every bounded sequence in R has a convergent subsequence (Bolzano–Weierstrass). These theorems are not interchangeable: boundedness alone does not force the full sequence to converge.
+
+**Worked example**
+
+Let \(a_1=1\) and \(a_{n+1}=\sqrt{2+a_n}\). Show inductively that 1≤a_n≤2 and that the sequence is increasing. It therefore converges to L. Continuity of the square-root function gives L=\sqrt{2+L}, hence L=2 (the nonnegative solution).
+
+**Guided practice:** Verify the induction step for the upper bound a_n≤2 and the monotonicity claim.
+
+**Independent work:** Give a bounded nonconvergent sequence and identify two different convergent subsequences.
+
+**Exit check:** Does every bounded sequence converge? **Answer:** No; (-1)^n is bounded but does not converge.
+
+**Evidence:** An induction proof, monotonicity argument and limit calculation.
+
+## Day 12 — Series, comparison and absolute convergence
+
+**Learning outcomes**
+- Distinguish a sequence from its series.
+- Apply comparison and ratio tests with their hypotheses.
+- Explain why absolute convergence implies convergence.
+
+**Core instruction**
+
+The series \(\sum a_n\) converges when its partial sums converge. The condition a_n→0 is necessary but not sufficient. Comparison tests require nonnegative terms (or an appropriate absolute-value comparison). The ratio test is inconclusive when its limit equals 1. Absolute convergence, \(\sum|a_n|<\infty\), implies convergence, but conditional convergence is possible.
+
+**Worked example**
+
+For \(\sum_{n=1}^\infty1/n^2\), compare with the p-series criterion p=2>1; the series converges. The harmonic series \(\sum1/n\) diverges even though its terms tend to zero.
+
+**Guided practice:** Apply the ratio test to \(\sum 3^n/n!\). Compute the limit of \(|a_{n+1}/a_n|\).
+
+**Independent work:** Test \(\sum n/(n^3+1)\) by comparison with a suitable p-series. State the comparison inequalities for sufficiently large n.
+
+**Exit check:** If the ratio-test limit is 1, have you proved convergence? **Answer:** No; the test is inconclusive.
+
+**Evidence:** A convergence-test decision tree with hypotheses stated beside each test.
+
+## Day 13 — Power series and radius of convergence
+
+**Learning outcomes**
+- Determine a power series' radius of convergence.
+- Test endpoints separately.
+- Explain termwise differentiation and integration within the open radius.
+
+**Core instruction**
+
+A power series \(\sum a_n(x-c)^n\) has a radius R such that it converges absolutely for |x-c|<R and diverges for |x-c|>R; endpoint behaviour must be checked independently. Within the interval of convergence, standard theorems permit termwise differentiation and integration.
+
+**Worked example**
+
+For \(\sum x^n/n\), n≥1, the ratio test gives radius R=1. At x=1 the harmonic series diverges; at x=-1 the alternating harmonic series converges conditionally. Thus the interval is [-1,1).
+
+**Guided practice:** Find the radius of \(\sum (x-2)^n/3^n\), then test both endpoints.
+
+**Independent work:** Differentiate \(\sum_{n=1}^\infty x^n/n\) within its radius of convergence and identify the resulting geometric series.
+
+**Exit check:** Can the ratio test determine endpoint convergence when R is finite? **Answer:** Not from the radius alone; endpoints need separate tests.
+
+**Evidence:** A complete radius-and-endpoint analysis.
+
+## Day 14 — Uniform convergence and interchange of limits
+
+**Learning outcomes**
+- State the definition of uniform convergence.
+- Use the Weierstrass M-test.
+- Explain a consequence for continuity of a limit function.
+
+**Core instruction**
+
+A sequence of functions f_n converges uniformly to f when one N works for every x in the domain. Pointwise convergence permits N to depend on x. The M-test proves uniform convergence when |f_n(x)|≤M_n for every x and the numerical series \(\sum M_n\) converges. A uniform limit of continuous functions is continuous.
+
+**Worked example**
+
+On [0,1], let f_n(x)=x^n. Pointwise, f_n(x) tends to 0 for x<1 and to 1 at x=1. The convergence is not uniform: for any n, the supremum of x^n over [0,1) is 1, so the error from the pointwise limit is not uniformly small.
+
+**Guided practice:** Apply the M-test to \(\sum x^n/2^n\) on [0,1].
+
+**Independent work:** Explain why a uniform limit theorem matters when integrating or differentiating sequences of functions; identify the extra hypotheses required for differentiation.
+
+**Exit check:** Does pointwise convergence preserve continuity? **Answer:** No; uniform convergence is a sufficient condition.
+
+**Evidence:** A pointwise-versus-uniform comparison with a rigorous counterexample.
+
+## Day 15 — Integrated sequence and series investigation
+
+**Learning outcomes**
+- Select an appropriate convergence method.
+- Compare analytic proof with numerical exploration.
+- Communicate a complete convergence argument.
+
+**Core instruction**
+
+A good convergence proof begins by identifying the object: a sequence, a numerical series or a function series. Then state the theorem and check every hypothesis. Numerical partial sums can reveal likely behaviour but cannot replace proof, especially when convergence is slow or cancellation is substantial.
+
+**Worked application**
+
+Investigate \(\sum_{n=1}^\infty(-1)^{n+1}/\sqrt n\). The terms decrease to zero, so the alternating-series test proves convergence. The absolute series \(\sum1/\sqrt n\) diverges by the p-series test. The original series is therefore conditionally convergent.
+
+**Guided practice:** Estimate the alternating-series remainder after N terms and explain how the first omitted term bounds its magnitude.
+
+**Independent work:** Choose one series from a provided problem sheet, classify it as absolutely convergent, conditionally convergent or divergent, and include a proof plus a short computational check.
+
+**Exit check:** What does the alternating-series remainder bound require? **Answer:** Decreasing nonnegative term magnitudes tending to zero.
+
+**Evidence:** A two-page investigation with theorem selection, proof, numerical check and limitations.
+
+---
+
+# Unit 4 — Differentiation, integration and synthesis
+
+## Day 16 — Differentiability and the derivative as a limit
+
+**Learning outcomes**
+- Derive a derivative from the difference quotient.
+- Distinguish differentiability from continuity.
+- Interpret the derivative as a local linear approximation.
+
+**Core instruction**
+
+The derivative at a is \(f'(a)=\lim_{h\to0}[f(a+h)-f(a)]/h\), if the limit exists. Differentiability implies continuity, but continuity does not imply differentiability. The derivative measures the best first-order linear approximation near a.
+
+**Worked example**
+
+For f(x)=x², the difference quotient is \(((a+h)^2-a^2)/h=2a+h\), which tends to 2a. Hence f'(a)=2a. At a=0, the tangent-line approximation is f(h)≈0+0h, but the quadratic remainder remains h².
+
+**Guided practice:** Derive the derivative of f(x)=3x+2 from the definition, not by quoting the power rule.
+
+**Independent work:** Prove that |x| is not differentiable at zero by comparing one-sided difference quotients.
+
+**Exit check:** Does differentiability imply continuity? **Answer:** Yes; use f(a+h)-f(a)=h times the difference quotient.
+
+**Evidence:** Two first-principles derivative proofs and one nondifferentiability argument.
+
+## Day 17 — Mean value theorem and Taylor approximation
+
+**Learning outcomes**
+- Verify the hypotheses of Rolle's theorem and the mean value theorem.
+- Use the theorem to bound function changes.
+- Interpret Taylor's theorem and its remainder.
+
+**Core instruction**
+
+The mean value theorem requires continuity on a closed interval and differentiability on its interior. It guarantees a point c where the average rate of change equals f'(c). Taylor's theorem approximates a sufficiently differentiable function by a polynomial and includes a remainder term; the remainder is essential when making an error claim.
+
+**Worked example**
+
+For f(x)=x² on [1,3], the average rate of change is (9−1)/(3−1)=4. Since f'(x)=2x, c=2 satisfies f'(c)=4. This illustrates the theorem and its hypotheses.
+
+**Guided practice:** Use the mean value theorem to prove \(|\sin x-\sin y|\leq|x-y|\).
+
+**Independent work:** Approximate e^0.1 by a second-degree Taylor polynomial and provide a justified upper bound on the remainder using a suitable derivative bound.
+
+**Exit check:** Can the mean value theorem be used if f is discontinuous at an endpoint? **Answer:** No; continuity on the closed interval is required.
+
+**Evidence:** A theorem-hypothesis checklist and one error-bounded approximation.
+
+## Day 18 — Riemann integration and the fundamental theorem
+
+**Learning outcomes**
+- Explain partitions, upper sums and lower sums.
+- Recognise standard sufficient conditions for Riemann integrability.
+- Apply the fundamental theorem of calculus with correct hypotheses.
+
+**Core instruction**
+
+A bounded function on [a,b] is Riemann integrable when its upper and lower sums can be made arbitrarily close. Continuous functions on a closed bounded interval are Riemann integrable. The fundamental theorem connects differentiation and integration: under continuity assumptions, an antiderivative computes the definite integral.
+
+**Worked example**
+
+For f(x)=x on [0,1], use an equal partition into n subintervals. The lower sum is \((n-1)/(2n)\) and the upper sum is \((n+1)/(2n)\); their difference is 1/n, tending to zero. The integral is therefore 1/2.
+
+**Guided practice:** Repeat the upper/lower sum argument for f(x)=2x+1 on [0,1].
+
+**Independent work:** Explain why a bounded function with a single jump discontinuity is Riemann integrable; sketch partitions that isolate the jump.
+
+**Exit check:** Is every bounded function Riemann integrable? **Answer:** No; boundedness alone is insufficient.
+
+**Evidence:** A Darboux-sum calculation and a written explanation of the theorem's hypotheses.
+
+## Day 19 — Improper integrals, numerical methods and error
+
+**Learning outcomes**
+- Define an improper integral as a limit.
+- Test a standard improper integral for convergence.
+- Compare a numerical approximation with an analytic error bound.
+
+**Core instruction**
+
+An integral over an unbounded interval or with an unbounded integrand is defined through a limit. The limit must exist and be finite for convergence. Numerical quadrature gives approximations; a responsible report identifies the method, mesh or tolerance, and an error estimate or limitation.
+
+**Worked example**
+
+For p>1, \(\int_1^\infty x^{-p}\,dx=\lim_{R\to\infty}[x^{1-p}/(1-p)]_1^R=1/(p-1)\). For p≤1, the limit diverges. This is the integral analogue of the p-series threshold.
+
+**Guided practice:** Evaluate \(\int_1^\infty1/x^2\,dx\) and \(\int_1^\infty1/x\,dx\) from the definition.
+
+**Independent work:** Approximate \(\int_0^1e^{-x^2}\,dx\) using a numerical method of your choice. Compare two step sizes and explain why agreement is not itself a proof of accuracy.
+
+**Exit check:** What makes an improper integral converge? **Answer:** The defining limit exists and is finite.
+
+**Evidence:** A limit-based convergence proof and a reproducible numerical notebook or hand calculation.
+
+## Day 20 — Capstone: prove, model, test and defend
+
+**Learning outcomes**
+- Combine completeness, limits, compactness and calculus in one argument.
+- Identify assumptions and counterexamples.
+- Defend a proof orally and respond to a mathematical objection.
+
+**Capstone brief**
+
+Let f:[a,b]→R be continuous. Prepare a short proof portfolio establishing that f is bounded and attains a maximum and minimum on [a,b]. Your argument must identify the compactness result being used and distinguish the extreme value theorem from the intermediate value theorem. Then select a concrete continuous function, calculate its extrema, and compare the theorem's guarantee with the explicit calculation.
+
+**Required stages**
+1. State the domain and codomain precisely.
+2. Explain why [a,b] is compact in the usual metric.
+3. State the extreme value theorem with its hypotheses.
+4. Apply it to f without assuming a formula for the maximiser.
+5. Work one example, including endpoint and critical-point checks.
+6. Give a counterexample showing why compactness of the domain cannot simply be omitted.
+7. Deliver a five-minute oral defence and answer two questions about hypotheses.
+
+**Worked model**
+
+For f(x)=x²−2x on [−1,2], the derivative is 2x−2, so the only interior critical point is x=1. Evaluate f(−1)=3, f(1)=−1 and f(2)=0. The minimum is −1 and maximum is 3. The theorem guarantees extrema exist; the derivative calculation identifies their locations for this example.
+
+**Assessment:** The proof, not merely the numerical answer, is the principal evidence.
+
+## Course assessment rubric
+
+| Criterion | Weight | Full-credit evidence |
+|---|---:|---|
+| Definitions and hypotheses | 15% | Correct statements; no omitted domain or regularity assumptions |
+| Proof structure | 25% | Logical sequence, justified inference and clear quantifiers |
+| Technical execution | 20% | Correct calculations, inequalities and theorem application |
+| Counterexamples and limitations | 15% | Relevant examples showing why assumptions matter |
+| Mathematical communication | 15% | Legible notation, coherent exposition and oral defence |
+| Reproducibility and integrity | 10% | Sources cited; computational checks reproducible and not misrepresented as proof |
+
+**Suggested mastery threshold:** 70% overall, with no zero score in proof structure or technical execution. A learner below threshold receives targeted feedback and a reassessment task; completion clicks alone do not confer mastery.
+
+## References and access notes
+
+1. MIT OpenCourseWare, [18.100B Real Analysis, Fall 2020](https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/). Free-to-read course materials. Check each item's licence and attribution notice before reusing or redistributing it.
+2. MIT OpenCourseWare, [18.901 Introduction to Topology, Fall 2004](https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/). Free-to-read course materials; useful for metric and topological foundations. Verify the depth of each selected lecture against this course's outcomes.
+3. MIT OpenCourseWare, [18.01SC Single Variable Calculus](https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/). Free-to-read course materials for derivative and integral prerequisites/revision.
+4. OpenStax, [Calculus Volume 1](https://openstax.org/details/books/calculus-volume-1), [Volume 2](https://openstax.org/details/books/calculus-volume-2), and [Volume 3](https://openstax.org/details/books/calculus-volume-3). Free online textbooks; OpenStax books are openly licensed under the stated Creative Commons terms on their book pages. These support calculus review but do not replace a real-analysis text for proof-based topics.
+5. Stephen Abbott, *Understanding Analysis*, 2nd edition. Recommended supplementary textbook; generally paid or library access. Confirm edition and assigned sections through the learner's library catalogue rather than relying on an unverified page reference.
+
+**Resource integrity:** Links above identify publisher or institutional landing pages, not a claim that every linked lecture covers every lesson. Instructors should record the exact lecture/chapter, access date and licence for each assigned item before publication. Do not label a resource open-licensed unless its specific licence has been checked.
+
+## Faculty release checklist
+
+- [ ] A mathematics faculty reviewer verifies all theorem statements, proofs and exercise solutions.
+- [ ] A second reviewer independently solves every worked example and capstone.
+- [ ] A lecturer checks prerequisite alignment and the 20-day workload.
+- [ ] Accessibility review checks notation, screen-reader compatibility and text alternatives for diagrams.
+- [ ] Resource links, edition details and licences are checked on the date of release.
+- [ ] Assessment answers are stored separately from learner-facing prompts and revealed only after an attempt.
+- [ ] The course is not labelled accredited or degree-equivalent without formal authority.
