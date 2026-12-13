@@ -364,7 +364,7 @@ try {
   await prisma.user.update({ where: { id: learnerId }, data: { emailVerifiedAt: null } });
   await prisma.authToken.create({ data: { userId: learnerId, type: "EMAIL_VERIFICATION", tokenHash: createHash("sha256").update(verificationToken).digest("hex"), expiresAt: new Date(Date.now() + 60_000) } });
   const verificationRequests = await Promise.all([1, 2].map(() => fetch(base + "/api/auth/verify-email?token=" + encodeURIComponent(verificationToken))));
-  assert(verificationRequests.filter(response => response.status === 200).length === 1 && verificationRequests.filter(response => response.status === 400).length === 1, "An email verification token must be consumed exactly once under concurrent requests.");
+  assert(verificationRequests.filter(response => response.status === 200).length === 1 && verificationRequests.filter(response => response.status === 400).length === 1, "Email verification concurrent response statuses: " + verificationRequests.map(response => response.status).join(", ") + ". Expected exactly one 200 and one 400.");
   const verifiedUser = await prisma.user.findUnique({ where: { id: learnerId } });
   assert(Boolean(verifiedUser?.emailVerifiedAt), "A successfully consumed email verification token must verify the account.");
   console.log("PASS: atomic single-use password reset and email verification tokens under concurrent requests; password reset revokes existing sessions.");
