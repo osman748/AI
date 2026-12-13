@@ -33,7 +33,9 @@ const labels = {
 export default function CourseResources({ course, onBrowse }) {
   const discipline = course?.discipline || 'Computer Science';
   const year = Number(String(course?.year || '').match(/[1-7]/)?.[0] || 1);
-  const ids = [...new Set([...(disciplineIds[discipline] || disciplineIds['Computer Science']), ...(stageIds[Math.min(7,Math.max(1,year))] || [])])];
+  const disciplineRecords = disciplineIds[discipline] || disciplineIds['Computer Science'];
+  const stageRecords = stageIds[Math.min(7,Math.max(1,year))] || [];
+  const ids = [...new Set([...disciplineRecords.slice(0, 5), ...stageRecords, ...disciplineRecords.slice(5)])];
   const records = ids.map(id => resourceCatalog.find(item => item.id === id)).filter(Boolean);
   const selected = records.slice(0, 8);
   return <section className="panel" style={{marginTop:18}}>
