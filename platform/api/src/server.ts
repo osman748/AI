@@ -523,8 +523,9 @@ app.post("/api/assignments/:assignmentId/submissions", authenticate, asyncRoute(
   const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: req.user!.id, courseId: assignment.courseId } } });
   if ((!enrollment || enrollment.status !== "ACTIVE") && req.user!.role === "LEARNER") return res.status(403).json({ error: "An active course enrolment is required." });
   if (attachmentIds.length) {
-    const owned = await prisma.fileAsset.findMany({ where: { id: { in: attachmentIds }, ownerId: req.user!.id }, select: { id: true } });
+    const owned = await prisma.fileAsset.findMany({ where: { id: { in: attachmentIds }, ownerId: req.user!.id }, select: { id: true, uploadedAt: true } });
     if (owned.length !== attachmentIds.length) return res.status(403).json({ error: "One or more attachments are unavailable or do not belong to your account." });
+    if (owned.some(asset => !asset.uploadedAt)) return res.status(409).json({ error: "Wait for every attachment to finish uploading before submitting." });
   }
   const submission = await prisma.submission.create({ data: { assignmentId: assignment.id, learnerId: req.user!.id, content: parsed.data.content, attachmentIds } });
   await audit(req, "ASSIGNMENT_SUBMITTED", "Submission", submission.id, { attachmentCount: attachmentIds.length });
@@ -662,6 +663,7 @@ app.post("/api/files/:fileId/confirm", authenticate, asyncRoute(async (req, res)
     const check = await s3.send(new HeadObjectCommand({ Bucket: storageBucket, Key: asset.objectKey }));
     const actualSize = check.ContentLength ?? 0;
     if (actualSize !== asset.sizeBytes) return res.status(409).json({ error: "Uploaded file size does not match the registered file size.", expectedBytes: asset.sizeBytes, actualBytes: actualSize });
+    await prisma.fileAsset.update({ where: { id: asset.id }, data: { uploadedAt: new Date() } });
     await audit(req, "FILE_ASSET_UPLOADED", "FileAsset", asset.id, { sizeBytes: actualSize });
     return res.json({ confirmed: true, asset: { id: asset.id, fileName: asset.fileName, contentType: asset.contentType, sizeBytes: asset.sizeBytes } });
   } catch (error) {
@@ -681,6 +683,7 @@ app.put("/api/files/:fileId/content", authenticate, express.raw({ type: "applica
     const check = await s3.send(new HeadObjectCommand({ Bucket: storageBucket, Key: asset.objectKey }));
     const actualSize = check.ContentLength ?? 0;
     if (actualSize !== asset.sizeBytes) return res.status(502).json({ error: "Storage did not confirm the uploaded object size." });
+    await prisma.fileAsset.update({ where: { id: asset.id }, data: { uploadedAt: new Date() } });
     await audit(req, "FILE_ASSET_UPLOADED", "FileAsset", asset.id, { sizeBytes: actualSize });
     return res.status(201).json({ uploaded: true, asset: { id: asset.id, fileName: asset.fileName, contentType: asset.contentType, sizeBytes: actualSize } });
   } catch (error) {
