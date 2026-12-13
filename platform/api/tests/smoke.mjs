@@ -117,7 +117,7 @@ try {
   const openapi = await request("/api/openapi.json");
   assert(openapi.openapi === "3.1.0" && openapi.info?.title === "Nova Learning Platform API", "The public OpenAPI endpoint must serve the Nova API contract.");
   const documentedOperations = Object.values(openapi.paths || {}).reduce((count, path) => count + Object.keys(path).filter(method => ["get", "post", "put", "patch", "delete"].includes(method)).length, 0);
-  assert(documentedOperations === 57, "The OpenAPI contract must document all 57 public and protected REST operations; found " + documentedOperations + ".");
+  assert(documentedOperations === 67, "The OpenAPI contract must document all 67 public and protected REST operations; found " + documentedOperations + ".");
 
   const readiness = await request("/api/health/ready");
   assert(readiness.features?.privateStorageVerified === true, "The API must verify its S3-compatible object-storage connection during startup.");
@@ -148,6 +148,31 @@ try {
     description: "A temporary programme used to validate Nova's core learning workflows.", published: false
   }});
   courseId = created.course.id;
+  const forumSpaces = await request('/api/forums', { token: learnerToken });
+  assert(forumSpaces.categories?.some(item => item.slug === 'university-commons') && forumSpaces.categories?.some(item => item.slug === 'computer-science'), 'The forum directory must include Commons and faculty spaces.');
+  const forumThread = await request('/api/forums/university-commons/threads', { method: 'POST', token: learnerToken, body: { title: 'Integration discussion thread', body: 'A substantive integration-test post to verify forum persistence and moderation.' } });
+  const forumReply = await request('/api/forums/university-commons/threads/' + forumThread.thread.id + '/replies', { method: 'POST', token: learnerToken, body: { body: 'A constructive reply used to validate the Nova discussion workflow.' } });
+  await request('/api/forums/reports', { method: 'POST', token: learnerToken, body: { targetType: 'REPLY', targetId: forumReply.reply.id, reason: 'Integration report to test moderator review workflow.' } });
+  const instructorReports = await fetch(base + '/api/forums/moderation/reports', { headers: { authorization: 'Bearer ' + instructorToken } });
+  assert(instructorReports.status === 403, 'Instructor accounts must not access the administrator-only moderation queue.');
+  const instructorModeration = await fetch(base + '/api/forums/threads/' + forumThread.thread.id + '/moderation', { method: 'PATCH', headers: { authorization: 'Bearer ' + instructorToken, 'content-type': 'application/json' }, body: JSON.stringify({ action: 'pin' }) });
+  assert(instructorModeration.status === 403, 'Instructor accounts must not receive global forum moderation privileges.');
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: 'ADMIN' } });
+  const adminLogin = await request('/api/auth/login', { method: 'POST', body: { email: 'nova-outsider-' + suffix + '@example.test', password } });
+  const moderationQueue = await request('/api/forums/moderation/reports', { token: adminLogin.token });
+  assert(moderationQueue.reports?.some(item => item.id), 'Administrators must be able to review reported discussion content.');
+  await request('/api/forums/replies/' + forumReply.reply.id + '/moderation', { method: 'PATCH', token: adminLogin.token, body: { action: 'hide' } });
+  const forumAfterHide = await request('/api/forums/university-commons/threads/' + forumThread.thread.id, { token: learnerToken });
+  assert(!forumAfterHide.thread.replies.some(item => item.id === forumReply.reply.id), 'Hidden replies must not appear in learner discussion views.');
+  await request('/api/forums/threads/' + forumThread.thread.id + '/moderation', { method: 'PATCH', token: adminLogin.token, body: { action: 'lock' } });
+  const lockedReply = await fetch(base + '/api/forums/university-commons/threads/' + forumThread.thread.id + '/replies', { method: 'POST', headers: { authorization: 'Bearer ' + learnerToken, 'content-type': 'application/json' }, body: JSON.stringify({ body: 'This reply must be blocked because the thread is locked.' }) });
+  assert(lockedReply.status === 423, 'Locked discussions must reject new replies.');
+  await request('/api/forums/threads/' + forumThread.thread.id + '/moderation', { method: 'PATCH', token: adminLogin.token, body: { action: 'hide' } });
+  const hiddenThread = await fetch(base + '/api/forums/university-commons/threads/' + forumThread.thread.id, { headers: { authorization: 'Bearer ' + learnerToken } });
+  assert(hiddenThread.status === 404, 'Hidden discussions must not appear to learners.');
+  await request('/api/forums/threads/' + forumThread.thread.id + '/moderation', { method: 'PATCH', token: adminLogin.token, body: { action: 'restore' } });
+  const restoredThread = await request('/api/forums/university-commons/threads/' + forumThread.thread.id, { token: learnerToken });
+  assert(restoredThread.thread.status === 'PUBLISHED', 'Administrators must be able to restore a hidden discussion.');
   const lesson = await request(`/api/instructor/courses/${courseId}/lessons`, { method: "POST", token: instructorToken, body: {
     title: "Integration lesson", summary: "A valid lesson summary for testing.", body: "Test lesson body.", published: true, requiresPracticalEvidence: true, masteryThreshold: 90
   }});
