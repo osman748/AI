@@ -96,7 +96,7 @@ async function main() {
             update: { title: section.title, summary, body: section.body, published: true },
             create: { courseId: course.id, title: section.title, summary, body: section.body, position, published: true }
           });
-      const check = section.body.match(/\*\*Check:\*\*\s*([^\n]+)/i)?.[1]?.trim() || \`Which method best demonstrates understanding of \${section.title}?\`;
+      const check = section.body.match(/\*\*Check:\*\*\s*([^\n]+)/i)?.[1]?.trim() || `Which method best demonstrates understanding of ${section.title}?`;
       const answer = section.body.match(/\*\*Self-check answer:\*\*\s*([^\n]+)/i)?.[1]?.trim() || "State assumptions, show the reasoning, verify the result and acknowledge limitations.";
       const title = `${section.title} — knowledge check`;
       const description = "Lesson-linked formative check based on this lesson's own self-check prompt.";
