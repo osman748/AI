@@ -87,7 +87,7 @@ async function main() {
     for (let i = 0; i < sections.length; i++) {
       const section = sections[i];
       const position = i + 1;
-      const summary = section.body.split("\\n").find(x => x.trim() && !x.startsWith("#"))?.slice(0, 500) || section.title;
+      const summary = section.body.split("\n").find(x => x.trim() && !x.startsWith("#"))?.slice(0, 500) || section.title;
       const existing = existingByPosition.get(position);
       const lesson = existing && existing.title === section.title && existing.body === section.body && existing.published
         ? existing
@@ -96,8 +96,8 @@ async function main() {
             update: { title: section.title, summary, body: section.body, published: true },
             create: { courseId: course.id, title: section.title, summary, body: section.body, position, published: true }
           });
-      const check = section.body.match(/\\*\\*Check:\\*\\*\\s*([^\\n]+)/i)?.[1]?.trim() || `Which method best demonstrates understanding of ${section.title}?`;
-      const answer = section.body.match(/\\*\\*Self-check answer:\\*\\*\\s*([^\\n]+)/i)?.[1]?.trim() || "State assumptions, show the reasoning, verify the result and acknowledge limitations.";
+      const check = section.body.match(/\*\*Check:\*\*\s*([^\n]+)/i)?.[1]?.trim() || \`Which method best demonstrates understanding of \${section.title}?\`;
+      const answer = section.body.match(/\*\*Self-check answer:\*\*\s*([^\n]+)/i)?.[1]?.trim() || "State assumptions, show the reasoning, verify the result and acknowledge limitations.";
       const title = `${section.title} — knowledge check`;
       const description = "Lesson-linked formative check based on this lesson's own self-check prompt.";
       const options = [answer, "Skip the assumptions and accept the first plausible conclusion.", "Use an unrelated example without explaining its relevance.", "Present a result without evidence, working or limitations."];
