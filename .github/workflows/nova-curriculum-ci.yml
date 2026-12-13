@@ -13,6 +13,7 @@ on:
       - "lessons/**"
       - "scripts/audit-curriculum.mjs"
       - "scripts/audit-disciplinary-curricula.mjs"
+      - "scripts/audit-year3-expanded-courses.mjs"
       - ".github/workflows/nova-curriculum-ci.yml"
 
 jobs:
