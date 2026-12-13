@@ -1,5 +1,8 @@
 # Track A — Enterprise Database Administration & Cloud Ecosystems
 
+**Open resources:** [Nova's curated open academic resource catalogue](../../docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](../../docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
+
+
 **Specialist studio option.** Choose one track, not all. Labs are educational and require permitted software/hardware; graphics and cloud workloads depend on device capabilities.
 
 ## Day 1: Oracle instance architecture — SGA, PGA, SCNs and redo
