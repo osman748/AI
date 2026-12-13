@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const prisma = new PrismaClient();
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "../../..");
-const courses = [
+const courses: Array<{ year: number; slug: string; files: string[]; mode: "day"; discipline?: string; prefix?: string }> = [
   { year: 1, slug: "year-1-programming-foundations", files: ["lessons/year-1/README.md"], mode: "day" },
   { year: 2, slug: "year-2-programming-data-structures", files: ["lessons/year-2/README.md"], mode: "day" },
   { year: 3, slug: "year-3-operating-systems-networks", files: ["lessons/year-3/README.md"], mode: "day" },
