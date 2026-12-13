@@ -212,6 +212,26 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence:** Submit a theory or method note, an annotated source or data table, a worked interpretation and one limitation.
 
+## Day 12: Social movements, collective action and civil society
+
+**Learning outcomes:** Explain collective-action problems; compare resource-mobilisation, political-opportunity and framing approaches; analyse the role of civic organisations and social movements.
+
+**Core study:** Collective action occurs when people coordinate to pursue shared goals, often despite free-riding incentives, unequal resources or risks. Social movements build identities, networks, claims and repertoires of action. Resource-mobilisation approaches examine organisation and resources; political-opportunity approaches examine institutional openings and constraints; framing approaches examine how problems and solutions are communicated. Digital platforms can lower coordination costs while introducing surveillance, misinformation and unequal visibility.
+
+**Worked example:** A community campaign for improved water access may combine neighbourhood associations, traditional authorities, civil-society groups and media. Its success depends not only on the number of participants but on coalition structure, institutional response, evidence and sustained organisation.
+
+**Guided practice:** Compare a protest campaign and a policy advocacy coalition. Identify actors, resources, framing, opportunity structures and risks.
+
+**Independent work:** Analyse a documented Ghanaian or regional civic campaign using public records and scholarly sources. Avoid treating media visibility as a direct measure of participation or representativeness.
+
+**Check:** Why can a large group with a shared interest still fail to organise collective action?
+
+**Self-check answer:** Members may free-ride, face coordination costs or unequal risks, lack resources, disagree about strategy or distrust leadership.
+
+**Study references:** OpenStax Introduction to Sociology 3e, social movements: https://openstax.org/books/introduction-sociology-3e/pages/21-introduction; International IDEA, democracy resources: https://www.idea.int/.
+
+**Evidence:** Submit a movement map, a short theory comparison and a note on evidence gaps and participant safety.
+
 ## Day 11: Public policy, development and programme evaluation
 
 **Learning outcomes:** Trace policy design and implementation; distinguish outputs, outcomes and impacts; assess causal claims in evaluation.
@@ -232,7 +252,7 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence:** Submit a theory or method note, an annotated source or data table, a worked interpretation and one limitation.
 
-## Day 12: Research questions, concepts and theory-to-measurement
+## Day 13: Research questions, concepts and theory-to-measurement
 
 **Learning outcomes:** Develop answerable research questions; define concepts and operational indicators; distinguish constructs from observed variables.
 
@@ -252,7 +272,7 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence:** Submit a theory or method note, an annotated source or data table, a worked interpretation and one limitation.
 
-## Day 13: Sampling, surveys and quantitative measurement
+## Day 14: Sampling, surveys and quantitative measurement
 
 **Learning outcomes:** Compare probability and non-probability sampling; explain sampling error and non-response; design clear, ethical survey items.
 
@@ -272,7 +292,7 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence:** Submit a theory or method note, an annotated source or data table, a worked interpretation and one limitation.
 
-## Day 14: Qualitative interviews, ethnography and interpretive analysis
+## Day 15: Qualitative interviews, ethnography and interpretive analysis
 
 **Learning outcomes:** Design semi-structured interviews; explain participant observation and reflexivity; code qualitative data transparently.
 
@@ -292,7 +312,7 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence:** Submit a theory or method note, an annotated source or data table, a worked interpretation and one limitation.
 
-## Day 15: Mixed methods, triangulation and comparative case studies
+## Day 16: Mixed methods, triangulation and comparative case studies
 
 **Learning outcomes:** Explain mixed-methods integration; distinguish triangulation from simple repetition; compare cases with explicit selection logic.
 
@@ -312,7 +332,7 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence:** Submit a theory or method note, an annotated source or data table, a worked interpretation and one limitation.
 
-## Day 16: Descriptive statistics, probability and uncertainty
+## Day 17: Descriptive statistics, probability and uncertainty
 
 **Learning outcomes:** Summarise distributions; distinguish mean, median and spread; interpret probability and sampling uncertainty.
 
@@ -332,7 +352,7 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence:** Submit a theory or method note, an annotated source or data table, a worked interpretation and one limitation.
 
-## Day 17: Inference, regression and causal reasoning
+## Day 18: Inference, regression and causal reasoning
 
 **Learning outcomes:** Interpret confidence intervals and hypothesis tests; read regression coefficients; distinguish association from causal effect.
 
@@ -352,7 +372,7 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence:** Submit a theory or method note, an annotated source or data table, a worked interpretation and one limitation.
 
-## Day 18: Research ethics, reproducibility and data governance
+## Day 19: Research ethics, reproducibility and data governance
 
 **Learning outcomes:** Apply consent, confidentiality and harm minimisation; document analytic decisions; understand open data and privacy limits.
 
@@ -372,7 +392,7 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence:** Submit a theory or method note, an annotated source or data table, a worked interpretation and one limitation.
 
-## Day 19: Integrated social-science investigation and oral defence
+## Day 20: Integrated social-science investigation and oral defence
 
 **Learning outcomes:** Integrate theory, research design, measurement, analysis and ethics; defend a bounded claim; communicate uncertainty and policy relevance.
 
