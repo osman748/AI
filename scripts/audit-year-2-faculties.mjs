@@ -7,7 +7,7 @@ for (const discipline of disciplines) {
   const sections = source.split(/^## /m).filter(section => section.startsWith(discipline + " · Day "));
   const days = sections.map(section => section.split("\n",1)[0]);
   const missing = [];
-  if (days.length !== 12) missing.push("expected 20 day-by-day lessons, found " + days.length);
+  if (days.length !== 20) missing.push("expected 20 day-by-day lessons, found " + days.length);
   for (const section of sections) {
     for (const marker of ["**Learning outcomes:**","**Core study:**","**Worked application:**","**Practice:**","**Check:**"]) {
       if (!section.includes(marker)) { missing.push(section.split("\n",1)[0] + " lacks " + marker); break; }
