@@ -87,6 +87,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -122,6 +144,28 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -175,6 +219,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -219,58 +285,19 @@
               }
             }
           },
-          "400": {
-            "description": "Invalid request or validation failure."
-          },
-          "401": {
-            "description": "Authentication required or credentials invalid."
-          },
-          "403": {
-            "description": "The authenticated account lacks permission."
-          },
-          "404": {
-            "description": "Requested resource was not found."
-          },
-          "409": {
-            "description": "Request conflicts with existing state."
-          },
-          "429": {
-            "description": "Rate limit exceeded."
-          },
-          "500": {
-            "description": "Unexpected server error."
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            },
-            "application/octet-stream": {
-              "schema": {
-                "type": "string",
-                "format": "binary"
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
               }
             }
-          }
-        }
-      }
-    },
-    "/api/auth/login": {
-      "post": {
-        "operationId": "post_auth_login",
-        "tags": [
-          "Authentication"
-        ],
-        "summary": "POST POST auth login",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -310,11 +337,82 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            },
-            "application/octet-stream": {
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "operationId": "post_auth_login",
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "POST POST auth login",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
               "schema": {
-                "type": "string",
-                "format": "binary"
+                "type": "object",
+                "additionalProperties": true
               }
             }
           }
@@ -332,6 +430,28 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -385,6 +505,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -414,12 +556,6 @@
               "schema": {
                 "type": "object",
                 "additionalProperties": true
-              }
-            },
-            "application/octet-stream": {
-              "schema": {
-                "type": "string",
-                "format": "binary"
               }
             }
           }
@@ -446,58 +582,19 @@
               }
             }
           },
-          "400": {
-            "description": "Invalid request or validation failure."
-          },
-          "401": {
-            "description": "Authentication required or credentials invalid."
-          },
-          "403": {
-            "description": "The authenticated account lacks permission."
-          },
-          "404": {
-            "description": "Requested resource was not found."
-          },
-          "409": {
-            "description": "Request conflicts with existing state."
-          },
-          "429": {
-            "description": "Rate limit exceeded."
-          },
-          "500": {
-            "description": "Unexpected server error."
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            },
-            "application/octet-stream": {
-              "schema": {
-                "type": "string",
-                "format": "binary"
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
               }
             }
-          }
-        }
-      }
-    },
-    "/api/auth/reset-password": {
-      "post": {
-        "operationId": "post_auth_reset_password",
-        "tags": [
-          "Authentication"
-        ],
-        "summary": "POST POST auth reset-password",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -537,11 +634,82 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            },
-            "application/octet-stream": {
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/reset-password": {
+      "post": {
+        "operationId": "post_auth_reset_password",
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "POST POST auth reset-password",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
               "schema": {
-                "type": "string",
-                "format": "binary"
+                "type": "object",
+                "additionalProperties": true
               }
             }
           }
@@ -559,6 +727,28 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -608,6 +798,28 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -670,6 +882,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -705,6 +939,28 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -761,6 +1017,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -795,12 +1073,6 @@
               "schema": {
                 "type": "object",
                 "additionalProperties": true
-              }
-            },
-            "application/octet-stream": {
-              "schema": {
-                "type": "string",
-                "format": "binary"
               }
             }
           }
@@ -836,6 +1108,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -870,12 +1164,6 @@
               "schema": {
                 "type": "object",
                 "additionalProperties": true
-              }
-            },
-            "application/octet-stream": {
-              "schema": {
-                "type": "string",
-                "format": "binary"
               }
             }
           }
@@ -911,6 +1199,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -945,12 +1255,6 @@
               "schema": {
                 "type": "object",
                 "additionalProperties": true
-              }
-            },
-            "application/octet-stream": {
-              "schema": {
-                "type": "string",
-                "format": "binary"
               }
             }
           }
@@ -986,72 +1290,19 @@
               }
             }
           },
-          "400": {
-            "description": "Invalid request or validation failure."
-          },
-          "401": {
-            "description": "Authentication required or credentials invalid."
-          },
-          "403": {
-            "description": "The authenticated account lacks permission."
-          },
-          "404": {
-            "description": "Requested resource was not found."
-          },
-          "409": {
-            "description": "Request conflicts with existing state."
-          },
-          "429": {
-            "description": "Rate limit exceeded."
-          },
-          "500": {
-            "description": "Unexpected server error."
-          }
-        },
-        "security": [
-          {
-            "BearerAuth": []
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            },
-            "application/octet-stream": {
-              "schema": {
-                "type": "string",
-                "format": "binary"
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
               }
             }
-          }
-        }
-      }
-    },
-    "/api/courses/{courseId}/enroll": {
-      "post": {
-        "operationId": "post_courses_courseId_enroll",
-        "tags": [
-          "Courses"
-        ],
-        "summary": "POST POST courses courseId enroll",
-        "parameters": [
-          {
-            "name": "courseId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1096,11 +1347,96 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            },
-            "application/octet-stream": {
+            }
+          }
+        }
+      }
+    },
+    "/api/courses/{courseId}/enroll": {
+      "post": {
+        "operationId": "post_courses_courseId_enroll",
+        "tags": [
+          "Courses"
+        ],
+        "summary": "POST POST courses courseId enroll",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
               "schema": {
-                "type": "string",
-                "format": "binary"
+                "type": "object",
+                "additionalProperties": true
               }
             }
           }
@@ -1118,6 +1454,28 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1167,6 +1525,28 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1234,6 +1614,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -1269,12 +1671,6 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            },
-            "application/octet-stream": {
-              "schema": {
-                "type": "string",
-                "format": "binary"
-              }
             }
           }
         }
@@ -1291,6 +1687,28 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1358,6 +1776,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -1393,12 +1833,6 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            },
-            "application/octet-stream": {
-              "schema": {
-                "type": "string",
-                "format": "binary"
-              }
             }
           }
         }
@@ -1415,6 +1849,28 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1490,6 +1946,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -1524,12 +2002,6 @@
               "schema": {
                 "type": "object",
                 "additionalProperties": true
-              }
-            },
-            "application/octet-stream": {
-              "schema": {
-                "type": "string",
-                "format": "binary"
               }
             }
           }
@@ -1612,6 +2084,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -1661,6 +2155,28 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1728,6 +2244,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -1786,72 +2324,19 @@
               }
             }
           },
-          "400": {
-            "description": "Invalid request or validation failure."
-          },
-          "401": {
-            "description": "Authentication required or credentials invalid."
-          },
-          "403": {
-            "description": "The authenticated account lacks permission."
-          },
-          "404": {
-            "description": "Requested resource was not found."
-          },
-          "409": {
-            "description": "Request conflicts with existing state."
-          },
-          "429": {
-            "description": "Rate limit exceeded."
-          },
-          "500": {
-            "description": "Unexpected server error."
-          }
-        },
-        "security": [
-          {
-            "BearerAuth": []
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            },
-            "application/octet-stream": {
-              "schema": {
-                "type": "string",
-                "format": "binary"
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
               }
             }
-          }
-        }
-      }
-    },
-    "/api/instructor/courses/{courseId}/quizzes": {
-      "post": {
-        "operationId": "post_instructor_courses_courseId_quizzes",
-        "tags": [
-          "Instructor"
-        ],
-        "summary": "POST POST instructor courses courseId quizzes",
-        "parameters": [
-          {
-            "name": "courseId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1896,11 +2381,96 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            },
-            "application/octet-stream": {
+            }
+          }
+        }
+      }
+    },
+    "/api/instructor/courses/{courseId}/quizzes": {
+      "post": {
+        "operationId": "post_instructor_courses_courseId_quizzes",
+        "tags": [
+          "Instructor"
+        ],
+        "summary": "POST POST instructor courses courseId quizzes",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
               "schema": {
-                "type": "string",
-                "format": "binary"
+                "type": "object",
+                "additionalProperties": true
               }
             }
           }
@@ -1927,6 +2497,28 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1994,6 +2586,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -2029,12 +2643,6 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            },
-            "application/octet-stream": {
-              "schema": {
-                "type": "string",
-                "format": "binary"
-              }
             }
           }
         }
@@ -2051,6 +2659,28 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2118,6 +2748,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -2176,6 +2828,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -2211,12 +2885,6 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            },
-            "application/octet-stream": {
-              "schema": {
-                "type": "string",
-                "format": "binary"
-              }
             }
           }
         }
@@ -2233,6 +2901,28 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2282,6 +2972,28 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2349,6 +3061,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -2384,12 +3118,6 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            },
-            "application/octet-stream": {
-              "schema": {
-                "type": "string",
-                "format": "binary"
-              }
             }
           }
         }
@@ -2406,6 +3134,28 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2473,6 +3223,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -2508,12 +3280,6 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            },
-            "application/octet-stream": {
-              "schema": {
-                "type": "string",
-                "format": "binary"
-              }
             }
           }
         }
@@ -2539,6 +3305,28 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2592,6 +3380,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -2627,12 +3437,6 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            },
-            "application/octet-stream": {
-              "schema": {
-                "type": "string",
-                "format": "binary"
-              }
             }
           }
         }
@@ -2647,6 +3451,28 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2705,6 +3531,28 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2820,72 +3668,19 @@
               }
             }
           },
-          "400": {
-            "description": "Invalid request or validation failure."
-          },
-          "401": {
-            "description": "Authentication required or credentials invalid."
-          },
-          "403": {
-            "description": "The authenticated account lacks permission."
-          },
-          "404": {
-            "description": "Requested resource was not found."
-          },
-          "409": {
-            "description": "Request conflicts with existing state."
-          },
-          "429": {
-            "description": "Rate limit exceeded."
-          },
-          "500": {
-            "description": "Unexpected server error."
-          }
-        },
-        "security": [
-          {
-            "BearerAuth": []
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": true
-              }
-            },
-            "application/octet-stream": {
-              "schema": {
-                "type": "string",
-                "format": "binary"
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
               }
             }
-          }
-        }
-      }
-    },
-    "/api/files/{fileId}/content": {
-      "put": {
-        "operationId": "put_files_fileId_content",
-        "tags": [
-          "Private files"
-        ],
-        "summary": "PUT PUT files fileId content",
-        "parameters": [
-          {
-            "name": "fileId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2930,7 +3725,92 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            },
+            }
+          }
+        }
+      }
+    },
+    "/api/files/{fileId}/content": {
+      "put": {
+        "operationId": "put_files_fileId_content",
+        "tags": [
+          "Private files"
+        ],
+        "summary": "PUT PUT files fileId content",
+        "parameters": [
+          {
+            "name": "fileId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
             "application/octet-stream": {
               "schema": {
                 "type": "string",
@@ -2958,12 +3838,12 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "description": "Private file bytes. Access is restricted to the owner, an administrator, or an instructor with an attached submission.",
             "content": {
-              "application/json": {
+              "application/octet-stream": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true
+                  "type": "string",
+                  "format": "binary"
                 }
               }
             }
@@ -3017,6 +3897,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -3052,12 +3954,6 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            },
-            "application/octet-stream": {
-              "schema": {
-                "type": "string",
-                "format": "binary"
-              }
             }
           }
         }
@@ -3074,6 +3970,28 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3130,6 +4048,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -3164,12 +4104,6 @@
               "schema": {
                 "type": "object",
                 "additionalProperties": true
-              }
-            },
-            "application/octet-stream": {
-              "schema": {
-                "type": "string",
-                "format": "binary"
               }
             }
           }
@@ -3246,6 +4180,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -3304,6 +4260,28 @@
               }
             }
           },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
           "400": {
             "description": "Invalid request or validation failure."
           },
@@ -3339,12 +4317,6 @@
                 "type": "object",
                 "additionalProperties": true
               }
-            },
-            "application/octet-stream": {
-              "schema": {
-                "type": "string",
-                "format": "binary"
-              }
             }
           }
         }
@@ -3361,6 +4333,28 @@
         "responses": {
           "200": {
             "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Resource created where the endpoint creates a new resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Request accepted for processing where the endpoint uses asynchronous or queued handling.",
             "content": {
               "application/json": {
                 "schema": {
