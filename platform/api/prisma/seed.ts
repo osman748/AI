@@ -137,6 +137,30 @@ courses.push({ slug: "social-sciences-foundations", year: 1, discipline: "Social
 ] });
 
 
+courses.push({ slug: "business-management-foundations", year: 1, discipline: "Business & Management", title: "Business and Management Foundations", description: "A 20-day applied pathway in entrepreneurship, accounting, management, marketing, operations, finance, human resources, governance, analytics and responsible business.", lessons: [
+ ["Business purpose and value", "Map stakeholders and define a credible value proposition."],
+ ["Entrepreneurship and validation", "Test customer problems and business assumptions."],
+ ["Accounting foundations", "Apply the accounting equation and double-entry concepts."],
+ ["Financial statements", "Interpret income, position and cash-flow statements."],
+ ["Budgeting and break-even", "Model costs, contribution and scenarios."],
+ ["Management and structure", "Compare organisational designs and decision rights."],
+ ["Leadership and behaviour", "Analyse motivation, incentives and workplace culture."],
+ ["Marketing strategy", "Apply segmentation, targeting and positioning."],
+ ["Customer research", "Map customer journeys and service improvement."],
+ ["Pricing and unit economics", "Compare pricing models, contribution and retention."],
+ ["Operations management", "Analyse process flow, capacity and quality."],
+ ["Supply chain and procurement", "Evaluate inventory, suppliers and resilience."],
+ ["Human resources", "Design fair recruitment and employee practices."],
+ ["Project management", "Plan scope, dependencies, risk and governance."],
+ ["Business finance", "Evaluate cash flows, NPV and investment assumptions."],
+ ["Ethics and governance", "Apply responsible decision-making and oversight."],
+ ["Business analytics", "Use data, KPIs and evidence-based decisions."],
+ ["Digital business", "Analyse platform models, privacy and cyber risk."],
+ ["Sustainability", "Assess value-chain impacts and responsible business."],
+ ["Business plan capstone", "Prepare a viable and responsible venture plan."]
+] });
+
+
 const assessmentBank = [
   { slug:"year-1-programming-foundations", quiz:{title:"Year 1 Foundations Mastery Check",description:"Formative check on Python execution, data, logic and introductory computer systems. Review explanations and revisit lessons after incorrect answers.",questions:[
     ["What is the most accurate description of a Python interpreter executing a script?",["It executes the program according to Python's language and runtime rules.","It converts every program into native machine code before it runs.","It guarantees the program has no logical errors.","It stores all variables permanently in the operating system."],"It executes the program according to Python's language and runtime rules.","The interpreter executes the program according to Python's language and runtime rules. Successful execution does not prove logical correctness."],
@@ -241,7 +265,15 @@ const assessmentBank = [
     ["What does a confidence interval represent?",["The long-run coverage of an interval procedure under its assumptions.","The probability every observation lies inside it.","A guarantee the sample is unbiased.","The range of individual outcomes."],"The long-run coverage of an interval procedure under its assumptions.","Confidence levels describe repeated-sampling coverage, not a posterior probability for a fixed parameter."],
     ["Why can a large survey still be unrepresentative?",["The sampling frame or response process may systematically exclude groups.","Large samples always create bias.","High response guarantees representativeness.","Wording never affects responses."],"The sampling frame or response process may systematically exclude groups.","Sample size does not repair selection bias."],
     ["What is ecological fallacy?",["Inferring individual traits from group-level patterns without sufficient evidence.","Displaying data on a map.","Comparing two national datasets.","A test with a small p-value."],"Inferring individual traits from group-level patterns without sufficient evidence.","Group patterns do not automatically describe individual people."]
-  ]},assignment:{title:"Social Sciences Research Proposal and Policy Brief",maxPoints:100,instructions:"Prepare a research proposal on a bounded public issue using public or synthetic data. Include theory, population and unit of analysis, design, measures, sampling, ethics/privacy safeguards, analysis plan, alternative explanations, equity implications and evaluation strategy. Distinguish descriptive, associational and causal claims. Rubric: question/theory 15; design/method 20; data/inference 20; ethics/equity 15; source quality 10; policy relevance 10; limitations/communication 10."}}
+  ]},assignment:{title:"Social Sciences Research Proposal and Policy Brief",maxPoints:100,instructions:"Prepare a research proposal on a bounded public issue using public or synthetic data. Include theory, population and unit of analysis, design, measures, sampling, ethics/privacy safeguards, analysis plan, alternative explanations, equity implications and evaluation strategy. Distinguish descriptive, associational and causal claims. Rubric: question/theory 15; design/method 20; data/inference 20; ethics/equity 15; source quality 10; policy relevance 10; limitations/communication 10."}},
+
+  { slug:"business-management-foundations", quiz:{title:"Business and Management Foundations Mastery Check",description:"Formative check on accounting, markets, operations, governance and evidence-based decisions.",questions:[
+    ["What is the accounting equation?",["Assets = liabilities + equity.","Revenue = cash + profit.","Assets = expenses + revenue.","Profit = liabilities - equity."],"Assets = liabilities + equity.","The accounting equation expresses the relationship between resources, obligations and owners' residual interest."],
+    ["Why can a profitable business still face a cash shortage?",["Credit sales, inventory and payment timing can tie up cash despite reported profit.","Profit and cash are always identical.","Cash flow excludes operating activities.","Only loss-making firms have liquidity risk."],"Credit sales, inventory and payment timing can tie up cash despite reported profit.","Accrual profit and cash movements are different measures."],
+    ["What does break-even volume estimate in a simple model?",["The units at which contribution covers fixed costs.","The number of customers who will always buy.","The maximum possible production volume.","The point where all costs become fixed."],"The units at which contribution covers fixed costs.","The model assumes stable price, variable cost and relevant operating range."],
+    ["Why should a business test customer demand before scaling?",["Early evidence can challenge assumptions about problem, willingness to pay and delivery feasibility.","A prototype guarantees product-market fit.","Positive comments always predict purchases.","Scaling removes uncertainty."],"Early evidence can challenge assumptions about problem, willingness to pay and delivery feasibility.","Validation tests risky assumptions before larger resource commitments."],
+    ["What makes a sustainability claim credible?",["A defined boundary, evidence, transparent assumptions and appropriate metrics.","A broad slogan with no data.","A single favourable metric regardless of trade-offs.","A claim that omits supply-chain impacts."],"A defined boundary, evidence, transparent assumptions and appropriate metrics.","Impact claims require traceable evidence and disclosed scope."]
+  ]},assignment:{title:"Responsible Business Plan and 90-Day Validation Portfolio",maxPoints:100,instructions:"Prepare a business plan for a bounded, low-risk venture or social enterprise. Include customer evidence, value proposition, market/context analysis, operating model, staffing, marketing, financial assumptions and cash-flow forecast, risk/governance, ethics, sustainability and a 90-day validation plan. Distinguish forecasts from actual data and verify Ghanaian legal requirements. Rubric: customer/problem 15; market evidence 15; operating model 15; finance 15; governance/ethics 15; sustainability 10; testing/communication 15."}}
 
 ];
 
