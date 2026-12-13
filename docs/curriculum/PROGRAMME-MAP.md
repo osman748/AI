@@ -13,8 +13,9 @@ The following expanded course files are the current import sources for their cor
 
 - [Mathematics — Year 3, 20-day teaching expansion](../../lessons/mathematics/year-3/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/mathematics/year-3/REVIEW-LOG.md)
 - [Physics — Year 3, 20-day teaching expansion](../../lessons/physics/year-3/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/physics/year-3/REVIEW-LOG.md)
+- [Engineering — Year 3, 20-day teaching expansion](../../lessons/engineering/year-3/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/engineering/year-3/REVIEW-LOG.md)
 
-These remain instructional drafts pending qualified faculty verification. The generic interdisciplinary file remains the import source for the other six Year 3 faculties until their dedicated teaching expansions are completed.
+These remain instructional drafts pending qualified faculty verification. The generic interdisciplinary file remains the import source for Chemistry, Biology, Arts & Humanities, Social Sciences and Business & Management until their dedicated teaching expansions are completed.
 
 ## Additional faculties — Years 3–7
 
