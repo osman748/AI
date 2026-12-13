@@ -1,0 +1,3398 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Nova Learning Platform API",
+    "version": "0.1.0",
+    "description": "OpenAPI inventory of the deployed Nova REST API. Authentication uses bearer JWTs returned by the login or registration endpoints. Endpoint-specific request and response contracts are enforced by the running API; consult platform/api/README.md and source for detailed field-level schemas."
+  },
+  "servers": [
+    {
+      "url": "https://nova-api-nnq6.onrender.com",
+      "description": "Nova production API"
+    },
+    {
+      "url": "http://localhost:4000",
+      "description": "Local development"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Operations"
+    },
+    {
+      "name": "Research"
+    },
+    {
+      "name": "Authentication"
+    },
+    {
+      "name": "Courses"
+    },
+    {
+      "name": "Instructor"
+    },
+    {
+      "name": "Learner"
+    },
+    {
+      "name": "Lessons and evidence"
+    },
+    {
+      "name": "Assessments"
+    },
+    {
+      "name": "Assignments"
+    },
+    {
+      "name": "Certificates"
+    },
+    {
+      "name": "Private files"
+    },
+    {
+      "name": "Support"
+    },
+    {
+      "name": "Administration"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Use the token returned by POST /api/auth/login or POST /api/auth/register."
+      }
+    }
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "operationId": "get_health",
+        "tags": [
+          "Operations"
+        ],
+        "summary": "GET GET health",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        }
+      }
+    },
+    "/api/health/ready": {
+      "get": {
+        "operationId": "get_health_ready",
+        "tags": [
+          "Operations"
+        ],
+        "summary": "GET GET health ready",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        }
+      }
+    },
+    "/api/research/search": {
+      "get": {
+        "operationId": "get_research_search",
+        "tags": [
+          "Research"
+        ],
+        "summary": "GET GET research search",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "operationId": "post_auth_register",
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "POST POST auth register",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "operationId": "post_auth_login",
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "POST POST auth login",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/verify-email": {
+      "get": {
+        "operationId": "get_auth_verify_email",
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "GET GET auth verify-email",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        }
+      }
+    },
+    "/api/auth/resend-verification": {
+      "post": {
+        "operationId": "post_auth_resend_verification",
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "POST POST auth resend-verification",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/forgot-password": {
+      "post": {
+        "operationId": "post_auth_forgot_password",
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "POST POST auth forgot-password",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/reset-password": {
+      "post": {
+        "operationId": "post_auth_reset_password",
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "POST POST auth reset-password",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "operationId": "get_auth_me",
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "GET GET auth me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/courses": {
+      "get": {
+        "operationId": "get_courses",
+        "tags": [
+          "Courses"
+        ],
+        "summary": "GET GET courses",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        }
+      }
+    },
+    "/api/courses/{courseId}": {
+      "get": {
+        "operationId": "get_courses_courseId",
+        "tags": [
+          "Courses"
+        ],
+        "summary": "GET GET courses courseId",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        }
+      }
+    },
+    "/api/instructor/courses": {
+      "get": {
+        "operationId": "get_instructor_courses",
+        "tags": [
+          "Instructor"
+        ],
+        "summary": "GET GET instructor courses",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_instructor_courses",
+        "tags": [
+          "Instructor"
+        ],
+        "summary": "POST POST instructor courses",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/instructor/courses/{courseId}": {
+      "patch": {
+        "operationId": "patch_instructor_courses_courseId",
+        "tags": [
+          "Instructor"
+        ],
+        "summary": "PATCH PATCH instructor courses courseId",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/instructor/courses/{courseId}/lessons": {
+      "post": {
+        "operationId": "post_instructor_courses_courseId_lessons",
+        "tags": [
+          "Instructor"
+        ],
+        "summary": "POST POST instructor courses courseId lessons",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/instructor/courses/{courseId}/assignments": {
+      "post": {
+        "operationId": "post_instructor_courses_courseId_assignments",
+        "tags": [
+          "Instructor"
+        ],
+        "summary": "POST POST instructor courses courseId assignments",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/courses/{courseId}/enroll": {
+      "post": {
+        "operationId": "post_courses_courseId_enroll",
+        "tags": [
+          "Courses"
+        ],
+        "summary": "POST POST courses courseId enroll",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me/progress": {
+      "get": {
+        "operationId": "get_me_progress",
+        "tags": [
+          "Learner"
+        ],
+        "summary": "GET GET me progress",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/me/evidence": {
+      "get": {
+        "operationId": "get_me_evidence",
+        "tags": [
+          "Lessons and evidence"
+        ],
+        "summary": "GET GET me evidence",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/lessons/{lessonId}/evidence": {
+      "post": {
+        "operationId": "post_lessons_lessonId_evidence",
+        "tags": [
+          "Lessons and evidence"
+        ],
+        "summary": "POST POST lessons lessonId evidence",
+        "parameters": [
+          {
+            "name": "lessonId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/instructor/evidence": {
+      "get": {
+        "operationId": "get_instructor_evidence",
+        "tags": [
+          "Instructor"
+        ],
+        "summary": "GET GET instructor evidence",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/instructor/evidence/{evidenceId}/review": {
+      "patch": {
+        "operationId": "patch_instructor_evidence_evidenceId_review",
+        "tags": [
+          "Instructor"
+        ],
+        "summary": "PATCH PATCH instructor evidence evidenceId review",
+        "parameters": [
+          {
+            "name": "evidenceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me/dashboard": {
+      "get": {
+        "operationId": "get_me_dashboard",
+        "tags": [
+          "Learner"
+        ],
+        "summary": "GET GET me dashboard",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/courses/{courseId}/lessons/{position}/complete": {
+      "post": {
+        "operationId": "post_courses_courseId_lessons_position_complete",
+        "tags": [
+          "Lessons and evidence"
+        ],
+        "summary": "POST POST courses courseId lessons position complete",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "position",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "delete_courses_courseId_lessons_position_complete",
+        "tags": [
+          "Lessons and evidence"
+        ],
+        "summary": "DELETE DELETE courses courseId lessons position complete",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "position",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Operation completed successfully; no response body."
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/me/courses": {
+      "get": {
+        "operationId": "get_me_courses",
+        "tags": [
+          "Learner"
+        ],
+        "summary": "GET GET me courses",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/lessons/{lessonId}": {
+      "get": {
+        "operationId": "get_lessons_lessonId",
+        "tags": [
+          "Lessons and evidence"
+        ],
+        "summary": "GET GET lessons lessonId",
+        "parameters": [
+          {
+            "name": "lessonId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/lessons/{lessonId}/assessment": {
+      "get": {
+        "operationId": "get_lessons_lessonId_assessment",
+        "tags": [
+          "Assessments"
+        ],
+        "summary": "GET GET lessons lessonId assessment",
+        "parameters": [
+          {
+            "name": "lessonId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/lessons/{lessonId}/complete": {
+      "post": {
+        "operationId": "post_lessons_lessonId_complete",
+        "tags": [
+          "Lessons and evidence"
+        ],
+        "summary": "POST POST lessons lessonId complete",
+        "parameters": [
+          {
+            "name": "lessonId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/instructor/courses/{courseId}/quizzes": {
+      "post": {
+        "operationId": "post_instructor_courses_courseId_quizzes",
+        "tags": [
+          "Instructor"
+        ],
+        "summary": "POST POST instructor courses courseId quizzes",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/courses/{courseId}/quizzes": {
+      "get": {
+        "operationId": "get_courses_courseId_quizzes",
+        "tags": [
+          "Assessments"
+        ],
+        "summary": "GET GET courses courseId quizzes",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        }
+      }
+    },
+    "/api/quizzes/{quizId}/attempts": {
+      "post": {
+        "operationId": "post_quizzes_quizId_attempts",
+        "tags": [
+          "Assessments"
+        ],
+        "summary": "POST POST quizzes quizId attempts",
+        "parameters": [
+          {
+            "name": "quizId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me/quiz-attempts": {
+      "get": {
+        "operationId": "get_me_quiz_attempts",
+        "tags": [
+          "Assessments"
+        ],
+        "summary": "GET GET me quiz-attempts",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/instructor/quizzes/{quizId}/attempts": {
+      "get": {
+        "operationId": "get_instructor_quizzes_quizId_attempts",
+        "tags": [
+          "Instructor"
+        ],
+        "summary": "GET GET instructor quizzes quizId attempts",
+        "parameters": [
+          {
+            "name": "quizId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/assignments/{assignmentId}/submissions": {
+      "post": {
+        "operationId": "post_assignments_assignmentId_submissions",
+        "tags": [
+          "Assignments"
+        ],
+        "summary": "POST POST assignments assignmentId submissions",
+        "parameters": [
+          {
+            "name": "assignmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me/submissions": {
+      "get": {
+        "operationId": "get_me_submissions",
+        "tags": [
+          "Assignments"
+        ],
+        "summary": "GET GET me submissions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/instructor/submissions": {
+      "get": {
+        "operationId": "get_instructor_submissions",
+        "tags": [
+          "Instructor"
+        ],
+        "summary": "GET GET instructor submissions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/instructor/submissions/{submissionId}/grade": {
+      "post": {
+        "operationId": "post_instructor_submissions_submissionId_grade",
+        "tags": [
+          "Instructor"
+        ],
+        "summary": "POST POST instructor submissions submissionId grade",
+        "parameters": [
+          {
+            "name": "submissionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me/certificates": {
+      "get": {
+        "operationId": "get_me_certificates",
+        "tags": [
+          "Certificates"
+        ],
+        "summary": "GET GET me certificates",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/courses/{courseId}/certificate": {
+      "post": {
+        "operationId": "post_courses_courseId_certificate",
+        "tags": [
+          "Certificates"
+        ],
+        "summary": "POST POST courses courseId certificate",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/certificates/{certificateNumber}/verify": {
+      "get": {
+        "operationId": "get_certificates_certificateNumber_verify",
+        "tags": [
+          "Certificates"
+        ],
+        "summary": "GET GET certificates certificateNumber verify",
+        "parameters": [
+          {
+            "name": "certificateNumber",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        }
+      }
+    },
+    "/api/files": {
+      "post": {
+        "operationId": "post_files",
+        "tags": [
+          "Private files"
+        ],
+        "summary": "POST POST files",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "get_files",
+        "tags": [
+          "Private files"
+        ],
+        "summary": "GET GET files",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/files/{fileId}": {
+      "get": {
+        "operationId": "get_files_fileId",
+        "tags": [
+          "Private files"
+        ],
+        "summary": "GET GET files fileId",
+        "parameters": [
+          {
+            "name": "fileId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "delete_files_fileId",
+        "tags": [
+          "Private files"
+        ],
+        "summary": "DELETE DELETE files fileId",
+        "parameters": [
+          {
+            "name": "fileId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Operation completed successfully; no response body."
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/files/{fileId}/confirm": {
+      "post": {
+        "operationId": "post_files_fileId_confirm",
+        "tags": [
+          "Private files"
+        ],
+        "summary": "POST POST files fileId confirm",
+        "parameters": [
+          {
+            "name": "fileId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/files/{fileId}/content": {
+      "put": {
+        "operationId": "put_files_fileId_content",
+        "tags": [
+          "Private files"
+        ],
+        "summary": "PUT PUT files fileId content",
+        "parameters": [
+          {
+            "name": "fileId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "get_files_fileId_content",
+        "tags": [
+          "Private files"
+        ],
+        "summary": "GET GET files fileId content",
+        "parameters": [
+          {
+            "name": "fileId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/support": {
+      "post": {
+        "operationId": "post_support",
+        "tags": [
+          "Support"
+        ],
+        "summary": "POST POST support",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/research-notes": {
+      "get": {
+        "operationId": "get_research_notes",
+        "tags": [
+          "Research"
+        ],
+        "summary": "GET GET research-notes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_research_notes",
+        "tags": [
+          "Research"
+        ],
+        "summary": "POST POST research-notes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/research-notes/{noteId}": {
+      "delete": {
+        "operationId": "delete_research_notes_noteId",
+        "tags": [
+          "Research"
+        ],
+        "summary": "DELETE DELETE research-notes noteId",
+        "parameters": [
+          {
+            "name": "noteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Operation completed successfully; no response body."
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/users": {
+      "get": {
+        "operationId": "get_admin_users",
+        "tags": [
+          "Administration"
+        ],
+        "summary": "GET GET admin users",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/users/{userId}/role": {
+      "patch": {
+        "operationId": "patch_admin_users_userId_role",
+        "tags": [
+          "Administration"
+        ],
+        "summary": "PATCH PATCH admin users userId role",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/audit-events": {
+      "get": {
+        "operationId": "get_admin_audit_events",
+        "tags": [
+          "Administration"
+        ],
+        "summary": "GET GET admin audit-events",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the API README and implementation for the endpoint-specific response shape.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    }
+  }
+}
