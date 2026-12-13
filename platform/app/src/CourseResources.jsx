@@ -32,7 +32,7 @@ const labels = {
 };
 export default function CourseResources({ course, onBrowse }) {
   const discipline = course?.discipline || 'Computer Science';
-  const year = Number(String(course?.year || '').match(/\\d+/)?.[0] || 1);
+  const year = Number(String(course?.year || '').match(/[1-7]/)?.[0] || 1);
   const ids = [...new Set([...(disciplineIds[discipline] || disciplineIds['Computer Science']), ...(stageIds[Math.min(7,Math.max(1,year))] || [])])];
   const records = ids.map(id => resourceCatalog.find(item => item.id === id)).filter(Boolean);
   const selected = records.slice(0, 8);
