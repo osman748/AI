@@ -430,6 +430,12 @@ Choose one safe, measurable or simulatable system: a mass-spring oscillator, a s
 
 For a mass-spring oscillator, measure the period for several attached masses. The ideal relation is \(T=2\pi\sqrt{m/k}\). Plot \(T^2\) against m; the ideal slope is \(4\pi^2/k\). A straight-line fit estimates k, while residual curvature may indicate spring mass, nonlinearity, damping or timing error. Do not claim the fit proves the ideal model exactly.
 
+**Check:** Why is agreement between a simulation and a theoretical curve not, by itself, proof that the physical system obeys the model?
+
+**Self-check answer:** Both may share the same assumptions or parameter choices; validation requires independent evidence, uncertainty analysis, residual checks and consideration of alternative models.
+
+**Study references:** MIT OpenCourseWare 8.09 Classical Mechanics III: https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/; 8.03SC Vibrations and Waves: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/; 8.044 Statistical Physics I: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; 8.02 Physics II: https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/. Free-to-read institutional materials; verify item-level licence and assigned lecture.
+
 ## Assessment rubric
 
 | Criterion | Weight | Full-credit evidence |
