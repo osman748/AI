@@ -11,7 +11,7 @@ The WordPress site is the public information/resource site. The React applicatio
 
 ## Current Computer Science programme
 
-The repository contains a seven-year CS pathway with **250 instructional sections** imported into seven programme records. The initial additional faculty pathways include 20-day Mathematics and Physics foundations, followed by a 23-day Engineering Foundations pathway and a 22-day Chemistry Foundations pathway and a 22-day Biology Foundations pathway and a 21-day Arts and Humanities Foundations pathway and a 20-day Social Sciences Foundations pathway and a 20-day Business and Management Foundations pathway:
+The repository contains a seven-year CS curriculum corpus with **270 instructional sections**: 250 existing sections imported into seven programme records, plus a new 20-day shared Year 7 research/capstone core. Year 7 learners complete the common core and choose one 10-day specialist studio; the five alternative studios are not all required. The initial additional faculty pathways include 20-day Mathematics and Physics foundations, followed by a 23-day Engineering Foundations pathway and a 22-day Chemistry Foundations pathway and a 22-day Biology Foundations pathway and a 21-day Arts and Humanities Foundations pathway and a 20-day Social Sciences Foundations pathway and a 20-day Business and Management Foundations pathway:
 
 | Year | Sections | Main emphasis |
 |---|---:|---|
@@ -21,9 +21,9 @@ The repository contains a seven-year CS pathway with **250 instructional section
 | 4 | 20 | Computation theory, compilers, Rust, TypeScript and GPU computing |
 | 5 | 20 | Backend engineering, React, Next.js, containers, orchestration and streaming |
 | 6 | 100 | Advanced systems, C++, Rust, Go, ML, LLM engineering, security and distributed systems |
-| 7 | 50 | Specialization, cloud engineering, bioinformatics, security research, embedded systems, graphics and capstone research |
+| 7 | 70 corpus sections | 20-day common research/capstone core + one selected 10-day studio (five specialist options; 50 option sections) |
 
-The importer logs the section count for every year and confirms the 250-section import. Automated curriculum checks screen instructional depth and missing components. Passing these checks does **not** mean every lesson has been independently peer-reviewed or that the programme is an accredited degree.
+The importer logs the section count for every imported year and confirms the 250-section database import. The separate 20-day Year 7 common core is currently curriculum documentation and is not yet represented as published database lessons. Automated curriculum checks screen instructional depth and missing components. Passing these checks does **not** mean every lesson has been independently peer-reviewed or that the programme is an accredited degree.
 
 **Academic review evidence:** [Two-pass CS academic review](docs/curriculum/CS-TWO-PASS-ACADEMIC-REVIEW.md) and [250-lesson verification register](docs/curriculum/CS-LESSON-VERIFICATION-REGISTER.md). These documents record findings and outstanding tests; they do not claim external academic peer review.
 
