@@ -412,6 +412,8 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Learning outcomes:** select a physical model; combine mechanics, waves, thermal physics or electromagnetism; quantify uncertainty; defend assumptions and limits.
 
+**Core study:** A defensible investigation connects a physical law to a measurement procedure. Independent and dependent variables, calibration, repeatability, uncertainty and model assumptions must be specified before data collection. Simulations are useful for controlled exploration but are not empirical measurements of a physical apparatus.
+
 **Capstone brief**
 
 Choose one safe, measurable or simulatable system: a mass-spring oscillator, a standing-wave string, a low-voltage RC circuit, a cooling process, or a simple pendulum. Form a testable question, derive a model, identify independent and dependent variables, collect or generate data, estimate uncertainty and compare results with theory.
@@ -426,9 +428,13 @@ Choose one safe, measurable or simulatable system: a mass-spring oscillator, a s
 7. Discuss at least two sources of discrepancy and one model limitation.
 8. Present a five-minute oral defence and answer two questions about validity.
 
-**Worked model**
+**Worked example**
 
 For a mass-spring oscillator, measure the period for several attached masses. The ideal relation is \(T=2\pi\sqrt{m/k}\). Plot \(T^2\) against m; the ideal slope is \(4\pi^2/k\). A straight-line fit estimates k, while residual curvature may indicate spring mass, nonlinearity, damping or timing error. Do not claim the fit proves the ideal model exactly.
+
+**Guided practice:** For a mass-spring oscillator, identify the independent variable, dependent variable, controlled variables and at least two sources of timing uncertainty. Predict the form of a T²-versus-m graph.
+
+**Independent work:** Design an alternative safe investigation using a cooling process or a simulated low-voltage RC circuit. State the governing equation, data plan, uncertainty method and one limitation.
 
 **Check:** Why is agreement between a simulation and a theoretical curve not, by itself, proof that the physical system obeys the model?
 
