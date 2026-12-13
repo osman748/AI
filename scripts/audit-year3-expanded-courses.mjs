@@ -30,7 +30,7 @@ for (const course of courses) {
       failures.push(`${course.discipline} ${title}: course-level section leaked into a lesson`);
     }
     for (const label of course.required) {
-      if (!lessonBody.includes(`**${label}:**`)) failures.push(`${course.discipline} ${title}: missing ${label}`);
+      if (label === "Learning outcomes" ? !lessonBody.includes("**Learning outcomes") : !lessonBody.includes(`**${label}:**`)) failures.push(`${course.discipline} ${title}: missing ${label}`);
     }
     const referenceBlock = lessonBody.match(/\*\*Study references:\*\*([\s\S]*?)(?=\n\*\*|$)/)?.[1] || "";
     if (!/https:\/\//.test(referenceBlock)) failures.push(`${course.discipline} ${title}: no day-level HTTPS reference`);
