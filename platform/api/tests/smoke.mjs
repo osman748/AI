@@ -150,6 +150,11 @@ try {
   courseId = created.course.id;
   const forumSpaces = await request('/api/forums', { token: learnerToken });
   assert(forumSpaces.categories?.some(item => item.slug === 'university-commons') && forumSpaces.categories?.some(item => item.slug === 'computer-science'), 'The forum directory must include Commons and faculty spaces.');
+  const instructorForumSpaces = await request('/api/forums', { token: instructorToken });
+  const courseForumSlug = 'course-' + created.course.slug;
+  assert(instructorForumSpaces.categories?.some(item => item.slug === courseForumSlug), 'Faculty must be able to discover course discussion spaces.');
+  await request('/api/forums/' + courseForumSlug + '/threads', { token: instructorToken });
+  assert(!forumSpaces.categories?.some(item => item.slug === courseForumSlug), 'Learners must not see course discussion spaces before enrolment.');
   const policyBefore = await request('/api/forums/policy', { token: learnerToken });
   assert(policyBefore.accepted === false && policyBefore.policyVersion, "New members must see the current community policy as not yet accepted.");
   const blockedThread = await fetch(base + "/api/forums/university-commons/threads", { method: "POST", headers: { authorization: "Bearer " + learnerToken, "content-type": "application/json" }, body: JSON.stringify({ title: "Blocked until policy acceptance", body: "This post must be rejected until the learner accepts the community rules." }) });
@@ -204,6 +209,12 @@ try {
   const listedCourse = catalogue.courses?.find(course => course.id === courseId);
   assert(listedCourse?.lessons?.some(item => item.title === "Integration lesson"), "Published programme and its lessons are missing from the public catalogue.");
   await request(`/api/courses/${courseId}/enroll`, { method: "POST", token: learnerToken });
+  const enrolledForumSpaces = await request('/api/forums', { token: learnerToken });
+  assert(enrolledForumSpaces.categories?.some(item => item.slug === courseForumSlug), 'Enrolled learners must see their course discussion space.');
+  const outsiderForumSpaces = await request('/api/forums', { token: outsider.token });
+  assert(!outsiderForumSpaces.categories?.some(item => item.slug === courseForumSlug), 'Un-enrolled learners must not see a private course discussion space.');
+  const outsiderCourseForum = await fetch(base + '/api/forums/' + courseForumSlug + '/threads', { headers: { authorization: 'Bearer ' + outsider.token } });
+  assert(outsiderCourseForum.status === 403, 'Un-enrolled learners must be denied access to course discussions.');
   const evidence = await request(`/api/lessons/${lesson.lesson.id}/evidence`, { method: "POST", token: learnerToken, body: { kind: "PRACTICAL", content: "Implemented the required exercise, tested the edge cases and documented the observed output." } });
   const duplicateEvidence = await request(`/api/lessons/${lesson.lesson.id}/evidence`, { method: "POST", token: learnerToken, body: { kind: "PROOF", content: "A second accepted artifact for the same lesson must not count as evidence for another lesson." } });
   const learnerEvidence = await request("/api/me/evidence", { token: learnerToken });
