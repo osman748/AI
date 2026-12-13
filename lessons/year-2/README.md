@@ -8,6 +8,70 @@
 ## Learning outcomes
 Explain JVM execution and object behavior; analyze tree complexity; implement balanced-tree concepts; manage C memory safely; diagnose memory errors; design PostgreSQL schemas and transactions.
 
+## Required entry bridges — complete before the relevant lessons
+
+The Year 1 Nova computing sequence teaches Python, logic and digital systems, not Java or C syntax. The original prerequisites for Year 2 Day 1 and Day 11 therefore assumed knowledge that the preceding Nova year did not explicitly teach. Complete the following short bridges first; they are prerequisite preparation, not additional numbered curriculum days.
+
+### Bridge A — Java syntax and command-line essentials (before Day 1)
+
+**Target time:** 2–3 hours. **Tools:** JDK 17+ and a text editor, or a browser Java runner.
+
+You should be able to declare variables using `int`, `double` and `String`; write an `if/else`; use a `for` loop; declare and call a method with parameters and a return value; create a class and an object; read compiler errors; and compile/run a small program from the command line.
+
+Worked mini-example:
+
+```java
+public class BridgeJava {
+    static int rectangleArea(int width, int height) {
+        if (width < 0 || height < 0) {
+            throw new IllegalArgumentException("Dimensions must be non-negative");
+        }
+        return width * height;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(rectangleArea(4, 6)); // 24
+    }
+}
+```
+
+Compile with `javac BridgeJava.java` and run with `java BridgeJava`. Change one dimension to zero, then try a negative dimension and explain the exception. Before Day 1, submit a short trace identifying the method parameters, local variables, return value and output.
+
+Free preparation: [Dev.java — Learn Java](https://dev.java/learn/) and [Java Language Specification, Java SE 17](https://docs.oracle.com/javase/specs/jls/se17/html/). Use the tutorial for learning and the specification to resolve exact language rules.
+
+### Bridge B — C syntax and safe compilation essentials (before Day 11)
+
+**Target time:** 3–4 hours. **Tools:** GCC or Clang; an online C compiler is acceptable for the first exercises.
+
+You should be able to write a `main` function; include standard headers; declare and initialise integer variables; use arithmetic and comparisons; write `if/else` and loops; declare and call a function; pass arguments; return a value; use a fixed-size array; print values with correctly matched format specifiers; and compile with warnings.
+
+Worked mini-example:
+
+```c
+#include <stdio.h>
+
+int rectangle_area(int width, int height) {
+    if (width < 0 || height < 0) {
+        return -1; /* bridge example: -1 signals invalid input */
+    }
+    return width * height;
+}
+
+int main(void) {
+    int width = 4;
+    int height = 6;
+    int area = rectangle_area(width, height);
+    printf("Area: %d\\n", area);
+    return 0;
+}
+```
+
+Compile with `cc -std=c17 -Wall -Wextra -Wpedantic -Wconversion bridge.c -o bridge` and run `./bridge`. Then change the function to accept an array and a separate length; do not assume a C pointer carries its array length. This bridge does not yet teach dynamic allocation or pointer arithmetic—that is covered in Days 12–15.
+
+Free preparation: [Beej's Guide to C Programming](https://beej.us/guide/bgc/) and [GNU C Introduction and Reference](https://www.gnu.org/software/c-intro-and-ref/manual/). Check compiler availability and version; do not treat one compiler's diagnostics as the C standard.
+
+**Bridge readiness check:** compile and run both examples, explain each function call and return, modify the inputs, and submit the source plus actual output. If you cannot complete either bridge, study the linked preparation material before progressing; do not skip directly to JVM internals or C memory tooling.
+
 ## Day 1: JVM execution model
 
 **Study time:** 90–120 minutes  
