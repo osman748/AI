@@ -1,18 +1,24 @@
 # Nova API smoke-test checklist
 
-Run after the API and PostgreSQL are deployed. Use a disposable test account and do not put real passwords in shell history.
+> **Safety gate — read before running anything:** This checklist performs state-changing operations (registration, enrolment, progress updates, submissions, grading and file upload/delete). Run it only against an explicitly designated non-production deployment connected to an isolated, disposable database and private test bucket. Do not point it at the public production API or production Neon branch. A disposable account alone does not make production testing safe. If no isolated environment is available, perform only the read-only health checks in section 1 and stop. Never use real learner records, files, passwords, tokens or instructor accounts. Do not copy credentials into issues, logs, chat or commits. Stop immediately if the target environment or storage bucket cannot be positively identified.
+
+Run with a disposable test account only after the safety gate above is satisfied. Do not put real passwords in shell history.
 
 Set:
-- `API=https://your-api-host.example`
-- `EMAIL=your-test-address@example.com`
+- `API=https://your-isolated-test-api.example`
+- `EMAIL=unique-disposable-test-address@example.com`
 - `PASSWORD` to a strong test password of at least 12 characters.
 
 ## 1. Liveness and database readiness
+
+These GET requests are the only steps permitted when no isolated test environment is available.
 
 ```sh
 curl -fsS "$API/api/health"
 curl -fsS "$API/api/health/ready"
 ```
+
+Before continuing, independently verify that the API deployment is configured for the intended isolated database and private test bucket. Do not print or share environment-variable values or connection strings.
 
 ## 2. Register and sign in
 
@@ -54,7 +60,7 @@ curl -fsS -X DELETE "$API/api/courses/year-1-programming-foundations/lessons/1/c
 
 ## 5. Quiz and assignment checks
 
-After granting a trusted test account the instructor role through the documented database procedure:
+After granting a trusted disposable test account the instructor role through the documented non-production database procedure:
 1. Create a course, published lesson, assignment and MCQ quiz through the instructor endpoints.
 2. Confirm the learner can only access published content after enrolling.
 3. Submit a quiz with correct and incorrect answers; verify score, total points and attempt limit.
@@ -73,7 +79,7 @@ After granting a trusted test account the instructor role through the documented
 
 ## 7. Private object-storage upload and download
 
-With a disposable PDF named `sample.pdf`, test the authenticated API proxy. The API holds the scoped S3 credential; browsers never receive storage credentials or signed URLs.
+Use only a harmless synthetic PDF in the isolated private test bucket. The API holds the scoped S3 credential; browsers never receive storage credentials or signed URLs.
 
 ```sh
 SIZE=$(wc -c < sample.pdf | tr -d ' ')
@@ -86,7 +92,7 @@ curl -fsS -X DELETE "$API/api/files/$FILE_ID" -H "Authorization: Bearer $TOKEN"
 ```
 
 - Confirm another learner receives HTTP 403 for upload, download and delete.
-- Confirm files are stored in the private `nova-se` bucket, the database metadata is owner-scoped, and no S3 credentials or signed URLs appear in browser bundles or API responses.
+- Confirm files are stored in the isolated private test bucket, database metadata is owner-scoped, and no S3 credentials or signed URLs appear in browser bundles or API responses.
 - Confirm an uploaded body with the wrong byte count or a body over 20 MB is rejected.
 - The API uses short-lived SigV4 URLs internally for a single object and method; the browser only communicates with the authenticated API.
 
@@ -94,7 +100,27 @@ curl -fsS -X DELETE "$API/api/files/$FILE_ID" -H "Authorization: Bearer $TOKEN"
 
 - Search Crossref only, Semantic Scholar only, then both.
 - Confirm a Semantic Scholar failure does not suppress successful Crossref results.
-- Save a research note while signed in, refresh the page and verify the note is still available from the account.
+- Save a synthetic research note while signed in, refresh the page and verify the note is still available from the account.
 - Confirm the Semantic Scholar API key is stored only in the API environment, never in browser JavaScript or frontend build variables.
 
-This checklist is a manual acceptance plan; it has not been executed against a live deployment yet.
+## 9. Evidence record and cleanup
+
+Record only non-sensitive evidence: date, commit/deployment identifier, isolated environment identifier (not its URL if private), test section, pass/fail, HTTP status, and a redacted error category. Never record emails, names, passwords, bearer tokens, file contents, connection strings, signed URLs or secret values.
+
+- Delete the synthetic uploaded object and downloaded local test file when finished.
+- Remove the disposable test account and test-only instructor privileges using the approved non-production cleanup procedure.
+- Verify that no test account, test file, test course, submission or research note remains.
+- If cleanup fails, stop and document the non-sensitive resource identifier for the environment owner; do not attempt broad database deletion.
+- Do not claim a test passed unless the observed result and cleanup are both confirmed.
+
+| Check | Result | Evidence reference (no secrets) |
+|---|---|---|
+| Health/readiness | Not run | |
+| Authentication/role boundaries | Not run | |
+| Enrolment/progress | Not run | |
+| Quiz/assignment/evidence | Not run | |
+| Private file round-trip/isolation | Not run | |
+| Research fallback/persistence | Not run | |
+| Test-data cleanup | Not run | |
+
+This checklist is a manual acceptance plan. No live learner acceptance test is implied by CI or by the storage startup self-test.
