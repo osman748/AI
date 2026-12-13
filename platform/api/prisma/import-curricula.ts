@@ -40,6 +40,7 @@ const facultyYearThreeExpansions: Record<string, string> = {
   Chemistry: "lessons/chemistry/year-3/TEACHING-EXPANSION.md",
   Biology: "lessons/biology/year-3/TEACHING-EXPANSION.md",
   "Arts & Humanities": "lessons/arts-humanities/year-3/TEACHING-EXPANSION.md",
+  "Social Sciences": "lessons/social-sciences/year-3/TEACHING-EXPANSION.md",
   Physics: "lessons/physics/year-3/TEACHING-EXPANSION.md",
   Engineering: "lessons/engineering/year-3/TEACHING-EXPANSION.md"
 };
