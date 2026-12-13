@@ -16,7 +16,7 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 # Unit 1 — Classical mechanics and analytical dynamics
 
-## Day 1 — Modelling, vectors and Newton's laws
+## Day 01: Modelling, vectors and Newton's laws
 
 **Learning outcomes:** define a system and inertial frame; resolve vectors into components; construct a free-body diagram; apply Newton's second law with consistent signs.
 
@@ -28,11 +28,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Independent work:** A 5 kg object experiences a 20 N horizontal force and a 5 N opposing force. Find acceleration and state the chosen positive direction.
 
-**Check:** Does the normal force always equal mg? **Answer:** No; it equals mg only in particular situations, such as a horizontal surface with no other vertical forces and zero vertical acceleration.
+**Check:** Does the normal force always equal mg?
+
+**Self-check answer:** No; it equals mg only in particular situations, such as a horizontal surface with no other vertical forces and zero vertical acceleration.
+
+**Study references:** MIT OpenCourseWare 8.09 Classical Mechanics III (advanced undergraduate; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/; 8.01SC Classical Mechanics (prerequisite revision): https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/.
 
 **Evidence:** A labelled diagram, vector equations and unit-checked solution.
 
-## Day 2 — Work, energy and conservative forces
+## Day 02: Work, energy and conservative forces
 
 **Learning outcomes:** calculate work from a constant force; use the work-energy theorem; distinguish conservative and non-conservative forces; define potential energy relative to a reference.
 
@@ -44,11 +48,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Independent work:** A 1 kg object falls 2 m from rest, neglecting air resistance. Compare the loss of gravitational potential energy with the gain in kinetic energy.
 
-**Check:** Is friction's work always negative? **Answer:** Not in every possible system description; the sign depends on the displacement of the point of application and the system boundary.
+**Check:** Is friction's work always negative?
+
+**Self-check answer:** Not in every possible system description; the sign depends on the displacement of the point of application and the system boundary.
+
+**Study references:** MIT OpenCourseWare 8.09 Classical Mechanics III (advanced undergraduate; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/; 8.01SC Classical Mechanics (prerequisite revision): https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/.
 
 **Evidence:** Energy accounting with a stated reference level and assumptions.
 
-## Day 3 — Momentum, impulse and collisions
+## Day 03: Momentum, impulse and collisions
 
 **Learning outcomes:** use linear momentum and impulse; apply momentum conservation to an isolated system; distinguish elastic and inelastic collisions; explain centre-of-mass motion.
 
@@ -60,11 +68,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Independent work:** A 0.15 kg ball changes velocity from +12 m/s to −8 m/s. Calculate impulse and average force if contact lasts 0.02 s.
 
-**Check:** What must be small for momentum conservation to be a good approximation? **Answer:** The net external impulse during the collision interval.
+**Check:** What must be small for momentum conservation to be a good approximation?
+
+**Self-check answer:** The net external impulse during the collision interval.
+
+**Study references:** MIT OpenCourseWare 8.09 Classical Mechanics III (advanced undergraduate; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/; 8.01SC Classical Mechanics (prerequisite revision): https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/.
 
 **Evidence:** A collision analysis with a system boundary and momentum ledger.
 
-## Day 4 — Rotation, torque and angular momentum
+## Day 04: Rotation, torque and angular momentum
 
 **Learning outcomes:** calculate torque about a stated origin; relate angular acceleration to net torque; use angular momentum conservation; compare translational and rotational variables.
 
@@ -76,11 +88,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Independent work:** A uniform solid disk of mass 2 kg and radius 0.5 m has \(I=\tfrac12MR^2\). Find its moment of inertia and angular acceleration under a 1 N m net torque.
 
-**Check:** Does a larger force always produce a larger torque? **Answer:** Not if the perpendicular lever arm or force angle changes.
+**Check:** Does a larger force always produce a larger torque?
+
+**Self-check answer:** Not if the perpendicular lever arm or force angle changes.
+
+**Study references:** MIT OpenCourseWare 8.09 Classical Mechanics III (advanced undergraduate; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/; 8.01SC Classical Mechanics (prerequisite revision): https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/.
 
 **Evidence:** Torque diagrams and a rotation calculation with units.
 
-## Day 5 — Lagrangian mechanics and constrained motion
+## Day 05: Lagrangian mechanics and constrained motion
 
 **Learning outcomes:** define kinetic and potential energy for a simple system; construct a Lagrangian; derive an equation of motion using Euler–Lagrange; state the limits of the chosen coordinates.
 
@@ -92,7 +108,11 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Independent work:** Explain why the small-angle approximation \(\sin\theta\approx\theta\) changes the pendulum equation into a linear oscillator and identify the approximation's range of validity.
 
-**Check:** Does the Lagrangian method eliminate the need to state assumptions? **Answer:** No; coordinates, constraints, energy terms and force model still require justification.
+**Check:** Does the Lagrangian method eliminate the need to state assumptions?
+
+**Self-check answer:** No; coordinates, constraints, energy terms and force model still require justification.
+
+**Study references:** MIT OpenCourseWare 8.09 Classical Mechanics III (advanced undergraduate; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/; 8.01SC Classical Mechanics (prerequisite revision): https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/.
 
 **Evidence:** A derivation with coordinate definition and approximation statement.
 
@@ -100,7 +120,7 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 # Unit 2 — Oscillations and wave physics
 
-## Day 6 — Simple harmonic motion
+## Day 06: Simple harmonic motion
 
 **Learning outcomes:** solve the ideal mass-spring equation; relate amplitude, angular frequency, phase and period; interpret energy exchange in an oscillator.
 
@@ -112,11 +132,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Independent work:** For amplitude 0.10 m and angular frequency 5 rad/s, calculate maximum speed and maximum acceleration.
 
-**Check:** Does a larger amplitude change the ideal spring period? **Answer:** No, not in the linear Hooke-law model.
+**Check:** Does a larger amplitude change the ideal spring period?
+
+**Self-check answer:** No, not in the linear Hooke-law model.
+
+**Study references:** MIT OpenCourseWare 8.03SC Physics III: Vibrations and Waves (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/.
 
 **Evidence:** A plotted oscillator with labelled phase and energy curves.
 
-## Day 7 — Damped and driven oscillations; resonance
+## Day 07: Damped and driven oscillations; resonance
 
 **Learning outcomes:** distinguish underdamped, critically damped and overdamped responses; interpret a driven oscillator; explain resonance and quality factor qualitatively.
 
@@ -128,11 +152,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Independent work:** Explain why a real bridge, building or machine cannot be assessed by matching a forcing frequency alone; discuss damping, mode shape, coupling and safety factors.
 
-**Check:** Does resonance require zero damping? **Answer:** No; resonance occurs in damped systems too, with a finite response.
+**Check:** Does resonance require zero damping?
+
+**Self-check answer:** No; resonance occurs in damped systems too, with a finite response.
+
+**Study references:** MIT OpenCourseWare 8.03SC Physics III: Vibrations and Waves (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/.
 
 **Evidence:** Annotated frequency-response plot and a short interpretation of model limits.
 
-## Day 8 — Travelling waves and the wave equation
+## Day 08: Travelling waves and the wave equation
 
 **Learning outcomes:** interpret wavelength, frequency, phase speed and amplitude; use the wave relation; derive the one-dimensional wave equation for an ideal string at a conceptual level.
 
@@ -144,11 +172,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Independent work:** A string has tension 80 N and linear density 0.020 kg/m. Calculate ideal wave speed and state two assumptions.
 
-**Check:** Does wave speed equal the speed of a marked piece of string? **Answer:** No; the wave pattern propagates while string elements oscillate locally.
+**Check:** Does wave speed equal the speed of a marked piece of string?
+
+**Self-check answer:** No; the wave pattern propagates while string elements oscillate locally.
+
+**Study references:** MIT OpenCourseWare 8.03SC Physics III: Vibrations and Waves (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/.
 
 **Evidence:** A labelled wave diagram and a parameter calculation.
 
-## Day 9 — Superposition, standing waves and normal modes
+## Day 09: Superposition, standing waves and normal modes
 
 **Learning outcomes:** apply linear superposition; derive the condition for standing waves on a string fixed at both ends; identify harmonics and nodes.
 
@@ -160,11 +192,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Independent work:** Explain how changing string tension affects all harmonic frequencies if linear density and length stay fixed.
 
-**Check:** Are antinodes points of zero displacement? **Answer:** No; they are points of maximum oscillation amplitude.
+**Check:** Are antinodes points of zero displacement?
+
+**Self-check answer:** No; they are points of maximum oscillation amplitude.
+
+**Study references:** MIT OpenCourseWare 8.03SC Physics III: Vibrations and Waves (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/.
 
 **Evidence:** Mode sketches, boundary-condition explanation and harmonic calculation.
 
-## Day 10 — Interference, beats, sound and Fourier ideas
+## Day 10: Interference, beats, sound and Fourier ideas
 
 **Learning outcomes:** distinguish constructive and destructive interference; calculate beat frequency; explain the role of Fourier decomposition in analysing periodic signals.
 
@@ -176,7 +212,11 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Independent work:** Analyse a recorded or simulated waveform: estimate dominant frequency, identify noise and explain how window length affects frequency resolution.
 
-**Check:** Does a beat frequency equal the average of the two tone frequencies? **Answer:** No; it is the magnitude of their difference.
+**Check:** Does a beat frequency equal the average of the two tone frequencies?
+
+**Self-check answer:** No; it is the magnitude of their difference.
+
+**Study references:** MIT OpenCourseWare 8.03SC Physics III: Vibrations and Waves (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/.
 
 **Evidence:** A spectrum or hand-drawn frequency decomposition with method and limitations.
 
@@ -184,7 +224,7 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 # Unit 3 — Thermal physics and statistical ideas
 
-## Day 11 — Temperature, heat and the first law
+## Day 11: Temperature, heat and the first law
 
 **Learning outcomes:** distinguish temperature, heat and internal energy; apply the first law with a declared sign convention; calculate heat transfer in a simple calorimetry problem.
 
@@ -196,11 +236,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Independent work:** A system absorbs 300 J of heat and has 120 J of work done on it. Find the internal-energy change under the stated convention.
 
-**Check:** Is heat a state function? **Answer:** No; heat is a path-dependent transfer, while internal energy is a state function.
+**Check:** Is heat a state function?
+
+**Self-check answer:** No; heat is a path-dependent transfer, while internal energy is a state function.
+
+**Study references:** MIT OpenCourseWare 8.044 Statistical Physics I (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; OpenStax University Physics Volume 2 (free online textbook; check book-page licence): https://openstax.org/details/books/university-physics-volume-2.
 
 **Evidence:** A first-law calculation with sign convention and system boundary.
 
-## Day 12 — Thermodynamic processes and ideal gases
+## Day 12: Thermodynamic processes and ideal gases
 
 **Learning outcomes:** use the ideal-gas equation within its validity range; compare isothermal, isobaric, isochoric and adiabatic processes; interpret a p–V diagram.
 
@@ -212,11 +256,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Independent work:** Explain why the reversible adiabatic curve is steeper than the isothermal curve for an ideal gas with gamma greater than one.
 
-**Check:** Does adiabatic mean constant temperature? **Answer:** No; it means zero heat transfer.
+**Check:** Does adiabatic mean constant temperature?
+
+**Self-check answer:** No; it means zero heat transfer.
+
+**Study references:** MIT OpenCourseWare 8.044 Statistical Physics I (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; OpenStax University Physics Volume 2 (free online textbook; check book-page licence): https://openstax.org/details/books/university-physics-volume-2.
 
 **Evidence:** A p–V diagram with process labels and a worked ideal-gas calculation.
 
-## Day 13 — Entropy and the second law
+## Day 13: Entropy and the second law
 
 **Learning outcomes:** define entropy change for a reversible heat transfer; state the second law; distinguish system entropy change from total entropy production.
 
@@ -228,11 +276,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Independent work:** Analyse an ideal heat engine operating between 500 K and 300 K. Calculate the Carnot efficiency and explain why a real engine cannot exceed it.
 
-**Check:** Can the entropy of one subsystem decrease? **Answer:** Yes, provided the total entropy of an isolated whole does not decrease.
+**Check:** Can the entropy of one subsystem decrease?
+
+**Self-check answer:** Yes, provided the total entropy of an isolated whole does not decrease.
+
+**Study references:** MIT OpenCourseWare 8.044 Statistical Physics I (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; OpenStax University Physics Volume 2 (free online textbook; check book-page licence): https://openstax.org/details/books/university-physics-volume-2.
 
 **Evidence:** An entropy ledger for a heat-transfer process and a Carnot-efficiency calculation.
 
-## Day 14 — Kinetic theory and statistical distributions
+## Day 14: Kinetic theory and statistical distributions
 
 **Learning outcomes:** connect microscopic molecular motion with macroscopic pressure and temperature; interpret a Maxwell–Boltzmann speed distribution qualitatively; explain the role of statistical ensembles.
 
@@ -244,11 +296,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Independent work:** Compare two gases at the same temperature but different molecular masses. Predict which has the higher typical molecular speed and justify using the mass dependence.
 
-**Check:** Do all molecules in a gas have the same speed at equilibrium? **Answer:** No; their speeds follow a distribution.
+**Check:** Do all molecules in a gas have the same speed at equilibrium?
+
+**Self-check answer:** No; their speeds follow a distribution.
+
+**Study references:** MIT OpenCourseWare 8.044 Statistical Physics I (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; OpenStax University Physics Volume 2 (free online textbook; check book-page licence): https://openstax.org/details/books/university-physics-volume-2.
 
 **Evidence:** A labelled distribution plot and a short explanation of ensemble assumptions.
 
-## Day 15 — Phase changes, heat engines and thermodynamic cycles
+## Day 15: Phase changes, heat engines and thermodynamic cycles
 
 **Learning outcomes:** interpret latent heat; read a simple thermodynamic cycle; calculate efficiency and coefficient of performance; identify irreversible losses.
 
@@ -260,7 +316,11 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Independent work:** A heat engine absorbs 800 J and delivers 200 J of work. Calculate efficiency and heat rejected; explain why the result is below a reversible limit for realistic finite-temperature reservoirs.
 
-**Check:** Can a heat engine convert all absorbed heat into work in a cyclic process? **Answer:** No; the second law forbids 100% conversion for a cyclic engine.
+**Check:** Can a heat engine convert all absorbed heat into work in a cyclic process?
+
+**Self-check answer:** No; the second law forbids 100% conversion for a cyclic engine.
+
+**Study references:** MIT OpenCourseWare 8.044 Statistical Physics I (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; OpenStax University Physics Volume 2 (free online textbook; check book-page licence): https://openstax.org/details/books/university-physics-volume-2.
 
 **Evidence:** A phase-change calculation and a thermodynamic-cycle diagram.
 
@@ -268,7 +328,7 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 # Unit 4 — Electricity, magnetism and circuits
 
-## Day 16 — Electric fields, potential and Gauss's law
+## Day 16: Electric fields, potential and Gauss's law
 
 **Learning outcomes:** distinguish electric field from electric potential; calculate the field of a point charge; use Gauss's law when symmetry permits.
 
@@ -280,11 +340,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Independent work:** Use a spherical Gaussian surface to derive the field outside a uniformly charged spherical distribution, explaining why the external field matches that of a point charge at the centre.
 
-**Check:** Is electric potential a vector? **Answer:** No; it is a scalar.
+**Check:** Is electric potential a vector?
+
+**Self-check answer:** No; it is a scalar.
+
+**Study references:** MIT OpenCourseWare 8.02 Physics II: Electricity and Magnetism (foundational revision; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/; OpenStax University Physics Volume 2: https://openstax.org/details/books/university-physics-volume-2.
 
 **Evidence:** A field-line sketch, a potential comparison and a symmetry-based derivation.
 
-## Day 17 — Capacitance, dielectrics and energy storage
+## Day 17: Capacitance, dielectrics and energy storage
 
 **Learning outcomes:** calculate capacitance for an ideal parallel-plate capacitor; relate charge, voltage and stored energy; explain the role of a dielectric.
 
@@ -296,11 +360,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Independent work:** Compare series and parallel capacitor combinations and derive the equivalent capacitance expressions.
 
-**Check:** Does a dielectric always increase capacitance for a fixed geometry when it fills the gap? **Answer:** For an ordinary linear dielectric with relative permittivity greater than one, yes, under the ideal parallel-plate model.
+**Check:** Does a dielectric always increase capacitance for a fixed geometry when it fills the gap?
+
+**Self-check answer:** For an ordinary linear dielectric with relative permittivity greater than one, yes, under the ideal parallel-plate model.
+
+**Study references:** MIT OpenCourseWare 8.02 Physics II: Electricity and Magnetism (foundational revision; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/; OpenStax University Physics Volume 2: https://openstax.org/details/books/university-physics-volume-2.
 
 **Evidence:** A capacitor network solution and a low-voltage safety note.
 
-## Day 18 — Current, resistance and Kirchhoff's laws
+## Day 18: Current, resistance and Kirchhoff's laws
 
 **Learning outcomes:** distinguish current, potential difference and resistance; apply Ohm's law to an ohmic component; use Kirchhoff's current and voltage laws.
 
@@ -312,11 +380,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Independent work:** Analyse a two-loop DC circuit using a consistent sign convention. Check node currents and loop voltages independently.
 
-**Check:** Does current get used up by a resistor? **Answer:** No; energy is transferred, while charge is conserved in the steady-state circuit.
+**Check:** Does current get used up by a resistor?
+
+**Self-check answer:** No; energy is transferred, while charge is conserved in the steady-state circuit.
+
+**Study references:** MIT OpenCourseWare 8.02 Physics II: Electricity and Magnetism (foundational revision; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/; OpenStax University Physics Volume 2: https://openstax.org/details/books/university-physics-volume-2.
 
 **Evidence:** A labelled circuit diagram, equations and component-power check. Use only a current-limited low-voltage teaching supply or a simulator.
 
-## Day 19 — Magnetic forces, induction and Maxwell's synthesis
+## Day 19: Magnetic forces, induction and Maxwell's synthesis
 
 **Learning outcomes:** determine the direction of magnetic force on a moving charge; calculate force magnitude for simple geometry; apply Faraday's law qualitatively and quantitatively; explain Lenz's law.
 
@@ -328,11 +400,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Independent work:** A coil's magnetic flux changes uniformly from 0.02 Wb to 0.08 Wb in 0.03 s. Calculate the magnitude of average induced emf for 100 turns and state the sign/direction information still needed.
 
-**Check:** Does a static magnetic force change a charged particle's kinetic energy? **Answer:** No; it is perpendicular to the instantaneous velocity.
+**Check:** Does a static magnetic force change a charged particle's kinetic energy?
+
+**Self-check answer:** No; it is perpendicular to the instantaneous velocity.
+
+**Study references:** MIT OpenCourseWare 8.02 Physics II: Electricity and Magnetism (foundational revision; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/; OpenStax University Physics Volume 2: https://openstax.org/details/books/university-physics-volume-2.
 
 **Evidence:** A vector-direction sketch and an induction calculation with flux convention.
 
-## Day 20 — Integrated physics investigation and oral defence
+## Day 20: Integrated physics investigation and oral defence
 
 **Learning outcomes:** select a physical model; combine mechanics, waves, thermal physics or electromagnetism; quantify uncertainty; defend assumptions and limits.
 
