@@ -548,6 +548,8 @@ For p>1, $\int_1^\infty x^{-p}\,dx=\lim_{R\to\infty}[x^{1-p}/(1-p)]_1^R=1/(p-1)$
 - Identify assumptions and counterexamples.
 - Defend a proof orally and respond to a mathematical objection.
 
+**Core study:** The extreme value theorem follows from continuity on a compact domain. In the usual metric on R, a closed bounded interval is compact. The theorem guarantees attainment, but it does not identify the maximising point; calculus can supply that additional information when differentiability assumptions hold.
+
 **Capstone brief**
 
 Let f:[a,b]→R be continuous. Prepare a short proof portfolio establishing that f is bounded and attains a maximum and minimum on [a,b]. Your argument must identify the compactness result being used and distinguish the extreme value theorem from the intermediate value theorem. Then select a concrete continuous function, calculate its extrema, and compare the theorem's guarantee with the explicit calculation.
@@ -561,9 +563,13 @@ Let f:[a,b]→R be continuous. Prepare a short proof portfolio establishing that
 6. Give a counterexample showing why compactness of the domain cannot simply be omitted.
 7. Deliver a five-minute oral defence and answer two questions about hypotheses.
 
-**Worked model**
+**Worked example**
 
 For f(x)=x²−2x on [−1,2], the derivative is 2x−2, so the only interior critical point is x=1. Evaluate f(−1)=3, f(1)=−1 and f(2)=0. The minimum is −1 and maximum is 3. The theorem guarantees extrema exist; the derivative calculation identifies their locations for this example.
+
+**Guided practice:** Write a proof outline for the extreme value theorem application to a continuous function on [0,2]. Mark the exact step where compactness is used.
+
+**Independent work:** Apply the same theorem to g(x)=x³−3x on [−2,2], calculate its extrema, and explain why the theorem guarantees existence before you differentiate.
 
 **Check:** Why does continuity on a compact interval guarantee that a maximum and minimum are attained, rather than merely approached?
 
