@@ -135,29 +135,32 @@ const emailConfigured = () => googleMailBridgeConfigured() || resendConfigured()
 const apiPublicUrl = () => (process.env.API_PUBLIC_URL || "https://nova-api-nnq6.onrender.com").replace(/\/$/, "");
 const frontendPublicUrl = () => (process.env.FRONTEND_ORIGIN || "https://nova-web-qqwc.onrender.com").split(",")[0].trim().replace(/\/$/, "");
 const hashAuthToken = (token: string) => createHash("sha256").update(token).digest("hex");
-async function deliverAuthEmail(to: string, subject: string, link: string, action: string) {
+const escapeEmailHtml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+async function sendNovaEmail(to: string, subject: string, html: string, textBody: string) {
   if (!emailConfigured()) throw new Error("Email delivery is not configured. Configure the Nova Google mail bridge or Resend.");
-  const html = '<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto"><h2>Nova account security</h2><p>Use the link below to ' + action + '. It expires automatically and can be used only once.</p><p><a href="' + link + '">Continue to Nova</a></p><p>If you did not request this, ignore this email.</p></div>';
   if (googleMailBridgeConfigured()) {
     const bridgeUrl = process.env.GOOGLE_APPS_SCRIPT_MAIL_URL || "";
     const bridgeSecret = process.env.GOOGLE_APPS_SCRIPT_SHARED_SECRET || "";
     const response = await fetch(bridgeUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + bridgeSecret },
-      body: JSON.stringify({ secret: bridgeSecret, to, subject, html, text: "Use this link to " + action + ": " + link + "\\n\\nIf you did not request this, ignore this email." })
+      body: JSON.stringify({ secret: bridgeSecret, to, subject, html, text: textBody })
     });
     if (!response.ok) throw new Error("Google mail bridge rejected the message (HTTP " + response.status + ").");
-    const resultText = await response.text();
-    const result = JSON.parse(resultText);
+    const result = JSON.parse(await response.text());
     if (result.ok !== true) throw new Error("Google mail bridge did not confirm delivery acceptance.");
     return;
   }
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: novaEmailFrom(), to: [to], subject, html })
+    body: JSON.stringify({ from: novaEmailFrom(), to: [to], subject, html, text: textBody })
   });
   if (!response.ok) throw new Error("Email provider rejected the message (HTTP " + response.status + ").");
+}
+async function deliverAuthEmail(to: string, subject: string, link: string, action: string) {
+  const html = '<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto"><h2>Nova account security</h2><p>Use the link below to ' + escapeEmailHtml(action) + '. It expires automatically and can be used only once.</p><p><a href="' + escapeEmailHtml(link) + '">Continue to Nova</a></p><p>If you did not request this, ignore this email.</p></div>';
+  await sendNovaEmail(to, subject, html, "Use this link to " + action + ": " + link + "\\n\\nIf you did not request this, ignore this email.");
 }
 async function createAuthToken(userId: string, type: "EMAIL_VERIFICATION" | "PASSWORD_RESET", ttlMs: number) {
   const token = randomUUID() + randomUUID();
@@ -842,20 +845,13 @@ app.post("/api/support", authenticate, supportLimiter, asyncRoute(async (req, re
   let emailQueued = false;
   if (emailConfigured() && process.env.NOVA_SUPPORT_EMAIL) {
     try {
-      const response = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          from: novaEmailFrom(),
-          to: [process.env.NOVA_SUPPORT_EMAIL],
-          subject: "[Nova support] " + parsed.data.subject,
-          text: `Ticket: ${ticketId}\nFrom: ${req.user!.name} <${req.user!.email}>\nCategory: ${parsed.data.category}\n\n${parsed.data.message}`
-        })
-      });
-      emailQueued = response.ok;
-      if (!response.ok) console.error("Nova support email provider rejected a support request (HTTP " + response.status + ").");
-    } catch {
-      console.error("Nova support email delivery failed; request remains in the administrator support queue.");
+      const subject = "[Nova support] " + parsed.data.subject;
+      const textBody = `Ticket: ${ticketId}\\nFrom: ${req.user!.name} <${req.user!.email}>\\nCategory: ${parsed.data.category}\\n\\n${parsed.data.message}`;
+      const html = '<div style="font-family:Arial,sans-serif"><h2>Nova support request</h2><p><strong>Ticket:</strong> ' + escapeEmailHtml(ticketId) + '</p><p><strong>From:</strong> ' + escapeEmailHtml(req.user!.name) + ' &lt;' + escapeEmailHtml(req.user!.email) + '&gt;</p><p><strong>Category:</strong> ' + escapeEmailHtml(parsed.data.category) + '</p><h3>' + escapeEmailHtml(parsed.data.subject) + '</h3><pre style="white-space:pre-wrap">' + escapeEmailHtml(parsed.data.message) + '</pre></div>';
+      await sendNovaEmail(process.env.NOVA_SUPPORT_EMAIL, subject, html, textBody);
+      emailQueued = true;
+    } catch (error) {
+      console.error("Nova support email delivery failed; request remains in the administrator support queue.", error);
     }
   }
   return res.status(202).json({
