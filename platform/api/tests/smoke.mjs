@@ -102,6 +102,7 @@ function assert(condition, message) { if (!condition) throw new Error(message); 
 let learnerId;
 let instructorId;
 let outsiderId;
+let forumAdminId;
 let courseId;
 try {
   let ready = false;
@@ -157,8 +158,11 @@ try {
   assert(instructorReports.status === 403, 'Instructor accounts must not access the administrator-only moderation queue.');
   const instructorModeration = await fetch(base + '/api/forums/threads/' + forumThread.thread.id + '/moderation', { method: 'PATCH', headers: { authorization: 'Bearer ' + instructorToken, 'content-type': 'application/json' }, body: JSON.stringify({ action: 'pin' }) });
   assert(instructorModeration.status === 403, 'Instructor accounts must not receive global forum moderation privileges.');
-  await prisma.user.update({ where: { id: outsiderId }, data: { role: 'ADMIN' } });
-  const forumAdminLogin = await request('/api/auth/login', { method: 'POST', body: { email: 'nova-outsider-' + suffix + '@example.test', password } });
+  const forumAdminEmail = 'nova-forum-admin-' + suffix + '@example.test';
+  const forumAdmin = await request('/api/auth/register', { method: 'POST', body: { name: 'Nova Forum Administrator', email: forumAdminEmail, password } });
+  forumAdminId = forumAdmin.user.id;
+  await prisma.user.update({ where: { id: forumAdminId }, data: { role: 'ADMIN' } });
+  const forumAdminLogin = await request('/api/auth/login', { method: 'POST', body: { email: forumAdminEmail, password } });
   const moderationQueue = await request('/api/forums/moderation/reports', { token: forumAdminLogin.token });
   assert(moderationQueue.reports?.some(item => item.id), 'Administrators must be able to review reported discussion content.');
   await request('/api/forums/replies/' + forumReply.reply.id + '/moderation', { method: 'PATCH', token: forumAdminLogin.token, body: { action: 'hide' } });
@@ -374,6 +378,7 @@ try {
   if (learnerId) await prisma.user.deleteMany({ where: { id: learnerId } }).catch(() => {});
   if (instructorId) await prisma.user.deleteMany({ where: { id: instructorId } }).catch(() => {});
   if (outsiderId) await prisma.user.deleteMany({ where: { id: outsiderId } }).catch(() => {});
+  if (forumAdminId) await prisma.user.deleteMany({ where: { id: forumAdminId } }).catch(() => {});
   server.kill("SIGTERM");
   storageServer.close();
   storedObjects.clear();
