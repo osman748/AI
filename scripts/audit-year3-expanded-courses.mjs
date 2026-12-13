@@ -30,6 +30,12 @@ const courses = [
     file: "lessons/biology/year-3/TEACHING-EXPANSION.md",
     importerPath: "lessons/biology/year-3/TEACHING-EXPANSION.md",
     required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Arts & Humanities",
+    file: "lessons/arts-humanities/year-3/TEACHING-EXPANSION.md",
+    importerPath: "lessons/arts-humanities/year-3/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
   }
 ];
 
