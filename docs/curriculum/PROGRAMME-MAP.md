@@ -1,6 +1,6 @@
 # Nova programme map
 
-Nova offers seven-year learning pathways across Computer Science and eight additional faculties. This map records the intended course sequence. Course availability in the live platform must be checked against the published course catalogue and API health status.
+Nova offers seven-year learning pathways across Computer Science and eight additional faculties. This map records the intended course sequence. Each course now has a 20-day daily teaching sequence, a lesson-linked formative check for every lesson, a course-level mastery assessment and an applied assignment. Course availability in the live platform must be checked against the published course catalogue and API health status.
 
 ## Curriculum quality and resources
 - [Academic quality review standard](./ACADEMIC-QUALITY-REVIEW.md)
