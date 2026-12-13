@@ -11,8 +11,8 @@ The API checks for a configured Google Apps Script bridge first, then falls back
 ## One-time Google setup
 
 1. Sign in to the Google account whose mailbox should send Nova's mail. Prefer a dedicated Nova-owned Google account if available; the sender will be that account's Gmail address with the display name **Nova Learning**.
-2. Open https://script.google.com/home/start and create an Apps Script project named **Nova Learning Mail Bridge**.
-3. Replace the editor contents with the code in the repository file scripts/google-apps-script-mail-bridge.gs.
+2. Open [the Apps Script project creation page](https://script.google.com/home/start) and create a project named **Nova Learning Mail Bridge**.
+3. Open [the exact Nova mail-bridge source file](https://github.com/osman748/AI/blob/main/scripts/google-apps-script-mail-bridge.gs), copy all of its contents, and paste them into the Apps Script editor, replacing the starter function.
 4. In Project Settings → Script Properties, add:
    - Property: NOVA_MAIL_SECRET
    - Value: a newly generated random secret of at least 32 characters. Generate it locally (for example, openssl rand -hex 32). Do not reuse the Render JWT secret.
@@ -25,7 +25,7 @@ The API checks for a configured Google Apps Script bridge first, then falls back
 
 ## Configure Render securely
 
-In the Render dashboard, open the nova-api service → Environment and add these variables. Enter the same secret value into Google Script Properties and Render; do not paste it into GitHub or this chat.
+Open the [Nova API Environment page in Render](https://dashboard.render.com/web/srv-dc5qv6k9v7es73blg7gg#env). Add these variables there. Enter the same secret value into Google Script Properties and Render; do not paste it into GitHub or this chat.
 
 - GOOGLE_APPS_SCRIPT_MAIL_URL = the deployed /exec URL
 - GOOGLE_APPS_SCRIPT_SHARED_SECRET = the generated random secret
@@ -35,7 +35,7 @@ Save changes and let Render deploy. Do not add a personal EMAIL_FROM or a domain
 
 ## Test before enabling mandatory verification
 
-1. Check https://nova-api-nnq6.onrender.com/api/health/ready; the response should show emailConfigured: true only after both Render variables are present and the API has restarted.
+1. Check the [Nova API readiness page](https://nova-api-nnq6.onrender.com/api/health/ready); the response should show emailConfigured: true only after both Render variables are present and the API has restarted.
 2. Register a test learner using an email inbox you control, with a strong unique password. With verification still disabled this tests only registration, not outbound delivery.
 3. To test actual delivery, enable verification only after the deployment is healthy, register a fresh test account, and confirm that the verification message arrives and its single-use link works. Then test password recovery and expired/used-token rejection.
 4. If Gmail rejects the message or quotas are exhausted, keep REQUIRE_EMAIL_VERIFICATION=0; learners must not be locked out by an unavailable email service.
