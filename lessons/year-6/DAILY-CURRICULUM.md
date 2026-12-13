@@ -1,5 +1,8 @@
 # Year 6 — Systems, AI and Reliability Engineering: Daily Curriculum
 
+**Open resources:** [Nova's curated open academic resource catalogue](../../docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](../../docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
+
+
 **Delivery plan:** 20 modules × 5 focused study days = 100 instructional days. Each day assumes a guided 5–6 hour studio block, adjustable to the learner's access to hardware. All cloud, GPU and security exercises have local or simulated alternatives. Never scan or test systems without explicit authorization.
 
 ## Module 1: C++ ownership and atomics
