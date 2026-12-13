@@ -9,17 +9,18 @@ Nova offers seven-year learning pathways across Computer Science and eight addit
 
 ## Year 3 faculty teaching expansions
 
-The following expanded course files are the current import sources for their corresponding Year 3 courses. They replace the generic daily teaching sections for these seven courses when the API curriculum importer runs:
+The following expanded course files are the current import sources for their corresponding Year 3 courses. They replace the generic daily teaching sections for all eight additional faculty courses when the API curriculum importer runs:
 
 - [Mathematics — Year 3, 20-day teaching expansion](../../lessons/mathematics/year-3/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/mathematics/year-3/REVIEW-LOG.md)
 - [Chemistry — Year 3, 20-day teaching expansion](../../lessons/chemistry/year-3/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/chemistry/year-3/REVIEW-LOG.md)
 - [Biology — Year 3, 20-day teaching expansion](../../lessons/biology/year-3/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/biology/year-3/REVIEW-LOG.md)
 - [Arts & Humanities — Year 3, 20-day teaching expansion](../../lessons/arts-humanities/year-3/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/arts-humanities/year-3/REVIEW-LOG.md)
 - [Social Sciences — Year 3, 20-day teaching expansion](../../lessons/social-sciences/year-3/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/social-sciences/year-3/REVIEW-LOG.md)
+- [Business & Management — Year 3, 20-day teaching expansion](../../lessons/business-management/year-3/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/business-management/year-3/REVIEW-LOG.md)
 - [Physics — Year 3, 20-day teaching expansion](../../lessons/physics/year-3/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/physics/year-3/REVIEW-LOG.md)
 - [Engineering — Year 3, 20-day teaching expansion](../../lessons/engineering/year-3/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/engineering/year-3/REVIEW-LOG.md)
 
-These remain instructional drafts pending qualified faculty verification. The generic interdisciplinary file remains the import source for Business & Management until their dedicated teaching expansions are completed.
+These remain instructional drafts pending qualified faculty verification. All eight additional Year 3 faculties now have dedicated teaching expansions. Computer Science retains its separate seven-year curriculum and specialisation pathway.
 
 ## Additional faculties — Years 3–7
 
