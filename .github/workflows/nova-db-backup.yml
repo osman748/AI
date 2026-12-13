@@ -24,6 +24,8 @@ jobs:
           BACKUP_PASSPHRASE: ${{ secrets.NOVA_BACKUP_PASSPHRASE }}
         run: |
           set -euo pipefail
+          # Keep plaintext dumps, decrypted verification copies and passphrase files private.
+          umask 077
           if [ -z "${DATABASE_URL}" ] || [ -z "${BACKUP_PASSPHRASE}" ]; then
             echo "::error::Set NOVA_BACKUP_DATABASE_URL and NOVA_BACKUP_PASSPHRASE in repository secrets."
             exit 1
@@ -33,13 +35,16 @@ jobs:
           printf '%s' "${BACKUP_PASSPHRASE}" > "${passphrase_file}"
           chmod 600 "${passphrase_file}"
           dump="/tmp/nova-${stamp}.dump"
+          decrypted="/tmp/nova-${stamp}.verified.dump"
           encrypted="/tmp/nova-${stamp}.dump.gpg"
+          trap 'rm -f "${dump}" "${decrypted}" "${passphrase_file}" /tmp/nova-restore-list.txt /tmp/nova-encrypted-restore-list.txt' EXIT
           pg_dump --format=custom --no-owner --no-acl "${DATABASE_URL}" --file "${dump}"
           pg_restore --list "${dump}" >/tmp/nova-restore-list.txt
           gpg --batch --yes --pinentry-mode loopback --passphrase-file "${passphrase_file}" --symmetric --cipher-algo AES256 --output "${encrypted}" "${dump}"
-          gpg --batch --yes --pinentry-mode loopback --passphrase-file "${passphrase_file}" --decrypt "${encrypted}" | pg_restore --list >/tmp/nova-encrypted-restore-list.txt
+          # pg_restore needs a seekable custom-format archive; avoid piping GPG output into it.
+          gpg --batch --yes --pinentry-mode loopback --passphrase-file "${passphrase_file}" --output "${decrypted}" --decrypt "${encrypted}"
+          pg_restore --list "${decrypted}" >/tmp/nova-encrypted-restore-list.txt
           test -s /tmp/nova-encrypted-restore-list.txt
-          rm -f "${dump}" "${passphrase_file}" /tmp/nova-restore-list.txt /tmp/nova-encrypted-restore-list.txt
           echo "BACKUP_FILE=${encrypted}" >> "$GITHUB_ENV"
           echo "BACKUP_NAME=nova-${stamp}.dump.gpg" >> "$GITHUB_ENV"
       - name: Upload encrypted backup artifact
