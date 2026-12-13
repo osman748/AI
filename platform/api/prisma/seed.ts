@@ -89,6 +89,30 @@ courses.push({ slug: "biology-foundations", year: 1, discipline: "Biology", titl
 ] });
 
 
+courses.push({ slug: "arts-humanities-foundations", year: 1, discipline: "Arts & Humanities", title: "Arts and Humanities Foundations", description: "A 21-day interdisciplinary pathway across history, philosophy, literature, languages, cultural studies, religion, visual art, music, media, creative practice and public humanities.", lessons: [
+ ["Humanities inquiry", "Interpret texts, objects and practices using evidence and context."],
+ ["Critical reading and sources", "Evaluate provenance, argument, purpose and corroboration."],
+ ["Historical methods", "Analyse chronology, archives and primary sources."],
+ ["Historiography and causation", "Compare historical interpretations and causal mechanisms."],
+ ["Philosophy and logic", "Reconstruct and evaluate arguments."],
+ ["Ethics", "Apply moral frameworks to public dilemmas."],
+ ["Literature and close reading", "Analyse form, voice, imagery and narrative."],
+ ["Rhetoric and communication", "Evaluate persuasion, audience and evidence."],
+ ["Language and linguistics", "Describe language structure, variation and change."],
+ ["Translation and cross-cultural communication", "Interpret meaning across languages and contexts."],
+ ["Anthropology", "Examine cultural practice with reflexivity and ethical care."],
+ ["Comparative religious studies", "Analyse traditions with context and internal diversity."],
+ ["Art history", "Interpret visual form, material and provenance."],
+ ["Music and performance", "Analyse sound, performance and reception."],
+ ["Media and digital culture", "Evaluate framing, provenance and platform influence."],
+ ["Global history", "Trace transregional connections and unequal power."],
+ ["Oral history and memory", "Evaluate testimony, consent and archival ethics."],
+ ["Creative practice", "Develop, critique and revise original work."],
+ ["Public humanities and heritage", "Design accessible and accountable cultural projects."],
+ ["Humanities capstone", "Present a sourced interpretation for a defined audience."]
+] });
+
+
 const assessmentBank = [
   { slug:"year-1-programming-foundations", quiz:{title:"Year 1 Foundations Mastery Check",description:"Formative check on Python execution, data, logic and introductory computer systems. Review explanations and revisit lessons after incorrect answers.",questions:[
     ["What is the most accurate description of a Python interpreter executing a script?",["It executes the program according to Python's language and runtime rules.","It converts every program into native machine code before it runs.","It guarantees the program has no logical errors.","It stores all variables permanently in the operating system."],"It executes the program according to Python's language and runtime rules.","The interpreter executes the program according to Python's language and runtime rules. Successful execution does not prove logical correctness."],
@@ -177,7 +201,15 @@ const assessmentBank = [
     ["What does natural selection require?",["Heritable variation associated with differences in reproductive success in a particular environment.","All individuals to mutate in the same direction.","Organisms to choose traits they need.","A population to stop changing."],"Heritable variation associated with differences in reproductive success in a particular environment.","Selection changes heritable variant frequencies when reproductive success differs in a given environment."],
     ["Why does correlation not establish causation in biological research?",["Confounding, reverse causation and sampling effects can explain an association.","Correlation always means the variables are unrelated.","Only laboratory experiments produce valid biological data.","Causation cannot be studied scientifically."],"Confounding, reverse causation and sampling effects can explain an association.","Research design and converging evidence are needed to support causal interpretation."],
     ["Which practice is required before work involving human participants or biological samples?",["Obtain the appropriate ethics and biosafety review and follow approved procedures.","Collect data first and request consent later.","Publish identifiable data to improve reproducibility.","Assume public interest removes consent requirements."],"Obtain the appropriate ethics and biosafety review and follow approved procedures.","Human-subject and biological-sample work requires prior review, consent and suitable governance."]
-  ]},assignment:{title:"Biology Research Proposal and Evidence Portfolio",maxPoints:100,instructions:"Prepare a biology research proposal using a public or synthetic dataset. Include a bounded question; biological context; sampling unit and variables; data provenance; method and controls; ethical/biosafety boundary; analysis plan; uncertainty; limitations; and reproducibility record. Clearly label synthetic/simulated data. Do not conduct human/animal experiments, pathogen culture or genetic modification. Rubric: biological accuracy 20; research design 20; data/statistical reasoning 15; ethics/biosafety 15; source evaluation 10; analysis/limitations 10; reproducibility/communication 10."}}
+  ]},assignment:{title:"Biology Research Proposal and Evidence Portfolio",maxPoints:100,instructions:"Prepare a biology research proposal using a public or synthetic dataset. Include a bounded question; biological context; sampling unit and variables; data provenance; method and controls; ethical/biosafety boundary; analysis plan; uncertainty; limitations; and reproducibility record. Clearly label synthetic/simulated data. Do not conduct human/animal experiments, pathogen culture or genetic modification. Rubric: biological accuracy 20; research design 20; data/statistical reasoning 15; ethics/biosafety 15; source evaluation 10; analysis/limitations 10; reproducibility/communication 10."}},
+
+  { slug:"arts-humanities-foundations", quiz:{title:"Arts and Humanities Foundations Mastery Check",description:"Formative check on source evaluation, historical method, argument, interpretation and ethics.",questions:[
+    ["What is the strongest reason to evaluate a source's provenance?",["It helps establish who created it, when, for what purpose and under what conditions.","It guarantees the source is true.","It replaces the need to corroborate claims.","It shows whether the source is popular."],"It helps establish who created it, when, for what purpose and under what conditions.","Provenance supports contextual interpretation and assessment of a source's evidential value."],
+    ["What is the difference between validity and soundness in deductive logic?",["Validity concerns whether the conclusion follows from premises; soundness also requires true premises.","Validity means the premises are popular; soundness means the conclusion is emotional.","They are identical terms.","Soundness concerns only grammar."],"Validity concerns whether the conclusion follows from premises; soundness also requires true premises.","A valid argument can have false premises; a sound argument is valid and has true premises."],
+    ["Why should a historian distinguish chronology from causation?",["Events occurring in sequence does not by itself show that one caused the other.","Chronology is never useful.","Historical causes cannot be studied.","Dates are always unreliable."],"Events occurring in sequence does not by itself show that one caused the other.","Causal explanation requires mechanisms and evidence beyond temporal order."],
+    ["What does close reading require?",["Detailed analysis of language, form and structure supported by specific textual evidence.","A plot summary without quotations.","Assuming the narrator speaks for the author.","Ignoring historical and literary context."],"Detailed analysis of language, form and structure supported by specific textual evidence.","Close reading connects precise textual details to a reasoned interpretation."],
+    ["Why is informed consent essential in oral-history work?",["Participants need to understand the purpose, use, access and potential risks of their testimony.","It guarantees every memory is factually accurate.","It removes the need to protect recordings.","It makes every interview public domain."],"Participants need to understand the purpose, use, access and potential risks of their testimony.","Consent and access agreements protect participants and respect control over their contributions."]
+  ]},assignment:{title:"Arts and Humanities Research Project",maxPoints:100,instructions:"Create a humanities research project for a defined audience. Submit a bounded question and context; annotated sources; method; evidence analysis; alternative interpretation; ethical/rights plan; accessibility considerations; prototype, exhibit or essay; and reflective limitations statement. Attribute quotations, images, translations and recordings. Rubric: question/context 15; source quality 20; interpretation/argument 20; method/ethics 15; audience/accessibility 10; citation/rights 10; reflection/communication 10."}}
 
 ];
 
