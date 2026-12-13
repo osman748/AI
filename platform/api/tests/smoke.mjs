@@ -117,7 +117,7 @@ try {
   const openapi = await request("/api/openapi.json");
   assert(openapi.openapi === "3.1.0" && openapi.info?.title === "Nova Learning Platform API", "The public OpenAPI endpoint must serve the Nova API contract.");
   const documentedOperations = Object.values(openapi.paths || {}).reduce((count, path) => count + Object.keys(path).filter(method => ["get", "post", "put", "patch", "delete"].includes(method)).length, 0);
-  assert(documentedOperations === 67, "The OpenAPI contract must document all 67 public and protected REST operations; found " + documentedOperations + ".");
+  assert(documentedOperations === 69, "The OpenAPI contract must document all 69 public and protected REST operations; found " + documentedOperations + ".");
 
   const readiness = await request("/api/health/ready");
   assert(readiness.features?.privateStorageVerified === true, "The API must verify its S3-compatible object-storage connection during startup.");
@@ -150,7 +150,16 @@ try {
   courseId = created.course.id;
   const forumSpaces = await request('/api/forums', { token: learnerToken });
   assert(forumSpaces.categories?.some(item => item.slug === 'university-commons') && forumSpaces.categories?.some(item => item.slug === 'computer-science'), 'The forum directory must include Commons and faculty spaces.');
+  const policyBefore = await request('/api/forums/policy', { token: learnerToken });
+  assert(policyBefore.accepted === false && policyBefore.policyVersion, "New members must see the current community policy as not yet accepted.");
+  const blockedThread = await fetch(base + "/api/forums/university-commons/threads", { method: "POST", headers: { authorization: "Bearer " + learnerToken, "content-type": "application/json" }, body: JSON.stringify({ title: "Blocked until policy acceptance", body: "This post must be rejected until the learner accepts the community rules." }) });
+  assert(blockedThread.status === 428, "The server must block discussion posting until the code of conduct is accepted.");
+  await request("/api/forums/policy/accept", { method: "POST", token: learnerToken });
+  const policyAfter = await request("/api/forums/policy", { token: learnerToken });
+  assert(policyAfter.accepted === true, "The API must persist the current policy acceptance.");
   const forumThread = await request('/api/forums/university-commons/threads', { method: 'POST', token: learnerToken, body: { title: 'Integration discussion thread', body: 'A substantive integration-test post to verify forum persistence and moderation.' } });
+  const blockedReply = await fetch(base + "/api/forums/university-commons/threads/" + forumThread.thread.id + "/replies", { method: "POST", headers: { authorization: "Bearer " + instructorToken, "content-type": "application/json" }, body: JSON.stringify({ body: "This reply must be blocked until the instructor accepts the policy." }) });
+  assert(blockedReply.status === 428, "The server must block replies from members who have not accepted the current code of conduct.");
   const forumReply = await request('/api/forums/university-commons/threads/' + forumThread.thread.id + '/replies', { method: 'POST', token: learnerToken, body: { body: 'A constructive reply used to validate the Nova discussion workflow.' } });
   await request('/api/forums/reports', { method: 'POST', token: learnerToken, body: { targetType: 'REPLY', targetId: forumReply.reply.id, reason: 'Integration report to test moderator review workflow.' } });
   const instructorReports = await fetch(base + '/api/forums/moderation/reports', { headers: { authorization: 'Bearer ' + instructorToken } });
