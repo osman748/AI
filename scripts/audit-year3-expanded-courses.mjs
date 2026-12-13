@@ -1,0 +1,49 @@
+import { readFile } from "node:fs/promises";
+
+const courses = [
+  {
+    discipline: "Mathematics",
+    file: "lessons/mathematics/year-3/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Physics",
+    file: "lessons/physics/year-3/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  }
+];
+
+const importer = await readFile("platform/api/prisma/import-curricula.ts", "utf8");
+const failures = [];
+for (const course of courses) {
+  const source = await readFile(course.file, "utf8");
+  const sections = source.split(/(?=^## Day \d{2}:)/m).filter(section => /^## Day \d{2}:/m.test(section));
+  const numbers = sections.map(section => Number(section.match(/^## Day (\d{2}):/m)?.[1]));
+  if (sections.length !== 20 || numbers.some((number, index) => number !== index + 1)) {
+    failures.push(`${course.discipline}: expected exactly 20 sequential daily sections; found ${sections.length} [${numbers.join(", ")}]`);
+  }
+  for (const [index, section] of sections.entries()) {
+    const title = section.split("\n")[0];
+    for (const label of course.required) {
+      if (!section.includes(`**${label}:**`)) failures.push(`${course.discipline} ${title}: missing ${label}`);
+    }
+    const referenceBlock = section.match(/\*\*Study references:\*\*([\s\S]*?)(?=\n\*\*|$)/)?.[1] || "";
+    if (!/https:\/\//.test(referenceBlock)) failures.push(`${course.discipline} ${title}: no day-level HTTPS reference`);
+    const answer = section.match(/\*\*Self-check answer:\*\*\s*([\s\S]*?)(?=\n\*\*Study references:\*\*|$)/)?.[1]?.trim() || "";
+    if (answer.length < 25) failures.push(`${course.discipline} ${title}: self-check answer is too short`);
+    if (section.length < 650) failures.push(`${course.discipline} ${title}: lesson body is too short to support the course standard`);
+    if (/Select a bounded problem|Prepare an evidence-led exercise|Define the principal concept in your own words/i.test(section)) {
+      failures.push(`${course.discipline} ${title}: generic placeholder language detected`);
+    }
+  }
+  const mapped = importer.includes(`${course.discipline}: "lessons/${course.discipline === "Mathematics" ? "mathematics" : "physics"}/year-3/TEACHING-EXPANSION.md"`);
+  if (!mapped) failures.push(`${course.discipline}: importer mapping is missing`);
+  console.log(`${course.discipline}: ${sections.length}/20 daily lessons; ${sections.filter(section => section.includes("**Self-check answer:**") && section.includes("**Study references:**")).length}/20 answer-and-reference complete.`);
+}
+
+if (failures.length) {
+  for (const failure of failures) console.error("FAIL: " + failure);
+  process.exitCode = 1;
+} else {
+  console.log("PASS: Year 3 Mathematics and Physics each contain 20 sequential, importer-mapped lessons with worked teaching, keyed formative checks and day-level references.");
+}
