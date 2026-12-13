@@ -34,6 +34,8 @@ jobs:
         run: node scripts/audit-years-3-to-7-faculties.mjs
       - name: Audit course-specific Years 3–7 assignments and rubrics
         run: node scripts/audit-assignment-packs.mjs
+      - name: Audit targeted course mastery questions across Years 3–7
+        run: node scripts/audit-course-assessment-packs.mjs
 
   frontend:
     runs-on: ubuntu-latest
