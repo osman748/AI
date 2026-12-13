@@ -1,5 +1,8 @@
 # Chemistry Foundations — 22-Day General Chemistry Curriculum
 
+**Open resources:** [Nova's curated open academic resource catalogue](../../docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](../../docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
+
+
 **Programme position:** Introductory general chemistry pathway. It supports later study in chemical sciences, materials, environmental science, biology and engineering; it is not a substitute for supervised laboratory training, professional chemical analysis or an accredited degree.
 
 **Delivery model:** 22 instructional days. Each lesson includes prerequisite knowledge, conceptual instruction, a worked example, guided practice, independent practice, a knowledge check, assessable mastery evidence and open reference starting points.
