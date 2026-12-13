@@ -13,6 +13,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Explain why testing one hundred cases cannot establish a universal theorem.
 **Study references:** OpenStax *Precalculus*; MIT OpenCourseWare 18.06 and proof-oriented discrete mathematics materials.
 
+**Extended instruction and practical:** Separate a statement's hypotheses from its conclusion before attempting a proof. Practise direct proof, contrapositive, contradiction and induction, and identify which method fits the logical form. In a proof clinic, annotate every inference and mark where a definition is used. **Evidence:** submit two complete proofs and one counterexample, each with a short explanation of why the argument is valid. **Further study:** [Book of Proof](https://www.people.vcu.edu/~rhammack/BookOfProof/) (free online text) and [MIT 6.042J Mathematics for Computer Science](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/).
+
 ## Mathematics · Day 02: Linear algebra and vector spaces
 **Learning outcomes:** interpret vectors, linear combinations, span and linear independence.
 **Core study:** Vectors represent quantities with components. A linear combination scales and adds vectors; a set spans a space when every vector in that space can be expressed by such a combination.
@@ -20,6 +22,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Test whether (1,2) and (2,4) are linearly independent; justify the result using a scalar equation.
 **Check:** Distinguish span from linear independence.
 **Study references:** 3Blue1Brown *Essence of Linear Algebra*; MIT OCW 18.06.
+
+**Extended instruction and practical:** Test whether a proposed set is a subspace by checking the zero vector, closure under addition and closure under scalar multiplication. Connect span, basis and dimension: a basis is an independent spanning set, not merely a convenient list of vectors. Use row reduction to verify independence. **Evidence:** submit a subspace test, a basis for a stated span and a geometric sketch. **Further study:** [MIT 18.06 Linear Algebra](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) and [3Blue1Brown Linear Algebra](https://www.3blue1brown.com/topics/linear-algebra/).
 
 ## Mathematics · Day 03: Matrices and linear systems
 **Learning outcomes:** perform matrix operations and interpret a system geometrically.
@@ -29,6 +33,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Explain what a pivot column indicates.
 **Study references:** OpenStax *Calculus Volume 3*; MIT OCW 18.06.
 
+**Extended instruction and practical:** Use Gaussian elimination to classify a system as having one solution, no solution or infinitely many solutions. Explain the role of pivots, free variables and rank; do not infer uniqueness merely because a matrix is square. Repeat the calculation in GNU Octave and compare exact row operations with floating-point output. **Evidence:** provide the augmented matrix, row-reduction steps and a check by substitution. **Further study:** [GNU Octave](https://octave.org/) and [MIT 18.06](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/).
+
 ## Mathematics · Day 04: Eigenvalues and applications
 **Learning outcomes:** explain eigenvectors and eigenvalues and compute a simple example.
 **Core study:** For a square matrix A, a nonzero vector v is an eigenvector when Av=λv. The direction is preserved while its magnitude is scaled or reversed.
@@ -36,6 +42,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Find eigenvalues of a 2×2 diagonal matrix and interpret repeated eigenvalues carefully.
 **Check:** Why must an eigenvector be nonzero?
 **Study references:** MIT OCW 18.06; 3Blue1Brown linear algebra series.
+
+**Extended instruction and practical:** Interpret an eigenvector as a direction preserved by a linear transformation and an eigenvalue as its scale factor. Calculate eigenpairs for a 2×2 matrix, then test diagonalisation and explain what changes when eigenvalues repeat or the matrix is not diagonalisable. Apply the idea to a simple transition matrix. **Evidence:** submit the characteristic polynomial, eigenvectors and a short stability interpretation. **Further study:** [MIT 18.06 eigenvalue lectures](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) and [GNU Octave](https://octave.org/).
 
 ## Mathematics · Day 05: Multivariable functions and partial derivatives
 **Learning outcomes:** read a function of several variables and compute partial derivatives.
@@ -45,6 +53,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** State what is held constant in a partial derivative.
 **Study references:** OpenStax *Calculus Volume 3*; MIT OCW 18.02.
 
+**Extended instruction and practical:** Interpret a partial derivative as a rate of change while other variables are held fixed. Compare partial derivatives with the total differential and directional derivative; use contour plots to connect the gradient to the direction of steepest increase. **Evidence:** calculate a gradient at a point, estimate a directional derivative and explain the units of each quantity. **Further study:** [OpenStax Calculus Volume 3](https://openstax.org/details/books/calculus-volume-3) and [GeoGebra 3D Calculator](https://www.geogebra.org/3d).
+
 ## Mathematics · Day 06: Optimisation and constrained reasoning
 **Learning outcomes:** identify stationary points and explain the role of constraints.
 **Core study:** Optimisation seeks extrema of an objective over a feasible set. First-order conditions locate candidates; second-order analysis and boundary checks help classify them.
@@ -52,6 +62,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Optimise a simple rectangular-area model with a fixed perimeter; state the domain.
 **Check:** Why can an unconstrained stationary point fail to solve a constrained problem?
 **Study references:** OpenStax *Calculus Volume 3*; MIT OCW optimisation notes.
+
+**Extended instruction and practical:** Distinguish an unconstrained stationary point from a constrained optimum. Use the Hessian to classify local behaviour and Lagrange multipliers to handle an equality constraint; state when boundary checks are also required. Model a simple resource-allocation problem and test how the solution changes when a constraint is tightened. **Evidence:** submit the objective, constraints, stationary conditions and a reasonableness check. **Further study:** [MIT 18.06](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) and [SageMath](https://www.sagemath.org/).
 
 ## Mathematics · Day 07: Probability distributions
 **Learning outcomes:** distinguish discrete and continuous random variables and calculate expectations.
@@ -61,6 +73,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why can an expected value be non-integer?
 **Study references:** OpenStax *Introductory Statistics*; Harvard Stat 110.
 
+**Extended instruction and practical:** Identify the support, parameters, expectation and variance of discrete and continuous random variables. Compare Bernoulli, binomial, Poisson and normal models, and explain why a distributional assumption must be justified by the data-generating process. **Evidence:** choose a model for a stated scenario, calculate a probability and explain one limitation. **Further study:** [OpenIntro Statistics](https://www.openintro.org/book/os/) and [R Project](https://www.r-project.org/).
+
 ## Mathematics · Day 08: Statistical inference
 **Learning outcomes:** interpret sampling distributions, confidence intervals and hypothesis tests.
 **Core study:** Inference quantifies uncertainty under a sampling model. A p-value is the probability, assuming the null and model, of data at least as extreme as observed; it is not the probability the null is true.
@@ -68,6 +82,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Critique a report that calls p=0.04 a 96% chance that its hypothesis is correct.
 **Check:** Name two assumptions that can undermine an interval.
 **Study references:** OpenIntro *Statistics*; OpenStax *Introductory Statistics*.
+
+**Extended instruction and practical:** Distinguish a population parameter from a sample statistic. Build and interpret a confidence interval, state the null and alternative hypotheses, and explain what a p-value does and does not mean. Check assumptions before interpreting a test; statistical significance is not the same as practical importance. **Evidence:** submit a short analysis with assumptions, interval, test result and plain-language conclusion. **Further study:** [OpenIntro Statistics](https://www.openintro.org/book/os/) and [JASP](https://jasp-stats.org/).
 
 ## Mathematics · Day 09: Numerical methods and error
 **Learning outcomes:** explain approximation error and apply a basic iterative method.
@@ -77,6 +93,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why does a small residual not always guarantee a small solution error?
 **Study references:** *Fundamentals of Numerical Computation* (Driscoll & Braun); MIT OCW numerical methods.
 
+**Extended instruction and practical:** Compare bisection and Newton's method for root finding, and explain convergence, stopping criteria, conditioning and round-off. Use a deliberately ill-conditioned example to show why a small residual does not always imply a small error in the solution. **Evidence:** submit iteration tables, an error estimate and a method-selection justification. **Further study:** [GNU Octave](https://octave.org/) and [NIST Digital Library of Mathematical Functions](https://dlmf.nist.gov/).
+
 ## Mathematics · Day 10: Discrete structures and graph theory
 **Learning outcomes:** model networks with graphs and distinguish paths, cycles and connectivity.
 **Core study:** A graph consists of vertices and edges. Directed/undirected and weighted/unweighted choices encode different relationships.
@@ -85,6 +103,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** What property makes a tree different from a general connected graph?
 **Study references:** MIT OCW 6.042J; *Discrete Mathematics and Its Applications* (Rosen).
 
+**Extended instruction and practical:** Represent a network using vertices, edges, adjacency lists and matrices. Compare breadth-first search, depth-first search and shortest-path reasoning, and distinguish a tree from a general connected graph. **Evidence:** model a small Ghanaian transport or campus network, calculate a shortest route and discuss how an unavailable edge changes the result. **Further study:** [OpenDSA](https://opendsa-server.cs.vt.edu/) and [MIT 6.042J](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/).
+
 ## Mathematics · Day 11: Mathematical modelling and sensitivity
 **Learning outcomes:** formulate a model, state assumptions and test parameter sensitivity.
 **Core study:** A model is a purposeful simplification, not reality itself. Sensitivity analysis asks how outputs change when inputs or assumptions change.
@@ -92,6 +112,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Write a model for household energy use; list omitted variables and explain likely bias.
 **Check:** Why should model assumptions be reported alongside results?
 **Study references:** SIAM educational modelling resources; OpenStax quantitative texts.
+
+**Extended instruction and practical:** Translate a real question into variables, parameters, equations and explicit assumptions. Perform dimensional checks and vary one parameter at a time to identify sensitivity; distinguish uncertainty in inputs from uncertainty in model structure. **Evidence:** submit a one-page model card containing assumptions, parameter ranges, sensitivity results and limitations. **Further study:** [OpenStax Calculus](https://openstax.org/subjects/math) and [R Project](https://www.r-project.org/).
 
 ## Mathematics · Day 12: Year 2 synthesis and reproducible investigation
 **Learning outcomes:** integrate proof, linear algebra, calculus, probability and computation in a defensible analysis.
@@ -102,6 +124,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Assessment:** Portfolio: proof, matrix problem, optimisation model, uncertainty analysis and reflective limitations statement.
 **Study references:** OpenIntro Statistics; MIT OCW 18.06/18.02; *Fundamentals of Numerical Computation*.
 
+**Extended instruction and practical:** Combine proof, linear algebra, probability, inference and numerical computation in one small investigation. Keep source data, assumptions, calculations and plots in a reproducible notebook; another learner should be able to rerun the work and obtain the same result. **Evidence:** submit the notebook, a concise report and a reflection identifying one limitation. **Further study:** [Jupyter](https://jupyter.org/) and [Zotero](https://www.zotero.org/).
+
 ## Physics · Day 01: Mathematical tools and physical modelling
 **Learning outcomes:** use vectors, dimensions and approximations to represent physical systems.
 **Core study:** Physical models connect measurable quantities through assumptions. Dimensional consistency is necessary but not sufficient for correctness.
@@ -109,6 +133,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Resolve a force into perpendicular components and state the chosen coordinate system.
 **Check:** What can dimensional analysis detect, and what can it not prove?
 **Study references:** OpenStax *University Physics Volume 1*; MIT OCW 8.01.
+
+**Extended instruction and practical:** Choose a coordinate system before resolving vectors and state the idealisations in the model (point mass, rigid body, negligible drag or steady state). Use dimensional analysis to detect inconsistent equations, then explain why dimensional agreement alone cannot prove a model. **Evidence:** submit a free-body diagram, unit check and assumptions table. **Further study:** [OpenStax University Physics](https://openstax.org/details/books/university-physics-volume-1) and [PhET](https://phet.colorado.edu/).
 
 ## Physics · Day 02: Rotational dynamics
 **Learning outcomes:** calculate torque and relate angular acceleration to moment of inertia.
@@ -118,6 +144,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why does moving mass farther from an axis increase rotational inertia?
 **Study references:** OpenStax *University Physics Volume 1*; MIT OCW 8.01.
 
+**Extended instruction and practical:** Relate torque to angular acceleration through the moment of inertia and distinguish torque from angular momentum. Compare a solid disk and a hoop with equal mass and radius, then explain how mass distribution changes rotational response. **Evidence:** submit a free-body diagram, torque balance and calculation with SI units. **Further study:** [OpenStax University Physics Volume 1](https://openstax.org/details/books/university-physics-volume-1) and [Tracker](https://physlets.org/tracker/).
+
 ## Physics · Day 03: Oscillations and resonance
 **Learning outcomes:** model simple harmonic motion and identify resonance conditions.
 **Core study:** Restoring forces proportional to displacement produce simple harmonic motion. Damping removes energy; driving can amplify response near resonance.
@@ -125,6 +153,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Predict how doubling mass changes the oscillation period when the spring constant is fixed.
 **Check:** Distinguish natural frequency from driving frequency.
 **Study references:** OpenStax *University Physics Volume 1*; MIT OCW 8.03.
+
+**Extended instruction and practical:** Compare free, damped and driven oscillations. Identify how damping changes amplitude and resonance width; do not treat resonance as unlimited growth because real systems dissipate energy. **Evidence:** use a spring-mass or pendulum simulation to plot displacement against time and estimate period and damping. **Further study:** [PhET](https://phet.colorado.edu/) and [OpenStax University Physics](https://openstax.org/details/books/university-physics-volume-1).
 
 ## Physics · Day 04: Waves and Fourier ideas
 **Learning outcomes:** relate wave speed, frequency and wavelength and interpret superposition.
@@ -134,6 +164,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Does a wave transport matter over a full cycle in a uniform medium?
 **Study references:** OpenStax *University Physics Volume 1*; MIT OCW 8.03.
 
+**Extended instruction and practical:** Connect wavelength, frequency, phase and propagation speed, then interpret superposition and standing-wave boundary conditions. Use a simple Fourier decomposition to show how a complex periodic signal can be represented by sinusoidal components. **Evidence:** submit a labelled wave diagram and a short spectrum interpretation. **Further study:** [PhET Wave Interference](https://phet.colorado.edu/en/simulations/wave-interference) and [MIT OCW 8.03](https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/).
+
 ## Physics · Day 05: Thermodynamic laws
 **Learning outcomes:** apply energy conservation and distinguish state variables from path-dependent quantities.
 **Core study:** The first law relates internal-energy change to heat and work under a stated sign convention. The second law constrains spontaneous processes and entropy.
@@ -141,6 +173,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Analyse an idealised cycle and identify where waste heat must be rejected.
 **Check:** Why can heat not be treated as a state property?
 **Study references:** OpenStax *University Physics Volume 2*; MIT OCW 2.005.
+
+**Extended instruction and practical:** State the system boundary and sign convention before applying the first law. Distinguish heat, work and internal energy, and use the second law to explain why energy conservation does not imply that all energy is available for useful work. **Evidence:** solve a simple cycle and annotate energy transfers on a PV diagram. **Further study:** [OpenStax University Physics Volume 2](https://openstax.org/details/books/university-physics-volume-2) and [MIT OCW thermodynamics](https://ocw.mit.edu/).
 
 ## Physics · Day 06: Electric fields and potential
 **Learning outcomes:** distinguish field and potential and apply superposition.
@@ -150,6 +184,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Can electric potential be zero where electric field is nonzero?
 **Study references:** OpenStax *University Physics Volume 2*; MIT OCW 8.02.
 
+**Extended instruction and practical:** Distinguish electric field as force per unit charge from electric potential as energy per unit charge. Use equipotential lines to infer field direction and compare the field of a point charge with a parallel-plate approximation. **Evidence:** submit field-line and equipotential sketches with a calculation and boundary assumptions. **Further study:** [PhET Charges and Fields](https://phet.colorado.edu/en/simulations/charges-and-fields) and [OpenStax University Physics Volume 2](https://openstax.org/details/books/university-physics-volume-2).
+
 ## Physics · Day 07: Circuits and transient response
 **Learning outcomes:** analyse RC circuits and explain time constants.
 **Core study:** Kirchhoff's laws express charge conservation and energy conservation in lumped circuits. Capacitor voltage changes exponentially in a first-order RC response.
@@ -157,6 +193,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Sketch charging voltage at t=τ and t=3τ; state approximate fractions of final voltage.
 **Check:** What physical change occurs when capacitance increases?
 **Study references:** OpenStax *University Physics Volume 2*; MIT OCW 8.02.
+
+**Extended instruction and practical:** Apply Kirchhoff's laws with a consistent current direction, then interpret the time constant of an RC circuit as the scale over which voltage changes. Compare the ideal model with component tolerance and measurement loading. **Evidence:** simulate a low-voltage RC response and submit a labelled graph with fitted time constant. **Further study:** [Falstad Circuit Simulator](https://www.falstad.com/circuit/) and [PhET Circuit Construction Kit](https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc).
 
 ## Physics · Day 08: Magnetism and induction
 **Learning outcomes:** explain magnetic forces and Faraday's law.
@@ -166,6 +204,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Why is a changing flux central to induction?
 **Study references:** OpenStax *University Physics Volume 2*; MIT OCW 8.02.
 
+**Extended instruction and practical:** Use the right-hand rule to establish magnetic-force direction and Faraday's law to relate changing magnetic flux to induced emf. Explain Lenz's law as a consequence of energy conservation rather than a memorised direction rule. **Evidence:** model a coil-and-magnet experiment and predict how speed, turns and orientation affect the induced signal. **Further study:** [PhET Faraday's Electromagnetic Lab](https://phet.colorado.edu/en/simulations/faradays-electromagnetic-lab) and [OpenStax University Physics Volume 2](https://openstax.org/details/books/university-physics-volume-2).
+
 ## Physics · Day 09: Geometrical and physical optics
 **Learning outcomes:** apply ray diagrams and explain interference/diffraction limits.
 **Core study:** Ray optics approximates propagation when features are large relative to wavelength. Wave optics explains interference and diffraction.
@@ -173,6 +213,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Draw a converging-lens ray diagram for an object beyond twice the focal length.
 **Check:** When does a ray approximation become unreliable?
 **Study references:** OpenStax *University Physics Volume 3*.
+
+**Extended instruction and practical:** Distinguish ray optics from wave optics and state when each approximation is valid. Use the thin-lens equation with a sign convention, then explain diffraction and interference where aperture size is comparable to wavelength. **Evidence:** construct a ray diagram and interpret a double-slit or diffraction simulation. **Further study:** [PhET Bending Light](https://phet.colorado.edu/en/simulations/bending-light) and [OpenStax University Physics Volume 3](https://openstax.org/details/books/university-physics-volume-3).
 
 ## Physics · Day 10: Modern physics foundations
 **Learning outcomes:** interpret photon energy, matter waves and quantisation.
@@ -182,6 +224,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** What observation challenges a purely classical wave explanation of photoemission?
 **Study references:** OpenStax *University Physics Volume 3*; MIT OCW 8.04.
 
+**Extended instruction and practical:** Explain why classical models fail for selected atomic and photoelectric observations. Relate photon energy to frequency and distinguish a model's predictive success from a complete physical explanation. **Evidence:** interpret a photoelectric-effect dataset and identify which observations support the quantum model. **Further study:** [PhET Photoelectric Effect](https://phet.colorado.edu/en/simulations/photoelectric) and [OpenStax University Physics Volume 3](https://openstax.org/details/books/university-physics-volume-3).
+
 ## Physics · Day 11: Experimental design and uncertainty
 **Learning outcomes:** plan a controlled measurement and report uncertainty transparently.
 **Core study:** Random and systematic effects require different treatment. Calibration, repeated measurements, uncertainty propagation and clear plots support reproducibility.
@@ -189,6 +233,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Practice:** Design an experiment to estimate g using video timing; identify confounders and calibration steps.
 **Check:** Why do repeated measurements not remove a fixed calibration bias?
 **Study references:** NIST measurement uncertainty guidance; OpenStax laboratory materials.
+
+**Extended instruction and practical:** Separate random uncertainty, systematic bias and instrument resolution. Plan repeated measurements, calculate mean and spread, and propagate uncertainty through a derived quantity using an appropriate approximation. **Evidence:** submit a lab notebook page, uncertainty budget and a graph with units and error bars. **Further study:** [NIST measurement resources](https://www.nist.gov/pml) and [OpenStax University Physics](https://openstax.org/details/books/university-physics-volume-1).
 
 ## Physics · Day 12: Physics investigation and synthesis
 **Learning outcomes:** connect a model, measurement, uncertainty and physical interpretation.
@@ -198,6 +244,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Check:** Distinguish agreement within uncertainty from proof of a model.
 **Assessment:** Reproducible experimental report using safe, low-voltage or simulation-based apparatus.
 **Study references:** OpenStax University Physics; NIST uncertainty guidance.
+
+**Extended instruction and practical:** Frame a testable question, identify independent/dependent variables and specify controls before collecting or simulating data. Compare a theoretical prediction with observed values and discuss model limitations. **Evidence:** submit a reproducible mini-report with method, raw data, calculations, uncertainty and conclusion. **Further study:** [Tracker Video Analysis](https://physlets.org/tracker/) and [PhET](https://phet.colorado.edu/).
 
 ## Engineering · Day 01: Requirements and systems architecture
 **Learning outcomes:** translate stakeholder needs into verifiable engineering requirements.
@@ -797,6 +845,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Compare gradient-based stationary conditions with constrained Lagrange conditions. Work a two-variable problem, check the Hessian and test boundary points before claiming a global optimum. **Evidence:** submit a fully annotated derivation and a plot of the feasible region. **Further study:** [SageMath](https://www.sagemath.org/) and [GeoGebra](https://www.geogebra.org/).
+
 
 ## Mathematics · Day 14: Probability distributions and expectation: Applied problem-solving and evidence review
 
@@ -813,6 +863,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Derive expectation and variance for a discrete example, then compare a binomial model with a Poisson approximation and state the conditions under which the approximation is reasonable. **Evidence:** submit calculations, a simulation and a brief comparison between theoretical and simulated frequencies. **Further study:** [OpenIntro Statistics](https://www.openintro.org/book/os/) and [R](https://www.r-project.org/).
 
 
 ## Mathematics · Day 15: Statistical estimation and confidence intervals: Advanced concept and worked method
@@ -831,6 +883,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Compare point estimates with interval estimates and explain how sample size and variability affect interval width. Use a bootstrap resampling exercise to explore uncertainty without treating resamples as new independent observations. **Evidence:** submit the estimate, interval, assumptions and a bootstrap plot. **Further study:** [OpenIntro Statistics](https://www.openintro.org/book/os/) and [JASP](https://jasp-stats.org/).
+
 
 ## Mathematics · Day 16: Numerical integration and root finding: Applied problem-solving and evidence review
 
@@ -847,6 +901,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Compare trapezoidal and Simpson integration on a smooth function and discuss how step size affects approximation error. For root finding, compare bisection's reliability with Newton's faster local convergence. **Evidence:** provide a convergence table and justify a stopping tolerance for the problem. **Further study:** [GNU Octave](https://octave.org/) and [NIST DLMF](https://dlmf.nist.gov/).
 
 
 ## Mathematics · Day 17: Differential equations and stability: Advanced concept and worked method
@@ -865,6 +921,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Interpret a first-order differential equation as a rule for how a state changes over time. Solve a simple linear model, identify equilibrium points and use a direction field to discuss stability. **Evidence:** submit an analytic solution, a numerical approximation and a comparison of their errors. **Further study:** [OpenStax Calculus Volume 3](https://openstax.org/details/books/calculus-volume-3) and [GNU Octave](https://octave.org/).
+
 
 ## Mathematics · Day 18: Linear transformations and eigenstructure: Applied problem-solving and evidence review
 
@@ -881,6 +939,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Connect matrix multiplication to composition of transformations. Use eigenstructure to explain invariant directions and repeated application of a matrix; test a transition matrix while checking whether its entries and column/row convention are consistent. **Evidence:** submit a diagram, eigen-analysis and interpretation of long-run behaviour. **Further study:** [MIT 18.06](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) and [3Blue1Brown](https://www.3blue1brown.com/topics/linear-algebra/).
 
 
 ## Mathematics · Day 19: Mathematical modelling and sensitivity analysis: Advanced concept and worked method
@@ -899,6 +959,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Use local sensitivity, scenario analysis and parameter sweeps to distinguish robust conclusions from fragile ones. Record the range over which the model remains meaningful and identify when a nonlinear effect invalidates a linear approximation. **Evidence:** submit a sensitivity chart, parameter table and limitations statement. **Further study:** [R](https://www.r-project.org/) and [Jupyter](https://jupyter.org/).
+
 
 ## Mathematics · Day 20: Proof writing and counterexamples: Applied problem-solving and evidence review
 
@@ -915,6 +977,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Revise a proof for logical completeness, not rhetorical confidence. Test a universal claim by identifying its quantifiers and constructing the smallest counterexample; use induction only after defining the base case and induction hypothesis precisely. **Evidence:** submit one polished proof, one refutation and a peer-review checklist. **Further study:** [Book of Proof](https://www.people.vcu.edu/~rhammack/BookOfProof/) and [MIT 6.042J](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/).
 
 
 ## Physics · Day 13: Electrostatic fields and potential: Advanced concept and worked method
@@ -933,6 +997,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Use superposition to combine fields from multiple charges and distinguish the vector sum of fields from the scalar sum of potentials. Test a symmetric arrangement before attempting a general configuration. **Evidence:** submit a field map and an explanation of symmetry assumptions. **Further study:** [PhET Charges and Fields](https://phet.colorado.edu/en/simulations/charges-and-fields) and [OpenStax University Physics Volume 2](https://openstax.org/details/books/university-physics-volume-2).
+
 
 ## Physics · Day 14: Magnetic forces and induction: Applied problem-solving and evidence review
 
@@ -949,6 +1015,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Apply magnetic force to a moving charge and current-carrying wire, then calculate induced emf from a changing flux. State orientation and sign conventions explicitly. **Evidence:** submit a diagram, numerical solution and a prediction for how changing coil turns affects the result. **Further study:** [PhET Faraday's Electromagnetic Lab](https://phet.colorado.edu/en/simulations/faradays-electromagnetic-lab).
 
 
 ## Physics · Day 15: Geometrical and wave optics: Advanced concept and worked method
@@ -967,6 +1035,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Compare image formation in lenses with interference and diffraction patterns. Use a ray approximation for imaging, then identify where the wave model is necessary to explain resolution limits. **Evidence:** submit a lens calculation and a diffraction interpretation using stated wavelength and aperture. **Further study:** [PhET Bending Light](https://phet.colorado.edu/en/simulations/bending-light) and [OpenStax University Physics Volume 3](https://openstax.org/details/books/university-physics-volume-3).
+
 
 ## Physics · Day 16: Quantum models and atomic spectra: Applied problem-solving and evidence review
 
@@ -983,6 +1053,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Relate discrete spectral lines to quantised energy differences and use ΔE=hf to calculate photon frequency or wavelength. Explain why an emission spectrum is a fingerprint of allowed transitions, while avoiding claims that one line alone uniquely identifies a sample. **Evidence:** analyse a simple spectrum and document uncertainty. **Further study:** [NIST Atomic Spectra Database](https://physics.nist.gov/asd) and [PhET Models of the Hydrogen Atom](https://phet.colorado.edu/).
 
 
 ## Physics · Day 17: Thermodynamic cycles and entropy: Advanced concept and worked method
@@ -1001,6 +1073,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Compare reversible and irreversible processes and interpret entropy change for a system and surroundings. Use a heat-engine cycle to calculate efficiency and explain why no real engine reaches the ideal limit. **Evidence:** submit a PV-cycle sketch, energy balance and an efficiency comparison. **Further study:** [OpenStax University Physics Volume 2](https://openstax.org/details/books/university-physics-volume-2) and [MIT OCW](https://ocw.mit.edu/).
+
 
 ## Physics · Day 18: Measurement uncertainty and error propagation: Applied problem-solving and evidence review
 
@@ -1017,6 +1091,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Propagate independent uncertainties through products, quotients and powers using relative uncertainty, and explain when correlated errors require a different treatment. Distinguish significant figures from uncertainty itself. **Evidence:** submit an uncertainty calculation and a short interpretation of whether two measured values agree within uncertainty. **Further study:** [NIST measurement resources](https://www.nist.gov/pml).
 
 
 ## Physics · Day 19: Computational modelling of physical systems: Advanced concept and worked method
@@ -1035,6 +1111,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
 
+**Extended instruction and practical:** Translate a physical law into a numerical update rule, check units and compare time-step sensitivity. Identify numerical instability and distinguish discretisation error from model error. **Evidence:** submit code or spreadsheet, parameter table, convergence comparison and a plot. **Further study:** [GNU Octave](https://octave.org/) and [Jupyter](https://jupyter.org/).
+
 
 ## Physics · Day 20: Experimental design and technical reporting: Applied problem-solving and evidence review
 
@@ -1051,6 +1129,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Self-check answer:** A defensible response states the relevant assumptions, uses a method suited to the question, shows transparent reasoning, verifies the result and identifies uncertainty or conditions where the method may fail.
 
 **Study references:** Use the relevant subject chapters in OpenStax, MIT OpenCourseWare, Chemistry LibreTexts, NCBI/EMBL-EBI, Stanford Encyclopedia of Philosophy, World Bank/Ghana Statistical Service, or the appropriate institutional source. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+**Extended instruction and practical:** Write a method that another learner could reproduce, including apparatus or simulation settings, calibration, variables, safety, raw-data handling and uncertainty analysis. Present results without overstating causality or precision. **Evidence:** submit a concise lab report with abstract, method, results, discussion, limitations and references. **Further study:** [NIST](https://www.nist.gov/pml) and [Tracker](https://physlets.org/tracker/).
 
 
 ## Engineering · Day 13: Control-system response and stability: Advanced concept and worked method
