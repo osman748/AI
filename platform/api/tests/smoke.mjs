@@ -138,10 +138,10 @@ try {
   const instructorLogin = await request("/api/auth/login", { method: "POST", body: { email: instructorEmail, password } });
   const instructorToken = instructorLogin.token;
   const learnerToken = learner.token;
-  const support = await request("/api/support", { method: "POST", token: learnerToken, body: {
+  const supportMailResult = await request("/api/support", { method: "POST", token: learnerToken, body: {
     category: "OTHER", subject: "Mail bridge support integration", message: "Confirm that Nova support messages use the configured Google mail bridge."
   }});
-  assert(support.emailQueued === true && deliveredMail.length === 2, "Support forwarding must dispatch through the configured mail bridge.");
+  assert(supportMailResult.emailQueued === true && deliveredMail.length === 2, "Support forwarding must dispatch through the configured mail bridge.");
   assert(deliveredMail[1].to === supportEmail && deliveredMail[1].subject.includes("Mail bridge support integration") && deliveredMail[1].text.includes("configured Google mail bridge"), "The support mail bridge must receive the configured destination and support ticket content.");
   const created = await request("/api/instructor/courses", { method: "POST", token: instructorToken, body: {
     slug: `integration-${suffix}`, year: 1, title: "Integration Test Programme",
