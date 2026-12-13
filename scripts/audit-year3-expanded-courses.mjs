@@ -36,6 +36,12 @@ const courses = [
     file: "lessons/arts-humanities/year-3/TEACHING-EXPANSION.md",
     importerPath: "lessons/arts-humanities/year-3/TEACHING-EXPANSION.md",
     required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Social Sciences",
+    file: "lessons/social-sciences/year-3/TEACHING-EXPANSION.md",
+    importerPath: "lessons/social-sciences/year-3/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
   }
 ];
 
