@@ -2,6 +2,12 @@
 
 These cases are suggested teaching contexts, not claims that a dataset is complete or that a student may conduct regulated fieldwork without permission. Learners should use public, synthetic or properly consented data. Verify the latest official source, date, licence and geographic coverage before analysis.
 
+## Computer Science and Software Engineering
+- **Public-service information portal:** design a low-bandwidth, accessible prototype around a clearly scoped public dataset. Include data provenance, usability testing, privacy and threat modelling; do not scrape personal records.
+- **Mobile-money transaction simulator:** use synthetic transactions to teach API design, idempotency, ledger consistency, fraud signals and secure authentication. Never use real customer credentials or transaction data.
+- **Local-language digital access:** prototype a searchable, multilingual learning resource with community review, accessibility checks and transparent licensing. Do not treat machine translation as authoritative without human validation.
+- **Connectivity-aware learning application:** test offline-first behaviour, caching, synchronisation conflicts and data minimisation using simulated low-bandwidth conditions.
+
 ## Mathematics
 - **Electricity demand and forecasting:** model a synthetic daily demand series, compare moving averages and regression, inspect residuals and discuss uncertainty. Use publicly released energy-sector data only where terms permit; do not infer household behaviour from aggregate totals.
 - **Market-price variation:** use Ghana Statistical Service CPI releases to practise index numbers, inflation rates, weighted averages and time-series decomposition. Preserve base-year definitions.
