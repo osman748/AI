@@ -1,8 +1,8 @@
-# Chemistry Foundations — 20-Day General Chemistry Curriculum
+# Chemistry Foundations — 22-Day General Chemistry Curriculum
 
 **Programme position:** Introductory general chemistry pathway. It supports later study in chemical sciences, materials, environmental science, biology and engineering; it is not a substitute for supervised laboratory training, professional chemical analysis or an accredited degree.
 
-**Delivery model:** 20 instructional days. Each lesson includes prerequisite knowledge, conceptual instruction, a worked example, guided practice, independent practice, a knowledge check, assessable mastery evidence and open reference starting points.
+**Delivery model:** 22 instructional days. Each lesson includes prerequisite knowledge, conceptual instruction, a worked example, guided practice, independent practice, a knowledge check, assessable mastery evidence and open reference starting points.
 
 **Study rhythm:** 60–90 minutes per day: retrieval practice, concept study, worked calculation, practice and reflection. Use paper, spreadsheets, simulations and public datasets. Wet-lab activities require a qualified instructor, suitable laboratory facilities, approved procedures, appropriate personal protective equipment and a documented risk assessment.
 
