@@ -113,6 +113,30 @@ courses.push({ slug: "arts-humanities-foundations", year: 1, discipline: "Arts &
 ] });
 
 
+courses.push({ slug: "social-sciences-foundations", year: 1, discipline: "Social Sciences", title: "Social Sciences Foundations", description: "A 20-day interdisciplinary pathway in social inquiry, research design, statistics, sociology, economics, political science, psychology, human geography and public policy.", lessons: [
+ ["Social science inquiry", "Define concepts, theories, hypotheses and evidence."],
+ ["Research design", "Identify variables, comparisons and threats to causal validity."],
+ ["Descriptive statistics", "Summarise data and create defensible visualisations."],
+ ["Statistical inference", "Interpret uncertainty, confidence intervals and p-values."],
+ ["Survey research", "Design questions and assess sampling and response bias."],
+ ["Qualitative methods", "Use interviews and thematic analysis ethically."],
+ ["Ethnography", "Interpret social context with reflexivity."],
+ ["Sociology", "Analyse culture, identity and social interaction."],
+ ["Stratification", "Interpret inequality and mobility."],
+ ["Institutions", "Map rules, power and organisational change."],
+ ["Economics", "Apply scarcity, opportunity cost and market models."],
+ ["Macroeconomics", "Interpret output, inflation, employment and policy."],
+ ["Political science", "Analyse power, institutions and representation."],
+ ["Public policy", "Design policy logic models and evaluation."],
+ ["Human geography", "Interpret place and spatial inequality."],
+ ["Psychology", "Evaluate cognition, development and measures."],
+ ["Social psychology", "Analyse groups, norms and behaviour."],
+ ["Demography", "Interpret population structure and migration."],
+ ["Media and public opinion", "Evaluate surveys and digital networks."],
+ ["Social sciences capstone", "Develop an evidence-based proposal for a public problem."]
+] });
+
+
 const assessmentBank = [
   { slug:"year-1-programming-foundations", quiz:{title:"Year 1 Foundations Mastery Check",description:"Formative check on Python execution, data, logic and introductory computer systems. Review explanations and revisit lessons after incorrect answers.",questions:[
     ["What is the most accurate description of a Python interpreter executing a script?",["It executes the program according to Python's language and runtime rules.","It converts every program into native machine code before it runs.","It guarantees the program has no logical errors.","It stores all variables permanently in the operating system."],"It executes the program according to Python's language and runtime rules.","The interpreter executes the program according to Python's language and runtime rules. Successful execution does not prove logical correctness."],
@@ -210,6 +234,14 @@ const assessmentBank = [
     ["What does close reading require?",["Detailed analysis of language, form and structure supported by specific textual evidence.","A plot summary without quotations.","Assuming the narrator speaks for the author.","Ignoring historical and literary context."],"Detailed analysis of language, form and structure supported by specific textual evidence.","Close reading connects precise textual details to a reasoned interpretation."],
     ["Why is informed consent essential in oral-history work?",["Participants need to understand the purpose, use, access and potential risks of their testimony.","It guarantees every memory is factually accurate.","It removes the need to protect recordings.","It makes every interview public domain."],"Participants need to understand the purpose, use, access and potential risks of their testimony.","Consent and access agreements protect participants and respect control over their contributions."]
   ]},assignment:{title:"Arts and Humanities Research Project",maxPoints:100,instructions:"Create a humanities research project for a defined audience. Submit a bounded question and context; annotated sources; method; evidence analysis; alternative interpretation; ethical/rights plan; accessibility considerations; prototype, exhibit or essay; and reflective limitations statement. Attribute quotations, images, translations and recordings. Rubric: question/context 15; source quality 20; interpretation/argument 20; method/ethics 15; audience/accessibility 10; citation/rights 10; reflection/communication 10."}}
+
+  { slug:"social-sciences-foundations", quiz:{title:"Social Sciences Foundations Mastery Check",description:"Formative check on research design, inference, institutions and public evidence.",questions:[
+    ["What is an operational definition?",["A statement of how a concept is observed or measured.","A broad opinion about a topic.","A guarantee that a measure is unbiased.","A theory that cannot be tested."],"A statement of how a concept is observed or measured.","Operational definitions make concepts measurable and methods assessable."],
+    ["Why does correlation not establish causation?",["Confounding, reverse causation and selection can explain an association.","Correlation is never meaningful.","Only surveys establish causation.","Causation cannot be studied."],"Confounding, reverse causation and selection can explain an association.","Causal claims require design assumptions and evidence beyond association."],
+    ["What does a confidence interval represent?",["The long-run coverage of an interval procedure under its assumptions.","The probability every observation lies inside it.","A guarantee the sample is unbiased.","The range of individual outcomes."],"The long-run coverage of an interval procedure under its assumptions.","Confidence levels describe repeated-sampling coverage, not a posterior probability for a fixed parameter."],
+    ["Why can a large survey still be unrepresentative?",["The sampling frame or response process may systematically exclude groups.","Large samples always create bias.","High response guarantees representativeness.","Wording never affects responses."],"The sampling frame or response process may systematically exclude groups.","Sample size does not repair selection bias."],
+    ["What is ecological fallacy?",["Inferring individual traits from group-level patterns without sufficient evidence.","Displaying data on a map.","Comparing two national datasets.","A test with a small p-value."],"Inferring individual traits from group-level patterns without sufficient evidence.","Group patterns do not automatically describe individual people."]
+  ]},assignment:{title:"Social Sciences Research Proposal and Policy Brief",maxPoints:100,instructions:"Prepare a research proposal on a bounded public issue using public or synthetic data. Include theory, population and unit of analysis, design, measures, sampling, ethics/privacy safeguards, analysis plan, alternative explanations, equity implications and evaluation strategy. Distinguish descriptive, associational and causal claims. Rubric: question/theory 15; design/method 20; data/inference 20; ethics/equity 15; source quality 10; policy relevance 10; limitations/communication 10."}}
 
 ];
 
