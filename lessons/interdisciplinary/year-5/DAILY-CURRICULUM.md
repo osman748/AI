@@ -1557,3 +1557,1091 @@ Each faculty pathway contains four thematic blocks, expanded into three daily le
 
 **Study references:** OpenStax Principles of Management and Financial Accounting; MIT OCW management; World Bank Enterprise Surveys; Ghana Revenue Authority guidance; IFRS education. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice.
 
+
+## Mathematics · Day 13: Complex analysis and transforms: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for complex analysis and transforms; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Make definitions, quantifiers and assumptions explicit. Derive each step, test edge cases and distinguish proof from numerical evidence. Revisit the key definitions and assumptions for **Complex analysis and transforms**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Complex analysis and transforms**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Complex analysis and transforms** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for complex analysis and transforms if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Calculus; MIT OCW 18.06, 18.03 and 18.05; NIST Digital Library of Mathematical Functions; 3Blue1Brown. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Mathematics · Day 14: Complex analysis and transforms: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for complex analysis and transforms; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Make definitions, quantifiers and assumptions explicit. Derive each step, test edge cases and distinguish proof from numerical evidence. Revisit the key definitions and assumptions for **Complex analysis and transforms**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Complex analysis and transforms**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Complex analysis and transforms**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your complex analysis and transforms result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Calculus; MIT OCW 18.06, 18.03 and 18.05; NIST Digital Library of Mathematical Functions; 3Blue1Brown. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Mathematics · Day 15: Partial differential equations: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for partial differential equations; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Make definitions, quantifiers and assumptions explicit. Derive each step, test edge cases and distinguish proof from numerical evidence. Revisit the key definitions and assumptions for **Partial differential equations**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Partial differential equations**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Partial differential equations** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for partial differential equations if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Calculus; MIT OCW 18.06, 18.03 and 18.05; NIST Digital Library of Mathematical Functions; 3Blue1Brown. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Mathematics · Day 16: Partial differential equations: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for partial differential equations; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Make definitions, quantifiers and assumptions explicit. Derive each step, test edge cases and distinguish proof from numerical evidence. Revisit the key definitions and assumptions for **Partial differential equations**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Partial differential equations**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Partial differential equations**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your partial differential equations result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Calculus; MIT OCW 18.06, 18.03 and 18.05; NIST Digital Library of Mathematical Functions; 3Blue1Brown. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Mathematics · Day 17: Probability spaces and stochastic processes: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for probability spaces and stochastic processes; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Make definitions, quantifiers and assumptions explicit. Derive each step, test edge cases and distinguish proof from numerical evidence. Revisit the key definitions and assumptions for **Probability spaces and stochastic processes**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Probability spaces and stochastic processes**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Probability spaces and stochastic processes** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for probability spaces and stochastic processes if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Calculus; MIT OCW 18.06, 18.03 and 18.05; NIST Digital Library of Mathematical Functions; 3Blue1Brown. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Mathematics · Day 18: Probability spaces and stochastic processes: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for probability spaces and stochastic processes; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Make definitions, quantifiers and assumptions explicit. Derive each step, test edge cases and distinguish proof from numerical evidence. Revisit the key definitions and assumptions for **Probability spaces and stochastic processes**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Probability spaces and stochastic processes**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Probability spaces and stochastic processes**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your probability spaces and stochastic processes result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Calculus; MIT OCW 18.06, 18.03 and 18.05; NIST Digital Library of Mathematical Functions; 3Blue1Brown. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Mathematics · Day 19: Statistical estimation and inference: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for statistical estimation and inference; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Make definitions, quantifiers and assumptions explicit. Derive each step, test edge cases and distinguish proof from numerical evidence. Revisit the key definitions and assumptions for **Statistical estimation and inference**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Statistical estimation and inference**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Statistical estimation and inference** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for statistical estimation and inference if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Calculus; MIT OCW 18.06, 18.03 and 18.05; NIST Digital Library of Mathematical Functions; 3Blue1Brown. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Mathematics · Day 20: Statistical estimation and inference: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for statistical estimation and inference; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Make definitions, quantifiers and assumptions explicit. Derive each step, test edge cases and distinguish proof from numerical evidence. Revisit the key definitions and assumptions for **Statistical estimation and inference**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Statistical estimation and inference**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Statistical estimation and inference**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your statistical estimation and inference result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Calculus; MIT OCW 18.06, 18.03 and 18.05; NIST Digital Library of Mathematical Functions; 3Blue1Brown. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Physics · Day 13: Advanced quantum systems: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for advanced quantum systems; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect equations to observables, check dimensions and conservation laws, identify approximation regimes and compare predictions with measurements. Revisit the key definitions and assumptions for **Advanced quantum systems**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Advanced quantum systems**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Advanced quantum systems** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for advanced quantum systems if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax University Physics; MIT OCW physics courses; PhET Interactive Simulations; NIST reference data; CERN Open Data. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Physics · Day 14: Advanced quantum systems: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for advanced quantum systems; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect equations to observables, check dimensions and conservation laws, identify approximation regimes and compare predictions with measurements. Revisit the key definitions and assumptions for **Advanced quantum systems**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Advanced quantum systems**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Advanced quantum systems**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your advanced quantum systems result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax University Physics; MIT OCW physics courses; PhET Interactive Simulations; NIST reference data; CERN Open Data. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Physics · Day 15: Classical and quantum statistical mechanics: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for classical and quantum statistical mechanics; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect equations to observables, check dimensions and conservation laws, identify approximation regimes and compare predictions with measurements. Revisit the key definitions and assumptions for **Classical and quantum statistical mechanics**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Classical and quantum statistical mechanics**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Classical and quantum statistical mechanics** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for classical and quantum statistical mechanics if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax University Physics; MIT OCW physics courses; PhET Interactive Simulations; NIST reference data; CERN Open Data. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Physics · Day 16: Classical and quantum statistical mechanics: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for classical and quantum statistical mechanics; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect equations to observables, check dimensions and conservation laws, identify approximation regimes and compare predictions with measurements. Revisit the key definitions and assumptions for **Classical and quantum statistical mechanics**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Classical and quantum statistical mechanics**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Classical and quantum statistical mechanics**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your classical and quantum statistical mechanics result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax University Physics; MIT OCW physics courses; PhET Interactive Simulations; NIST reference data; CERN Open Data. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Physics · Day 17: Solid-state and materials physics: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for solid-state and materials physics; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect equations to observables, check dimensions and conservation laws, identify approximation regimes and compare predictions with measurements. Revisit the key definitions and assumptions for **Solid-state and materials physics**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Solid-state and materials physics**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Solid-state and materials physics** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for solid-state and materials physics if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax University Physics; MIT OCW physics courses; PhET Interactive Simulations; NIST reference data; CERN Open Data. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Physics · Day 18: Solid-state and materials physics: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for solid-state and materials physics; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect equations to observables, check dimensions and conservation laws, identify approximation regimes and compare predictions with measurements. Revisit the key definitions and assumptions for **Solid-state and materials physics**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Solid-state and materials physics**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Solid-state and materials physics**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your solid-state and materials physics result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax University Physics; MIT OCW physics courses; PhET Interactive Simulations; NIST reference data; CERN Open Data. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Physics · Day 19: Nuclear and particle physics: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for nuclear and particle physics; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect equations to observables, check dimensions and conservation laws, identify approximation regimes and compare predictions with measurements. Revisit the key definitions and assumptions for **Nuclear and particle physics**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Nuclear and particle physics**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Nuclear and particle physics** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for nuclear and particle physics if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax University Physics; MIT OCW physics courses; PhET Interactive Simulations; NIST reference data; CERN Open Data. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Physics · Day 20: Nuclear and particle physics: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for nuclear and particle physics; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect equations to observables, check dimensions and conservation laws, identify approximation regimes and compare predictions with measurements. Revisit the key definitions and assumptions for **Nuclear and particle physics**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Nuclear and particle physics**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Nuclear and particle physics**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your nuclear and particle physics result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax University Physics; MIT OCW physics courses; PhET Interactive Simulations; NIST reference data; CERN Open Data. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Engineering · Day 13: Control systems and automation: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for control systems and automation; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Trace stakeholder needs to measurable requirements, constraints, failure modes, verification tests, safety and lifecycle impacts. Revisit the key definitions and assumptions for **Control systems and automation**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Control systems and automation**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Control systems and automation** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for control systems and automation if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** MIT OCW engineering; NASA Systems Engineering Handbook; NIST Engineering Metrology; Engineering LibreTexts; GNU Octave and KiCad. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Engineering · Day 14: Control systems and automation: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for control systems and automation; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Trace stakeholder needs to measurable requirements, constraints, failure modes, verification tests, safety and lifecycle impacts. Revisit the key definitions and assumptions for **Control systems and automation**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Control systems and automation**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Control systems and automation**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your control systems and automation result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** MIT OCW engineering; NASA Systems Engineering Handbook; NIST Engineering Metrology; Engineering LibreTexts; GNU Octave and KiCad. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Engineering · Day 15: Electrical machines and power systems: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for electrical machines and power systems; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Trace stakeholder needs to measurable requirements, constraints, failure modes, verification tests, safety and lifecycle impacts. Revisit the key definitions and assumptions for **Electrical machines and power systems**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Electrical machines and power systems**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Electrical machines and power systems** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for electrical machines and power systems if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** MIT OCW engineering; NASA Systems Engineering Handbook; NIST Engineering Metrology; Engineering LibreTexts; GNU Octave and KiCad. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Engineering · Day 16: Electrical machines and power systems: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for electrical machines and power systems; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Trace stakeholder needs to measurable requirements, constraints, failure modes, verification tests, safety and lifecycle impacts. Revisit the key definitions and assumptions for **Electrical machines and power systems**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Electrical machines and power systems**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Electrical machines and power systems**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your electrical machines and power systems result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** MIT OCW engineering; NASA Systems Engineering Handbook; NIST Engineering Metrology; Engineering LibreTexts; GNU Octave and KiCad. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Engineering · Day 17: Structural and geotechnical design: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for structural and geotechnical design; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Trace stakeholder needs to measurable requirements, constraints, failure modes, verification tests, safety and lifecycle impacts. Revisit the key definitions and assumptions for **Structural and geotechnical design**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Structural and geotechnical design**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Structural and geotechnical design** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for structural and geotechnical design if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** MIT OCW engineering; NASA Systems Engineering Handbook; NIST Engineering Metrology; Engineering LibreTexts; GNU Octave and KiCad. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Engineering · Day 18: Structural and geotechnical design: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for structural and geotechnical design; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Trace stakeholder needs to measurable requirements, constraints, failure modes, verification tests, safety and lifecycle impacts. Revisit the key definitions and assumptions for **Structural and geotechnical design**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Structural and geotechnical design**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Structural and geotechnical design**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your structural and geotechnical design result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** MIT OCW engineering; NASA Systems Engineering Handbook; NIST Engineering Metrology; Engineering LibreTexts; GNU Octave and KiCad. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Engineering · Day 19: Systems engineering and reliability: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for systems engineering and reliability; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Trace stakeholder needs to measurable requirements, constraints, failure modes, verification tests, safety and lifecycle impacts. Revisit the key definitions and assumptions for **Systems engineering and reliability**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Systems engineering and reliability**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Systems engineering and reliability** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for systems engineering and reliability if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** MIT OCW engineering; NASA Systems Engineering Handbook; NIST Engineering Metrology; Engineering LibreTexts; GNU Octave and KiCad. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Engineering · Day 20: Systems engineering and reliability: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for systems engineering and reliability; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Trace stakeholder needs to measurable requirements, constraints, failure modes, verification tests, safety and lifecycle impacts. Revisit the key definitions and assumptions for **Systems engineering and reliability**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Systems engineering and reliability**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Systems engineering and reliability**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your systems engineering and reliability result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** MIT OCW engineering; NASA Systems Engineering Handbook; NIST Engineering Metrology; Engineering LibreTexts; GNU Octave and KiCad. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Chemistry · Day 13: Organic reaction mechanisms: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for organic reaction mechanisms; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect molecular structure to reactivity and measurable properties; balance atoms and charge, track units and uncertainty, and apply safety controls. Revisit the key definitions and assumptions for **Organic reaction mechanisms**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Organic reaction mechanisms**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Organic reaction mechanisms** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for organic reaction mechanisms if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Chemistry 2e; Chemistry LibreTexts; MIT OCW chemistry; PubChem; NIST Chemistry WebBook; Royal Society of Chemistry. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Chemistry · Day 14: Organic reaction mechanisms: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for organic reaction mechanisms; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect molecular structure to reactivity and measurable properties; balance atoms and charge, track units and uncertainty, and apply safety controls. Revisit the key definitions and assumptions for **Organic reaction mechanisms**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Organic reaction mechanisms**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Organic reaction mechanisms**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your organic reaction mechanisms result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Chemistry 2e; Chemistry LibreTexts; MIT OCW chemistry; PubChem; NIST Chemistry WebBook; Royal Society of Chemistry. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Chemistry · Day 15: Spectroscopy and structure elucidation: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for spectroscopy and structure elucidation; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect molecular structure to reactivity and measurable properties; balance atoms and charge, track units and uncertainty, and apply safety controls. Revisit the key definitions and assumptions for **Spectroscopy and structure elucidation**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Spectroscopy and structure elucidation**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Spectroscopy and structure elucidation** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for spectroscopy and structure elucidation if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Chemistry 2e; Chemistry LibreTexts; MIT OCW chemistry; PubChem; NIST Chemistry WebBook; Royal Society of Chemistry. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Chemistry · Day 16: Spectroscopy and structure elucidation: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for spectroscopy and structure elucidation; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect molecular structure to reactivity and measurable properties; balance atoms and charge, track units and uncertainty, and apply safety controls. Revisit the key definitions and assumptions for **Spectroscopy and structure elucidation**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Spectroscopy and structure elucidation**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Spectroscopy and structure elucidation**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your spectroscopy and structure elucidation result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Chemistry 2e; Chemistry LibreTexts; MIT OCW chemistry; PubChem; NIST Chemistry WebBook; Royal Society of Chemistry. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Chemistry · Day 17: Inorganic coordination chemistry: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for inorganic coordination chemistry; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect molecular structure to reactivity and measurable properties; balance atoms and charge, track units and uncertainty, and apply safety controls. Revisit the key definitions and assumptions for **Inorganic coordination chemistry**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Inorganic coordination chemistry**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Inorganic coordination chemistry** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for inorganic coordination chemistry if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Chemistry 2e; Chemistry LibreTexts; MIT OCW chemistry; PubChem; NIST Chemistry WebBook; Royal Society of Chemistry. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Chemistry · Day 18: Inorganic coordination chemistry: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for inorganic coordination chemistry; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect molecular structure to reactivity and measurable properties; balance atoms and charge, track units and uncertainty, and apply safety controls. Revisit the key definitions and assumptions for **Inorganic coordination chemistry**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Inorganic coordination chemistry**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Inorganic coordination chemistry**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your inorganic coordination chemistry result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Chemistry 2e; Chemistry LibreTexts; MIT OCW chemistry; PubChem; NIST Chemistry WebBook; Royal Society of Chemistry. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Chemistry · Day 19: Analytical chemistry and validation: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for analytical chemistry and validation; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect molecular structure to reactivity and measurable properties; balance atoms and charge, track units and uncertainty, and apply safety controls. Revisit the key definitions and assumptions for **Analytical chemistry and validation**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Analytical chemistry and validation**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Analytical chemistry and validation** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for analytical chemistry and validation if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Chemistry 2e; Chemistry LibreTexts; MIT OCW chemistry; PubChem; NIST Chemistry WebBook; Royal Society of Chemistry. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Chemistry · Day 20: Analytical chemistry and validation: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for analytical chemistry and validation; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect molecular structure to reactivity and measurable properties; balance atoms and charge, track units and uncertainty, and apply safety controls. Revisit the key definitions and assumptions for **Analytical chemistry and validation**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Analytical chemistry and validation**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Analytical chemistry and validation**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your analytical chemistry and validation result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Chemistry 2e; Chemistry LibreTexts; MIT OCW chemistry; PubChem; NIST Chemistry WebBook; Royal Society of Chemistry. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Biology · Day 13: Genomics, transcriptomics and proteomics: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for genomics, transcriptomics and proteomics; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Link mechanism to organism and population outcomes; evaluate controls, replication, sampling, biological variation and alternative explanations. Revisit the key definitions and assumptions for **Genomics, transcriptomics and proteomics**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Genomics, transcriptomics and proteomics**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Genomics, transcriptomics and proteomics** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for genomics, transcriptomics and proteomics if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Biology 2e; NCBI Bookshelf and PubMed Central; HHMI BioInteractive; EMBL-EBI training; WHO and CDC public datasets. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Biology · Day 14: Genomics, transcriptomics and proteomics: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for genomics, transcriptomics and proteomics; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Link mechanism to organism and population outcomes; evaluate controls, replication, sampling, biological variation and alternative explanations. Revisit the key definitions and assumptions for **Genomics, transcriptomics and proteomics**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Genomics, transcriptomics and proteomics**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Genomics, transcriptomics and proteomics**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your genomics, transcriptomics and proteomics result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Biology 2e; NCBI Bookshelf and PubMed Central; HHMI BioInteractive; EMBL-EBI training; WHO and CDC public datasets. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Biology · Day 15: Immunology and infectious disease: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for immunology and infectious disease; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Link mechanism to organism and population outcomes; evaluate controls, replication, sampling, biological variation and alternative explanations. Revisit the key definitions and assumptions for **Immunology and infectious disease**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Immunology and infectious disease**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Immunology and infectious disease** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for immunology and infectious disease if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Biology 2e; NCBI Bookshelf and PubMed Central; HHMI BioInteractive; EMBL-EBI training; WHO and CDC public datasets. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Biology · Day 16: Immunology and infectious disease: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for immunology and infectious disease; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Link mechanism to organism and population outcomes; evaluate controls, replication, sampling, biological variation and alternative explanations. Revisit the key definitions and assumptions for **Immunology and infectious disease**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Immunology and infectious disease**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Immunology and infectious disease**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your immunology and infectious disease result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Biology 2e; NCBI Bookshelf and PubMed Central; HHMI BioInteractive; EMBL-EBI training; WHO and CDC public datasets. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Biology · Day 17: Developmental and neurobiology: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for developmental and neurobiology; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Link mechanism to organism and population outcomes; evaluate controls, replication, sampling, biological variation and alternative explanations. Revisit the key definitions and assumptions for **Developmental and neurobiology**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Developmental and neurobiology**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Developmental and neurobiology** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for developmental and neurobiology if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Biology 2e; NCBI Bookshelf and PubMed Central; HHMI BioInteractive; EMBL-EBI training; WHO and CDC public datasets. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Biology · Day 18: Developmental and neurobiology: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for developmental and neurobiology; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Link mechanism to organism and population outcomes; evaluate controls, replication, sampling, biological variation and alternative explanations. Revisit the key definitions and assumptions for **Developmental and neurobiology**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Developmental and neurobiology**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Developmental and neurobiology**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your developmental and neurobiology result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Biology 2e; NCBI Bookshelf and PubMed Central; HHMI BioInteractive; EMBL-EBI training; WHO and CDC public datasets. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Biology · Day 19: Conservation biology and climate impacts: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for conservation biology and climate impacts; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Link mechanism to organism and population outcomes; evaluate controls, replication, sampling, biological variation and alternative explanations. Revisit the key definitions and assumptions for **Conservation biology and climate impacts**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Conservation biology and climate impacts**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Conservation biology and climate impacts** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for conservation biology and climate impacts if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Biology 2e; NCBI Bookshelf and PubMed Central; HHMI BioInteractive; EMBL-EBI training; WHO and CDC public datasets. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Biology · Day 20: Conservation biology and climate impacts: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for conservation biology and climate impacts; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Link mechanism to organism and population outcomes; evaluate controls, replication, sampling, biological variation and alternative explanations. Revisit the key definitions and assumptions for **Conservation biology and climate impacts**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Conservation biology and climate impacts**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Conservation biology and climate impacts**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your conservation biology and climate impacts result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Biology 2e; NCBI Bookshelf and PubMed Central; HHMI BioInteractive; EMBL-EBI training; WHO and CDC public datasets. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Arts & Humanities · Day 13: Ethics, political thought and aesthetics: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for ethics, political thought and aesthetics; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Situate primary evidence in historical and cultural context, compare interpretations, examine provenance and make claims traceable to sources. Revisit the key definitions and assumptions for **Ethics, political thought and aesthetics**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Ethics, political thought and aesthetics**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Ethics, political thought and aesthetics** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for ethics, political thought and aesthetics if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Introduction to Philosophy; Stanford Encyclopedia of Philosophy; Project Gutenberg; Internet Archive; Europeana; UNESCO heritage resources. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Arts & Humanities · Day 14: Ethics, political thought and aesthetics: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for ethics, political thought and aesthetics; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Situate primary evidence in historical and cultural context, compare interpretations, examine provenance and make claims traceable to sources. Revisit the key definitions and assumptions for **Ethics, political thought and aesthetics**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Ethics, political thought and aesthetics**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Ethics, political thought and aesthetics**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your ethics, political thought and aesthetics result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Introduction to Philosophy; Stanford Encyclopedia of Philosophy; Project Gutenberg; Internet Archive; Europeana; UNESCO heritage resources. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Arts & Humanities · Day 15: Global intellectual histories: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for global intellectual histories; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Situate primary evidence in historical and cultural context, compare interpretations, examine provenance and make claims traceable to sources. Revisit the key definitions and assumptions for **Global intellectual histories**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Global intellectual histories**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Global intellectual histories** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for global intellectual histories if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Introduction to Philosophy; Stanford Encyclopedia of Philosophy; Project Gutenberg; Internet Archive; Europeana; UNESCO heritage resources. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Arts & Humanities · Day 16: Global intellectual histories: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for global intellectual histories; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Situate primary evidence in historical and cultural context, compare interpretations, examine provenance and make claims traceable to sources. Revisit the key definitions and assumptions for **Global intellectual histories**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Global intellectual histories**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Global intellectual histories**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your global intellectual histories result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Introduction to Philosophy; Stanford Encyclopedia of Philosophy; Project Gutenberg; Internet Archive; Europeana; UNESCO heritage resources. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Arts & Humanities · Day 17: Media, performance and cultural production: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for media, performance and cultural production; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Situate primary evidence in historical and cultural context, compare interpretations, examine provenance and make claims traceable to sources. Revisit the key definitions and assumptions for **Media, performance and cultural production**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Media, performance and cultural production**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Media, performance and cultural production** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for media, performance and cultural production if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Introduction to Philosophy; Stanford Encyclopedia of Philosophy; Project Gutenberg; Internet Archive; Europeana; UNESCO heritage resources. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Arts & Humanities · Day 18: Media, performance and cultural production: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for media, performance and cultural production; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Situate primary evidence in historical and cultural context, compare interpretations, examine provenance and make claims traceable to sources. Revisit the key definitions and assumptions for **Media, performance and cultural production**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Media, performance and cultural production**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Media, performance and cultural production**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your media, performance and cultural production result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Introduction to Philosophy; Stanford Encyclopedia of Philosophy; Project Gutenberg; Internet Archive; Europeana; UNESCO heritage resources. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Arts & Humanities · Day 19: Digital humanities and textual methods: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for digital humanities and textual methods; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Situate primary evidence in historical and cultural context, compare interpretations, examine provenance and make claims traceable to sources. Revisit the key definitions and assumptions for **Digital humanities and textual methods**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Digital humanities and textual methods**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Digital humanities and textual methods** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for digital humanities and textual methods if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Introduction to Philosophy; Stanford Encyclopedia of Philosophy; Project Gutenberg; Internet Archive; Europeana; UNESCO heritage resources. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Arts & Humanities · Day 20: Digital humanities and textual methods: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for digital humanities and textual methods; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Situate primary evidence in historical and cultural context, compare interpretations, examine provenance and make claims traceable to sources. Revisit the key definitions and assumptions for **Digital humanities and textual methods**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Digital humanities and textual methods**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Digital humanities and textual methods**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your digital humanities and textual methods result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Introduction to Philosophy; Stanford Encyclopedia of Philosophy; Project Gutenberg; Internet Archive; Europeana; UNESCO heritage resources. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Social Sciences · Day 13: Causal inference and evaluation: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for causal inference and evaluation; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Define constructs and units, inspect sampling and measurement, separate descriptive, associational and causal claims, and consider ethical consequences. Revisit the key definitions and assumptions for **Causal inference and evaluation**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Causal inference and evaluation**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Causal inference and evaluation** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for causal inference and evaluation if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Sociology, Psychology, Economics and Political Science; World Bank Data; Ghana Statistical Service; Afrobarometer; DHS; Our World in Data. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Social Sciences · Day 14: Causal inference and evaluation: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for causal inference and evaluation; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Define constructs and units, inspect sampling and measurement, separate descriptive, associational and causal claims, and consider ethical consequences. Revisit the key definitions and assumptions for **Causal inference and evaluation**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Causal inference and evaluation**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Causal inference and evaluation**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your causal inference and evaluation result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Sociology, Psychology, Economics and Political Science; World Bank Data; Ghana Statistical Service; Afrobarometer; DHS; Our World in Data. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Social Sciences · Day 15: Comparative politics and public policy: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for comparative politics and public policy; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Define constructs and units, inspect sampling and measurement, separate descriptive, associational and causal claims, and consider ethical consequences. Revisit the key definitions and assumptions for **Comparative politics and public policy**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Comparative politics and public policy**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Comparative politics and public policy** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for comparative politics and public policy if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Sociology, Psychology, Economics and Political Science; World Bank Data; Ghana Statistical Service; Afrobarometer; DHS; Our World in Data. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Social Sciences · Day 16: Comparative politics and public policy: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for comparative politics and public policy; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Define constructs and units, inspect sampling and measurement, separate descriptive, associational and causal claims, and consider ethical consequences. Revisit the key definitions and assumptions for **Comparative politics and public policy**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Comparative politics and public policy**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Comparative politics and public policy**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your comparative politics and public policy result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Sociology, Psychology, Economics and Political Science; World Bank Data; Ghana Statistical Service; Afrobarometer; DHS; Our World in Data. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Social Sciences · Day 17: Social psychology and behaviour: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for social psychology and behaviour; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Define constructs and units, inspect sampling and measurement, separate descriptive, associational and causal claims, and consider ethical consequences. Revisit the key definitions and assumptions for **Social psychology and behaviour**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Social psychology and behaviour**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Social psychology and behaviour** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for social psychology and behaviour if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Sociology, Psychology, Economics and Political Science; World Bank Data; Ghana Statistical Service; Afrobarometer; DHS; Our World in Data. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Social Sciences · Day 18: Social psychology and behaviour: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for social psychology and behaviour; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Define constructs and units, inspect sampling and measurement, separate descriptive, associational and causal claims, and consider ethical consequences. Revisit the key definitions and assumptions for **Social psychology and behaviour**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Social psychology and behaviour**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Social psychology and behaviour**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your social psychology and behaviour result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Sociology, Psychology, Economics and Political Science; World Bank Data; Ghana Statistical Service; Afrobarometer; DHS; Our World in Data. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Social Sciences · Day 19: Human geography and urban systems: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for human geography and urban systems; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Define constructs and units, inspect sampling and measurement, separate descriptive, associational and causal claims, and consider ethical consequences. Revisit the key definitions and assumptions for **Human geography and urban systems**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Human geography and urban systems**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Human geography and urban systems** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for human geography and urban systems if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Sociology, Psychology, Economics and Political Science; World Bank Data; Ghana Statistical Service; Afrobarometer; DHS; Our World in Data. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Social Sciences · Day 20: Human geography and urban systems: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for human geography and urban systems; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Define constructs and units, inspect sampling and measurement, separate descriptive, associational and causal claims, and consider ethical consequences. Revisit the key definitions and assumptions for **Human geography and urban systems**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Human geography and urban systems**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Human geography and urban systems**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your human geography and urban systems result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Sociology, Psychology, Economics and Political Science; World Bank Data; Ghana Statistical Service; Afrobarometer; DHS; Our World in Data. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Business & Management · Day 13: Strategy and competitive analysis: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for strategy and competitive analysis; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect stakeholder value to financial and operational models, disclose assumptions, assess governance and ethical risk, and separate forecasts from observed results. Revisit the key definitions and assumptions for **Strategy and competitive analysis**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Strategy and competitive analysis**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Strategy and competitive analysis** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for strategy and competitive analysis if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Principles of Management and Financial Accounting; MIT OCW management; World Bank Enterprise Surveys; Ghana Revenue Authority guidance; IFRS education. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Business & Management · Day 14: Strategy and competitive analysis: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for strategy and competitive analysis; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect stakeholder value to financial and operational models, disclose assumptions, assess governance and ethical risk, and separate forecasts from observed results. Revisit the key definitions and assumptions for **Strategy and competitive analysis**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Strategy and competitive analysis**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Strategy and competitive analysis**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your strategy and competitive analysis result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Principles of Management and Financial Accounting; MIT OCW management; World Bank Enterprise Surveys; Ghana Revenue Authority guidance; IFRS education. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Business & Management · Day 15: Human resources and organisational behaviour: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for human resources and organisational behaviour; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect stakeholder value to financial and operational models, disclose assumptions, assess governance and ethical risk, and separate forecasts from observed results. Revisit the key definitions and assumptions for **Human resources and organisational behaviour**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Human resources and organisational behaviour**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Human resources and organisational behaviour** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for human resources and organisational behaviour if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Principles of Management and Financial Accounting; MIT OCW management; World Bank Enterprise Surveys; Ghana Revenue Authority guidance; IFRS education. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Business & Management · Day 16: Human resources and organisational behaviour: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for human resources and organisational behaviour; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect stakeholder value to financial and operational models, disclose assumptions, assess governance and ethical risk, and separate forecasts from observed results. Revisit the key definitions and assumptions for **Human resources and organisational behaviour**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Human resources and organisational behaviour**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Human resources and organisational behaviour**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your human resources and organisational behaviour result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Principles of Management and Financial Accounting; MIT OCW management; World Bank Enterprise Surveys; Ghana Revenue Authority guidance; IFRS education. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Business & Management · Day 17: Supply chains and project management: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for supply chains and project management; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect stakeholder value to financial and operational models, disclose assumptions, assess governance and ethical risk, and separate forecasts from observed results. Revisit the key definitions and assumptions for **Supply chains and project management**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Supply chains and project management**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Supply chains and project management** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for supply chains and project management if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Principles of Management and Financial Accounting; MIT OCW management; World Bank Enterprise Surveys; Ghana Revenue Authority guidance; IFRS education. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Business & Management · Day 18: Supply chains and project management: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for supply chains and project management; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect stakeholder value to financial and operational models, disclose assumptions, assess governance and ethical risk, and separate forecasts from observed results. Revisit the key definitions and assumptions for **Supply chains and project management**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Supply chains and project management**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Supply chains and project management**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your supply chains and project management result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Principles of Management and Financial Accounting; MIT OCW management; World Bank Enterprise Surveys; Ghana Revenue Authority guidance; IFRS education. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Business & Management · Day 19: Business law, governance and ethics: Advanced problem-solving and methodological comparison
+
+**Learning outcomes:** select and defend a method for business law, governance and ethics; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect stakeholder value to financial and operational models, disclose assumptions, assess governance and ethical risk, and separate forecasts from observed results. Revisit the key definitions and assumptions for **Business law, governance and ethics**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** For **Business law, governance and ethics**, formulate two plausible approaches to the same bounded problem. State assumptions for each, work through the preferred method in reproducible steps, and compare accuracy, interpretive power, cost or practical feasibility. Identify the conditions under which the alternative would be preferable. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Create a worked problem set on **Business law, governance and ethics** with one routine problem, one unfamiliar transfer problem and one counterexample or critique. Provide complete solutions and explain why common shortcuts fail.
+
+**Check:** Which competing method would you use for business law, governance and ethics if the assumptions of your first approach failed, and what evidence would justify switching?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Principles of Management and Financial Accounting; MIT OCW management; World Bank Enterprise Surveys; Ghana Revenue Authority guidance; IFRS education. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
+
+## Business & Management · Day 20: Business law, governance and ethics: Integrated application, critique and communication
+
+**Learning outcomes:** select and defend a method for business law, governance and ethics; compare alternatives; make reasoning reproducible; evaluate transfer, uncertainty and limitations.
+
+**Core study:** Connect stakeholder value to financial and operational models, disclose assumptions, assess governance and ethical risk, and separate forecasts from observed results. Revisit the key definitions and assumptions for **Business law, governance and ethics**. Build a comparison table of methods, including prerequisites, inputs, outputs, strengths, failure conditions and the kind of evidence each method supports. Distinguish what is established by the source material from what is inferred in the case study.
+
+**Worked application:** Develop a small integrative case around **Business law, governance and ethics**. Define a real or synthetic scenario, choose and justify the method, document evidence and intermediate reasoning, test a limiting case or alternative interpretation, then communicate a conclusion with uncertainty and limitations. Keep a transparent record of the problem statement, assumptions, sources, calculations or interpretive steps, checks and conclusion.
+
+**Practice:** Submit a mini-project on **Business law, governance and ethics**: a concise problem statement, method or interpretive framework, worked result or artefact, traceable references, ethical/safety considerations and a 300-word reflection on limitations.
+
+**Check:** How would an independent reviewer reproduce or challenge your business law, governance and ethics result, and which uncertainty should be disclosed most prominently?
+
+**Self-check answer:** A strong response explains the conditions under which a method is valid, compares alternatives against the problem's constraints, supports conclusions with traceable evidence, and makes uncertainty and limitations explicit.
+
+**Study references:** OpenStax Principles of Management and Financial Accounting; MIT OCW management; World Bank Enterprise Surveys; Ghana Revenue Authority guidance; IFRS education. Select the chapter or training module relevant to this day's theme. Prefer freely accessible primary or institutional materials; record edition/version and access date. Supplementary video is not a substitute for reading and independent practice. Consult the most relevant chapter or institutional module; confirm edition, access terms and current status. See the [Nova open academic resource catalogue](https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md) and [Ghana-centred applied case bank](https://github.com/osman748/AI/blob/main/docs/curriculum/GHANA-APPLIED-CASE-BANK.md) where relevant.
+
