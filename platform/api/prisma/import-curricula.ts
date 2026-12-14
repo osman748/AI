@@ -35,6 +35,11 @@ const courses: Array<{ year: number; slug: string; files: string[]; mode: "day";
   { year: 2, slug: "social-sciences-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Social Sciences" },
   { year: 2, slug: "business-management-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Business & Management" }
 ];
+const facultyYearFiveExpansions: Record<string, string> = {
+  Mathematics: "lessons/mathematics/year-5/TEACHING-EXPANSION.md",
+  Physics: "lessons/physics/year-5/TEACHING-EXPANSION.md",
+  Engineering: "lessons/engineering/year-5/TEACHING-EXPANSION.md"
+};
 const facultyYearFourExpansions: Record<string, string> = {
   Mathematics: "lessons/mathematics/year-4/TEACHING-EXPANSION.md",
   Physics: "lessons/physics/year-4/TEACHING-EXPANSION.md",
@@ -61,7 +66,9 @@ for (const course of extendedCourses) {
     ? facultyYearThreeExpansions[course.discipline]
     : course.year === 4 && course.discipline
       ? facultyYearFourExpansions[course.discipline]
-      : undefined;
+      : course.year === 5 && course.discipline
+        ? facultyYearFiveExpansions[course.discipline]
+        : undefined;
   courses.push({
     year: course.year,
     slug: course.slug,

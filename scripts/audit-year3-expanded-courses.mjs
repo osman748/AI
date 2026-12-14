@@ -2,6 +2,27 @@ import { readFile } from "node:fs/promises";
 
 const courses = [
   {
+    discipline: "Year 5 Engineering",
+    importerKey: "Engineering",
+    file: "lessons/engineering/year-5/TEACHING-EXPANSION.md",
+    importerPath: "lessons/engineering/year-5/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 5 Physics",
+    importerKey: "Physics",
+    file: "lessons/physics/year-5/TEACHING-EXPANSION.md",
+    importerPath: "lessons/physics/year-5/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 5 Mathematics",
+    importerKey: "Mathematics",
+    file: "lessons/mathematics/year-5/TEACHING-EXPANSION.md",
+    importerPath: "lessons/mathematics/year-5/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
     discipline: "Year 4 Business & Management",
     importerKey: "Business & Management",
     file: "lessons/business-management/year-4/TEACHING-EXPANSION.md",
