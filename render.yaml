@@ -5,6 +5,11 @@ services:
     plan: free
     region: frankfurt
     rootDir: platform/api
+    buildFilter:
+      paths:
+        - platform/api/**
+        - lessons/**
+        - render.yaml
     buildCommand: npm install --include=dev && npx prisma generate && npm run build
     startCommand: |
       set -e
@@ -46,6 +51,10 @@ services:
     name: nova-web
     runtime: static
     rootDir: platform/app
+    buildFilter:
+      paths:
+        - platform/app/**
+        - render.yaml
     buildCommand: npm install && npm run build
     staticPublishPath: dist
     envVars:
