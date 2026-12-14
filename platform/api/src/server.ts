@@ -524,7 +524,7 @@ app.post("/api/lessons/:lessonId/evidence", authenticate, asyncRoute(async (req,
   return res.status(201).json({ evidence });
 }));
 
-app.get("/api/instructor/evidence", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (_req, res) => {
+app.get("/api/instructor/evidence", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
   const evidence = await prisma.lessonEvidence.findMany({
     where: req.user!.role === "ADMIN" ? {} : { lesson: { course: { instructorAssignments: { some: { instructorId: req.user!.id } } } } },
     include: {
