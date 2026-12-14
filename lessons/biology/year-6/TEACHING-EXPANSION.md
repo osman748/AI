@@ -37,7 +37,9 @@ Gene duplication, loss, incomplete lineage sorting, horizontal transfer and samp
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the protocol and sample metadata for **Comparative genomics and phylogenomics** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 02: Genome-wide association and population structure
+Retain the protocol and sample metadata for **Comparative genomics and phylogenomics** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 02: Genome-wide association and population structure
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain genome-wide association and population structure, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -68,7 +70,9 @@ It may tag a correlated variant through linkage disequilibrium; fine-mapping and
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the protocol and sample metadata for **Genome-wide association and population structure** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 03: Single-cell multi-omics integration
+Retain the protocol and sample metadata for **Genome-wide association and population structure** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 03: Single-cell multi-omics integration
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain single-cell multi-omics integration, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -99,7 +103,9 @@ Batch effects, unequal quality and algorithmic alignment can dominate biological
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the protocol and sample metadata for **Single-cell multi-omics integration** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 04: Spatial transcriptomics and tissue context
+Retain the protocol and sample metadata for **Single-cell multi-omics integration** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 04: Spatial transcriptomics and tissue context
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain spatial transcriptomics and tissue context, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -130,7 +136,9 @@ No. Resolution varies by platform and a spot can contain multiple cells and mixe
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the protocol and sample metadata for **Spatial transcriptomics and tissue context** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 05: Metagenomics and microbiome ecology
+Retain the protocol and sample metadata for **Spatial transcriptomics and tissue context** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 05: Metagenomics and microbiome ecology
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain metagenomics and microbiome ecology, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -161,7 +169,9 @@ Relative abundance is constrained to a total and can rise when another taxon fal
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the protocol and sample metadata for **Metagenomics and microbiome ecology** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 06: Microbial genome assembly and annotation
+Retain the protocol and sample metadata for **Metagenomics and microbiome ecology** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 06: Microbial genome assembly and annotation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain microbial genome assembly and annotation, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -192,7 +202,9 @@ Misassemblies, contamination and missing regions can coexist with long contigs; 
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the protocol and sample metadata for **Microbial genome assembly and annotation** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 07: CRISPR design and genome editing outcomes
+Retain the protocol and sample metadata for **Microbial genome assembly and annotation** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 07: CRISPR design and genome editing outcomes
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain crispr design and genome editing outcomes, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -223,7 +235,9 @@ Predictions are model-dependent; empirical off-target assays and biological cont
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the protocol and sample metadata for **CRISPR design and genome editing outcomes** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 08: Synthetic gene circuits and regulatory logic
+Retain the protocol and sample metadata for **CRISPR design and genome editing outcomes** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 08: Synthetic gene circuits and regulatory logic
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain synthetic gene circuits and regulatory logic, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -254,7 +268,9 @@ It omits kinetics, molecular noise, resource competition and context-dependent e
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the protocol and sample metadata for **Synthetic gene circuits and regulatory logic** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 09: Metabolic engineering and flux balance analysis
+Retain the protocol and sample metadata for **Synthetic gene circuits and regulatory logic** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 09: Metabolic engineering and flux balance analysis
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain metabolic engineering and flux balance analysis, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -285,7 +301,9 @@ It depends on steady-state assumptions, objective choice, constraints and regula
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the protocol and sample metadata for **Metabolic engineering and flux balance analysis** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 10: Systems biology and network inference
+Retain the protocol and sample metadata for **Metabolic engineering and flux balance analysis** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 10: Systems biology and network inference
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain systems biology and network inference, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -316,7 +334,9 @@ Network degree is descriptive; causal control requires dynamic or perturbational
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the protocol and sample metadata for **Systems biology and network inference** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 11: Proteogenomics and isoform discovery
+Retain the protocol and sample metadata for **Systems biology and network inference** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 11: Proteogenomics and isoform discovery
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain proteogenomics and isoform discovery, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -347,7 +367,9 @@ Search-space effects, shared peptides and false matches require orthogonal evide
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the protocol and sample metadata for **Proteogenomics and isoform discovery** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 12: Epitranscriptomics and RNA modifications
+Retain the protocol and sample metadata for **Proteogenomics and isoform discovery** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 12: Epitranscriptomics and RNA modifications
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain epitranscriptomics and rna modifications, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -378,7 +400,9 @@ Cross-reactivity and sequence/structure bias can create enrichment unrelated to 
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the protocol and sample metadata for **Epitranscriptomics and RNA modifications** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 13: Developmental systems and lineage inference
+Retain the protocol and sample metadata for **Epitranscriptomics and RNA modifications** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 13: Developmental systems and lineage inference
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain developmental systems and lineage inference, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -409,7 +433,9 @@ No. It orders transcriptomic similarity under assumptions; lineage requires dire
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the protocol and sample metadata for **Developmental systems and lineage inference** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 14: Ecological genomics and adaptation
+Retain the protocol and sample metadata for **Developmental systems and lineage inference** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 14: Ecological genomics and adaptation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain ecological genomics and adaptation, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -440,7 +466,9 @@ Population history and linkage can create associations; functional and replicate
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the protocol and sample metadata for **Ecological genomics and adaptation** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 15: Evolutionary dynamics and molecular clocks
+Retain the protocol and sample metadata for **Ecological genomics and adaptation** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 15: Evolutionary dynamics and molecular clocks
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain evolutionary dynamics and molecular clocks, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -471,7 +499,9 @@ Rates vary and calibrations are imperfect; point estimates conceal model and sam
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the protocol and sample metadata for **Evolutionary dynamics and molecular clocks** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 16: Biological data engineering and workflow orchestration
+Retain the protocol and sample metadata for **Evolutionary dynamics and molecular clocks** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 16: Biological data engineering and workflow orchestration
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain biological data engineering and workflow orchestration, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -502,7 +532,9 @@ Hidden state, manual steps, unpinned dependencies and undocumented inputs can pr
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the protocol and sample metadata for **Biological data engineering and workflow orchestration** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 17: Functional genomics validation and perturbation
+Retain the protocol and sample metadata for **Biological data engineering and workflow orchestration** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 17: Functional genomics validation and perturbation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain functional genomics validation and perturbation, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -533,7 +565,9 @@ Concordant results reduce the chance that an off-target or reagent-specific effe
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the protocol and sample metadata for **Functional genomics validation and perturbation** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 18: Biotechnology scale-up and bioprocess control
+Retain the protocol and sample metadata for **Functional genomics validation and perturbation** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 18: Biotechnology scale-up and bioprocess control
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain biotechnology scale-up and bioprocess control, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -564,7 +598,9 @@ Mixing, heat transfer, oxygen transfer and shear scale nonlinearly with vessel s
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the protocol and sample metadata for **Biotechnology scale-up and bioprocess control** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 19: Biosafety, biosecurity and responsible innovation
+Retain the protocol and sample metadata for **Biotechnology scale-up and bioprocess control** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 19: Biosafety, biosecurity and responsible innovation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain biosafety, biosecurity and responsible innovation, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -595,7 +631,9 @@ Biosafety addresses accidental exposure or release; biosecurity addresses loss, 
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the protocol and sample metadata for **Biosafety, biosecurity and responsible innovation** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 20: Integrated systems-genomics research project
+Retain the protocol and sample metadata for **Biosafety, biosecurity and responsible innovation** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 20: Integrated systems-genomics research project
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain integrated systems-genomics research project, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
