@@ -48,3 +48,20 @@ Release conditions:
 **Required reviewers:** electromagnetism; optics/photonics; quantum mechanics; relativity/modern physics; nuclear physics; laboratory safety/accessibility.
 
 **Release gate:** no faculty-approved or independently peer-reviewed label until named qualified reviewers sign off on theory, calculations, assessment keys, prerequisites, resources, accessibility and safety.
+
+
+## 14 December 2026 — depth and two-pass re-review
+
+### Pass 1 — physics correctness and assumptions
+- Rechecked electrostatic field divergence and Gauss's law, dielectric capacitor constraints and boundary conditions, Ampère's law for a long solenoid, and the distinction between B, H and magnetisation.
+- Rechecked Faraday induction, RL time constant and inductor energy; Maxwell-wave relations and Poynting energy flux; thin-lens imaging, critical angle and total internal reflection.
+- Rechecked Michelson fringe displacement, Rayleigh diffraction criterion, Malus-law sequence, fibre numerical aperture, quantum measurement-basis probabilities, infinite-well normalisation and energy ratios.
+- Rechecked tunnelling exponential dependence, spin-½ measurement, variational and first-order perturbation conditions, Lorentz time dilation, relativistic energy-momentum, photoelectric threshold, Compton shift and radioactive half-life.
+- Checked units, signs, model regimes and theorem assumptions; preserved the boundary between classroom theory and licensed radiation work.
+
+### Pass 2 — progression and teaching quality
+- Added topic-specific worked derivations, model checks, common misconceptions and quantitative applications to Days 1–20.
+- Preserved the 20-day sequence, guided/independent practice, references and evidence requirements.
+- Executed the production importer's section-extraction logic: exactly 20 daily lessons are produced, each exceeding 2,300 characters before the integrated-capstone boundary.
+
+**Remaining release gates:** This is an AI-assisted internal review, not external peer review or faculty approval. Qualified electromagnetism, optics, quantum and nuclear-physics lecturers must independently verify derivations, problem keys, lab plans and safety controls. No radioactive-source or high-voltage experiment should be attempted outside approved facilities and supervision.
