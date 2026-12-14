@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 const courses = [
   {
     discipline: "Year 4 Mathematics",
+    importerKey: "Mathematics",
     file: "lessons/mathematics/year-4/TEACHING-EXPANSION.md",
     importerPath: "lessons/mathematics/year-4/TEACHING-EXPANSION.md",
     required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
