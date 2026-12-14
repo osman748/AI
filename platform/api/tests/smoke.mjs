@@ -127,7 +127,7 @@ try {
   const openapi = await request("/api/openapi.json");
   assert(openapi.openapi === "3.1.0" && openapi.info?.title === "Nova Learning Platform API", "The public OpenAPI endpoint must serve the Nova API contract.");
   const documentedOperations = Object.values(openapi.paths || {}).reduce((count, path) => count + Object.keys(path).filter(method => ["get", "post", "put", "patch", "delete"].includes(method)).length, 0);
-  assert(documentedOperations === 73, "The OpenAPI contract must document all 69 public and protected REST operations; found " + documentedOperations + ".");
+  assert(documentedOperations === 76, "The OpenAPI contract must document all 69 public and protected REST operations; found " + documentedOperations + ".");
 
   const readiness = await request("/api/health/ready");
   assert(readiness.features?.privateStorageVerified === true, "The API must verify its S3-compatible object-storage connection during startup.");
@@ -147,6 +147,7 @@ try {
 
   const instructorLogin = await request("/api/auth/login", { method: "POST", body: { email: instructorEmail, password } });
   const instructorToken = instructorLogin.token;
+  const adminToken = outsider.token;
   const learnerToken = learner.token;
   const supportMailResult = await request("/api/support", { method: "POST", token: learnerToken, body: {
     category: "OTHER", subject: "Mail bridge support integration", message: "Confirm that Nova support messages use the configured Google mail bridge."
@@ -158,6 +159,20 @@ try {
     description: "A temporary programme used to validate Nova's core learning workflows.", published: false
   }});
   courseId = created.course.id;
+  const instructorProgrammes = await request("/api/instructor/courses", { token: instructorToken });
+  assert(instructorProgrammes.courses.some(item => item.id === courseId && item.instructorAssignments.some(assignment => assignment.instructor.id === instructorId)), "An instructor who creates a course must be assigned to it automatically and see the assignment.");
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "ADMIN" } });
+  const assignmentsBefore = await request(`/api/admin/courses/${courseId}/instructors`, { token: adminToken });
+  assert(assignmentsBefore.assignments.some(item => item.instructor.id === instructorId), "Administrators must be able to inspect course instructor assignments.");
+  await request(`/api/admin/courses/${courseId}/instructors/${instructorId}`, { method: "DELETE", token: adminToken });
+  const forbiddenLesson = await fetch(base + `/api/instructor/courses/${courseId}/lessons`, { method: "POST", headers: { authorization: "Bearer " + instructorToken, "content-type": "application/json" }, body: JSON.stringify({ title: "Unauthorized lesson", summary: "This attempt must be rejected because the instructor has been unassigned." }) });
+  assert(forbiddenLesson.status === 403, "An unassigned instructor must not create lessons in a course.");
+  await request(`/api/admin/courses/${courseId}/instructors`, { method: "POST", token: adminToken, body: { instructorId } });
+  const invalidAssignment = await fetch(base + `/api/admin/courses/${courseId}/instructors`, { method: "POST", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ instructorId: learner.user.id }) });
+  assert(invalidAssignment.status === 400, "Administrators must not be able to assign learner accounts as instructors.");
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
+  const reassignedProgrammes = await request("/api/instructor/courses", { token: instructorToken });
+  assert(reassignedProgrammes.courses.some(item => item.id === courseId), "An instructor must regain programme visibility after the administrator restores the assignment.");
   const draftResource = await request(`/api/instructor/courses/${courseId}/resources`, { method: "POST", token: instructorToken, body: {
     title: "Integration open textbook", description: "A persistent course resource used to verify instructor resource management.",
     url: "https://example.org/nova-integration-textbook", kind: "Open textbook", access: "Open access",

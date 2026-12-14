@@ -4829,6 +4829,147 @@
           }
         ]
       }
+    },
+    "/api/admin/courses/{courseId}/instructors": {
+      "get": {
+        "operationId": "get_course_instructors",
+        "tags": [
+          "Administration"
+        ],
+        "summary": "List instructors assigned to a course",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Assigned instructors."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Administrator role required."
+          },
+          "404": {
+            "description": "Course not found."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "assign_course_instructor",
+        "tags": [
+          "Administration"
+        ],
+        "summary": "Assign an instructor to a course",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "instructorId"
+                ],
+                "properties": {
+                  "instructorId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Instructor assigned."
+          },
+          "400": {
+            "description": "Invalid instructor account."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Administrator role required."
+          },
+          "404": {
+            "description": "Course not found."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/courses/{courseId}/instructors/{instructorId}": {
+      "delete": {
+        "operationId": "unassign_course_instructor",
+        "tags": [
+          "Administration"
+        ],
+        "summary": "Remove an instructor from a course",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "instructorId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Instructor assignment removed."
+          },
+          "401": {
+            "description": "Authentication required."
+          },
+          "403": {
+            "description": "Administrator role required."
+          },
+          "404": {
+            "description": "Assignment not found."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
     }
   }
 }
