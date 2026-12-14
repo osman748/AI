@@ -185,6 +185,15 @@ For a point mass m on a massless rod of length ℓ, use θ as the generalised co
 
 **Evidence:** A plotted oscillator with labelled phase and energy curves.
 
+
+**Second worked example — energy and maximum speed:**
+
+A 0.50 kg mass is attached to a spring of stiffness 8 N m⁻¹ and oscillates with amplitude 0.10 m. The angular frequency is ω=√(k/m)=4 rad s⁻¹. Total mechanical energy is E=(1/2)kA²=0.040 J. At equilibrium, potential energy is zero relative to the chosen reference and speed is maximum: v_max=ωA=0.40 m s⁻¹. At maximum displacement, speed is zero and all ideal mechanical energy is spring potential energy.
+
+**Initial conditions:** The general solution x=A cos(ωt+φ) has two constants fixed by initial displacement and velocity. A measured displacement alone does not determine phase unless velocity or another independent condition is also known. Plot x, v and a to check that acceleration is opposite displacement.
+
+**Common misconception:** Amplitude does not set the frequency of an ideal linear oscillator. It can affect frequency in nonlinear systems, where the restoring force is not proportional to displacement.
+
 ## Day 07: Damped and driven oscillations; resonance
 
 **Learning outcomes:** distinguish underdamped, critically damped and overdamped responses; interpret a driven oscillator; explain resonance and quality factor qualitatively.
@@ -204,6 +213,15 @@ For a point mass m on a massless rod of length ℓ, use θ as the generalised co
 **Study references:** MIT OpenCourseWare 8.03SC Physics III: Vibrations and Waves (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/.
 
 **Evidence:** Annotated frequency-response plot and a short interpretation of model limits.
+
+
+**Second worked example — damping ratio:**
+
+For m=0.50 kg and k=8 N m⁻¹, the critical damping coefficient is b_c=2√(mk)=4 N s m⁻¹. If b=0.40 N s m⁻¹, the damping ratio is ζ=b/b_c=0.10, so the free response is underdamped. The amplitude envelope decays exponentially in the ideal viscous-damping model. Increasing b toward b_c reduces oscillation; above critical damping the return is non-oscillatory.
+
+**Driven response:** A sinusoidal forcing term produces a steady-state response after transients decay. The response amplitude depends on drive frequency and damping; resonance is a peak, not an infinite output. Energy supplied by the driver balances energy dissipated by damping in steady state. Quality factor is useful for describing the sharpness of a resonance, but its exact definition depends on the model and measurement convention.
+
+**Common misconception:** The undamped natural frequency, damped natural frequency and frequency of maximum driven response are not always identical. State which frequency is being discussed.
 
 ## Day 08: Travelling waves and the wave equation
 
@@ -225,6 +243,15 @@ For a point mass m on a massless rod of length ℓ, use θ as the generalised co
 
 **Evidence:** A labelled wave diagram and a parameter calculation.
 
+
+**Second worked example — derive wave speed on a string:**
+
+For a small transverse displacement y(x,t) of a taut uniform string, the vertical component of tension on a short element gives μ∂²y/∂t²=T∂²y/∂x², where μ is mass per unit length and T is tension. This is the one-dimensional wave equation with speed v=√(T/μ). If T=80 N and μ=0.005 kg m⁻¹, v=√16000≈126.5 m s⁻¹. Increasing tension raises wave speed; increasing linear density lowers it.
+
+**Phase interpretation:** A right-moving wave has the form f(x−vt), while a left-moving wave has f(x+vt). The sign in the phase is not decorative: it determines propagation direction. Phase velocity should be distinguished from group velocity when a dispersive medium contains a packet of frequencies.
+
+**Common misconception:** The wave speed is a property of the medium and its state in the ideal model, not the speed at which an individual string element travels. The element oscillates transversely while the disturbance propagates along the string.
+
 ## Day 09: Superposition, standing waves and normal modes
 
 **Learning outcomes:** apply linear superposition; derive the condition for standing waves on a string fixed at both ends; identify harmonics and nodes.
@@ -244,6 +271,15 @@ For a point mass m on a massless rod of length ℓ, use θ as the generalised co
 **Study references:** MIT OpenCourseWare 8.03SC Physics III: Vibrations and Waves (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/.
 
 **Evidence:** Mode sketches, boundary-condition explanation and harmonic calculation.
+
+
+**Second worked example — fixed-end modes:**
+
+A string of length L=1.5 m is fixed at both ends and has wave speed v=90 m s⁻¹. The fundamental frequency is f₁=v/(2L)=30 Hz. The third harmonic has f₃=3f₁=90 Hz and contains three half-wavelengths along the string. Nodes occur at both endpoints and at the internal points required by the mode shape. The boundary conditions determine the allowed wavelengths.
+
+**Superposition reasoning:** A standing wave is the sum of two waves of equal frequency and amplitude travelling in opposite directions. Nodes remain at zero displacement while antinodes oscillate with maximum amplitude. A mode is a spatial pattern with a corresponding allowed frequency; real strings may deviate because of bending stiffness, nonuniform tension and imperfect end constraints.
+
+**Common misconception:** Harmonic number, number of loops and number of internal nodes are related but not interchangeable. Draw the mode and count endpoints separately from internal nodes.
 
 ## Day 10: Interference, beats, sound and Fourier ideas
 
@@ -266,6 +302,15 @@ For a point mass m on a massless rod of length ℓ, use θ as the generalised co
 **Evidence:** A spectrum or hand-drawn frequency decomposition with method and limitations.
 
 ---
+
+
+**Second worked example — beats and spectral resolution:**
+
+Two tones at 440 Hz and 444 Hz have beat frequency f_b=|444−440|=4 Hz. The amplitude envelope has a four-beat-per-second modulation. To distinguish two nearby spectral peaks reliably, the observation interval must be long enough: a rough Fourier frequency resolution is Δf≈1/T. A 0.25 s record gives about 4 Hz resolution, so a longer record is needed to separate these tones clearly. Window choice and noise also affect the spectrum.
+
+**Fourier interpretation:** A periodic signal can be decomposed into harmonics whose frequencies are integer multiples of a fundamental. A transient or non-periodic signal requires a broader spectral description; it should not be forced into a periodic model without justification. Sampling must exceed twice the highest frequency of interest under the band-limited sampling theorem, and an anti-alias filter is needed in practical acquisition.
+
+**Common misconception:** A plotted Fourier spectrum depends on sampling rate, record length, windowing and scaling. A peak is evidence of frequency content, not by itself proof of the physical source.
 
 # Unit 3 — Thermal physics and statistical ideas
 
