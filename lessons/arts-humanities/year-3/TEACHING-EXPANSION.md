@@ -178,7 +178,7 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 
 **Self-check answer:** Translation choices can change connotations and concepts; surviving manuscripts and editions also mediate the text.
 
-**Study references:** Perseus Digital Library: https://www.perseus.tufts.edu/; Internet Classics Archive: http://classics.mit.edu/; Project Gutenberg: https://www.gutenberg.org/. Check edition, collection terms, translation notes and item-level reuse permissions before redistribution.
+**Study references:** Perseus Digital Library: https://www.perseus.tufts.edu/; Internet Classics Archive: https://classics.mit.edu/; Project Gutenberg: https://www.gutenberg.org/. Check edition, collection terms, translation notes and item-level reuse permissions before redistribution.
 
 **Evidence:** Submit an annotated source/object, a short analytical response, precise citations and a note identifying one limitation or alternative interpretation.
 
