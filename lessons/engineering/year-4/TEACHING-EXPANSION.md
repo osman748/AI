@@ -72,6 +72,9 @@ Every calculation must state units, coordinate system, assumptions, load or oper
 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
+### Design calculation: gear ratio, torque and efficiency
+For an ideal external gear pair, speed ratio is inversely proportional to tooth count: ωout/ωin = −Nin/Nout, where the negative sign denotes reversed rotation. Ideal power conservation gives Tout/Tin = Nout/Nin; real output torque is reduced by losses, so Tout ≈ ηTin(Nout/Nin) for efficiency η. **Worked example:** a 20-tooth pinion drives a 60-tooth gear at 1,200 rpm. The output speed is 400 rpm in the opposite direction. At 90% efficiency and 10 N·m input torque, output torque is approximately 27 N·m. Check power: input is about 1.26 kW and output about 1.13 kW. **Design exercise:** select a ratio for a required speed/torque envelope, then assess tooth bending/contact stress, lubrication, alignment, bearing loads, backlash, noise and guarding. Identify which calculations require a recognised gear rating standard and material data; a ratio calculation alone is not a safe gear design.
+
 ## Day 04: Machine elements, gears and power transmission
 
 **Learning outcomes:** Analyse gear ratios, torque and power; select bearings and shafts using load paths and stated design factors.
