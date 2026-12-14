@@ -1,29 +1,3 @@
-# Year 7 — Common Research Methods, Capstone Studio & Technical Defense
-
-**Required common core for every CS specialist pathway.** Complete this 20-day core alongside exactly one 10-day specialist studio (Track A, B, C1, C2 or C3). The five tracks are alternatives, not five simultaneous requirements. The common core establishes the research, engineering, ethics and communication standard; the selected track supplies domain depth.
-
-**Delivery:** 20 guided study days, typically 2–3 hours each, plus independent project work. A learner may use a browser-based or local environment. Paid cloud accounts, proprietary software and specialist hardware are not required for the common core.
-
-## Programme outcomes
-
-By the end, the learner can:
-1. Define a consequential and appropriately scoped computing problem.
-2. Review and synthesise credible technical and scholarly sources with accurate attribution.
-3. Formulate measurable requirements, research questions and evaluation criteria.
-4. Compare solution approaches and justify an architecture with explicit constraints.
-5. Build or investigate a reproducible prototype, experiment or systems artefact.
-6. Evaluate correctness, performance, security, usability, reliability and limitations as appropriate to the project.
-7. Address privacy, security, safety, accessibility, licensing and responsible-AI concerns.
-8. Produce a defensible technical report, portfolio and oral presentation.
-
-## Entry requirements and project choice
-
-Prerequisites: completion of Years 1–6 or demonstrated equivalent competence; the selected specialist track's stated prerequisites; basic technical writing; Git/version control; and the ability to run tests or record a reproducible analytical workflow.
-
-Select one track and one project with a supervisor or instructor. Possible project families include a database recovery benchmark, a reproducible bioinformatics pipeline using public/synthetic data, a defensive security analysis of a local toy target, a low-voltage microcontroller prototype/simulation, or a graphics renderer/profiling study. Do not test third-party systems without written authorisation, process identifiable health/genomic data without appropriate governance, connect student circuits to mains/safety-critical equipment, or claim simulated results as physical measurements.
-
----
-
 ## Day 1 — From topic to problem statement
 
 **Outcomes:** distinguish a broad topic from a researchable problem; identify stakeholders and context; define what is in and out of scope.
@@ -42,6 +16,10 @@ Select one track and one project with a supervisor or instructor. Possible proje
 
 ### Extended seminar: operationalising a defensible problem
 Build a problem-framing worksheet with five fields: context, affected stakeholder, observable failure or unmet need, consequence, and evidence that the gap exists. Separate symptoms from root causes. For example, slow dashboard loading may arise from an inefficient query, network latency, oversized assets, or a cold cache; selecting an index before measuring the bottleneck confuses a proposed solution with the problem. Draw a system boundary and identify what lies outside the study. State assumptions explicitly and label each as supported, provisional, or untested. **Worked refinement:** “improve database performance” becomes a comparison of two query plans for a fixed query, dataset, hardware profile and cache protocol. **Exercise:** write two competing problem statements, score each for significance, feasibility, measurability and ethical acceptability, then justify the selected scope. **Review:** a peer should be able to identify the unit of analysis and the excluded cases without asking the author.
+
+**Extended classroom studio — define the boundary before proposing a solution**
+
+Work from a deliberately vague brief: “Improve the university learning platform.” First identify the affected stakeholder, the current observable difficulty, the system boundary and the decision the project can actually investigate. Interview questions must not collect personal information unless approved; a desk-based review of synthetic scenarios is sufficient for this exercise. Rewrite the brief as a bounded problem containing a user or workload, a context, a measurable consequence and a scope limit. For example, investigate whether a documented query/index change improves a fixed synthetic enrolment workload rather than claiming to improve the whole university. Draw a one-page context boundary showing included components, excluded components and external dependencies. Exchange drafts with a peer and ask them to identify any phrase that cannot be observed or tested. **Submission check:** the problem statement names a measurable condition, a stakeholder and at least two explicit non-goals.
 
 ## Day 2 — Research questions, hypotheses and success criteria
 
@@ -62,6 +40,10 @@ Build a problem-framing worksheet with five fields: context, affected stakeholde
 ### Extended seminar: question design and falsifiable criteria
 Classify the project as exploratory, descriptive, explanatory, evaluative or design-science work; the category determines what evidence can answer it. A hypothesis is appropriate for a testable prediction, but a design project may instead use requirements and acceptance tests. Define constructs before metrics: “reliability” might mean successful completion under a specified fault model, not simply uptime observed during a short demo. Use a traceability chain: objective → question → method → metric → evidence → conclusion. **Worked example:** for an API rate limiter, specify the allowed request rate, burst tolerance, measurement window and behaviour at the boundary; test just below, at and above the threshold. **Exercise:** write one primary question, up to three subordinate questions, null/alternative hypotheses where justified, and explicit criteria that could cause the claim to fail. Identify one result that would contradict the preferred design.
 
+**Extended classroom studio — turn objectives into verifiable claims**
+
+Use the Day 1 problem statement and create a traceability chain: problem → research question → hypothesis or engineering objective → requirement → acceptance criterion → evidence. Keep causal hypotheses separate from product requirements. For a search-latency study, specify the workload, baseline, index configuration, cache state, repetitions and latency statistic before running the experiment. For a functional requirement, define exact expected records and a deterministic test fixture. Draft at least two quality requirements, such as p95 latency below a stated threshold under a stated load, and accessibility by keyboard for every primary action. Have a peer attempt to falsify each acceptance criterion by proposing an edge case. **Submission check:** every requirement has an identifier, an observable pass/fail rule and a planned evidence source; no criterion relies on words such as “fast”, “easy” or “secure” without an operational definition.
+
 ## Day 3 — Literature search and source credibility
 
 **Outcomes:** distinguish primary research, standards, textbooks, vendor documentation and opinion; search systematically; record search provenance.
@@ -80,6 +62,10 @@ Classify the project as exploratory, descriptive, explanatory, evaluative or des
 
 ### Extended seminar: search strategy and source appraisal
 Use a reproducible search protocol rather than collecting links opportunistically. Define databases or repositories, query strings, date range, language, inclusion criteria and exclusion criteria. Search both the technology name and the underlying concept; standards and original research may use different terminology. Appraise each source for authority, recency, method transparency, version specificity, conflicts and direct relevance. Distinguish a primary source from a tutorial that paraphrases it. **Worked exercise:** compare an official API reference, a peer-reviewed benchmark and a vendor blog; record what each can and cannot substantiate. Capture DOI, standard number, release version or stable URL where available. **Deliverable extension:** maintain a source ledger with claim supported, evidence type, limitations and exact section/page. Do not invent bibliographic details; mark inaccessible sources as unverified and replace them before submission.
+
+**Extended classroom studio — build a repeatable search strategy**
+
+Choose one technical claim relevant to the project. Break it into concept groups, synonyms, version terms and exclusions. Search an official standard or specification, a current product/version manual, a textbook or open course text, and peer-reviewed research where empirical evidence is relevant. Record the exact query, source platform, access date, result title, author/organisation, publication or version date, and reason for inclusion or rejection. Compare an authoritative source with a secondary explanation; note where the secondary source simplifies or becomes outdated. Do not treat a search-result snippet as evidence. Check whether the source is accessible without payment and whether its licence permits the intended use; linking to a source is not the same as redistributing it. **Submission check:** an annotated search log contains at least eight candidates, two reasoned exclusions and a clear route for another learner to repeat the search.
 
 ## Day 4 — Critical reading and evidence extraction
 
@@ -100,6 +86,10 @@ Use a reproducible search protocol rather than collecting links opportunisticall
 ### Extended seminar: synthesis rather than source-by-source summary
 Organise the literature by themes, methods or disagreements, not as a sequence of disconnected summaries. For every important claim, record the population/workload, intervention or system, comparator, outcome, and limitations. A simple evidence table can expose why apparently conflicting studies differ: hardware, dataset, software version, cache state, threat model or measurement definition may not match. **Worked example:** two papers may report different machine-learning accuracy because one uses random splitting while the other separates subjects; the scores are not directly comparable until leakage risk is examined. **Exercise:** write a synthesis paragraph that states the consensus, the disagreement, the likely methodological explanation and the remaining gap. Include counter-evidence that weakens your preferred approach. Cite the original source for technical claims and distinguish your interpretation from the authors’ conclusions.
 
+**Extended classroom studio — construct an evidence matrix**
+
+Select three credible sources that address the same project question. For each, record the exact claim, method or normative clause, context, sample/workload, result, assumptions and stated limitations. Add a pinpoint locator such as chapter, section, page, figure or standard clause. Then write a synthesis organised by theme rather than one paragraph per source: identify agreement, disagreement and the reason the findings may differ. Mark statements as source finding, author interpretation or your own inference. If two sources conflict, check version, workload, measurement method and population before declaring one incorrect. **Submission check:** a reviewer can trace every material factual claim in the synthesis to a precise source location, and the final paragraph identifies one unanswered question that is genuinely relevant to the project.
+
 ## Day 5 — Research ethics, privacy, security and licensing
 
 **Outcomes:** identify human-subject, personal-data, security and IP risks; define consent/data minimisation; identify licence obligations.
@@ -118,6 +108,10 @@ Organise the literature by themes, methods or disagreements, not as a sequence o
 
 ### Extended seminar: ethics decision pathway and data governance
 Apply a decision sequence before work begins: identify people and systems affected; classify data sensitivity; establish authority and consent; check institutional review requirements; minimise collection; define access, retention, deletion and incident response. For software artefacts, inspect dependency and dataset licences and preserve attribution notices. For AI projects, document intended use, foreseeable misuse, model/data provenance, evaluation gaps and human oversight. **Worked example:** a public GitHub repository may contain credentials or personal information accidentally; public visibility does not make reuse ethically or legally unrestricted. **Exercise:** create a data-flow map showing collection, storage, processing, sharing and deletion; annotate each transition with purpose, lawful/authorised basis, controls and owner. Include a stop-work trigger for unexpected personal data, suspected compromise, unsafe physical behaviour or activity outside written scope.
+
+**Extended classroom studio — complete a project risk and permission screen**
+
+Create a table with columns for activity, affected people or assets, possible harm, legal/ethical permission, prevention, response and evidence of approval. Consider personal data, human participants, security testing, third-party intellectual property, software and dataset licences, physical equipment and environmental impact. For a security project, define the authorised target, allowed methods, time window, data handling and stop contact before testing; a public address is not permission. For a health or genomic dataset, prefer synthetic or appropriately governed public data and do not infer clinical meaning. Specify retention and deletion. Escalate any activity requiring institutional ethics approval or a supervisor; this classroom screen does not grant that approval. **Submission check:** every high-risk activity has a named authorisation route or is removed from scope, with a documented stop condition.
 
 ## Day 6 — Reproducible project design and version control
 
@@ -138,6 +132,10 @@ Apply a decision sequence before work begins: identify people and systems affect
 ### Extended seminar: reproducible computational environments
 Separate source code, configuration, data and generated outputs. Pin dependencies where feasible, record runtime/compiler versions, operating system, hardware and relevant environment variables, and provide a setup script that does not expose secrets. Store small synthetic fixtures in version control; document lawful external datasets by version, checksum and access date rather than silently copying restricted data. Use branches and meaningful commits to preserve experimental history. **Worked exercise:** clone the project into a clean directory or disposable environment, install from the manifest, run tests and regenerate one reported figure. Record any manual steps and failures. **Exercise:** create a reproducibility checklist and ask a peer to follow it without verbal assistance. Explain which results may vary due to nondeterminism and how that variability is bounded or reported.
 
+**Extended classroom studio — make a result reproducible by another person**
+
+Create a clean project repository with a concise README, source tree, dependency/version manifest, configuration example without secrets, test fixtures, data provenance note and a single documented command for the central experiment or analysis. Pin dependencies where appropriate and record the operating system, runtime, compiler and relevant hardware. If randomness is used, record seeds while also documenting sources of nondeterminism. Generate synthetic input data where redistribution rights are uncertain. Ask a peer to clone or unpack the project into a fresh directory and follow the instructions without oral help. Record every missing dependency, ambiguous step and environment assumption, then revise the guide. **Submission check:** the peer can reproduce one defined output and explain which parts may vary across machines; no password, token, private dataset or personal record is committed.
+
 ## Day 7 — Requirements, constraints and threat model
 
 **Outcomes:** define functional and quality requirements; distinguish constraints from preferences; model relevant threats.
@@ -156,6 +154,10 @@ Separate source code, configuration, data and generated outputs. Pin dependencie
 
 ### Extended seminar: requirements engineering and threat analysis
 Write requirements using an identifier, actor, condition, observable behaviour, priority and verification method. Avoid unverifiable words such as “fast”, “secure” or “user-friendly” unless quantified or tied to a recognised test. Distinguish functional requirements from quality attributes and hard constraints. For threat modelling, identify assets, actors, trust boundaries, entry points, abuse cases and mitigations; prioritise by likelihood, impact and exposure rather than listing every imaginable threat. **Worked example:** a grade-submission endpoint needs object-level authorisation, input validation, auditability and recovery; hiding the endpoint in the interface is not a control. **Exercise:** trace three high-priority requirements to tests and three threats to mitigations plus verification evidence. Record residual risk and the person authorised to accept it.
+
+**Extended classroom studio — link requirements to a threat model**
+
+Model the system as actors, processes, data stores and trust boundaries. Identify assets and their owners, then write abuse cases that describe an actor, capability, target and unwanted outcome. For each threat, record likelihood, impact, mitigation and a test that could demonstrate whether the mitigation works. A course platform example might include a learner changing a submission identifier to attempt access to another learner's work; the control is server-side ownership enforcement, and the test uses two synthetic accounts. Include availability and privacy threats, not only confidentiality. Distinguish a hard constraint, such as no production-data testing, from a preference, such as a particular framework. **Submission check:** at least eight prioritised requirements and five relevant threats are traceable to a verification method or a justified accepted risk.
 
 ## Day 8 — Architecture and design alternatives
 
@@ -176,6 +178,10 @@ Write requirements using an identifier, actor, condition, observable behaviour, 
 ### Extended seminar: architecture trade-off analysis
 Compare alternatives against the same requirements and constraints. Consider coupling, cohesion, data ownership, latency, throughput, availability, observability, maintainability, portability, accessibility, security and total operating cost. Use an architecture decision record with context, options, criteria, decision, consequences and revisit triggers. Diagrams should show component responsibilities and trust/data boundaries, not merely boxes with technology logos. **Worked example:** a monolith may reduce deployment complexity for a small teaching application, while independent services may help only when separate scaling or team boundaries justify their operational cost. **Exercise:** produce two candidate designs, a weighted decision matrix and a failure-mode walkthrough for each. Explain sensitivity: would a different workload or budget reverse the decision? Identify one design assumption that must be validated by a prototype.
 
+**Extended classroom studio — defend an architecture decision**
+
+Choose two plausible architectures for the same workload and compare them against the Day 7 requirements. Draw component and data-flow diagrams for both. Evaluate correctness, performance, security, accessibility, maintainability, deployment complexity, cost and failure recovery. State the assumptions and assign weights before scoring; explain why a criterion matters to the stakeholder. Include at least one failure path, such as database unavailability or an interrupted upload. Write an architecture decision record with context, alternatives, decision, consequences and conditions that would cause reconsideration. A local single-user prototype may be preferable to a cloud service when the research question does not require concurrency. **Submission check:** the selected design wins for stated reasons, not because it is fashionable, and the rejected option's strongest advantage is acknowledged.
+
 ## Day 9 — Data, measurement and evaluation plan
 
 **Outcomes:** define variables, datasets, metrics, baselines and confounders; select an appropriate evaluation design.
@@ -194,6 +200,10 @@ Compare alternatives against the same requirements and constraints. Consider cou
 
 ### Extended seminar: measurement validity and experimental design
 Define the construct, operational measure, sampling unit, baseline, independent variables, controlled variables and analysis before collecting data. Choose metrics that match the question: precision/recall for imbalanced classification, tail latency for user-facing response time, recovery time for resilience, and task completion plus error rate for usability. Prevent data leakage and survivorship bias. Use repeated measurements where appropriate and report sample size, exclusions and missing observations. **Worked exercise:** design a benchmark that controls warm-up, concurrency, data volume and software version; specify how p50/p95 and variability will be calculated. **Exercise:** identify at least three confounders and explain how each will be controlled, measured or acknowledged. If a metric is only a proxy, state the gap between proxy and real-world outcome.
+
+**Extended classroom studio — pre-register the evaluation**
+
+Map every research question to a metric, baseline, dataset, measurement instrument and analysis method. Define inclusion/exclusion rules and a sample-size rationale before looking at outcomes. For classification, use a suitable held-out split and check class imbalance and leakage; for systems performance, define warm-up, repetitions, concurrency and percentile reporting; for usability, define participant protections and an approved protocol or use a heuristic inspection instead. Identify confounders and state which variables will be held constant. Create a blank results table before collecting data so that inconvenient outcomes are not silently omitted. **Submission check:** another person can determine exactly what will be measured, how success will be interpreted and which validity threats remain before the first experiment begins.
 
 ## Day 10 — Prototype milestone and test strategy
 
@@ -214,6 +224,10 @@ Define the construct, operational measure, sampling unit, baseline, independent 
 ### Extended seminar: vertical-slice prototype and test oracle
 Build one narrow end-to-end path that exercises the riskiest assumption before expanding features. Define a test oracle for each check: exact expected output, invariant, tolerance range or human evaluation rubric. Include negative paths, timeouts, invalid inputs and dependency failure. Separate mocked tests from tests against real components and label them accurately. **Worked example:** a prototype that stores a record should test successful creation, duplicate handling, malformed input, unauthorised access and persistence after restart. **Exercise:** create a small test pyramid with unit, integration and end-to-end checks; state what each layer cannot prove. Record build instructions, known defects and decisions deferred. A screenshot or successful demonstration is supplementary evidence, not a substitute for repeatable tests.
 
+**Extended classroom studio — build the smallest testable vertical slice**
+
+Select one end-to-end user or system path that tests the riskiest assumption. Write a short acceptance scenario with preconditions, action, expected result and failure behaviour. Implement only what is needed to exercise that path. Create a deterministic unit fixture, an integration test across the relevant boundary and one negative test. For an algorithm, use a tiny hand-solvable input as an oracle; for a service, verify both response content and authorization; for a hardware project, use a simulator first and label simulation output. Capture the exact command, version and result. **Submission check:** the prototype demonstrates one complete path, automated or repeatable tests cover its expected and failure behaviour, and a limitations note prevents a prototype demo from being misrepresented as production readiness.
+
 ## Day 11 — Correctness, edge cases and formal reasoning
 
 **Outcomes:** define invariants; test boundary conditions; use proofs or property-based tests where appropriate.
@@ -232,6 +246,10 @@ Build one narrow end-to-end path that exercises the riskiest assumption before e
 
 ### Extended seminar: invariants, boundary analysis and proof obligations
 Translate requirements into properties that remain true across valid states. Examples include conservation of records during migration, monotonic timestamps, sorted output, access isolation between users, or conservation constraints in a numerical model. Use equivalence classes and boundary-value analysis to select tests; add property-based generation when the input space is large. For concurrent systems, reason about race conditions, ordering and atomicity; for algorithms, state preconditions and postconditions. **Worked exercise:** specify a sorting function’s precondition, postcondition and multiset-preservation property, then generate random and adversarial inputs. **Exercise:** select one critical claim and decide whether evidence should be a proof, static analysis, property test, exhaustive check on a bounded domain or empirical test. Explain the residual uncertainty.
+
+**Extended classroom studio — test properties, not only examples**
+
+Write at least three properties that should hold for all valid inputs or states. Examples include sorted output preserving the input multiset, an access-control operation never exposing another account's record, or a parser rejecting malformed syntax without crashing. Identify preconditions and the scope of each claim. Implement property-based or generated tests where practical; otherwise construct boundary and counterexample cases manually. Include empty, minimal, maximum supported, malformed and adversarial inputs appropriate to the project. If a test fails, preserve the smallest counterexample and explain whether the defect lies in implementation, specification or test oracle. **Submission check:** each property has an executable or reproducible check, and the report distinguishes finite testing evidence from a mathematical proof.
 
 ## Day 12 — Performance, reliability and resource evaluation
 
@@ -252,6 +270,10 @@ Translate requirements into properties that remain true across valid states. Exa
 ### Extended seminar: fair performance and resilience evaluation
 Distinguish throughput, latency, tail latency, utilisation, cost and energy; optimising one may worsen another. Establish warm-up and steady-state phases, control background load, repeat runs, preserve raw observations and report uncertainty. Avoid comparing systems under different configurations or silently dropping failed runs. For reliability, define fault scenarios, expected degraded behaviour, recovery objectives and data-loss tolerance. **Worked exercise:** compare two implementations with identical input and hardware, report p50/p95 latency and throughput, and explain whether the effect is practically meaningful. **Exercise:** inject a safe, local failure such as process termination in a disposable environment; record detection, recovery and data integrity. Do not perform uncontrolled fault injection against shared or production systems.
 
+**Extended classroom studio — conduct a fair performance or reliability experiment**
+
+Use a fixed workload and baseline. Record machine and software versions, input size, concurrency, cache state and warm-up procedure. Run repeated trials and retain raw observations. Calculate median and p95 where appropriate; show a distribution or confidence interval when the design supports it. Inspect outliers rather than deleting them without a documented rule. For reliability, inject a controlled local failure and record detection, recovery behaviour and data integrity. Do not compare results from different environments as if one variable changed. **Submission check:** the experiment notebook includes raw data, analysis steps, units, uncertainty and a statement of what the evidence does not establish.
+
 ## Day 13 — Security, privacy and abuse-resistance review
 
 **Outcomes:** test relevant trust boundaries; review least privilege; assess data exposure and abuse scenarios.
@@ -270,6 +292,10 @@ Distinguish throughput, latency, tail latency, utilisation, cost and energy; opt
 
 ### Extended seminar: security verification and privacy threat review
 Map each threat to a security property, control and test. Check authentication, object- and function-level authorisation, input handling, secrets management, dependency exposure, logging, backup access and data deletion. Review privacy separately: collect only necessary data, limit purpose and retention, restrict access and avoid sensitive data in telemetry. Use a local sandbox, synthetic identities and explicitly authorised test targets only. **Worked example:** test whether account A can read or modify account B’s synthetic submission by changing an identifier; verify denial at the API and confirm no data leakage in error messages or logs. **Exercise:** produce a finding with severity rationale, reproducible steps, impact, remediation and retest evidence. Distinguish a confirmed vulnerability from a theoretical concern.
+
+**Extended classroom studio — verify the security boundary safely**
+
+Use only a local lab or synthetic test environment explicitly assigned to the learner. Create two roles or accounts with separate records. Test direct-object access, unauthenticated requests, privilege escalation attempts within the approved test plan, input validation and sensitive-data exposure. Observe server responses and logs; a hidden interface control is not proof of authorization. Verify that logs do not contain passwords, tokens or unnecessary personal data. Map each test to a threat from Day 7 and record pass, fail or not tested. Stop if the environment is not clearly within scope or real user data appears. **Submission check:** the evidence package records target, scope, test identity, expected result, actual result, remediation and retest without exposing secrets.
 
 ## Day 14 — Accessibility, usability and inclusive design
 
@@ -290,6 +316,10 @@ Map each threat to a security property, control and test. Check authentication, 
 ### Extended seminar: accessibility evaluation and user evidence
 Evaluate the complete task, not just visual appearance. Check semantic headings, labels, focus order, keyboard operation, error identification, zoom/reflow, contrast, captions/transcripts and screen-reader announcements. Test with automated tools as a supplement, then perform manual keyboard and assistive-technology checks. Include low-bandwidth, small-screen and limited-device scenarios; provide downloadable or text alternatives when appropriate. **Worked exercise:** complete a form using keyboard only, trigger validation errors and determine whether focus and error messages remain understandable. **Exercise:** recruit only appropriate, consenting evaluators under the relevant rules; otherwise use expert inspection and clearly label it as such. Prioritise barriers by severity and task impact, then document retest results.
 
+**Extended classroom studio — evaluate access across different users and devices**
+
+Perform a keyboard-only journey through the principal task. Check logical focus order, visible focus, semantic headings, labels, error messages and operation without colour alone. Inspect a narrow viewport and a low-bandwidth mode; identify any task that requires a paid tool, high-end GPU or continuous connection and provide an equivalent offline or simulated route where academically valid. If a screen reader is available, test the names and states of primary controls; otherwise document that this check remains outstanding rather than claiming it passed. Prioritise barriers by severity and number of affected tasks. **Submission check:** an accessibility test log identifies at least five checks, records device/browser context and includes one implemented or clearly specified remediation.
+
 ## Day 15 — Results, uncertainty and limitations
 
 **Outcomes:** distinguish observation from interpretation; quantify uncertainty where possible; identify internal/external validity threats.
@@ -308,6 +338,10 @@ Evaluate the complete task, not just visual appearance. Check semantic headings,
 
 ### Extended seminar: uncertainty, effect size and validity
 Separate statistical uncertainty, measurement error, model uncertainty and limitations in external validity. Report effect sizes and distributions alongside significance tests where applicable; do not treat a p-value as the probability that a hypothesis is true. For qualitative work, explain sampling, coding decisions, researcher position and evidence supporting themes. Maintain a decision log for exclusions and deviations from the planned method. **Worked example:** a small apparent improvement whose confidence interval includes no effect should be described as inconclusive, not as proof of superiority. **Exercise:** write three versions of a conclusion—strong, appropriately qualified and unsupported—and justify which is warranted by the evidence. Identify what additional sample, instrument or replication would most reduce uncertainty.
+
+**Extended classroom studio — separate result, interpretation and recommendation**
+
+Prepare a results table with units, sample size, summary statistic and uncertainty. For each finding, write three separate sentences: what was observed, what interpretation is supported, and what recommendation follows under the stated constraints. Include null or negative results and explain deviations from the pre-registered plan. Assess internal validity, external validity, measurement validity and construct validity as applicable. Avoid causal language when the design is observational or confounded. A small measured improvement may not justify added operational complexity. **Submission check:** every conclusion is proportional to the evidence, and at least three limitations are connected to a concrete threat to interpretation or transfer.
 
 ## Day 16 — Technical writing and citation practice
 
@@ -328,6 +362,10 @@ Separate statistical uncertainty, measurement error, model uncertainty and limit
 ### Extended seminar: technical argument and citation integrity
 Build each report section around a claim supported by evidence and linked to the method. Keep background literature distinct from original results. Use a consistent citation style and verify every reference against the original publication, standard or official documentation. Cite version-specific documentation for APIs and tools; include access dates for mutable web resources. Paraphrase by reconstructing the idea in your own reasoning, not by swapping synonyms. **Worked exercise:** annotate a paragraph sentence by sentence as source-backed fact, project method, measured result or interpretation; add the appropriate citation or evidence pointer. **Exercise:** audit references for author, title, date, version, DOI/URL and pinpoint location. Remove sources that cannot be verified and qualify claims where evidence is indirect.
 
+**Extended classroom studio — write with traceable citations**
+
+Draft a report section using a claim-evidence-reasoning structure. Cite a standard at the relevant clause, a book at the relevant chapter/page and a web document with its version or access date. Distinguish direct quotation, paraphrase and your own measurement. Do not cite a paper for a claim found only in its introduction if the paper's results do not support it. Add figure and table captions that explain the data source and units. Ask a peer to select three factual claims and trace each to its cited location. **Submission check:** the reference list is consistent, each source is actually consulted, and the report's original contribution is clearly distinguished from prior work.
+
 ## Day 17 — Project integration and release readiness
 
 **Outcomes:** integrate components; define deployment or handover requirements; prepare rollback and recovery.
@@ -346,6 +384,10 @@ Build each report section around a claim supported by evidence and linked to the
 
 ### Extended seminar: operational readiness and responsible handover
 A release decision should be based on evidence, not deadline pressure. Review dependency licences, supported versions, configuration, secrets, least privilege, logging, monitoring, backups, restoration, migration compatibility, accessibility and incident ownership. Use a staged deployment or local demonstration when production release is not justified. Define rollback conditions and a recovery route; a database migration may require a forward fix rather than code rollback. **Worked exercise:** rehearse a restore from a backup in an isolated environment and verify record counts or checksums. **Exercise:** prepare a handover package containing architecture, setup, tests, known issues, data handling, maintenance responsibilities and shutdown procedure. Explicitly state whether the artefact is a prototype, research instrument or production-ready service.
+
+**Extended classroom studio — prepare a controlled release or handover**
+
+Build a release checklist covering clean installation, configuration, dependency inventory, tests, accessibility, security, data migration, backup, recovery, monitoring and rollback. Identify which steps require an authorized administrator and which can be demonstrated locally. Test the documented recovery procedure on disposable data, not on a live service. Review repository history and build artifacts for secrets. Record known defects and unsupported environments. If a cloud deployment is outside the project's budget or permission, deliver a reproducible local package and state that no production deployment was performed. **Submission check:** a new operator can install, test, operate and recover the artefact using the handover document without relying on undocumented credentials or the original developer's memory.
 
 ## Day 18 — Draft defense and adversarial questioning
 
@@ -366,6 +408,10 @@ A release decision should be based on evidence, not deadline pressure. Review de
 ### Extended seminar: defense structure and examiner questioning
 Structure the defense as a chain: problem significance, research gap, question, method, design, implementation, evidence, limitations and contribution. Allocate time according to the rubric and reserve space for questions. Prepare to explain why alternatives were rejected, how measurements were controlled, what failed, and which claims are not supported. Use diagrams and tables only when they clarify an argument; make slides readable and provide accessible notes. **Mock examination:** one examiner challenges the method, another challenges the architecture, and a third asks about ethics and societal impact. Answer with evidence, acknowledge uncertainty and distinguish planned work from completed work. **Exercise:** record a rehearsal, identify unsupported claims and revise the presentation and report accordingly.
 
+**Extended classroom studio — rehearse a critical technical defense**
+
+Prepare a 10-minute presentation with problem, related work, method, architecture, evidence, limitations, ethics and contribution. Ask a peer to challenge one assumption, one metric, one security decision and one conclusion. Answer by pointing to evidence or by stating that the issue remains untested; do not improvise a claim. Practise explaining a diagram and one quantitative result without relying on slide text. Record questions and revise the report where the challenge exposes ambiguity. **Submission check:** the learner can defend why the method fits the question, identify the strongest alternative explanation and describe the next experiment that would reduce uncertainty.
+
 ## Day 19 — Final audit, reproducibility and submission
 
 **Outcomes:** verify completeness; reproduce core results; package artifacts and disclose limitations.
@@ -385,6 +431,10 @@ Structure the defense as a chain: problem significance, research gap, question, 
 ### Extended seminar: independent reproduction and submission audit
 Run the final artefact from a clean environment using only the submitted instructions. Verify source version, dependency manifest, data provenance, test outputs, analysis scripts, figure generation and citation links. Compare regenerated results with the report and explain any differences. Check that the archive contains no credentials, private data, unlicensed material or unnecessary generated files. Include a manifest with filenames, purpose, version/checksum and licence where relevant. **Peer audit:** a reviewer should locate the research question, reproduce the central result, trace a claim to its source and identify known limitations. **Exercise:** record each audit failure, its correction and retest. Freeze a tagged submission only after the audit; preserve a copy of raw evidence and the exact version defended.
 
+**Extended classroom studio — perform an independent reproducibility audit**
+
+Freeze a candidate version and create an artifact manifest listing source, tests, configuration templates, lawful data or synthetic data generator, raw measurements, analysis scripts, bibliography and licence notices. Remove secrets and personal information. Ask a peer to reproduce one central result from a clean environment and compare outputs against stated tolerances. Verify citations, external links, dependency versions and file checksums. Record any step that cannot be reproduced and downgrade the corresponding claim if necessary. **Submission check:** the final archive has a version identifier, a complete manifest and a reproducibility log signed by the learner and the independent checker; unresolved issues are disclosed, not hidden.
+
 ## Day 20 — Final technical defense and reflective evaluation
 
 **Outcomes:** communicate the contribution; defend evidence and limitations; identify future work and professional responsibilities.
@@ -400,6 +450,13 @@ Run the final artefact from a clean environment using only the submitted instruc
 **Knowledge check:** What makes a technical contribution defensible? **Answer:** a clearly scoped claim supported by transparent methods, reproducible evidence, appropriate evaluation and honest limitations.
 
 **Evidence:** final capstone package, oral defense record and reviewer rubric.
+
+---
+
+**Extended classroom studio — final defense and examiner rubric**
+
+The defense panel should assess the work against five dimensions: problem and literature (20%), method and ethics (20%), technical execution or research quality (25%), evaluation and critical interpretation (20%), and communication/reproducibility (15%). Within each dimension, distinguish excellent, competent, developing and insufficient evidence. Ask the learner to reproduce or explain one result, justify one design trade-off, identify one limitation and respond to an ethical or security scenario. A negative result can earn full credit when the method is sound and the conclusion is honest. Record panel questions, evidence reviewed, conflicts of interest and any required corrections. **Submission check:** progression is based on the complete evidence package and moderated rubric, not presentation confidence or a successful live demo alone.
+---
 
 ---
 

@@ -17,12 +17,12 @@ async function main() {
   const failures: string[] = [];
   for (let year = 1; year <= 7; year++) {
     for (const discipline of expectedDisciplines) {
-      const course = courses.find(item => item.year === year && item.discipline === discipline);
+      const course = courses.find(item => item.year === year && item.discipline === discipline && (year !== 7 || discipline !== "Computer Science" || item.slug === "year-7-common-research-capstone"));
       if (!course) {
         failures.push(`Missing published course: ${discipline}, Year ${year}`);
         continue;
       }
-      if (course.lessons.length < 20) failures.push(`${course.slug}: expected at least 20 published lessons, found ${course.lessons.length}`);
+      if (year === 7 && discipline === "Computer Science" ? course.lessons.length !== 20 : course.lessons.length < 20) failures.push(`${course.slug}: expected ${year === 7 && discipline === "Computer Science" ? "exactly 20" : "at least 20"} published lessons, found ${course.lessons.length}`);
       const withoutQuiz = course.lessons.filter(lesson => !lesson.quiz || !lesson.quiz.published);
       if (withoutQuiz.length) failures.push(`${course.slug}: ${withoutQuiz.length} published lessons lack a published lesson-linked quiz`);
       for (const lesson of course.lessons) {
@@ -52,11 +52,37 @@ async function main() {
       if (!course.assignments.length) failures.push(`${course.slug}: missing published assignment`);
     }
   }
+
+  const specialistTracks = courses.filter(course => course.year === 7 && course.discipline === "Computer Science" && course.slug.startsWith("year-7-track-"));
+  if (specialistTracks.length !== 5) failures.push("Computer Science Year 7: expected five separately published specialist studios, found " + specialistTracks.length);
+  for (const course of specialistTracks) {
+    if (course.lessons.length !== 10) failures.push(course.slug + ": expected exactly 10 published specialist lessons, found " + course.lessons.length);
+    const withoutQuiz = course.lessons.filter(lesson => !lesson.quiz || !lesson.quiz.published);
+    if (withoutQuiz.length) failures.push(course.slug + ": " + withoutQuiz.length + " published specialist lessons lack a published lesson-linked quiz");
+    for (const lesson of course.lessons) {
+      const questions = lesson.quiz?.questions || [];
+      if (!questions.length) { failures.push(course.slug + " / " + lesson.title + ": specialist lesson quiz has no questions"); continue; }
+      for (const question of questions) {
+        const options = Array.isArray(question.options) ? question.options.map(option => String(option).trim()) : [];
+        const distinctOptions = new Set(options.map(option => option.toLowerCase()));
+        if (options.length < 3 || distinctOptions.size !== options.length || !options.includes(question.correctAnswer)) {
+          failures.push(course.slug + " / " + lesson.title + ": specialist assessment options are incomplete, duplicated or omit the correct answer");
+          break;
+        }
+        if (question.prompt.trim().length < 15 || question.correctAnswer.trim().length < 8 || question.explanation.trim().length < 20) {
+          failures.push(course.slug + " / " + lesson.title + ": specialist assessment prompt, answer or explanation is too thin");
+          break;
+        }
+      }
+    }
+    if (!course.quizzes.some(quiz => quiz.lessonId === null)) failures.push(course.slug + ": missing course-level mastery quiz");
+    if (!course.assignments.length) failures.push(course.slug + ": missing specialist capstone assignment");
+  }
   console.log(`Curriculum audit: ${courses.length} published courses checked.`);
   if (failures.length) {
     for (const failure of failures) console.error("FAIL: " + failure);
     throw new Error(`${failures.length} curriculum integrity issue(s) found.`);
   }
-  console.log("PASS: seven years across nine disciplines; each course has at least 20 lessons, lesson-linked checks, a course mastery quiz and an assignment.");
+  console.log("PASS: seven years across nine disciplines; Year 7 CS has a 20-lesson common core and five separate 10-lesson electives, all with assessments and assignments.");
 }
 main().catch(error => { console.error(error); process.exitCode = 1; }).finally(async () => prisma.$disconnect());

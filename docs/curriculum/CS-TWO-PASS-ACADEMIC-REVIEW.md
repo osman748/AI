@@ -153,7 +153,7 @@ This is a two-pass AI-assisted academic review of the repository corpus with det
 
 ## Addendum — separate two-pass review of the shared Year 7 core
 
-**File reviewed:** `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` (20 days; 28,361 characters).
+**Initial file reviewed:** `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` (20 days; 28,361 characters). The 14 December revision and its second two-pass review are recorded below.
 
 ### Addendum Pass 1 — structure and academic progression
 
@@ -178,3 +178,47 @@ This is a two-pass AI-assisted academic review of the repository corpus with det
 2. Create a project-specific marking rubric and moderation guide for the selected track's technical artefact.
 3. Have a qualified human reviewer assess research methods, ethics and capstone standards.
 4. Test the course on a low-spec device and mobile browser; the common core is designed to be hardware-light, but this still requires acceptance testing.
+
+
+## Revision addendum — 14 December 2026
+
+**Revised source:** `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md`  
+**Revision commit:** `0bfd33fd376471bb658ad881431b5fb1e2241c41`  
+**Revised source size:** 62,473 characters after merging the original extended seminars with the 20 new classroom studios.  
+**Scope:** all 20 common-core days, the course-wide assessment boundary, the common reference list, and the new importer-facing lesson structure.
+
+### Revision Pass 1 — instructional depth and sequence
+
+- Rechecked all 20 day boundaries after the additions. Each day now contains its original outcome, instruction, worked example, guided practice, independent task, knowledge check, answer and evidence, plus a separate extended classroom studio.
+- Confirmed the extended studio is placed inside its corresponding day, including Day 20 before the course-wide assessment section.
+- Confirmed the lessons move in a defensible sequence: problem framing; question and criteria; search; critical reading; ethics; reproducibility; requirements/threat modelling; architecture; evaluation; prototype; correctness; performance/reliability; security; accessibility; interpretation; writing; release; defense; final audit; final defense.
+- Measured the importer-bounded daily sections at 2,251–3,544 characters. The 19 pre-existing extended seminars were preserved, and all 20 days now also contain a separate extended classroom studio. The course-wide assessment and reference list are excluded from the Day 20 lesson body by the revised importer.
+- Confirmed the final assessment weights total 100%, and the final defense rubric weights total 100%.
+- **Pass 1 finding:** the revised common core has a more substantial daily classroom structure and assessable practice. It remains a research-methods spine, not a substitute for specialist technical instruction or supervised laboratory work.
+
+### Revision Pass 2 — technical correctness, safety and assessment
+
+- Rechecked the distinction between research question, hypothesis, requirement and acceptance criterion; these are treated as related but non-interchangeable concepts.
+- Rechecked the guidance on source provenance, standards, vendor documentation, peer-reviewed evidence, generalisability and pinpoint citation.
+- Rechecked research safeguards: written authorisation for security testing, synthetic or appropriately governed data, privacy minimisation, licensing, institutional ethics review where applicable, and safe physical-system boundaries.
+- Rechecked reproducibility and evaluation guidance: versioned environments, raw-data retention, controlled baselines, sample/workload definitions, test oracles, uncertainty, alternative explanations and validity threats.
+- Rechecked that simulation, local prototypes and measured physical results are not conflated, and that negative or null results can be reported honestly.
+- Rechecked the inline knowledge-check format: all 20 days contain a question and an explicit answer; all 20 now also contain a separate extended classroom studio. The importer parser now recognises this format and constructs lesson-level answer-keyed quizzes when the importer runs.
+- **Pass 2 finding:** no critical conceptual contradiction was identified in this AI review. The quiz generation and mastery records still require runtime integration testing; references still require edition/section, access and licence verification.
+
+### Platform integration correction
+
+The importer now has a dedicated Year 7 common-core course specification, recognises the em-dash day-heading format, stops Day 20 at the course-wide assessment boundary, and parses inline knowledge checks. The current main-branch importer improvements were preserved while the course mapping was revised. The seed data now defines the common-core course and its capstone assessment. The production database is not claimed to contain these lessons until the branch is merged, deployed and the published-curriculum audit confirms the result.
+
+The five Year 7 specialist studios are now defined as five separate elective course records rather than one 50-lesson bundle. The earlier course-wide teaching seminars in the common-core source were preserved during the merge. Learner enrolment is gated on mastery of all 20 common-core lessons and limited to one active or completed specialist studio enrolment at a time; a withdrawn enrolment can be replaced. The corresponding smoke tests are included in the working branch; runtime confirmation remains pending.
+
+### Remaining release evidence
+
+1. Run the complete CI and curriculum-quality workflows against the final branch state.
+2. Run the importer against a test database and verify exactly 20 common-core lessons, five separate 10-lesson studios, 20 common-core knowledge checks and the five specialist assessment packs.
+3. Verify that a learner without common-core mastery is blocked, a learner with all 20 mastery records can enrol in one studio, and a second studio enrolment is rejected.
+4. Verify every daily resource's exact edition/section, current access and licence; the current course-level references do not complete that work.
+5. Obtain qualified human subject review and learner-facing mobile/low-spec acceptance evidence.
+
+**Release decision remains: NOT APPROVED.** This revision improves the academic design and importer implementation; it does not constitute external peer review, accreditation or completed production acceptance.
+

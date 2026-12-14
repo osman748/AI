@@ -11,7 +11,7 @@ The WordPress site is the public information/resource site. The React applicatio
 
 ## Current Computer Science programme
 
-The repository contains a seven-year CS curriculum corpus with **270 instructional sections**: 250 existing sections imported into seven programme records, plus a new 20-day shared Year 7 research/capstone core. Year 7 learners complete the common core and choose one 10-day specialist studio; the five alternative studios are not all required. The initial additional faculty pathways include 20-day Mathematics and Physics foundations, followed by a 23-day Engineering Foundations pathway and a 22-day Chemistry Foundations pathway and a 22-day Biology Foundations pathway and a 21-day Arts and Humanities Foundations pathway and a 20-day Social Sciences Foundations pathway and a 20-day Business and Management Foundations pathway:
+The repository contains a seven-year CS curriculum corpus with **270 instructional sections**: 200 across Years 1–6, a 20-day shared Year 7 research/capstone core, and five alternative 10-day specialist studios. The intended published structure is twelve course records: six for Years 1–6, one Year 7 common core and five distinct elective studios. Learners complete the common core and select one specialist studio; the five alternatives are not a single 50-lesson sequence. The initial additional faculty pathways include 20-day Mathematics and Physics foundations, followed by a 23-day Engineering Foundations pathway and a 22-day Chemistry Foundations pathway and a 22-day Biology Foundations pathway and a 21-day Arts and Humanities Foundations pathway and a 20-day Social Sciences Foundations pathway and a 20-day Business and Management Foundations pathway:
 
 | Year | Sections | Main emphasis |
 |---|---:|---|
@@ -23,9 +23,9 @@ The repository contains a seven-year CS curriculum corpus with **270 instruction
 | 6 | 100 | Advanced systems, C++, Rust, Go, ML, LLM engineering, security and distributed systems |
 | 7 | 70 corpus sections | 20-day common research/capstone core + one selected 10-day studio (five specialist options; 50 option sections) |
 
-The importer logs the section count for every imported year and confirms the 250-section database import. The separate 20-day Year 7 common core is currently curriculum documentation and is not yet represented as published database lessons. Automated curriculum checks screen instructional depth and missing components. Passing these checks does **not** mean every lesson has been independently peer-reviewed or that the programme is an accredited degree.
+The source corpus contains 270 instructional sections: 200 across Years 1–6, a 20-day Year 7 common core, and five alternative 10-day specialist studios. The revised importer and seed data define twelve published Computer Science course records: six for Years 1–6, one shared Year 7 common-core course, and five separate specialist electives. Learners must enrol in and master all 20 common-core lessons before choosing a specialist studio. Only one active or completed studio enrolment is allowed at a time; an administrator can withdraw an enrolment if a pathway change is approved. The five alternatives are not a single 50-lesson sequence. The last independently verified production import remains 250 sections until this branch is merged, deployed and confirmed by the deployed curriculum audit. Automated curriculum checks screen instructional depth and missing components. Passing these checks does **not** mean every lesson has been independently peer-reviewed or that the programme is an accredited degree.
 
-**Academic review evidence:** [Two-pass CS academic review](docs/curriculum/CS-TWO-PASS-ACADEMIC-REVIEW.md) and [250-lesson verification register](docs/curriculum/CS-LESSON-VERIFICATION-REGISTER.md). These documents record findings and outstanding tests; they do not claim external academic peer review.
+**Academic review evidence:** [Two-pass CS academic review](docs/curriculum/CS-TWO-PASS-ACADEMIC-REVIEW.md) and [270-section verification register](docs/curriculum/CS-LESSON-VERIFICATION-REGISTER.md). These documents record findings and outstanding tests; they do not claim external academic peer review.
 
 ## Learning and platform capabilities
 
@@ -56,7 +56,7 @@ These checks validate software behavior. They do not replace academic review, so
 
 ## Remaining work
 
-1. **Academic quality:** independent review of all 250 sections, worked examples, assessments, answer rationales and references against the teaching-quality standard.
+1. **Academic quality:** independent review of all 270 sections, worked examples, assessments, answer rationales and references against the teaching-quality standard.
 2. **Research and licensing:** verify exact chapters/sections, current access conditions and redistribution licences for every recommended resource.
 3. **Teaching tools:** deepen assessment coverage, accessibility and worked explanations in the existing Python, logic, mathematics, algorithms, operating-systems, compiler, machine-learning, SQL, networking, distributed-systems, virtual-memory, bioinformatics, embedded-systems, graphics and security labs; add further discipline-specific tools after academic review.
 4. **Learner acceptance:** complete a real authenticated learner upload/download test through the deployed Private Files interface.
