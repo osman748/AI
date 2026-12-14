@@ -33,7 +33,7 @@ export default function CourseInstructorAssignments({ apiBase }) {
       } while (cursor);
       const nextCourses = courseData.courses || [];
       setCourses(nextCourses);
-      setInstructors(allUsers.filter(user => user.role === 'INSTRUCTOR'));
+      setInstructors(allUsers.filter(user => user.role === 'INSTRUCTOR' && user.emailVerifiedAt));
       setSelectedCourseId(current => nextCourses.some(course => course.id === current) ? current : (nextCourses[0]?.id || ''));
     } catch (error) {
       setMessage(error.message || 'The instructor directory could not be loaded.');
