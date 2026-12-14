@@ -173,6 +173,7 @@ try {
   assert(assignedLesson.lesson?.courseId === courseId, "An assigned instructor must be able to create lessons in the programme.");
   const invalidAssignment = await fetch(base + `/api/admin/courses/${courseId}/instructors`, { method: "POST", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ instructorId: learner.user.id }) });
   assert(invalidAssignment.status === 400, "Administrators must not be able to assign learner accounts as instructors.");
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
   const draftResource = await request(`/api/instructor/courses/${courseId}/resources`, { method: "POST", token: instructorToken, body: {
     title: "Integration open textbook", description: "A persistent course resource used to verify instructor resource management.",
     url: "https://example.org/nova-integration-textbook", kind: "Open textbook", access: "Open access",
