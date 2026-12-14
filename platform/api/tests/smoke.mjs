@@ -420,28 +420,27 @@ try {
   const protectedSubmission = await prisma.submission.create({
     data: { assignmentId: protectedCourse.assignments[0].id, learnerId, content: "Synthetic learner submission retained across curriculum initialization." }
   });
-  const beforeCounts = {
+  const curriculumCounts = async () => ({
     courses: await prisma.course.count(),
     lessons: await prisma.lesson.count(),
     quizzes: await prisma.quiz.count(),
     questions: await prisma.quizQuestion.count(),
     assignments: await prisma.assignment.count()
-  };
-  for (let pass = 1; pass <= 2; pass++) {
-    await runMaintenanceScript("db:seed");
-    await runMaintenanceScript("db:import-curricula");
+  });
+  const assertProtectedLearnerRecords = async pass => {
     const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: learnerId, courseId: protectedCourse.id } } });
     const progress = await prisma.lessonProgress.findUnique({ where: { userId_lessonId: { userId: learnerId, lessonId: protectedCourse.lessons[0].id } } });
     const submissionAfterImport = await prisma.submission.findUnique({ where: { id: protectedSubmission.id } });
     assert(enrollment?.status === "ACTIVE" && progress?.completed === true && submissionAfterImport?.content === "Synthetic learner submission retained across curriculum initialization.", `Curriculum maintenance pass ${pass} changed or removed learner-owned enrolment, progress or submission data.`);
-  }
-  const afterCounts = {
-    courses: await prisma.course.count(),
-    lessons: await prisma.lesson.count(),
-    quizzes: await prisma.quiz.count(),
-    questions: await prisma.quizQuestion.count(),
-    assignments: await prisma.assignment.count()
   };
+  await runMaintenanceScript("db:seed");
+  await runMaintenanceScript("db:import-curricula");
+  await assertProtectedLearnerRecords(1);
+  const beforeCounts = await curriculumCounts();
+  await runMaintenanceScript("db:seed");
+  await runMaintenanceScript("db:import-curricula");
+  await assertProtectedLearnerRecords(2);
+  const afterCounts = await curriculumCounts();
   assert(JSON.stringify(beforeCounts) === JSON.stringify(afterCounts), "Curriculum counts before=" + JSON.stringify(beforeCounts) + " after=" + JSON.stringify(afterCounts));
   console.log("PASS: two repeated seed/import cycles preserve learner enrolment, lesson progress and assignment submission records without duplicating curriculum records.");
   console.log("PASS: atomic single-use password reset and email verification tokens under concurrent requests; password reset revokes existing sessions.");
