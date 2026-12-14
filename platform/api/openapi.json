@@ -3378,7 +3378,7 @@
         "tags": [
           "Support"
         ],
-        "summary": "Post support",
+        "summary": "Create a private support ticket",
         "parameters": [],
         "responses": {
           "200": {
@@ -3393,12 +3393,22 @@
             }
           },
           "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
+            "description": "Ticket created and stored in the learner support centre",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "additionalProperties": true
+                  "properties": {
+                    "ticket": {
+                      "type": "object"
+                    },
+                    "emailQueued": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -3447,11 +3457,44 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "additionalProperties": true
+                "required": [
+                  "category",
+                  "subject",
+                  "message"
+                ],
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "ACCOUNT",
+                      "COURSE",
+                      "ASSIGNMENT",
+                      "UPLOAD",
+                      "ACCESSIBILITY",
+                      "ACADEMIC_ADVICE",
+                      "TUTORING",
+                      "TECHNICAL",
+                      "COMPLAINT",
+                      "SAFEGUARDING",
+                      "OTHER"
+                    ]
+                  },
+                  "subject": {
+                    "type": "string",
+                    "minLength": 4,
+                    "maxLength": 160
+                  },
+                  "message": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 5000
+                  }
+                }
               }
             }
           }
-        }
+        },
+        "description": "Creates a persistent support ticket and first message. Optional email notification is sent only when a Nova support destination is configured; ticket history remains in-platform regardless."
       }
     },
     "/api/research-notes": {
@@ -5835,6 +5878,252 @@
           },
           "404": {
             "description": "Learner not found"
+          }
+        }
+      }
+    },
+    "/api/support/tickets": {
+      "get": {
+        "summary": "List the authenticated user's support tickets",
+        "description": "Returns only the current user's support tickets and public messages. Internal staff notes are excluded.",
+        "tags": [
+          "Support"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The user's support tickets"
+          },
+          "401": {
+            "description": "Authentication required"
+          }
+        }
+      }
+    },
+    "/api/support/tickets/{ticketId}/messages": {
+      "post": {
+        "summary": "Reply to a support ticket",
+        "description": "The ticket owner may reply publicly. Administrators may post public replies or private internal notes. Non-owners receive not found.",
+        "tags": [
+          "Support"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "message"
+                ],
+                "properties": {
+                  "message": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 5000
+                  },
+                  "isInternal": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Message created"
+          },
+          "403": {
+            "description": "Internal notes are administrator-only"
+          },
+          "404": {
+            "description": "Ticket not found"
+          }
+        }
+      }
+    },
+    "/api/admin/support/tickets": {
+      "get": {
+        "summary": "List and filter the administrator support queue",
+        "description": "Administrator-only queue including ticket owners, assignment details and internal staff notes.",
+        "tags": [
+          "Administration"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "OPEN",
+                "IN_PROGRESS",
+                "WAITING_FOR_LEARNER",
+                "RESOLVED",
+                "CLOSED"
+              ]
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ACCOUNT",
+                "COURSE",
+                "ASSIGNMENT",
+                "UPLOAD",
+                "ACCESSIBILITY",
+                "ACADEMIC_ADVICE",
+                "TUTORING",
+                "TECHNICAL",
+                "COMPLAINT",
+                "SAFEGUARDING",
+                "OTHER"
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 120
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Support queue"
+          },
+          "403": {
+            "description": "Administrator role required"
+          }
+        }
+      }
+    },
+    "/api/admin/support/tickets/{ticketId}": {
+      "patch": {
+        "summary": "Update a support ticket",
+        "description": "Administrator-only status, priority and staff assignment controls. Every change is audit logged.",
+        "tags": [
+          "Administration"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "OPEN",
+                      "IN_PROGRESS",
+                      "WAITING_FOR_LEARNER",
+                      "RESOLVED",
+                      "CLOSED"
+                    ]
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "LOW",
+                      "NORMAL",
+                      "HIGH",
+                      "URGENT"
+                    ]
+                  },
+                  "assignedToId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated ticket"
+          },
+          "400": {
+            "description": "Invalid update"
+          },
+          "403": {
+            "description": "Administrator role required"
+          },
+          "404": {
+            "description": "Ticket not found"
+          }
+        }
+      }
+    },
+    "/api/instructor/support/tickets": {
+      "get": {
+        "summary": "List support tickets assigned to the instructor",
+        "description": "Instructor-only queue scoped to tickets explicitly assigned to the authenticated instructor. Internal notes remain administrator-only.",
+        "tags": [
+          "Support"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Assigned support tickets"
+          },
+          "403": {
+            "description": "Instructor role required"
           }
         }
       }

@@ -19,7 +19,7 @@ export default function HelpButton({ apiBase, account }) {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Nova could not receive your message.');
-      setStatus(data.message + ' Reference: ' + data.ticketId);
+      setStatus(data.message + ' Reference: ' + data.ticket.id);
       setSubject(''); setMessage('');
     } catch (error) { setStatus(error.message || 'Could not send your support request.'); }
     finally { setBusy(false); }
@@ -28,11 +28,11 @@ export default function HelpButton({ apiBase, account }) {
     <button className="nova-help-launcher" type="button" aria-expanded={open} onClick={() => setOpen(value => !value)}>Help</button>
     {open && <section className="nova-help-panel" role="dialog" aria-modal="false" aria-labelledby="nova-help-title">
       <h2 id="nova-help-title">Contact Nova support</h2>
-      <p className="muted">Tell us what went wrong. Your request is saved privately for Nova administrators; email forwarding is used when Nova's support email is configured.</p>
+      <p className="muted">Your request is saved privately in Nova. Email forwarding is optional.</p><p className="api-footnote">For immediate danger or urgent safeguarding emergencies, contact local emergency services or a trusted local support organisation. This ticket system is not an emergency service.</p>
       {!account && <p className="api-error">Sign in to send a support request.</p>}
       <form onSubmit={submit}>
         <label>Concern category<select value={category} onChange={event => setCategory(event.target.value)}>
-          <option value="ACCOUNT">Account and sign-in</option><option value="COURSE">Courses and lessons</option><option value="ASSIGNMENT">Assignments and grading</option><option value="UPLOAD">Document uploads</option><option value="ACCESSIBILITY">Accessibility</option><option value="OTHER">Other</option>
+          <option value="ACCOUNT">Account and sign-in</option><option value="COURSE">Courses and lessons</option><option value="ASSIGNMENT">Assignments and grading</option><option value="UPLOAD">Document uploads</option><option value="ACCESSIBILITY">Accessibility</option><option value="ACADEMIC_ADVICE">Academic advising</option><option value="TUTORING">Tutoring</option><option value="TECHNICAL">Technical support</option><option value="COMPLAINT">Complaint</option><option value="SAFEGUARDING">Safeguarding concern</option><option value="OTHER">Other</option>
         </select></label>
         <label>Subject<input value={subject} onChange={event => setSubject(event.target.value)} minLength={4} maxLength={160} required placeholder="Briefly describe the issue"/></label>
         <label>Message<textarea value={message} onChange={event => setMessage(event.target.value)} minLength={10} maxLength={5000} required placeholder="Explain what happened and what you were trying to do…"/></label>

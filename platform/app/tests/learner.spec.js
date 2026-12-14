@@ -573,7 +573,7 @@ test("authenticated students can send a support request from the Help button", a
     const body = route.request().postDataJSON();
     expect(body.subject).toBe("Upload problem");
     expect(body.category).toBe("UPLOAD");
-    return route.fulfill({ status: 202, json: { ticketId: "ticket-123", emailQueued: false, message: "Your message was saved to Nova's support queue. Email forwarding is not configured yet." } });
+    return route.fulfill({ status: 201, json: { ticket: { id: "ticket-123", category: "UPLOAD", subject: "Upload problem", status: "OPEN", priority: "NORMAL" }, emailQueued: false, message: "Your request is saved in Nova's private support queue. Email forwarding is optional and is not configured." } });
   });
   await page.goto("/?view=classroom");
   await expect(page.getByText("Authenticated account")).toBeVisible();

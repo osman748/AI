@@ -182,3 +182,21 @@
 
 .moderation-state{border-left:3px solid #668c7a;background:#f1f7f3;padding:9px 12px;border-radius:4px;font-size:11px;color:#385e4b}
 .moderation-returned{border-left:3px solid #b27a43;background:#fbf4ec;padding:9px 12px;border-radius:4px;font-size:11px;color:#76512e}
+
+.support-ticket{border-top:1px solid #e7eeea;padding:16px 0;margin-top:12px}
+.support-ticket .panel-title{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.support-ticket .panel-title strong{font-size:14px;color:#284c3e}
+.support-ticket .panel-title span{font-size:10px;color:#668074;white-space:nowrap}
+.support-message{background:#f7faf8;border:1px solid #e6eeea;border-radius:8px;padding:11px 13px;margin:10px 0}
+.support-message.internal{background:#fff8ed;border-color:#ead8bd}
+.support-message b{font-size:11px;color:#345f52}
+.support-message p{font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+.support-message small{font-size:10px;color:#819087}
+.support-reply{display:grid;gap:9px;margin-top:12px}
+.support-reply label,.support-admin-controls label{display:grid;gap:6px;font-size:11px;font-weight:700;color:#49665b}
+.support-reply textarea{width:100%;min-height:72px}
+.support-admin-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.support-admin-controls select{width:100%;min-width:0}
+.checkbox-label{display:flex!important;align-items:center;gap:8px!important}
+.checkbox-label input{width:auto}
+@media(max-width:760px){.support-admin-controls{grid-template-columns:1fr}.support-ticket .panel-title{flex-direction:column}.support-ticket .panel-title span{white-space:normal}}
