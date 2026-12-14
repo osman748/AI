@@ -641,7 +641,8 @@ app.get("/api/me/dashboard", authenticate, asyncRoute(async (req, res) => {
     assessments: e.course._count.assignments + e.course._count.quizzes
   }));
   const mastered = await prisma.lessonMastery.findMany({ where: { userId }, include: { lesson: { select: { id: true, title: true, courseId: true, course: { select: { title: true, year: true, slug: true } } } } }, orderBy: { demonstratedAt: "desc" } });
-  return res.json({ courseProgress, progress, submissions: submissions.map(item => ({ ...item, gradePending: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED", score: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.score, feedback: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.feedback })), quizAttempts, evidence, mastered });
+  return res.json({ courseProgress, progress, submissions: submissions.map(item => ({ ...item, gradePending: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED", score: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.score, feedback: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.feedback,
+    moderationFeedback: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.moderationFeedback })), quizAttempts, evidence, mastered });
 }));
 
 app.post("/api/courses/:courseId/lessons/:position/complete", authenticate, asyncRoute(async (req, res) => {
