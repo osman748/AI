@@ -36,6 +36,8 @@ Use public or synthetic datasets, diagrams and simulations by default. Do not cu
 
 **Evidence and critique:** Submit the accessibility comparison and a causal-evidence note. Identify one experiment that would distinguish chromatin association from direct regulatory function.
 
+**Model limitation:** Chromatin marks are context-dependent and can be consequences as well as causes of transcriptional state. State the cell population and assay resolution, and avoid inferring a direct regulatory mechanism from an accessibility correlation alone.
+
 ## Day 02: Transcription, RNA processing and transcript diversity
 
 **Learning outcomes:** Trace transcription; explain RNA capping, splicing and polyadenylation; interpret alternative splicing.
@@ -59,6 +61,8 @@ Use public or synthetic datasets, diagrams and simulations by default. Do not cu
 **Extended worked application — RNA processing:** Trace a hypothetical pre-mRNA through 5′ capping, splicing, alternative exon selection and polyadenylation. Predict how one splice-site change could alter the coding sequence or transcript stability, then compare the prediction with a supplied RNA-seq junction table. **Validation:** Check reading frame and transcript isoform annotation; RNA abundance alone does not establish protein abundance or functional effect.
 
 **Evidence and critique:** Submit the transcript map, predicted splice consequence and RNA-seq interpretation. State the reference transcript and how you would validate the isoform.
+
+**Model limitation:** A predicted splice change must be interpreted against transcript isoforms, exon annotation and nonsense-mediated decay. State the reference genome/transcript release and do not infer protein function from RNA abundance alone.
 
 ## Day 03: Translation, protein folding and post-translational regulation
 
@@ -84,6 +88,8 @@ Use public or synthetic datasets, diagrams and simulations by default. Do not cu
 
 **Evidence and critique:** Submit a folding-state diagram and a structure/function explanation. Identify what experimental evidence would be needed to support the proposed conformational change.
 
+**Model limitation:** Protein structure and folding depend on environment, binding partners and post-translational state. A predicted structure should be treated as a hypothesis until supported by suitable biochemical or structural evidence.
+
 ## Day 04: Transcription factors, enhancers and gene regulatory networks
 
 **Learning outcomes:** Explain cis-regulatory elements and trans-acting factors; model combinatorial control and feedback.
@@ -107,6 +113,8 @@ Use public or synthetic datasets, diagrams and simulations by default. Do not cu
 **Extended worked application — regulatory network:** Construct a small gene-regulatory network with an enhancer, transcription factor and target gene. Use a perturbation table to predict the effect of transcription-factor knockdown and enhancer deletion, then identify feedback or redundant regulators that could weaken the response. **Validation:** Separate a regulatory hypothesis from a demonstrated causal relationship and identify the controls needed for a perturbation study.
 
 **Evidence and critique:** Submit the network diagram, perturbation predictions and control plan. Distinguish direct regulation from indirect downstream effects.
+
+**Model limitation:** Regulatory networks are often redundant and context-specific. A single perturbation may be buffered by feedback or paralogues; interpret a null result in light of perturbation efficiency and cell state.
 
 ## Day 05: Epigenetics, non-coding RNA and heritable regulation
 
@@ -132,6 +140,8 @@ Use public or synthetic datasets, diagrams and simulations by default. Do not cu
 
 **Evidence and critique:** Submit the epigenetic comparison and inheritance argument. State what evidence would be required to support persistence beyond the observed cell lineage.
 
+**Model limitation:** Epigenetic association does not establish stable inheritance or causality. Distinguish mitotic persistence in a cell lineage from transmission across generations and consider environmental confounding.
+
 ## Day 06: Cell signalling and gene-regulatory responses
 
 **Learning outcomes:** Trace receptor-to-nucleus signalling; distinguish signal amplification, specificity and feedback.
@@ -155,6 +165,8 @@ Use public or synthetic datasets, diagrams and simulations by default. Do not cu
 **Extended worked application — signalling pathway:** Map a receptor-to-nucleus pathway with ligand binding, second messengers, kinase activity and transcriptional response. Predict how receptor inhibition or phosphatase activity changes the signal duration, then interpret a simple time-course dataset. **Validation:** Distinguish pathway activation from downstream phenotype and consider feedback, crosstalk, cell type and dose.
 
 **Evidence and critique:** Submit the pathway diagram and time-course interpretation. Explain how dose, feedback and pathway crosstalk affect the conclusion.
+
+**Model limitation:** A pathway diagram simplifies a dynamic, spatially organised system. Receptor abundance, localisation, feedback and cell-specific expression can change the response even when the same ligand is present.
 
 ## Day 07: Microbial diversity, structure and classification
 
@@ -180,6 +192,8 @@ Use public or synthetic datasets, diagrams and simulations by default. Do not cu
 
 **Evidence and critique:** Submit the character matrix and phylogenetic explanation. Include the taxonomic source and explain one classification limitation.
 
+**Model limitation:** Taxonomic conclusions depend on sampling, marker choice and current nomenclature. A limited character set may not resolve deep evolutionary relationships or horizontal gene transfer.
+
 ## Day 08: Microbial growth, metabolism and environmental adaptation
 
 **Learning outcomes:** Interpret growth curves; explain nutrient limitation, stress responses and metabolic diversity.
@@ -203,6 +217,8 @@ Use public or synthetic datasets, diagrams and simulations by default. Do not cu
 **Extended worked application — microbial metabolism:** Use a growth curve to identify lag, exponential, stationary and decline phases. Compare growth yield under two nutrient conditions and explain how oxygen availability or electron acceptor changes can alter metabolic strategy. **Validation:** State temperature, medium, inoculum and measurement method; optical density is an indirect proxy and may not distinguish live from dead cells.
 
 **Evidence and critique:** Submit the growth-curve analysis and nutrient comparison. State the measurement proxy and environmental conditions.
+
+**Model limitation:** Optical density and cell counts are not interchangeable measures of viability. State the proxy and use an independent viability measure if the research question requires live-cell abundance.
 
 ## Day 09: Microbial genetics, horizontal transfer and evolution
 
@@ -228,6 +244,8 @@ Use public or synthetic datasets, diagrams and simulations by default. Do not cu
 
 **Evidence and critique:** Submit the transfer-route comparison and a non-operational evidence summary. Explain which genetic signatures would support the hypothesis.
 
+**Model limitation:** A gene's presence does not prove expression, transfer or clinical resistance. Use genomic context and epidemiological metadata, and do not infer a transfer event from one isolated marker.
+
 ## Day 10: Host barriers, innate immunity and inflammation
 
 **Learning outcomes:** Explain physical barriers, pattern-recognition receptors and innate immune responses; distinguish inflammation from adaptive immunity.
@@ -251,6 +269,8 @@ Use public or synthetic datasets, diagrams and simulations by default. Do not cu
 **Extended worked application — innate immunity:** Build a sequence from barrier disruption to pattern-recognition receptor activation, cytokine release and recruitment of immune cells. Compare a local response with systemic inflammation and identify how excessive signalling can cause tissue damage. **Validation:** Distinguish protective inflammation from pathology and state the model organism, tissue and timing underlying the evidence.
 
 **Evidence and critique:** Submit the innate-response timeline and a short pathology comparison. Distinguish protective response from tissue-damaging inflammation.
+
+**Model limitation:** Cytokine concentrations are not a complete measure of immune protection or pathology. Include tissue context, timing, cell populations and clinical outcome in the interpretation.
 
 ## Day 11: Adaptive immunity, antibodies and T-cell responses
 
@@ -276,6 +296,8 @@ Use public or synthetic datasets, diagrams and simulations by default. Do not cu
 
 **Evidence and critique:** Submit the MHC/T-cell/B-cell pathway map and antibody time-course explanation. Identify the specific immune endpoint being discussed.
 
+**Model limitation:** MHC restriction, antigen processing and immune memory are specific to the biological context. Avoid generalising a response across antigens, hosts or vaccine platforms without evidence.
+
 ## Day 12: Pathogen entry, virulence and host damage
 
 **Learning outcomes:** Distinguish colonisation, infection and disease; explain virulence factors and host-pathogen interactions.
@@ -299,6 +321,8 @@ Use public or synthetic datasets, diagrams and simulations by default. Do not cu
 **Extended worked application — virulence and host damage:** Compare a pathogen's capacity to enter a host, evade immunity and cause damage with the host's susceptibility and inflammatory response. Use a conceptual causal diagram to separate pathogen burden from clinical severity. **Safety boundary:** Use non-operational case studies and published surveillance data; no pathogen propagation or enhancement procedures. **Validation:** Distinguish association, mechanism and clinical outcome.
 
 **Evidence and critique:** Submit the causal diagram separating pathogen burden, host response and clinical outcome. Include the limits of the case-study evidence.
+
+**Model limitation:** Virulence is not a single fixed property independent of host and environment. Distinguish infection, colonisation, transmission and disease severity when interpreting case data.
 
 ## Day 13: Microbiome ecology and host-microbe interactions
 
@@ -324,6 +348,8 @@ Use public or synthetic datasets, diagrams and simulations by default. Do not cu
 
 **Evidence and critique:** Submit the diversity calculation and sampling-bias discussion. Explain why relative abundance cannot by itself establish absolute growth.
 
+**Model limitation:** Microbiome profiles are compositional and sensitive to extraction, sequencing and contamination. Include negative controls, batch metadata and absolute-abundance evidence where possible.
+
 ## Day 14: Vaccines, immune memory and population protection
 
 **Learning outcomes:** Explain vaccine platforms and immune memory; interpret efficacy and effectiveness; distinguish individual and population effects.
@@ -347,6 +373,8 @@ Use public or synthetic datasets, diagrams and simulations by default. Do not cu
 **Extended worked application — vaccine response:** Plot antibody titre over time after a primary and a booster exposure. Explain lag, peak response, memory-cell contribution and waning, then compare individual protection with population-level coverage. **Validation:** Antibody titre is one correlate, not a complete measure of protection; consider cellular immunity, variant, age and outcome definition.
 
 **Evidence and critique:** Submit the titre plot and population-protection discussion. State the limitations of antibody titre as a correlate of protection.
+
+**Model limitation:** A titre threshold may not transfer across assays, variants or populations. Define the assay, endpoint and follow-up interval before comparing protection claims.
 
 ## Day 15: Antimicrobial resistance, stewardship and infection prevention
 
@@ -372,6 +400,8 @@ Use public or synthetic datasets, diagrams and simulations by default. Do not cu
 
 **Evidence and critique:** Submit the susceptibility-table interpretation and stewardship comparison. Include the method and breakpoint-version limitations.
 
+**Model limitation:** Breakpoints and susceptibility interpretations are method- and version-dependent. Check current laboratory standards and avoid translating a synthetic table into clinical treatment advice.
+
 ## Day 16: Host-pathogen diagnostics and molecular detection
 
 **Learning outcomes:** Compare culture, microscopy, antigen, antibody and nucleic-acid tests; interpret sensitivity, specificity and predictive value.
@@ -395,6 +425,8 @@ Use public or synthetic datasets, diagrams and simulations by default. Do not cu
 **Extended worked application — molecular diagnostics:** Compare PCR, qPCR and sequencing outputs for a hypothetical diagnostic question. Explain how primer specificity, controls, detection limit and sample quality affect the result, then distinguish detection of nucleic acid from proof of viable infection. **Validation:** Include positive, negative and internal controls and state the clinical or research purpose of the assay.
 
 **Evidence and critique:** Submit the assay comparison and control plan. Distinguish detection of a target from clinical interpretation or viability.
+
+**Model limitation:** Molecular assays detect their defined target under stated conditions. Cross-reactivity, inhibitors, contamination and residual nucleic acid can complicate the interpretation.
 
 ## Day 17: Molecular epidemiology, phylogenetics and outbreak inference
 
@@ -420,6 +452,8 @@ Use public or synthetic datasets, diagrams and simulations by default. Do not cu
 
 **Evidence and critique:** Submit the tree comparison and outbreak-inference note. Identify the epidemiological evidence needed beyond sequence similarity.
 
+**Model limitation:** Phylogenetic proximity is not proof of direct transmission. Integrate sampling dates, location, contact data and uncertainty in the evolutionary model.
+
 ## Day 18: Bioinformatics workflows and reproducible omics
 
 **Learning outcomes:** Outline a reproducible sequence-analysis pipeline; explain quality control, reference bias and annotation limits.
@@ -444,6 +478,8 @@ Use public or synthetic datasets, diagrams and simulations by default. Do not cu
 
 **Evidence and critique:** Submit the workflow, version record and analysis plan. Explain how batch effects and multiple testing are handled.
 
+**Model limitation:** A reproducible workflow can still produce a biased result if sample design or metadata are flawed. Report batch structure, inclusion criteria and all analytical decisions.
+
 ## Day 19: Biosafety, research ethics and responsible biological data
 
 **Learning outcomes:** Apply risk-group and containment concepts; distinguish biosafety from biosecurity; address consent, privacy and dual-use concerns.
@@ -467,6 +503,8 @@ Use public or synthetic datasets, diagrams and simulations by default. Do not cu
 **Extended worked application — biosafety and research ethics:** Classify a hypothetical study by biological material, exposure route, environmental release and data sensitivity. Develop a proportionate containment and governance plan, including consent, privacy, biosafety review and incident reporting. **Release gate:** Work with live biological material only under institutional biosafety approval and qualified supervision.
 
 **Evidence and critique:** Submit the risk classification, governance checklist and incident-response plan. Do not propose unauthorised work with live biological materials.
+
+**Model limitation:** Biosafety risk depends on agent, concentration, procedure, route and facility. A generic checklist cannot replace institutional risk assessment or approval.
 
 ## Day 20: Integrated gene-regulation and host-microbe investigation
 
@@ -519,3 +557,5 @@ OpenStax Biology 2e and Microbiology provide free-to-read textbook foundations. 
 **Extended worked application — integrated investigation:** Design a research question linking gene regulation to a host–microbe phenotype. Specify a conceptual model, controls, sample structure, data analysis, reproducibility plan and alternative explanations. **Validation:** Separate established evidence from hypotheses and identify which parts require external subject-matter review before laboratory execution.
 
 **Evidence and critique:** Submit the research design, analysis plan and alternative hypotheses. Clearly mark the parts that need biosafety and external scientific review.
+
+**Model limitation:** A research design does not establish a result. Preserve a distinction between planned analysis, observed data, supported inference and unresolved alternative explanations.
