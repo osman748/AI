@@ -420,8 +420,9 @@ app.post("/api/admin/courses/:courseId/instructors", authenticate, allowRoles("A
   if (!parsed.success) return res.status(400).json({ error: "Provide an instructor account ID." });
   const course = await prisma.course.findUnique({ where: { id: req.params.courseId }, select: { id: true, title: true } });
   if (!course) return res.status(404).json({ error: "Course not found." });
-  const instructor = await prisma.user.findUnique({ where: { id: parsed.data.instructorId }, select: { id: true, name: true, email: true, role: true } });
+  const instructor = await prisma.user.findUnique({ where: { id: parsed.data.instructorId }, select: { id: true, name: true, email: true, role: true, emailVerifiedAt: true } });
   if (!instructor || instructor.role !== "INSTRUCTOR") return res.status(400).json({ error: "Only an account with the INSTRUCTOR role can be assigned to teach a course." });
+  if (!instructor.emailVerifiedAt) return res.status(409).json({ error: "The instructor must verify their email before being assigned to a course." });
   const assignment = await prisma.courseInstructor.upsert({ where: { courseId_instructorId: { courseId: course.id, instructorId: instructor.id } }, create: { courseId: course.id, instructorId: instructor.id }, update: {} });
   await audit(req, "COURSE_INSTRUCTOR_ASSIGNED", "Course", course.id, { instructorId: instructor.id, instructorEmail: instructor.email });
   return res.status(201).json({ assignment, instructor, course });
@@ -1838,7 +1839,7 @@ app.get("/api/admin/users", authenticate, allowRoles("ADMIN"), asyncRoute(async 
     take: parsed.data.limit,
     ...(parsed.data.cursor ? { skip: 1, cursor: { id: parsed.data.cursor } } : {}),
     orderBy: { createdAt: "desc" },
-    select: { id: true, name: true, email: true, role: true, createdAt: true }
+    select: { id: true, name: true, email: true, role: true, emailVerifiedAt: true, createdAt: true }
   });
   return res.json({ users, nextCursor: users.length === parsed.data.limit ? users[users.length - 1]?.id : null });
 }));
@@ -1848,6 +1849,9 @@ app.patch("/api/admin/users/:userId/role", authenticate, allowRoles("ADMIN"), as
   if (!parsed.success) return res.status(400).json({ error: "Choose a valid account role." });
   const target = await prisma.user.findUnique({ where: { id: req.params.userId } });
   if (!target) return res.status(404).json({ error: "User not found." });
+  if ([UserRole.INSTRUCTOR, UserRole.ADMIN].includes(parsed.data.role) && !target.emailVerifiedAt) {
+    return res.status(409).json({ error: "Verify this account's email before granting instructor or administrator permissions." });
+  }
   if (target.id === req.user!.id && parsed.data.role !== "ADMIN") return res.status(400).json({ error: "You cannot remove your own administrator role." });
   if (target.role === "ADMIN" && parsed.data.role !== "ADMIN") {
     const admins = await prisma.user.count({ where: { role: "ADMIN" } });
