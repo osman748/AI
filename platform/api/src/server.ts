@@ -1472,7 +1472,11 @@ app.post("/api/admissions/applications", authenticate, allowRoles("LEARNER"), as
 app.get("/api/admissions/me", authenticate, allowRoles("LEARNER"), asyncRoute(async (req, res) => {
   const applications = await prisma.admissionApplication.findMany({
     where: { applicantId: req.user!.id },
-    include: { reviewer: { select: { name: true } } },
+    select: {
+      id: true, discipline: true, personalStatement: true, priorLearning: true, status: true,
+      reviewedAt: true, submittedAt: true, updatedAt: true,
+      reviewer: { select: { name: true } }
+    },
     orderBy: { submittedAt: "desc" }
   });
   return res.json({ applications });
