@@ -372,7 +372,27 @@ Every derivation must state the coordinate system, units, material model, bounda
 
 **Evidence:** Submit a derivation or calculation with units, one diagram or model, and a short statement of assumptions and limitations.
 
-## Day 19: Integrated electromagnetic, optical and modern-physics investigation
+## Day 19: Nuclear structure, radioactivity and particle interactions
+
+**Learning outcomes:** Explain nuclear stability, radioactive decay and half-life; distinguish alpha, beta and gamma processes; interpret conservation laws in simple particle reactions.
+
+**Core study:** Nuclear physics studies bound states of protons and neutrons and their transformations. The strong interaction binds nucleons at short range; electrostatic repulsion acts between protons. Radioactive decay is probabilistic and characterised by a decay constant λ; activity follows A(t)=A₀e^(−λt), with half-life T₁/₂=ln2/λ. Nuclear equations conserve nucleon number, charge and energy-momentum. Radiation types differ in interaction with matter and penetration; shielding and exposure controls are context-specific and must be set by qualified radiation-safety professionals.
+
+**Worked example:** A sample has a half-life of 8 days. After 24 days, three half-lives have elapsed, so the remaining undecayed fraction is (1/2)³=1/8. This describes a population-level exponential model, not a prediction of the exact decay time of one nucleus.
+
+**Guided practice:** Balance a supplied alpha-decay equation and calculate remaining activity after a stated number of half-lives.
+
+**Independent work:** Compare alpha, beta and gamma radiation using charge, mass, interaction and shielding concepts. Use a public dataset or textbook values; do not handle sources or build radiation apparatus.
+
+**Check:** Does half-life mean that every nucleus in a sample decays at the same time?
+
+**Self-check answer:** No. Decay of individual nuclei is probabilistic; half-life describes the statistical time over which the expected number of undecayed nuclei halves.
+
+**Study references:** OpenStax University Physics Volume 3, nuclear physics: https://openstax.org/details/books/university-physics-volume-3; CERN education resources: https://home.cern/science/physics; NIST radiation resources: https://www.nist.gov/pml/radiation-physics.
+
+**Evidence:** Submit a balanced nuclear equation, a decay calculation and a short radiation-safety boundary note.
+
+## Day 20: Integrated electromagnetic, optical and modern-physics investigation
 
 **Learning outcomes:** Integrate field theory, optics, quantum models and relativity; produce a reproducible analysis with limitations and defence.
 
