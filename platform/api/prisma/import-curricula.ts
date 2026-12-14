@@ -85,7 +85,7 @@ function extractCoreSummary(body: string): string {
 }
 
 function parseKnowledgeCheck(body: string): AssessmentQuestion[] {
-  const inline = body.match(/\\*\\*Knowledge check:\\*\\*\\s*([^\\n]*?)\\s*\\*\\*Answer:\\*\\*\\s*([^\\n]+)/i);
+  const inline = body.match(/\*\*Knowledge check:\*\*\s*([^\n]*?)\s*\*\*Answer:\*\*\s*([^\n]+)/i);
   if (inline) {
     const prompt = cleanAssessmentText(inline[1], 500);
     const answer = cleanAssessmentText(inline[2], 500);
@@ -184,7 +184,7 @@ async function main() {
       const markdown = await readFile(path.join(repoRoot, relative), "utf8");
       const prefix = spec.prefix || (spec.year === 7 ? `${path.basename(relative, ".md").toUpperCase()} · ` : "");
       const boundedMarkdown = relative === "lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md"
-        ? markdown.split(/^## Assessment and progression\\s*$/m)[0]
+        ? markdown.split(/^## Assessment and progression\s*$/m)[0]
         : markdown;
       const disciplineMarkdown = spec.discipline
         ? boundedMarkdown.split(/^## /m).filter(section => section.startsWith(`${spec.discipline} · Day `)).map(section => `## ${section}`).join("\n")
