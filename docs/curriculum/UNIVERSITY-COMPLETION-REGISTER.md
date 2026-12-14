@@ -161,6 +161,13 @@ A task is closed only when the register links to:
 
 
 
+
+### Forum moderation appeals — production update
+- PR #150 adds one appeal per hidden thread or reply, author-only access to their own hidden content, learner appeal history and an administrator review queue.
+- Moderators must provide a reasoned decision note. Upholding keeps the content hidden; overturning restores it. Appeal submission and decision are audit logged.
+- Production migration `202612140009_forum_appeals` applied successfully. The appeal table is empty until a moderation appeal is submitted.
+- Existing administrator-only moderation remains in place. Category-scoped delegation to instructors is the next governance task; do not grant global administrator privileges to achieve it.
+
 ### Admissions consent, notices and appeals — production update
 - PR #148 adds required eligibility/privacy acknowledgement timestamps and notice version, optional accessibility requests, and explicit open-entry/non-accreditation guidance.
 - One appeal may be submitted within 30 calendar days after a declined decision. Administrators record a reasoned outcome; an overturned appeal reopens the application for fresh review and does not automatically accept it.
