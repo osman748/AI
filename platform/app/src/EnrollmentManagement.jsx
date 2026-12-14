@@ -71,8 +71,8 @@ export default function EnrollmentManagement({ apiBase }) {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Could not update enrolment status.');
-      setMessage(nextStatus === 'WITHDRAWN' ? 'Learner withdrawn from the programme.' : 'Learner enrolment reactivated.');
       await load();
+      setMessage(nextStatus === 'WITHDRAWN' ? 'Learner withdrawn from the programme.' : 'Learner enrolment reactivated.');
     } catch (error) {
       setMessage(error.message || 'Could not update enrolment status.');
     } finally {
