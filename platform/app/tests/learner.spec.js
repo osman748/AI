@@ -692,4 +692,6 @@ test("administrator can review and withdraw a learner enrolment without bypassin
   await expect(page.getByText("Learner withdrawn from the programme.")).toBeVisible();
   await page.getByRole("button", { name: "Reactivate" }).click();
   await expect(page.getByText("ACTIVE", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: /Course management/ }).click();
+  await expect(page.getByRole("heading", { name: "Course management" })).toBeVisible();
 });
