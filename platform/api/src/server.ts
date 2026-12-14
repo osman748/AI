@@ -623,7 +623,7 @@ app.get("/api/me/dashboard", authenticate, asyncRoute(async (req, res) => {
       orderBy: { enrolledAt: "desc" }
     }),
     prisma.lessonProgress.findMany({ where: { userId, completed: true }, include: { lesson: { select: { id: true, title: true, courseId: true, course: { select: { title: true, year: true } } } } }, orderBy: { updatedAt: "desc" } }),
-    prisma.submission.findMany({ where: { learnerId: userId }, include: { assignment: { select: { title: true, maxPoints: true, course: { select: { title: true, year: true } } } } }, orderBy: { submittedAt: "desc" }, take: 20 }),
+    prisma.submission.findMany({ where: { learnerId: userId }, include: { assignment: { select: { title: true, maxPoints: true, requiresModeration: true, course: { select: { title: true, year: true } } } } }, orderBy: { submittedAt: "desc" }, take: 20 }),
     prisma.quizAttempt.findMany({ where: { userId }, include: { quiz: { select: { title: true, course: { select: { title: true, year: true } } } }, answers: { include: { question: { select: { prompt: true, explanation: true, correctAnswer: true, position: true } } } } }, orderBy: { submittedAt: "desc" }, take: 20 }),
     prisma.lessonEvidence.findMany({ where: { userId }, include: { lesson: { select: { id: true, title: true, course: { select: { id: true, title: true, year: true } } } }, reviewer: { select: { name: true } } }, orderBy: { submittedAt: "desc" }, take: 50 }),
     prisma.lessonEvidence.findMany({ where: { userId, status: "ACCEPTED" }, select: { lessonId: true }, distinct: ["lessonId"] })
@@ -641,7 +641,7 @@ app.get("/api/me/dashboard", authenticate, asyncRoute(async (req, res) => {
     assessments: e.course._count.assignments + e.course._count.quizzes
   }));
   const mastered = await prisma.lessonMastery.findMany({ where: { userId }, include: { lesson: { select: { id: true, title: true, courseId: true, course: { select: { title: true, year: true, slug: true } } } } }, orderBy: { demonstratedAt: "desc" } });
-  return res.json({ courseProgress, progress, submissions, quizAttempts, evidence, mastered });
+  return res.json({ courseProgress, progress, submissions: submissions.map(item => ({ ...item, gradePending: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED", score: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.score, feedback: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.feedback })), quizAttempts, evidence, mastered });
 }));
 
 app.post("/api/courses/:courseId/lessons/:position/complete", authenticate, asyncRoute(async (req, res) => {
@@ -804,14 +804,19 @@ app.post("/api/assignments/:assignmentId/submissions", authenticate, asyncRoute(
 app.get("/api/me/submissions", authenticate, asyncRoute(async (req, res) => {
   const submissions = await prisma.submission.findMany({
     where: { learnerId: req.user!.id },
-    include: { assignment: { select: { title: true, maxPoints: true, course: { select: { title: true, year: true } } } } },
+    include: { assignment: { select: { title: true, maxPoints: true, requiresModeration: true, course: { select: { title: true, year: true } } } } },
     orderBy: { submittedAt: "desc" }
   });
-  return res.json({ submissions });
+  return res.json({ submissions: submissions.map(item => ({
+    ...item,
+    gradePending: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED",
+    score: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.score,
+    feedback: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.feedback
+  })) });
 }));
 
 app.get("/api/instructor/submissions", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
-  const submissions = await prisma.submission.findMany({ where: req.user!.role === "ADMIN" ? {} : { assignment: { course: { instructorAssignments: { some: { instructorId: req.user!.id } } } } }, include: { learner: { select: { id: true, name: true, email: true } }, assignment: { select: { id: true, title: true, maxPoints: true, course: { select: { title: true } } } } }, orderBy: { submittedAt: "asc" } });
+  const submissions = await prisma.submission.findMany({ where: req.user!.role === "ADMIN" ? {} : { assignment: { course: { instructorAssignments: { some: { instructorId: req.user!.id } } } } }, include: { learner: { select: { id: true, name: true, email: true } }, grader: { select: { id: true, name: true, email: true } }, moderator: { select: { id: true, name: true, email: true } }, assignment: { select: { id: true, title: true, maxPoints: true, requiresModeration: true, course: { select: { title: true, discipline: true, year: true } } } } }, orderBy: { submittedAt: "asc" } });
   const attachmentIds = [...new Set(submissions.flatMap(item => item.attachmentIds))];
   const assets = attachmentIds.length ? await prisma.fileAsset.findMany({ where: { id: { in: attachmentIds } }, select: { id: true, fileName: true, contentType: true, sizeBytes: true } }) : [];
   const assetById = new Map(assets.map(asset => [asset.id, asset]));
