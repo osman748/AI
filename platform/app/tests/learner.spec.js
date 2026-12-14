@@ -695,3 +695,35 @@ test("administrator can review and withdraw a learner enrolment without bypassin
   await page.getByRole("button", { name: /Course management/ }).click();
   await expect(page.getByRole("heading", { name: "Course management" })).toBeVisible();
 });
+
+
+test("new learner completes first-time onboarding and reaches the classroom", async ({ page }) => {
+  let savedProfile = null;
+  await page.addInitScript(() => {
+    localStorage.setItem("nova_token", "test-onboarding-token");
+    localStorage.setItem("nova_user", JSON.stringify({ id: "learner-onboarding-1", name: "Ama Student", email: "ama.student@example.test", role: "LEARNER" }));
+  });
+  await page.route("**/api/auth/me", route => route.fulfill({ json: { user: { id: "learner-onboarding-1", name: "Ama Student", email: "ama.student@example.test", role: "LEARNER" } } }));
+  await page.route("**/api/me/profile", async route => {
+    if (route.request().method() === "PUT") {
+      savedProfile = route.request().postDataJSON();
+      await route.fulfill({ json: { onboardingRequired: false, profile: { ...savedProfile, completedAt: "2026-12-14T12:00:00.000Z" } } });
+      return;
+    }
+    await route.fulfill({ json: { profile: null, onboardingRequired: true } });
+  });
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [] } }));
+
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Your learning starting point" })).toBeVisible();
+  await expect(page.getByText("Ama Student")).toBeVisible();
+  await page.getByLabel("Faculty or discipline of interest").selectOption("Computer Science");
+  await page.getByLabel("Your main learning goal").selectOption("CAREER_DEVELOPMENT");
+  await page.getByLabel("Your current experience").selectOption("BEGINNER");
+  await page.getByLabel("Study time available each week").selectOption("7");
+  await page.getByLabel("How you prefer to learn").selectOption("HANDS_ON");
+  await page.getByLabel("Time zone (optional)").fill("Africa/Accra");
+  await page.getByRole("button", { name: "Save my learning preferences" }).click();
+  await expect(page.getByText("Your learner profile is saved. Your Nova classroom is ready.")).toBeVisible();
+  expect(savedProfile).toMatchObject({ intendedFaculty: "Computer Science", learningGoal: "CAREER_DEVELOPMENT", experienceLevel: "BEGINNER", weeklyStudyHours: 7, preferredLearningStyle: "HANDS_ON", timezone: "Africa/Accra" });
+});
