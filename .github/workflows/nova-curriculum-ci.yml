@@ -7,6 +7,7 @@ on:
       - "scripts/audit-curriculum.mjs"
       - "scripts/audit-disciplinary-curricula.mjs"
       - "scripts/audit-year3-expanded-courses.mjs"
+      - "scripts/audit-years-5-to-7-safety-evidence.mjs"
       - ".github/workflows/nova-curriculum-ci.yml"
   pull_request:
     paths:
@@ -14,6 +15,7 @@ on:
       - "scripts/audit-curriculum.mjs"
       - "scripts/audit-disciplinary-curricula.mjs"
       - "scripts/audit-year3-expanded-courses.mjs"
+      - "scripts/audit-years-5-to-7-safety-evidence.mjs"
       - ".github/workflows/nova-curriculum-ci.yml"
 
 jobs:
@@ -30,3 +32,5 @@ jobs:
         run: node scripts/audit-disciplinary-curricula.mjs
       - name: Audit expanded Year 3–7 faculty teaching courses
         run: node scripts/audit-year3-expanded-courses.mjs
+      - name: Audit Year 5–7 evidence, source hygiene and applied-science safety
+        run: node scripts/audit-years-5-to-7-safety-evidence.mjs
