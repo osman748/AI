@@ -52,6 +52,9 @@ Use supplied data, paper calculations and validated simulations by default. No l
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
+### Thermodynamic derivation and phase-diagram workshop
+Chemical potential μᵢ is the partial molar Gibbs energy and determines the direction of matter transfer. At phase equilibrium for a pure substance, the chemical potentials of the coexisting phases are equal. A phase boundary is therefore an equality condition, not simply a line memorised from a diagram. Use dG=VdP−SdT for a closed, fixed-composition system and combine phase-equilibrium differentials to obtain the Clapeyron relation dP/dT=ΔHtrans/(TΔV). **Worked reasoning:** the sign of the slope depends on ΔH and ΔV; water's solid–liquid boundary has an unusual negative slope because ice occupies more volume than liquid water. **Exercise:** interpret a supplied phase diagram, identify stable regions and triple/critical points, then estimate a boundary slope from tabulated data. State assumptions and units; do not extrapolate the linear approximation across a broad temperature range without justification.
+
 ## Day 03: Phase equilibria and chemical potential
 
 **Learning outcomes:** Interpret phase diagrams; explain chemical potential and phase stability; apply the lever rule in a simple binary diagram.
@@ -172,6 +175,9 @@ Use supplied data, paper calculations and validated simulations by default. No l
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
+### Mechanism consistency and kinetic diagnosis
+A proposed mechanism must reproduce the observed rate law, conserve atoms and charge in every elementary step, and yield the net balanced reaction after intermediates cancel. The slow-step approximation is useful only when its assumptions hold; a pre-equilibrium or steady-state treatment may be required when intermediates appear in the rate expression. **Worked example:** for A ⇌ I (fast pre-equilibrium) followed by I + B → products (slow), derive [I] from K₁=[I]/[A] and substitute into rate = k₂[I][B], giving rate = k₂K₁[A][B] under the stated approximation. **Exercise:** test a proposed multistep mechanism against a measured rate law and identify which step or assumption fails. Discuss how isotope effects, reaction orders, temperature dependence or spectroscopic intermediate detection could discriminate between competing mechanisms. A mechanism is a model supported by converging evidence, not a unique story inferred from one rate measurement.
+
 ## Day 09: Reaction mechanisms, intermediates and rate-determining steps
 
 **Learning outcomes:** Distinguish elementary steps from overall reactions; test mechanisms against rate laws; explain intermediates and transition states.
@@ -191,6 +197,9 @@ Use supplied data, paper calculations and validated simulations by default. No l
 **Study references:** OpenStax Chemistry 2e, kinetics: https://openstax.org/details/books/chemistry-2e; NPTEL Chemical Kinetics: https://nptel.ac.in/courses/104/105/104105128. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
+
+### Coupled light and electron-transfer processes
+Photochemical rates depend on absorbed photon flux, quantum yield, concentration, optical path and competing relaxation pathways. Distinguish incident photons from absorbed photons; a low observed rate may reflect poor absorption rather than intrinsically slow chemistry. In electrochemical kinetics, current depends on electron-transfer rate, electrode area, mass transport, overpotential and solution resistance. **Workshop:** use a simplified dataset to calculate quantum yield as molecules transformed per photon absorbed, stating how photon absorption was estimated. For an electrochemical polarisation curve, identify activation-controlled and transport-limited regions and explain why uncompensated resistance distorts the apparent overpotential. **Exercise:** propose controls for dark reaction, blank electrode, reference electrode stability and mass-transfer effects. Discuss why a measured current alone does not identify a reaction pathway without product analysis and appropriate controls.
 
 ## Day 10: Photochemical and electrochemical kinetics
 
