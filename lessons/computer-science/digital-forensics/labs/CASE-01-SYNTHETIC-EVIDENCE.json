@@ -1,0 +1,75 @@
+{
+  "caseId": "NOVA-DF-CASE-01",
+  "title": "Synthetic account-access and document-download timeline",
+  "classification": "TRAINING_ONLY_SYNTHETIC",
+  "createdFor": "Nova Digital Forensics teaching laboratory",
+  "provenance": "Entirely fictional records generated for instruction. No real person, organisation, account, host, IP address or domain is represented.",
+  "authorisation": {
+    "scope": "Read and analyse only the records in this file.",
+    "permittedActions": ["parse records", "normalise timestamps while preserving originals", "correlate events", "form and test hypotheses", "write a report"],
+    "prohibitedActions": ["contact any listed address or host", "attempt authentication", "scan or connect to any network endpoint", "search for real people", "infer a real identity"]
+  },
+  "timeHandling": {
+    "referenceTimeZone": "UTC",
+    "endpointClock": "The endpoint event source is recorded as UTC+00:02 (two minutes fast) for this exercise.",
+    "identityProviderClock": "UTC",
+    "networkCollectorClock": "UTC",
+    "instruction": "Preserve each original timestamp. Create a separate normalised UTC field and document the two-minute correction only for endpoint events."
+  },
+  "evidenceItems": [
+    {
+      "evidenceId": "E01",
+      "source": "Synthetic endpoint event export",
+      "format": "JSON",
+      "events": [
+        {"eventId":"EP-001","timestamp":"2026-11-18T09:00:12Z","eventType":"interactive_logon","account":"acct-03","session":"S-104","host":"NOVA-TRAIN-WS01","details":"Local interactive session started"},
+        {"eventId":"EP-002","timestamp":"2026-11-18T09:04:20Z","eventType":"process_start","account":"acct-03","session":"S-104","process":"browser.exe","details":"Browser process started"},
+        {"eventId":"EP-003","timestamp":"2026-11-18T09:08:44Z","eventType":"file_open","account":"acct-03","session":"S-104","path":"C:/Training/briefing.txt","details":"Synthetic training document opened"},
+        {"eventId":"EP-004","timestamp":"2026-11-18T09:13:05Z","eventType":"archive_created","account":"acct-03","session":"S-104","path":"C:/Training/briefing-copy.zip","details":"Archive creation event; source file list unavailable"},
+        {"eventId":"EP-005","timestamp":"2026-11-18T09:16:30Z","eventType":"session_lock","account":"acct-03","session":"S-104","details":"Workstation session locked"},
+        {"eventId":"EP-006","timestamp":"2026-11-18T09:25:10Z","eventType":"interactive_logon","account":"acct-03","session":"S-105","details":"New interactive session; log source does not record the human operator"}
+      ]
+    },
+    {
+      "evidenceId": "E02",
+      "source": "Synthetic identity-provider audit export",
+      "format": "JSON",
+      "events": [
+        {"eventId":"ID-101","timestamp":"2026-11-18T09:01:00Z","eventType":"successful_sign_in","account":"acct-03","client":"browser","sourceAddress":"192.0.2.44","details":"Successful sign-in; MFA satisfied"},
+        {"eventId":"ID-102","timestamp":"2026-11-18T09:14:02Z","eventType":"token_refresh","account":"acct-03","client":"browser","sourceAddress":"192.0.2.44","details":"Refresh event recorded; no token value included"},
+        {"eventId":"ID-103","timestamp":"2026-11-18T09:18:41Z","eventType":"successful_sign_in","account":"svc-sync-02","client":"scheduled_service","sourceAddress":"198.51.100.20","details":"Service account sign-in; service owner not included in this export"},
+        {"eventId":"ID-104","timestamp":"2026-11-18T09:26:12Z","eventType":"failed_sign_in","account":"acct-03","client":"browser","sourceAddress":"192.0.2.44","details":"One failed attempt; reason code unavailable"}
+      ]
+    },
+    {
+      "evidenceId": "E03",
+      "source": "Synthetic network-flow summary",
+      "format": "JSON",
+      "events": [
+        {"eventId":"NW-201","timestamp":"2026-11-18T09:02:03Z","sourceAddress":"192.0.2.44","destinationAddress":"203.0.113.10","protocol":"TCP","destinationPort":443,"serviceLabel":"idp.example.invalid","bytesOut":4200,"bytesIn":8900,"details":"Encrypted session; payload not available"},
+        {"eventId":"NW-202","timestamp":"2026-11-18T09:14:08Z","sourceAddress":"192.0.2.44","destinationAddress":"203.0.113.22","protocol":"TCP","destinationPort":443,"serviceLabel":"files.example.invalid","bytesOut":18600,"bytesIn":2200,"details":"Encrypted session; flow summary cannot identify exact file content"},
+        {"eventId":"NW-203","timestamp":"2026-11-18T09:19:10Z","sourceAddress":"198.51.100.20","destinationAddress":"203.0.113.22","protocol":"TCP","destinationPort":443,"serviceLabel":"files.example.invalid","bytesOut":1200,"bytesIn":6400,"details":"Service-account source; payload not available"}
+      ]
+    },
+    {
+      "evidenceId": "E04",
+      "source": "Synthetic browser-history export",
+      "format": "JSON",
+      "events": [
+        {"eventId":"BR-301","timestamp":"2026-11-18T09:05:50Z","profile":"Profile-A","url":"https://portal.example.invalid/home","title":"Training portal home","details":"History entry only; no proof of page comprehension"},
+        {"eventId":"BR-302","timestamp":"2026-11-18T09:12:11Z","profile":"Profile-A","url":"https://files.example.invalid/training/briefing","title":"Training briefing","details":"History entry only; profile user is not independently identified"},
+        {"eventId":"BR-303","timestamp":"2026-11-18T09:22:30Z","profile":"Profile-A","url":"https://portal.example.invalid/help","title":"Help page","details":"History entry only; may reflect user or background activity"}
+      ]
+    }
+  ],
+  "knownLimitations": [
+    "No packet payload or PCAP is included; E03 is flow metadata only.",
+    "No file-system image or RAM image is included.",
+    "No evidence identifies the human operator of account acct-03.",
+    "The archive event does not identify its contents.",
+    "The network flow does not prove which file, if any, was transferred.",
+    "The browser history does not prove a person read or understood a page.",
+    "The service account owner and automation configuration are not included.",
+    "The synthetic endpoint clock is two minutes fast; the source timestamps remain unmodified."
+  ]
+}
