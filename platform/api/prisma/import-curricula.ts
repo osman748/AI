@@ -42,7 +42,8 @@ const facultyYearFourExpansions: Record<string, string> = {
   Chemistry: "lessons/chemistry/year-4/TEACHING-EXPANSION.md",
   Biology: "lessons/biology/year-4/TEACHING-EXPANSION.md",
   "Arts & Humanities": "lessons/arts-humanities/year-4/TEACHING-EXPANSION.md",
-  "Social Sciences": "lessons/social-sciences/year-4/TEACHING-EXPANSION.md"
+  "Social Sciences": "lessons/social-sciences/year-4/TEACHING-EXPANSION.md",
+  "Business & Management": "lessons/business-management/year-4/TEACHING-EXPANSION.md"
 };
 const facultyYearThreeExpansions: Record<string, string> = {
   Mathematics: "lessons/mathematics/year-3/TEACHING-EXPANSION.md",
