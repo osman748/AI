@@ -1374,6 +1374,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify a passage that resists the selected theory and explain how it changes the interpretation.
 
 **Interpretive review:** Identify the historical context and source edition for each theoretical term. Explain how a different audience or genre could change the interpretation, and state which claim is directly supported by the passage rather than by the framework.
+
+**Source discipline:** Cite stable page, item, line or timestamp locators and distinguish documented facts from interpretation, uncertainty and unresolved provenance.
 ## Arts & Humanities · Day 02: Archives, memory and historiography
 **Learning outcomes:** assess archival silences, provenance and competing historical narratives.
 **Core study:** Archives are shaped by institutions, preservation and power. Absence in a record is not proof an event did not occur.
@@ -1394,6 +1396,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify a second archive or oral source that could challenge the record and explain its own limits.
 
 **Interpretive review:** Record who created, preserved and catalogued the archive. Explain how institutional selection and access restrictions shape the available evidence, and identify whose activity is underrepresented.
+
+**Source discipline:** Cite stable page, item, line or timestamp locators and distinguish documented facts from interpretation, uncertainty and unresolved provenance.
 ## Arts & Humanities · Day 03: Comparative literature and world texts
 **Learning outcomes:** compare texts across contexts without flattening cultural differences.
 **Core study:** Comparative reading attends to translation, genre, circulation, historical setting and unequal power.
@@ -1414,6 +1418,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare a third work or translation and explain whether the proposed theme remains meaningful.
 
 **Interpretive review:** State the language, translation and publication context for each text. Explain whether the comparison is based on original wording, a translation or a secondary interpretation.
+
+**Source discipline:** Cite stable page, item, line or timestamp locators and distinguish documented facts from interpretation, uncertainty and unresolved provenance.
 ## Arts & Humanities · Day 04: Language, discourse and society
 **Learning outcomes:** analyse language variation, discourse and language ideology.
 **Core study:** Language variation is patterned and socially situated; dialect difference is not evidence of cognitive deficiency.
@@ -1434,6 +1440,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify a term that changes meaning across audiences and explain its social effect.
 
 **Interpretive review:** Identify who uses the discourse and who is described by it. Explain how power, register and institutional context shape the meaning of a category.
+
+**Source discipline:** Cite stable page, item, line or timestamp locators and distinguish documented facts from interpretation, uncertainty and unresolved provenance.
 ## Arts & Humanities · Day 05: Philosophy of knowledge and science
 **Learning outcomes:** evaluate evidence, explanation and limits of knowledge claims.
 **Core study:** Epistemology examines knowledge and justification; philosophy of science studies models, explanation, evidence and theory change.
@@ -1454,6 +1462,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Propose a test or observation that could challenge the claim and state the method's limits.
 
 **Interpretive review:** Distinguish a methodological standard from a philosophical position about knowledge. Explain why a claim's evidence should be judged in relation to the question it addresses.
+
+**Source discipline:** Cite stable page, item, line or timestamp locators and distinguish documented facts from interpretation, uncertainty and unresolved provenance.
 ## Arts & Humanities · Day 06: Ethics, aesthetics and public reasoning
 **Learning outcomes:** apply ethical frameworks and analyse aesthetic judgement.
 **Core study:** Ethical theories illuminate different dimensions of a dilemma. Aesthetic judgements can be reasoned while remaining sensitive to context and disagreement.
@@ -1474,6 +1484,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify an affected group whose perspective is missing and explain how it could be represented ethically.
 
 **Interpretive review:** State the ethical framework and affected parties. Explain how a reasonable counterargument could alter the recommendation without making the issue purely subjective.
+
+**Source discipline:** Cite stable page, item, line or timestamp locators and distinguish documented facts from interpretation, uncertainty and unresolved provenance.
 ## Arts & Humanities · Day 07: Visual culture and material analysis
 **Learning outcomes:** analyse images and objects with attention to material, circulation and power.
 **Core study:** Visual analysis includes composition, medium, patronage, display, reproduction and reception.
@@ -1494,6 +1506,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare the original display setting with the current digital or museum context.
 
 **Interpretive review:** Record the object's catalogue identifier and provenance. Separate visible features from historical claims about maker, patronage and intended use.
+
+**Source discipline:** Cite stable page, item, line or timestamp locators and distinguish documented facts from interpretation, uncertainty and unresolved provenance.
 ## Arts & Humanities · Day 08: Music, performance and sound studies
 **Learning outcomes:** analyse performance as embodied, social and time-based practice.
 **Core study:** Music analysis can address rhythm, timbre, form and performance context; recordings do not capture every aspect of live practice.
@@ -1514,6 +1528,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare a live performance with a recording and explain what each medium excludes.
 
 **Interpretive review:** Identify the performance version, recording date and medium. Explain why a recording is one situated interpretation rather than a complete representation of the work.
+
+**Source discipline:** Cite stable page, item, line or timestamp locators and distinguish documented facts from interpretation, uncertainty and unresolved provenance.
 ## Arts & Humanities · Day 09: Media, rhetoric and digital publics
 **Learning outcomes:** evaluate framing, platform incentives and multimodal persuasion.
 **Core study:** Media messages combine language, image, sound and distribution systems. Engagement metrics do not establish accuracy or public value.
@@ -1534,6 +1550,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Verify one claim against a primary source and explain whether the headline is fair.
 
 **Interpretive review:** Verify the headline claim against the underlying source. Record the publication context and distinguish evidence, inference and persuasive framing.
+
+**Source discipline:** Cite stable page, item, line or timestamp locators and distinguish documented facts from interpretation, uncertainty and unresolved provenance.
 ## Arts & Humanities · Day 10: Heritage, restitution and cultural rights
 **Learning outcomes:** assess heritage debates through law, ethics, community authority and provenance.
 **Core study:** Cultural heritage debates involve historical acquisition, ownership, stewardship, access and living community interests.
@@ -1554,6 +1572,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify a missing provenance record and explain how it could change the custody argument.
 
 **Interpretive review:** Separate legal title, cultural authority and ethical claim. Mark provenance gaps and represent stakeholder positions without implying a settled outcome.
+
+**Source discipline:** Cite stable page, item, line or timestamp locators and distinguish documented facts from interpretation, uncertainty and unresolved provenance.
 ## Arts & Humanities · Day 11: Creative research and public scholarship
 **Learning outcomes:** combine research, creative practice and accessible communication.
 **Core study:** Practice-led research documents process and reflection; public scholarship adapts form without weakening evidence.
@@ -1574,6 +1594,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Explain how a community reviewer could correct or contest the output.
 
 **Interpretive review:** Obtain permission for images, recordings and quotations. Explain how accessibility and community review influence the final public output.
+
+**Source discipline:** Cite stable page, item, line or timestamp locators and distinguish documented facts from interpretation, uncertainty and unresolved provenance.
 ## Arts & Humanities · Day 12: Humanities capstone studio
 **Learning outcomes:** produce a sourced, ethical and accessible interpretation.
 **Core study:** A strong humanities project makes a bounded claim, explains method, cites primary and secondary evidence, addresses counter-interpretations and respects rights.
@@ -1595,6 +1617,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** State one conclusion that remains provisional because the source set is incomplete.
 
 **Interpretive review:** State the research scope and identify which sources were not accessible. Do not claim archival or community consultation that did not occur.
+
+**Source discipline:** Cite stable page, item, line or timestamp locators and distinguish documented facts from interpretation, uncertainty and unresolved provenance.
 ## Social Sciences · Day 01: Research design and causal questions
 **Learning outcomes:** distinguish descriptive, associational and causal questions.
 **Core study:** Design begins with a question, unit of analysis, target population and estimand. Causal claims require explicit assumptions and defensible comparison.
@@ -3084,6 +3108,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify a premise that the audience may reject and explain how the evidence can be clarified.
 
 **Interpretive review:** Reconstruct the argument before judging it. Identify the premise most likely to be disputed and explain whether the evidence supports the conclusion.
+
+**Source discipline:** Cite stable page, item, line or timestamp locators and distinguish documented facts from interpretation, uncertainty and unresolved provenance.
 ## Arts & Humanities · Day 14: Translation, adaptation and cultural context: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of translation, adaptation and cultural context; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3110,6 +3136,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify an ambiguity that cannot be fully preserved and explain the chosen compromise.
 
 **Interpretive review:** Cite the source-language edition and translator. Explain how idiom, register and ambiguity affect the selected wording.
+
+**Source discipline:** Cite stable page, item, line or timestamp locators and distinguish documented facts from interpretation, uncertainty and unresolved provenance.
 ## Arts & Humanities · Day 15: Philosophy of science and evidence: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of philosophy of science and evidence; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3136,6 +3164,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare the claim with a counterexample or a limitation in the study design.
 
 **Interpretive review:** Identify the study design, sample and reproducibility evidence. A scientific claim should be interpreted within the population and conditions actually tested.
+
+**Source discipline:** Cite stable page, item, line or timestamp locators and distinguish documented facts from interpretation, uncertainty and unresolved provenance.
 ## Arts & Humanities · Day 16: Media literacy and visual analysis: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of media literacy and visual analysis; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3162,6 +3192,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify how a different crop or caption changes the implied message.
 
 **Interpretive review:** Preserve the original image link and context. Explain how caption, crop, platform and sequence influence the viewer's inference.
+
+**Source discipline:** Cite stable page, item, line or timestamp locators and distinguish documented facts from interpretation, uncertainty and unresolved provenance.
 ## Arts & Humanities · Day 17: Archives, provenance and oral history ethics: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of archives, provenance and oral history ethics; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3188,6 +3220,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Explain how a participant could withdraw or restrict access to their contribution.
 
 **Interpretive review:** Consent must cover recording, storage, access and reuse. Explain how withdrawal, anonymisation and contextual identification risks will be handled.
+
+**Source discipline:** Cite stable page, item, line or timestamp locators and distinguish documented facts from interpretation, uncertainty and unresolved provenance.
 ## Arts & Humanities · Day 18: African intellectual histories and decolonial critique: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of african intellectual histories and decolonial critique; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3214,6 +3248,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify a second source that complicates the intellectual history and explain its context.
 
 **Interpretive review:** Situate each intellectual source in its institution, language and historical moment. Avoid treating a continent or tradition as internally uniform.
+
+**Source discipline:** Cite stable page, item, line or timestamp locators and distinguish documented facts from interpretation, uncertainty and unresolved provenance.
 ## Arts & Humanities · Day 19: Digital humanities and textual interpretation: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of digital humanities and textual interpretation; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3240,6 +3276,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Repeat the analysis with a second corpus sample and explain whether the pattern is robust.
 
 **Interpretive review:** Record corpus version, query, tokenisation and exclusions. Digitised collections may overrepresent certain languages, publishers and periods.
+
+**Source discipline:** Cite stable page, item, line or timestamp locators and distinguish documented facts from interpretation, uncertainty and unresolved provenance.
 ## Arts & Humanities · Day 20: Public scholarship and critical communication: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of public scholarship and critical communication; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3266,6 +3304,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify one uncertainty that should remain visible in the public communication.
 
 **Interpretive review:** Keep uncertainty visible in the final output. A public summary should not make a stronger claim than the sources and method support.
+
+**Source discipline:** Cite stable page, item, line or timestamp locators and distinguish documented facts from interpretation, uncertainty and unresolved provenance.
 ## Social Sciences · Day 13: Causal diagrams and confounding: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of causal diagrams and confounding; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
