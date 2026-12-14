@@ -268,6 +268,18 @@ async function main() {
       });
     }
     if (!course) throw new Error(`Missing seeded course: ${spec.slug}`);
+    if (spec.createIfMissing) {
+      course = await prisma.course.update({
+        where: { id: course.id },
+        data: {
+          year: spec.year,
+          discipline: spec.discipline || "Computer Science",
+          title: spec.title || spec.slug,
+          description: spec.description || "Supplemental Nova learning pathway.",
+          published: false
+        }
+      });
+    }
     let sections = [];
     for (const relative of spec.files) {
       const markdown = await readFile(path.join(repoRoot, relative), "utf8");
@@ -294,7 +306,7 @@ async function main() {
       const position = i + 1;
       const summary = section.body.split("\n").find(x => x.trim() && !x.startsWith("#"))?.slice(0, 500) || section.title;
       const existing = existingByPosition.get(position);
-      const lesson = existing && existing.title === section.title && existing.body === section.body && existing.published
+      const lesson = existing && existing.title === section.title && existing.body === section.body && existing.published === !spec.createIfMissing
         ? existing
         : await prisma.lesson.upsert({
             where: { courseId_position: { courseId: course.id, position } },
