@@ -22,7 +22,7 @@ Construct the Borel sigma-algebra on the real line from open sets and identify w
 **Guided practice:**
 Classify a set family under complements and countable unions; distinguish an algebra from a sigma-algebra. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on measure spaces and sigma-algebras. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -55,7 +55,7 @@ Use interval coverings to estimate outer measure and discuss a null set without 
 **Guided practice:**
 Prove measurability for simple examples and identify the role of completeness. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on lebesgue measure and measurable functions. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -88,7 +88,7 @@ Compare a sequence with pointwise convergence but no integrable dominating funct
 **Guided practice:**
 Test theorem hypotheses on a sequence of indicator functions and document where domination or monotonicity holds. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on lebesgue integration and convergence theorems. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -121,7 +121,7 @@ Compute Lp norms for a power function on a finite interval and identify the inte
 **Guided practice:**
 Construct examples separating pointwise, almost-everywhere and Lp convergence. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on lp spaces and norm convergence. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -154,7 +154,7 @@ Project a vector onto a finite-dimensional subspace using a Gram matrix and veri
 **Guided practice:**
 Implement Gram–Schmidt and inspect numerical loss of orthogonality for ill-conditioned inputs. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on hilbert spaces and orthogonal projection. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -187,7 +187,7 @@ Evaluate the spectrum of a diagonal operator on a finite-dimensional space and c
 **Guided practice:**
 Explore a discretised operator and compare eigenvalue behaviour as dimension increases. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on bounded operators and spectral foundations. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -220,7 +220,7 @@ Compare weak and norm convergence for an orthonormal sequence in a Hilbert space
 **Guided practice:**
 Track weak convergence through inner products against a test family. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on weak convergence and compactness. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -253,7 +253,7 @@ Compare loops on a circle with loops in a simply connected disk and explain homo
 **Guided practice:**
 Use a diagram or computational topology package to visualise path deformation and identify non-contractible loops. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on algebraic topology and fundamental groups. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -286,7 +286,7 @@ Use the n-fold covering of a circle to explain how loops lift and how winding nu
 **Guided practice:**
 Construct a simplicial complex and calculate its simplest boundary maps by hand. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on covering spaces and homology intuition. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -319,7 +319,7 @@ Use two coordinate charts on a sphere and show why no single regular chart cover
 **Guided practice:**
 Create a chart atlas for a simple surface and identify coordinate singularities. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on smooth manifolds and coordinate charts. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -352,7 +352,7 @@ Compute coordinate transformation rules for tangent and cotangent components und
 **Guided practice:**
 Represent a vector field and one-form on a simple surface and verify coordinate consistency. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on tangent and cotangent bundles. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -385,7 +385,7 @@ Apply Stokes' theorem to a surface with boundary and compare it with the classic
 **Guided practice:**
 Compute an exterior derivative and check d²=0 for a simple form. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on differential forms and stokes' theorem. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -418,7 +418,7 @@ Derive geodesic equations for a simple metric using Christoffel symbols and inte
 **Guided practice:**
 Numerically integrate geodesics on a sphere-like surface and compare with known great circles. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on riemannian metrics and geodesics. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -451,7 +451,7 @@ Calculate Gaussian curvature for a simple surface of revolution and identify coo
 **Guided practice:**
 Compare curvature estimates from an analytic metric and a discretised mesh. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on curvature and geometric invariants. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -484,7 +484,7 @@ Derive the Euler–Lagrange equation for a functional with fixed endpoints and t
 **Guided practice:**
 Discretise a variational problem and compare the numerical minimiser with the analytic stationary solution. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on variational methods and euler–lagrange equations. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -517,7 +517,7 @@ Write the weak form of a Poisson problem and identify the function space and bou
 **Guided practice:**
 Approximate a weak solution with a finite-element basis and inspect residuals and mesh convergence. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on functional analysis for pde weak solutions. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -550,7 +550,7 @@ Derive KKT conditions for a convex quadratic programme and verify complementary 
 **Guided practice:**
 Solve a small primal/dual pair numerically and compare objective values and feasibility residuals. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on convex optimisation and duality. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -583,7 +583,7 @@ Test whether a simple adapted process is a martingale and identify the filtratio
 **Guided practice:**
 Simulate a random walk and compare empirical stopping behaviour with a theorem's integrability assumptions. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on stochastic processes and martingale methods. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -616,7 +616,7 @@ Compare singular values of a compact operator approximation and explain why inve
 **Guided practice:**
 Run a regularised reconstruction with varying parameter and report residual, solution norm and stability. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on numerical functional analysis and inverse stability. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -649,7 +649,7 @@ Compare a theoretical proposition with a numerical experiment and identify which
 **Guided practice:**
 Deliver a reproducible paper/notebook with definitions, proofs, computation, error analysis and limitations. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on integrated mathematical research investigation. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
