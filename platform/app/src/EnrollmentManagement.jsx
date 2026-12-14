@@ -56,7 +56,9 @@ export default function EnrollmentManagement({ apiBase }) {
   const applyFilters = () => {
     setHistory([]);
     setCursor('');
-    setQuery(queryInput.trim());
+    const nextQuery = queryInput.trim();
+    if (nextQuery === query) load({ cursor: '' });
+    else setQuery(nextQuery);
   };
 
   const changeStatus = async (enrollment, nextStatus) => {
