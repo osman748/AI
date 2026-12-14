@@ -22,7 +22,7 @@ Interpret cohort-time treatment effects and distinguish within-unit changes from
 **Guided practice:**
 Build a panel evaluation plan with timing, fixed effects, clustering and sensitivity checks. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on panel causal inference and heterogeneous effects. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -55,7 +55,7 @@ Interpret event-time estimates and identify the reference period and omitted cat
 **Guided practice:**
 Compare conventional two-way fixed effects with group-time estimands on a teaching dataset. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on modern difference-in-differences and event studies. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -88,7 +88,7 @@ Interpret conditional treatment-effect estimates and explain why subgroup discov
 **Guided practice:**
 Design an out-of-sample evaluation with pre-specified covariates and transparent uncertainty. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on causal forests and treatment-effect machine learning. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -121,7 +121,7 @@ Compare synthetic-control pre-fit and post-treatment gap with placebo units. Sho
 **Guided practice:**
 Assess donor contamination, predictor balance and sensitivity to donor composition. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on synthetic controls and matrix completion. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -154,7 +154,7 @@ Interpret a spatial lag and distinguish direct from indirect effects under a sta
 **Guided practice:**
 Map a public district dataset and test sensitivity to alternative spatial weights. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on spatial econometrics and geographic spillovers. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -187,7 +187,7 @@ Compare degree and betweenness centrality for two networks and explain their dis
 **Guided practice:**
 Analyse a synthetic network and test how missing ties affect centrality and diffusion. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on social network analysis and diffusion. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -220,7 +220,7 @@ Evaluate a text classifier's precision/recall across language varieties and subg
 **Guided practice:**
 Build a small annotated corpus with coding rules, inter-rater checks and error analysis. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on computational text and discourse analysis. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -253,7 +253,7 @@ Implement a simple segregation or diffusion model and test sensitivity to behavi
 **Guided practice:**
 Run multiple seeds and parameter sweeps; report distributions rather than one attractive trajectory. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on agent-based modelling and emergence. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -286,7 +286,7 @@ Calculate an experimental contrast and interpret treatment effects under random 
 **Guided practice:**
 Draft a survey experiment with manipulation checks, pre-analysis plan and ethical debriefing. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on survey experiments and behavioural measurement. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -319,7 +319,7 @@ Build a joint display that links quantitative pattern to qualitative explanation
 **Guided practice:**
 Design a mixed-methods study with sampling integration and explicit priority/sequence rationale. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on mixed-methods integration and explanatory design. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -352,7 +352,7 @@ Map decision rights across a research partnership and identify who controls ques
 **Guided practice:**
 Create a community-led protocol with consent, compensation, safeguarding and feedback. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on participatory action research and co-production. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -385,7 +385,7 @@ Apply a codebook to a short transcript and document disagreement and code revisi
 **Guided practice:**
 Build a transparent coding memo with excerpts, analytic decisions and negative cases. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on qualitative coding and interpretive reliability. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -418,7 +418,7 @@ Draw a mediation DAG and identify post-treatment confounding threats. Show the r
 **Guided practice:**
 Design a mechanism study with temporal ordering and sensitivity analysis. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on causal mediation and mechanisms. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -451,7 +451,7 @@ Compare complete-case and multiple-imputation results under a stated missingness
 **Guided practice:**
 Write a sensitivity plan for nonignorable missingness and misclassified treatment. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on missing data, measurement error and sensitivity. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -484,7 +484,7 @@ Build a realist programme theory and identify rival mechanisms for different sit
 **Guided practice:**
 Plan process evaluation using documents, interviews, administrative data and observation safeguards. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on policy implementation and realist evaluation. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -517,7 +517,7 @@ Compare reform pathways and identify coalitions, veto points and credible commit
 **Guided practice:**
 Prepare a comparative case memo with historical sequence and evidence for mechanisms. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on political economy and institutional change. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -550,7 +550,7 @@ Evaluate a proposed social-media dataset for collection terms, exposure risk and
 **Guided practice:**
 Draft a data minimisation and participant-protection plan for a sensitive research context. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on conflict-sensitive data and digital trace ethics. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -583,7 +583,7 @@ Compare effect modifiers across a study and target population and identify rewei
 **Guided practice:**
 Prepare a transportability analysis plan with target-population data and sensitivity checks. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on causal transportability and external validity. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -616,7 +616,7 @@ Interpret a forest plot and explain random-effects versus fixed-effect assumptio
 **Guided practice:**
 Create a transparent search, screening and extraction protocol with reproducible decisions. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on research synthesis and evidence grading. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -649,7 +649,7 @@ Review a mixed evidence dossier and classify causal, descriptive, interpretive a
 **Guided practice:**
 Submit code/data provenance, joint display, causal diagram, community accountability plan and policy brief. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on integrated computational and participatory policy study. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
