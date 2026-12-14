@@ -671,6 +671,195 @@ app.patch("/api/instructor/evidence/:evidenceId/review", authenticate, allowRole
   return res.json({ evidence, mastery });
 }));
 
+async function buildAcademicRecord(userId: string) {
+  const [learner, enrollments, progress, mastery, quizAttempts, submissions, certificates] = await Promise.all([
+    prisma.user.findUnique({ where: { id: userId }, select: { id: true, name: true, email: true, createdAt: true } }),
+    prisma.enrollment.findMany({
+      where: { userId },
+      include: { course: { select: { id: true, slug: true, title: true, discipline: true, year: true, published: true, lessons: { where: { published: true }, select: { id: true } } } } },
+      orderBy: { enrolledAt: "asc" }
+    }),
+    prisma.lessonProgress.findMany({ where: { userId, completed: true, lesson: { published: true } }, select: { lessonId: true, lesson: { select: { courseId: true } } } }),
+    prisma.lessonMastery.findMany({ where: { userId, lesson: { published: true } }, select: { lessonId: true, assessmentScore: true, passingScore: true, demonstratedAt: true, lesson: { select: { courseId: true } } } }),
+    prisma.quizAttempt.findMany({
+      where: { userId },
+      include: { quiz: { select: { id: true, title: true, courseId: true, course: { select: { title: true, year: true, discipline: true } } } } },
+      orderBy: { submittedAt: "desc" }
+    }),
+    prisma.submission.findMany({
+      where: { learnerId: userId },
+      include: { assignment: { select: { id: true, title: true, maxPoints: true, requiresModeration: true, courseId: true, course: { select: { title: true, year: true, discipline: true } } } } },
+      orderBy: { submittedAt: "desc" }
+    }),
+    prisma.certificate.findMany({
+      where: { userId },
+      include: { course: { select: { id: true, title: true, discipline: true, year: true, slug: true } } },
+      orderBy: { issuedAt: "desc" }
+    })
+  ]);
+  if (!learner) return null;
+
+  const completedByCourse = new Map<string, Set<string>>();
+  for (const item of progress) {
+    const key = item.lesson.courseId;
+    if (!completedByCourse.has(key)) completedByCourse.set(key, new Set());
+    completedByCourse.get(key)!.add(item.lessonId);
+  }
+  const masteredByCourse = new Map<string, Set<string>>();
+  for (const item of mastery) {
+    const key = item.lesson.courseId;
+    if (!masteredByCourse.has(key)) masteredByCourse.set(key, new Set());
+    masteredByCourse.get(key)!.add(item.lessonId);
+  }
+  const quizByCourse = new Map<string, typeof quizAttempts>();
+  for (const item of quizAttempts) {
+    if (!quizByCourse.has(item.quiz.courseId)) quizByCourse.set(item.quiz.courseId, []);
+    quizByCourse.get(item.quiz.courseId)!.push(item);
+  }
+  const submissionsByCourse = new Map<string, typeof submissions>();
+  for (const item of submissions) {
+    if (!submissionsByCourse.has(item.assignment.courseId)) submissionsByCourse.set(item.assignment.courseId, []);
+    submissionsByCourse.get(item.assignment.courseId)!.push(item);
+  }
+  const certificateByCourse = new Map<string, typeof certificates[number]>();
+  for (const item of certificates) certificateByCourse.set(item.courseId, item);
+  const courses = enrollments.map(enrollment => {
+    const course = enrollment.course;
+    const totalLessons = course.lessons.length;
+    const completedLessons = completedByCourse.get(course.id)?.size ?? 0;
+    const masteredLessons = masteredByCourse.get(course.id)?.size ?? 0;
+    const courseQuizzes = quizByCourse.get(course.id) ?? [];
+    const courseSubmissions = submissionsByCourse.get(course.id) ?? [];
+    const visibleGrades = courseSubmissions.filter(item =>
+      item.status === "GRADED" &&
+      item.score !== null &&
+      (!item.assignment.requiresModeration || item.moderationStatus === "APPROVED")
+    );
+    const assignmentPercentages = visibleGrades.map(item =>
+      item.assignment.maxPoints > 0 ? Number(((item.score! / item.assignment.maxPoints) * 100).toFixed(1)) : 0
+    );
+    const bestQuizPercent = courseQuizzes.reduce((best, item) =>
+      item.totalPoints > 0 ? Math.max(best, (item.score / item.totalPoints) * 100) : best, 0
+    );
+    const certificate = certificateByCourse.get(course.id);
+    return {
+      courseId: course.id,
+      slug: course.slug,
+      title: course.title,
+      discipline: course.discipline,
+      year: course.year,
+      coursePublished: course.published,
+      enrollmentStatus: enrollment.status,
+      enrolledAt: enrollment.enrolledAt,
+      completedAt: enrollment.completedAt,
+      totalLessons,
+      completedLessons,
+      masteredLessons,
+      quizAttempts: courseQuizzes.length,
+      bestQuizPercent: courseQuizzes.length ? Number(bestQuizPercent.toFixed(1)) : null,
+      assignmentSubmissions: courseSubmissions.length,
+      gradedAssignments: visibleGrades.length,
+      assignmentAveragePercent: assignmentPercentages.length
+        ? Number((assignmentPercentages.reduce((sum, score) => sum + score, 0) / assignmentPercentages.length).toFixed(1))
+        : null,
+      certificate: certificate ? {
+        number: certificate.certificateNumber,
+        issuedAt: certificate.issuedAt,
+        status: certificate.revokedAt ? "REVOKED" : "ACTIVE",
+        revokedAt: certificate.revokedAt
+      } : null
+    };
+  });
+  const assessmentRecords = [
+    ...quizAttempts.map(item => ({
+      id: item.id,
+      type: "QUIZ",
+      course: item.quiz.course,
+      title: item.quiz.title,
+      score: item.score,
+      maxPoints: item.totalPoints,
+      percentage: item.totalPoints > 0 ? Number(((item.score / item.totalPoints) * 100).toFixed(1)) : null,
+      status: "SUBMITTED",
+      submittedAt: item.submittedAt
+    })),
+    ...submissions.map(item => {
+      const gradeVisible = item.status === "GRADED" && item.score !== null &&
+        (!item.assignment.requiresModeration || item.moderationStatus === "APPROVED");
+      return {
+        id: item.id,
+        type: "ASSIGNMENT",
+        course: item.assignment.course,
+        title: item.assignment.title,
+        score: gradeVisible ? item.score : null,
+        maxPoints: item.assignment.maxPoints,
+        percentage: gradeVisible && item.assignment.maxPoints > 0
+          ? Number(((item.score! / item.assignment.maxPoints) * 100).toFixed(1))
+          : null,
+        status: gradeVisible ? "GRADED" : item.status,
+        moderationStatus: item.assignment.requiresModeration ? item.moderationStatus : "NOT_REQUIRED",
+        gradePending: item.status !== "GRADED" || (item.assignment.requiresModeration && item.moderationStatus !== "APPROVED"),
+        submittedAt: item.submittedAt,
+        gradedAt: item.gradedAt
+      };
+    })
+  ].sort((a, b) => b.submittedAt.getTime() - a.submittedAt.getTime());
+
+  return {
+    recordType: "Nova learner academic record",
+    institutionStatus: "Independent, non-accredited learning platform",
+    learner: { id: learner.id, name: learner.name, email: learner.email, accountCreatedAt: learner.createdAt },
+    generatedAt: new Date(),
+    courses,
+    assessments: assessmentRecords,
+    certificates: certificates.map(item => ({
+      number: item.certificateNumber,
+      course: item.course,
+      issuedAt: item.issuedAt,
+      status: item.revokedAt ? "REVOKED" : "ACTIVE",
+      revokedAt: item.revokedAt
+    })),
+    disclaimer: "This record summarises learning activity, assessment evidence and Nova course certificates. Nova is not an accredited degree-awarding institution. It is not an accredited academic transcript, degree, professional licence or external credit statement. Assignment scores subject to required independent moderation are withheld until approval."
+  };
+}
+
+function academicRecordCsv(record: Awaited<ReturnType<typeof buildAcademicRecord>>) {
+  const headers = [
+    "Learner", "Discipline", "Academic year", "Course", "Enrolment status", "Enrolled at",
+    "Completed at", "Lessons", "Lessons completed", "Lessons mastered", "Quiz attempts",
+    "Best quiz percentage", "Assignment submissions", "Graded assignments",
+    "Assignment average percentage", "Certificate number", "Certificate status"
+  ];
+  const rows = (record?.courses ?? []).map(course => [
+    record?.learner.name, course.discipline, course.year, course.title, course.enrollmentStatus,
+    course.enrolledAt?.toISOString(), course.completedAt?.toISOString(), course.totalLessons,
+    course.completedLessons, course.masteredLessons, course.quizAttempts, course.bestQuizPercent,
+    course.assignmentSubmissions, course.gradedAssignments, course.assignmentAveragePercent,
+    course.certificate?.number, course.certificate?.status
+  ]);
+  const escape = (value: unknown) => '"' + String(value ?? "").replace(/"/g, '""') + '"';
+  return [headers, ...rows].map(row => row.map(escape).join(",")).join("\r\n");
+}
+
+app.get("/api/me/academic-record", authenticate, asyncRoute(async (req, res) => {
+  if (req.user!.role !== "LEARNER") return res.status(403).json({ error: "Learner role required." });
+  const record = await buildAcademicRecord(req.user!.id);
+  if (!record) return res.status(404).json({ error: "Learner record not found." });
+  if (req.query.format === "csv") {
+    res.setHeader("Content-Type", "text/csv; charset=utf-8");
+    res.setHeader("Content-Disposition", 'attachment; filename="nova-learning-record.csv"');
+    return res.send("\uFEFF" + academicRecordCsv(record));
+  }
+  return res.json({ record });
+}));
+
+app.get("/api/admin/learners/:learnerId/academic-record", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
+  const learner = await prisma.user.findUnique({ where: { id: req.params.learnerId }, select: { id: true, role: true } });
+  if (!learner || learner.role !== "LEARNER") return res.status(404).json({ error: "Learner not found." });
+  const record = await buildAcademicRecord(learner.id);
+  await audit(req, "LEARNER_ACADEMIC_RECORD_VIEWED", "User", learner.id);
+  return res.json({ record });
+}));
+
 app.get("/api/me/dashboard", authenticate, asyncRoute(async (req, res) => {
   const userId = req.user!.id;
   const [enrollments, progress, submissions, quizAttempts, evidence, acceptedEvidence] = await Promise.all([
