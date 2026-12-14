@@ -2,6 +2,13 @@ import { readFile } from "node:fs/promises";
 
 const courses = [
   {
+    discipline: "Year 4 Arts & Humanities",
+    importerKey: "Arts & Humanities",
+    file: "lessons/arts-humanities/year-4/TEACHING-EXPANSION.md",
+    importerPath: "lessons/arts-humanities/year-4/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
     discipline: "Year 4 Biology",
     importerKey: "Biology",
     file: "lessons/biology/year-4/TEACHING-EXPANSION.md",
