@@ -225,16 +225,19 @@
 **Self-check answer:** An appropriately qualified conclusion is more defensible because it matches the strength and limits of the evidence.  
 **Study references:** [NIST IR 8354](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8354.pdf); [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final).
 
-## Assessment rubric
+## Assessment rubric — current synthetic structured-log practical
 
-- Evidence register, authority and chain of custody: 15%
-- Disk/file-system practical: 15%
-- Network/log correlation practical: 15%
-- Memory/mobile/cloud case exercises: 15%
-- Forensic report and reproducibility: 20%
-- Integrated capstone and oral defence: 20%
+- Scope, authority assumptions, evidence register and chain-of-custody reasoning: 15%
+- Hashing, source preservation and reproducible parser use: 15%
+- Timeline construction and documented clock normalisation: 15%
+- Cross-source correlation and technical interpretation: 15%
+- Competing hypotheses, uncertainty and alternative explanations: 15%
+- Balanced forensic report, limitations and proposed next evidence: 15%
+- Oral defence and professional reflection: 10%
 
-A pass requires ethical conduct, valid authority, accurate technical work and honest reporting. Unauthorised acquisition, fabrication, omission of material contradictory evidence or misrepresentation of certainty is a serious failure. A polished report cannot compensate for invalid or unauthorised acquisition.
+This rubric assesses the currently supplied synthetic structured-log case only. It does not imply that disk imaging, memory acquisition, mobile extraction, cloud acquisition or packet-capture laboratories are already available. Those specialist practicals require separate validated datasets, tool/version instructions, expected outputs, reset procedures and practitioner review before they may be assessed.
+
+A pass requires ethical conduct, valid authority assumptions, accurate technical work and honest reporting. Unauthorised acquisition, fabrication, omission of material contradictory evidence or misrepresentation of certainty is a serious failure. A polished report cannot compensate for invalid or unauthorised acquisition.
 
 ## Lab governance
 
