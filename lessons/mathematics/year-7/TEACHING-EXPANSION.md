@@ -735,167 +735,243 @@ Submit a complete mathematical artefact with definitions, exact claims, intermed
 ## Day 16: Peer review and response to mathematical criticism
 
 **Learning outcomes:**
-By the end of this session, learners should be able to explain peer review and response to mathematical criticism, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
+- Classify mathematical criticism as a question about correctness, novelty, assumptions, exposition or evidence.
+- Respond to a proof objection by checking the exact disputed inference.
+- Distinguish a valid correction from a disagreement about convention or scope.
+- Prepare a point-by-point response that preserves an auditable revision history.
 
 **Core study:**
-Interpret reviewer objections as questions about correctness, novelty, assumptions, exposition or evidence. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+Peer review tests a mathematical argument through independent scrutiny. A reviewer may challenge a definition, identify a missing hypothesis, question novelty, find a counterexample, dispute a computational result or ask for clearer exposition. Treat each comment as a mathematical claim to be assessed, not as a personal judgement. The first task is to identify the exact statement and proof line under discussion.
+
+A valid objection requires a correction. If a lemma is false, withdraw or revise it and determine which later results depend on it. If a proof step is incomplete, supply the missing argument or cite a theorem with verified hypotheses. If the reviewer has misunderstood the notation, improve the exposition so the intended meaning is explicit. If the disagreement concerns a convention, state the convention and explain whether the result changes under the alternative.
+
+A response matrix should record the reviewer's comment, the mathematical issue, the response, the location of the change and any remaining limitation. Do not claim that a reviewer has been answered merely because the prose has changed. Recompute affected examples, rerun relevant tests and update theorem dependencies. If the criticism is not correct, respond with a precise counterargument and supporting proof rather than dismissive language.
+
+The researcher should retain an auditable distinction between what is proved, what is computed, what is conjectured and what is taken from prior literature. The strongest form of mathematical communication makes this distinction visible to a reader or examiner. Do not replace a missing proof with confidence, a software result or an unqualified citation.
 
 **Worked example:**
-Draft a response to a hypothetical objection about a missing compactness assumption. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
+
+Suppose a dissertation claims that an iteration x_(n+1)=T(x_n) converges because T is a contraction. A reviewer observes that the proof never establishes that T maps the proposed complete metric space X into itself. This is a valid objection: the contraction mapping theorem applies to a self-map of a complete metric space. A corrected proof must verify T(X)⊆X before using the theorem. If that condition fails, choose a different invariant subset, strengthen the hypotheses or withdraw the convergence claim.
+
+A second reviewer says the proof should use a different norm. That is not automatically a correctness defect. The author should explain why the chosen norm is appropriate, whether the contraction constant is below one in that norm, and whether an equivalent norm could strengthen the result. The response must address the mathematical substance, not simply agree or disagree.
+
+Check the logical dependencies and reproduce any calculation that supports the example. If the result depends on a theorem, verify its hypotheses. If it depends on computation, state the exact method and tolerances. If an objection exposes a genuine gap, revise the claim and preserve the revision history.
 
 **Guided practice:**
-Prepare a claim-evidence-response matrix and identify revisions versus reasoned disagreement. Work in a supervised seminar or approved computational/laboratory environment. A second learner should challenge controls, provenance and interpretation. Retain the raw record and document every deviation. Wet-lab activity requires supervisor approval and institutional safety procedures.
+
+Review a peer's proof of a convergence theorem. Mark every invocation of a definition or external theorem. Identify one potential missing hypothesis and one exposition issue. Write a response matrix and check whether the proposed correction changes the theorem statement, proof or only notation.
+
+Use peer challenge to improve the argument. Record the question, the mathematical response and any change to the written work. A disagreement should be resolved by definitions, proof and evidence rather than authority or rhetorical confidence.
 
 **Independent work:**
-Prepare a 700–1,000 word research note or analytical artefact on peer review and response to mathematical criticism. Include question, method, controls, evidence, analysis, uncertainty, limitations, safety/ethics and next step. Cite at least two sources and record the exact chapter, dataset, method or standard used.
 
-**Check:**
-Why should a response to criticism address the mathematical substance rather than tone?
+Prepare a mock referee report on a mathematical paper or dissertation chapter. State the main claim, list major and minor comments, identify one issue that affects validity and one that affects clarity, and propose a revision. Then write the author's point-by-point response, including exact replacement text or proof steps and a record of unresolved limitations.
 
-**Self-check answer:**
-The goal is to resolve correctness and clarity issues with evidence and precise revisions. A complete answer should show the evidence or calculation, state the conditions under which it holds and identify a limitation or competing explanation.
+Submit a complete mathematical artefact with definitions, exact statements, supporting proof or computational evidence, source attribution and limitations. The record should allow an independent reader to check the central claim without guessing at omitted steps.
+
+**Check:** If a reviewer identifies a missing hypothesis in a theorem application, is it enough to add a citation to the theorem?
+
+**Self-check answer:** No. The author must show that the missing hypothesis actually holds in the current problem, strengthen the assumptions, or revise the claim. A citation cannot repair a logical gap.
 
 **Study references:**
-- https://dlmf.nist.gov/ — authoritative chemical reference portal; select and cite the exact entry or dataset used.
-- https://www.siam.org/ — complementary resource for checking terminology, properties or literature context; verify item-level access and reuse terms.
-- Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
+- Society for Industrial and Applied Mathematics, publication ethics and journal resources: https://www.siam.org/publications/ (consult the relevant section and verify current version, publication status and reuse terms).
+- Committee on Publication Ethics, peer-review guidance: https://publicationethics.org/resources/guidelines (consult the relevant section and verify current version, publication status and reuse terms).
 
-**Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+**Evidence to retain:** A dated final proof or research record, independent review comments, revision history, source and licence register, and reproducible project archive where applicable.
 
 ## Day 17: Reproducible computational package
 
 **Learning outcomes:**
-By the end of this session, learners should be able to explain reproducible computational package, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
+- Organise code, inputs, proof scripts, tests and documentation for independent execution.
+- Record software versions, dependencies, data provenance and numerical settings.
+- Separate source-code availability from reproducibility and independent verification.
+- Create a clean-run procedure and compare outputs using justified exact or numerical criteria.
 
 **Core study:**
-Package source code, environments, data, tests, expected outputs and documentation for independent execution. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+A reproducible mathematical project is an executable record of how computational claims were obtained. It should include the research question, mathematical specification, source code, input data or data-generation procedure, dependency versions, commands, tests, expected outputs and interpretation. A repository without a working run procedure is not automatically reproducible. A notebook that depends on hidden state or unrecorded local files may fail when executed from a clean environment.
+
+Use version control for source and configuration. Pin dependencies where practical and record the operating system, language and package versions. Keep raw data immutable and document transformations. For generated data, record the random-number generator, seed and parameter settings. For numerical work, record precision, tolerances, discretisation, solver choice and stopping rule. For symbolic or formal proof tools, record the version and the assumptions imported into the proof environment.
+
+A clean-run test starts from a fresh checkout or isolated environment. Execute the documented commands in order, verify outputs and run the tests. Compare floating-point results with tolerances justified by conditioning and numerical error; do not demand bitwise equality when the method is nondeterministic or hardware-dependent. For exact mathematical claims, preserve exact inputs and proof steps.
+
+The researcher should retain an auditable distinction between what is proved, what is computed, what is conjectured and what is taken from prior literature. The strongest form of mathematical communication makes this distinction visible to a reader or examiner. Do not replace a missing proof with confidence, a software result or an unqualified citation.
 
 **Worked example:**
-Re-run a project from a clean environment and compare numerical outputs within stated tolerances. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
+
+A project studies the convergence of Newton's method for a polynomial. A reproducible package includes the polynomial and starting values as machine-readable input; the iteration implementation; a test for a known root; a record of derivative-zero cases; a convergence tolerance and maximum iteration count; the language and package versions; and a script that regenerates the tables and figures.
+
+A clean run should regenerate the same iteration count and residual within the stated numerical tolerance. The package should also include a case where Newton's method fails or leaves the intended basin, so the reader can see that the method is not guaranteed to converge from every initial value. If the figure was edited manually after generation, that step must be documented or automated.
+
+Check the logical dependencies and reproduce any calculation that supports the example. If the result depends on a theorem, verify its hypotheses. If it depends on computation, state the exact method and tolerances. If an objection exposes a genuine gap, revise the claim and preserve the revision history.
 
 **Guided practice:**
-Prepare an archival package with README, dependency lockfile, licences, checksums and test script. Work in a supervised seminar or approved computational/laboratory environment. A second learner should challenge controls, provenance and interpretation. Retain the raw record and document every deviation. Wet-lab activity requires supervisor approval and institutional safety procedures.
+
+Create a minimal project structure with README, source, tests, inputs, outputs and environment specification. Add one exact test case and one floating-point test case. Remove local cached outputs, create a clean environment and follow the README exactly. Record any missing dependency or undocumented step.
+
+Use peer challenge to improve the argument. Record the question, the mathematical response and any change to the written work. A disagreement should be resolved by definitions, proof and evidence rather than authority or rhetorical confidence.
 
 **Independent work:**
-Prepare a 700–1,000 word research note or analytical artefact on reproducible computational package. Include question, method, controls, evidence, analysis, uncertainty, limitations, safety/ethics and next step. Cite at least two sources and record the exact chapter, dataset, method or standard used.
 
-**Check:**
-What is the difference between code availability and computational reproducibility?
+Package a computational component of your mathematical research. Include a one-command or clearly ordered reproduction procedure, pinned dependencies, input provenance, tests, expected output, numerical tolerance and limitations. Provide a checksum or version identifier for any data artifact that can be redistributed. Ask another learner to reproduce the result without oral help and record the problems encountered.
 
-**Self-check answer:**
-Availability provides code; reproducibility also requires inputs, environment, instructions and verification criteria. A complete answer should show the evidence or calculation, state the conditions under which it holds and identify a limitation or competing explanation.
+Submit a complete mathematical artefact with definitions, exact statements, supporting proof or computational evidence, source attribution and limitations. The record should allow an independent reader to check the central claim without guessing at omitted steps.
+
+**Check:** Does publishing source code alone make a computational result reproducible?
+
+**Self-check answer:** No. Reproduction also requires inputs, dependencies, versions, execution instructions, numerical settings, tests and an explanation of expected outputs. Hidden state or unavailable data can make public code impossible to rerun.
 
 **Study references:**
-- https://www.siam.org/ — authoritative chemical reference portal; select and cite the exact entry or dataset used.
-- https://ocw.mit.edu/ — complementary resource for checking terminology, properties or literature context; verify item-level access and reuse terms.
-- Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
+- The Turing Way, reproducible research guidance: https://the-turing-way.netlify.app/ (consult the relevant section and verify current version, publication status and reuse terms).
+- Git documentation, version control and reproducible project history: https://git-scm.com/doc (consult the relevant section and verify current version, publication status and reuse terms).
 
-**Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+**Evidence to retain:** A dated final proof or research record, independent review comments, revision history, source and licence register, and reproducible project archive where applicable.
 
 ## Day 18: Seminar communication and mathematical defence
 
 **Learning outcomes:**
-By the end of this session, learners should be able to explain seminar communication and mathematical defence, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
+- Present a mathematical claim with its definitions, assumptions and proof strategy.
+- Adapt technical explanation for specialist and interdisciplinary audiences without changing the result.
+- Defend a derivation by reconstructing intermediate steps and addressing counterexamples.
+- Communicate uncertainty and limitations in computational or applied claims.
 
 **Core study:**
-Present a theorem or model to specialists and adjacent audiences while anticipating questions about assumptions and limitations. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+A mathematical seminar should make the logical structure of a result visible. Begin with the question and why it matters, define the objects, state the main theorem or model and explain the proof strategy before presenting technical detail. Use examples to motivate definitions, but distinguish intuition from proof. A diagram can clarify geometry or dependency, but it must not replace a necessary argument.
+
+A specialist audience may expect precise hypotheses, notation and references. An interdisciplinary audience may need a motivating model, interpretation of variables and a clear statement of what the theorem guarantees. Adapt the route into the result, not the mathematical content. Do not simplify a theorem by silently dropping assumptions. If a result is conditional, state the conditions in the summary slide and repeat them when interpreting the conclusion.
+
+Defence questions often target hidden assumptions, edge cases, alternative methods, novelty and failure modes. A strong response identifies the relevant definition or theorem, reconstructs the disputed step and acknowledges when the result does not cover the question. For computational claims, report convergence, error and reproducibility evidence. For a conjecture, state that it remains unproved.
+
+The researcher should retain an auditable distinction between what is proved, what is computed, what is conjectured and what is taken from prior literature. The strongest form of mathematical communication makes this distinction visible to a reader or examiner. Do not replace a missing proof with confidence, a software result or an unqualified citation.
 
 **Worked example:**
-Explain a technical result in a five-minute version and a twenty-minute version without changing its logical content. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
+
+Present the contraction mapping theorem as a short seminar result. State: if (X,d) is complete and T:X→X satisfies d(Tx,Ty)≤q d(x,y) for all x,y with 0≤q<1, then T has a unique fixed point and iteration from any x_0 converges to it. Explain the roles of completeness, self-map property and contraction constant. Show the estimate d(x_n,x*)≤q^n d(x_0,x*)/(1−q). Then give an example where q=1, explaining why the theorem no longer guarantees convergence.
+
+For an interdisciplinary audience, motivate the theorem as a stability result for repeated updates, then return to the exact hypotheses. Do not say that every iterative algorithm converges.
+
+Check the logical dependencies and reproduce any calculation that supports the example. If the result depends on a theorem, verify its hypotheses. If it depends on computation, state the exact method and tolerances. If an objection exposes a genuine gap, revise the claim and preserve the revision history.
 
 **Guided practice:**
-Deliver a mock seminar and record questions that expose unclear definitions or missing steps. Work in a supervised seminar or approved computational/laboratory environment. A second learner should challenge controls, provenance and interpretation. Retain the raw record and document every deviation. Wet-lab activity requires supervisor approval and institutional safety procedures.
+
+Prepare two versions of a five-minute explanation of one theorem: a specialist version and an interdisciplinary version. Ask a listener to identify the assumptions in each. If the simplified version omits a hypothesis or overstates the conclusion, revise it.
+
+Use peer challenge to improve the argument. Record the question, the mathematical response and any change to the written work. A disagreement should be resolved by definitions, proof and evidence rather than authority or rhetorical confidence.
 
 **Independent work:**
-Prepare a 700–1,000 word research note or analytical artefact on seminar communication and mathematical defence. Include question, method, controls, evidence, analysis, uncertainty, limitations, safety/ethics and next step. Cite at least two sources and record the exact chapter, dataset, method or standard used.
 
-**Check:**
-Why should a defence explain failed approaches as well as final results?
+Deliver a 10–15 minute mock defence of a central mathematical result. Include the question, definitions, theorem, proof strategy, one detailed derivation, one counterexample or boundary case, computational evidence where relevant and limitations. Answer two adversarial questions without changing the theorem's assumptions. Submit slides and a short transcript of the questions and revisions.
 
-**Self-check answer:**
-Failed approaches clarify the problem structure, justify choices and demonstrate critical command of the research. A complete answer should show the evidence or calculation, state the conditions under which it holds and identify a limitation or competing explanation.
+Submit a complete mathematical artefact with definitions, exact statements, supporting proof or computational evidence, source attribution and limitations. The record should allow an independent reader to check the central claim without guessing at omitted steps.
+
+**Check:** How can a mathematical presentation become more accessible without weakening the theorem?
+
+**Self-check answer:** Explain the motivation, define terms, use examples and separate intuition from proof, while retaining the exact hypotheses and conclusion. Accessibility changes the explanation, not the truth conditions of the theorem.
 
 **Study references:**
-- https://ocw.mit.edu/ — authoritative chemical reference portal; select and cite the exact entry or dataset used.
-- https://dlmf.nist.gov/ — complementary resource for checking terminology, properties or literature context; verify item-level access and reuse terms.
-- Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
+- MIT OpenCourseWare 18.821 Project Laboratory in Mathematics: https://ocw.mit.edu/courses/18-821-project-laboratory-in-mathematics-spring-2008/ (consult the relevant section and verify current version, publication status and reuse terms).
+- American Mathematical Society, mathematical communication resources: https://www.ams.org/ (consult the relevant section and verify current version, publication status and reuse terms).
 
-**Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+**Evidence to retain:** A dated final proof or research record, independent review comments, revision history, source and licence register, and reproducible project archive where applicable.
 
-## Day 19: Dissertation integration and final quality assurance
+## Day 19: Dissertation integration and final mathematical quality assurance
 
 **Learning outcomes:**
-By the end of this session, learners should be able to explain dissertation integration and final quality assurance, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
+- Audit every dissertation claim against a proof, derivation, data source or computational record.
+- Check theorem hypotheses, notation, references, calculations and cross-chapter dependencies.
+- Distinguish established results, conjectures, numerical evidence and open questions.
+- Prepare a final limitations and reproducibility statement.
 
 **Core study:**
-Integrate literature, original result, proof, computation, limitations and future work into a coherent thesis. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+Final mathematical quality assurance checks the logical chain from the research question to the final conclusion. Create a claim-evidence register: each theorem or substantive claim is linked to its proof, each numerical statement to code and data, and each contextual claim to a source. A claim without supporting evidence must be proved, qualified, removed or explicitly labelled as conjecture. Verify that definitions are consistent across chapters and that every symbol has one unambiguous meaning in context.
+
+Recheck all hypotheses in theorem applications. Verify domains, boundary conditions, regularity, integrability, rank, positivity, independence and other conditions relevant to the field. Recompute algebraic steps and numerical tables independently. Check limiting cases and counterexamples. For numerical results, inspect mesh or step refinement, residuals, conditioning, precision and solver tolerances. For probability results, verify normalisation and conditioning. For optimisation, check feasibility and optimality conditions.
+
+Reference quality is part of mathematical validity. Confirm theorem numbers, page references, publication status, edition and links. Distinguish original sources from expository sources. Check licences before reproducing code, diagrams or text. A final audit should also verify that the abstract and conclusion do not claim more than the proved results support.
+
+The researcher should retain an auditable distinction between what is proved, what is computed, what is conjectured and what is taken from prior literature. The strongest form of mathematical communication makes this distinction visible to a reader or examiner. Do not replace a missing proof with confidence, a software result or an unqualified citation.
 
 **Worked example:**
-Audit each thesis claim against its proof, data, code or cited source and classify unsupported claims. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
+
+Suppose the dissertation states: “The proposed algorithm converges for all inputs.” The claim-evidence audit asks: what is the input domain? Is the iteration map well-defined there? Does it preserve the domain? Is the relevant space complete? Is there a contraction or another convergence argument? Are exceptional initial conditions excluded? Does the numerical evidence test only a finite set of cases? If the proof establishes convergence only for initial values in a neighbourhood of a fixed point, the abstract must say local convergence, not convergence for all inputs.
+
+This audit often changes the wording of the conclusion rather than the theorem. A narrower, correct claim is stronger scholarly work than a broad claim unsupported by the argument.
+
+Check the logical dependencies and reproduce any calculation that supports the example. If the result depends on a theorem, verify its hypotheses. If it depends on computation, state the exact method and tolerances. If an objection exposes a genuine gap, revise the claim and preserve the revision history.
 
 **Guided practice:**
-Complete a pre-submission checklist for notation, citations, theorem dependencies, code and appendices. Work in a supervised seminar or approved computational/laboratory environment. A second learner should challenge controls, provenance and interpretation. Retain the raw record and document every deviation. Wet-lab activity requires supervisor approval and institutional safety procedures.
+
+Exchange a dissertation chapter with a peer. Build a table of every theorem, lemma, numerical result and external factual claim. For each, record the exact supporting proof, computation or citation. Mark any missing hypothesis, unsupported inference, undefined symbol or overstatement. Resolve each item or add it to the limitations register.
+
+Use peer challenge to improve the argument. Record the question, the mathematical response and any change to the written work. A disagreement should be resolved by definitions, proof and evidence rather than authority or rhetorical confidence.
 
 **Independent work:**
-Prepare a 700–1,000 word research note or analytical artefact on dissertation integration and final quality assurance. Include question, method, controls, evidence, analysis, uncertainty, limitations, safety/ethics and next step. Cite at least two sources and record the exact chapter, dataset, method or standard used.
 
-**Check:**
-What should happen when a central claim is weaker than originally expected?
+Complete a final dissertation audit. Submit the claim-evidence register, notation consistency check, theorem-hypothesis checklist, independent calculation results, source and licence check, software reproduction report, limitations statement and revised abstract. Identify at least one claim that was narrowed or corrected during the audit and explain why.
 
-**Self-check answer:**
-Narrow the claim honestly, explain the evidence and revise conclusions rather than conceal the limitation. A complete answer should show the evidence or calculation, state the conditions under which it holds and identify a limitation or competing explanation.
+Submit a complete mathematical artefact with definitions, exact statements, supporting proof or computational evidence, source attribution and limitations. The record should allow an independent reader to check the central claim without guessing at omitted steps.
+
+**Check:** What should be done if the final audit finds that a central conclusion is broader than the proof supports?
+
+**Self-check answer:** Narrow or revise the conclusion to match what has actually been established, strengthen the proof if possible, or clearly label the unsupported extension as conjecture or future work. Do not preserve an overclaim for rhetorical effect.
 
 **Study references:**
-- https://dlmf.nist.gov/ — authoritative chemical reference portal; select and cite the exact entry or dataset used.
-- https://www.siam.org/ — complementary resource for checking terminology, properties or literature context; verify item-level access and reuse terms.
-- Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
+- MIT OpenCourseWare 18.821 Project Laboratory in Mathematics: https://ocw.mit.edu/courses/18-821-project-laboratory-in-mathematics-spring-2008/ (consult the relevant section and verify current version, publication status and reuse terms).
+- Society for Industrial and Applied Mathematics, publication resources: https://www.siam.org/publications/ (consult the relevant section and verify current version, publication status and reuse terms).
 
-**Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+**Evidence to retain:** A dated final proof or research record, independent review comments, revision history, source and licence register, and reproducible project archive where applicable.
 
-## Day 20: Final oral defence and research handover
+## Day 20: Final oral defence and mathematical research handover
 
 **Learning outcomes:**
-By the end of this session, learners should be able to explain final oral defence and research handover, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
+- Defend the central mathematical contribution with a precise statement and complete proof or evidence chain.
+- Respond to questions about assumptions, counterexamples, alternative methods and limitations.
+- Hand over a reproducible archive of proofs, code, data and documentation.
+- Identify open problems and a responsible path for future research.
 
 **Core study:**
-Defend contribution, method, assumptions and limitations, then hand over reproducible materials. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+The final oral defence tests whether the researcher understands the mathematical contribution and can justify it independently. Begin with a precise statement of the problem and contribution. State the main theorem or model, define all essential notation and explain the proof architecture. The examiner may ask why a hypothesis is necessary, whether a counterexample exists, how the result relates to prior work, or what changes under a different norm, boundary condition or parameter regime.
+
+A defensible contribution is not necessarily a theorem of broad generality. It may be a carefully proved special case, a new counterexample, a sharper estimate, a validated numerical method or a transparent model comparison. Its value depends on correctness, clarity and honest scope. A candidate should be able to identify the strongest established result and the most important unresolved question without conflating them.
+
+Research handover ensures that the work can be continued. Preserve the final dissertation, proof notes, code, data, software environment, references, licences, version history and a README describing the reproduction process. Remove confidential or restricted data unless lawful permission and governance allow transfer. Record known defects and unfinished tasks. A research handover is complete when another qualified reader can locate the evidence and understand what remains to be done.
+
+The researcher should retain an auditable distinction between what is proved, what is computed, what is conjectured and what is taken from prior literature. The strongest form of mathematical communication makes this distinction visible to a reader or examiner. Do not replace a missing proof with confidence, a software result or an unqualified citation.
 
 **Worked example:**
-Answer a challenge to a proof hypothesis or numerical result by tracing the relevant evidence and assumptions. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
+
+A candidate defends a theorem about convergence of an iterative scheme. The examiner asks whether completeness is essential. The candidate gives a counterexample or explains the role of completeness in the proof, then identifies the exact point where the Cauchy sequence must converge within the space. The examiner asks whether numerical experiments prove the theorem. The candidate distinguishes the analytic proof from computational illustrations and describes the tested parameter range and precision. The answer demonstrates control of both the result and its limitations.
+
+After the defence, the candidate provides the exact theorem statement, proof dependencies, code repository tag, dependency file, sample input, expected output and a list of open questions. The archive should not depend on a personal laptop path or an undocumented software package.
+
+Check the logical dependencies and reproduce any calculation that supports the example. If the result depends on a theorem, verify its hypotheses. If it depends on computation, state the exact method and tolerances. If an objection exposes a genuine gap, revise the claim and preserve the revision history.
 
 **Guided practice:**
-Submit thesis, code/data archive, presentation and a concise future-work plan. Work in a supervised seminar or approved computational/laboratory environment. A second learner should challenge controls, provenance and interpretation. Retain the raw record and document every deviation. Wet-lab activity requires supervisor approval and institutional safety procedures.
+
+Conduct a mock viva in which one learner presents a theorem and another challenges a hypothesis, a boundary case and the novelty claim. A third learner checks the reproduction package. Record the questions, answers and any correction required before final submission.
+
+Use peer challenge to improve the argument. Record the question, the mathematical response and any change to the written work. A disagreement should be resolved by definitions, proof and evidence rather than authority or rhetorical confidence.
 
 **Independent work:**
-Prepare a 700–1,000 word research note or analytical artefact on final oral defence and research handover. Include question, method, controls, evidence, analysis, uncertainty, limitations, safety/ethics and next step. Cite at least two sources and record the exact chapter, dataset, method or standard used.
 
-**Check:**
-What is the standard of a defensible mathematical contribution?
+Submit the final dissertation and oral-defence materials, together with a research handover archive. Include a one-page contribution statement, exact theorem or model specification, proof or validation record, code/data documentation, reference and licence register, known limitations, unresolved conjectures and recommended next steps. The handover must be independently reproducible where computation is part of the evidence.
 
-**Self-check answer:**
-A precise claim supported by rigorous reasoning or transparent computational evidence, with limitations and provenance made explicit. A complete answer should show the evidence or calculation, state the conditions under which it holds and identify a limitation or competing explanation.
+Submit a complete mathematical artefact with definitions, exact statements, supporting proof or computational evidence, source attribution and limitations. The record should allow an independent reader to check the central claim without guessing at omitted steps.
+
+**Check:** What is the essential standard for a successful mathematical research handover?
+
+**Self-check answer:** A qualified successor must be able to identify the exact contribution, inspect its proof or evidence, reproduce computational results where applicable, understand assumptions and limitations, and continue the work without relying on undocumented personal knowledge.
 
 **Study references:**
-- https://www.siam.org/ — authoritative chemical reference portal; select and cite the exact entry or dataset used.
-- https://ocw.mit.edu/ — complementary resource for checking terminology, properties or literature context; verify item-level access and reuse terms.
-- Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
+- The Turing Way, reproducible research and project handover guidance: https://the-turing-way.netlify.app/ (consult the relevant section and verify current version, publication status and reuse terms).
+- Git documentation, repositories and release history: https://git-scm.com/doc (consult the relevant section and verify current version, publication status and reuse terms).
 
-**Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+**Evidence to retain:** A dated final proof or research record, independent review comments, revision history, source and licence register, and reproducible project archive where applicable.
+
 
 ## Integrated capstone
 
