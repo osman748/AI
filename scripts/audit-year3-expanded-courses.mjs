@@ -2,6 +2,78 @@ import { readFile } from "node:fs/promises";
 
 const courses = [
   {
+    discipline: "Year 7 Mathematics",
+    importerKey: "Mathematics",
+    file: "lessons/mathematics/year-7/TEACHING-EXPANSION.md",
+    importerPath: "lessons/mathematics/year-7/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
+    minimumReferences: 2,
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 7 Physics",
+    importerKey: "Physics",
+    file: "lessons/physics/year-7/TEACHING-EXPANSION.md",
+    importerPath: "lessons/physics/year-7/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
+    minimumReferences: 2,
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 7 Engineering",
+    importerKey: "Engineering",
+    file: "lessons/engineering/year-7/TEACHING-EXPANSION.md",
+    importerPath: "lessons/engineering/year-7/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
+    minimumReferences: 2,
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 7 Chemistry",
+    importerKey: "Chemistry",
+    file: "lessons/chemistry/year-7/TEACHING-EXPANSION.md",
+    importerPath: "lessons/chemistry/year-7/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
+    minimumReferences: 2,
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 7 Biology",
+    importerKey: "Biology",
+    file: "lessons/biology/year-7/TEACHING-EXPANSION.md",
+    importerPath: "lessons/biology/year-7/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
+    minimumReferences: 2,
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 7 Arts & Humanities",
+    importerKey: "Arts & Humanities",
+    file: "lessons/arts-humanities/year-7/TEACHING-EXPANSION.md",
+    importerPath: "lessons/arts-humanities/year-7/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
+    minimumReferences: 2,
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 7 Social Sciences",
+    importerKey: "Social Sciences",
+    file: "lessons/social-sciences/year-7/TEACHING-EXPANSION.md",
+    importerPath: "lessons/social-sciences/year-7/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
+    minimumReferences: 2,
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 7 Business & Management",
+    importerKey: "Business & Management",
+    file: "lessons/business-management/year-7/TEACHING-EXPANSION.md",
+    importerPath: "lessons/business-management/year-7/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
+    minimumReferences: 2,
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
     discipline: "Year 6 Mathematics",
     importerKey: "Mathematics",
     file: "lessons/mathematics/year-6/TEACHING-EXPANSION.md",
@@ -291,5 +363,5 @@ if (failures.length) {
   for (const failure of failures) console.error("FAIL: " + failure);
   process.exitCode = 1;
 } else {
-  console.log("PASS: expanded Year 3 faculty courses each contain 20 sequential, importer-mapped lessons with worked teaching, keyed formative checks and day-level references.");
+  console.log("PASS: expanded Year 3–7 faculty courses meet their enforced daily lesson, importer mapping, teaching-component, depth and reference requirements.");
 }

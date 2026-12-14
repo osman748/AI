@@ -162,6 +162,21 @@ These resources support the Year 6 specialist programmes. The course files use t
 - [OECD Corporate Governance](https://www.oecd.org/corporate/) — governance principles and comparative material.
 - [IFRS Foundation](https://www.ifrs.org/) — accounting standards and education; detailed standards may require paid access.
 
+## Year 7 dissertation and research-capstone support
+
+These cross-disciplinary services support literature discovery, persistent identifiers, data/code preservation and transparent reporting. They do not replace discipline-specific primary sources, institutional repositories or ethics approval.
+
+- [Directory of Open Access Journals](https://doaj.org/) — discovery of open-access journals; assess the individual journal and article rather than assuming every result is suitable.
+- [Crossref Search](https://search.crossref.org/) — DOI and publication metadata discovery; verify metadata against the publisher record.
+- [OpenAlex](https://openalex.org/) — scholarly works, authors and citation-network discovery; treat citation counts as discovery signals, not quality ratings.
+- [Zenodo](https://zenodo.org/) — research data, software and other outputs with persistent identifiers; check licences and sensitive-data restrictions before deposit.
+- [Open Science Framework](https://osf.io/) — project organisation, preregistration and research-material sharing; configure access and privacy deliberately.
+- [ORCID](https://orcid.org/) — persistent researcher identifier for attribution and scholarly records.
+- [DataCite](https://datacite.org/) — persistent identifiers and metadata for research outputs.
+- [Ghana Statistical Service](https://statsghana.gov.gh/) — official statistics and metadata for Ghana-centred social, economic and policy research.
+
+**Research integrity rule:** A DOI, repository record or citation metric does not prove that a source is correct or appropriate. Learners must inspect the original work, methods, corrections/retractions, licence and data provenance. Human-participant, confidential organisational, biological and hazardous projects require the relevant institutional approval before data collection or experimentation.
+
 ## Resource selection and review rules
 1. Prefer open textbooks, university courseware, government statistics, research repositories and professional bodies.
 2. Verify author, institution, publication/update date, edition, licence and stable URL before adding a resource to a lesson.
