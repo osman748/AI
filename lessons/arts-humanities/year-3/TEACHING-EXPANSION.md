@@ -36,6 +36,8 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 
 **Evidence and critique:** Submit an annotated argument map and a scope note. Identify one assumption that is not directly supported by the cited evidence.
 
+**Source-limit check:** Identify the exact evidence supporting each step in the argument. A claim may be plausible but still exceed the source's date, population, genre or geographic scope.
+
 ## Day 02: Logic, rhetoric and the structure of argument
 
 **Learning outcomes:** Reconstruct premises and conclusions; distinguish validity from truth; identify common informal fallacies; assess rhetorical choices.
@@ -59,6 +61,8 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 **Extended interpretive application — argument structure:** Reconstruct an argument as premises and conclusion, then test validity, soundness and the relevance of supporting evidence. Identify an equivocation or hidden premise in a deliberately ambiguous example and rewrite it more clearly. **Method check:** A persuasive rhetorical style does not make an argument valid; a valid form does not guarantee true premises.
 
 **Evidence and critique:** Submit the premise/conclusion reconstruction and validity check. Explain why rhetorical force and logical support are different.
+
+**Source-limit check:** Test whether the premises are true and relevant as well as whether the conclusion follows. Explain any ambiguity in key terms before treating the argument as settled.
 
 ## Day 03: Historical method, evidence and source criticism
 
@@ -84,6 +88,8 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 
 **Evidence and critique:** Submit the source comparison and provenance table. Identify source dependence and one important omission.
 
+**Source-limit check:** Establish whether the later account relies on the primary source or on an independent record. Repetition across derivative sources does not provide independent corroboration.
+
 ## Day 04: Historiography, periodisation and historical explanation
 
 **Learning outcomes:** Compare historiographical approaches; distinguish chronology from explanation; evaluate causation, contingency and periodisation.
@@ -107,6 +113,8 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 **Extended interpretive application — historiography:** Compare two historians' explanations of a change over time and identify how their periodisation and causal emphasis differ. Trace one claim to the evidence used and explain how the research question shapes the historical narrative. **Method check:** Period boundaries are analytical choices, not natural divisions that every society experiences in the same way.
 
 **Evidence and critique:** Submit the historiographical comparison and a timeline. Explain how periodisation changes the causal narrative.
+
+**Source-limit check:** Identify what the chosen period boundaries make visible and what they obscure. Consider whether the same chronology is appropriate for different regions and social groups.
 
 ## Day 05: Archives, memory and the politics of preservation
 
@@ -132,6 +140,8 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 
 **Evidence and critique:** Submit the archive analysis and an absence/visibility note. Distinguish missing records from evidence of non-existence.
 
+**Source-limit check:** Explain how cataloguing, preservation and institutional collecting shape what survives. Treat archival silence as a research problem, not a conclusion about the past.
+
 ## Day 06: Ancient and classical worlds: texts, material culture and context
 
 **Learning outcomes:** Interpret ancient evidence with attention to genre, translation, material context and later reception; compare textual and archaeological evidence.
@@ -155,6 +165,8 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 **Extended interpretive application — classical context:** Interpret a short ancient text or material object by locating genre, audience, political setting and transmission history. Compare a modern translation with a note on key terms and explain how an anachronistic reading could distort meaning. **Method check:** Avoid treating a surviving elite text as a complete account of every ancient person's experience.
 
 **Evidence and critique:** Submit the contextual reading and translation note. Identify one anachronism avoided and one uncertainty that remains.
+
+**Source-limit check:** Verify the translation, textual witness and historical meaning of key terms. Modern definitions can distort ancient concepts when applied without contextual evidence.
 
 ## Day 07: Global and modern histories: connection, empire and change
 
@@ -180,6 +192,8 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 
 **Evidence and critique:** Submit the cross-region timeline and source comparison. Explain how power and agency differ across the selected perspectives.
 
+**Source-limit check:** Compare the source positions and avoid treating a connected region as internally uniform. Identify the local actors and institutions that shape each account.
+
 ## Day 08: Epistemology and the interpretation of knowledge
 
 **Learning outcomes:** Distinguish belief, truth, justification and evidence; compare foundational questions in epistemology; assess testimony and disagreement.
@@ -203,6 +217,8 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 **Extended interpretive application — knowledge and evidence:** Compare empirical, interpretive, testimonial and practical forms of knowledge in a defined case. Identify what counts as evidence within each approach and where the standards can be challenged. **Method check:** Do not equate one epistemic method with all knowledge or treat every claim as equally justified.
 
 **Evidence and critique:** Submit the knowledge-framework comparison. Explain the standards of evidence and their limits.
+
+**Source-limit check:** State why a particular evidence standard is suitable for the question. A method's limits do not make every alternative claim equally credible.
 
 ## Day 09: Ethics, moral traditions and applied judgement
 
@@ -228,6 +244,8 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 
 **Evidence and critique:** Submit the ethical comparison and counterargument. State the normative premises and affected parties.
 
+**Source-limit check:** Identify the source for each account of the ethical tradition and note internal disagreement. Do not attribute a single judgement to an entire culture or religion.
+
 ## Day 10: Political thought, power and institutions
 
 **Learning outcomes:** Compare accounts of authority, liberty, justice and legitimacy; analyse institutions and political concepts historically.
@@ -251,6 +269,8 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 **Extended interpretive application — political institutions:** Compare how a constitution, parliament, court or customary authority claims and exercises power. Use a primary document and a scholarly interpretation to distinguish formal rules from actual practice. **Method check:** Do not assume that institutional design alone explains outcomes; consider historical context, resources and informal power.
 
 **Evidence and critique:** Submit the institutional comparison with primary-source locator. Distinguish formal authority from actual practice.
+
+**Source-limit check:** Compare formal constitutional text with evidence of institutional practice. A written rule may not describe how authority is exercised in every context.
 
 ## Day 11: Aesthetics, art theory and judgement
 
@@ -276,6 +296,8 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 
 **Evidence and critique:** Submit the work comparison with formal evidence. Explain how context affects the judgement.
 
+**Source-limit check:** Separate formal features observed in the work from historical claims about its production and reception. Cite evidence for patronage and intended audience.
+
 ## Day 12: Poetry, form and close reading
 
 **Learning outcomes:** Analyse voice, imagery, rhythm, lineation and figurative language; connect form to interpretation; support claims with precise textual evidence.
@@ -299,6 +321,8 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 **Extended interpretive application — poetry:** Annotate a poem for imagery, sound, lineation, syntax, speaker and form. Explain how a formal choice shapes tone or meaning, then compare one alternative reading supported by a different detail. **Method check:** Distinguish speaker from poet and avoid reducing the poem to a paraphrase of its theme.
 
 **Evidence and critique:** Submit the poem annotation and alternative reading. Cite precise line references and distinguish speaker from poet.
+
+**Source-limit check:** Use line references and explain how sound, form or syntax supports the reading. Do not present one interpretation as the only possible meaning.
 
 ## Day 13: Narrative, genre and the politics of representation
 
@@ -324,6 +348,8 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 
 **Evidence and critique:** Submit the narrative comparison and perspective table. Explain whose experience is foregrounded or marginalised.
 
+**Source-limit check:** Distinguish narrator reliability from authorial intention and historical fact. Explain what the genre permits the reader to infer.
+
 ## Day 14: Drama, performance and embodied interpretation
 
 **Learning outcomes:** Analyse dialogue, stage directions, staging and performance; compare text and production; consider audience, space and embodiment.
@@ -347,6 +373,8 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 **Extended interpretive application — performance:** Analyse a recorded or scripted performance through gesture, space, timing, voice, costume and audience relationship. Compare a written script with a performance interpretation and identify what changes when meaning is embodied. **Method check:** Record performance date, version and medium; a recording captures only one situated performance.
 
 **Evidence and critique:** Submit the performance analysis and version metadata. Explain what the written script cannot capture.
+
+**Source-limit check:** Identify the performance version and conditions of recording. One staging cannot represent every production or audience response.
 
 ## Day 15: Language, rhetoric and translation
 
@@ -372,6 +400,8 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 
 **Evidence and critique:** Submit the translation comparison and decision log. Identify one ambiguity that changes across versions.
 
+**Source-limit check:** Keep the source text and translator's decisions visible. A fluent translation may conceal ambiguity or cultural specificity.
+
 ## Day 16: Visual culture, material objects and art-historical method
 
 **Learning outcomes:** Describe visual form and materiality; analyse patronage, circulation and display; distinguish object evidence from later interpretation.
@@ -395,6 +425,8 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 **Extended interpretive application — visual culture:** Analyse an image or object through composition, material, scale, circulation, patronage and intended audience. Compare the original setting with its current display or digital reproduction. **Method check:** Do not infer intention solely from modern reception or treat a cropped image as the whole object.
 
 **Evidence and critique:** Submit the visual/object analysis and display-context comparison. Mark interpretation separately from documented provenance.
+
+**Source-limit check:** Record whether the evidence is original, reproduced or digitally cropped. Display context and circulation can change interpretation.
 
 ## Day 17: Museums, heritage, memory and restitution
 
@@ -420,6 +452,8 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 
 **Evidence and critique:** Submit the provenance timeline and stakeholder comparison. Identify unresolved gaps and avoid unsupported legal conclusions.
 
+**Source-limit check:** Separate provenanced facts from contested ownership claims and current policy positions. Consultation and legal review may still be needed.
+
 ## Day 18: Postcolonial, decolonial and feminist approaches
 
 **Learning outcomes:** Explain positionality and knowledge production; analyse representation, empire and gender; compare theoretical approaches without treating them as interchangeable.
@@ -444,6 +478,8 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 
 **Evidence and critique:** Submit the three-framework comparison and a source note. Explain the distinct question each framework makes visible.
 
+**Source-limit check:** Attribute each critical framework and avoid collapsing different histories of feminist, postcolonial and decolonial thought into one method.
+
 ## Day 19: Digital humanities, textual methods and reproducible scholarship
 
 **Learning outcomes:** Use a digital method to explore a humanities question; assess corpus construction, metadata and algorithmic bias; document reproducible workflows.
@@ -467,6 +503,8 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 **Extended interpretive application — digital humanities:** Create a small transparent text-analysis exercise with a public-domain corpus. Compare frequency or keyword patterns with close reading and document the query, tokenisation and exclusions. **Method check:** Digital patterns reflect corpus construction and preprocessing; they do not independently prove intention or social causation.
 
 **Evidence and critique:** Submit the reproducible text-analysis record and close-reading comparison. State corpus and preprocessing limitations.
+
+**Source-limit check:** Record corpus selection, preprocessing and missing text. Digitised collections may overrepresent certain languages, publishers and historical periods.
 
 ## Day 20: Integrated humanities research project and oral defence
 
@@ -518,3 +556,5 @@ The course uses the Library of Congress and National Archives for primary-source
 **Extended interpretive application — research defence:** Formulate a bounded humanities question, justify a source set and explain the interpretive method. Present a claim, evidence chain, alternative reading and public-facing output. **Release gate:** Identify rights, privacy, translation and access limits, and do not claim research access or community consultation that did not take place.
 
 **Evidence and critique:** Submit the research question, source log, alternative reading and public output. State access and rights constraints.
+
+**Source-limit check:** Keep the research claim proportional to the source set. Identify the additional evidence that would be needed before making a broader public assertion.
