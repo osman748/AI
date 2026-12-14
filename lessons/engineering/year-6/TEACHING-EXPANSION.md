@@ -37,7 +37,9 @@ It affects timing, power, cost, reliability, verification and the ability to upd
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the requirement-to-test traceability record for **Embedded architecture and hardware-software partitioning**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 02: Real-time scheduling and deadline analysis
+Retain the requirement-to-test traceability record for **Embedded architecture and hardware-software partitioning**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 02: Real-time scheduling and deadline analysis
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain real-time scheduling and deadline analysis, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -68,7 +70,9 @@ No. Blocking, release jitter, deadlines, priority inversion and worst-case execu
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the requirement-to-test traceability record for **Real-time scheduling and deadline analysis**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 03: Interrupts, concurrency and memory safety
+Retain the requirement-to-test traceability record for **Real-time scheduling and deadline analysis**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 03: Interrupts, concurrency and memory safety
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain interrupts, concurrency and memory safety, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -99,7 +103,9 @@ Long or blocking handlers increase latency and can prevent time-critical tasks f
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the requirement-to-test traceability record for **Interrupts, concurrency and memory safety**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 04: Device drivers, buses and deterministic I/O
+Retain the requirement-to-test traceability record for **Interrupts, concurrency and memory safety**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 04: Device drivers, buses and deterministic I/O
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain device drivers, buses and deterministic i/o, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -130,7 +136,9 @@ Protocol overhead, arbitration, retries, scheduling and queueing contribute addi
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the requirement-to-test traceability record for **Device drivers, buses and deterministic I/O**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 05: FPGA design and hardware description
+Retain the requirement-to-test traceability record for **Device drivers, buses and deterministic I/O**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 05: FPGA design and hardware description
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain fpga design and hardware description, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -161,7 +169,9 @@ Physical path delays, clock skew, fan-out and setup/hold constraints can violate
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the requirement-to-test traceability record for **FPGA design and hardware description**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 06: Functional safety and embedded assurance
+Retain the requirement-to-test traceability record for **FPGA design and hardware description**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 06: Functional safety and embedded assurance
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain functional safety and embedded assurance, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -192,7 +202,9 @@ Safety assurance also requires hazard analysis, design evidence, traceability, i
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the requirement-to-test traceability record for **Functional safety and embedded assurance**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 07: Industrial Ethernet and time-sensitive networking
+Retain the requirement-to-test traceability record for **Functional safety and embedded assurance**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 07: Industrial Ethernet and time-sensitive networking
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain industrial ethernet and time-sensitive networking, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -223,7 +235,9 @@ Events and measurements must be ordered and coordinated; clock error can undermi
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the requirement-to-test traceability record for **Industrial Ethernet and time-sensitive networking**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 08: Operational technology threat modelling
+Retain the requirement-to-test traceability record for **Industrial Ethernet and time-sensitive networking**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 08: Operational technology threat modelling
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain operational technology threat modelling, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -254,7 +268,9 @@ Industrial systems control physical processes; security controls must preserve s
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the requirement-to-test traceability record for **Operational technology threat modelling**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 09: Industrial data acquisition and edge computing
+Retain the requirement-to-test traceability record for **Operational technology threat modelling**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 09: Industrial data acquisition and edge computing
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain industrial data acquisition and edge computing, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -285,7 +301,9 @@ Event ordering, correlation, calibration context and trustworthy operational dia
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the requirement-to-test traceability record for **Industrial data acquisition and edge computing**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 10: Digital twins and model-based engineering
+Retain the requirement-to-test traceability record for **Industrial data acquisition and edge computing**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 10: Digital twins and model-based engineering
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain digital twins and model-based engineering, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -316,7 +334,9 @@ No. A useful twin requires a defined model, data linkage, validation and a purpo
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the requirement-to-test traceability record for **Digital twins and model-based engineering**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 11: Renewable resource assessment and uncertainty
+Retain the requirement-to-test traceability record for **Digital twins and model-based engineering**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 11: Renewable resource assessment and uncertainty
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain renewable resource assessment and uncertainty, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -347,7 +367,9 @@ Variability, extremes, seasonal patterns, grid constraints and financing assumpt
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the requirement-to-test traceability record for **Renewable resource assessment and uncertainty**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 12: Power converters and grid-interactive control
+Retain the requirement-to-test traceability record for **Renewable resource assessment and uncertainty**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 12: Power converters and grid-interactive control
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain power converters and grid-interactive control, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -378,7 +400,9 @@ Control stability and fault response depend on grid impedance, system dynamics a
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the requirement-to-test traceability record for **Power converters and grid-interactive control**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 13: Battery storage and degradation
+Retain the requirement-to-test traceability record for **Power converters and grid-interactive control**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 13: Battery storage and degradation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain battery storage and degradation, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -409,7 +433,9 @@ Usable capacity, power limits, temperature, degradation, reserve margins and con
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the requirement-to-test traceability record for **Battery storage and degradation**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 14: Microgrids and islanded operation
+Retain the requirement-to-test traceability record for **Battery storage and degradation**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 14: Microgrids and islanded operation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain microgrids and islanded operation, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -440,7 +466,9 @@ The system must isolate safely, maintain balance and match voltage, frequency an
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the requirement-to-test traceability record for **Microgrids and islanded operation**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 15: Power-system stability with inverter-based resources
+Retain the requirement-to-test traceability record for **Microgrids and islanded operation**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 15: Power-system stability with inverter-based resources
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain power-system stability with inverter-based resources, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -471,7 +499,9 @@ Converter controls, current limits and fast control loops introduce different dy
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the requirement-to-test traceability record for **Power-system stability with inverter-based resources**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 16: Reliability engineering and maintenance optimisation
+Retain the requirement-to-test traceability record for **Power-system stability with inverter-based resources**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 16: Reliability engineering and maintenance optimisation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain reliability engineering and maintenance optimisation, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -502,7 +532,9 @@ Poorly targeted interventions can introduce maintenance-induced failures or cons
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the requirement-to-test traceability record for **Reliability engineering and maintenance optimisation**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 17: Cyber-physical verification and hardware-in-the-loop
+Retain the requirement-to-test traceability record for **Reliability engineering and maintenance optimisation**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 17: Cyber-physical verification and hardware-in-the-loop
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain cyber-physical verification and hardware-in-the-loop, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -533,7 +565,9 @@ It exercises real controller hardware and interfaces against a simulated plant, 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the requirement-to-test traceability record for **Cyber-physical verification and hardware-in-the-loop**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 18: Sustainable design and lifecycle assessment
+Retain the requirement-to-test traceability record for **Cyber-physical verification and hardware-in-the-loop**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 18: Sustainable design and lifecycle assessment
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain sustainable design and lifecycle assessment, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -564,7 +598,9 @@ Without a common service/output basis, alternatives may be compared on unequal q
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the requirement-to-test traceability record for **Sustainable design and lifecycle assessment**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 19: Engineering procurement, standards and commissioning
+Retain the requirement-to-test traceability record for **Sustainable design and lifecycle assessment**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 19: Engineering procurement, standards and commissioning
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain engineering procurement, standards and commissioning, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -595,7 +631,9 @@ It is supplier evidence and may not demonstrate system-level performance under t
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the requirement-to-test traceability record for **Engineering procurement, standards and commissioning**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 20: Integrated embedded-renewable systems project
+Retain the requirement-to-test traceability record for **Engineering procurement, standards and commissioning**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 20: Integrated embedded-renewable systems project
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain integrated embedded-renewable systems project, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
