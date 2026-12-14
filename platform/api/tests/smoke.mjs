@@ -113,6 +113,7 @@ async function runMaintenanceScript(script) {
 let learnerId;
 let instructorId;
 let outsiderId;
+let completedUserId;
 let courseId;
 try {
   let ready = false;
@@ -213,7 +214,9 @@ try {
   assert(reactivatedEnrollment?.status === "ACTIVE", "Administrators must be able to reactivate a withdrawn enrolment.");
   const invalidCompletionOverride = await fetch(base + `/api/admin/enrollments/${adminEnrollment.id}/status`, { method: "PATCH", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ status: "COMPLETED" }) });
   assert(invalidCompletionOverride.status === 400, "Administrators must not bypass academic completion and mastery requirements by manually marking a course complete.");
-  const completedEnrollment = await prisma.enrollment.create({ data: { userId: outsiderId, courseId, status: "COMPLETED", completedAt: new Date() } });
+  const completedUser = await prisma.user.create({ data: { name: "Nova Completed Test Learner", email: `nova-completed-${suffix}@example.test`, passwordHash: "integration-test-only-hash" } });
+  completedUserId = completedUser.id;
+  const completedEnrollment = await prisma.enrollment.create({ data: { userId: completedUser.id, courseId, status: "COMPLETED", completedAt: new Date() } });
   const completedWithdrawal = await fetch(base + `/api/admin/enrollments/${completedEnrollment.id}/status`, { method: "PATCH", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ status: "WITHDRAWN" }) });
   assert(completedWithdrawal.status === 409, "Administrators must not silently overwrite an academically completed enrolment.");
   await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
@@ -512,6 +515,7 @@ try {
   if (learnerId) await prisma.user.deleteMany({ where: { id: learnerId } }).catch(() => {});
   if (instructorId) await prisma.user.deleteMany({ where: { id: instructorId } }).catch(() => {});
   if (outsiderId) await prisma.user.deleteMany({ where: { id: outsiderId } }).catch(() => {});
+  if (completedUserId) await prisma.user.deleteMany({ where: { id: completedUserId } }).catch(() => {});
   server.kill("SIGTERM");
   storageServer.close();
   storedObjects.clear();
