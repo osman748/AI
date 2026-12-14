@@ -363,5 +363,5 @@ if (failures.length) {
   for (const failure of failures) console.error("FAIL: " + failure);
   process.exitCode = 1;
 } else {
-  console.log("PASS: expanded Year 3 faculty courses each contain 20 sequential, importer-mapped lessons with worked teaching, keyed formative checks and day-level references.");
+  console.log("PASS: expanded Year 3–7 faculty courses meet their enforced daily lesson, importer mapping, teaching-component, depth and reference requirements.");
 }
