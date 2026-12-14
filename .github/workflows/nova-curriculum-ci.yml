@@ -8,6 +8,7 @@ on:
       - "scripts/audit-disciplinary-curricula.mjs"
       - "scripts/audit-year3-expanded-courses.mjs"
       - "scripts/audit-years-5-to-7-safety-evidence.mjs"
+      - "scripts/audit-language-forensics.mjs"
       - "docs/academic-reviews/**"
       - ".github/workflows/nova-curriculum-ci.yml"
   pull_request:
@@ -17,6 +18,7 @@ on:
       - "scripts/audit-disciplinary-curricula.mjs"
       - "scripts/audit-year3-expanded-courses.mjs"
       - "scripts/audit-years-5-to-7-safety-evidence.mjs"
+      - "scripts/audit-language-forensics.mjs"
       - ".github/workflows/nova-curriculum-ci.yml"
 
 jobs:
@@ -35,3 +37,5 @@ jobs:
         run: node scripts/audit-year3-expanded-courses.mjs
       - name: Audit Year 5–7 evidence, source hygiene and applied-science safety
         run: node scripts/audit-years-5-to-7-safety-evidence.mjs
+      - name: Audit language and digital-forensics teaching packs
+        run: node scripts/audit-language-forensics.mjs
