@@ -161,4 +161,13 @@ export const extendedAssignmentPacks = Object.fromEntries([
     title: "Year 7 Business & Management — Strategic leadership and international-market capstone",
     instructions: "Purpose and task\nDevelop a board-level market-entry or transformation recommendation for a Ghanaian organisation. Assess competitive position, leadership and governance, trade/logistics, foreign-exchange and country risks, regulatory uncertainty and stakeholder impacts; compare at least two strategic options.\n\nRequired submission\nSubmit executive brief, market evidence pack, financial scenario model, implementation and governance plan, risk register, ethics/sustainability analysis and oral defence. Separate facts, assumptions and forecasts.\n\nAcademic standards\nUse at least five credible, relevant sources where the task requires literature; include primary or authoritative sources and cite exact editions, sections, pages or dataset identifiers. State the question, definitions, assumptions, method, evidence provenance, analysis, alternative interpretation and limitations. Keep a reproducible record of calculations, code, data transformations or editorial decisions. Distinguish observed data, simulated data, interpretation and speculation. Use Ghanaian or West African context where relevant without treating it as representative of every setting.\n\nResources and access\nUse GSS, Bank of Ghana, World Bank and WTO public materials. This is an academic case, not legal, tax, investment or trade-compliance advice. Check item-level licences, institutional restrictions, versions and access dates. Free-to-read does not automatically mean reusable. Nova does not provide paid subscriptions or commercial software licences.\n\nAssessment rubric (100 points)\nConceptual accuracy and disciplinary reasoning 20; method and technical execution 20; evidence quality and analysis 20; application or original artefact 15; ethics, safety, privacy and rights 10; limitations and reproducibility 10; communication and citation 5.\n\nAccessibility and integrity\nA learner may submit a low-bandwidth, offline or text-based equivalent when specialist software or equipment is unavailable, provided the same learning outcomes are demonstrated. Never fabricate data, citations, experiments or access to equipment. Any physical laboratory, human/animal participant, clinical, hazardous chemical or safety-critical engineering work requires qualified supervision and all relevant institutional approvals. A simulation or proposal must be labelled as such."
   }]
+,
+
+
+
+
+
+
+
+
 ]);
