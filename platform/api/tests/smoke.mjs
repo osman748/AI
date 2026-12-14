@@ -74,7 +74,8 @@ const server = spawn(process.execPath, ["dist/src/server.js"], {
     AWS_SECRET_ACCESS_KEY: "nova-test-secret-key",
     AWS_ENDPOINT_URL_S3: `http://127.0.0.1:${storageAddress.port}`,
     AWS_REGION: "us-east-2",
-    NOVA_STORAGE_BUCKET: "nova-test"
+    NOVA_STORAGE_BUCKET: "nova-test",
+    AUTH_RATE_LIMIT_MAX: "100"
   },
   stdio: ["ignore", "pipe", "pipe"]
 });
@@ -189,8 +190,16 @@ try {
   assert(forumSpaces.categories?.some(item => item.slug === 'university-commons') && forumSpaces.categories?.some(item => item.slug === 'computer-science') && forumSpaces.categories?.some(item => item.slug === 'physics') && forumSpaces.categories?.some(item => item.slug === 'chemistry'), 'The forum directory must include Commons and distinct faculty spaces for Physics and Chemistry.');
   const instructorForumSpaces = await request('/api/forums', { token: instructorToken });
   const courseForumSlug = 'course-' + created.course.slug;
-  assert(instructorForumSpaces.categories?.some(item => item.slug === courseForumSlug), 'Faculty must be able to discover course discussion spaces.');
+  assert(instructorForumSpaces.categories?.some(item => item.slug === courseForumSlug), 'Assigned faculty must be able to discover their course discussion spaces.');
   await request('/api/forums/' + courseForumSlug + '/threads', { token: instructorToken });
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "INSTRUCTOR" } });
+  const unassignedInstructorLogin = await request("/api/auth/login", { method: "POST", body: { email: `nova-outsider-${suffix}@example.test`, password } });
+  const unassignedInstructorToken = unassignedInstructorLogin.token;
+  const unassignedForumSpaces = await request("/api/forums", { token: unassignedInstructorToken });
+  assert(!unassignedForumSpaces.categories?.some(item => item.slug === courseForumSlug), "Unassigned instructors must not discover another instructor's course discussion space.");
+  const unassignedForumAccess = await fetch(base + "/api/forums/" + courseForumSlug + "/threads", { headers: { authorization: "Bearer " + unassignedInstructorToken } });
+  assert(unassignedForumAccess.status === 403, "Unassigned instructors must not read another instructor's course discussions.");
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
   assert(!forumSpaces.categories?.some(item => item.slug === courseForumSlug), 'Learners must not see course discussion spaces before enrolment.');
   const policyBefore = await request('/api/forums/policy', { token: learnerToken });
   assert(policyBefore.accepted === false && policyBefore.policyVersion, "New members must see the current community policy as not yet accepted.");
