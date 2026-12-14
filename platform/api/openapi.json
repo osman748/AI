@@ -5725,6 +5725,41 @@
           }
         }
       }
+    },
+    "/api/courses/{courseId}/readiness": {
+      "get": {
+        "summary": "View course prerequisite readiness",
+        "description": "Returns published course prerequisites and the authenticated learner's mastery status. Prerequisites are formative and non-blocking unless explicitly marked as enforced for a course.",
+        "tags": [
+          "Courses"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Course prerequisite readiness"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Published course not found"
+          }
+        }
+      }
     }
   }
 }
