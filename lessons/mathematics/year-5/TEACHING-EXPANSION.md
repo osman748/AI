@@ -98,6 +98,8 @@ Develop a second example that changes one important assumption in the original p
 
 **Study references:** MIT OCW 18.04: https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/. Verify exact lecture coverage, edition and reuse licence.
 
+- Additional study reference: https://dlmf.nist.gov/ — NIST Digital Library of Mathematical Functions — complex analysis and special-function identities. Check the exact item and access terms before assigning it.
+
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 **Extended lecture and derivation:**
 State the hypotheses of Cauchy's theorem and explain the role of holomorphicity on and inside a contour. Compare simply connected and multiply connected domains, and use deformation only when the intervening region contains no singularity. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
@@ -132,6 +134,8 @@ Develop a second example that changes one important assumption in the original p
 
 **Study references:** MIT OCW 18.04: https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/. Verify exact lecture coverage, edition and reuse licence.
 
+- Additional study reference: https://dlmf.nist.gov/ — NIST DLMF — analytic identities and special-function references. Check the exact item and access terms before assigning it.
+
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 **Extended lecture and derivation:**
 Use Cauchy's integral formula to derive values and derivatives of a holomorphic function from boundary data. Explain why the formula implies strong regularity and how higher derivatives introduce factorial and power terms. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
@@ -165,6 +169,8 @@ Develop a second example that changes one important assumption in the original p
 **Self-check answer:** A pole has a finite principal part with highest negative power z^(−m); an essential singularity has infinitely many negative-power terms.
 
 **Study references:** MIT OCW 18.04; NIST Digital Library of Mathematical Functions: https://dlmf.nist.gov/. Verify exact lecture coverage, edition and reuse licence.
+
+- Additional study reference: https://mathworld.wolfram.com/LaurentSeries.html — Wolfram MathWorld — Laurent series definitions and worked identities; verify derivations independently. Check the exact item and access terms before assigning it.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 **Extended lecture and derivation:**
@@ -234,6 +240,8 @@ Develop a second example that changes one important assumption in the original p
 
 **Study references:** MIT OCW 18.04: https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/. Verify exact lecture coverage, edition and reuse licence.
 
+- Additional study reference: https://mathworld.wolfram.com/ConformalMapping.html — Wolfram MathWorld — conformal mapping terminology and examples. Check the exact item and access terms before assigning it.
+
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 **Extended lecture and derivation:**
 Relate conformal maps to local angle preservation where the derivative is nonzero. Analyse how Möbius transformations map lines and circles and how boundary conditions can be transformed. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
@@ -267,6 +275,8 @@ Develop a second example that changes one important assumption in the original p
 **Self-check answer:** The symmetric limiting contributions from either side average the one-sided limits in the Fourier convergence theorem.
 
 **Study references:** MIT OCW 18.03SC Differential Equations: https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/; NIST DLMF. Verify exact lecture coverage, edition and reuse licence.
+
+- Additional study reference: https://ocw.mit.edu/search/?q=Fourier%20analysis — MIT OpenCourseWare — Fourier analysis lecture materials and problem sets. Check the exact item and access terms before assigning it.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 **Extended lecture and derivation:**
@@ -370,6 +380,8 @@ Develop a second example that changes one important assumption in the original p
 
 **Study references:** MIT OCW 18.303 Linear Partial Differential Equations: https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/. Verify exact lecture coverage, edition and reuse licence.
 
+- Additional study reference: https://ocw.mit.edu/search/?q=partial%20differential%20equations — MIT OpenCourseWare — PDE theory and boundary-value methods. Check the exact item and access terms before assigning it.
+
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 **Extended lecture and derivation:**
 Classify second-order PDEs by the discriminant of the principal part and relate elliptic, parabolic and hyperbolic types to boundary/initial data. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
@@ -403,6 +415,8 @@ Develop a second example that changes one important assumption in the original p
 **Self-check answer:** Self-adjointness and the eigenvalue equations imply orthogonality for distinct eigenvalues under the associated weighted inner product.
 
 **Study references:** MIT OCW 18.303: https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/. Verify exact lecture coverage, edition and reuse licence.
+
+- Additional study reference: https://ocw.mit.edu/search/?q=Sturm-Liouville — MIT OpenCourseWare — eigenfunction methods and Sturm–Liouville material. Check the exact item and access terms before assigning it.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 **Extended lecture and derivation:**
@@ -471,6 +485,8 @@ Develop a second example that changes one important assumption in the original p
 **Self-check answer:** Only wavelengths compatible with zero displacement at both ends satisfy the boundary conditions, quantising the allowed modes.
 
 **Study references:** MIT OCW 18.303: https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/. Verify exact lecture coverage, edition and reuse licence.
+
+- Additional study reference: https://ocw.mit.edu/search/?q=wave%20equation — MIT OpenCourseWare — wave equations and mathematical methods. Check the exact item and access terms before assigning it.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 **Extended lecture and derivation:**
@@ -573,6 +589,8 @@ Develop a second example that changes one important assumption in the original p
 **Self-check answer:** A consistent scheme approximates the equation, while stability controls error growth; neither alone guarantees convergence.
 
 **Study references:** FEniCS documentation: https://fenicsproject.org/; MIT OCW 18.303. Verify exact lecture coverage, edition and reuse licence.
+
+- Additional study reference: https://ocw.mit.edu/search/?q=finite%20element%20methods — MIT OpenCourseWare — computational science and numerical PDE materials. Check the exact item and access terms before assigning it.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 **Extended lecture and derivation:**
