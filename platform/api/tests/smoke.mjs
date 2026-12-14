@@ -98,6 +98,16 @@ async function request(path, { token, method = "GET", body } = {}) {
   return data;
 }
 function assert(condition, message) { if (!condition) throw new Error(message); }
+async function runMaintenanceScript(script) {
+  return new Promise((resolve, reject) => {
+    const child = spawn("npm", ["run", script], { stdio: ["ignore", "pipe", "pipe"] });
+    let output = "";
+    child.stdout.on("data", chunk => { output += chunk.toString(); });
+    child.stderr.on("data", chunk => { output += chunk.toString(); });
+    child.once("error", reject);
+    child.once("close", code => code === 0 ? resolve(output) : reject(new Error(`npm run ${script} failed with exit code ${code}:\n${output.slice(-8000)}`)));
+  });
+}
 
 let learnerId;
 let instructorId;
@@ -387,6 +397,53 @@ try {
   assert(verificationRequests.filter(response => response.status === 200).length === 1 && verificationRequests.filter(response => response.status === 400).length === 1, "Email verification concurrent response statuses: " + verificationRequests.map(response => response.status).join(", ") + ". Expected exactly one 200 and one 400.");
   const verifiedUser = await prisma.user.findUnique({ where: { id: learnerId } });
   assert(Boolean(verifiedUser?.emailVerifiedAt), "A successfully consumed email verification token must verify the account.");
+
+  const protectedCourse = await prisma.course.findFirst({
+    where: { published: true, lessons: { some: { published: true } }, assignments: { some: { published: true } } },
+    orderBy: [{ discipline: "asc" }, { year: "asc" }],
+    include: {
+      lessons: { where: { published: true }, orderBy: { position: "asc" }, take: 1 },
+      assignments: { where: { published: true }, take: 1 }
+    }
+  });
+  assert(protectedCourse?.lessons[0] && protectedCourse.assignments[0], "A published curriculum course with a lesson and assignment is required for the repeat-import safety test.");
+  await prisma.enrollment.upsert({
+    where: { userId_courseId: { userId: learnerId, courseId: protectedCourse.id } },
+    create: { userId: learnerId, courseId: protectedCourse.id, status: "ACTIVE" },
+    update: { status: "ACTIVE" }
+  });
+  await prisma.lessonProgress.upsert({
+    where: { userId_lessonId: { userId: learnerId, lessonId: protectedCourse.lessons[0].id } },
+    create: { userId: learnerId, lessonId: protectedCourse.lessons[0].id, completed: true, completedAt: new Date() },
+    update: { completed: true, completedAt: new Date() }
+  });
+  const protectedSubmission = await prisma.submission.create({
+    data: { assignmentId: protectedCourse.assignments[0].id, learnerId, content: "Synthetic learner submission retained across curriculum initialization." }
+  });
+  const beforeCounts = {
+    courses: await prisma.course.count(),
+    lessons: await prisma.lesson.count(),
+    quizzes: await prisma.quiz.count(),
+    questions: await prisma.quizQuestion.count(),
+    assignments: await prisma.assignment.count()
+  };
+  for (let pass = 1; pass <= 2; pass++) {
+    await runMaintenanceScript("db:seed");
+    await runMaintenanceScript("db:import-curricula");
+    const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: learnerId, courseId: protectedCourse.id } } });
+    const progress = await prisma.lessonProgress.findUnique({ where: { userId_lessonId: { userId: learnerId, lessonId: protectedCourse.lessons[0].id } } });
+    const submissionAfterImport = await prisma.submission.findUnique({ where: { id: protectedSubmission.id } });
+    assert(enrollment?.status === "ACTIVE" && progress?.completed === true && submissionAfterImport?.content === "Synthetic learner submission retained across curriculum initialization.", `Curriculum maintenance pass ${pass} changed or removed learner-owned enrolment, progress or submission data.`);
+  }
+  const afterCounts = {
+    courses: await prisma.course.count(),
+    lessons: await prisma.lesson.count(),
+    quizzes: await prisma.quiz.count(),
+    questions: await prisma.quizQuestion.count(),
+    assignments: await prisma.assignment.count()
+  };
+  assert(JSON.stringify(beforeCounts) === JSON.stringify(afterCounts), "Repeated seed/import runs changed curriculum record counts; the maintenance scripts are not idempotent.");
+  console.log("PASS: two repeated seed/import cycles preserve learner enrolment, lesson progress and assignment submission records without duplicating curriculum records.");
   console.log("PASS: atomic single-use password reset and email verification tokens under concurrent requests; password reset revokes existing sessions.");
   console.log("PASS: registration, roles, course/lesson/quiz/assignment authoring, publishing, enrolment, quiz scoring/history, assignment grading, accepted-evidence-gated mastery, instructor review, learner dashboard and lesson progress.");
 } catch (error) {
