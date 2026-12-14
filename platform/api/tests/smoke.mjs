@@ -236,7 +236,7 @@ try {
   const completedEnrollment = await prisma.enrollment.create({ data: { userId: completedUser.id, courseId, status: "COMPLETED", completedAt: new Date() } });
   const completedWithdrawal = await fetch(base + `/api/admin/enrollments/${completedEnrollment.id}/status`, { method: "PATCH", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ status: "WITHDRAWN" }) });
   assert(completedWithdrawal.status === 409, "Administrators must not silently overwrite an academically completed enrolment.");
-  await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
+
   const skippedProfile = await request("/api/me/profile", { token: outsider.token });
   assert(skippedProfile.onboardingRequired === true, "A second new learner must still require onboarding.");
   const skipResult = await request("/api/me/onboarding/skip", { method: "POST", token: outsider.token });
@@ -425,6 +425,7 @@ try {
   assert(moderationQueueWithEvidence.submissions?.some(item => item.id === moderationSubmission.submission.id && item.attachments?.some(file => file.id === fileRecord.asset.id)), "The second marker must receive private attachment metadata with the assessment.");
   const unassignedModerationQueue = await request("/api/instructor/moderation", { token: unassignedFileInstructorLogin.token });
   assert(!unassignedModerationQueue.submissions?.some(item => item.id === moderationSubmission.submission.id), "Instructors must not discover moderation work from courses to which they are not assigned.");
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
   const returnedSubmission = await request(`/api/instructor/submissions/${moderationSubmission.submission.id}/moderation`, { method: "PATCH", token: moderatorToken, body: { decision: "RETURN", feedback: "Please explain the test coverage and justify the conclusion against the published rubric." } });
   assert(returnedSubmission.submission?.moderationStatus === "RETURNED", "The independent marker must be able to return work to the original grader.");
   const hiddenReturnedGrade = await request("/api/me/submissions", { token: learnerToken });
