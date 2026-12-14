@@ -194,6 +194,9 @@ A 0.50 kg mass is attached to a spring of stiffness 8 N m⁻¹ and oscillates wi
 
 **Common misconception:** Amplitude does not set the frequency of an ideal linear oscillator. It can affect frequency in nonlinear systems, where the restoring force is not proportional to displacement.
 
+
+**Phase-space interpretation:** In the ideal oscillator, the state is the pair (x,v), and constant-energy trajectories are ellipses in phase space. At the turning points x=±A, velocity is zero; at equilibrium x=0, speed is maximal. Damping causes the trajectory to spiral inward because mechanical energy is dissipated. This phase-space view links the differential equation, the energy model and the measured time series.
+
 ## Day 07: Damped and driven oscillations; resonance
 
 **Learning outcomes:** distinguish underdamped, critically damped and overdamped responses; interpret a driven oscillator; explain resonance and quality factor qualitatively.
@@ -483,6 +486,15 @@ A reversible Carnot engine operating between 600 K and 300 K has maximum efficie
 
 **Evidence:** A field-line sketch, a potential comparison and a symmetry-based derivation.
 
+
+**Second worked example — Gauss's law with spherical symmetry:**
+
+For a point charge Q at the centre of a spherical Gaussian surface of radius r, symmetry makes the electric field radial and constant in magnitude over the surface. Gauss's law gives E(4πr²)=Q/ε₀, hence E=Q/(4πε₀r²). The result matches Coulomb's law. The symmetry is essential: Gauss's law is always true, but it is only directly useful for finding E when the field can be taken outside the surface integral.
+
+**Potential and energy:** For a point charge, electric potential relative to infinity is V=Q/(4πε₀r). A test charge q has potential energy U=qV. Distinguish field strength, potential and potential energy: they have different units and describe different physical quantities.
+
+**Common misconception:** A Gaussian surface is a mathematical surface, not necessarily a physical boundary. Enclosed charge determines net flux, but charges outside can still contribute to the local field.
+
 ## Day 17: Capacitance, dielectrics and energy storage
 
 **Learning outcomes:** calculate capacitance for an ideal parallel-plate capacitor; relate charge, voltage and stored energy; explain the role of a dielectric.
@@ -502,6 +514,15 @@ A reversible Carnot engine operating between 600 K and 300 K has maximum efficie
 **Study references:** MIT OpenCourseWare 8.02 Physics II: Electricity and Magnetism (foundational revision; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/; OpenStax University Physics Volume 2: https://openstax.org/details/books/university-physics-volume-2.
 
 **Evidence:** A capacitor network solution and a low-voltage safety note.
+
+
+**Second worked example — series capacitors:**
+
+Two capacitors of 2 μF and 3 μF are connected in series. Their equivalent capacitance is C_eq=(1/2+1/3)⁻¹ μF=1.2 μF. At 12 V, the series charge magnitude is Q=C_eqV=14.4 μC on each capacitor. The voltage drops are V₁=Q/C₁=7.2 V and V₂=Q/C₂=4.8 V, which sum to the supply voltage. The smaller capacitance receives the larger voltage drop.
+
+**Energy storage:** The stored energy is U=(1/2)CV²=(1/2)QV=86.4 μJ for the equivalent series combination. In practical circuits, equivalent-capacitance calculations assume ideal components and negligible leakage, parasitic inductance and dielectric loss.
+
+**Common misconception:** Capacitors in series share charge magnitude, not voltage. Capacitors in parallel share voltage, not generally charge.
 
 ## Day 18: Current, resistance and Kirchhoff's laws
 
@@ -523,6 +544,15 @@ A reversible Carnot engine operating between 600 K and 300 K has maximum efficie
 
 **Evidence:** A labelled circuit diagram, equations and component-power check. Use only a current-limited low-voltage teaching supply or a simulator.
 
+
+**Second worked example — Kirchhoff's laws in a series circuit:**
+
+A 12 V ideal source drives 4 Ω and 8 Ω resistors in series. The equivalent resistance is 12 Ω, so current is I=V/R=1 A. The voltage drops are 4 V and 8 V, and Kirchhoff's voltage law gives 12−4−8=0 around the loop. Power checks are P₁=I²R₁=4 W and P₂=8 W, totalling 12 W, equal to source power VI=12 W.
+
+**Sign convention and nodes:** Choose a loop direction and a current reference before writing equations. A negative solved current means the actual current is opposite the chosen reference. At a node, algebraic current sum is zero; this is charge conservation. The loop law follows from energy conservation under the lumped-circuit approximation.
+
+**Common misconception:** A negative current is not a failed solution. It indicates a direction opposite to the assumed arrow. Do not change signs mid-equation to force a positive result.
+
 ## Day 19: Magnetic forces, induction and Maxwell's synthesis
 
 **Learning outcomes:** determine the direction of magnetic force on a moving charge; calculate force magnitude for simple geometry; apply Faraday's law qualitatively and quantitatively; explain Lenz's law.
@@ -542,6 +572,15 @@ A reversible Carnot engine operating between 600 K and 300 K has maximum efficie
 **Study references:** MIT OpenCourseWare 8.02 Physics II: Electricity and Magnetism (foundational revision; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/; OpenStax University Physics Volume 2: https://openstax.org/details/books/university-physics-volume-2.
 
 **Evidence:** A vector-direction sketch and an induction calculation with flux convention.
+
+
+**Second worked example — Faraday induction:**
+
+A 200-turn coil has area 0.010 m². A uniform magnetic field perpendicular to the coil changes by 0.50 T in 0.10 s. The magnitude of the induced emf is |ε|=N A |ΔB|/Δt=200×0.010×0.50/0.10=10 V. The direction is determined by Lenz's law: the induced current produces a magnetic field that opposes the change in flux, not necessarily the original field itself.
+
+**Flux reasoning:** Magnetic flux is Φ_B=∫B·dA. Changing field strength, changing area or changing orientation can all change flux and induce emf. If the coil is part of a closed circuit, the induced current also depends on total circuit resistance and inductance.
+
+**Common misconception:** Lenz's law opposes the change in magnetic flux. Saying it “opposes the magnetic field” is too vague and can give the wrong direction.
 
 ## Day 20: Integrated physics investigation and oral defence
 
