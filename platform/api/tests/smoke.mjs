@@ -74,7 +74,8 @@ const server = spawn(process.execPath, ["dist/src/server.js"], {
     AWS_SECRET_ACCESS_KEY: "nova-test-secret-key",
     AWS_ENDPOINT_URL_S3: `http://127.0.0.1:${storageAddress.port}`,
     AWS_REGION: "us-east-2",
-    NOVA_STORAGE_BUCKET: "nova-test"
+    NOVA_STORAGE_BUCKET: "nova-test",
+    AUTH_RATE_LIMIT_MAX: "100"
   },
   stdio: ["ignore", "pipe", "pipe"]
 });
