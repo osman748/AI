@@ -821,3 +821,28 @@ test("Arabic lesson text is rendered with bidirectional language semantics and l
   await expect(page.getByRole("button", { name: "Start recording" })).toBeVisible();
   await expect(page.getByText(/does not .*send audio to Nova/i)).toBeVisible();
 });
+
+
+test("Mandarin lesson text preserves simplified Chinese language tags and speaking practice", async ({ page }) => {
+  const course = {
+    id: "language-mandarin-beginner",
+    slug: "language-mandarin-beginner",
+    year: 1,
+    discipline: "Language Learning Centre",
+    title: "Mandarin Chinese — Beginner Foundation",
+    description: "A beginner Standard Mandarin pathway.",
+    lessons: [{
+      id: "mandarin-lesson-1",
+      title: "Day 1: Mandarin and Pinyin",
+      summary: "Recognise Pinyin and characters.",
+      body: "## Greetings\n\n你好 (nǐ hǎo) is a common greeting."
+    }]
+  };
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [course] } }));
+  await page.goto("/");
+  await page.locator(".sidebar nav").getByRole("button", { name: "Language centre" }).click();
+  await page.locator(".course-card").getByRole("button", { name: "View programme" }).click();
+  await expect(page.locator('span[lang="zh-Hans"]').first()).toBeVisible();
+  await expect(page.locator(".lesson-markdown")).toContainText("你好");
+  await expect(page.getByRole("button", { name: "Start recording" })).toBeVisible();
+});
