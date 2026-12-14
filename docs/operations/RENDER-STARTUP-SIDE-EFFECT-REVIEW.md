@@ -1,41 +1,55 @@
-# Render API startup side-effect review
+# Render API startup and production-state review
 
-**Status:** operational review only; no service configuration or production action performed.
+**Last verified:** 14 December 2026
+**Status:** the startup path was changed and the new Render deployment completed successfully.
 
-## Observed configuration
+## Confirmed production association
 
-The existing `nova-api` Render web service is configured on the Free plan, in Frankfurt, from the `main` branch with root directory `platform/api`. Its health check is `/api/health/ready`. The currently observed start command performs these operations:
+- Render service: `nova-api`, Free plan, Frankfurt, root directory `platform/api`.
+- Health check: `/api/health/ready`.
+- Connected database: Neon project **Nova**, project ID `wandering-rice-17424128`, branch `production`.
+- The Render runtime log identifies the same Neon endpoint used by the project. The database association is therefore confirmed; do not copy or expose connection strings.
+- Neon project tier: `free_v3`; production branch logical size was approximately 48 MB at this review. Neon history retention is 21,600 seconds (six hours), not a durable backup.
+- Render environment-variable names include `DATABASE_URL`, `DIRECT_URL`, Google Apps Script mail-bridge settings and private object-storage settings. Secret values were not inspected or copied.
 
-1. Retries `prisma migrate deploy` until it succeeds or reaches its retry limit.
-2. Runs `npm run db:seed`.
-3. Starts the API server in the background.
-4. Runs `npm run db:import-curricula`.
-5. Runs `npm run db:audit-curricula`.
-6. Waits for the API server process.
+## Current Render start sequence
 
-The build command also runs dependency installation, Prisma client generation and the application build.
+The deployed `render.yaml` start command now:
 
-## Operational implications
+1. Retries `prisma migrate deploy` safely, stopping after the configured retry limit if the migration lock remains busy.
+2. Counts published courses using Prisma.
+3. Runs the initial `db:seed` only when there are no published courses. On the current production database, 68 published courses were found, so the expensive initial seed was skipped.
+4. Runs `db:import-curricula` and the course-prerequisite synchronisation.
+5. Runs `db:audit-curricula`.
+6. Starts the API in the foreground with `exec node dist/src/server.js`.
 
-- A service restart or deploy can execute database migration, seed and curriculum-import commands again.
-- The retry loop can delay startup while migrations are locked.
-- Starting the server before curriculum import means readiness and learner traffic may overlap with an import unless readiness explicitly gates that state.
-- Repeated imports must be proven idempotent and safe against existing learner records before relying on this startup design.
-- A passing CI migration/import test is not evidence that repeating these commands against production is harmless.
-- Render Free may sleep; this service is not an always-on execution guarantee.
+The server is no longer started in the background before curriculum import and audit. Render's readiness check therefore cannot pass on the new instance until the curriculum import and audit have completed.
 
-## Required verification before any design change
+## Production evidence
 
-1. Inspect each seed/import/audit script and document whether it is read-only, idempotent, transactional and scoped to curriculum-owned records.
-2. Verify that readiness remains unavailable until required initialization has completed, without exposing sensitive database details.
-3. Prove repeatability against a disposable database populated with representative learner, instructor, enrolment, progress, submission and grading records.
-4. Add automated tests that assert learner-owned records remain unchanged after repeated curriculum initialization.
-5. Separate schema migration and curriculum publication from ordinary web-process startup only after an approved deployment design and rollback procedure exist.
+The 14 December deployment log confirms:
 
-## Safety boundary
+- No pending Prisma migrations.
+- The initial seed was skipped because 68 published courses already existed.
+- Curriculum import completed with 1,398 detailed instructional sections across the Computer Science pathway and the additional disciplines.
+- The prerequisite graph synchronised 64 edges.
+- The curriculum audit checked 68 published courses and passed: seven years across nine disciplines; Year 7 CS has a 20-lesson common core and five separate 10-lesson electives, all with assessments and assignments.
+- Private object storage passed write, head, read and delete verification.
+- The API started only after the audit and reports ready with its database connected.
 
-This document does **not** authorize changing Render commands, environment variables, production secrets, database schemas, production data, service plans or deployment settings. Do not run migrations, seeds or imports manually against production as part of this review. Any production change requires explicit owner approval and a verified recovery plan.
+The learner-visible production counts at this review are 68 published courses, 1,398 lessons, 1,466 published quizzes, 2,524 quiz questions and 68 published assignments. A separate unpublished legacy course contains 70 published lesson rows but is not exposed to learners; those rows are deliberately excluded from the learner-visible count.
 
-## Current evidence and limitations
+## Operational implications and limits
 
-This review records the Render service configuration observed on 14 December 2026. It does not inspect secret values, establish which Neon project the service is connected to, prove importer idempotency, or certify production recovery. The deployed database association remains unconfirmed.
+- Curriculum import is repeated at deploy time. Two consecutive production imports completed with the same learner-visible course and lesson counts; the importer updates curriculum-owned records and does not act as a substitute for a database backup.
+- The seed is now conditional, avoiding the long sequential seed run on an already populated production database.
+- Readiness is gated behind the curriculum audit on the new instance. The previous instance remains available during the deployment transition.
+- Render Free may sleep and is not an always-on execution guarantee.
+- Neon Free history retention is six hours. This is useful for short-window recovery, not long-term backup.
+- The encrypted production backup workflow is present but is conditional on a repository variable and two secrets. No scheduled production backup run was found in the recent workflow history. CI's synthetic backup/restore test is not a production backup.
+
+## Safety and rollback
+
+No database reset, branch deletion, production data deletion or paid-plan change was performed. The migration command reported no pending migrations. The initial seed was skipped on the populated database. Keep the existing Render and Neon services on their current free tiers; do not add paid compute, storage, workers or metered services without explicit owner approval.
+
+For recovery, retain the current deployment and database branch until a separate encrypted backup is configured and a restore is rehearsed against a disposable target. Never test a restore by overwriting the production branch.
