@@ -15,7 +15,7 @@ const curriculum = [
 const heading = /^#{2,3}\s+.*\bDay\s+\d+\s*(?::|[—–-])/i;
 const criteria = [
   ["learning outcomes", /learning outcomes|what you will be able to do|objectives|\*\*Outcomes:/i],
-  ["instruction", /lesson:|lesson focus|lesson notes|learning objectives|what you will be able to do|concepts|teacher-led instruction|\\*\\*Instruction:\\*\\*|###\s+\d+\.|##\s+\d+\./i],
+  ["instruction", /lesson:|lesson focus|lesson notes|learning objectives|what you will be able to do|concepts|teacher-led instruction|\*\*Instruction:\*\*|###\s+\d+\.|##\s+\d+\./i],
   ["worked example", /worked|example:/i],
   ["guided practice", /guided|practical session/i],
   ["independent practice", /independent practice|independent task|exercise \/ evidence|homework|practical:|independent exercise/i],
