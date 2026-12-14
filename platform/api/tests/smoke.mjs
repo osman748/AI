@@ -212,6 +212,10 @@ try {
   assert(year7Studios.length === 5 && year7Studios.every(course => course.lessons?.length === 10), "Year 7 must publish five separate ten-day specialist studios, not one combined elective sequence.");
   const prematureStudioEnrollment = await fetch(base + "/api/courses/year-7-track-a-enterprise-databases/enroll", { method: "POST", headers: { authorization: "Bearer " + learnerToken } });
   assert(prematureStudioEnrollment.status === 403, "Learners must complete all common-core mastery checks before specialist enrolment.");
+  await prisma.lessonMastery.createMany({ data: year7Core.lessons.map(lesson => ({ userId: learnerId, lessonId: lesson.id, assessmentScore: 100, passingScore: 80 })), skipDuplicates: true });
+  await request("/api/courses/year-7-track-a-enterprise-databases/enroll", { method: "POST", token: learnerToken });
+  const secondStudioEnrollment = await fetch(base + "/api/courses/year-7-track-b-bioinformatics/enroll", { method: "POST", headers: { authorization: "Bearer " + learnerToken } });
+  assert(secondStudioEnrollment.status === 409, "A learner must select only one Year 7 specialist studio.");
   const listedCourse = catalogue.courses?.find(course => course.id === courseId);
   assert(listedCourse?.lessons?.some(item => item.title === "Integration lesson"), "Published programme and its lessons are missing from the public catalogue.");
   await request(`/api/courses/${courseId}/enroll`, { method: "POST", token: learnerToken });
