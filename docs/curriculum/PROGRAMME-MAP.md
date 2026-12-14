@@ -25,8 +25,9 @@ These remain instructional drafts pending qualified faculty verification. All ei
 ## Year 4 Mathematics faculty teaching expansion
 
 - [Mathematics — Year 4, 20-day teaching expansion](../../lessons/mathematics/year-4/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/mathematics/year-4/REVIEW-LOG.md)
+- [Physics — Year 4, 20-day teaching expansion](../../lessons/physics/year-4/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/physics/year-4/REVIEW-LOG.md)
 
-This specialised Year 4 Mathematics sequence is the import source for the corresponding Year 4 course. Other faculty Year 4 courses retain their interdisciplinary daily curricula pending faculty-specific expansions.
+The dedicated Year 4 Mathematics and Physics sequences are the import sources for their corresponding Year 4 courses. Other faculty Year 4 courses retain their interdisciplinary daily curricula pending faculty-specific expansions.
 
 ## Additional faculties — Years 3–7
 
