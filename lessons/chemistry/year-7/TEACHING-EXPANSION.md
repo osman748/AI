@@ -14,7 +14,7 @@ By the end of this session, learners should be able to explain research question
 **Core study:**
 Translate a chemical problem into a testable mechanism, material property or analytical question. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+For **Research question and chemical hypothesis**, state the chemical question, species, reaction conditions, proposed mechanism and observable. Select analytical or computational methods with explicit calibration, standards, detection limits and uncertainty; distinguish mechanistic evidence from correlation or product identification alone. Record solvent, pH, temperature, pressure, purity, matrix effects and alternative pathways. Wet-lab work requires an approved protocol, risk assessment and qualified supervision.
 
 **Worked example:**
 Define a target observable and competing explanations for a catalyst or molecular-recognition problem. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
@@ -37,9 +37,7 @@ It predicts an observable result that could be contradicted by controlled measur
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 02: Literature review and reaction/mechanism evidence
+For **Research question and chemical hypothesis**, retain the protocol and approvals, reagent/sample provenance, instrument calibration, raw spectra or measurements, processing settings, reaction conditions, uncertainty and reproducibility checks, waste/disposal record and any deviations. Do not perform hazardous work outside approved facilities and supervision. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 02: Literature review and reaction/mechanism evidence
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain literature review and reaction/mechanism evidence, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
@@ -47,7 +45,7 @@ By the end of this session, learners should be able to explain literature review
 **Core study:**
 Compare primary papers by substrate scope, conditions, selectivity, mechanistic evidence and reproducibility. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+For **Literature review and reaction/mechanism evidence**, state the chemical question, species, reaction conditions, proposed mechanism and observable. Select analytical or computational methods with explicit calibration, standards, detection limits and uncertainty; distinguish mechanistic evidence from correlation or product identification alone. Record solvent, pH, temperature, pressure, purity, matrix effects and alternative pathways. Wet-lab work requires an approved protocol, risk assessment and qualified supervision.
 
 **Worked example:**
 Trace a proposed catalytic mechanism to kinetic, isotopic or spectroscopic evidence. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
@@ -70,9 +68,7 @@ Multiple pathways may fit the same data; the mechanism remains provisional until
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 03: Experimental design and control strategy
+For **Literature review and reaction/mechanism evidence**, retain the protocol and approvals, reagent/sample provenance, instrument calibration, raw spectra or measurements, processing settings, reaction conditions, uncertainty and reproducibility checks, waste/disposal record and any deviations. Do not perform hazardous work outside approved facilities and supervision. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 03: Experimental design and control strategy
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain experimental design and control strategy, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
@@ -80,7 +76,7 @@ By the end of this session, learners should be able to explain experimental desi
 **Core study:**
 Plan controls, replicates, randomisation, blanks and positive/negative standards for chemical investigations. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+For **Experimental design and control strategy**, state the chemical question, species, reaction conditions, proposed mechanism and observable. Select analytical or computational methods with explicit calibration, standards, detection limits and uncertainty; distinguish mechanistic evidence from correlation or product identification alone. Record solvent, pH, temperature, pressure, purity, matrix effects and alternative pathways. Wet-lab work requires an approved protocol, risk assessment and qualified supervision.
 
 **Worked example:**
 Design a catalyst comparison that separates surface area, loading and transport effects. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
@@ -103,9 +99,7 @@ Blanks reveal background contamination; standards establish response or identity
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 04: Analytical method validation
+For **Experimental design and control strategy**, retain the protocol and approvals, reagent/sample provenance, instrument calibration, raw spectra or measurements, processing settings, reaction conditions, uncertainty and reproducibility checks, waste/disposal record and any deviations. Do not perform hazardous work outside approved facilities and supervision. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 04: Analytical method validation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain analytical method validation, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
@@ -113,7 +107,7 @@ By the end of this session, learners should be able to explain analytical method
 **Core study:**
 Evaluate selectivity, linearity, range, accuracy, precision, detection/quantification limits and robustness. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+For **Analytical method validation**, state the chemical question, species, reaction conditions, proposed mechanism and observable. Select analytical or computational methods with explicit calibration, standards, detection limits and uncertainty; distinguish mechanistic evidence from correlation or product identification alone. Record solvent, pH, temperature, pressure, purity, matrix effects and alternative pathways. Wet-lab work requires an approved protocol, risk assessment and qualified supervision.
 
 **Worked example:**
 Interpret a calibration curve and estimate LOD/LOQ under a stated statistical method. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
@@ -136,9 +130,7 @@ Linearity alone does not establish accuracy, precision, selectivity or acceptabl
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 05: Calibration, traceability and measurement uncertainty
+For **Analytical method validation**, retain the protocol and approvals, reagent/sample provenance, instrument calibration, raw spectra or measurements, processing settings, reaction conditions, uncertainty and reproducibility checks, waste/disposal record and any deviations. Do not perform hazardous work outside approved facilities and supervision. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 05: Calibration, traceability and measurement uncertainty
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain calibration, traceability and measurement uncertainty, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
@@ -146,7 +138,7 @@ By the end of this session, learners should be able to explain calibration, trac
 **Core study:**
 Relate calibration standards, reference materials, traceability chains and uncertainty budgets. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+For **Calibration, traceability and measurement uncertainty**, state the chemical question, species, reaction conditions, proposed mechanism and observable. Select analytical or computational methods with explicit calibration, standards, detection limits and uncertainty; distinguish mechanistic evidence from correlation or product identification alone. Record solvent, pH, temperature, pressure, purity, matrix effects and alternative pathways. Wet-lab work requires an approved protocol, risk assessment and qualified supervision.
 
 **Worked example:**
 Propagate standard, instrument and sample-preparation uncertainty into a reported concentration. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
@@ -169,9 +161,7 @@ Matrix effects can alter response, so solvent-only calibration may not represent
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 06: Synthesis planning and route selection
+For **Calibration, traceability and measurement uncertainty**, retain the protocol and approvals, reagent/sample provenance, instrument calibration, raw spectra or measurements, processing settings, reaction conditions, uncertainty and reproducibility checks, waste/disposal record and any deviations. Do not perform hazardous work outside approved facilities and supervision. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 06: Synthesis planning and route selection
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain synthesis planning and route selection, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
@@ -179,7 +169,7 @@ By the end of this session, learners should be able to explain synthesis plannin
 **Core study:**
 Compare retrosynthetic disconnections, chemoselectivity, step economy and scale-dependent hazards. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+For **Synthesis planning and route selection**, state the chemical question, species, reaction conditions, proposed mechanism and observable. Select analytical or computational methods with explicit calibration, standards, detection limits and uncertainty; distinguish mechanistic evidence from correlation or product identification alone. Record solvent, pH, temperature, pressure, purity, matrix effects and alternative pathways. Wet-lab work requires an approved protocol, risk assessment and qualified supervision.
 
 **Worked example:**
 Compare two synthetic routes using yield, selectivity, reagent hazard and purification burden. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
@@ -202,9 +192,7 @@ Safety, selectivity, yield, waste, purification and scale-up can outweigh step c
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 07: Reaction kinetics and mechanistic discrimination
+For **Synthesis planning and route selection**, retain the protocol and approvals, reagent/sample provenance, instrument calibration, raw spectra or measurements, processing settings, reaction conditions, uncertainty and reproducibility checks, waste/disposal record and any deviations. Do not perform hazardous work outside approved facilities and supervision. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 07: Reaction kinetics and mechanistic discrimination
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain reaction kinetics and mechanistic discrimination, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
@@ -212,7 +200,7 @@ By the end of this session, learners should be able to explain reaction kinetics
 **Core study:**
 Use rate laws, temperature dependence, isotope effects and reaction progress to test mechanisms. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+For **Reaction kinetics and mechanistic discrimination**, state the chemical question, species, reaction conditions, proposed mechanism and observable. Select analytical or computational methods with explicit calibration, standards, detection limits and uncertainty; distinguish mechanistic evidence from correlation or product identification alone. Record solvent, pH, temperature, pressure, purity, matrix effects and alternative pathways. Wet-lab work requires an approved protocol, risk assessment and qualified supervision.
 
 **Worked example:**
 Derive an initial-rate relationship from a supplied dataset and compare competing models. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
@@ -235,9 +223,7 @@ Observed rates combine intrinsic chemistry and transport, so the measured temper
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 08: Spectroscopic structure elucidation
+For **Reaction kinetics and mechanistic discrimination**, retain the protocol and approvals, reagent/sample provenance, instrument calibration, raw spectra or measurements, processing settings, reaction conditions, uncertainty and reproducibility checks, waste/disposal record and any deviations. Do not perform hazardous work outside approved facilities and supervision. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 08: Spectroscopic structure elucidation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain spectroscopic structure elucidation, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
@@ -245,7 +231,7 @@ By the end of this session, learners should be able to explain spectroscopic str
 **Core study:**
 Integrate 1D/2D NMR, IR, MS and UV-visible evidence with formula and stereochemical constraints. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+For **Spectroscopic structure elucidation**, state the chemical question, species, reaction conditions, proposed mechanism and observable. Select analytical or computational methods with explicit calibration, standards, detection limits and uncertainty; distinguish mechanistic evidence from correlation or product identification alone. Record solvent, pH, temperature, pressure, purity, matrix effects and alternative pathways. Wet-lab work requires an approved protocol, risk assessment and qualified supervision.
 
 **Worked example:**
 Rank candidate structures using orthogonal spectral observations and identify the most discriminating missing experiment. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
@@ -268,9 +254,7 @@ The data may not uniquely distinguish isomers; transparent uncertainty is more d
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 09: Chromatography and separation validation
+For **Spectroscopic structure elucidation**, retain the protocol and approvals, reagent/sample provenance, instrument calibration, raw spectra or measurements, processing settings, reaction conditions, uncertainty and reproducibility checks, waste/disposal record and any deviations. Do not perform hazardous work outside approved facilities and supervision. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 09: Chromatography and separation validation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain chromatography and separation validation, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
@@ -278,7 +262,7 @@ By the end of this session, learners should be able to explain chromatography an
 **Core study:**
 Optimise stationary/mobile phases, resolution, selectivity and quantitative recovery for complex mixtures. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+For **Chromatography and separation validation**, state the chemical question, species, reaction conditions, proposed mechanism and observable. Select analytical or computational methods with explicit calibration, standards, detection limits and uncertainty; distinguish mechanistic evidence from correlation or product identification alone. Record solvent, pH, temperature, pressure, purity, matrix effects and alternative pathways. Wet-lab work requires an approved protocol, risk assessment and qualified supervision.
 
 **Worked example:**
 Calculate resolution and interpret retention/selectivity changes under a method adjustment. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
@@ -301,9 +285,7 @@ Recovery, detector response, matrix interference and calibration can bias quanti
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 10: Computational chemistry and data-assisted discovery
+For **Chromatography and separation validation**, retain the protocol and approvals, reagent/sample provenance, instrument calibration, raw spectra or measurements, processing settings, reaction conditions, uncertainty and reproducibility checks, waste/disposal record and any deviations. Do not perform hazardous work outside approved facilities and supervision. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 10: Computational chemistry and data-assisted discovery
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain computational chemistry and data-assisted discovery, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
@@ -311,7 +293,7 @@ By the end of this session, learners should be able to explain computational che
 **Core study:**
 Use quantum methods, molecular dynamics and predictive models with explicit applicability domains. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+For **Computational chemistry and data-assisted discovery**, state the chemical question, species, reaction conditions, proposed mechanism and observable. Select analytical or computational methods with explicit calibration, standards, detection limits and uncertainty; distinguish mechanistic evidence from correlation or product identification alone. Record solvent, pH, temperature, pressure, purity, matrix effects and alternative pathways. Wet-lab work requires an approved protocol, risk assessment and qualified supervision.
 
 **Worked example:**
 Compare calculated and experimental descriptors for a small compound series. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
@@ -334,9 +316,7 @@ The scaffold may be outside the training domain; external validation and uncerta
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 11: Laboratory safety, waste and process risk
+For **Computational chemistry and data-assisted discovery**, retain the protocol and approvals, reagent/sample provenance, instrument calibration, raw spectra or measurements, processing settings, reaction conditions, uncertainty and reproducibility checks, waste/disposal record and any deviations. Do not perform hazardous work outside approved facilities and supervision. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 11: Laboratory safety, waste and process risk
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain laboratory safety, waste and process risk, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
@@ -344,7 +324,7 @@ By the end of this session, learners should be able to explain laboratory safety
 **Core study:**
 Apply chemical hazard assessment, exposure controls, incompatibility review and waste segregation. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+For **Laboratory safety, waste and process risk**, state the chemical question, species, reaction conditions, proposed mechanism and observable. Select analytical or computational methods with explicit calibration, standards, detection limits and uncertainty; distinguish mechanistic evidence from correlation or product identification alone. Record solvent, pH, temperature, pressure, purity, matrix effects and alternative pathways. Wet-lab work requires an approved protocol, risk assessment and qualified supervision.
 
 **Worked example:**
 Complete a hazard analysis for a proposed reaction and identify engineering/administrative controls. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
@@ -367,9 +347,7 @@ It describes hazards but not the actual quantities, equipment, exposure route, c
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 12: Green chemistry and process intensification
+For **Laboratory safety, waste and process risk**, retain the protocol and approvals, reagent/sample provenance, instrument calibration, raw spectra or measurements, processing settings, reaction conditions, uncertainty and reproducibility checks, waste/disposal record and any deviations. Do not perform hazardous work outside approved facilities and supervision. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 12: Green chemistry and process intensification
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain green chemistry and process intensification, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
@@ -377,7 +355,7 @@ By the end of this session, learners should be able to explain green chemistry a
 **Core study:**
 Evaluate atom economy, E-factor, PMI, solvent choice, energy, catalyst recovery and lifecycle boundaries. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+For **Green chemistry and process intensification**, state the chemical question, species, reaction conditions, proposed mechanism and observable. Select analytical or computational methods with explicit calibration, standards, detection limits and uncertainty; distinguish mechanistic evidence from correlation or product identification alone. Record solvent, pH, temperature, pressure, purity, matrix effects and alternative pathways. Wet-lab work requires an approved protocol, risk assessment and qualified supervision.
 
 **Worked example:**
 Compare two process routes with mass balance and recovery assumptions. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
@@ -400,9 +378,7 @@ Different boundaries can exclude solvent recovery, work-up or upstream inputs an
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 13: Chemometrics and multivariate interpretation
+For **Green chemistry and process intensification**, retain the protocol and approvals, reagent/sample provenance, instrument calibration, raw spectra or measurements, processing settings, reaction conditions, uncertainty and reproducibility checks, waste/disposal record and any deviations. Do not perform hazardous work outside approved facilities and supervision. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 13: Chemometrics and multivariate interpretation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain chemometrics and multivariate interpretation, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
@@ -410,7 +386,7 @@ By the end of this session, learners should be able to explain chemometrics and 
 **Core study:**
 Use PCA, PLS, classification and validation to interpret high-dimensional chemical measurements. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+For **Chemometrics and multivariate interpretation**, state the chemical question, species, reaction conditions, proposed mechanism and observable. Select analytical or computational methods with explicit calibration, standards, detection limits and uncertainty; distinguish mechanistic evidence from correlation or product identification alone. Record solvent, pH, temperature, pressure, purity, matrix effects and alternative pathways. Wet-lab work requires an approved protocol, risk assessment and qualified supervision.
 
 **Worked example:**
 Interpret score/loading plots and identify possible batch or concentration confounding. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
@@ -433,9 +409,7 @@ Scaling, baseline correction and feature selection change the data geometry and 
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 14: Reproducibility and laboratory notebook standards
+For **Chemometrics and multivariate interpretation**, retain the protocol and approvals, reagent/sample provenance, instrument calibration, raw spectra or measurements, processing settings, reaction conditions, uncertainty and reproducibility checks, waste/disposal record and any deviations. Do not perform hazardous work outside approved facilities and supervision. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 14: Reproducibility and laboratory notebook standards
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain reproducibility and laboratory notebook standards, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
@@ -443,7 +417,7 @@ By the end of this session, learners should be able to explain reproducibility a
 **Core study:**
 Document reagent lots, instrument settings, raw data, code, deviations and sample chain of custody. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+For **Reproducibility and laboratory notebook standards**, state the chemical question, species, reaction conditions, proposed mechanism and observable. Select analytical or computational methods with explicit calibration, standards, detection limits and uncertainty; distinguish mechanistic evidence from correlation or product identification alone. Record solvent, pH, temperature, pressure, purity, matrix effects and alternative pathways. Wet-lab work requires an approved protocol, risk assessment and qualified supervision.
 
 **Worked example:**
 Reconstruct a result from notebook and instrument files and identify missing metadata. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
@@ -466,9 +440,7 @@ They inform reproducibility, reveal hidden conditions and prevent selective repo
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 15: Data integrity, authorship and intellectual property
+For **Reproducibility and laboratory notebook standards**, retain the protocol and approvals, reagent/sample provenance, instrument calibration, raw spectra or measurements, processing settings, reaction conditions, uncertainty and reproducibility checks, waste/disposal record and any deviations. Do not perform hazardous work outside approved facilities and supervision. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 15: Data integrity, authorship and intellectual property
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain data integrity, authorship and intellectual property, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
@@ -476,7 +448,7 @@ By the end of this session, learners should be able to explain data integrity, a
 **Core study:**
 Apply data-integrity principles, authorship contribution, patent timing and responsible disclosure. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+For **Data integrity, authorship and intellectual property**, state the chemical question, species, reaction conditions, proposed mechanism and observable. Select analytical or computational methods with explicit calibration, standards, detection limits and uncertainty; distinguish mechanistic evidence from correlation or product identification alone. Record solvent, pH, temperature, pressure, purity, matrix effects and alternative pathways. Wet-lab work requires an approved protocol, risk assessment and qualified supervision.
 
 **Worked example:**
 Audit a dataset for unexplained exclusions or altered spectra and prepare a correction plan. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
@@ -499,9 +471,7 @@ Public disclosure can affect novelty and patent options depending on jurisdictio
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 16: Manuscript construction and evidence hierarchy
+For **Data integrity, authorship and intellectual property**, retain the protocol and approvals, reagent/sample provenance, instrument calibration, raw spectra or measurements, processing settings, reaction conditions, uncertainty and reproducibility checks, waste/disposal record and any deviations. Do not perform hazardous work outside approved facilities and supervision. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 16: Manuscript construction and evidence hierarchy
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain manuscript construction and evidence hierarchy, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
@@ -509,7 +479,7 @@ By the end of this session, learners should be able to explain manuscript constr
 **Core study:**
 Structure a chemical paper around question, methods, results, mechanistic evidence and limitations. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+For **Manuscript construction and evidence hierarchy**, state the chemical question, species, reaction conditions, proposed mechanism and observable. Select analytical or computational methods with explicit calibration, standards, detection limits and uncertainty; distinguish mechanistic evidence from correlation or product identification alone. Record solvent, pH, temperature, pressure, purity, matrix effects and alternative pathways. Wet-lab work requires an approved protocol, risk assessment and qualified supervision.
 
 **Worked example:**
 Rewrite a result paragraph to distinguish observation, interpretation and speculation. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
@@ -532,9 +502,7 @@ Critical conditions, characterisation and raw/processed data enable independent 
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 17: Peer review and response to critique
+For **Manuscript construction and evidence hierarchy**, retain the protocol and approvals, reagent/sample provenance, instrument calibration, raw spectra or measurements, processing settings, reaction conditions, uncertainty and reproducibility checks, waste/disposal record and any deviations. Do not perform hazardous work outside approved facilities and supervision. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 17: Peer review and response to critique
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain peer review and response to critique, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
@@ -542,7 +510,7 @@ By the end of this session, learners should be able to explain peer review and r
 **Core study:**
 Respond to questions about controls, spectra, kinetics, statistical analysis and safety. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+For **Peer review and response to critique**, state the chemical question, species, reaction conditions, proposed mechanism and observable. Select analytical or computational methods with explicit calibration, standards, detection limits and uncertainty; distinguish mechanistic evidence from correlation or product identification alone. Record solvent, pH, temperature, pressure, purity, matrix effects and alternative pathways. Wet-lab work requires an approved protocol, risk assessment and qualified supervision.
 
 **Worked example:**
 Draft a point-by-point response to a reviewer challenging a mechanistic assignment. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
@@ -565,9 +533,7 @@ The response must address the experimental or logical issue with new evidence, a
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 18: Research translation and stakeholder communication
+For **Peer review and response to critique**, retain the protocol and approvals, reagent/sample provenance, instrument calibration, raw spectra or measurements, processing settings, reaction conditions, uncertainty and reproducibility checks, waste/disposal record and any deviations. Do not perform hazardous work outside approved facilities and supervision. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 18: Research translation and stakeholder communication
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain research translation and stakeholder communication, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
@@ -575,7 +541,7 @@ By the end of this session, learners should be able to explain research translat
 **Core study:**
 Explain chemical findings to process engineers, regulators, communities or industrial partners without overstating maturity. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+For **Research translation and stakeholder communication**, state the chemical question, species, reaction conditions, proposed mechanism and observable. Select analytical or computational methods with explicit calibration, standards, detection limits and uncertainty; distinguish mechanistic evidence from correlation or product identification alone. Record solvent, pH, temperature, pressure, purity, matrix effects and alternative pathways. Wet-lab work requires an approved protocol, risk assessment and qualified supervision.
 
 **Worked example:**
 Prepare a technology-readiness statement that distinguishes lab proof from scale-up evidence. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
@@ -598,9 +564,7 @@ Scale, safety, cost, quality control, supply chain and regulatory evidence remai
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 19: Dissertation synthesis and final audit
+For **Research translation and stakeholder communication**, retain the protocol and approvals, reagent/sample provenance, instrument calibration, raw spectra or measurements, processing settings, reaction conditions, uncertainty and reproducibility checks, waste/disposal record and any deviations. Do not perform hazardous work outside approved facilities and supervision. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 19: Dissertation synthesis and final audit
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain dissertation synthesis and final audit, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
@@ -608,7 +572,7 @@ By the end of this session, learners should be able to explain dissertation synt
 **Core study:**
 Integrate hypothesis, methods, spectra, kinetics, uncertainty, safety and reproducibility into a coherent thesis. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+For **Dissertation synthesis and final audit**, state the chemical question, species, reaction conditions, proposed mechanism and observable. Select analytical or computational methods with explicit calibration, standards, detection limits and uncertainty; distinguish mechanistic evidence from correlation or product identification alone. Record solvent, pH, temperature, pressure, purity, matrix effects and alternative pathways. Wet-lab work requires an approved protocol, risk assessment and qualified supervision.
 
 **Worked example:**
 Trace each thesis conclusion to raw data, validated method and cited evidence. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
@@ -631,9 +595,7 @@ Report the uncertainty, avoid forcing a mechanism and propose the next discrimin
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 20: Final defence and laboratory handover
+For **Dissertation synthesis and final audit**, retain the protocol and approvals, reagent/sample provenance, instrument calibration, raw spectra or measurements, processing settings, reaction conditions, uncertainty and reproducibility checks, waste/disposal record and any deviations. Do not perform hazardous work outside approved facilities and supervision. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 20: Final defence and laboratory handover
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain final defence and laboratory handover, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
@@ -641,7 +603,7 @@ By the end of this session, learners should be able to explain final defence and
 **Core study:**
 Defend chemical contribution and hand over samples, raw data, protocols and safety information responsibly. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+For **Final defence and laboratory handover**, state the chemical question, species, reaction conditions, proposed mechanism and observable. Select analytical or computational methods with explicit calibration, standards, detection limits and uncertainty; distinguish mechanistic evidence from correlation or product identification alone. Record solvent, pH, temperature, pressure, purity, matrix effects and alternative pathways. Wet-lab work requires an approved protocol, risk assessment and qualified supervision.
 
 **Worked example:**
 Answer a challenge to analytical validity by tracing calibration, controls and uncertainty. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
@@ -664,10 +626,7 @@ Traceable materials and methods, raw data, calibrated analysis, uncertainty, saf
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Integrated capstone
-
+For **Final defence and laboratory handover**, retain the protocol and approvals, reagent/sample provenance, instrument calibration, raw spectra or measurements, processing settings, reaction conditions, uncertainty and reproducibility checks, waste/disposal record and any deviations. Do not perform hazardous work outside approved facilities and supervision. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 **Purpose:** Complete an original research investigation or validated analytical/process study with a defensible chemical contribution. The final claim must match the evidence and the conditions under which it was obtained.
 
 **Required submission:** (1) research question and rationale; (2) literature and method review; (3) protocol and controls; (4) raw/processed data and provenance; (5) analysis, spectra or model outputs; (6) uncertainty, safety and ethics statement; (7) limitations and next work; and (8) oral defence.
