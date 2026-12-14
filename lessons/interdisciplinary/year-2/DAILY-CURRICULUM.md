@@ -1367,6 +1367,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Separate an interpretive claim from the evidence that supports it and identify what would count against the reading. Compare two theoretical approaches without forcing them into a false consensus. Submit an annotated passage and a counter-reading.
 
+**Extended interpretive application:** Read a passage through two theoretical lenses and identify what each makes visible, what it assumes and what it leaves unexplained. Support each claim with precise textual evidence and a short counter-reading. **Method check:** Theory is a method for asking questions, not a label that replaces close reading.
+
+**Evidence:** Submit the two-lens reading, textual evidence and counter-reading.
+
+**Further practice:** Identify a passage that resists the selected theory and explain how it changes the interpretation.
 ## Arts & Humanities · Day 02: Archives, memory and historiography
 **Learning outcomes:** assess archival silences, provenance and competing historical narratives.
 **Core study:** Archives are shaped by institutions, preservation and power. Absence in a record is not proof an event did not occur.
@@ -1380,6 +1385,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare primary and secondary sources and explain how authorship, purpose, preservation and access shape the historical record. Identify one archival silence and propose a responsible way to investigate it. Submit a provenance note and source hierarchy.
 
+**Extended interpretive application:** Compare an archival record with a later historical account and identify authorship, audience, purpose, omission and provenance. Explain how cataloguing and preservation decisions shape what survives. **Method check:** Archival silence is not proof that an event or community did not exist.
+
+**Evidence:** Submit the source comparison, provenance table and archive-limit note.
+
+**Further practice:** Identify a second archive or oral source that could challenge the record and explain its own limits.
 ## Arts & Humanities · Day 03: Comparative literature and world texts
 **Learning outcomes:** compare texts across contexts without flattening cultural differences.
 **Core study:** Comparative reading attends to translation, genre, circulation, historical setting and unequal power.
@@ -1393,6 +1403,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare narrative voice, genre, imagery and historical context across two texts, then identify where translation changes tone or ambiguity. Submit a comparative paragraph with precise textual references and a note on translation limits.
 
+**Extended interpretive application:** Compare two literary texts from different linguistic or cultural settings through genre, narrative voice, form and historical context. Identify a shared theme and a meaningful difference without flattening either work into a universal template. **Method check:** Translation and publication context affect comparison.
+
+**Evidence:** Submit the comparative reading and a note on translation/context.
+
+**Further practice:** Compare a third work or translation and explain whether the proposed theme remains meaningful.
 ## Arts & Humanities · Day 04: Language, discourse and society
 **Learning outcomes:** analyse language variation, discourse and language ideology.
 **Core study:** Language variation is patterned and socially situated; dialect difference is not evidence of cognitive deficiency.
@@ -1406,6 +1421,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Annotate a short public text for register, stance, metaphor and implied audience. Explain how language choices can signal identity or institutional authority without making assumptions about an individual speaker. Submit an anonymised discourse annotation.
 
+**Extended interpretive application:** Analyse how a social group is represented through language, register, metaphor and institutional discourse. Compare a media text with a participant or community account and explain how naming shapes public understanding. **Method check:** Distinguish description from evaluation and identify whose voice is absent.
+
+**Evidence:** Submit the discourse analysis and representation map.
+
+**Further practice:** Identify a term that changes meaning across audiences and explain its social effect.
 ## Arts & Humanities · Day 05: Philosophy of knowledge and science
 **Learning outcomes:** evaluate evidence, explanation and limits of knowledge claims.
 **Core study:** Epistemology examines knowledge and justification; philosophy of science studies models, explanation, evidence and theory change.
@@ -1419,6 +1439,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Reconstruct an argument as premises and conclusion, then test validity separately from truth of premises. Identify one counterexample or alternative explanation. Submit an argument map and a paragraph explaining what evidence would change your view.
 
+**Extended interpretive application:** Compare empirical, interpretive and testimonial claims in a philosophy-of-science case. Identify what counts as evidence, how a claim could be challenged and why methods differ across disciplines. **Method check:** Avoid treating one method as suitable for every question or every claim as equally justified.
+
+**Evidence:** Submit the claim/evidence table and methodological comparison.
+
+**Further practice:** Propose a test or observation that could challenge the claim and state the method's limits.
 ## Arts & Humanities · Day 06: Ethics, aesthetics and public reasoning
 **Learning outcomes:** apply ethical frameworks and analyse aesthetic judgement.
 **Core study:** Ethical theories illuminate different dimensions of a dilemma. Aesthetic judgements can be reasoned while remaining sensitive to context and disagreement.
@@ -1432,6 +1457,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare two ethical frameworks on the same cultural-policy dilemma and identify where their assumptions differ. Include affected stakeholders and foreseeable consequences. Submit a balanced argument that acknowledges the strongest objection.
 
+**Extended interpretive application:** Evaluate a public ethical dilemma using two normative frameworks and identify the affected parties, duties, consequences and counterarguments. Connect aesthetic judgement to formal features and historical context. **Method check:** Separate a personal preference from a reasoned public argument.
+
+**Evidence:** Submit the ethical argument, counterargument and aesthetic analysis.
+
+**Further practice:** Identify an affected group whose perspective is missing and explain how it could be represented ethically.
 ## Arts & Humanities · Day 07: Visual culture and material analysis
 **Learning outcomes:** analyse images and objects with attention to material, circulation and power.
 **Core study:** Visual analysis includes composition, medium, patronage, display, reproduction and reception.
@@ -1445,6 +1475,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Describe observable features before interpreting symbolism or intention. Verify creator, date, medium and provenance using a collection record and distinguish catalogue facts from scholarly interpretation. Submit a visual analysis with rights/attribution details.
 
+**Extended interpretive application:** Analyse an image or object through composition, medium, scale, circulation, patronage and display context. Compare a catalogue description with the object's visible features and identify where interpretation begins. **Method check:** Do not infer intention from present-day reception alone.
+
+**Evidence:** Submit the visual/object analysis and catalogue comparison.
+
+**Further practice:** Compare the original display setting with the current digital or museum context.
 ## Arts & Humanities · Day 08: Music, performance and sound studies
 **Learning outcomes:** analyse performance as embodied, social and time-based practice.
 **Core study:** Music analysis can address rhythm, timbre, form and performance context; recordings do not capture every aspect of live practice.
@@ -1458,6 +1493,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare a score, performance and recording as different forms of evidence. Identify tempo, timbre, texture and production choices and explain how context changes interpretation. Submit a timestamped listening log and a short analytical claim.
 
+**Extended interpretive application:** Compare a score, recording or performance through rhythm, timbre, structure, space and audience. Explain how recording technology changes what can be heard and what a live performance adds. **Method check:** State the version, date and medium of the evidence.
+
+**Evidence:** Submit the performance analysis and version metadata.
+
+**Further practice:** Compare a live performance with a recording and explain what each medium excludes.
 ## Arts & Humanities · Day 09: Media, rhetoric and digital publics
 **Learning outcomes:** evaluate framing, platform incentives and multimodal persuasion.
 **Core study:** Media messages combine language, image, sound and distribution systems. Engagement metrics do not establish accuracy or public value.
@@ -1471,6 +1511,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Trace a media claim to its earliest accessible source and compare headline, image and full context. Identify emotional framing and missing evidence without assuming that all persuasion is misinformation. Submit a lateral-reading verification record.
 
+**Extended interpretive application:** Analyse a persuasive media message for framing, evidence, emotional appeal, omission and audience targeting. Compare a headline with the underlying source and identify what the headline leaves out. **Method check:** Popularity and repetition do not establish factual accuracy.
+
+**Evidence:** Submit the media analysis and source-verification record.
+
+**Further practice:** Verify one claim against a primary source and explain whether the headline is fair.
 ## Arts & Humanities · Day 10: Heritage, restitution and cultural rights
 **Learning outcomes:** assess heritage debates through law, ethics, community authority and provenance.
 **Core study:** Cultural heritage debates involve historical acquisition, ownership, stewardship, access and living community interests.
@@ -1484,6 +1529,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Separate legal title, ethical legitimacy, community authority and conservation arguments. Identify the evidence needed to evaluate an object's acquisition history and avoid speaking on behalf of source communities. Submit a balanced case note.
 
+**Extended interpretive application:** Trace an object's provenance and compare legal title, ethical claim, cultural authority and current custody. Identify gaps in the record and the stakeholders whose positions must be heard. **Method check:** Do not present a contested claim as a settled legal outcome.
+
+**Evidence:** Submit the provenance timeline and stakeholder map.
+
+**Further practice:** Identify a missing provenance record and explain how it could change the custody argument.
 ## Arts & Humanities · Day 11: Creative research and public scholarship
 **Learning outcomes:** combine research, creative practice and accessible communication.
 **Core study:** Practice-led research documents process and reflection; public scholarship adapts form without weakening evidence.
@@ -1497,6 +1547,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Document the research question, source material, creative decisions and revision history behind an artefact. Explain how permission, attribution and cultural context affect reuse. Submit a process log and a short public-facing interpretation.
 
+**Extended interpretive application:** Develop a public humanities output such as a short exhibit, podcast or digital story. Define audience, source permissions, accessibility and review process, then explain how the output preserves scholarly nuance. **Method check:** Public communication should not exaggerate certainty.
+
+**Evidence:** Submit the public output plan, permissions and accessibility checklist.
+
+**Further practice:** Explain how a community reviewer could correct or contest the output.
 ## Arts & Humanities · Day 12: Humanities capstone studio
 **Learning outcomes:** produce a sourced, ethical and accessible interpretation.
 **Core study:** A strong humanities project makes a bounded claim, explains method, cites primary and secondary evidence, addresses counter-interpretations and respects rights.
@@ -1511,6 +1566,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Narrow the topic to a question that can be answered with accessible sources in the available time. Draft a provisional thesis, outline counterarguments and schedule feedback and revision. Submit a proposal and annotated bibliography.
 
+**Extended interpretive application:** Formulate a bounded humanities question, select a source set and defend an interpretive method. Present a claim, evidence chain, alternative reading and public-facing output. **Method check:** Disclose rights, privacy, translation and access limits.
+
+**Evidence:** Submit the research question, source log and public-facing output.
+
+**Further practice:** State one conclusion that remains provisional because the source set is incomplete.
 ## Social Sciences · Day 01: Research design and causal questions
 **Learning outcomes:** distinguish descriptive, associational and causal questions.
 **Core study:** Design begins with a question, unit of analysis, target population and estimand. Causal claims require explicit assumptions and defensible comparison.
@@ -2993,7 +3053,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Identify ethos, pathos, logos, framing, evidence selection and omitted alternatives in a public argument. Evaluate whether the rhetorical strategy is fair and whether its factual claims are verifiable. **Evidence:** annotate two contrasting arguments and write a reasoned comparative judgement. **Further study:** [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) and [OpenLearn](https://www.open.edu/openlearn/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended interpretive application:** Reconstruct an argument's premises and conclusion, then evaluate rhetorical strategy and evidence. Compare how the argument changes for two audiences and identify the ethical boundary between persuasion and manipulation. **Method check:** A strong rhetorical performance is not proof of validity.
 
+**Evidence:** Submit the argument map and audience comparison.
+
+**Further practice:** Identify a premise that the audience may reject and explain how the evidence can be clarified.
 ## Arts & Humanities · Day 14: Translation, adaptation and cultural context: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of translation, adaptation and cultural context; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3013,7 +3077,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Compare literal, idiomatic and adaptive translation choices and document register, audience and cultural references. Use a bilingual dictionary and a monolingual reference rather than relying on machine translation alone. **Evidence:** submit a short annotated translation with alternatives and translator's note. **Further study:** [Collins French–English](https://www.collinsdictionary.com/dictionary/english-french), [Le Robert](https://www.lerobert.com/) and [CNRTL](https://www.cnrtl.fr/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended interpretive application:** Compare two translations of a short passage and document choices about idiom, register, ambiguity and cultural reference. Explain what is gained or lost in each version. **Method check:** A translation is an interpretive act, not a neutral substitution.
 
+**Evidence:** Submit the translation comparison and decision log.
+
+**Further practice:** Identify an ambiguity that cannot be fully preserved and explain the chosen compromise.
 ## Arts & Humanities · Day 15: Philosophy of science and evidence: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of philosophy of science and evidence; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3033,7 +3101,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Evaluate how observation, measurement, model choice and background theory shape scientific claims. Distinguish a model's predictive usefulness from proof that it is the only possible explanation. **Evidence:** submit an argument map and a critique of one scientific model's assumptions. **Further study:** [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended interpretive application:** Compare a scientific claim with the methods and evidence that support it. Identify reproducibility, falsifiability, model assumptions and the limits of generalisation. **Method check:** Distinguish a well-supported claim from a claim that is merely widely repeated.
 
+**Evidence:** Submit the scientific claim analysis and evidence-quality note.
+
+**Further practice:** Compare the claim with a counterexample or a limitation in the study design.
 ## Arts & Humanities · Day 16: Media literacy and visual analysis: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of media literacy and visual analysis; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3053,7 +3125,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Verify image origin, date, cropping, caption and publication context before interpreting a visual claim. Use reverse-search alternatives or metadata where available, and avoid presenting uncertain identification as fact. **Evidence:** submit an image provenance report and a visual rhetoric analysis. **Further study:** [Wikimedia Commons](https://commons.wikimedia.org/) and [Europeana](https://www.europeana.eu/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended interpretive application:** Evaluate a media image by tracing its source, crop, caption, publication context and circulation. Compare the image's implied claim with the evidence in the original report. **Method check:** Digital manipulation is only one risk; context collapse and selective framing also matter.
 
+**Evidence:** Submit the image/source trace and context comparison.
+
+**Further practice:** Identify how a different crop or caption changes the implied message.
 ## Arts & Humanities · Day 17: Archives, provenance and oral history ethics: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of archives, provenance and oral history ethics; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3073,7 +3149,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Draft an oral-history consent script, storage plan and anonymisation approach. Explain ownership, withdrawal, access restrictions and the risk of retraumatisation; participation must be voluntary. **Evidence:** submit an ethics protocol and a mock interview guide without collecting real testimony for this exercise. **Further study:** [UNESCO Memory of the World](https://www.unesco.org/en/memory-world).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended interpretive application:** Design an oral-history protocol with consent, question framing, recording, transcription, access and withdrawal provisions. Compare testimony with an archival source while preserving the narrator's agency. **Ethics boundary:** Real interviews require appropriate ethics review and informed consent.
 
+**Evidence:** Submit the interview protocol, consent plan and archive comparison.
+
+**Further practice:** Explain how a participant could withdraw or restrict access to their contribution.
 ## Arts & Humanities · Day 18: African intellectual histories and decolonial critique: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of african intellectual histories and decolonial critique; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3093,7 +3173,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Compare primary texts and scholarship from African intellectual traditions while attending to language, colonial archives, translation and historical context. Avoid treating Africa as culturally or intellectually uniform. **Evidence:** submit a comparative source analysis that includes at least one African-authored primary or scholarly source. **Further study:** [SOAS](https://www.soas.ac.uk/) and [DOAB](https://www.doabooks.org/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended interpretive application:** Compare two African intellectual traditions or writers in their historical and institutional contexts. Identify how colonial categories, language, education and knowledge institutions shaped the debate. **Method check:** Avoid treating African thought as a single tradition or using decolonial critique as a substitute for evidence.
 
+**Evidence:** Submit the contextual comparison and source-attribution note.
+
+**Further practice:** Identify a second source that complicates the intellectual history and explain its context.
 ## Arts & Humanities · Day 19: Digital humanities and textual interpretation: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of digital humanities and textual interpretation; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3113,7 +3197,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Compare close reading with corpus-based pattern discovery and explain why frequency is not equivalent to meaning. Document corpus selection, tokenisation, stop words and limitations. **Evidence:** submit a small reproducible text-analysis notebook and a close-reading check of its result. **Further study:** [Voyant Tools](https://voyant-tools.org/) and [Project Gutenberg](https://www.gutenberg.org/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended interpretive application:** Build a reproducible text-analysis exercise using a public-domain corpus. Compare word-frequency or topic patterns with close reading and document corpus selection, tokenisation and exclusions. **Method check:** A computational pattern is a prompt for interpretation, not proof of authorial intent.
 
+**Evidence:** Submit the reproducible text-analysis workflow and close-reading comparison.
+
+**Further practice:** Repeat the analysis with a second corpus sample and explain whether the pattern is robust.
 ## Arts & Humanities · Day 20: Public scholarship and critical communication: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of public scholarship and critical communication; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3133,7 +3221,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Translate a research finding for a non-specialist audience without removing uncertainty or changing its meaning. Provide context, define terms, cite sources and separate established evidence from interpretation. **Evidence:** submit a 700-word public explainer and a short note describing editorial choices. **Further study:** [Zotero](https://www.zotero.org/) and [OpenLearn](https://www.open.edu/openlearn/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended interpretive application:** Prepare a public argument that communicates a humanities finding to a non-specialist audience. Include context, source links, a counterargument and a statement of uncertainty. **Method check:** Preserve complexity without hiding the central claim.
 
+**Evidence:** Submit the public brief, source links and uncertainty statement.
+
+**Further practice:** Identify one uncertainty that should remain visible in the public communication.
 ## Social Sciences · Day 13: Causal diagrams and confounding: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of causal diagrams and confounding; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
