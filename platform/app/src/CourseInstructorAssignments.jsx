@@ -17,16 +17,23 @@ export default function CourseInstructorAssignments({ apiBase }) {
     setLoading(true);
     setMessage('');
     try {
-      const [courseResponse, userResponse] = await Promise.all([
-        fetch(apiBase + '/api/instructor/courses', { headers }),
-        fetch(apiBase + '/api/admin/users?limit=100', { headers })
-      ]);
-      const [courseData, userData] = await Promise.all([courseResponse.json(), userResponse.json()]);
+      const courseResponse = await fetch(apiBase + '/api/instructor/courses', { headers });
+      const courseData = await courseResponse.json();
       if (!courseResponse.ok) throw new Error(courseData.error || 'Could not load academic programmes.');
-      if (!userResponse.ok) throw new Error(userData.error || 'Could not load instructor accounts.');
+      const allUsers = [];
+      let cursor = null;
+      do {
+        const params = new URLSearchParams({ limit: '100' });
+        if (cursor) params.set('cursor', cursor);
+        const userResponse = await fetch(apiBase + '/api/admin/users?' + params.toString(), { headers });
+        const userData = await userResponse.json();
+        if (!userResponse.ok) throw new Error(userData.error || 'Could not load instructor accounts.');
+        allUsers.push(...(userData.users || []));
+        cursor = userData.nextCursor || null;
+      } while (cursor);
       const nextCourses = courseData.courses || [];
       setCourses(nextCourses);
-      setInstructors((userData.users || []).filter(user => user.role === 'INSTRUCTOR'));
+      setInstructors(allUsers.filter(user => user.role === 'INSTRUCTOR'));
       setSelectedCourseId(current => nextCourses.some(course => course.id === current) ? current : (nextCourses[0]?.id || ''));
     } catch (error) {
       setMessage(error.message || 'The instructor directory could not be loaded.');
