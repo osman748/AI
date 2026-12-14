@@ -463,6 +463,18 @@ try {
   assert(certificate.certificate?.certificateNumber?.startsWith("NOVA-"), "Course completion certificate was not issued.");
   const verified = await request(`/api/certificates/${certificate.certificate.certificateNumber}/verify`);
   assert(verified.valid === true && verified.certificate.learnerName === "Nova Test Learner", "Public certificate verification failed.");
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "ADMIN" } });
+  const adminRegrade = await request(`/api/instructor/submissions/${submission.submission.id}/grade`, { method: "POST", token: adminToken, body: { score: 8, feedback: "Administrator reopened the assessment for independent reassessment." } });
+  assert(adminRegrade.submission?.moderationStatus === "PENDING", "An administrator reopening an approved grade must return it to independent moderation.");
+  const revokedCertificate = await request(`/api/certificates/${certificate.certificate.certificateNumber}/verify`);
+  assert(revokedCertificate.valid === false && revokedCertificate.certificate.revokedAt, "A certificate must be revoked when an administrator reopens an approved assessment.");
+  const reapprovedGrade = await request(`/api/instructor/submissions/${submission.submission.id}/moderation`, { method: "PATCH", token: moderatorToken, body: { decision: "APPROVE", feedback: "The reassessed score is supported by the rubric and the learner's submitted evidence." } });
+  assert(reapprovedGrade.submission?.moderationStatus === "APPROVED", "The moderator must be able to approve an administrator-reopened assessment.");
+  const reissuedCertificate = await request(`/api/courses/${courseId}/certificate`, { method: "POST", token: learnerToken });
+  assert(reissuedCertificate.certificate?.certificateNumber === certificate.certificate.certificateNumber, "The certificate should become valid again after all reopened assessments are independently approved.");
+  const reverifiedCertificate = await request(`/api/certificates/${certificate.certificate.certificateNumber}/verify`);
+  assert(reverifiedCertificate.valid === true, "Certificate verification must reflect re-approval after reassessment.");
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
   const revokedEvidence = await request("/api/instructor/evidence/" + duplicateEvidence.evidence.id + "/review", { method: "PATCH", token: instructorToken, body: { status: "RETURNED", score: 0, feedback: "Revoke the final qualifying practical evidence for the certificate test." } });
   assert(revokedEvidence.mastery === null, "Returning the final approved practical evidence must revoke lesson mastery.");
   const invalidCertificate = await request("/api/certificates/" + certificate.certificate.certificateNumber + "/verify");
