@@ -36,7 +36,8 @@ const courses: Array<{ year: number; slug: string; files: string[]; mode: "day";
   { year: 2, slug: "business-management-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Business & Management" }
 ];
 const facultyYearFiveExpansions: Record<string, string> = {
-  Mathematics: "lessons/mathematics/year-5/TEACHING-EXPANSION.md"
+  Mathematics: "lessons/mathematics/year-5/TEACHING-EXPANSION.md",
+  Physics: "lessons/physics/year-5/TEACHING-EXPANSION.md"
 };
 const facultyYearFourExpansions: Record<string, string> = {
   Mathematics: "lessons/mathematics/year-4/TEACHING-EXPANSION.md",
