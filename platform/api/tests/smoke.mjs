@@ -236,6 +236,7 @@ try {
   const completedEnrollment = await prisma.enrollment.create({ data: { userId: completedUser.id, courseId, status: "COMPLETED", completedAt: new Date() } });
   const completedWithdrawal = await fetch(base + `/api/admin/enrollments/${completedEnrollment.id}/status`, { method: "PATCH", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ status: "WITHDRAWN" }) });
   assert(completedWithdrawal.status === 409, "Administrators must not silently overwrite an academically completed enrolment.");
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
 
 
   const skippedProfile = await request("/api/me/profile", { token: outsider.token });
@@ -419,7 +420,7 @@ try {
   const unassignedFileInstructorLogin = await request("/api/auth/login", { method: "POST", body: { email: `nova-outsider-${suffix}@example.test`, password } });
   const unassignedInstructorDownload = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { headers: { Authorization: "Bearer " + unassignedInstructorLogin.token } });
   assert(unassignedInstructorDownload.status === 403, "An instructor must not download submitted files from a course to which they are not assigned.");
-  await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
+
   const moderationSubmission = await request(`/api/assignments/${moderationAssignment.assignment.id}/submissions`, { method: "POST", token: learnerToken, body: { content: "The learner has provided a complete practical explanation for independent marking.", attachmentIds: [fileRecord.asset.id] } });
   await request(`/api/instructor/submissions/${moderationSubmission.submission.id}/grade`, { method: "POST", token: instructorToken, body: { score: 8, feedback: "A sound response that needs one further explanation." } });
   const moderationQueueWithEvidence = await request("/api/instructor/moderation", { token: moderatorToken });
