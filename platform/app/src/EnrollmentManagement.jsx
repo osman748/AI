@@ -62,6 +62,7 @@ export default function EnrollmentManagement({ apiBase }) {
   };
 
   const changeStatus = async (enrollment, nextStatus) => {
+    if (nextStatus === "WITHDRAWN" && !window.confirm("Withdraw " + enrollment.user.name + " from " + enrollment.course.title + "?")) return;
     setBusyId(enrollment.id);
     setMessage('');
     try {
