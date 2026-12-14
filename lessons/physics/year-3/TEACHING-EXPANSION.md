@@ -36,6 +36,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Evidence:** A labelled diagram, vector equations and unit-checked solution.
 
+
+**Second worked example — block on an incline:**
+
+A 5 kg block slides down a frictionless plane at 30° to the horizontal. Choose the axis parallel to the plane, positive downhill. The component of weight is mg sin30°=24.5 N, so Newton's second law gives a=mg sin30°/m=4.90 m s⁻². The normal reaction is N=mg cos30°≈42.4 N. The mass cancels in the ideal frictionless acceleration, but it would not cancel if a fixed friction coefficient were included.
+
+**Model check:** Draw the free-body diagram before writing components. Do not include an equal-and-opposite reaction force on the same diagram; it acts on the other body. State the inertial frame, sign convention and whether air resistance or contact friction is neglected. A correct equation with an unstated system boundary can still describe the wrong physical problem.
+
+**Further practice:** Add kinetic friction with μ_k=0.20. Determine the direction of friction, calculate the net acceleration and explain why the result depends on the chosen positive direction.
+
 ## Day 02: Work, energy and conservative forces
 
 **Learning outcomes:** calculate work from a constant force; use the work-energy theorem; distinguish conservative and non-conservative forces; define potential energy relative to a reference.
@@ -55,6 +64,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 **Study references:** MIT OpenCourseWare 8.09 Classical Mechanics III (advanced undergraduate; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/; 8.01SC Classical Mechanics (prerequisite revision): https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/.
 
 **Evidence:** Energy accounting with a stated reference level and assumptions.
+
+
+**Second worked example — work by a variable force:**
+
+A particle moves along the x-axis from x=0 to x=2 m under the force F(x)=3x N. The work is the integral W=∫₀²3x dx=[(3/2)x²]₀²=6 J. A constant-force shortcut would be incorrect because the force changes with position. The work-energy theorem then states that the particle's kinetic energy increases by 6 J, provided this is the net work by all forces.
+
+**Potential-energy test:** In one dimension, a conservative force can be written F(x)=−dU/dx. For a spring, F=−kx and U=(1/2)kx², up to an arbitrary additive constant. A force with nonzero curl in a simply connected region is not conservative; path dependence must be checked rather than assumed.
+
+**Common misconception:** Work is a signed scalar, not simply force multiplied by distance. The dot product means a perpendicular force does zero work, and a force opposing displacement does negative work.
 
 ## Day 03: Momentum, impulse and collisions
 
@@ -76,6 +94,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Evidence:** A collision analysis with a system boundary and momentum ledger.
 
+
+**Second worked example — impulse from a collision:**
+
+A 2 kg ball approaches a wall at 3 m s⁻¹ and rebounds at 1 m s⁻¹ in the opposite direction. Take the incoming direction as positive. The momentum change is Δp=m(v_f−v_i)=2(−1−3)=−8 N s. If contact lasts 0.020 s, the average net force is J/Δt=−400 N. The force is opposite the initial motion; the negative sign is physical information, not an error.
+
+**System choice:** For a collision between two carts, choose both carts as the system. Their internal collision forces cancel in the total momentum balance; external impulses such as friction must be negligible or included. Kinetic energy may be converted into deformation, sound and thermal energy even when total momentum is conserved.
+
+**Common misconception:** Momentum conservation applies to an isolated system, not automatically to each object separately. Draw a before-and-after momentum table and state the external-impulse approximation.
+
 ## Day 04: Rotation, torque and angular momentum
 
 **Learning outcomes:** calculate torque about a stated origin; relate angular acceleration to net torque; use angular momentum conservation; compare translational and rotational variables.
@@ -95,6 +122,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 **Study references:** MIT OpenCourseWare 8.09 Classical Mechanics III (advanced undergraduate; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/; 8.01SC Classical Mechanics (prerequisite revision): https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/.
 
 **Evidence:** Torque diagrams and a rotation calculation with units.
+
+
+**Second worked example — torque on a solid disk:**
+
+A uniform solid disk of mass 2 kg and radius 0.50 m is acted on by a 3 N m net torque about its central axis. Its moment of inertia is I=(1/2)MR²=0.25 kg m², so angular acceleration is α=τ/I=12 rad s⁻². If the torque remains constant, angular velocity changes linearly in time. A different mass distribution with the same M and R would generally have a different I.
+
+**Angular momentum check:** For a system with zero net external torque, total angular momentum is conserved. A person pulling their arms inward while rotating changes moment of inertia and angular speed while preserving angular momentum, assuming external torque is negligible. Rotational kinetic energy can change because internal work is done.
+
+**Common misconception:** Torque depends on the chosen origin. State the axis and use the perpendicular lever arm; a force through the axis produces no torque about that axis.
 
 ## Day 05: Lagrangian mechanics and constrained motion
 
@@ -117,6 +153,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 **Evidence:** A derivation with coordinate definition and approximation statement.
 
 ---
+
+
+**Second worked example — pendulum from the Lagrangian:**
+
+For a point mass m on a massless rod of length ℓ, use θ as the generalised coordinate. The kinetic energy is T=(1/2)mℓ²θ̇² and the potential energy relative to the lowest point is V=mgℓ(1−cosθ). Thus L=T−V. Applying the Euler–Lagrange equation gives mℓ²θ̈+mgℓ sinθ=0, or θ̈+(g/ℓ)sinθ=0. For small angles in radians, sinθ≈θ and the equation becomes simple harmonic motion with ω=√(g/ℓ).
+
+**Constraint reasoning:** The rod constraint is built into the coordinate choice, so the tension does not need to be solved as an independent coordinate force to obtain the angular equation. The small-angle approximation is an additional modelling assumption, not part of the exact nonlinear equation.
+
+**Common misconception:** Lagrangian mechanics does not remove physical assumptions. It reorganises the equations; the coordinate system, constraints, energy terms and neglected dissipative forces must still be justified.
 
 # Unit 2 — Oscillations and wave physics
 
