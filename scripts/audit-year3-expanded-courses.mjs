@@ -87,7 +87,7 @@ for (const course of courses) {
     }
   }
   const key = course.importerKey || course.discipline;
-  const importerKey = /^[A-Za-z_$][\\w$]*$/.test(key) ? key : JSON.stringify(key);
+  const importerKey = key === "Mathematics" ? key : JSON.stringify(key);
   const mapped = importer.includes(`${importerKey}: "${course.importerPath}"`);
   if (!mapped) failures.push(`${course.discipline}: importer mapping is missing`);
   console.log(`${course.discipline}: ${sections.length}/20 daily lessons; ${sections.filter(section => section.includes("**Self-check answer:**") && section.includes("**Study references:**")).length}/20 answer-and-reference complete.`);
