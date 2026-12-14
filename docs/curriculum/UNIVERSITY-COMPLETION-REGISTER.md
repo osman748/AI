@@ -101,8 +101,8 @@ Use the existing 0–4 quality rubric. Minimum release score: 24/32, with no zer
 - Record a human-review queue; do not self-certify as peer-reviewed.
 
 ### P2 — Deepen teaching and evidence across the eight additional faculties
-Mathematics Year 3 and Year 4 have completed depth remediation and production verification. The seven other additional faculties also now have Year 3–4 teaching expansions and two-pass internal review records, and their 16 course records are present in production. This closes the earlier Year 3–4 expansion queue, but not the academic release gate: the next task is Year 5–7 depth and evidence, followed by lesson-level technical verification and qualified human review. Do not add headings merely to increase counts. For each remaining faculty:
-- Deepen the comparatively concise Year 3–4 lessons into full classroom instruction with derivations, worked examples, misconceptions, progressive exercises and answer rationales.
+Mathematics Year 3 and Year 4 have completed depth remediation and production verification. The seven other additional faculties also now have Year 3–4 teaching expansions and two-pass internal review records, and their 16 course records are present in production. This closes the earlier Year 3–4 expansion queue, but not the academic release gate: the next task is Year 5–7 depth and evidence, followed by lesson-level technical verification and qualified human review. Do not add headings merely to increase counts. For each remaining course-year (beginning with Years 5–7), and for any Year 3–4 lesson found weak during the detailed audit:
+- Deepen lessons that lack full classroom instruction with derivations or disciplinary reasoning, worked examples, misconceptions, progressive exercises and answer rationales.
 - Review all seven years for discipline-specific teaching, authentic practicals and coherent progression; replace any remaining generic or cross-discipline template language.
 - Add core/supplementary textbooks, university courseware, dictionaries, journals, videos, software, datasets, standards and simulators.
 - Provide exact access/licence/pricing notes and genuinely free alternatives.
