@@ -334,6 +334,15 @@ Two tones at 440 Hz and 444 Hz have beat frequency f_b=|444−440|=4 Hz. The amp
 
 **Evidence:** A first-law calculation with sign convention and system boundary.
 
+
+**Second worked example — first-law sign convention:**
+
+Use the convention ΔU=Q−W, where Q is heat added to the system and W is work done by the system. If 200 J of heat leaves a gas, Q=−200 J. If the surroundings do 500 J of compression work on the gas, W=−500 J. Therefore ΔU=−200−(−500)=+300 J. The internal energy rises even though heat leaves, because the compression work input is larger. Write the sign convention before substituting numbers.
+
+**State-function check:** Internal energy is a state function; heat and work are path-dependent transfers. Two processes between the same equilibrium states have the same ΔU but can involve different Q and W. This is why the first law is a balance statement, not a claim that heat is stored inside an object.
+
+**Common misconception:** “Work done on the gas” and “work done by the gas” have opposite signs under the stated convention. A correct numerical magnitude with the wrong sign describes a different energy transfer.
+
 ## Day 12: Thermodynamic processes and ideal gases
 
 **Learning outcomes:** use the ideal-gas equation within its validity range; compare isothermal, isobaric, isochoric and adiabatic processes; interpret a p–V diagram.
@@ -353,6 +362,15 @@ Two tones at 440 Hz and 444 Hz have beat frequency f_b=|444−440|=4 Hz. The amp
 **Study references:** MIT OpenCourseWare 8.044 Statistical Physics I (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; OpenStax University Physics Volume 2 (free online textbook; check book-page licence): https://openstax.org/details/books/university-physics-volume-2.
 
 **Evidence:** A p–V diagram with process labels and a worked ideal-gas calculation.
+
+
+**Second worked example — isothermal expansion of an ideal gas:**
+
+For n moles of ideal gas at constant temperature T, p=nRT/V. The work done by the gas during a reversible expansion from V₁ to V₂ is W=∫p dV=nRT ln(V₂/V₁). For V₂>V₁, the work is positive. Since ideal-gas internal energy depends only on temperature, ΔU=0 in an isothermal process, so Q=W under the convention ΔU=Q−W.
+
+**Adiabatic comparison:** In a reversible adiabatic process for an ideal gas, Q=0 and pV^γ is constant, where γ=C_p/C_v. Temperature changes as the gas expands or compresses. The reversible assumption matters; irreversible adiabatic processes do not generally follow the same simple pV^γ relation.
+
+**Common misconception:** Isothermal does not mean no heat transfer, and adiabatic does not mean constant temperature. Name the controlled variable and the heat-transfer condition separately.
 
 ## Day 13: Entropy and the second law
 
@@ -374,6 +392,15 @@ Two tones at 440 Hz and 444 Hz have beat frequency f_b=|444−440|=4 Hz. The amp
 
 **Evidence:** An entropy ledger for a heat-transfer process and a Carnot-efficiency calculation.
 
+
+**Second worked example — entropy transfer between reservoirs:**
+
+Suppose 100 J of heat transfers from a hot reservoir at 400 K to a cold reservoir at 300 K. The hot reservoir entropy change is ΔS_h=−100/400=−0.250 J K⁻¹. The cold reservoir change is ΔS_c=+100/300≈+0.333 J K⁻¹. The total change is approximately +0.083 J K⁻¹, consistent with the second law for this irreversible transfer. The hot reservoir loses entropy, but the total entropy of the isolated pair increases.
+
+**Reversible limit:** For a reversible transfer between reservoirs at infinitesimally different temperatures, total entropy generation approaches zero. Real heat transfer across a finite temperature difference generates entropy. Entropy is a state function, while entropy generation tracks irreversibility in the process.
+
+**Common misconception:** The entropy of a subsystem can decrease. The second law constrains the total entropy change of an isolated system, not every component considered separately.
+
 ## Day 14: Kinetic theory and statistical distributions
 
 **Learning outcomes:** connect microscopic molecular motion with macroscopic pressure and temperature; interpret a Maxwell–Boltzmann speed distribution qualitatively; explain the role of statistical ensembles.
@@ -393,6 +420,15 @@ Two tones at 440 Hz and 444 Hz have beat frequency f_b=|444−440|=4 Hz. The amp
 **Study references:** MIT OpenCourseWare 8.044 Statistical Physics I (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; OpenStax University Physics Volume 2 (free online textbook; check book-page licence): https://openstax.org/details/books/university-physics-volume-2.
 
 **Evidence:** A labelled distribution plot and a short explanation of ensemble assumptions.
+
+
+**Second worked example — molecular speed scale:**
+
+For an ideal gas, the root-mean-square molecular speed is v_rms=√(3RT/M), where M is molar mass in kg mol⁻¹. For nitrogen at 300 K with M≈0.0280 kg mol⁻¹, v_rms≈√(3×8.314×300/0.0280)≈517 m s⁻¹. This is a statistical speed scale, not the speed of every molecule. The Maxwell–Boltzmann distribution contains a range of speeds and has distinct most-probable, mean and root-mean-square values.
+
+**Pressure connection:** Molecular impacts transfer momentum to container walls. In kinetic theory, pressure is related to the average translational kinetic energy density. Temperature in the ideal-gas model is proportional to mean translational kinetic energy per molecule; it is not proportional to the square of the mean speed.
+
+**Common misconception:** The average of speeds is not the same as the root mean square of speeds. State which statistical measure is being calculated and use consistent molar or molecular units.
 
 ## Day 15: Phase changes, heat engines and thermodynamic cycles
 
@@ -415,6 +451,15 @@ Two tones at 440 Hz and 444 Hz have beat frequency f_b=|444−440|=4 Hz. The amp
 **Evidence:** A phase-change calculation and a thermodynamic-cycle diagram.
 
 ---
+
+
+**Second worked example — heat-engine efficiency bound:**
+
+A reversible Carnot engine operating between 600 K and 300 K has maximum efficiency η_C=1−T_c/T_h=0.50. If a real engine absorbs 1,000 J and delivers 300 J of work, its efficiency is 0.30 and it rejects 700 J as heat, assuming no other energy output. Its efficiency is below the Carnot bound, as required. The rejected heat is not optional; it is part of the energy balance.
+
+**Refrigerator comparison:** A refrigerator moves heat from a cold reservoir to a hot one using work input. Its coefficient of performance is COP_R=Q_c/W, not an efficiency bounded by one in the same way. The reversible Carnot refrigerator has COP_R=T_c/(T_h−T_c). Always distinguish heat-engine efficiency from refrigerator or heat-pump performance.
+
+**Common misconception:** The second law places a limit on converting heat into work. Increasing the temperature difference can raise the theoretical bound, but it does not remove practical losses or make a real engine reversible.
 
 # Unit 4 — Electricity, magnetism and circuits
 
