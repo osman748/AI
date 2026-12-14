@@ -2,7 +2,7 @@
 
 **Status:** Governing policy and product standard. Core discussion functionality has since been implemented in the Nova API and web application. The feature-status register below distinguishes deployed behaviour from planned requirements; this document does not claim that every item in the full charter is already live.
 
-## Implementation status — 13 December 2026
+## Implementation status — 14 December 2026
 
 **Implemented in the current codebase**
 - University Commons plus faculty spaces for Arts & Humanities, Business & Management, Computer Science, Engineering, Life Sciences & Biology, Mathematics, Physics, Chemistry, Physical Sciences and Social Sciences.
@@ -10,11 +10,12 @@
 - Authenticated directory, thread listing/search, thread creation, replies and thread detail.
 - Versioned code-of-conduct acceptance recorded on the user account; creating a thread or reply is blocked until the current version is accepted.
 - Private reports for threads and replies, an administrator moderation queue, and administrator actions to pin, lock or hide threads and hide replies.
+- Learner submission of moderation appeals, administrator appeal review, recorded decisions and restoration when an appeal is overturned.
 - Course forum access is restricted to learners with active/completed enrolment; instructors and administrators can access course spaces.
-- API rate limiting and server-side role checks for moderation.
+- API rate limiting, server-side role checks and audit events for policy acceptance and community actions.
+- The complete student-facing discussion usage agreement and conduct policy is rendered inside Nova. Students do not need to visit GitHub to read or accept it.
 
 **Not yet implemented; do not advertise as available**
-- User-facing appeal submission, appeal review and sanction-reversal workflow.
 - Learner editing/deletion of own posts and replies, reactions, bookmarks, mute/block controls, unread tracking and notification preferences.
 - Dedicated private faculty planning/assessment spaces and delegated faculty-moderator permissions. Current moderation endpoints are administrator-only.
 - Attachment uploads, advanced cross-forum search, and a formal retention/export interface.
@@ -115,4 +116,4 @@ Use least privilege. A course instructor should not automatically receive access
 
 ## Implementation note
 
-The inspected Nova API currently exposes course, lesson, assessment, file, research-note and account routes, but no forum/thread/reply/report routes. The Prisma schema likewise has no discussion models. Implement forum persistence, API permissions, UI, tests and privacy policy as a coordinated feature before announcing forums as live. A static forum link or localStorage-only prototype is not an adequate substitute for a moderated multi-user discussion system.
+The forum is implemented as a persistent, authenticated feature in the Nova API and web application, with Prisma-backed categories, threads, replies, reports and appeals. The student-facing agreement is rendered in Nova and acceptance is versioned and enforced by the API. This implementation status must be kept current as features are added; the remaining items above must not be described as available until implemented, tested and operationally supported.
