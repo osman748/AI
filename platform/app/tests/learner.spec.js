@@ -1,8 +1,29 @@
 import { test, expect } from "@playwright/test";
 
 test("Nova opens as a multi-faculty university catalogue and learners can enrol", async ({ page }) => {
+  const disciplines = ["Arts & Humanities","Biology","Business & Management","Chemistry","Computer Science","Engineering","Mathematics","Physics","Social Sciences"];
+  const courses = disciplines.flatMap(discipline => Array.from({ length: 7 }, (_, index) => {
+    const year = index + 1;
+    const slug = discipline.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-year-" + year;
+    const title = discipline === "Computer Science" && year === 4 ? "Computation and Language Engineering" : discipline + " Year " + year + " Programme";
+    return {
+      id: slug, slug, year, discipline, title,
+      description: "A structured seven-year university pathway in " + discipline + ".",
+      lessons: Array.from({ length: 20 }, (_, lessonIndex) => ({
+        id: slug + "-lesson-" + (lessonIndex + 1),
+        title: "Day " + (lessonIndex + 1) + ": " + discipline + " topic " + (lessonIndex + 1),
+        summary: "Guided daily study.",
+        body: "## Lesson content\\n\\nA worked lesson body for the catalogue test."
+      }))
+    };
+  }));
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses } }));
+  const catalogueResponse = page.waitForResponse(response => response.url().endsWith("/api/courses") && response.ok());
   await page.goto("/");
+  await catalogueResponse;
   await expect(page.getByRole("heading", { name: "Faculties and programmes" })).toBeVisible();
+  await expect(page.locator(".faculty-section")).toHaveCount(9);
+  await expect(page.locator(".course-card")).toHaveCount(63);
   await expect(page.getByText("Computer Science", { exact: true }).first()).toBeVisible();
   const course = page.locator(".course-card").filter({ hasText: "Computation and Language Engineering" });
   await expect(course).toBeVisible();
