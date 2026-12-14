@@ -127,7 +127,7 @@ try {
   const openapi = await request("/api/openapi.json");
   assert(openapi.openapi === "3.1.0" && openapi.info?.title === "Nova Learning Platform API", "The public OpenAPI endpoint must serve the Nova API contract.");
   const documentedOperations = Object.values(openapi.paths || {}).reduce((count, path) => count + Object.keys(path).filter(method => ["get", "post", "put", "patch", "delete"].includes(method)).length, 0);
-  assert(documentedOperations === 69, "The OpenAPI contract must document all 69 public and protected REST operations; found " + documentedOperations + ".");
+  assert(documentedOperations === 73, "The OpenAPI contract must document all 69 public and protected REST operations; found " + documentedOperations + ".");
 
   const readiness = await request("/api/health/ready");
   assert(readiness.features?.privateStorageVerified === true, "The API must verify its S3-compatible object-storage connection during startup.");
@@ -158,6 +158,18 @@ try {
     description: "A temporary programme used to validate Nova's core learning workflows.", published: false
   }});
   courseId = created.course.id;
+  const draftResource = await request(`/api/instructor/courses/${courseId}/resources`, { method: "POST", token: instructorToken, body: {
+    title: "Integration open textbook", description: "A persistent course resource used to verify instructor resource management.",
+    url: "https://example.org/nova-integration-textbook", kind: "Open textbook", access: "Open access",
+    note: "Test resource; not a real course recommendation.", published: false
+  }});
+  assert(draftResource.resource?.published === false && draftResource.resource?.courseId === courseId, "Instructors must be able to create unpublished course resources.");
+  const learnerResourceAccess = await fetch(base + `/api/instructor/courses/${courseId}/resources`, { headers: { authorization: "Bearer " + learnerToken } });
+  assert(learnerResourceAccess.status === 403, "Learners must not access the instructor resource-management endpoint.");
+  const insecureResource = await fetch(base + `/api/instructor/courses/${courseId}/resources`, { method: "POST", headers: { authorization: "Bearer " + instructorToken, "content-type": "application/json" }, body: JSON.stringify({ title: "Insecure resource", description: "This URL must be rejected because it is not encrypted.", url: "http://example.org/resource", kind: "Article", access: "Open access" }) });
+  assert(insecureResource.status === 400, "Instructor resource creation must reject non-HTTPS URLs.");
+  const instructorResources = await request(`/api/instructor/courses/${courseId}/resources`, { token: instructorToken });
+  assert(instructorResources.resources?.some(item => item.id === draftResource.resource.id), "Instructor resource list must include unpublished drafts.");
   const forumSpaces = await request('/api/forums', { token: learnerToken });
   assert(forumSpaces.categories?.some(item => item.slug === 'university-commons') && forumSpaces.categories?.some(item => item.slug === 'computer-science') && forumSpaces.categories?.some(item => item.slug === 'physics') && forumSpaces.categories?.some(item => item.slug === 'chemistry'), 'The forum directory must include Commons and distinct faculty spaces for Physics and Chemistry.');
   const instructorForumSpaces = await request('/api/forums', { token: instructorToken });
@@ -215,6 +227,12 @@ try {
     questions: [{ prompt: "Which value is correct?", options: ["A", "B"], correctAnswer: "A", explanation: "A is correct.", points: 17 }, { prompt: "Which statement is correct?", options: ["A", "B"], correctAnswer: "A", explanation: "A is also correct.", points: 3 }]
   }});
   await request(`/api/instructor/courses/${courseId}`, { method: "PATCH", token: instructorToken, body: { published: true } });
+  await request(`/api/instructor/resources/${draftResource.resource.id}`, { method: "PATCH", token: instructorToken, body: { published: true } });
+  const resourceCourseDetail = await request(`/api/courses/${courseId}`);
+  assert(resourceCourseDetail.course?.resources?.some(item => item.id === draftResource.resource.id), "Published course detail must expose instructor-published resources.");
+  await request(`/api/instructor/resources/${draftResource.resource.id}`, { method: "DELETE", token: instructorToken });
+  const resourceAfterDelete = await request(`/api/courses/${courseId}`);
+  assert(!resourceAfterDelete.course?.resources?.some(item => item.id === draftResource.resource.id), "Deleted instructor resources must disappear from public course details.");
   const catalogue = await request("/api/courses");
   const listedCourse = catalogue.courses?.find(course => course.id === courseId);
   assert(listedCourse?.lessons?.some(item => item.title === "Integration lesson"), "Published programme and its lessons are missing from the public catalogue.");

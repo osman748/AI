@@ -25,6 +25,7 @@ import ThreatModelLab from './ThreatModelLab.jsx';
 import GraphicsTransformLab from './GraphicsTransformLab.jsx';
 import ResourceLibrary from './ResourceLibrary.jsx';
 import CourseResources from './CourseResources.jsx';
+import CourseResourceManager from './CourseResourceManager.jsx';
 import Forum from './Forum.jsx';
 
 const initialCourses = [
@@ -56,7 +57,6 @@ function App(){
  const [selected,setSelected]=useState('y1');
  const [done,setDone]=useState(()=>readStore('nova_done',{}));
  const [enrolled,setEnrolled]=useState(()=>readStore('nova_enrolled',['y1','y2','y3']));
- const [resources,setResources]=useState(()=>readStore('nova_resources',starterResources));
  const [query,setQuery]=useState('');
  const [activeLesson,setActiveLesson]=useState(0);
  const [year7Track,setYear7Track]=useState('common');
@@ -65,8 +65,6 @@ function App(){
  const [labPassed,setLabPassed]=useState(false);
  const [assignment,setAssignment]=useState(()=>readStore('nova_assignment',''));
  const [submitted,setSubmitted]=useState(false);
- const [resourceTitle,setResourceTitle]=useState('');
- const [resourceUrl,setResourceUrl]=useState('');
  const [notice,setNotice]=useState('Demo workspace — progress and submissions are stored in this browser only.');
  const apiBase=(import.meta.env.VITE_NOVA_API_URL||'http://localhost:4000').replace(/\/$/,'');
  const [account,setAccount]=useState(()=>readStore('nova_user',null));
@@ -113,7 +111,6 @@ function App(){
  useEffect(()=>localStorage.setItem('nova_done',JSON.stringify(done)),[done]);
  useEffect(()=>{if(!account){setDone({});localStorage.removeItem('nova_done');}},[account]);
  useEffect(()=>localStorage.setItem('nova_enrolled',JSON.stringify(enrolled)),[enrolled]);
- useEffect(()=>localStorage.setItem('nova_resources',JSON.stringify(resources)),[resources]);
  useEffect(()=>localStorage.setItem('nova_assignment',JSON.stringify(assignment)),[assignment]);
  const syncLearnerData=async token=>{try{const headers={Authorization:'Bearer '+token};const [enrolRes,progressRes,dashboardRes]=await Promise.all([fetch(apiBase+'/api/me/courses',{headers}),fetch(apiBase+'/api/me/progress',{headers}),fetch(apiBase+'/api/me/dashboard',{headers})]);if(enrolRes.ok){const j=await enrolRes.json();setEnrolled((j.enrollments||[]).map(x=>courseIdsBySlug[x.course.slug]||x.course.slug));}if(progressRes.ok){const j=await progressRes.json();const next={};(j.progress||[]).forEach(x=>{const id=courseIdsBySlug[x.lesson.course.slug]||x.lesson.course.slug;if(id&&x.completed)next[id+'-'+(x.lesson.position-1)]=true;});setDone(next);}if(dashboardRes.ok){const dashboard=await dashboardRes.json();setLearnerDashboard({...dashboard,evidence:dashboard.evidence||[]});}}catch{}};
  useEffect(()=>{const token=localStorage.getItem('nova_token');if(!token)return;fetch(apiBase+'/api/auth/me',{headers:{Authorization:'Bearer '+token}}).then(async r=>{if(!r.ok)throw Error('Session expired');const j=await r.json();setAccount(j.user);setRole(j.user.role==='INSTRUCTOR'||j.user.role==='ADMIN'?'instructor':'learner');localStorage.setItem('nova_user',JSON.stringify(j.user));await syncLearnerData(token);}).catch(()=>{localStorage.removeItem('nova_token');localStorage.removeItem('nova_user');setAccount(null);});},[]);
@@ -166,7 +163,7 @@ function App(){
     if(!active)return;
     const lessons=(detail.lessons||[]).map(lesson=>[lesson.title,lesson.summary,lesson.body||'',lesson.id]);
     setCourseDetailsLoaded(current=>({...current,[selected]:true}));
-    if(lessons.length)setCourses(current=>current.map(item=>item.id===selected?{...item,lessons,topics:item.topics?.length?item.topics:lessons.map(lesson=>lesson[0])}:item));
+    if(lessons.length)setCourses(current=>current.map(item=>item.id===selected?{...item,lessons,resources:detail.resources||[],topics:item.topics?.length?item.topics:lessons.map(lesson=>lesson[0])}:item));
    })
    .catch(()=>{if(active)setNotice('The full lesson content could not be loaded. Check your connection and reopen the programme.');})
    .finally(()=>{if(active)setCourseDetailLoading(false);});
@@ -197,7 +194,7 @@ function App(){
    {page==='research'&&<><PageIntro eyebrow="EVIDENCE AND INQUIRY" title="Research centre" text="Search scholarly records, inspect citation networks and build evidence-based literature notes."/><div className="research-banner"><div className="research-symbol">⌕</div><div><h2>Free scholarly discovery</h2><p>Nova searches Crossref and Semantic Scholar directly. Crossref supplies publisher-deposited DOI metadata; Semantic Scholar adds abstracts, citation counts and open-access links where available. These sources do not automatically determine whether a citation supports or contradicts a claim.</p><span className="api-source-label">Live sources: Crossref REST API · Semantic Scholar Academic Graph API</span></div></div><ResearchSearch/></>}
    {page==='assessments'&&<AssessmentCentre account={account} courses={courses} />}
    {page==='admin'&&account?.role==='ADMIN'&&<AdminConsole apiBase={apiBase}/>}
-   {page==='manage'&&role==='instructor'&&<><PageIntro eyebrow="INSTRUCTOR WORKSPACE" title="Course management" text="Review the programme structure and add resource links. This is an administrative demo, not a secure multi-user console."/><div className="panel" style={{marginBottom:18}}><div className="eyebrow">COURSE AUTHORING</div><h2>Build and publish learning content</h2><p className="muted">Create lessons, quizzes and assignments for existing Nova programmes. Publishing makes the item visible to enrolled learners.</p><CourseAuthoring courses={courses}/></div><div className="stat-grid"><Stat label="Programmes" value={courses.length} icon="▦"/><Stat label="Learner enrolments" value={enrolled.length} icon="♙"/><Stat label="Resource records" value={resources.length} icon="▤"/><Stat label="Lessons in demo" value={totalLessons} icon="✓"/></div><div className="panel add-resource"><div className="eyebrow">RESOURCE MANAGEMENT</div><h2>Add a resource link</h2><input value={resourceTitle} onChange={e=>setResourceTitle(e.target.value)} placeholder="Resource title"/><input value={resourceUrl} onChange={e=>setResourceUrl(e.target.value)} placeholder="https://…"/><button className="primary" onClick={()=>{if(resourceTitle.trim()&&/^https?:\/\//.test(resourceUrl)){setResources(p=>[...p,{id:Date.now(),title:resourceTitle,kind:'Added resource',course:'General',url:resourceUrl,access:'Check access',note:'Added in the local demo workspace.'}]);setResourceTitle('');setResourceUrl('');setNotice('Resource added to this browser demo.')}}}>Add resource</button></div><div className="panel" style={{marginBottom:18}}><div className="eyebrow">ACADEMIC REVIEW</div><h2>Submitted lesson evidence</h2><EvidenceReview apiBase={apiBase}/></div><div className="panel"><div className="panel-title">Programme structure <span>7-year pathway</span></div>{courses.map(c=><div className="admin-course" key={c.id}><b>{c.year} — {c.title}</b><span>{c.discipline||"Computer Science"} · {c.lessons.length} lessons · {c.topics.length} topic groups</span></div>)}</div></>}
+   {page==='manage'&&role==='instructor'&&<><PageIntro eyebrow="INSTRUCTOR WORKSPACE" title="Course management" text="Create and publish live course content and course-specific resources. Instructor and administrator permissions are enforced by the Nova API."/><div className="panel" style={{marginBottom:18}}><div className="eyebrow">COURSE AUTHORING</div><h2>Build and publish learning content</h2><p className="muted">Create lessons, quizzes and assignments for existing Nova programmes. Publishing makes the item visible to enrolled learners.</p><CourseAuthoring courses={courses}/></div><div className="stat-grid"><Stat label="Published programmes" value={courses.length} icon="▦"/><Stat label="My enrolments" value={enrolled.length} icon="♙"/><Stat label="Published lesson records" value={totalLessons} icon="✓"/></div><CourseResourceManager apiBase={apiBase} onChange={()=>setCourseDetailsLoaded({})}/><div className="panel" style={{marginBottom:18}}><div className="eyebrow">ACADEMIC REVIEW</div><h2>Submitted lesson evidence</h2><EvidenceReview apiBase={apiBase}/></div><div className="panel"><div className="panel-title">Programme structure <span>7-year pathway</span></div>{courses.map(c=><div className="admin-course" key={c.id}><b>{c.year} — {c.title}</b><span>{c.discipline||"Computer Science"} · {c.lessons.length} lessons · {c.topics.length} topic groups</span></div>)}</div></>}
    <footer className="footer">Nova Knowledge Commons · Open learning, research and discovery across disciplines.<br/><span>Nova is an independent learning platform, not an accredited degree-awarding institution. Nova certificates document course completion only; they are not accredited degrees or professional licences. Academic learning aid only. Verify important claims against primary sources.</span></footer>
   </div></main></div>
 }
