@@ -372,7 +372,27 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 
-## Day 19: Integrated quantum systems and statistical-mechanics investigation
+## Day 19: Quantum information, noise channels and error correction
+
+**Learning outcomes:** Represent qubits and quantum gates; explain noise channels; describe the purpose and limits of quantum error correction.
+
+**Core study:** A qubit is a two-dimensional quantum state; gates are unitary operations on ideal closed systems. Real devices experience decoherence, control error, leakage and readout noise. Quantum error correction encodes logical information across entangled physical qubits so errors can be detected through syndromes without directly measuring the encoded logical state. Threshold theorems rely on assumptions about noise locality, independence and fault-tolerant operations; they do not mean arbitrary errors can be corrected without overhead.
+
+**Worked example:** A bit-flip code encodes |0⟩ as |000⟩ and |1⟩ as |111⟩. Majority voting can correct a single bit flip in this simplified model, but it does not correct arbitrary phase errors.
+
+**Guided practice:** Apply a Pauli X error to each codeword and calculate the syndrome for the three-qubit repetition code.
+
+**Independent work:** Compare bit-flip and phase-flip errors and explain why a quantum code must protect against both, along with measurement and gate faults.
+
+**Check:** Why can an error-correction code not simply measure the logical qubit to determine whether it is wrong?
+
+**Self-check answer:** Direct measurement would generally destroy the encoded quantum information; syndrome measurements reveal error information while preserving the logical state under the code's assumptions.
+
+**Study references:** IBM Quantum learning: https://learning.quantum.ibm.com/; MIT OCW 8.05: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/.
+
+**Evidence:** Submit a codeword/syndrome table and a short note identifying the noise assumptions and resource overhead.
+
+## Day 20: Integrated quantum systems and statistical-mechanics investigation
 
 **Learning outcomes:** Integrate quantum formalism, many-body statistics and open-system reasoning; defend analytical and computational claims.
 
