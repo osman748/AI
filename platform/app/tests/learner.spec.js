@@ -678,6 +678,12 @@ test("administrator can review and withdraw a learner enrolment without bypassin
     }
     await route.fulfill({ json: { enrollments: [enrollment()], nextCursor: null } });
   });
+  await page.route("**/api/admin/enrollments/*/status", async route => {
+    if (route.request().method() !== "PATCH") return route.fallback();
+    const body = route.request().postDataJSON();
+    enrollmentStatus = body.status;
+    await route.fulfill({ json: { enrollment: enrollment() } });
+  });
 
   await page.goto("/");
   await page.getByRole("button", { name: /Admin console/ }).click();
@@ -811,7 +817,8 @@ test("Arabic lesson text is rendered with bidirectional language semantics and l
       body: "## Script practice\n\nThe phrase أنا طالبٌ uses Arabic script and is read right-to-left."
     }]
   };
-  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [course] } }));
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{ ...course, lessons: [] }] } }));
+  await page.route("**/api/courses/language-arabic-msa", route => route.fulfill({ json: { course: { ...course, lessons: [{ id: "arabic-lesson-1", title: course.lessons[0].title, summary: course.lessons[0].summary, body: course.lessons[0].body }] } } }));
   await page.goto("/");
   await page.locator(".sidebar nav").getByRole("button", { name: "Language centre" }).click();
   await page.locator(".course-card").getByRole("button", { name: "View programme" }).click();
@@ -838,7 +845,8 @@ test("Mandarin lesson text preserves simplified Chinese language tags and speaki
       body: "## Greetings\n\n你好 (nǐ hǎo) is a common greeting."
     }]
   };
-  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [course] } }));
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{ ...course, lessons: [] }] } }));
+  await page.route("**/api/courses/language-mandarin-beginner", route => route.fulfill({ json: { course: { ...course, lessons: [{ id: "mandarin-lesson-1", title: course.lessons[0].title, summary: course.lessons[0].summary, body: course.lessons[0].body }] } } }));
   await page.goto("/");
   await page.locator(".sidebar nav").getByRole("button", { name: "Language centre" }).click();
   await page.locator(".course-card").getByRole("button", { name: "View programme" }).click();
