@@ -93,6 +93,8 @@ try {
   }
   if (!/published: false/.test(importer)) throw new Error("supplemental courses, mastery checks and assignments must remain unpublished pending sign-off");
   if (!/published: !spec\.createIfMissing/.test(importer)) throw new Error("supplemental lesson and lesson-quiz publication gate is missing");
+  if (!/course = await prisma\.course\.update/.test(importer)) throw new Error("existing supplemental course records are not forcibly unpublished");
+  if (!/existing\.published === !spec\.createIfMissing/.test(importer)) throw new Error("existing lesson publication state is not reconciled with the release gate");
   console.log("Supplemental publication gate: PASS (four new pathways and their learning assets remain unpublished).");
 } catch (error) {
   failed = true;
