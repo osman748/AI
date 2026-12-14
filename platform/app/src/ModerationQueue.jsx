@@ -25,6 +25,20 @@ export default function ModerationQueue({ apiBase }) {
 
   useEffect(() => { load(); }, [load]);
 
+  const downloadAttachment = async file => {
+    try {
+      const response = await fetch(apiBase + "/api/files/" + encodeURIComponent(file.id) + "/content", { headers });
+      if (!response.ok) throw new Error("Could not download " + file.fileName + ".");
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url; link.download = file.fileName; link.click();
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      setMessage(error.message || "Attachment download failed.");
+    }
+  };
+
   const review = async (submission, decision) => {
     const note = (feedback[submission.id] || "").trim();
     if (note.length < 20) {
@@ -60,7 +74,7 @@ export default function ModerationQueue({ apiBase }) {
       <p><b>Learner:</b> {submission.learner.name} · {submission.learner.email}</p>
       <p><b>Original grader:</b> {submission.grader?.name || "Unavailable"}</p>
       <div className="moderation-submission">{submission.content || "The learner submitted supporting attachments."}</div>
-      {submission.attachments?.length > 0 && <p className="muted">Attachments: {submission.attachments.map(file => file.fileName).join(", ")}</p>}
+      {submission.attachments?.length > 0 && <div className="moderation-attachments"><b>Submitted evidence</b>{submission.attachments.map(file => <button key={file.id} className="text-button" onClick={() => downloadAttachment(file)}>{file.fileName} · Download</button>)}</div>}
       <label>Independent moderation rationale
         <textarea value={feedback[submission.id] || ""} onChange={event => setFeedback(current => ({ ...current, [submission.id]: event.target.value }))} placeholder="Explain whether the rubric was applied consistently, whether the score is justified, and what must change if returning the work." rows={3}/>
       </label>
