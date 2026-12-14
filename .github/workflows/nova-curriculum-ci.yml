@@ -43,7 +43,45 @@ jobs:
         run: |
           python3 -m py_compile lessons/computer-science/digital-forensics/labs/case01_analyze.py
           python3 lessons/computer-science/digital-forensics/labs/case01_analyze.py lessons/computer-science/digital-forensics/labs/CASE-01-SYNTHETIC-EVIDENCE.json --out /tmp/nova-case01-audit
-          python3 -c 'import json,pathlib; p=pathlib.Path("/tmp/nova-case01-audit"); m=json.loads((p/"evidence_manifest.json").read_text()); assert m["event_count"] == 16, m; assert m["network_activity"] == "None. This parser performs offline file processing only."; assert (p/"normalised_timeline.csv").is_file(); print("Synthetic lab execution: PASS (16 events, manifest and timeline created).")'
+          python3 - <<'PY'
+          import csv
+          import hashlib
+          import json
+          from collections import Counter
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          out = Path("/tmp/nova-case01-audit")
+          dataset_path = Path("lessons/computer-science/digital-forensics/labs/CASE-01-SYNTHETIC-EVIDENCE.json")
+          raw = dataset_path.read_bytes()
+          case = json.loads(raw)
+          manifest = json.loads((out / "evidence_manifest.json").read_text(encoding="utf-8"))
+          with (out / "normalised_timeline.csv").open(newline="", encoding="utf-8") as stream:
+              rows = list(csv.DictReader(stream))
+
+          expected = {}
+          for item in case["evidenceItems"]:
+              for event in item["events"]:
+                  original = datetime.fromisoformat(event["timestamp"].replace("Z", "+00:00"))
+                  adjusted = original - timedelta(minutes=2) if item["source"] == "Synthetic endpoint event export" else original
+                  normalised = adjusted.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+                  expected[event["eventId"]] = (event["timestamp"], normalised)
+
+          actual_ids = [row["event_id"] for row in rows]
+          assert manifest["processing_status"] == "complete", manifest
+          assert manifest["source_event_count"] == 16, manifest
+          assert manifest["processed_event_count"] == 16, manifest
+          assert manifest["skipped_event_count"] == 0, manifest
+          assert manifest["duplicate_event_ids"] == [], manifest
+          assert manifest["warning_count"] == 0, manifest
+          assert Counter(actual_ids) == Counter(expected.keys()), (actual_ids, expected.keys())
+          for row in rows:
+              assert (row["original_timestamp"], row["normalised_utc"]) == expected[row["event_id"]], row
+          assert manifest["dataset_sha256"] == hashlib.sha256(raw).hexdigest(), manifest
+          assert manifest["timeline_sha256"] == hashlib.sha256((out / "normalised_timeline.csv").read_bytes()).hexdigest(), manifest
+          assert manifest["network_activity"] == "None. This parser performs offline file processing only."
+          print("Synthetic lab execution: PASS (all 16 event IDs reconciled; every original and normalised timestamp checked; input/output hashes verified).")
+          PY
       - name: Test forensic parser reconciliation on incomplete and duplicate synthetic records
         run: |
           python3 - <<'PY'
