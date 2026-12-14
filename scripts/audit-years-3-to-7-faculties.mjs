@@ -75,7 +75,8 @@ const coreMarkers = [
   [/\*\*Knowledge check:\*\*/i, "knowledge check"],
   [/\*\*Answer:\*\*/i, "answer rationale"],
   [/\*\*Evidence:\*\*/i, "assessable evidence"],
-  [/\*\*Extended classroom studio/i, "extended classroom studio"]
+  [/\*\*Extended classroom studio/i, "extended classroom studio"],
+  [/\*\*Recommended reading:\*\*/i, "recommended reading"]
 ];
 if (commonCoreDays.length !== 20) {
   console.error("Year 7 CS common core: FAIL — expected 20 daily lessons, found " + commonCoreDays.length);
