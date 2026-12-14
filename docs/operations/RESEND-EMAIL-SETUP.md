@@ -1,45 +1,22 @@
-# Resend email configuration for Nova
+# Resend email configuration — optional legacy alternative
 
-Nova's API already contains Resend delivery for account verification, verification resend, password recovery and support forwarding. The production service is not yet configured: its Render environment currently has no RESEND_API_KEY or EMAIL_FROM. Do not describe email as live until the readiness endpoint reports emailConfigured=true.
+**Current status (14 December 2026):** Nova's production API is configured to use the Google Apps Script Gmail bridge. The readiness endpoint reports `emailConfigured: true`. Resend is not the active transport.
 
-## Required production settings
+Do not add a Resend API key or sender address merely to make readiness green; the Google bridge already supplies the configured email path. See `docs/operations/EMAIL-DELIVERY-STATUS-2026-12-14.md` for the live status and support-forwarding gap.
 
-Configure these on the Render **nova-api** service. Merge settings; never replace the complete environment-variable set.
+## When Resend would be appropriate
 
-- RESEND_API_KEY — a restricted Resend API key with permission to send email.
-- EMAIL_FROM — a sender address on a domain verified in the Resend account, formatted as `Nova <no-reply@your-verified-domain.example>`.
-- FRONTEND_ORIGIN — the deployed Nova frontend URL (already configured).
-- NOVA_SUPPORT_EMAIL — optional support destination; set only after deciding which monitored inbox receives support requests.
-- REQUIRE_EMAIL_VERIFICATION — set to `1` only after live delivery has been tested to an address outside the Resend account owner's address.
+Use Resend only if the Nova operator chooses to replace or supplement the Gmail bridge and controls a domain that Resend accepts for sending. A branded sender such as `no-reply@your-domain.example` requires a domain the operator owns and verifies through the DNS records Resend supplies. Do not invent DNS records, use a public/shared subdomain as proof of ownership, or claim verification without checking the provider dashboard.
 
-## Domain and test-sender constraints
+## Safe migration sequence
 
-A production sender must use a domain the Nova operator controls and has verified in Resend by publishing the DNS records Resend supplies. Do not invent DNS records or claim verification without checking the Resend dashboard.
+1. Confirm that the operator controls the sending domain and can publish its DNS records.
+2. Verify the domain in Resend and create a restricted sending-only API key.
+3. Add `RESEND_API_KEY` and `EMAIL_FROM` directly to Render > nova-api > Environment. Preserve the existing Google bridge variables until the replacement path has been tested.
+4. The API prefers the Google bridge whenever it is configured. To switch to Resend, the operator must deliberately remove or disable the bridge configuration only after approving the migration and confirming a rollback path.
+5. Deploy and check `/api/health/ready`. Send a controlled verification and password-reset message to an intended external recipient, check provider delivery events and the recipient inbox, and test expiry and single-use behaviour.
+6. Keep mandatory email verification disabled until delivery has been proven. Do not paste provider secrets into chat, source control, issues or client-side code.
 
-Resend's shared test sender (for example, `onboarding@resend.dev`) is suitable only for provider testing and is restricted; it is not a substitute for a verified production sender that can deliver to arbitrary Nova learners. Do not use it to claim that learner verification and password recovery are production-ready.
+## Current support setting
 
-If Nova does not yet have a domain, leave mandatory email verification disabled. Registration must remain usable, and the UI/API should clearly explain that email-dependent recovery is temporarily unavailable rather than silently promising delivery.
-
-## Safe activation sequence
-
-1. Sign in to the Nova Resend account and inspect Domains. Reuse a domain already owned and verified by the operator if one exists. Otherwise the operator must acquire/control a domain before production email can be activated.
-2. In Resend, create a sending-only API key. Never paste it into chat, source control, a curriculum file, a browser URL or a public issue.
-3. In Render > nova-api > Environment, add RESEND_API_KEY and EMAIL_FROM. Add NOVA_SUPPORT_EMAIL only if the destination inbox is confirmed. Preserve all existing variables.
-4. Deploy the API and check `/api/health/ready`. Confirm `features.emailConfigured` is true. If support forwarding is enabled, confirm `features.supportForwardingConfigured` is true.
-5. Send a controlled verification and password-reset test to an address permitted by the verified domain configuration. Check Resend delivery events and the recipient inbox, including spam.
-6. Only after successful tests, set REQUIRE_EMAIL_VERIFICATION=1 and deploy again. Test new registration, resend verification, expired/used token handling, password reset and support forwarding.
-7. Record the domain, sender, verification date, test results and key rotation owner in the private operations register. Never record the API key value.
-
-## Current blocker
-
-The connected Render API service currently has neither RESEND_API_KEY nor EMAIL_FROM. No Resend browser sign-in is available in the connected browser sessions, and the user has not supplied a verified sending domain. Therefore Nova email cannot be activated safely by changing code alone. The account owner must sign in to Resend and provide/verify a domain they control; the secret itself should be entered directly in Render.
-
-## Operational acceptance criteria
-
-- Readiness reports emailConfigured=true.
-- A real message is accepted by Resend and delivered to an intended recipient.
-- Verification links expire and cannot be reused.
-- Password-reset links expire and cannot be reused.
-- Registration remains available if email verification is not enabled.
-- Support forwarding is reported as configured only when both sender and destination exist.
-- API logs and responses never expose API keys or raw authentication tokens.
+Support-ticket forwarding is not enabled because `NOVA_SUPPORT_EMAIL` is not configured. The in-platform support queue remains available. Configure a monitored support recipient only after the Nova operator explicitly designates the destination inbox.
