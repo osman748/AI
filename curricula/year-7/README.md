@@ -25,3 +25,20 @@ Technical monograph/preprint, Overleaf/LaTeX, publication/indexing workflow, Git
 
 ## Publication status
 Source scope transcribed. Track-specific syllabi, lab environments, residency partner requirements, publication ethics and capstone assessment rubrics remain to be developed. This blueprint does not confer accreditation or professional certification.
+
+## Additional faculties — Year 7 research and capstone
+
+The eight non-CS Year 7 courses now have dedicated 20-day final-year research and capstone programmes. Each course moves from a research question and method through evidence, analysis, dissertation construction, review and oral defence.
+
+| Faculty | Final-year programme | Review record |
+|---|---|---|
+| Mathematics | [20-day dissertation and proof research](../../lessons/mathematics/year-7/TEACHING-EXPANSION.md) | [Two-pass review](../../lessons/mathematics/year-7/REVIEW-LOG.md) |
+| Physics | [20-day experimental research and thesis defence](../../lessons/physics/year-7/TEACHING-EXPANSION.md) | [Two-pass review](../../lessons/physics/year-7/REVIEW-LOG.md) |
+| Engineering | [20-day design, safety and professional capstone](../../lessons/engineering/year-7/TEACHING-EXPANSION.md) | [Two-pass review](../../lessons/engineering/year-7/REVIEW-LOG.md) |
+| Chemistry | [20-day synthesis and analytical research](../../lessons/chemistry/year-7/TEACHING-EXPANSION.md) | [Two-pass review](../../lessons/chemistry/year-7/REVIEW-LOG.md) |
+| Biology | [20-day functional validation and biosafety research](../../lessons/biology/year-7/TEACHING-EXPANSION.md) | [Two-pass review](../../lessons/biology/year-7/REVIEW-LOG.md) |
+| Arts & Humanities | [20-day dissertation and public humanities](../../lessons/arts-humanities/year-7/TEACHING-EXPANSION.md) | [Two-pass review](../../lessons/arts-humanities/year-7/REVIEW-LOG.md) |
+| Social Sciences | [20-day causal evaluation and policy defence](../../lessons/social-sciences/year-7/TEACHING-EXPANSION.md) | [Two-pass review](../../lessons/social-sciences/year-7/REVIEW-LOG.md) |
+| Business & Management | [20-day strategic leadership and enterprise capstone](../../lessons/business-management/year-7/TEACHING-EXPANSION.md) | [Two-pass review](../../lessons/business-management/year-7/REVIEW-LOG.md) |
+
+**Project release gate:** Each learner's actual thesis or capstone still requires a named supervisor, approved proposal, appropriate ethics/safety/legal permissions, verified sources and assessment moderation. The instructional files are not accredited qualifications.
