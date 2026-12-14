@@ -37,7 +37,9 @@ It analyses how practices and categories emerge through contingent power relatio
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the source/corpus register for **Genealogy, discourse and critical theory**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 02: Decolonial knowledge systems and epistemic justice
+Retain the source/corpus register for **Genealogy, discourse and critical theory**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 02: Decolonial knowledge systems and epistemic justice
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain decolonial knowledge systems and epistemic justice, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -68,7 +70,9 @@ Its aim is critical plurality and accountability, not a new exclusionary orthodo
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the source/corpus register for **Decolonial knowledge systems and epistemic justice**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 03: Comparative literature and world literary systems
+Retain the source/corpus register for **Decolonial knowledge systems and epistemic justice**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 03: Comparative literature and world literary systems
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain comparative literature and world literary systems, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -99,7 +103,9 @@ Translation availability, publishing power and language selection shape which wo
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the source/corpus register for **Comparative literature and world literary systems**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 04: Oral history, memory and testimony
+Retain the source/corpus register for **Comparative literature and world literary systems**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 04: Oral history, memory and testimony
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain oral history, memory and testimony, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -130,7 +136,9 @@ Memory, interviewer prompts, social context and later interpretation shape testi
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the source/corpus register for **Oral history, memory and testimony**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 05: Archive theory and archival silences
+Retain the source/corpus register for **Oral history, memory and testimony**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 05: Archive theory and archival silences
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain archive theory and archival silences, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -161,7 +169,9 @@ An absence produced or reinforced by collection, preservation, description, acce
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the source/corpus register for **Archive theory and archival silences**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 06: Restitution, repatriation and cultural property
+Retain the source/corpus register for **Archive theory and archival silences**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 06: Restitution, repatriation and cultural property
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain restitution, repatriation and cultural property, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -192,7 +202,9 @@ It establishes historical evidence, but justice, law, community claims and insti
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the source/corpus register for **Restitution, repatriation and cultural property**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 07: Aesthetics, materiality and sensory interpretation
+Retain the source/corpus register for **Restitution, repatriation and cultural property**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 07: Aesthetics, materiality and sensory interpretation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain aesthetics, materiality and sensory interpretation, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -223,7 +235,9 @@ Condition reflects use, damage and conservation history; it does not directly re
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the source/corpus register for **Aesthetics, materiality and sensory interpretation**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 08: Performance, embodiment and cultural transmission
+Retain the source/corpus register for **Aesthetics, materiality and sensory interpretation**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 08: Performance, embodiment and cultural transmission
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain performance, embodiment and cultural transmission, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -254,7 +268,9 @@ Embodied practice, improvisation, audience relation and situated meaning may not
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the source/corpus register for **Performance, embodiment and cultural transmission**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 09: Religion, ritual and lived practice
+Retain the source/corpus register for **Performance, embodiment and cultural transmission**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 09: Religion, ritual and lived practice
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain religion, ritual and lived practice, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -285,7 +301,9 @@ Access, language, positionality and sacred boundaries limit what can be observed
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the source/corpus register for **Religion, ritual and lived practice**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 10: Philosophy of history and historical explanation
+Retain the source/corpus register for **Religion, ritual and lived practice**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 10: Philosophy of history and historical explanation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain philosophy of history and historical explanation, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -316,7 +334,9 @@ Context shapes conditions and meaning; causal claims require mechanisms and evid
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the source/corpus register for **Philosophy of history and historical explanation**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 11: Digital archives and linked cultural data
+Retain the source/corpus register for **Philosophy of history and historical explanation**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 11: Digital archives and linked cultural data
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain digital archives and linked cultural data, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -347,7 +367,9 @@ Digitisation inherits selection, description and rights decisions from the sourc
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the source/corpus register for **Digital archives and linked cultural data**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 12: Digital text analysis and corpus critique
+Retain the source/corpus register for **Digital archives and linked cultural data**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 12: Digital text analysis and corpus critique
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain digital text analysis and corpus critique, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -378,7 +400,9 @@ It can systematically distort language, names and counts, especially across scri
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the source/corpus register for **Digital text analysis and corpus critique**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 13: Translation theory and multilingual interpretation
+Retain the source/corpus register for **Digital text analysis and corpus critique**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 13: Translation theory and multilingual interpretation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain translation theory and multilingual interpretation, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -409,7 +433,9 @@ Removing ambiguity can impose an interpretation not warranted by the source text
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the source/corpus register for **Translation theory and multilingual interpretation**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 14: Gender, class and intersectional interpretation
+Retain the source/corpus register for **Translation theory and multilingual interpretation**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 14: Gender, class and intersectional interpretation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain gender, class and intersectional interpretation, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -440,7 +466,9 @@ Each category contains historical and material differences; interactions vary by
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the source/corpus register for **Gender, class and intersectional interpretation**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 15: Environmental humanities and multispecies thought
+Retain the source/corpus register for **Gender, class and intersectional interpretation**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 15: Environmental humanities and multispecies thought
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain environmental humanities and multispecies thought, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -471,7 +499,9 @@ Interpretive insight should be connected to ecological data and material process
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the source/corpus register for **Environmental humanities and multispecies thought**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 16: Public history, museums and community curation
+Retain the source/corpus register for **Environmental humanities and multispecies thought**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 16: Public history, museums and community curation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain public history, museums and community curation, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -502,7 +532,9 @@ Meaningful participation can shape selection, interpretation, governance and con
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the source/corpus register for **Public history, museums and community curation**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 17: Ethics of representation and cultural appropriation
+Retain the source/corpus register for **Public history, museums and community curation**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 17: Ethics of representation and cultural appropriation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain ethics of representation and cultural appropriation, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -533,7 +565,9 @@ Effects, power asymmetry, context and the represented community's interests also
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the source/corpus register for **Ethics of representation and cultural appropriation**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 18: Scholarly editing and textual transmission
+Retain the source/corpus register for **Ethics of representation and cultural appropriation**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 18: Scholarly editing and textual transmission
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain scholarly editing and textual transmission, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -564,7 +598,9 @@ Readers need to distinguish witness evidence from editorial intervention and eva
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the source/corpus register for **Scholarly editing and textual transmission**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 19: Research design, positionality and collaborative scholarship
+Retain the source/corpus register for **Scholarly editing and textual transmission**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 19: Research design, positionality and collaborative scholarship
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain research design, positionality and collaborative scholarship, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -595,7 +631,9 @@ It explains how standpoint and institutional position shape access, interpretati
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the source/corpus register for **Research design, positionality and collaborative scholarship**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 20: Integrated public humanities capstone
+Retain the source/corpus register for **Research design, positionality and collaborative scholarship**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 20: Integrated public humanities capstone
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain integrated public humanities capstone, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
