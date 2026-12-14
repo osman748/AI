@@ -177,6 +177,15 @@ Consider φ:Z→Z₆ given by φ(k)=2k mod 6. It preserves addition because φ(a
 
 **Evidence:** Submit a proof or derivation, a worked calculation and a short note identifying one assumption or numerical limitation.
 
+
+**Second worked example — orbit-stabiliser:**
+
+Let the rotation group C₄ act on the four vertices of a square. The orbit of any vertex contains all four vertices, while the stabiliser of that vertex contains only the identity. Orbit-stabiliser gives |Orb(v)|=|C₄|/|Stab(v)|=4/1=4. If the full dihedral group D₄ acts instead, the stabiliser of a vertex has two elements (identity and the reflection through the diagonal containing that vertex), so the orbit still has size 8/2=4. The calculation depends on the action and the chosen point.
+
+**Counting application:** Burnside's lemma counts orbits by averaging the number of fixed points over group elements. For colourings of a square, rotations and reflections identify arrangements that differ only by symmetry. List each group element, count its fixed colourings and average. State whether reflections are included; the rotation group and full dihedral group give different equivalence classes.
+
+**Common misconception:** The orbit-stabiliser formula is not a statement that every point has the same stabiliser. Different points can have different stabiliser subgroups, although points in the same orbit have stabilisers of equal size.
+
 ## Day 07: Rings, subrings and ideals
 
 **Learning outcomes:** Define rings and subrings; distinguish units, zero divisors and integral domains; test ideal conditions.
@@ -196,6 +205,15 @@ Consider φ:Z→Z₆ given by φ(k)=2k mod 6. It preserves addition because φ(a
 **Study references:** MIT OCW 18.701 Algebra I, rings and fields: https://ocw.mit.edu/courses/18-701-algebra-i-fall-2010/pages/readings; Algebra I course: https://ocw.mit.edu/courses/18-701-algebra-i-fall-2010/. MIT OpenCourseWare materials are free to read; verify the item-level licence and exact assigned lecture before redistribution.
 
 **Evidence:** Submit a proof or derivation, a worked calculation and a short note identifying one assumption or numerical limitation.
+
+
+**Second worked example — ideals and quotient rings:**
+
+In Z, the subset 6Z is an ideal: it is an additive subgroup, and multiplying a multiple of 6 by any integer remains a multiple of 6. The quotient ring Z/6Z has six residue classes. It is not a field because the nonzero class [2] is a zero divisor: [2][3]=[0]. This example links ideals to quotient construction and shows that quotienting a ring does not automatically produce a field.
+
+**Kernel connection:** For a ring homomorphism φ:R→S, the kernel is an ideal of R. If a∈ker φ and r∈R, then φ(ra)=φ(r)φ(a)=φ(r)·0=0, so ra∈ker φ. Additive closure follows from homomorphism preservation of addition. The kernel therefore satisfies the absorption property required of an ideal.
+
+**Common misconception:** A subring is not automatically an ideal. An ideal must absorb multiplication by every element of the ambient ring, not only by elements already inside the subset.
 
 ## Day 08: Integral domains, fields and modular arithmetic
 
@@ -217,6 +235,15 @@ Consider φ:Z→Z₆ given by φ(k)=2k mod 6. It preserves addition because φ(a
 
 **Evidence:** Submit a proof or derivation, a worked calculation and a short note identifying one assumption or numerical limitation.
 
+
+**Second worked example — inverses modulo a prime:**
+
+Find the inverse of 3 modulo 7. The extended Euclidean algorithm gives 7=2·3+1, hence 1=7−2·3. Reducing modulo 7 yields 3(−2)≡1 mod 7, so the inverse of 3 is 5. In a prime modulus every nonzero residue is relatively prime to the modulus and therefore has an inverse. For composite n, a residue a is invertible exactly when gcd(a,n)=1.
+
+**Why finite integral domains are fields:** Let D be a finite integral domain and take a nonzero a∈D. The map m_a:D→D defined by m_a(x)=ax is injective: if ax=ay, then a(x−y)=0, and the absence of zero divisors with a≠0 implies x=y. An injective map from a finite set to itself is surjective, so 1 lies in the image. Thus there is x with ax=1, and every nonzero element has an inverse. Finiteness is used to turn injectivity into surjectivity.
+
+**Common misconception:** The statement “every nonzero element has an inverse” characterises a field only with the relevant ring axioms and commutativity convention; do not omit the underlying structure.
+
 ## Day 09: Polynomial rings, factorisation and algebraic structure
 
 **Learning outcomes:** Work with polynomial rings; use the division algorithm; distinguish irreducibility from having no obvious roots.
@@ -237,6 +264,15 @@ Consider φ:Z→Z₆ given by φ(k)=2k mod 6. It preserves addition because φ(a
 
 **Evidence:** Submit a proof or derivation, a worked calculation and a short note identifying one assumption or numerical limitation.
 
+
+**Second worked example — irreducibility depends on the field:**
+
+The polynomial x²+1 has no real root, so it is irreducible in R[x]. In C[x], however, x²+1=(x−i)(x+i), so it is reducible. Conversely, x²−2 is irreducible in Q[x] because a reducible quadratic over Q would have a rational root, but it factors in R[x] as (x−√2)(x+√2). The coefficient field is part of the statement of irreducibility.
+
+**Proof strategy:** For a quadratic over a field, reducibility is equivalent to having a root in that field. For higher-degree polynomials, absence of a root is not sufficient: a quartic may factor into two quadratics without having a linear factor. Use the rational-root theorem, modular reductions or other irreducibility criteria only under their stated hypotheses.
+
+**Common misconception:** “It has no obvious roots” is not an irreducibility proof. State the coefficient field and use a valid criterion for the degree and polynomial under study.
+
 ## Day 10: Vector spaces, bases, dimension and direct sums
 
 **Learning outcomes:** Prove vector-space properties; test linear independence; construct bases and compute dimension.
@@ -256,6 +292,15 @@ Consider φ:Z→Z₆ given by φ(k)=2k mod 6. It preserves addition because φ(a
 **Study references:** MIT OCW 18.06SC Linear Algebra: https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/; MIT OCW 18.701 Algebra I: https://ocw.mit.edu/courses/18-701-algebra-i-fall-2010/. MIT OpenCourseWare materials are free to read; verify the item-level licence and exact assigned lecture before redistribution.
 
 **Evidence:** Submit a proof or derivation, a worked calculation and a short note identifying one assumption or numerical limitation.
+
+
+**Second worked example — polynomial vector space:**
+
+The set P₂(R) of real polynomials of degree at most two is a vector space over R. The set {1,x,x²} spans it because every element has the form a+bx+cx². It is linearly independent because a polynomial that is identically zero has all coefficients zero. Therefore it is a basis and dim P₂(R)=3. The subset of polynomials with zero constant term is a subspace with basis {x,x²} and dimension two.
+
+**Direct sum:** Let U={(a,b,0):a,b∈R} and W={(0,0,c):c∈R} in R³. Every vector (a,b,c) decomposes uniquely as (a,b,0)+(0,0,c), and U∩W={0}. Hence R³=U⊕W. If the intersection is nontrivial, the decomposition need not be unique.
+
+**Common misconception:** A spanning set need not be a basis if it is linearly dependent. A linearly independent set need not span the whole space. Both properties are required.
 
 ## Day 11: Linear maps, kernel, image and rank-nullity
 
