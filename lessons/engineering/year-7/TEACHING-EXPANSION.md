@@ -14,7 +14,7 @@ By the end of this session, learners should be able to explain problem definitio
 **Core study:**
 Translate a complex need into measurable requirements, operating context and stakeholder constraints. Define the engineered system, users and stakeholders, functional requirements, operating envelope, interfaces, loads, environmental conditions and constraints. Distinguish requirements from design choices and measured performance from simulated predictions. Record material and component provenance, standards, software versions, manufacturing assumptions, test conditions, uncertainty sources and configuration changes.
 
-Engineering evidence must preserve a traceable chain from stakeholder need and requirement to architecture, design calculation, simulation, prototype or test, verification result and accepted limitation. State the load cases, safety factors, boundary conditions, material properties, tolerances, operating environment and applicable standards. Do not generalise beyond the tested configuration or duty cycle. If evidence is incomplete, identify the additional analysis or test required before the design can be accepted.
+For **Problem definition and stakeholder requirements**, translate the research problem into stakeholder needs, measurable requirements, constraints, interfaces and acceptance criteria. Compare design concepts using explicit decision weights, safety and lifecycle constraints; maintain traceability from requirement to analysis and test. State load cases, tolerances, material/environment assumptions, failure modes and verification evidence. A prototype or simulation is not validated until it is tested against an independent criterion.
 
 **Worked example:**
 Convert stakeholder statements into verifiable performance, safety and maintainability requirements. Show design calculations, assumptions, units, load cases and applicable safety factors. Check dimensional consistency, boundary conditions, tolerances and sensitivity to uncertain inputs. Compare analytical estimates with simulation or test evidence, and explain discrepancies rather than tuning the result without justification.
@@ -37,9 +37,7 @@ A requirement needs an observable acceptance criterion so design and test result
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 02: Systems architecture and interface control
+For **Problem definition and stakeholder requirements**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 02: Systems architecture and interface control
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain systems architecture and interface control, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -47,7 +45,7 @@ By the end of this session, learners should be able to explain systems architect
 **Core study:**
 Partition a system into subsystems, define interfaces and allocate performance, safety and data requirements. Define the engineered system, users and stakeholders, functional requirements, operating envelope, interfaces, loads, environmental conditions and constraints. Distinguish requirements from design choices and measured performance from simulated predictions. Record material and component provenance, standards, software versions, manufacturing assumptions, test conditions, uncertainty sources and configuration changes.
 
-Engineering evidence must preserve a traceable chain from stakeholder need and requirement to architecture, design calculation, simulation, prototype or test, verification result and accepted limitation. State the load cases, safety factors, boundary conditions, material properties, tolerances, operating environment and applicable standards. Do not generalise beyond the tested configuration or duty cycle. If evidence is incomplete, identify the additional analysis or test required before the design can be accepted.
+For **Systems architecture and interface control**, translate the research problem into stakeholder needs, measurable requirements, constraints, interfaces and acceptance criteria. Compare design concepts using explicit decision weights, safety and lifecycle constraints; maintain traceability from requirement to analysis and test. State load cases, tolerances, material/environment assumptions, failure modes and verification evidence. A prototype or simulation is not validated until it is tested against an independent criterion.
 
 **Worked example:**
 Create a block/interface diagram and identify coupling, failure propagation and ownership boundaries. Show design calculations, assumptions, units, load cases and applicable safety factors. Check dimensional consistency, boundary conditions, tolerances and sensitivity to uncertain inputs. Compare analytical estimates with simulation or test evidence, and explain discrepancies rather than tuning the result without justification.
@@ -70,9 +68,7 @@ Undocumented interfaces cause integration failures even when each subsystem meet
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 03: Concept selection and decision analysis
+For **Systems architecture and interface control**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 03: Concept selection and decision analysis
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain concept selection and decision analysis, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -80,7 +76,7 @@ By the end of this session, learners should be able to explain concept selection
 **Core study:**
 Compare design alternatives using weighted criteria, uncertainty, lifecycle cost and sensitivity. Define the engineered system, users and stakeholders, functional requirements, operating envelope, interfaces, loads, environmental conditions and constraints. Distinguish requirements from design choices and measured performance from simulated predictions. Record material and component provenance, standards, software versions, manufacturing assumptions, test conditions, uncertainty sources and configuration changes.
 
-Engineering evidence must preserve a traceable chain from stakeholder need and requirement to architecture, design calculation, simulation, prototype or test, verification result and accepted limitation. State the load cases, safety factors, boundary conditions, material properties, tolerances, operating environment and applicable standards. Do not generalise beyond the tested configuration or duty cycle. If evidence is incomplete, identify the additional analysis or test required before the design can be accepted.
+For **Concept selection and decision analysis**, translate the research problem into stakeholder needs, measurable requirements, constraints, interfaces and acceptance criteria. Compare design concepts using explicit decision weights, safety and lifecycle constraints; maintain traceability from requirement to analysis and test. State load cases, tolerances, material/environment assumptions, failure modes and verification evidence. A prototype or simulation is not validated until it is tested against an independent criterion.
 
 **Worked example:**
 Evaluate two architectures with a multi-criteria decision matrix and test weight sensitivity. Show design calculations, assumptions, units, load cases and applicable safety factors. Check dimensional consistency, boundary conditions, tolerances and sensitivity to uncertain inputs. Compare analytical estimates with simulation or test evidence, and explain discrepancies rather than tuning the result without justification.
@@ -103,9 +99,7 @@ Small changes in subjective weights can reverse rankings and expose a fragile de
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 04: Risk analysis, FMEA and fault trees
+For **Concept selection and decision analysis**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 04: Risk analysis, FMEA and fault trees
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain risk analysis, fmea and fault trees, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -113,7 +107,7 @@ By the end of this session, learners should be able to explain risk analysis, fm
 **Core study:**
 Use failure modes, effects, severity, occurrence, detectability and fault-tree logic to prioritise risk. Define the engineered system, users and stakeholders, functional requirements, operating envelope, interfaces, loads, environmental conditions and constraints. Distinguish requirements from design choices and measured performance from simulated predictions. Record material and component provenance, standards, software versions, manufacturing assumptions, test conditions, uncertainty sources and configuration changes.
 
-Engineering evidence must preserve a traceable chain from stakeholder need and requirement to architecture, design calculation, simulation, prototype or test, verification result and accepted limitation. State the load cases, safety factors, boundary conditions, material properties, tolerances, operating environment and applicable standards. Do not generalise beyond the tested configuration or duty cycle. If evidence is incomplete, identify the additional analysis or test required before the design can be accepted.
+For **Risk analysis, FMEA and fault trees**, translate the research problem into stakeholder needs, measurable requirements, constraints, interfaces and acceptance criteria. Compare design concepts using explicit decision weights, safety and lifecycle constraints; maintain traceability from requirement to analysis and test. State load cases, tolerances, material/environment assumptions, failure modes and verification evidence. A prototype or simulation is not validated until it is tested against an independent criterion.
 
 **Worked example:**
 Construct an FMEA for a critical subsystem and identify common-cause failures. Show design calculations, assumptions, units, load cases and applicable safety factors. Check dimensional consistency, boundary conditions, tolerances and sensitivity to uncertain inputs. Compare analytical estimates with simulation or test evidence, and explain discrepancies rather than tuning the result without justification.
@@ -136,9 +130,7 @@ They are prioritisation aids; ordinal scales and multiplication can conceal diff
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 05: Standards, regulation and design compliance
+For **Risk analysis, FMEA and fault trees**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 05: Standards, regulation and design compliance
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain standards, regulation and design compliance, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -146,7 +138,7 @@ By the end of this session, learners should be able to explain standards, regula
 **Core study:**
 Identify applicable standards, jurisdictional requirements and conformity evidence before detailed design. Define the engineered system, users and stakeholders, functional requirements, operating envelope, interfaces, loads, environmental conditions and constraints. Distinguish requirements from design choices and measured performance from simulated predictions. Record material and component provenance, standards, software versions, manufacturing assumptions, test conditions, uncertainty sources and configuration changes.
 
-Engineering evidence must preserve a traceable chain from stakeholder need and requirement to architecture, design calculation, simulation, prototype or test, verification result and accepted limitation. State the load cases, safety factors, boundary conditions, material properties, tolerances, operating environment and applicable standards. Do not generalise beyond the tested configuration or duty cycle. If evidence is incomplete, identify the additional analysis or test required before the design can be accepted.
+For **Standards, regulation and design compliance**, translate the research problem into stakeholder needs, measurable requirements, constraints, interfaces and acceptance criteria. Compare design concepts using explicit decision weights, safety and lifecycle constraints; maintain traceability from requirement to analysis and test. State load cases, tolerances, material/environment assumptions, failure modes and verification evidence. A prototype or simulation is not validated until it is tested against an independent criterion.
 
 **Worked example:**
 Map system functions to applicable safety, EMC, electrical or structural requirements. Show design calculations, assumptions, units, load cases and applicable safety factors. Check dimensional consistency, boundary conditions, tolerances and sensitivity to uncertain inputs. Compare analytical estimates with simulation or test evidence, and explain discrepancies rather than tuning the result without justification.
@@ -169,9 +161,7 @@ Requirements and test methods change between editions; compliance claims depend 
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 06: Detailed design and engineering calculations
+For **Standards, regulation and design compliance**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 06: Detailed design and engineering calculations
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain detailed design and engineering calculations, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -179,7 +169,7 @@ By the end of this session, learners should be able to explain detailed design a
 **Core study:**
 Derive loads, stresses, thermal, electrical and control requirements with margins and uncertainty. Define the engineered system, users and stakeholders, functional requirements, operating envelope, interfaces, loads, environmental conditions and constraints. Distinguish requirements from design choices and measured performance from simulated predictions. Record material and component provenance, standards, software versions, manufacturing assumptions, test conditions, uncertainty sources and configuration changes.
 
-Engineering evidence must preserve a traceable chain from stakeholder need and requirement to architecture, design calculation, simulation, prototype or test, verification result and accepted limitation. State the load cases, safety factors, boundary conditions, material properties, tolerances, operating environment and applicable standards. Do not generalise beyond the tested configuration or duty cycle. If evidence is incomplete, identify the additional analysis or test required before the design can be accepted.
+For **Detailed design and engineering calculations**, translate the research problem into stakeholder needs, measurable requirements, constraints, interfaces and acceptance criteria. Compare design concepts using explicit decision weights, safety and lifecycle constraints; maintain traceability from requirement to analysis and test. State load cases, tolerances, material/environment assumptions, failure modes and verification evidence. A prototype or simulation is not validated until it is tested against an independent criterion.
 
 **Worked example:**
 Complete a worked sizing calculation and trace material/property data to a source. Show design calculations, assumptions, units, load cases and applicable safety factors. Check dimensional consistency, boundary conditions, tolerances and sensitivity to uncertain inputs. Compare analytical estimates with simulation or test evidence, and explain discrepancies rather than tuning the result without justification.
@@ -202,9 +192,7 @@ Margin must reflect uncertainty, failure consequence, standards and operating va
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 07: Prototype planning and design for manufacture
+For **Detailed design and engineering calculations**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 07: Prototype planning and design for manufacture
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain prototype planning and design for manufacture, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -212,7 +200,7 @@ By the end of this session, learners should be able to explain prototype plannin
 **Core study:**
 Plan prototypes, tolerances, assembly, serviceability and manufacturability across the product lifecycle. Define the engineered system, users and stakeholders, functional requirements, operating envelope, interfaces, loads, environmental conditions and constraints. Distinguish requirements from design choices and measured performance from simulated predictions. Record material and component provenance, standards, software versions, manufacturing assumptions, test conditions, uncertainty sources and configuration changes.
 
-Engineering evidence must preserve a traceable chain from stakeholder need and requirement to architecture, design calculation, simulation, prototype or test, verification result and accepted limitation. State the load cases, safety factors, boundary conditions, material properties, tolerances, operating environment and applicable standards. Do not generalise beyond the tested configuration or duty cycle. If evidence is incomplete, identify the additional analysis or test required before the design can be accepted.
+For **Prototype planning and design for manufacture**, translate the research problem into stakeholder needs, measurable requirements, constraints, interfaces and acceptance criteria. Compare design concepts using explicit decision weights, safety and lifecycle constraints; maintain traceability from requirement to analysis and test. State load cases, tolerances, material/environment assumptions, failure modes and verification evidence. A prototype or simulation is not validated until it is tested against an independent criterion.
 
 **Worked example:**
 Compare a rapid prototype with a production-intent design and identify what each validates. Show design calculations, assumptions, units, load cases and applicable safety factors. Check dimensional consistency, boundary conditions, tolerances and sensitivity to uncertain inputs. Compare analytical estimates with simulation or test evidence, and explain discrepancies rather than tuning the result without justification.
@@ -235,9 +223,7 @@ Material variation, tolerances, process capability, supply chain and assembly co
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 08: Simulation, verification and model credibility
+For **Prototype planning and design for manufacture**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 08: Simulation, verification and model credibility
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain simulation, verification and model credibility, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -245,7 +231,7 @@ By the end of this session, learners should be able to explain simulation, verif
 **Core study:**
 Verify numerical models and validate them against measurements or trusted benchmarks. Define the engineered system, users and stakeholders, functional requirements, operating envelope, interfaces, loads, environmental conditions and constraints. Distinguish requirements from design choices and measured performance from simulated predictions. Record material and component provenance, standards, software versions, manufacturing assumptions, test conditions, uncertainty sources and configuration changes.
 
-Engineering evidence must preserve a traceable chain from stakeholder need and requirement to architecture, design calculation, simulation, prototype or test, verification result and accepted limitation. State the load cases, safety factors, boundary conditions, material properties, tolerances, operating environment and applicable standards. Do not generalise beyond the tested configuration or duty cycle. If evidence is incomplete, identify the additional analysis or test required before the design can be accepted.
+For **Simulation, verification and model credibility**, translate the research problem into stakeholder needs, measurable requirements, constraints, interfaces and acceptance criteria. Compare design concepts using explicit decision weights, safety and lifecycle constraints; maintain traceability from requirement to analysis and test. State load cases, tolerances, material/environment assumptions, failure modes and verification evidence. A prototype or simulation is not validated until it is tested against an independent criterion.
 
 **Worked example:**
 Run a mesh/time-step study and compare model predictions with an independent analytical estimate. Show design calculations, assumptions, units, load cases and applicable safety factors. Check dimensional consistency, boundary conditions, tolerances and sensitivity to uncertain inputs. Compare analytical estimates with simulation or test evidence, and explain discrepancies rather than tuning the result without justification.
@@ -268,9 +254,7 @@ Numerical artefacts and incorrect boundary conditions can produce plausible pict
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 09: Test engineering and acceptance criteria
+For **Simulation, verification and model credibility**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 09: Test engineering and acceptance criteria
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain test engineering and acceptance criteria, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -278,7 +262,7 @@ By the end of this session, learners should be able to explain test engineering 
 **Core study:**
 Design functional, environmental, endurance and fault-injection tests linked to requirements. Define the engineered system, users and stakeholders, functional requirements, operating envelope, interfaces, loads, environmental conditions and constraints. Distinguish requirements from design choices and measured performance from simulated predictions. Record material and component provenance, standards, software versions, manufacturing assumptions, test conditions, uncertainty sources and configuration changes.
 
-Engineering evidence must preserve a traceable chain from stakeholder need and requirement to architecture, design calculation, simulation, prototype or test, verification result and accepted limitation. State the load cases, safety factors, boundary conditions, material properties, tolerances, operating environment and applicable standards. Do not generalise beyond the tested configuration or duty cycle. If evidence is incomplete, identify the additional analysis or test required before the design can be accepted.
+For **Test engineering and acceptance criteria**, translate the research problem into stakeholder needs, measurable requirements, constraints, interfaces and acceptance criteria. Compare design concepts using explicit decision weights, safety and lifecycle constraints; maintain traceability from requirement to analysis and test. State load cases, tolerances, material/environment assumptions, failure modes and verification evidence. A prototype or simulation is not validated until it is tested against an independent criterion.
 
 **Worked example:**
 Develop a test matrix with pass/fail thresholds and measurement uncertainty. Show design calculations, assumptions, units, load cases and applicable safety factors. Check dimensional consistency, boundary conditions, tolerances and sensitivity to uncertain inputs. Compare analytical estimates with simulation or test evidence, and explain discrepancies rather than tuning the result without justification.
@@ -301,9 +285,7 @@ Predefined thresholds reduce biased interpretation and post-hoc movement of succ
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 10: Reliability, maintainability and lifecycle cost
+For **Test engineering and acceptance criteria**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 10: Reliability, maintainability and lifecycle cost
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain reliability, maintainability and lifecycle cost, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -311,7 +293,7 @@ By the end of this session, learners should be able to explain reliability, main
 **Core study:**
 Use reliability block diagrams, failure-rate models, availability and maintenance planning. Define the engineered system, users and stakeholders, functional requirements, operating envelope, interfaces, loads, environmental conditions and constraints. Distinguish requirements from design choices and measured performance from simulated predictions. Record material and component provenance, standards, software versions, manufacturing assumptions, test conditions, uncertainty sources and configuration changes.
 
-Engineering evidence must preserve a traceable chain from stakeholder need and requirement to architecture, design calculation, simulation, prototype or test, verification result and accepted limitation. State the load cases, safety factors, boundary conditions, material properties, tolerances, operating environment and applicable standards. Do not generalise beyond the tested configuration or duty cycle. If evidence is incomplete, identify the additional analysis or test required before the design can be accepted.
+For **Reliability, maintainability and lifecycle cost**, translate the research problem into stakeholder needs, measurable requirements, constraints, interfaces and acceptance criteria. Compare design concepts using explicit decision weights, safety and lifecycle constraints; maintain traceability from requirement to analysis and test. State load cases, tolerances, material/environment assumptions, failure modes and verification evidence. A prototype or simulation is not validated until it is tested against an independent criterion.
 
 **Worked example:**
 Calculate availability for a repairable system and compare redundancy options. Show design calculations, assumptions, units, load cases and applicable safety factors. Check dimensional consistency, boundary conditions, tolerances and sensitivity to uncertain inputs. Compare analytical estimates with simulation or test evidence, and explain discrepancies rather than tuning the result without justification.
@@ -334,9 +316,7 @@ Additional components and interfaces create new failure paths and require common
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 11: Cybersecurity and secure-by-design engineering
+For **Reliability, maintainability and lifecycle cost**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 11: Cybersecurity and secure-by-design engineering
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain cybersecurity and secure-by-design engineering, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -344,7 +324,7 @@ By the end of this session, learners should be able to explain cybersecurity and
 **Core study:**
 Apply threat modelling, secure boot, access control, update mechanisms and incident response to cyber-physical products. Define the engineered system, users and stakeholders, functional requirements, operating envelope, interfaces, loads, environmental conditions and constraints. Distinguish requirements from design choices and measured performance from simulated predictions. Record material and component provenance, standards, software versions, manufacturing assumptions, test conditions, uncertainty sources and configuration changes.
 
-Engineering evidence must preserve a traceable chain from stakeholder need and requirement to architecture, design calculation, simulation, prototype or test, verification result and accepted limitation. State the load cases, safety factors, boundary conditions, material properties, tolerances, operating environment and applicable standards. Do not generalise beyond the tested configuration or duty cycle. If evidence is incomplete, identify the additional analysis or test required before the design can be accepted.
+For **Cybersecurity and secure-by-design engineering**, translate the research problem into stakeholder needs, measurable requirements, constraints, interfaces and acceptance criteria. Compare design concepts using explicit decision weights, safety and lifecycle constraints; maintain traceability from requirement to analysis and test. State load cases, tolerances, material/environment assumptions, failure modes and verification evidence. A prototype or simulation is not validated until it is tested against an independent criterion.
 
 **Worked example:**
 Threat-model a remote-update path and identify signing, rollback and recovery controls. Show design calculations, assumptions, units, load cases and applicable safety factors. Check dimensional consistency, boundary conditions, tolerances and sensitivity to uncertain inputs. Compare analytical estimates with simulation or test evidence, and explain discrepancies rather than tuning the result without justification.
@@ -367,9 +347,7 @@ Security affects hardware roots of trust, interfaces, update paths and operation
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 12: Sustainability and lifecycle assessment
+For **Cybersecurity and secure-by-design engineering**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 12: Sustainability and lifecycle assessment
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain sustainability and lifecycle assessment, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -377,7 +355,7 @@ By the end of this session, learners should be able to explain sustainability an
 **Core study:**
 Compare embodied impacts, operational energy, repairability, material criticality and end-of-life routes. Define the engineered system, users and stakeholders, functional requirements, operating envelope, interfaces, loads, environmental conditions and constraints. Distinguish requirements from design choices and measured performance from simulated predictions. Record material and component provenance, standards, software versions, manufacturing assumptions, test conditions, uncertainty sources and configuration changes.
 
-Engineering evidence must preserve a traceable chain from stakeholder need and requirement to architecture, design calculation, simulation, prototype or test, verification result and accepted limitation. State the load cases, safety factors, boundary conditions, material properties, tolerances, operating environment and applicable standards. Do not generalise beyond the tested configuration or duty cycle. If evidence is incomplete, identify the additional analysis or test required before the design can be accepted.
+For **Sustainability and lifecycle assessment**, translate the research problem into stakeholder needs, measurable requirements, constraints, interfaces and acceptance criteria. Compare design concepts using explicit decision weights, safety and lifecycle constraints; maintain traceability from requirement to analysis and test. State load cases, tolerances, material/environment assumptions, failure modes and verification evidence. A prototype or simulation is not validated until it is tested against an independent criterion.
 
 **Worked example:**
 Define a functional unit and boundary for comparing two design alternatives. Show design calculations, assumptions, units, load cases and applicable safety factors. Check dimensional consistency, boundary conditions, tolerances and sensitivity to uncertain inputs. Compare analytical estimates with simulation or test evidence, and explain discrepancies rather than tuning the result without justification.
@@ -400,9 +378,7 @@ Rebound, increased use or material burden can offset per-unit efficiency gains. 
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 13: Procurement, supplier quality and configuration
+For **Sustainability and lifecycle assessment**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 13: Procurement, supplier quality and configuration
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain procurement, supplier quality and configuration, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -410,7 +386,7 @@ By the end of this session, learners should be able to explain procurement, supp
 **Core study:**
 Evaluate supplier capability, critical parts, counterfeit risk, traceability and change control. Define the engineered system, users and stakeholders, functional requirements, operating envelope, interfaces, loads, environmental conditions and constraints. Distinguish requirements from design choices and measured performance from simulated predictions. Record material and component provenance, standards, software versions, manufacturing assumptions, test conditions, uncertainty sources and configuration changes.
 
-Engineering evidence must preserve a traceable chain from stakeholder need and requirement to architecture, design calculation, simulation, prototype or test, verification result and accepted limitation. State the load cases, safety factors, boundary conditions, material properties, tolerances, operating environment and applicable standards. Do not generalise beyond the tested configuration or duty cycle. If evidence is incomplete, identify the additional analysis or test required before the design can be accepted.
+For **Procurement, supplier quality and configuration**, translate the research problem into stakeholder needs, measurable requirements, constraints, interfaces and acceptance criteria. Compare design concepts using explicit decision weights, safety and lifecycle constraints; maintain traceability from requirement to analysis and test. State load cases, tolerances, material/environment assumptions, failure modes and verification evidence. A prototype or simulation is not validated until it is tested against an independent criterion.
 
 **Worked example:**
 Create a supplier evaluation for a safety-critical component and define incoming inspection. Show design calculations, assumptions, units, load cases and applicable safety factors. Check dimensional consistency, boundary conditions, tolerances and sensitivity to uncertain inputs. Compare analytical estimates with simulation or test evidence, and explain discrepancies rather than tuning the result without justification.
@@ -433,9 +409,7 @@ Electrical, thermal, mechanical, firmware and certification characteristics may 
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 14: Project planning and earned-value control
+For **Procurement, supplier quality and configuration**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 14: Project planning and earned-value control
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain project planning and earned-value control, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -443,7 +417,7 @@ By the end of this session, learners should be able to explain project planning 
 **Core study:**
 Plan work packages, dependencies, schedule risk, cost baseline and change governance. Define the engineered system, users and stakeholders, functional requirements, operating envelope, interfaces, loads, environmental conditions and constraints. Distinguish requirements from design choices and measured performance from simulated predictions. Record material and component provenance, standards, software versions, manufacturing assumptions, test conditions, uncertainty sources and configuration changes.
 
-Engineering evidence must preserve a traceable chain from stakeholder need and requirement to architecture, design calculation, simulation, prototype or test, verification result and accepted limitation. State the load cases, safety factors, boundary conditions, material properties, tolerances, operating environment and applicable standards. Do not generalise beyond the tested configuration or duty cycle. If evidence is incomplete, identify the additional analysis or test required before the design can be accepted.
+For **Project planning and earned-value control**, translate the research problem into stakeholder needs, measurable requirements, constraints, interfaces and acceptance criteria. Compare design concepts using explicit decision weights, safety and lifecycle constraints; maintain traceability from requirement to analysis and test. State load cases, tolerances, material/environment assumptions, failure modes and verification evidence. A prototype or simulation is not validated until it is tested against an independent criterion.
 
 **Worked example:**
 Calculate schedule/cost performance indices from a simple earned-value scenario. Show design calculations, assumptions, units, load cases and applicable safety factors. Check dimensional consistency, boundary conditions, tolerances and sensitivity to uncertain inputs. Compare analytical estimates with simulation or test evidence, and explain discrepancies rather than tuning the result without justification.
@@ -466,9 +440,7 @@ Scope, schedule, quality or technical risk may be deteriorating despite current 
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 15: Quality assurance and design reviews
+For **Project planning and earned-value control**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 15: Quality assurance and design reviews
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain quality assurance and design reviews, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -476,7 +448,7 @@ By the end of this session, learners should be able to explain quality assurance
 **Core study:**
 Apply independent design reviews, inspection, nonconformance management and corrective action. Define the engineered system, users and stakeholders, functional requirements, operating envelope, interfaces, loads, environmental conditions and constraints. Distinguish requirements from design choices and measured performance from simulated predictions. Record material and component provenance, standards, software versions, manufacturing assumptions, test conditions, uncertainty sources and configuration changes.
 
-Engineering evidence must preserve a traceable chain from stakeholder need and requirement to architecture, design calculation, simulation, prototype or test, verification result and accepted limitation. State the load cases, safety factors, boundary conditions, material properties, tolerances, operating environment and applicable standards. Do not generalise beyond the tested configuration or duty cycle. If evidence is incomplete, identify the additional analysis or test required before the design can be accepted.
+For **Quality assurance and design reviews**, translate the research problem into stakeholder needs, measurable requirements, constraints, interfaces and acceptance criteria. Compare design concepts using explicit decision weights, safety and lifecycle constraints; maintain traceability from requirement to analysis and test. State load cases, tolerances, material/environment assumptions, failure modes and verification evidence. A prototype or simulation is not validated until it is tested against an independent criterion.
 
 **Worked example:**
 Review a design package against requirements and identify evidence gaps. Show design calculations, assumptions, units, load cases and applicable safety factors. Check dimensional consistency, boundary conditions, tolerances and sensitivity to uncertain inputs. Compare analytical estimates with simulation or test evidence, and explain discrepancies rather than tuning the result without justification.
@@ -499,9 +471,7 @@ A superficial fix leaves the underlying mechanism in place and allows recurrence
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 16: Commissioning, operations and maintenance
+For **Quality assurance and design reviews**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 16: Commissioning, operations and maintenance
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain commissioning, operations and maintenance, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -509,7 +479,7 @@ By the end of this session, learners should be able to explain commissioning, op
 **Core study:**
 Plan safe installation, energisation, acceptance, training, maintenance and decommissioning. Define the engineered system, users and stakeholders, functional requirements, operating envelope, interfaces, loads, environmental conditions and constraints. Distinguish requirements from design choices and measured performance from simulated predictions. Record material and component provenance, standards, software versions, manufacturing assumptions, test conditions, uncertainty sources and configuration changes.
 
-Engineering evidence must preserve a traceable chain from stakeholder need and requirement to architecture, design calculation, simulation, prototype or test, verification result and accepted limitation. State the load cases, safety factors, boundary conditions, material properties, tolerances, operating environment and applicable standards. Do not generalise beyond the tested configuration or duty cycle. If evidence is incomplete, identify the additional analysis or test required before the design can be accepted.
+For **Commissioning, operations and maintenance**, translate the research problem into stakeholder needs, measurable requirements, constraints, interfaces and acceptance criteria. Compare design concepts using explicit decision weights, safety and lifecycle constraints; maintain traceability from requirement to analysis and test. State load cases, tolerances, material/environment assumptions, failure modes and verification evidence. A prototype or simulation is not validated until it is tested against an independent criterion.
 
 **Worked example:**
 Create a commissioning sequence with hold points and rollback conditions. Show design calculations, assumptions, units, load cases and applicable safety factors. Check dimensional consistency, boundary conditions, tolerances and sensitivity to uncertain inputs. Compare analytical estimates with simulation or test evidence, and explain discrepancies rather than tuning the result without justification.
@@ -532,9 +502,7 @@ A system must be shown to enter safe states and recover correctly, not only oper
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 17: Integrated capstone build and verification
+For **Commissioning, operations and maintenance**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 17: Integrated capstone build and verification
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain integrated capstone build and verification, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -542,7 +510,7 @@ By the end of this session, learners should be able to explain integrated capsto
 **Core study:**
 Integrate subsystems, requirements, test evidence and safety case into a functioning or simulated demonstrator. Define the engineered system, users and stakeholders, functional requirements, operating envelope, interfaces, loads, environmental conditions and constraints. Distinguish requirements from design choices and measured performance from simulated predictions. Record material and component provenance, standards, software versions, manufacturing assumptions, test conditions, uncertainty sources and configuration changes.
 
-Engineering evidence must preserve a traceable chain from stakeholder need and requirement to architecture, design calculation, simulation, prototype or test, verification result and accepted limitation. State the load cases, safety factors, boundary conditions, material properties, tolerances, operating environment and applicable standards. Do not generalise beyond the tested configuration or duty cycle. If evidence is incomplete, identify the additional analysis or test required before the design can be accepted.
+For **Integrated capstone build and verification**, translate the research problem into stakeholder needs, measurable requirements, constraints, interfaces and acceptance criteria. Compare design concepts using explicit decision weights, safety and lifecycle constraints; maintain traceability from requirement to analysis and test. State load cases, tolerances, material/environment assumptions, failure modes and verification evidence. A prototype or simulation is not validated until it is tested against an independent criterion.
 
 **Worked example:**
 Run a requirements-to-test trace and identify unverified or partially verified functions. Show design calculations, assumptions, units, load cases and applicable safety factors. Check dimensional consistency, boundary conditions, tolerances and sensitivity to uncertain inputs. Compare analytical estimates with simulation or test evidence, and explain discrepancies rather than tuning the result without justification.
@@ -565,9 +533,7 @@ Independent reviewers need to know the remaining risk and what evidence is still
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 18: Technical report and professional documentation
+For **Integrated capstone build and verification**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 18: Technical report and professional documentation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain technical report and professional documentation, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -575,7 +541,7 @@ By the end of this session, learners should be able to explain technical report 
 **Core study:**
 Communicate architecture, calculations, test evidence, limitations and maintenance information to technical and nontechnical readers. Define the engineered system, users and stakeholders, functional requirements, operating envelope, interfaces, loads, environmental conditions and constraints. Distinguish requirements from design choices and measured performance from simulated predictions. Record material and component provenance, standards, software versions, manufacturing assumptions, test conditions, uncertainty sources and configuration changes.
 
-Engineering evidence must preserve a traceable chain from stakeholder need and requirement to architecture, design calculation, simulation, prototype or test, verification result and accepted limitation. State the load cases, safety factors, boundary conditions, material properties, tolerances, operating environment and applicable standards. Do not generalise beyond the tested configuration or duty cycle. If evidence is incomplete, identify the additional analysis or test required before the design can be accepted.
+For **Technical report and professional documentation**, translate the research problem into stakeholder needs, measurable requirements, constraints, interfaces and acceptance criteria. Compare design concepts using explicit decision weights, safety and lifecycle constraints; maintain traceability from requirement to analysis and test. State load cases, tolerances, material/environment assumptions, failure modes and verification evidence. A prototype or simulation is not validated until it is tested against an independent criterion.
 
 **Worked example:**
 Revise a report so each design claim links to a calculation, standard, test or explicit assumption. Show design calculations, assumptions, units, load cases and applicable safety factors. Check dimensional consistency, boundary conditions, tolerances and sensitivity to uncertain inputs. Compare analytical estimates with simulation or test evidence, and explain discrepancies rather than tuning the result without justification.
@@ -598,9 +564,7 @@ Configuration consistency prevents construction or maintenance using mismatched 
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 19: Stakeholder review and engineering presentation
+For **Technical report and professional documentation**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 19: Stakeholder review and engineering presentation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain stakeholder review and engineering presentation, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -608,7 +572,7 @@ By the end of this session, learners should be able to explain stakeholder revie
 **Core study:**
 Defend design trade-offs, risk decisions, lifecycle impacts and evidence to a review panel. Define the engineered system, users and stakeholders, functional requirements, operating envelope, interfaces, loads, environmental conditions and constraints. Distinguish requirements from design choices and measured performance from simulated predictions. Record material and component provenance, standards, software versions, manufacturing assumptions, test conditions, uncertainty sources and configuration changes.
 
-Engineering evidence must preserve a traceable chain from stakeholder need and requirement to architecture, design calculation, simulation, prototype or test, verification result and accepted limitation. State the load cases, safety factors, boundary conditions, material properties, tolerances, operating environment and applicable standards. Do not generalise beyond the tested configuration or duty cycle. If evidence is incomplete, identify the additional analysis or test required before the design can be accepted.
+For **Stakeholder review and engineering presentation**, translate the research problem into stakeholder needs, measurable requirements, constraints, interfaces and acceptance criteria. Compare design concepts using explicit decision weights, safety and lifecycle constraints; maintain traceability from requirement to analysis and test. State load cases, tolerances, material/environment assumptions, failure modes and verification evidence. A prototype or simulation is not validated until it is tested against an independent criterion.
 
 **Worked example:**
 Present a design change under a challenge to cost, safety or maintainability assumptions. Show design calculations, assumptions, units, load cases and applicable safety factors. Check dimensional consistency, boundary conditions, tolerances and sensitivity to uncertain inputs. Compare analytical estimates with simulation or test evidence, and explain discrepancies rather than tuning the result without justification.
@@ -631,9 +595,7 @@ Explain the hazard and evidence, refuse unsafe work, and propose a compliant alt
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Day 20: Final professional defence and handover
+For **Stakeholder review and engineering presentation**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 20: Final professional defence and handover
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain final professional defence and handover, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -641,7 +603,7 @@ By the end of this session, learners should be able to explain final professiona
 **Core study:**
 Defend the engineering contribution and transfer complete technical records to operators or future teams. Define the engineered system, users and stakeholders, functional requirements, operating envelope, interfaces, loads, environmental conditions and constraints. Distinguish requirements from design choices and measured performance from simulated predictions. Record material and component provenance, standards, software versions, manufacturing assumptions, test conditions, uncertainty sources and configuration changes.
 
-Engineering evidence must preserve a traceable chain from stakeholder need and requirement to architecture, design calculation, simulation, prototype or test, verification result and accepted limitation. State the load cases, safety factors, boundary conditions, material properties, tolerances, operating environment and applicable standards. Do not generalise beyond the tested configuration or duty cycle. If evidence is incomplete, identify the additional analysis or test required before the design can be accepted.
+For **Final professional defence and handover**, translate the research problem into stakeholder needs, measurable requirements, constraints, interfaces and acceptance criteria. Compare design concepts using explicit decision weights, safety and lifecycle constraints; maintain traceability from requirement to analysis and test. State load cases, tolerances, material/environment assumptions, failure modes and verification evidence. A prototype or simulation is not validated until it is tested against an independent criterion.
 
 **Worked example:**
 Answer a challenge by tracing requirement, design decision, verification and residual risk. Show design calculations, assumptions, units, load cases and applicable safety factors. Check dimensional consistency, boundary conditions, tolerances and sensitivity to uncertain inputs. Compare analytical estimates with simulation or test evidence, and explain discrepancies rather than tuning the result without justification.
@@ -664,10 +626,7 @@ Requirements are traceable, design decisions justified, tests reproducible, risk
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Integrated capstone
-
+For **Final professional defence and handover**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 **Purpose:** Complete a defensible engineering design or systems investigation with traceable requirements, verified calculations, risk controls and validated performance evidence. The final claim must match the design, test and operating conditions actually demonstrated.
 
 **Required submission:** (1) research question and rationale; (2) literature and method review; (3) requirements, design alternatives and risk assessment; (4) calculations, drawings, simulation or prototype records; (5) verification tests, performance data and configuration provenance; (6) uncertainty, safety and ethics statement; (7) limitations and next work; and (8) oral defence.
