@@ -358,7 +358,7 @@ for (const course of courses) {
     for (const section of sections) {
       const title = section.split("\n", 1)[0];
       const lessonBody = section.split(/^#{1,2}\s+(?:Unit\s+\d+|Integrated capstone|Assessment rubric|Course assessment rubric|References and access notes|Faculty release checklist)\b/m)[0];
-      const example = lessonBody.match(/\*\*Worked example:\*\*([\s\S]*?)(?=\n\*\*Guided practice:)/);
+      const example = lessonBody.match(/\*\*Worked example:\*\*([\s\S]*?)(?=\n+\*\*Guided practice:)/);
       if (!example || example[1].trim().length < 120) failures.push(`${course.discipline} ${title}: worked example is too short or missing`);
       else workedExamples.add(example[1].trim());
       const referenceBlock = lessonBody.match(/\*\*Study references:\*\*([\s\S]*?)(?=\n\*\*|$)/)?.[1] || "";
