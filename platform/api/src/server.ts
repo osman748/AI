@@ -1047,7 +1047,7 @@ app.get("/api/files/:fileId/content", authenticate, asyncRoute(async (req, res) 
   if (!asset) return res.status(404).json({ error: "File not found." });
   let permitted = asset.ownerId === req.user!.id || req.user!.role === "ADMIN";
   if (!permitted && req.user!.role === "INSTRUCTOR") {
-    permitted = Boolean(await prisma.submission.findFirst({ where: { attachmentIds: { has: asset.id } }, select: { id: true } }));
+    permitted = Boolean(await prisma.submission.findFirst({ where: { attachmentIds: { has: asset.id }, assignment: { course: { instructorAssignments: { some: { instructorId: req.user!.id } } } } }, select: { id: true } }));
   }
   if (!permitted) return res.status(403).json({ error: "You cannot download this file." });
   try {
