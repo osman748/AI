@@ -283,7 +283,10 @@ try {
     title: "Second integration lesson", summary: "A second published lesson for certificate evidence coverage.", body: "Second test lesson body.", published: true
   }});
   const assignment = await request(`/api/instructor/courses/${courseId}/assignments`, { method: "POST", token: instructorToken, body: {
-    title: "Integration assignment", instructions: "Write a short response to validate submission and grading.", maxPoints: 10, published: true
+    title: "Integration assignment", instructions: "Write a short response to validate submission and grading.", maxPoints: 10, published: true, requiresModeration: true
+  }});
+  const moderationAssignment = await request(`/api/instructor/courses/${courseId}/assignments`, { method: "POST", token: instructorToken, body: {
+    title: "Independent moderation assignment", instructions: "Submit a practical response that requires independent second-marker review.", maxPoints: 10, published: true, requiresModeration: true
   }});
   const attachmentAssignment = await request(`/api/instructor/courses/${courseId}/assignments`, { method: "POST", token: instructorToken, body: {
     title: "Document upload integration assignment", instructions: "Submit the supplied test document.", maxPoints: 10, published: true
