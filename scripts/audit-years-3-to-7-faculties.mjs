@@ -36,4 +36,29 @@ for (let year = 3; year <= 4; year++) {
   }
 }
 
+// Academic review pass 2: source traceability, release hygiene and safety framing.
+for (let year = 3; year <= 4; year++) {
+  for (const faculty of faculties) {
+    const relative = `lessons/${faculty.toLowerCase().replaceAll(" & ", "-").replaceAll(" ", "-")}/year-${year}/TEACHING-EXPANSION.md`;
+    const expansion = await readFile(relative, "utf8");
+    const lessons = expansion.split(/^## Day\\s+/m).slice(1);
+    const issues = [];
+    const forbidden = [/\\bTODO\\b/i, /\\bTBD\\b/i, /lorem ipsum/i, /example\\.com/i, /coming soon/i];
+    const preamble = expansion.split(/^## Day\\s+/m, 1)[0];
+    if (["Engineering", "Chemistry", "Biology"].includes(faculty) && !/safety|supervis|risk assessment|biosafety/i.test(preamble)) {
+      issues.push("applied-science course introduction lacks an explicit safety/supervision boundary");
+    }
+    for (const lesson of lessons) {
+      const title = lesson.split("\\n", 1)[0];
+      const urls = [...lesson.matchAll(/https:\\/\\/[^\\s)]+/g)];
+      if (!urls.length) issues.push(`${title} has no directly accessible study-resource URL`);
+      if (/http:\\/\\//.test(lesson)) issues.push(`${title} contains a non-HTTPS resource URL`);
+      for (const pattern of forbidden) if (pattern.test(lesson)) issues.push(`${title} contains a placeholder or unfinished-content marker`);
+      if (!lesson.includes("**Evidence:**")) issues.push(`${title} lacks a learner evidence/deliverable requirement`);
+    }
+    console.log(`Year ${year} / ${faculty} academic review pass 2: ${issues.length ? "FAIL — " + issues.join("; ") : "PASS — traceable HTTPS resources, evidence requirements, release hygiene and safety framing"}`);
+    if (issues.length) failed = true;
+  }
+}
+
 if (failed) process.exitCode = 1;
