@@ -25,7 +25,7 @@ The Year 6 and Year 7 expansions were revised to replace repeated generic method
 
 - 480 daily lessons across 24 faculty/year teaching-expansion files.
 - 20 daily lessons per faculty/year.
-- The audit enforces a 3,000-character minimum per importer-visible lesson.
+- The existing curriculum gate enforces a 3,500-character minimum per importer-visible lesson.
 - The audit verifies distinct worked examples and flags repeated long boilerplate.
 - The audit output records the actual lesson and resource-link counts for each faculty/year.
 
@@ -50,4 +50,4 @@ The worked examples and lesson plans are internally developed instructional mate
 
 ## Release decision
 
-The curriculum is suitable for continued platform integration and lecturer-led moderation, subject to the limitations above. Do not describe this internal review as external accreditation. The audit script `scripts/audit-years-3-to-7-faculties.mjs` runs both academic-review passes for Years 5–7 as part of the curriculum-quality workflow.
+The curriculum is suitable for continued platform integration and lecturer-led moderation, subject to the limitations above. Do not describe this internal review as external accreditation. The curriculum-quality workflow runs `scripts/audit-year3-expanded-courses.mjs` and `scripts/audit-years-5-to-7-safety-evidence.mjs`. Together they verify sequential daily sections, importer mappings, lesson depth, distinct worked examples, repeated-boilerplate signals, references, evidence, HTTPS links, placeholders and applied-science safety boundaries.
