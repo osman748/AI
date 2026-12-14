@@ -2,7 +2,7 @@
 
 Nova offers seven-year learning pathways across Computer Science and eight additional faculties. This map records the intended course sequence. Each course now has a 20-day daily teaching sequence, a lesson-linked formative check for every lesson, a course-level mastery assessment and an applied assignment. Course availability in the live platform must be checked against the published course catalogue and API health status.
 
-**Curriculum status note:** Year 1 foundations, Year 2 intermediate courses, Year 3 and Year 4 faculty expansions, and all eight additional Year 5 faculty courses now have dedicated instructional content linked to the importer. Year 6 now has dedicated 20-day specialist teaching drafts for all eight additional faculties, connected to the importer and subject to faculty verification. Year 7 still requires further subject-specific expansions and review for most additional faculties; do not represent its interim scaffolds as final specialist courses. The Year 5 materials remain instructional drafts pending qualified faculty verification, resource-access checks and institutional approval. Computer Science follows its separate seven-year pathway and is subject to its own detailed curriculum audit.
+**Curriculum status note:** Year 1 foundations, Year 2 intermediate courses, Year 3 and Year 4 faculty expansions, and all eight additional Year 5 faculty courses now have dedicated instructional content linked to the importer. Year 6 now has dedicated 20-day specialist teaching drafts for all eight additional faculties, connected to the importer and subject to faculty verification. Year 7 now has dedicated 20-day research/dissertation and capstone programmes for all eight additional faculties, connected to the importer and subject to supervisor approval. The Computer Science pathway retains its separate specialist tracks and research/capstone core. The Year 5 materials remain instructional drafts pending qualified faculty verification, resource-access checks and institutional approval. Computer Science follows its separate seven-year pathway and is subject to its own detailed curriculum audit.
 
 ## Curriculum quality and resources
 - [Academic quality review standard](./ACADEMIC-QUALITY-REVIEW.md)
@@ -62,6 +62,19 @@ All eight Year 5 faculty sequences now have dedicated import sources. This does 
 - [Business & Management — Year 6, 20-day specialist programme](../../lessons/business-management/year-6/TEACHING-EXPANSION.md) · [two-pass review](../../lessons/business-management/year-6/REVIEW-LOG.md)
 
 All eight Year 6 faculty files are connected to the Year 6 importer. The materials are advanced instructional drafts, not external peer approval or accredited qualifications.
+
+## Year 7 faculty research and capstone programmes
+
+- [Mathematics — Year 7 dissertation and proof research](../../lessons/mathematics/year-7/TEACHING-EXPANSION.md) · [two-pass review](../../lessons/mathematics/year-7/REVIEW-LOG.md)
+- [Physics — Year 7 experimental research and thesis defence](../../lessons/physics/year-7/TEACHING-EXPANSION.md) · [two-pass review](../../lessons/physics/year-7/REVIEW-LOG.md)
+- [Engineering — Year 7 multidisciplinary design and safety capstone](../../lessons/engineering/year-7/TEACHING-EXPANSION.md) · [two-pass review](../../lessons/engineering/year-7/REVIEW-LOG.md)
+- [Chemistry — Year 7 synthesis, analytical validation and dissertation](../../lessons/chemistry/year-7/TEACHING-EXPANSION.md) · [two-pass review](../../lessons/chemistry/year-7/REVIEW-LOG.md)
+- [Biology — Year 7 functional validation and biosafety research](../../lessons/biology/year-7/TEACHING-EXPANSION.md) · [two-pass review](../../lessons/biology/year-7/REVIEW-LOG.md)
+- [Arts & Humanities — Year 7 critical edition and public humanities](../../lessons/arts-humanities/year-7/TEACHING-EXPANSION.md) · [two-pass review](../../lessons/arts-humanities/year-7/REVIEW-LOG.md)
+- [Social Sciences — Year 7 causal evaluation and policy defence](../../lessons/social-sciences/year-7/TEACHING-EXPANSION.md) · [two-pass review](../../lessons/social-sciences/year-7/REVIEW-LOG.md)
+- [Business & Management — Year 7 strategic leadership and enterprise capstone](../../lessons/business-management/year-7/TEACHING-EXPANSION.md) · [two-pass review](../../lessons/business-management/year-7/REVIEW-LOG.md)
+
+These final-year programmes are research and capstone instructional drafts. Project-specific supervision, ethics, safety, legal and institutional approval remain mandatory.
 
 ## Additional faculties — Years 3–7
 
