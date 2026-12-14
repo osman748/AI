@@ -38,6 +38,8 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Decision check:** Compare the accounting policy with the underlying transaction and identify the evidence that supports the estimate. Explain how a different judgement affects comparability and disclosure, not only the reported profit.
 
+**Further analysis:** Compare the treatment with a second plausible accounting policy and explain which disclosure would help users assess uncertainty and comparability.
+
 ## Day 02: Managerial accounting, activity-based costing and performance
 
 **Learning outcomes:** Compare traditional and activity-based costing; allocate overheads; evaluate performance measures and incentives.
@@ -63,6 +65,8 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 **Evidence and critique:** Submit the activity-pool calculation and margin comparison. Explain driver selection and data limitations.
 
 **Decision check:** Test whether the cost driver is causally related to the overhead pool. Explain how cross-subsidisation can distort pricing, product mix and management incentives.
+
+**Further analysis:** Test a different driver for one activity pool and explain whether the product ranking changes materially.
 
 ## Day 03: Working capital, cash conversion and treasury management
 
@@ -90,6 +94,8 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Decision check:** Explain how a shorter cash-conversion cycle can create supplier pressure or stockout risk. Identify which terms are negotiable and which reflect the firm's bargaining position.
 
+**Further analysis:** Compare a cash improvement with a service-level or supplier-risk measure so the recommendation does not optimise liquidity at the expense of continuity.
+
 ## Day 04: Corporate finance, capital structure and cost of capital
 
 **Learning outcomes:** Explain debt-equity trade-offs; estimate weighted average cost of capital conceptually; assess financing constraints.
@@ -115,6 +121,8 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 **Evidence and critique:** Submit the WACC comparison and downside sensitivity. State weights, tax assumptions and project-risk limits.
 
 **Decision check:** Explain why the cost of capital should reflect project risk and financing conditions. A lower average cost of capital does not make every higher-leverage structure preferable.
+
+**Further analysis:** Recalculate the financing case under a higher debt cost and explain the effect on covenant headroom and financial flexibility.
 
 ## Day 05: Capital budgeting, NPV, IRR and scenario risk
 
@@ -142,6 +150,8 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Decision check:** Explain how reinvestment, project scale and mutually exclusive choices affect NPV/IRR rankings. State why the discount rate must match cash-flow currency and risk.
 
+**Further analysis:** Identify the project assumption that contributes most to NPV and propose a measurement that would reduce that uncertainty.
+
 ## Day 06: Financial risk, derivatives and hedging fundamentals
 
 **Learning outcomes:** Identify market, credit, liquidity and operational risks; explain forwards, futures and options conceptually; distinguish hedge from speculation.
@@ -167,6 +177,8 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 **Evidence and critique:** Submit the hedge scenario table and exposure map. Identify residual and counterparty risks.
 
 **Decision check:** Define the exposure being hedged and the quantity/timing mismatch that creates basis risk. Explain how governance prevents a hedge from becoming an unauthorised speculative position.
+
+**Further analysis:** Compare the hedge with an unhedged exposure and explain the cost of protection under a favourable market movement.
 
 ## Day 07: Strategy formulation, industry structure and competitive advantage
 
@@ -194,6 +206,8 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Decision check:** Distinguish an industry-level force from a firm-specific capability. Explain what competitor response or market change could erode the claimed advantage.
 
+**Further analysis:** Identify a substitute or entrant that could weaken the position and explain how the firm would detect that change early.
+
 ## Day 08: Corporate governance, board oversight and internal control
 
 **Learning outcomes:** Explain board roles, agency problems, audit and risk oversight; design proportionate internal controls.
@@ -219,6 +233,8 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 **Evidence and critique:** Submit the governance map and control-failure response. Identify board information and conflict safeguards.
 
 **Decision check:** Identify the information asymmetry between management and the board. Explain how independent challenge, audit trails and escalation reduce the risk of control failure.
+
+**Further analysis:** Propose one board-level indicator that would reveal whether the control remediation is working over time.
 
 ## Day 09: Marketing strategy, customer lifetime value and brand positioning
 
@@ -246,6 +262,8 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Decision check:** State whether the CLV estimate is based on historical cohorts or forecasts. Explain how discounting, retention and margin assumptions change the result.
 
+**Further analysis:** Compare retention assumptions across two cohorts and explain why one average may not represent the customer mix.
+
 ## Day 10: Human capital strategy, labour relations and organisational change
 
 **Learning outcomes:** Align workforce planning with strategy; analyse labour relations, skills and organisational change; assess fairness.
@@ -271,6 +289,8 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 **Evidence and critique:** Submit the people-indicator comparison and evaluation plan. Include privacy and equity considerations.
 
 **Decision check:** Explain how employee voice, fairness and job quality affect retention and performance. Use aggregated indicators and avoid individual-level surveillance.
+
+**Further analysis:** Identify a qualitative measure of job quality that complements the numerical indicators without exposing employees.
 
 ## Day 11: Operations strategy, capacity and lean systems
 
@@ -298,6 +318,8 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Decision check:** Identify the bottleneck and the constraint that limits throughput. Explain why increasing utilisation at every stage can worsen lead time and quality.
 
+**Further analysis:** Compare the bottleneck solution with a capacity buffer and explain the impact on resilience and lead time.
+
 ## Day 12: Supply-chain strategy, resilience and responsible sourcing
 
 **Learning outcomes:** Assess total landed cost, supplier concentration, resilience and human-rights due diligence.
@@ -323,6 +345,8 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 **Evidence and critique:** Submit the supplier-risk map and due-diligence plan. Identify verification and remediation evidence.
 
 **Decision check:** Distinguish supplier risk identification from risk mitigation. State who verifies labour and environmental standards and what happens when non-compliance is found.
+
+**Further analysis:** Identify an independent evidence source for supplier claims and explain how remediation would be monitored.
 
 ## Day 13: Digital business models, platforms and information systems
 
@@ -350,6 +374,8 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Decision check:** Identify which side of the platform is subsidised and why. Explain how data control, switching costs and self-preferencing can create competition concerns.
 
+**Further analysis:** Test whether customers can multi-home or switch platforms and explain how that changes the network-effect argument.
+
 ## Day 14: Innovation management, product development and intellectual property
 
 **Learning outcomes:** Compare incremental and radical innovation; use stage-gate and agile approaches; identify IP and adoption constraints.
@@ -375,6 +401,8 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 **Evidence and critique:** Submit the innovation portfolio and stage-gate criteria. Identify IP and freedom-to-operate questions.
 
 **Decision check:** Identify the invention, ownership and disclosure status before discussing IP protection. Explain why patentability, freedom to operate and commercial viability are separate questions.
+
+**Further analysis:** Identify the disclosure or licensing decision that must be reviewed before publication or commercial launch.
 
 ## Day 15: Entrepreneurial finance, venture validation and scaling
 
@@ -402,6 +430,8 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Decision check:** Explain how runway changes under a slower-revenue or higher-cost case. Identify repayment, dilution and control consequences without assuming any funding source is available.
 
+**Further analysis:** Compare runway and control under two funding paths and identify which assumptions require external validation.
+
 ## Day 16: International trade, exchange rates and global business
 
 **Learning outcomes:** Explain comparative advantage, trade policy and exchange-rate exposure; distinguish nominal trade values from real volumes.
@@ -427,6 +457,8 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 **Evidence and critique:** Submit the exchange-rate scenario and stakeholder impact analysis. Distinguish nominal and real effects.
 
 **Decision check:** Identify who bears the currency risk and whether the firm can pass cost changes through to customers. State the exposure horizon and any natural hedge.
+
+**Further analysis:** Compare the exposure under a second currency scenario and identify the operational response beyond financial hedging.
 
 ## Day 17: Tax, regulatory strategy and compliance governance
 
@@ -454,6 +486,8 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Decision check:** Identify the exact legal entity, transaction and tax period. Do not use a general classroom model as a filing position or substitute for current professional advice.
 
+**Further analysis:** Identify the official authority or current professional source that must be checked before any real compliance action.
+
 ## Day 18: Sustainability, stakeholder strategy and impact measurement
 
 **Learning outcomes:** Evaluate ESG and sustainability claims; define materiality, boundaries and impact metrics; distinguish disclosure from performance.
@@ -480,6 +514,8 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Decision check:** Explain how the chosen boundary affects the reported footprint and what impacts are excluded. Avoid double counting and unsupported claims of net benefit.
 
+**Further analysis:** Recalculate the comparison under a different boundary and explain how the conclusion changes.
+
 ## Day 19: Business ethics, organisational culture and stakeholder accountability
 
 **Learning outcomes:** Analyse ethical conflicts in corporate decisions; explain how culture and incentives shape conduct; design speak-up and accountability mechanisms.
@@ -505,6 +541,8 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 **Evidence and critique:** Submit the ethical analysis and control plan. Identify safe reporting and accountability mechanisms.
 
 **Decision check:** Identify the incentive or power imbalance that makes misconduct more likely. Explain how protection from retaliation and independent investigation support ethical culture.
+
+**Further analysis:** Identify a safe reporting route and an independent control owner who can investigate without conflict.
 
 ## Day 20: Integrated corporate strategy and governance capstone
 
@@ -558,3 +596,5 @@ OpenStax Principles of Accounting, Finance and Management provide free-to-read f
 **Evidence and critique:** Submit the strategy matrix, downside scenario and uncertainty statement. Separate analysis from professional advice.
 
 **Decision check:** Explain which assumption most threatens the strategy and what evidence would cause the organisation to change course.
+
+**Further analysis:** Compare the strategic choice with a credible alternative and state the evidence threshold for revisiting the decision.
