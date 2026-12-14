@@ -826,6 +826,7 @@ test("Arabic lesson text is rendered with bidirectional language semantics and l
   await expect(page.locator(".pronunciation-practice .panel-title")).toContainText("Speaking practice");
   await expect(page.getByRole("button", { name: "Start recording" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Play device-generated speech" })).toBeVisible();
+  await expect(page.getByLabel(/Phrase to practise/)).toBeVisible();
   await expect(page.getByText(/does not .*send audio to Nova/i)).toBeVisible();
 });
 
@@ -852,4 +853,6 @@ test("Mandarin lesson text preserves simplified Chinese language tags and speaki
   await expect(page.locator('span[lang="zh-Hans"]').first()).toBeVisible();
   await expect(page.locator(".lesson-markdown")).toContainText("你好");
   await expect(page.getByRole("button", { name: "Start recording" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Play device-generated speech" })).toBeVisible();
+  await expect(page.getByLabel(/Phrase to practise/)).toBeVisible();
 });
