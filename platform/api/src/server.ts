@@ -849,6 +849,8 @@ const forumFacultySpaces = [
 ];
 let forumCategoriesPromise: Promise<void> | null = null;
 let forumCategoryCourseCount = -1;
+let forumFacultySpacesReady = false;
+const forumCategorySlugs = new Set<string>();
 async function ensureForumCategories() {
   const currentCourseCount = await prisma.course.count();
   if (forumCategoriesPromise) {
@@ -856,19 +858,25 @@ async function ensureForumCategories() {
     await forumCategoriesPromise;
     return ensureForumCategories();
   }
+  if (forumCategoryCourseCount === currentCourseCount) return;
   forumCategoryCourseCount = currentCourseCount;
   const initialization = (async () => {
-    for (const category of forumFacultySpaces) {
-      await prisma.forumCategory.upsert({ where: { slug: category.slug }, create: category, update: { name: category.name, description: category.description, kind: category.kind } });
+    if (!forumFacultySpacesReady) {
+      for (const category of forumFacultySpaces) {
+        await prisma.forumCategory.upsert({ where: { slug: category.slug }, create: category, update: { name: category.name, description: category.description, kind: category.kind } });
+      }
+      forumFacultySpacesReady = true;
     }
     const courses = await prisma.course.findMany({ select: { id: true, slug: true, title: true, discipline: true } });
     for (const course of courses) {
       const slug = "course-" + course.slug;
+      if (forumCategorySlugs.has(slug)) continue;
       await prisma.forumCategory.upsert({
         where: { slug },
         create: { slug, name: course.title + " — Course discussion", kind: "COURSE", courseId: course.id, description: "Questions, explanations and peer learning for " + course.title + " (" + course.discipline + ")." },
         update: { name: course.title + " — Course discussion", description: "Questions, explanations and peer learning for " + course.title + " (" + course.discipline + ")." }
       });
+      forumCategorySlugs.add(slug);
     }
     forumCategoryCourseCount = courses.length;
   })();
@@ -879,8 +887,11 @@ async function ensureForumCategories() {
     if (forumCategoriesPromise === initialization) {
       forumCategoriesPromise = null;
       forumCategoryCourseCount = -1;
+      forumFacultySpacesReady = false;
     }
     throw error;
+  } finally {
+    if (forumCategoriesPromise === initialization) forumCategoriesPromise = null;
   }
 }
 const forumThreadSchema = z.object({ title: z.string().trim().min(5).max(160), body: z.string().trim().min(10).max(12000) });
