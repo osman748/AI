@@ -171,7 +171,6 @@ try {
   await request(`/api/admin/courses/${courseId}/instructors`, { method: "POST", token: adminToken, body: { instructorId } });
   const invalidAssignment = await fetch(base + `/api/admin/courses/${courseId}/instructors`, { method: "POST", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ instructorId: learner.user.id }) });
   assert(invalidAssignment.status === 400, "Administrators must not be able to assign learner accounts as instructors.");
-  await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
   const reassignedProgrammes = await request("/api/instructor/courses", { token: instructorToken });
   assert(reassignedProgrammes.courses.some(item => item.id === courseId), "An instructor must regain programme visibility after the administrator restores the assignment.");
   const draftResource = await request(`/api/instructor/courses/${courseId}/resources`, { method: "POST", token: instructorToken, body: {
@@ -217,6 +216,7 @@ try {
   const completedEnrollment = await prisma.enrollment.create({ data: { userId: outsiderId, courseId, status: "COMPLETED", completedAt: new Date() } });
   const completedWithdrawal = await fetch(base + `/api/admin/enrollments/${completedEnrollment.id}/status`, { method: "PATCH", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ status: "WITHDRAWN" }) });
   assert(completedWithdrawal.status === 409, "Administrators must not silently overwrite an academically completed enrolment.");
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
   const policyBefore = await request('/api/forums/policy', { token: learnerToken });
   assert(policyBefore.accepted === false && policyBefore.policyVersion, "New members must see the current community policy as not yet accepted.");
   const blockedThread = await fetch(base + "/api/forums/university-commons/threads", { method: "POST", headers: { authorization: "Bearer " + learnerToken, "content-type": "application/json" }, body: JSON.stringify({ title: "Blocked until policy acceptance", body: "This post must be rejected until the learner accepts the community rules." }) });
