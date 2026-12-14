@@ -37,7 +37,9 @@ It identifies a defined system and measurable uncertainty that can be addressed 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Research question and biological significance**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 02: Literature synthesis and evidence grading
+For **Research question and biological significance**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 02: Literature synthesis and evidence grading
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain literature synthesis and evidence grading, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -68,7 +70,9 @@ Species differences, environment and experimental context limit external validit
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Literature synthesis and evidence grading**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 03: Experimental design, replication and power
+For **Literature synthesis and evidence grading**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 03: Experimental design, replication and power
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain experimental design, replication and power, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -99,7 +103,9 @@ Technical repeats measure assay variability; biological replicates capture varia
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Experimental design, replication and power**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 04: Ethics, consent and participant governance
+For **Experimental design, replication and power**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 04: Ethics, consent and participant governance
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain ethics, consent and participant governance, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -130,7 +136,9 @@ No. Genomic data and linked metadata can enable re-identification; controlled ac
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Ethics, consent and participant governance**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 05: Sampling, field protocols and contamination control
+For **Ethics, consent and participant governance**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 05: Sampling, field protocols and contamination control
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain sampling, field protocols and contamination control, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -161,7 +169,9 @@ It provides context needed to interpret variation, detect confounding and reprod
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Sampling, field protocols and contamination control**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 06: Molecular assay design and validation
+For **Sampling, field protocols and contamination control**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 06: Molecular assay design and validation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain molecular assay design and validation, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -192,7 +202,9 @@ It can reveal contamination or non-specific amplification in the reaction system
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Molecular assay design and validation**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 07: Omics study design and batch control
+For **Molecular assay design and validation**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 07: Omics study design and batch control
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain omics study design and batch control, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -223,7 +235,9 @@ Their effects cannot be separately identified, so observed differences may be te
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Omics study design and batch control**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 08: Bioinformatics workflow and reference versioning
+For **Omics study design and batch control**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 08: Bioinformatics workflow and reference versioning
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain bioinformatics workflow and reference versioning, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -254,7 +268,9 @@ Coordinates and gene models change between releases, affecting mapping and inter
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Bioinformatics workflow and reference versioning**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 09: Statistical analysis and multiple testing
+For **Bioinformatics workflow and reference versioning**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 09: Statistical analysis and multiple testing
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain statistical analysis and multiple testing, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -285,7 +301,9 @@ Effect size, uncertainty, mechanism and context determine practical/biological r
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Statistical analysis and multiple testing**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 10: Functional validation and orthogonal evidence
+For **Statistical analysis and multiple testing**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 10: Functional validation and orthogonal evidence
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain functional validation and orthogonal evidence, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -316,7 +334,9 @@ Restoration of the phenotype after restoring the target strengthens causal attri
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Functional validation and orthogonal evidence**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 11: Single-cell and spatial interpretation
+For **Functional validation and orthogonal evidence**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 11: Single-cell and spatial interpretation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain single-cell and spatial interpretation, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -347,7 +367,9 @@ Clusters depend on data, resolution and parameters; independent markers and func
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Single-cell and spatial interpretation**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 12: Evolution, ecology and population inference
+For **Single-cell and spatial interpretation**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 12: Evolution, ecology and population inference
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain evolution, ecology and population inference, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -378,7 +400,9 @@ Shared ancestry can correlate genotype with exposure or phenotype and create spu
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Evolution, ecology and population inference**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 13: Biostatistics and reproducible computational analysis
+For **Evolution, ecology and population inference**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 13: Biostatistics and reproducible computational analysis
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain biostatistics and reproducible computational analysis, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -409,7 +433,9 @@ They allow audit, reprocessing and diagnosis of errors introduced by transformat
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Biostatistics and reproducible computational analysis**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 14: Biosafety and biosecurity review
+For **Biostatistics and reproducible computational analysis**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 14: Biosafety and biosecurity review
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain biosafety and biosecurity review, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -440,7 +466,9 @@ The same material or information can create risks from intentional misuse, theft
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Biosafety and biosecurity review**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 15: Data governance and responsible sharing
+For **Biosafety and biosecurity review**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 15: Data governance and responsible sharing
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain data governance and responsible sharing, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -471,7 +499,9 @@ Consent, licence, platform terms or sensitive attributes may limit permissible r
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Data governance and responsible sharing**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 16: Research writing and biological figures
+For **Data governance and responsible sharing**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 16: Research writing and biological figures
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain research writing and biological figures, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -502,7 +532,9 @@ Processing can alter interpretation; transparent records protect integrity and e
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Research writing and biological figures**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 17: Peer review and reproducibility challenge
+For **Research writing and biological figures**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 17: Peer review and reproducibility challenge
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain peer review and reproducibility challenge, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -533,7 +565,9 @@ It identifies a specific methodological or evidential problem and explains its e
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Peer review and reproducibility challenge**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 18: Research translation and stakeholder engagement
+For **Peer review and reproducibility challenge**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 18: Research translation and stakeholder engagement
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain research translation and stakeholder engagement, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -564,7 +598,9 @@ A discovery requires further safety, efficacy, implementation and regulatory evi
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Research translation and stakeholder engagement**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 19: Dissertation synthesis and final evidence audit
+For **Research translation and stakeholder engagement**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 19: Dissertation synthesis and final evidence audit
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain dissertation synthesis and final evidence audit, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -595,7 +631,9 @@ Report the result accurately, examine alternative explanations and identify what
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Dissertation synthesis and final evidence audit**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 20: Final defence and research handover
+For **Dissertation synthesis and final evidence audit**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 20: Final defence and research handover
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain final defence and research handover, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
