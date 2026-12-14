@@ -2,9 +2,9 @@
 
 **Programme level:** Final-year specialist research and dissertation preparation. Assumes completion of Year 6 advanced study.
 
-**Study pattern:** 20 guided days leading from research question and protocol design through evidence generation, analysis, dissertation writing and oral defence. Typical workload is 2–3 hours daily, with independent project work scheduled by the supervisor.
+**Study pattern:** 20 guided days leading from research question and proof planning through theorem development, computational verification, dissertation writing and oral defence. Typical workload is 2–3 hours daily, alongside independent mathematical work and supervisor consultation.
 
-**Safety and ethics:** No hazardous laboratory activity is authorised by this document. Work requires institutional facilities, training, current safety data, approved risk assessment and supervisor sign-off. Use simulated or public datasets where suitable.
+**Research integrity and computational safety:** Preserve proof provenance, source attribution, versioned code and data licences. Do not upload confidential or restricted datasets to public services. Computational experiments must state precision, assumptions and limitations; software output does not replace proof.
 
 ## Day 01: Research question, scope and mathematical contribution
 
@@ -975,17 +975,17 @@ Submit a complete mathematical artefact with definitions, exact statements, supp
 
 ## Integrated capstone
 
-**Purpose:** Complete an original research investigation or validated analytical/process study with a defensible chemical contribution. The final claim must match the evidence and the conditions under which it was obtained.
+**Purpose:** Complete a defensible mathematical contribution: a proved theorem or special case, counterexample, sharper bound, verified algorithm, rigorous model analysis or reproducible computational investigation. The final claim must match the proof and evidence actually supplied.
 
-**Required submission:** (1) research question and rationale; (2) literature and method review; (3) protocol and controls; (4) raw/processed data and provenance; (5) analysis, spectra or model outputs; (6) uncertainty, safety and ethics statement; (7) limitations and next work; and (8) oral defence.
+**Required submission:** (1) precise research question and contribution statement; (2) literature map and theorem dependency graph; (3) definitions, assumptions and proof strategy; (4) complete proofs, derivations or counterexamples; (5) code, exact inputs and reproducible outputs where computation is used; (6) error, sensitivity or uncertainty analysis where relevant; (7) limitations and open questions; and (8) oral defence.
 
 **Assessment rubric (100 points):**
-- Chemical understanding and originality: 20
-- Experimental/computational method and controls: 20
-- Data quality, characterisation and provenance: 20
-- Analysis, uncertainty and interpretation: 15
-- Safety, ethics and sustainability: 10
+- Mathematical understanding and originality: 20
+- Proof strategy, mathematical method and verification: 20
+- Proof, code, data provenance and reproducibility: 20
+- Analysis, error bounds, sensitivity and interpretation: 15
+- Research ethics, attribution and responsible computation: 10
 - Dissertation structure and citation: 10
 - Oral defence: 5
 
-**Faculty release gate:** Qualified lecturers must approve technical claims, procedures, standards, source access, workload, assessment, safety and ethics. This is an instructional draft, not an accredited qualification or permission to conduct laboratory work.
+**Faculty release gate:** Qualified mathematics reviewers must check theorem statements, proofs, examples, assessment solutions, source assignments, workload, notation accessibility and computational reproducibility. This is an instructional draft, not an accredited qualification or degree-equivalence claim.
