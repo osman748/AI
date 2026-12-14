@@ -1301,6 +1301,7 @@ app.patch("/api/admin/enrollments/:enrollmentId/status", authenticate, allowRole
   });
   if (!existing) return res.status(404).json({ error: "Enrollment not found." });
   if (existing.status === parsed.data.status) return res.json({ enrollment: existing });
+  if (existing.status === "COMPLETED") return res.status(409).json({ error: "A completed enrolment cannot be changed through administrative withdrawal or reactivation. Review the academic record instead." });
   const enrollment = await prisma.enrollment.update({
     where: { id: existing.id },
     data: { status: parsed.data.status, completedAt: null },
