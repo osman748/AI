@@ -721,7 +721,8 @@ async function buildAcademicRecord(userId: string) {
     if (!submissionsByCourse.has(item.assignment.courseId)) submissionsByCourse.set(item.assignment.courseId, []);
     submissionsByCourse.get(item.assignment.courseId)!.push(item);
   }
-  const certificateByCourse = new Map(certificates.map(item => [item.courseId, item]));
+  const certificateByCourse = new Map<string, typeof certificates[number]>();
+  for (const item of certificates) certificateByCourse.set(item.courseId, item);
   const courses = enrollments.map(enrollment => {
     const course = enrollment.course;
     const totalLessons = course.lessons.length;
@@ -801,7 +802,7 @@ async function buildAcademicRecord(userId: string) {
         gradedAt: item.gradedAt
       };
     })
-  ].sort((a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime());
+  ].sort((a, b) => b.submittedAt.getTime() - a.submittedAt.getTime());
 
   return {
     recordType: "Nova learner academic record",
