@@ -61,4 +61,22 @@ for (const pathway of pathways) {
   for (const issue of issues) console.error(`  - ${issue}`);
   if (issues.length) failed = true;
 }
+const syntheticCasePath = "lessons/computer-science/digital-forensics/labs/CASE-01-SYNTHETIC-EVIDENCE.json";
+const instructorGuidePath = "lessons/computer-science/digital-forensics/labs/CASE-01-INSTRUCTOR-GUIDE.md";
+try {
+  const syntheticCase = JSON.parse(await readFile(path.join(process.cwd(), syntheticCasePath), "utf8"));
+  const guide = await readFile(path.join(process.cwd(), instructorGuidePath), "utf8");
+  const events = syntheticCase.evidenceItems?.flatMap(item => item.events || []) || [];
+  const addresses = events.flatMap(event => [event.sourceAddress, event.destinationAddress]).filter(Boolean);
+  const domains = events.map(event => event.serviceLabel || event.url || "").filter(Boolean);
+  if (syntheticCase.classification !== "TRAINING_ONLY_SYNTHETIC") throw new Error("case is not explicitly marked synthetic");
+  if (syntheticCase.evidenceItems?.length !== 4 || events.length < 10) throw new Error("synthetic evidence set is incomplete");
+  if (addresses.some(address => !/^(192\\.0\\.2\\.|198\\.51\\.100\\.|203\\.0\\.113\\.)/.test(address))) throw new Error("dataset contains an address outside documentation-only ranges");
+  if (domains.some(domain => !domain.includes("example.invalid"))) throw new Error("dataset contains a non-reserved training domain");
+  if (!guide.includes("There is no single justified human attribution") || !guide.includes("two minutes")) throw new Error("instructor guide is missing its answer boundary or clock-offset instruction");
+  console.log("Synthetic forensic case: PASS (fictional data, reserved domains/addresses and instructor answer boundary).");
+} catch (error) {
+  failed = true;
+  console.error("Synthetic forensic case: FAIL — " + (error?.message || error));
+}
 if (failed) process.exitCode = 1;
