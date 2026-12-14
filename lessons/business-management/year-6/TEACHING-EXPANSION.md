@@ -37,7 +37,9 @@ A market estimate does not establish customer pain, reachable demand, willingnes
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the evidence register and assumptions for **Opportunity discovery and problem validation**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 02: Business model experimentation and lean testing
+Retain the evidence register and assumptions for **Opportunity discovery and problem validation**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 02: Business model experimentation and lean testing
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain business model experimentation and lean testing, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -68,7 +70,9 @@ They can grow without retention, willingness to pay or meaningful customer value
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the evidence register and assumptions for **Business model experimentation and lean testing**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 03: Venture finance and capital structure
+Retain the evidence register and assumptions for **Business model experimentation and lean testing**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 03: Venture finance and capital structure
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain venture finance and capital structure, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -99,7 +103,9 @@ It introduces dilution, governance obligations, growth pressure and future finan
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the evidence register and assumptions for **Venture finance and capital structure**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 04: Unit economics and cohort retention
+Retain the evidence register and assumptions for **Venture finance and capital structure**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 04: Unit economics and cohort retention
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain unit economics and cohort retention, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -130,7 +136,9 @@ A high ratio can coexist with long payback, working-capital stress or unstable r
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the evidence register and assumptions for **Unit economics and cohort retention**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 05: Product management and discovery systems
+Retain the evidence register and assumptions for **Unit economics and cohort retention**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 05: Product management and discovery systems
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain product management and discovery systems, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -161,7 +169,9 @@ Outcome framing allows teams to adapt solutions while preserving the strategic o
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the evidence register and assumptions for **Product management and discovery systems**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 06: Platform business and network effects
+Retain the evidence register and assumptions for **Product management and discovery systems**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 06: Platform business and network effects
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain platform business and network effects, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -192,7 +202,9 @@ Congestion, low-quality participation, trust failures and asymmetric value can r
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the evidence register and assumptions for **Platform business and network effects**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 07: Digital transformation and operating-model redesign
+Retain the evidence register and assumptions for **Platform business and network effects**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 07: Digital transformation and operating-model redesign
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain digital transformation and operating-model redesign, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -223,7 +235,9 @@ Transformation changes processes, decision rights, skills, data and operating mo
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the evidence register and assumptions for **Digital transformation and operating-model redesign**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 08: Enterprise architecture and information systems
+Retain the evidence register and assumptions for **Digital transformation and operating-model redesign**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 08: Enterprise architecture and information systems
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain enterprise architecture and information systems, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -254,7 +268,9 @@ Technology choices need to support strategy, operating requirements and long-ter
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the evidence register and assumptions for **Enterprise architecture and information systems**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 09: Data governance, privacy and stewardship
+Retain the evidence register and assumptions for **Enterprise architecture and information systems**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 09: Data governance, privacy and stewardship
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain data governance, privacy and stewardship, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -285,7 +301,9 @@ Business functions decide purpose, quality and use; legal, operational and ethic
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the evidence register and assumptions for **Data governance, privacy and stewardship**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 10: Cyber risk and business continuity
+Retain the evidence register and assumptions for **Data governance, privacy and stewardship**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 10: Cyber risk and business continuity
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain cyber risk and business continuity, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -316,7 +334,9 @@ Restoration must be tested, consistent, secure and achievable within the require
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the evidence register and assumptions for **Cyber risk and business continuity**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 11: Customer analytics and experimentation
+Retain the evidence register and assumptions for **Cyber risk and business continuity**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 11: Customer analytics and experimentation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain customer analytics and experimentation, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -347,7 +367,9 @@ Repeated unadjusted testing changes the probability of a false discovery; use a 
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the evidence register and assumptions for **Customer analytics and experimentation**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 12: Supply-chain digitalisation and traceability
+Retain the evidence register and assumptions for **Customer analytics and experimentation**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 12: Supply-chain digitalisation and traceability
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain supply-chain digitalisation and traceability, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -378,7 +400,9 @@ Without consistent identifiers, timestamps and stewardship, records cannot be re
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the evidence register and assumptions for **Supply-chain digitalisation and traceability**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 13: Digital payments and financial inclusion
+Retain the evidence register and assumptions for **Supply-chain digitalisation and traceability**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 13: Digital payments and financial inclusion
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain digital payments and financial inclusion, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -409,7 +433,9 @@ Authorisation and clearing may precede settlement; reconciliation and dispute ha
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the evidence register and assumptions for **Digital payments and financial inclusion**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 14: Revenue models and pricing experiments
+Retain the evidence register and assumptions for **Digital payments and financial inclusion**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 14: Revenue models and pricing experiments
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain revenue models and pricing experiments, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -440,7 +466,9 @@ Different users have different value, constraints and ability to pay; one averag
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the evidence register and assumptions for **Revenue models and pricing experiments**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 15: Venture operations and scaling constraints
+Retain the evidence register and assumptions for **Revenue models and pricing experiments**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 15: Venture operations and scaling constraints
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain venture operations and scaling constraints, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -471,7 +499,9 @@ Capacity, training and process control may lag demand, increasing defects and de
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the evidence register and assumptions for **Venture operations and scaling constraints**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 16: Governance, founder roles and stakeholder alignment
+Retain the evidence register and assumptions for **Venture operations and scaling constraints**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 16: Governance, founder roles and stakeholder alignment
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain governance, founder roles and stakeholder alignment, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -502,7 +532,9 @@ Clear roles, vesting, IP ownership and exit mechanisms reduce ambiguity when inc
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the evidence register and assumptions for **Governance, founder roles and stakeholder alignment**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 17: Responsible AI and algorithmic business systems
+Retain the evidence register and assumptions for **Governance, founder roles and stakeholder alignment**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 17: Responsible AI and algorithmic business systems
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain responsible ai and algorithmic business systems, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -533,7 +565,9 @@ Errors may be unevenly distributed and high-impact decisions require context, re
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the evidence register and assumptions for **Responsible AI and algorithmic business systems**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 18: International expansion and digital regulation
+Retain the evidence register and assumptions for **Responsible AI and algorithmic business systems**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 18: International expansion and digital regulation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain international expansion and digital regulation, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -564,7 +598,9 @@ Rules differ by jurisdiction and may govern data, payments, consumer rights, emp
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the evidence register and assumptions for **International expansion and digital regulation**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 19: Impact measurement and sustainable venture design
+Retain the evidence register and assumptions for **International expansion and digital regulation**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 19: Impact measurement and sustainable venture design
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain impact measurement and sustainable venture design, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -595,7 +631,9 @@ It measures reach, not depth, durability, additionality or distribution of outco
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the evidence register and assumptions for **Impact measurement and sustainable venture design**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 20: Integrated digital venture capstone
+Retain the evidence register and assumptions for **Impact measurement and sustainable venture design**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 20: Integrated digital venture capstone
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain integrated digital venture capstone, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
