@@ -38,6 +38,8 @@ For every biological claim, identify the organism or biological system, level of
 
 **Model-limit check:** A micrograph is a sample from a preparation and may contain staining or fixation artefacts. Support claims about cell function with biochemical, imaging or perturbation evidence.
 
+**Further inquiry:** Identify the independent evidence needed to connect the visible compartment with its proposed biochemical function.
+
 ## Day 02: Membrane structure, transport and electrochemical gradients
 
 **Learning outcomes:** Explain membrane fluidity and selective permeability; compare diffusion, facilitated diffusion, osmosis and active transport; predict transport from gradients.
@@ -63,6 +65,8 @@ For every biological claim, identify the organism or biological system, level of
 **Evidence and critique:** Submit the transport comparison and electrochemical-gradient diagram. Explain the energy source for active transport and the direction of net ion movement.
 
 **Model-limit check:** The electrochemical gradient includes both concentration and electrical components. A concentration-only sketch can predict the wrong direction for charged solutes.
+
+**Further inquiry:** Compare movement of a neutral solute with a charged ion and explain how membrane potential changes the prediction.
 
 ## Day 03: Protein structure, enzyme catalysis and kinetics
 
@@ -90,6 +94,8 @@ For every biological claim, identify the organism or biological system, level of
 
 **Model-limit check:** Michaelis–Menten behaviour assumes an appropriate initial-rate regime and simplified enzyme kinetics. Cooperativity, substrate inhibition and enzyme instability may require another model.
 
+**Further inquiry:** Compare a competitive inhibitor with a non-competitive pattern using the fitted parameters and residuals.
+
 ## Day 04: Cellular respiration, ATP coupling and metabolic control
 
 **Learning outcomes:** Trace glycolysis, pyruvate oxidation, the citric-acid cycle and oxidative phosphorylation; distinguish substrate-level from oxidative phosphorylation; analyse ATP coupling.
@@ -115,6 +121,8 @@ For every biological claim, identify the organism or biological system, level of
 **Evidence and critique:** Submit the ATP accounting diagram and a range-based yield explanation. Identify which stages and cell-specific shuttles affect the estimate.
 
 **Model-limit check:** ATP yield varies with organism, substrate and coupling efficiency. State the convention and avoid treating a single textbook value as a universal cellular constant.
+
+**Further inquiry:** Explain which step most limits ATP yield under the stated conditions and how you would test the assumption.
 
 ## Day 05: Cell signalling, cell cycle and regulated cell death
 
@@ -142,6 +150,8 @@ For every biological claim, identify the organism or biological system, level of
 
 **Model-limit check:** Checkpoint proteins act in networks and depend on cell context. A single altered regulator may not reproduce a complex disease phenotype.
 
+**Further inquiry:** Identify a second checkpoint or compensatory pathway that could modify the predicted phenotype.
+
 ## Day 06: DNA structure, replication and genome integrity
 
 **Learning outcomes:** Explain DNA antiparallel structure and base pairing; outline semiconservative replication; analyse replication fidelity and DNA repair.
@@ -167,6 +177,8 @@ For every biological claim, identify the organism or biological system, level of
 **Evidence and critique:** Submit the replication-fork diagram and mutation-rate calculation. Explain the roles of proofreading and repair.
 
 **Model-limit check:** Replication-fork diagrams simplify a coordinated protein complex. Mutation probability depends on repair, cell type, exposure and selection as well as polymerase fidelity.
+
+**Further inquiry:** Compare mutation accumulation in a dividing and a non-dividing cell population under the same hypothetical error rate.
 
 ## Day 07: Transcription, RNA processing and gene expression
 
@@ -194,6 +206,8 @@ For every biological claim, identify the organism or biological system, level of
 
 **Model-limit check:** Promoter activity depends on chromatin, transcription factors and cell context. A reporter assay may not reproduce the native genomic environment.
 
+**Further inquiry:** Identify how enhancer location and chromatin accessibility could alter the promoter-level prediction.
+
 ## Day 08: Translation, protein targeting and gene regulation
 
 **Learning outcomes:** Explain codon-based translation; describe ribosome function and protein targeting; compare transcriptional and post-transcriptional regulation.
@@ -219,6 +233,8 @@ For every biological claim, identify the organism or biological system, level of
 **Evidence and critique:** Submit the translation and targeting pathway with codon consequence. Identify which predictions require protein-level confirmation.
 
 **Model-limit check:** Codon prediction does not determine protein stability, localisation or function. Include transcript isoform and post-translational context.
+
+**Further inquiry:** State what protein-level assay would test whether the predicted amino-acid change alters activity or localisation.
 
 ## Day 09: Mendelian inheritance, probability and pedigrees
 
@@ -246,6 +262,8 @@ For every biological claim, identify the organism or biological system, level of
 
 **Model-limit check:** Pedigrees can be ambiguous with small families, incomplete penetrance or phenocopies. State the evidence needed for molecular confirmation.
 
+**Further inquiry:** Explain how an additional generation or molecular test could resolve the pedigree ambiguity.
+
 ## Day 10: Linkage, recombination and genetic mapping
 
 **Learning outcomes:** Explain linkage and crossing-over; calculate recombination frequency; evaluate mapping limits and marker data.
@@ -271,6 +289,8 @@ For every biological claim, identify the organism or biological system, level of
 **Evidence and critique:** Submit the recombination calculation and map interpretation. Explain the limitations of recombination frequency as a physical-distance measure.
 
 **Model-limit check:** Recombination frequency is bounded and can underestimate long distances because of multiple crossovers. State mapping assumptions and sample size.
+
+**Further inquiry:** Compare the map estimate with physical genomic coordinates and explain why they need not be proportional.
 
 ## Day 11: Population genetics and Hardy–Weinberg reasoning
 
@@ -298,6 +318,8 @@ For every biological claim, identify the organism or biological system, level of
 
 **Model-limit check:** Hardy–Weinberg deviation does not identify one cause. Sampling structure, relatedness and genotyping error can mimic biological effects.
 
+**Further inquiry:** Identify a sampling or genotyping control that would distinguish a biological deviation from technical error.
+
 ## Day 12: Natural selection, adaptation and evolutionary inference
 
 **Learning outcomes:** Distinguish natural selection from genetic drift and gene flow; interpret fitness in context; assess evidence for adaptation.
@@ -323,6 +345,8 @@ For every biological claim, identify the organism or biological system, level of
 **Evidence and critique:** Submit the selection graphs and allele-frequency explanation. Use non-teleological language and state the environmental context.
 
 **Model-limit check:** Selection acts on heritable variation and depends on the environment. A trait's advantage may reverse when ecological conditions change.
+
+**Further inquiry:** Describe an environmental change that could reverse the direction of selection and alter the fitness ranking.
 
 ## Day 13: Phylogenetics, systematics and biodiversity
 
@@ -350,6 +374,8 @@ For every biological claim, identify the organism or biological system, level of
 
 **Model-limit check:** Phylogenetic topology depends on markers, model choice and taxon sampling. Convergent evolution can mislead a morphology-only analysis.
 
+**Further inquiry:** Compare a second marker set and explain whether the inferred topology is robust to marker choice.
+
 ## Day 14: Speciation, biodiversity and conservation evidence
 
 **Learning outcomes:** Explain reproductive isolation and speciation; compare biodiversity measures; evaluate conservation decisions using evidence.
@@ -375,6 +401,8 @@ For every biological claim, identify the organism or biological system, level of
 **Evidence and critique:** Submit the population comparison and conservation recommendation. Include effective population size and habitat-connectivity considerations.
 
 **Model-limit check:** Effective population size can vary over time and across loci. A single estimate cannot represent every demographic or ecological risk.
+
+**Further inquiry:** Explain how a recent bottleneck or uneven reproductive success could change the effective-size estimate.
 
 ## Day 15: Microbial diversity, growth and control
 
@@ -402,6 +430,8 @@ For every biological claim, identify the organism or biological system, level of
 
 **Model-limit check:** Growth proxies can be affected by cell size, aggregation and dead biomass. State the measurement method and use appropriate viability evidence.
 
+**Further inquiry:** Identify a second measurement that would validate the growth proxy and clarify the live-cell fraction.
+
 ## Day 16: Plant physiology: water, transport and photosynthesis
 
 **Learning outcomes:** Explain xylem transport and stomatal regulation; trace photosynthetic energy conversion; relate environmental variables to plant responses.
@@ -427,6 +457,8 @@ For every biological claim, identify the organism or biological system, level of
 **Evidence and critique:** Submit the water-potential diagram and stomatal trade-off explanation. State species and environmental assumptions.
 
 **Model-limit check:** Water potential and stomatal response vary with species, soil and atmospheric demand. A simplified plant model should not be extrapolated across all environments.
+
+**Further inquiry:** Compare the predicted response under well-watered and drought conditions and identify the limiting variable.
 
 ## Day 17: Animal physiology: circulation, gas exchange and transport
 
@@ -454,6 +486,8 @@ For every biological claim, identify the organism or biological system, level of
 
 **Model-limit check:** Oxygen delivery depends on cardiac output and tissue extraction as well as diffusion. State whether the analysis concerns lungs, blood or whole-body transport.
 
+**Further inquiry:** Explain how a change in cardiac output could alter tissue oxygen delivery even when lung diffusion remains unchanged.
+
 ## Day 18: Nervous, endocrine and homeostatic control
 
 **Learning outcomes:** Compare neural and endocrine signalling; explain negative feedback; interpret control-system responses and physiological set points.
@@ -480,6 +514,8 @@ For every biological claim, identify the organism or biological system, level of
 
 **Model-limit check:** Physiological feedback includes delays, saturation and interacting controllers. A linear negative-feedback diagram may not predict all transient responses.
 
+**Further inquiry:** Identify the delay or saturation that could cause overshoot or oscillation in the feedback response.
+
 ## Day 19: Ecology, populations and ecosystem processes
 
 **Learning outcomes:** Model population growth; distinguish density-dependent and independent factors; explain energy flow and nutrient cycling.
@@ -505,6 +541,8 @@ For every biological claim, identify the organism or biological system, level of
 **Evidence and critique:** Submit the energy-transfer table and food-web explanation. Distinguish energy flow from nutrient cycling.
 
 **Model-limit check:** Food-web boundaries and trophic categories vary by ecosystem and season. State the scale and data source before interpreting transfer efficiency.
+
+**Further inquiry:** Compare the food-web prediction with one seasonal or spatial dataset and explain any mismatch.
 
 ## Day 20: Integrated biological investigation and research defence
 
@@ -558,3 +596,5 @@ OpenStax Biology 2e is the principal open textbook spine for this draft. NCBI Bo
 **Evidence and critique:** Submit the research design, controls and alternative hypotheses. Identify ethical and biosafety approvals required before any real experiment.
 
 **Model-limit check:** A sound proposal is not evidence of an observed biological effect. Separate planned methods from results and state the approvals needed for implementation.
+
+**Further inquiry:** Identify one alternative causal explanation and the evidence that would distinguish it from the proposed mechanism.
