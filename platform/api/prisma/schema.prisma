@@ -65,6 +65,7 @@ model User {
   forumReplies   ForumReply[]
   forumReports   ForumReport[] @relation("ForumReporter")
   moderatedForumReports ForumReport[] @relation("ForumModerator")
+  learnerProfile LearnerProfile?
 }
 
 model Course {
@@ -440,4 +441,21 @@ model CourseInstructor {
   @@unique([courseId, instructorId])
   @@index([instructorId, assignedAt])
   @@index([courseId, assignedAt])
+}
+
+model LearnerProfile {
+  id                    String   @id @default(cuid())
+  userId                String   @unique
+  intendedFaculty       String?
+  learningGoal          String?
+  experienceLevel       String?
+  weeklyStudyHours      Int?
+  preferredLearningStyle String?
+  timezone              String?
+  completedAt           DateTime?
+  skippedAt             DateTime?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([completedAt])
 }
