@@ -4970,6 +4970,187 @@
           }
         ]
       }
+    },
+    "/api/admin/enrollments": {
+      "get": {
+        "operationId": "get_admin_enrollments",
+        "tags": [
+          "Administration"
+        ],
+        "summary": "Search and review learner course enrollments",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "description": "Search learner name/email and course title/slug."
+          },
+          {
+            "name": "courseId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ACTIVE",
+                "COMPLETED",
+                "WITHDRAWN"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/enrollments/{enrollmentId}/status": {
+      "patch": {
+        "operationId": "patch_admin_enrollments_enrollmentId_status",
+        "tags": [
+          "Administration"
+        ],
+        "summary": "Activate or withdraw a learner course enrollment",
+        "parameters": [
+          {
+            "name": "enrollmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "ACTIVE",
+                      "WITHDRAWN"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "404": {
+            "description": "Requested resource was not found."
+          },
+          "409": {
+            "description": "Request conflicts with existing state."
+          },
+          "429": {
+            "description": "Rate limit exceeded."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
     }
   }
 }
