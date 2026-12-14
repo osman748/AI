@@ -37,7 +37,9 @@ Effects and mechanisms may differ across groups and periods; scope is needed for
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Research problem and policy relevance**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 02: Theory of change and conceptual framework
+For **Research problem and policy relevance**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 02: Theory of change and conceptual framework
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain theory of change and conceptual framework, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -68,7 +70,9 @@ It states a causal hypothesis; evaluation is needed to test whether mechanisms a
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Theory of change and conceptual framework**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 03: Identification strategy and causal estimand
+For **Theory of change and conceptual framework**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 03: Identification strategy and causal estimand
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain identification strategy and causal estimand, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -99,7 +103,9 @@ The target quantity determines which design and assumptions are relevant. A comp
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Identification strategy and causal estimand**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 04: Data source, measurement and governance
+For **Identification strategy and causal estimand**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 04: Data source, measurement and governance
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain data source, measurement and governance, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -130,7 +136,9 @@ Coverage, recording practices and exclusion can systematically omit populations 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Data source, measurement and governance**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 05: Survey design and field implementation
+For **Data source, measurement and governance**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 05: Survey design and field implementation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain survey design and field implementation, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -161,7 +169,9 @@ It helps detect shifts in meaning and response interpretation across languages. 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Survey design and field implementation**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 06: Qualitative interview and observation design
+For **Survey design and field implementation**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 06: Qualitative interview and observation design
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain qualitative interview and observation design, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -192,7 +202,9 @@ Purposive selection supports depth and variation, but claims must remain within 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Qualitative interview and observation design**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 07: Mixed-methods integration
+For **Qualitative interview and observation design**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 07: Mixed-methods integration
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain mixed-methods integration, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -223,7 +235,9 @@ Integration should produce a combined inference and explain convergence or diver
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Mixed-methods integration**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 08: Econometric model specification and diagnostics
+For **Mixed-methods integration**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 08: Econometric model specification and diagnostics
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain econometric model specification and diagnostics, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -254,7 +268,9 @@ Post-hoc selection can inflate confidence; checks should address plausible threa
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Econometric model specification and diagnostics**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 09: Qualitative analysis and negative cases
+For **Econometric model specification and diagnostics**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 09: Qualitative analysis and negative cases
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain qualitative analysis and negative cases, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -285,7 +301,9 @@ They test the boundaries of a proposed explanation and reveal variation the main
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Qualitative analysis and negative cases**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 10: Computational social science and digital traces
+For **Qualitative analysis and negative cases**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 10: Computational social science and digital traces
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain computational social science and digital traces, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -316,7 +334,9 @@ Platform participation is selective and shaped by access, algorithms, age, langu
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Computational social science and digital traces**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 11: Ethics, safeguarding and research independence
+For **Computational social science and digital traces**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 11: Ethics, safeguarding and research independence
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain ethics, safeguarding and research independence, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -347,7 +367,9 @@ No research objective justifies avoidable harm or coercive participation. A comp
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Ethics, safeguarding and research independence**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 12: Fieldwork management and quality assurance
+For **Ethics, safeguarding and research independence**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 12: Fieldwork management and quality assurance
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain fieldwork management and quality assurance, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -378,7 +400,9 @@ They affect comparability and interpretation; transparent records allow sensitiv
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Fieldwork management and quality assurance**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 13: Estimation, interpretation and uncertainty
+For **Fieldwork management and quality assurance**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 13: Estimation, interpretation and uncertainty
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain estimation, interpretation and uncertainty, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -409,7 +433,9 @@ Magnitude, distribution, cost, feasibility and uncertainty determine practical r
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Estimation, interpretation and uncertainty**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 14: Robustness, falsification and sensitivity
+For **Estimation, interpretation and uncertainty**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 14: Robustness, falsification and sensitivity
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain robustness, falsification and sensitivity, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -440,7 +466,9 @@ No. It rules out selected threats but cannot establish every unobserved assumpti
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Robustness, falsification and sensitivity**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 15: Distributional analysis and equity
+For **Robustness, falsification and sensitivity**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 15: Distributional analysis and equity
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain distributional analysis and equity, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -471,7 +499,9 @@ Small samples, multiple testing and post-hoc selection can create unstable or mi
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Distributional analysis and equity**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 16: Policy translation and implementation realism
+For **Distributional analysis and equity**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 16: Policy translation and implementation realism
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain policy translation and implementation realism, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -502,7 +532,9 @@ Evidence estimates likely consequences; values determine which outcomes and trad
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Policy translation and implementation realism**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 17: Peer review and research transparency
+For **Policy translation and implementation realism**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 17: Peer review and research transparency
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain peer review and research transparency, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -533,7 +565,9 @@ Readers need to distinguish planned analysis from exploratory decisions and asse
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Peer review and research transparency**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 18: Dissertation synthesis and policy brief
+For **Peer review and research transparency**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 18: Dissertation synthesis and policy brief
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain dissertation synthesis and policy brief, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -564,7 +598,9 @@ Report it accurately and explain what it rules out, what remains uncertain and w
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Dissertation synthesis and policy brief**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 19: Viva, stakeholder presentation and defence
+For **Dissertation synthesis and policy brief**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 19: Viva, stakeholder presentation and defence
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain viva, stakeholder presentation and defence, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -595,7 +631,9 @@ A recommendation can be conditional and transparent about uncertainty while stil
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Viva, stakeholder presentation and defence**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 20: Final dissertation handover and research legacy
+For **Viva, stakeholder presentation and defence**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 20: Final dissertation handover and research legacy
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain final dissertation handover and research legacy, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
