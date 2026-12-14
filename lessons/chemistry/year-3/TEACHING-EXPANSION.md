@@ -206,6 +206,9 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 ## Day 11: Balanced equations, mole concept and reaction quantities
 
+### Worked stoichiometry: from equation to measured amount
+Begin by balancing the chemical equation; coefficients express mole ratios, not mass ratios. Convert measured masses to amount using n=m/M, apply the coefficient ratio, then convert the predicted amount to the requested unit. **Worked example:** for 2Mg + O₂ → 2MgO, 4.86 g Mg corresponds to 0.200 mol Mg (using M≈24.3 g mol⁻¹). The equation predicts 0.200 mol MgO, or about 8.06 g using M≈40.3 g mol⁻¹, if oxygen is in excess and conversion is complete. Check that atom counts and units balance. **Practical/data task:** use a verified mass dataset or safe microscale demonstration to calculate reactant consumption and product amount; include balance resolution and purity assumptions. **Exercise:** solve one limiting-reagent problem and one gas-volume problem, showing every conversion and significant figure. Explain why an unbalanced equation gives invalid quantitative predictions.
+
 **Learning outcomes:** balance chemical equations; convert between mass, moles and particles; use stoichiometric coefficients as mole ratios.
 
 **Core study:** A balanced equation conserves atoms and charge. The mole connects particle number with measurable amount of substance. Stoichiometric coefficients express ratios of reacting species, not mass ratios. Check formula units and significant figures at each conversion.
@@ -226,6 +229,9 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 ## Day 12: Limiting reagents, yield and reaction efficiency
 
+### Quantitative workshop: reaction extent and uncertainty
+Use a balanced equation as a mole-ratio model, not as a mass-ratio shortcut. For a reaction aA + bB → products, calculate n(A)/a and n(B)/b; the smaller value identifies the limiting reagent and the maximum reaction extent. Convert the theoretical product amount to mass only after applying the product coefficient. **Worked example:** 2H₂ + O₂ → 2H₂O. With 3.0 mol H₂ and 2.0 mol O₂, the normalised amounts are 1.5 and 2.0 mol reaction extent, so H₂ limits and at most 3.0 mol H₂O forms. If 2.55 mol is isolated, percentage yield = 2.55/3.00 × 100 = 85%. Distinguish yield loss from conversion and selectivity. **Practical:** model a reaction using a safe microscale or simulated dataset; tabulate initial amounts, limiting reagent, theoretical yield, actual yield and uncertainty. **Check:** explain why excess reagent does not increase theoretical yield once the other reactant is exhausted.
+
 **Learning outcomes:** identify a limiting reagent; calculate theoretical and percentage yield; distinguish conversion, selectivity and yield.
 
 **Core study:** The limiting reagent is consumed first and determines the maximum product under the balanced reaction model. Theoretical yield is calculated from stoichiometry; actual yield is measured. Percentage yield is actual divided by theoretical yield times 100%. A high yield does not automatically mean a process is safe, selective or sustainable.
@@ -242,10 +248,11 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Evidence:** Limiting-reagent table and yield calculation.
 
-### Quantitative workshop: reaction extent and uncertainty
-Use a balanced equation as a mole-ratio model, not as a mass-ratio shortcut. For a reaction aA + bB → products, calculate n(A)/a and n(B)/b; the smaller value identifies the limiting reagent and the maximum reaction extent. Convert the theoretical product amount to mass only after applying the product coefficient. **Worked example:** 2H₂ + O₂ → 2H₂O. With 3.0 mol H₂ and 2.0 mol O₂, the normalised amounts are 1.5 and 2.0 mol reaction extent, so H₂ limits and at most 3.0 mol H₂O forms. If 2.55 mol is isolated, percentage yield = 2.55/3.00 × 100 = 85%. Distinguish yield loss from conversion and selectivity. **Practical:** model a reaction using a safe microscale or simulated dataset; tabulate initial amounts, limiting reagent, theoretical yield, actual yield and uncertainty. **Check:** explain why excess reagent does not increase theoretical yield once the other reactant is exhausted.
 
 ## Day 13: Solutions, concentration and quantitative analysis
+
+### Concentration calculations and analytical quality
+Distinguish amount concentration (mol L⁻¹), mass concentration (g L⁻¹), mass fraction and dilution; always state the final volume and units. For dilution of the same solute, c₁V₁=c₂V₂ assumes additive/appropriately defined volumes and no reaction or loss. **Worked example:** prepare 250.0 mL of 0.100 mol L⁻¹ solution from a 1.00 mol L⁻¹ stock: V₁=(0.100×250.0)/1.00=25.0 mL, then dilute to the mark in a volumetric flask. Do not add 250 mL of solvent to 25 mL stock. **Practical:** design a dilution series and calibration curve using a safe coloured standard or simulated absorbance dataset. Plot signal against concentration, inspect residuals, identify the validated range and calculate an unknown with uncertainty. **Exercise:** compare volumetric glassware tolerances and explain why calibration, blank correction and replicate measurements matter.
 
 **Learning outcomes:** calculate molarity and dilution; interpret titration data; distinguish endpoint from equivalence point.
 
@@ -267,6 +274,9 @@ Use a balanced equation as a mole-ratio model, not as a mass-ratio shortcut. For
 
 ## Day 14: Thermochemistry and chemical equilibrium
 
+### Worked thermochemistry and equilibrium reasoning
+Apply Hess's law by reversing equations (change the sign of ΔH) and scaling equations (scale ΔH by the same factor). For a reaction assembled from formation reactions, use ΔrH° = ΣνΔfH°(products) − ΣνΔfH°(reactants). State the reference temperature and phase labels; formation enthalpies are not interchangeable across phases. For equilibrium, write K using activities in principle and explain when concentration or pressure approximations are acceptable. The reaction quotient Q has the same form as K, but uses the current composition: Q<K implies net forward progress, Q>K net reverse progress. **Workshop:** calculate ΔrH° from a supplied formation-enthalpy table, then compare Q with K for a numerical mixture. Identify which conclusion concerns direction and which concerns heat. **Misconception audit:** a catalyst changes the rate of reaching equilibrium, not K or the equilibrium composition at fixed temperature.
+
 **Learning outcomes:** calculate reaction enthalpy using formation enthalpies; define equilibrium constant; use reaction quotient to predict direction of net change.
 
 **Core study:** Enthalpy change under standard conditions can be estimated from standard enthalpies of formation: \(\Delta H^\circ_{rxn}=\sum\nu\Delta H_f^\circ(products)-\sum\nu\Delta H_f^\circ(reactants)\). Equilibrium is dynamic: forward and reverse rates are equal. The equilibrium constant describes the composition ratio at a specified temperature; it does not state how fast equilibrium is reached.
@@ -283,8 +293,6 @@ Use a balanced equation as a mole-ratio model, not as a mass-ratio shortcut. For
 
 **Evidence:** Reaction-enthalpy calculation and Q-versus-K interpretation.
 
-### Worked thermochemistry and equilibrium reasoning
-Apply Hess's law by reversing equations (change the sign of ΔH) and scaling equations (scale ΔH by the same factor). For a reaction assembled from formation reactions, use ΔrH° = ΣνΔfH°(products) − ΣνΔfH°(reactants). State the reference temperature and phase labels; formation enthalpies are not interchangeable across phases. For equilibrium, write K using activities in principle and explain when concentration or pressure approximations are acceptable. The reaction quotient Q has the same form as K, but uses the current composition: Q<K implies net forward progress, Q>K net reverse progress. **Workshop:** calculate ΔrH° from a supplied formation-enthalpy table, then compare Q with K for a numerical mixture. Identify which conclusion concerns direction and which concerns heat. **Misconception audit:** a catalyst changes the rate of reaching equilibrium, not K or the equilibrium composition at fixed temperature.
 
 ## Day 15: Acids, bases, buffers and redox foundations
 
@@ -328,6 +336,9 @@ Apply Hess's law by reversing equations (change the sign of ΔH) and scaling equ
 
 ## Day 17: Gases, equations of state and molecular motion
 
+### Gas models, partial pressure and model limits
+Use PV=nRT with absolute temperature and consistent units; identify whether pressure is absolute or gauge. Dalton's law gives Ptotal=ΣPi for an ideal mixture, with Pi=yiPtotal. The kinetic model connects temperature to mean translational kinetic energy, but ideality becomes less reliable near condensation and at high pressure. **Worked example:** 0.500 mol ideal gas at 298.15 K in 10.0 L has P=nRT/V≈1.22 atm when R=0.082057 L atm mol⁻¹ K⁻¹. Check dimensions and significant figures. **Exercise:** calculate a partial pressure from mole fraction and total pressure, then explain why the sum of mole fractions is one. **Data task:** compare ideal-gas predictions with a van der Waals or compressibility-factor dataset across pressure; describe where deviations become material and why an equation of state is a model rather than a universal law.
+
 **Learning outcomes:** apply the ideal-gas law; distinguish partial pressure and mole fraction; explain when real-gas corrections become important.
 
 **Core study:** The ideal-gas model is \(PV=nRT\), based on negligible molecular volume and negligible intermolecular forces. Dalton's law gives total pressure as the sum of partial pressures for an ideal gas mixture. Real gases deviate most at high pressure and low temperature, especially near condensation.
@@ -348,6 +359,9 @@ Apply Hess's law by reversing equations (change the sign of ΔH) and scaling equ
 
 ## Day 18: Liquids, vapour pressure and intermolecular effects
 
+### Molecular interpretation and phase-change calculations
+Vapour pressure is the equilibrium pressure of vapour above its liquid at a specified temperature; it is not the same as atmospheric pressure or boiling point. Boiling occurs when vapour pressure matches external pressure. Use the Clausius–Clapeyron relation in its integrated approximation, ln(P₂/P₁)=−ΔHvap/R(1/T₂−1/T₁), only over a range where ΔHvap is reasonably constant. **Worked practice:** convert both temperatures to kelvin, retain pressure units consistently in the ratio, and check the sign: increasing temperature should increase vapour pressure. Compare substances by considering dispersion, dipole–dipole and hydrogen-bonding interactions while avoiding the claim that one interaction alone predicts every property. **Lab/data task:** plot ln P against 1/T from a verified or simulated dataset, estimate ΔHvap from the slope, propagate uncertainty and discuss deviations near critical conditions.
+
 **Learning outcomes:** explain vapour pressure and boiling; compare viscosity and surface tension qualitatively; relate liquid properties to intermolecular interactions.
 
 **Core study:** Vapour pressure is the pressure exerted by vapour in equilibrium with its liquid at a given temperature. Boiling occurs when vapour pressure equals external pressure. Stronger intermolecular attractions often increase boiling point and viscosity, but molecular shape and size also matter. Surface tension reflects the energetic cost of creating surface area.
@@ -364,8 +378,6 @@ Apply Hess's law by reversing equations (change the sign of ΔH) and scaling equ
 
 **Evidence:** Vapour-pressure plot and molecular-interaction explanation.
 
-### Molecular interpretation and phase-change calculations
-Vapour pressure is the equilibrium pressure of vapour above its liquid at a specified temperature; it is not the same as atmospheric pressure or boiling point. Boiling occurs when vapour pressure matches external pressure. Use the Clausius–Clapeyron relation in its integrated approximation, ln(P₂/P₁)=−ΔHvap/R(1/T₂−1/T₁), only over a range where ΔHvap is reasonably constant. **Worked practice:** convert both temperatures to kelvin, retain pressure units consistently in the ratio, and check the sign: increasing temperature should increase vapour pressure. Compare substances by considering dispersion, dipole–dipole and hydrogen-bonding interactions while avoiding the claim that one interaction alone predicts every property. **Lab/data task:** plot ln P against 1/T from a verified or simulated dataset, estimate ΔHvap from the slope, propagate uncertainty and discuss deviations near critical conditions.
 
 ## Day 19: Solids, crystal structures and phase diagrams
 
