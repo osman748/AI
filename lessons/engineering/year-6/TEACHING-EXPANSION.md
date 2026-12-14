@@ -22,7 +22,7 @@ Partition a sensor-control task by latency, power, safety and maintainability re
 **Guided practice:**
 Create a block diagram with buses, memory, peripherals and trust boundaries. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on embedded architecture and hardware-software partitioning. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -55,7 +55,7 @@ Calculate utilisation for periodic tasks and apply a stated rate-monotonic bound
 **Guided practice:**
 Simulate task release, execution and deadline misses under different priorities. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on real-time scheduling and deadline analysis. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -88,7 +88,7 @@ Trace a producer-consumer race and design a bounded queue with explicit ownershi
 **Guided practice:**
 Use a static analyser or test harness to identify unsafe shared-state access. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on interrupts, concurrency and memory safety. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -121,7 +121,7 @@ Calculate bus occupancy for a periodic sensor frame and identify worst-case dela
 **Guided practice:**
 Build a simulated bus trace and diagnose framing, contention and timeout behaviour. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on device drivers, buses and deterministic i/o. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -154,7 +154,7 @@ Trace a simple pipeline and calculate throughput/latency across stages. Present 
 **Guided practice:**
 Simulate an FSM and inspect setup/hold constraints using a teaching tool. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on fpga design and hardware description. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -187,7 +187,7 @@ Trace a sensor fault through detection, safe-state transition and recovery requi
 **Guided practice:**
 Create a requirements-to-test matrix for a simulated safety function. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on functional safety and embedded assurance. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -220,7 +220,7 @@ Estimate traffic load and schedule critical frames against a bounded latency tar
 **Guided practice:**
 Design a segmented lab network with time synchronisation and failure recovery. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on industrial ethernet and time-sensitive networking. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -253,7 +253,7 @@ Threat-model remote maintenance access to a PLC network and identify preventive/
 **Guided practice:**
 Produce a network-zone/conduit diagram and an incident-response sequence for a simulated lab. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on operational technology threat modelling. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -286,7 +286,7 @@ Estimate data rate and storage needs for multiple sensors with stated sampling a
 **Guided practice:**
 Build an edge pipeline with validation, buffering and store-and-forward behaviour. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on industrial data acquisition and edge computing. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -319,7 +319,7 @@ Map sensor data to model states and identify parameters requiring calibration. P
 **Guided practice:**
 Create a small process twin and compare predicted versus measured response under a disturbance. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on digital twins and model-based engineering. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -352,7 +352,7 @@ Estimate annual energy from a stated capacity factor and explain why nameplate c
 **Guided practice:**
 Compare resource datasets and document spatial, temporal and measurement uncertainty. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on renewable resource assessment and uncertainty. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -385,7 +385,7 @@ Derive a simplified DC-link energy balance and relate power mismatch to voltage 
 **Guided practice:**
 Simulate a converter response to irradiance/load changes and inspect current limits. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on power converters and grid-interactive control. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -418,7 +418,7 @@ Calculate usable energy from nominal capacity, depth-of-discharge and efficiency
 **Guided practice:**
 Compare dispatch schedules and estimate cycle-related degradation under a simplified model. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on battery storage and degradation. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -451,7 +451,7 @@ Calculate a simplified active/reactive power sharing point and identify voltage/
 **Guided practice:**
 Simulate grid-connected and islanded modes with a load step and controlled reconnection. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on microgrids and islanded operation. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -484,7 +484,7 @@ Interpret a simplified frequency response after a generation loss and identify s
 **Guided practice:**
 Run a small simulation comparing synchronous and inverter-based response assumptions. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on power-system stability with inverter-based resources. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -517,7 +517,7 @@ Calculate steady-state availability for a simple repairable component and compar
 **Guided practice:**
 Build an FMEA and maintenance decision table for a renewable microgrid subsystem. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on reliability engineering and maintenance optimisation. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -550,7 +550,7 @@ Design a test case that injects sensor delay or packet loss and predicts safe sy
 **Guided practice:**
 Run a simulated HIL scenario and compare observed behaviour with requirements and tolerances. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on cyber-physical verification and hardware-in-the-loop. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -583,7 +583,7 @@ Calculate a simplified lifecycle inventory and identify the functional unit and 
 **Guided practice:**
 Evaluate two design alternatives with transparent assumptions and sensitivity to electricity mix and lifetime. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on sustainable design and lifecycle assessment. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -616,7 +616,7 @@ Create an acceptance matrix for an embedded renewable controller and distinguish
 **Guided practice:**
 Draft a commissioning sequence with hold points, safety roles and traceable records. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on engineering procurement, standards and commissioning. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -649,7 +649,7 @@ Stress-test a microgrid controller against communication loss, sensor bias and p
 **Guided practice:**
 Submit architecture, model, test evidence, safety/cyber risk register and lifecycle recommendation. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on integrated embedded-renewable systems project. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
