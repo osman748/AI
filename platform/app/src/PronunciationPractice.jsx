@@ -10,7 +10,7 @@ export default function PronunciationPractice({ languageLabel = 'language' }) {
 
   useEffect(() => () => {
     try {
-      if (recorderRef.current && recorderRef.current.state !== 'inactive') recorderRef.current.stop();
+      if (recorderRef.current && recorderRef.current.state !== 'inactive') { recorderRef.current.onstop = null; recorderRef.current.stop(); }
     } catch {}
     streamRef.current?.getTracks().forEach(track => track.stop());
     if (recordingUrl) URL.revokeObjectURL(recordingUrl);
