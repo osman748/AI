@@ -454,6 +454,11 @@ try {
   assert(deliveredMail.length === 3 && deliveredMail[2].to === supportEmail && deliveredMail[2].subject.includes("Upload test"), "The support ticket must be delivered to the configured support inbox.");
   const progress = await request(`/api/courses/${courseId}/lessons/1/complete`, { method: "POST", token: learnerToken });
   assert(progress.progress?.completed === true, "Lesson completion did not persist.");
+  const moderationBlockedCertificate = await fetch(base + `/api/courses/${courseId}/certificate`, { method: "POST", headers: { Authorization: "Bearer " + learnerToken } });
+  const moderationBlockedBody = await moderationBlockedCertificate.json();
+  assert(moderationBlockedCertificate.status === 409 && moderationBlockedBody.pendingModerationAssignments?.includes("Independent moderation assignment"), "Certificate issuance must remain blocked until every required assignment receives independent approval.");
+  const approvedReturnedSubmission = await request(`/api/instructor/submissions/${moderationSubmission.submission.id}/moderation`, { method: "PATCH", token: moderatorToken, body: { decision: "APPROVE", feedback: "The revised response now addresses the rubric and the evidence supports the awarded score." } });
+  assert(approvedReturnedSubmission.submission?.moderationStatus === "APPROVED", "The independent moderator must be able to approve the revised assessment.");
   const certificate = await request(`/api/courses/${courseId}/certificate`, { method: "POST", token: learnerToken });
   assert(certificate.certificate?.certificateNumber?.startsWith("NOVA-"), "Course completion certificate was not issued.");
   const verified = await request(`/api/certificates/${certificate.certificate.certificateNumber}/verify`);
