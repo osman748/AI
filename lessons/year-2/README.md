@@ -61,12 +61,18 @@ int main(void) {
     int width = 4;
     int height = 6;
     int area = rectangle_area(width, height);
-    printf("Area: %d\\n", area);
+    printf("Area: %d\n", area);
     return 0;
 }
 ```
 
-Compile with `cc -std=c17 -Wall -Wextra -Wpedantic -Wconversion bridge.c -o bridge` and run `./bridge`. Then change the function to accept an array and a separate length; do not assume a C pointer carries its array length. This bridge does not yet teach dynamic allocation or pointer arithmetic—that is covered in Days 12–15.
+Compile with `cc -std=c17 -Wall -Wextra -Wpedantic -Wconversion bridge.c -o bridge` and run `./bridge`. Expected output:
+
+```text
+Area: 24
+```
+
+The `\n` escape in the `printf` format string emits a line break; the doubled-backslash form would print the characters `\n` instead. Then change the function to accept an array and a separate length; do not assume a C pointer carries its array length. This bridge does not yet teach dynamic allocation or pointer arithmetic—that is covered in Days 12–15.
 
 Free preparation: [Beej's Guide to C Programming](https://beej.us/guide/bgc/) and [GNU C Introduction and Reference](https://www.gnu.org/software/c-intro-and-ref/manual/). Check compiler availability and version; do not treat one compiler's diagnostics as the C standard.
 
