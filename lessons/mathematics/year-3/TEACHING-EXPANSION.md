@@ -811,6 +811,8 @@ For f(x)=x²−2x on [−1,2], the derivative is 2x−2, so the only interior cr
 
 **Assessment:** The proof, not merely the numerical answer, is the principal evidence.
 
+
+**Evidence:** Submit the proof portfolio, model assumptions, numerical experiment, counterexample search and oral defence outline. Distinguish theorems proved from conjectures suggested by computation.
 ## Course assessment rubric
 
 | Criterion | Weight | Full-credit evidence |
