@@ -14,7 +14,7 @@ By the end of this session, learners should be able to explain measure spaces an
 **Core study:**
 Define measurable spaces and explain why countable closure supports limits of measurable events and functions. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Measure spaces and sigma-algebras**, state the underlying space, objects, hypotheses and the exact theorem or algorithm being used. Check whether completeness, compactness, measurability, differentiability, convexity, independence or conditioning is required; construct a boundary case when a hypothesis fails. Separate analytic proof from numerical evidence, and test convergence, conditioning, precision and sensitivity before interpreting computed output.
 
 **Worked example:**
 Construct the Borel sigma-algebra on the real line from open sets and identify which set operations preserve measurability. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -37,9 +37,7 @@ Limits of sequences and countable probability operations require closure under c
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 02: Lebesgue measure and measurable functions
+Retain the definitions and hypotheses used for **Measure spaces and sigma-algebras**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 02: Lebesgue measure and measurable functions
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain lebesgue measure and measurable functions, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -47,7 +45,7 @@ By the end of this session, learners should be able to explain lebesgue measure 
 **Core study:**
 Compare outer measure, measurability and countable additivity; explain why measure extends length beyond elementary intervals. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Lebesgue measure and measurable functions**, state the underlying space, objects, hypotheses and the exact theorem or algorithm being used. Check whether completeness, compactness, measurability, differentiability, convexity, independence or conditioning is required; construct a boundary case when a hypothesis fails. Separate analytic proof from numerical evidence, and test convergence, conditioning, precision and sensitivity before interpreting computed output.
 
 **Worked example:**
 Use interval coverings to estimate outer measure and discuss a null set without equating measure zero with emptiness. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -70,9 +68,7 @@ Yes. Countable sets such as the rationals have Lebesgue measure zero despite con
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 03: Lebesgue integration and convergence theorems
+Retain the definitions and hypotheses used for **Lebesgue measure and measurable functions**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 03: Lebesgue integration and convergence theorems
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain lebesgue integration and convergence theorems, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -80,7 +76,7 @@ By the end of this session, learners should be able to explain lebesgue integrat
 **Core study:**
 Build the integral from simple functions and apply monotone and dominated convergence with their hypotheses explicit. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Lebesgue integration and convergence theorems**, state the underlying space, objects, hypotheses and the exact theorem or algorithm being used. Check whether completeness, compactness, measurability, differentiability, convexity, independence or conditioning is required; construct a boundary case when a hypothesis fails. Separate analytic proof from numerical evidence, and test convergence, conditioning, precision and sensitivity before interpreting computed output.
 
 **Worked example:**
 Compare a sequence with pointwise convergence but no integrable dominating function; show why limit and integral may fail to commute. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -103,9 +99,7 @@ A measurable integrable dominating function must bound the absolute values almos
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 04: Lp spaces and norm convergence
+Retain the definitions and hypotheses used for **Lebesgue integration and convergence theorems**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 04: Lp spaces and norm convergence
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain lp spaces and norm convergence, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -113,7 +107,7 @@ By the end of this session, learners should be able to explain lp spaces and nor
 **Core study:**
 Define Lp equivalence classes and compare almost-everywhere equality, convergence in measure and norm convergence. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Lp spaces and norm convergence**, state the underlying space, objects, hypotheses and the exact theorem or algorithm being used. Check whether completeness, compactness, measurability, differentiability, convexity, independence or conditioning is required; construct a boundary case when a hypothesis fails. Separate analytic proof from numerical evidence, and test convergence, conditioning, precision and sensitivity before interpreting computed output.
 
 **Worked example:**
 Compute Lp norms for a power function on a finite interval and identify the integrability threshold. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -136,9 +130,7 @@ Functions equal almost everywhere have the same Lp norm and represent the same e
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 05: Hilbert spaces and orthogonal projection
+Retain the definitions and hypotheses used for **Lp spaces and norm convergence**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 05: Hilbert spaces and orthogonal projection
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain hilbert spaces and orthogonal projection, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -146,7 +138,7 @@ By the end of this session, learners should be able to explain hilbert spaces an
 **Core study:**
 Use inner products, completeness, orthogonality and projection theorems to formulate best approximation. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Hilbert spaces and orthogonal projection**, state the underlying space, objects, hypotheses and the exact theorem or algorithm being used. Check whether completeness, compactness, measurability, differentiability, convexity, independence or conditioning is required; construct a boundary case when a hypothesis fails. Separate analytic proof from numerical evidence, and test convergence, conditioning, precision and sensitivity before interpreting computed output.
 
 **Worked example:**
 Project a vector onto a finite-dimensional subspace using a Gram matrix and verify the residual is orthogonal. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -169,9 +161,7 @@ The error is orthogonal to the subspace, giving the unique minimum-distance proj
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 06: Bounded operators and spectral foundations
+Retain the definitions and hypotheses used for **Hilbert spaces and orthogonal projection**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 06: Bounded operators and spectral foundations
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain bounded operators and spectral foundations, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -179,7 +169,7 @@ By the end of this session, learners should be able to explain bounded operators
 **Core study:**
 Distinguish bounded, compact, self-adjoint and normal operators; relate spectrum to invertibility. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Bounded operators and spectral foundations**, state the underlying space, objects, hypotheses and the exact theorem or algorithm being used. Check whether completeness, compactness, measurability, differentiability, convexity, independence or conditioning is required; construct a boundary case when a hypothesis fails. Separate analytic proof from numerical evidence, and test convergence, conditioning, precision and sensitivity before interpreting computed output.
 
 **Worked example:**
 Evaluate the spectrum of a diagonal operator on a finite-dimensional space and contrast eigenvalues with the general spectrum. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -202,9 +192,7 @@ In infinite-dimensional spaces, the operator may fail to be invertible even when
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 07: Weak convergence and compactness
+Retain the definitions and hypotheses used for **Bounded operators and spectral foundations**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 07: Weak convergence and compactness
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain weak convergence and compactness, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -212,7 +200,7 @@ By the end of this session, learners should be able to explain weak convergence 
 **Core study:**
 Explain weak topologies and why bounded sequences in reflexive spaces admit weakly convergent subsequences. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Weak convergence and compactness**, state the underlying space, objects, hypotheses and the exact theorem or algorithm being used. Check whether completeness, compactness, measurability, differentiability, convexity, independence or conditioning is required; construct a boundary case when a hypothesis fails. Separate analytic proof from numerical evidence, and test convergence, conditioning, precision and sensitivity before interpreting computed output.
 
 **Worked example:**
 Compare weak and norm convergence for an orthonormal sequence in a Hilbert space. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -235,9 +223,7 @@ No. An orthonormal sequence converges weakly to zero in a Hilbert space but its 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 08: Algebraic topology and fundamental groups
+Retain the definitions and hypotheses used for **Weak convergence and compactness**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 08: Algebraic topology and fundamental groups
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain algebraic topology and fundamental groups, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -245,7 +231,7 @@ By the end of this session, learners should be able to explain algebraic topolog
 **Core study:**
 Interpret paths, homotopies and loops; compute fundamental groups for elementary spaces. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Algebraic topology and fundamental groups**, state the underlying space, objects, hypotheses and the exact theorem or algorithm being used. Check whether completeness, compactness, measurability, differentiability, convexity, independence or conditioning is required; construct a boundary case when a hypothesis fails. Separate analytic proof from numerical evidence, and test convergence, conditioning, precision and sensitivity before interpreting computed output.
 
 **Worked example:**
 Compare loops on a circle with loops in a simply connected disk and explain homotopy classes. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -268,9 +254,7 @@ It detects loop classes that cannot be continuously contracted to a point while 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 09: Covering spaces and homology intuition
+Retain the definitions and hypotheses used for **Algebraic topology and fundamental groups**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 09: Covering spaces and homology intuition
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain covering spaces and homology intuition, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -278,7 +262,7 @@ By the end of this session, learners should be able to explain covering spaces a
 **Core study:**
 Relate covering maps, lifting properties and homology groups to global topological structure. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Covering spaces and homology intuition**, state the underlying space, objects, hypotheses and the exact theorem or algorithm being used. Check whether completeness, compactness, measurability, differentiability, convexity, independence or conditioning is required; construct a boundary case when a hypothesis fails. Separate analytic proof from numerical evidence, and test convergence, conditioning, precision and sensitivity before interpreting computed output.
 
 **Worked example:**
 Use the n-fold covering of a circle to explain how loops lift and how winding number changes. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -301,9 +285,7 @@ It converts topological structure into algebraic invariants that can be computed
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 10: Smooth manifolds and coordinate charts
+Retain the definitions and hypotheses used for **Covering spaces and homology intuition**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 10: Smooth manifolds and coordinate charts
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain smooth manifolds and coordinate charts, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -311,7 +293,7 @@ By the end of this session, learners should be able to explain smooth manifolds 
 **Core study:**
 Define manifolds through compatible charts and explain tangent spaces and smooth transition maps. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Smooth manifolds and coordinate charts**, state the underlying space, objects, hypotheses and the exact theorem or algorithm being used. Check whether completeness, compactness, measurability, differentiability, convexity, independence or conditioning is required; construct a boundary case when a hypothesis fails. Separate analytic proof from numerical evidence, and test convergence, conditioning, precision and sensitivity before interpreting computed output.
 
 **Worked example:**
 Use two coordinate charts on a sphere and show why no single regular chart covers the whole sphere. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -334,9 +316,7 @@ A different chart may remove the coordinate failure; intrinsic smoothness is ind
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 11: Tangent and cotangent bundles
+Retain the definitions and hypotheses used for **Smooth manifolds and coordinate charts**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 11: Tangent and cotangent bundles
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain tangent and cotangent bundles, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -344,7 +324,7 @@ By the end of this session, learners should be able to explain tangent and cotan
 **Core study:**
 Interpret tangent vectors as derivations or velocities and cotangent vectors as linear functionals. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Tangent and cotangent bundles**, state the underlying space, objects, hypotheses and the exact theorem or algorithm being used. Check whether completeness, compactness, measurability, differentiability, convexity, independence or conditioning is required; construct a boundary case when a hypothesis fails. Separate analytic proof from numerical evidence, and test convergence, conditioning, precision and sensitivity before interpreting computed output.
 
 **Worked example:**
 Compute coordinate transformation rules for tangent and cotangent components under a change of variables. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -367,9 +347,7 @@ Vectors transform by the Jacobian; covectors transform by the inverse transpose 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 12: Differential forms and Stokes' theorem
+Retain the definitions and hypotheses used for **Tangent and cotangent bundles**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 12: Differential forms and Stokes' theorem
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain differential forms and stokes' theorem, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -377,7 +355,7 @@ By the end of this session, learners should be able to explain differential form
 **Core study:**
 Use wedge products, exterior derivatives and pullbacks to unify integral theorems. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Differential forms and Stokes' theorem**, state the underlying space, objects, hypotheses and the exact theorem or algorithm being used. Check whether completeness, compactness, measurability, differentiability, convexity, independence or conditioning is required; construct a boundary case when a hypothesis fails. Separate analytic proof from numerical evidence, and test convergence, conditioning, precision and sensitivity before interpreting computed output.
 
 **Worked example:**
 Apply Stokes' theorem to a surface with boundary and compare it with the classical curl theorem. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -400,9 +378,7 @@ The induced boundary orientation determines the sign of the integral and must be
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 13: Riemannian metrics and geodesics
+Retain the definitions and hypotheses used for **Differential forms and Stokes' theorem**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 13: Riemannian metrics and geodesics
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain riemannian metrics and geodesics, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -410,7 +386,7 @@ By the end of this session, learners should be able to explain riemannian metric
 **Core study:**
 Define metric tensors, lengths, angles and geodesics; distinguish intrinsic curvature from embedding geometry. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Riemannian metrics and geodesics**, state the underlying space, objects, hypotheses and the exact theorem or algorithm being used. Check whether completeness, compactness, measurability, differentiability, convexity, independence or conditioning is required; construct a boundary case when a hypothesis fails. Separate analytic proof from numerical evidence, and test convergence, conditioning, precision and sensitivity before interpreting computed output.
 
 **Worked example:**
 Derive geodesic equations for a simple metric using Christoffel symbols and interpret a limiting case. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -433,9 +409,7 @@ No. They are locally stationary paths; global minimality can fail beyond cut loc
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 14: Curvature and geometric invariants
+Retain the definitions and hypotheses used for **Riemannian metrics and geodesics**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 14: Curvature and geometric invariants
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain curvature and geometric invariants, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -443,7 +417,7 @@ By the end of this session, learners should be able to explain curvature and geo
 **Core study:**
 Interpret curvature tensors, sectional curvature and scalar curvature as intrinsic geometric information. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Curvature and geometric invariants**, state the underlying space, objects, hypotheses and the exact theorem or algorithm being used. Check whether completeness, compactness, measurability, differentiability, convexity, independence or conditioning is required; construct a boundary case when a hypothesis fails. Separate analytic proof from numerical evidence, and test convergence, conditioning, precision and sensitivity before interpreting computed output.
 
 **Worked example:**
 Calculate Gaussian curvature for a simple surface of revolution and identify coordinate-dependent intermediate quantities. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -466,9 +440,7 @@ Intrinsic curvature is determined by the metric and can be measured within the s
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 15: Variational methods and Euler–Lagrange equations
+Retain the definitions and hypotheses used for **Curvature and geometric invariants**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 15: Variational methods and Euler–Lagrange equations
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain variational methods and euler–lagrange equations, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -476,7 +448,7 @@ By the end of this session, learners should be able to explain variational metho
 **Core study:**
 Derive Euler–Lagrange equations from first variations and connect weak formulations to existence methods. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Variational methods and Euler–Lagrange equations**, state the underlying space, objects, hypotheses and the exact theorem or algorithm being used. Check whether completeness, compactness, measurability, differentiability, convexity, independence or conditioning is required; construct a boundary case when a hypothesis fails. Separate analytic proof from numerical evidence, and test convergence, conditioning, precision and sensitivity before interpreting computed output.
 
 **Worked example:**
 Derive the Euler–Lagrange equation for a functional with fixed endpoints and test a candidate extremal. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -499,9 +471,7 @@ No. It gives a stationary condition; second variation and global comparison are 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 16: Functional analysis for PDE weak solutions
+Retain the definitions and hypotheses used for **Variational methods and Euler–Lagrange equations**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 16: Functional analysis for PDE weak solutions
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain functional analysis for pde weak solutions, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -509,7 +479,7 @@ By the end of this session, learners should be able to explain functional analys
 **Core study:**
 Use Sobolev spaces, weak derivatives and coercive bilinear forms to formulate PDEs beyond classical smoothness. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Functional analysis for PDE weak solutions**, state the underlying space, objects, hypotheses and the exact theorem or algorithm being used. Check whether completeness, compactness, measurability, differentiability, convexity, independence or conditioning is required; construct a boundary case when a hypothesis fails. Separate analytic proof from numerical evidence, and test convergence, conditioning, precision and sensitivity before interpreting computed output.
 
 **Worked example:**
 Write the weak form of a Poisson problem and identify the function space and boundary conditions. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -532,9 +502,7 @@ Weak derivatives are defined through integration against test functions, allowin
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 17: Convex optimisation and duality
+Retain the definitions and hypotheses used for **Functional analysis for PDE weak solutions**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 17: Convex optimisation and duality
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain convex optimisation and duality, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -542,7 +510,7 @@ By the end of this session, learners should be able to explain convex optimisati
 **Core study:**
 Use convexity, subgradients, KKT conditions and dual problems to analyse constrained optimisation. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Convex optimisation and duality**, state the underlying space, objects, hypotheses and the exact theorem or algorithm being used. Check whether completeness, compactness, measurability, differentiability, convexity, independence or conditioning is required; construct a boundary case when a hypothesis fails. Separate analytic proof from numerical evidence, and test convergence, conditioning, precision and sensitivity before interpreting computed output.
 
 **Worked example:**
 Derive KKT conditions for a convex quadratic programme and verify complementary slackness. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -565,9 +533,7 @@ Under suitable regularity conditions such as Slater's condition for many convex 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 18: Stochastic processes and martingale methods
+Retain the definitions and hypotheses used for **Convex optimisation and duality**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 18: Stochastic processes and martingale methods
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain stochastic processes and martingale methods, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -575,7 +541,7 @@ By the end of this session, learners should be able to explain stochastic proces
 **Core study:**
 Define filtrations, conditional expectation, martingales and stopping times; state optional-stopping caveats. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Stochastic processes and martingale methods**, state the underlying space, objects, hypotheses and the exact theorem or algorithm being used. Check whether completeness, compactness, measurability, differentiability, convexity, independence or conditioning is required; construct a boundary case when a hypothesis fails. Separate analytic proof from numerical evidence, and test convergence, conditioning, precision and sensitivity before interpreting computed output.
 
 **Worked example:**
 Test whether a simple adapted process is a martingale and identify the filtration that makes the claim meaningful. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -598,9 +564,7 @@ No. Additional boundedness or integrability conditions are required; otherwise t
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 19: Numerical functional analysis and inverse stability
+Retain the definitions and hypotheses used for **Stochastic processes and martingale methods**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 19: Numerical functional analysis and inverse stability
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain numerical functional analysis and inverse stability, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -608,7 +572,7 @@ By the end of this session, learners should be able to explain numerical functio
 **Core study:**
 Study discretised operators, conditioning, regularisation and convergence of approximate solutions. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Numerical functional analysis and inverse stability**, state the underlying space, objects, hypotheses and the exact theorem or algorithm being used. Check whether completeness, compactness, measurability, differentiability, convexity, independence or conditioning is required; construct a boundary case when a hypothesis fails. Separate analytic proof from numerical evidence, and test convergence, conditioning, precision and sensitivity before interpreting computed output.
 
 **Worked example:**
 Compare singular values of a compact operator approximation and explain why inversion amplifies noise. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -631,9 +595,7 @@ The inverse operator may be unbounded or ill-conditioned, amplifying components 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 20: Integrated mathematical research investigation
+Retain the definitions and hypotheses used for **Numerical functional analysis and inverse stability**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 20: Integrated mathematical research investigation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain integrated mathematical research investigation, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -641,7 +603,7 @@ By the end of this session, learners should be able to explain integrated mathem
 **Core study:**
 Combine measure, geometry, functional analysis and computation into a bounded research question with explicit assumptions. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Integrated mathematical research investigation**, state the underlying space, objects, hypotheses and the exact theorem or algorithm being used. Check whether completeness, compactness, measurability, differentiability, convexity, independence or conditioning is required; construct a boundary case when a hypothesis fails. Separate analytic proof from numerical evidence, and test convergence, conditioning, precision and sensitivity before interpreting computed output.
 
 **Worked example:**
 Compare a theoretical proposition with a numerical experiment and identify which parts are proof and which are evidence. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -664,10 +626,7 @@ A clear model, reproducible method, verified assumptions, convergence/error evid
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Integrated specialist capstone
-
+Retain the definitions and hypotheses used for **Integrated mathematical research investigation**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 **Purpose:** Complete a research-led investigation that integrates at least two of the programme's advanced methods. State a bounded question, explain why the selected methods are appropriate, and distinguish established results from model-dependent inference.
 
 **Required submission:** (1) research question and literature/context review; (2) conceptual model and assumptions; (3) derivation or method specification; (4) data, code or practical evidence with provenance; (5) validation, sensitivity and uncertainty analysis; (6) ethics/safety and responsible-practice statement; (7) limitations and next-step proposal; and (8) oral defence.
