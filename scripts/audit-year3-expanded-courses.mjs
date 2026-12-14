@@ -358,8 +358,12 @@ for (const course of courses) {
     for (const section of sections) {
       const title = section.split("\n", 1)[0];
       const lessonBody = section.split(/^#{1,2}\s+(?:Unit\s+\d+|Integrated capstone|Assessment rubric|Course assessment rubric|References and access notes|Faculty release checklist)\b/m)[0];
-      const example = lessonBody.match(/\*\*Worked example:\*\*([\s\S]*?)(?=\n+\*\*Guided practice:)/);
-      if (!example || example[1].trim().length < 120) failures.push(`${course.discipline} ${title}: worked example is too short or missing`);
+      const yearFive = /\/year-5\//.test(course.file);
+      const example = yearFive
+        ? lessonBody.match(/\*\*Extended worked analysis:\*\*([\s\S]*?)(?=\n+\*\*Applied studio)/)
+        : lessonBody.match(/\*\*Worked example:\*\*([\s\S]*?)(?=\n+\*\*Guided practice:)/);
+      const minimumExampleLength = yearFive ? 250 : 120;
+      if (!example || example[1].trim().length < minimumExampleLength) failures.push(`${course.discipline} ${title}: substantive worked analysis is too short or missing`);
       else workedExamples.add(example[1].trim());
       const referenceBlock = lessonBody.match(/\*\*Study references:\*\*([\s\S]*?)(?=\n\*\*|$)/)?.[1] || "";
       if (!/edition|version|chapter|course|record|dataset|DOI|accession|standard|access date/i.test(referenceBlock)) {
