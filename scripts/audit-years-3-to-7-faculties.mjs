@@ -19,19 +19,19 @@ for (let year = 3; year <= 7; year++) {
 }
 for (let year = 3; year <= 4; year++) {
   for (const faculty of faculties) {
-    const expansion = await readFile(`lessons/${faculty.toLowerCase().replaceAll(" & ", "-").replaceAll(" ", "-")}/year-${year}/TEACHING-EXPANSION.md`, "utf8");
-    const lessons = expansion.split(/^## Day\\s+/m).slice(1);
+    const expansion = await readFile(\`lessons/\${faculty.toLowerCase().replaceAll(" & ", "-").replaceAll(" ", "-")}/year-\${year}/TEACHING-EXPANSION.md\`, "utf8");
+    const lessons = expansion.split(/^## Day\s+/m).slice(1);
     const issues = [];
-    if (lessons.length !== 20) issues.push(`expected 20 importer-visible teaching lessons, found ${lessons.length}`);
+    if (lessons.length !== 20) issues.push(\`expected 20 importer-visible teaching lessons, found \${lessons.length}\`);
     const markers = ["**Learning outcomes:**","**Core study:**","**Worked example:**","**Guided practice:**","**Independent work:**","**Check:**","**Self-check answer:**","**Study references:**","**Evidence:**"];
     for (const lesson of lessons) {
-      const title = lesson.split("\\n", 1)[0];
-      if (lesson.length < 2500) issues.push(`${title} is under the 2,500-character instructional-depth threshold (${lesson.length})`);
+      const title = lesson.split("\n", 1)[0];
+      if (lesson.length < 2500) issues.push(\`\${title} is under the 2,500-character instructional-depth threshold (\${lesson.length})\`);
       for (const marker of markers) {
-        if (!lesson.includes(marker)) { issues.push(`${title} missing ${marker}`); break; }
+        if (!lesson.includes(marker)) { issues.push(\`\${title} missing \${marker}\`); break; }
       }
     }
-    console.log(`Year ${year} / ${faculty} importer-visible expansion: ${issues.length ? "FAIL — " + issues.join("; ") : "PASS — 20 lessons, 2,500+ characters each, worked examples, practice, checks, references and evidence"}`);
+    console.log(\`Year \${year} / \${faculty} importer-visible expansion: \${issues.length ? "FAIL — " + issues.join("; ") : "PASS — 20 lessons, 2,500+ characters each, worked examples, practice, checks, references and evidence"}\`);
     if (issues.length) failed = true;
   }
 }
