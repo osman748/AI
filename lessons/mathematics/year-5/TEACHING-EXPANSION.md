@@ -208,7 +208,7 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Self-check answer:** Integration by parts produces terms involving the initial value, allowing the transform to encode the initial-value problem.
 
-**Study references:** MIT OCW 18.03SC; NIST DLMF. Verify exact lecture coverage, edition and reuse licence.
+**Study references:** MIT OCW 18.03SC: https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/; NIST DLMF: https://dlmf.nist.gov/. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 
