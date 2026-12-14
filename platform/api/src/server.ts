@@ -862,6 +862,15 @@ app.post("/api/instructor/submissions/:submissionId/grade", authenticate, allowR
     moderatedById: null, moderationFeedback: null, moderatedAt: null
   } });
   await audit(req, "SUBMISSION_GRADED", "Submission", submission.id, { score: parsed.data.score });
+  if (existing.moderationStatus === "APPROVED" && req.user!.role === "ADMIN") {
+    const revoked = await prisma.certificate.updateMany({
+      where: { userId: existing.learnerId, courseId: existing.assignment.courseId, revokedAt: null },
+      data: { revokedAt: new Date() }
+    });
+    if (revoked.count) await audit(req, "CERTIFICATE_REVOKED_FOR_REASSESSMENT", "Course", existing.assignment.courseId, {
+      learnerId: existing.learnerId, submissionId: existing.id, reason: "An independently moderated assessment was reopened for reassessment."
+    });
+  }
   return res.json({ submission });
 }));
 
