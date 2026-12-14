@@ -22,7 +22,7 @@ Derive the material derivative of a scalar field and distinguish local from adve
 **Guided practice:**
 Visualise a velocity field and track a fluid parcel through a simple unsteady flow. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on continuum hypothesis and fluid kinematics. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -55,7 +55,7 @@ Reduce the momentum equation for incompressible Newtonian flow and identify pres
 **Guided practice:**
 Check dimensional consistency and conservation residuals in a simple channel-flow model. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on conservation laws and navier–stokes derivation. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -88,7 +88,7 @@ Compute vorticity for a two-dimensional velocity field and identify regions of r
 **Guided practice:**
 Compare potential-flow predictions with a viscous boundary-layer limitation. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on vorticity, circulation and potential flow. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -121,7 +121,7 @@ Estimate boundary-layer thickness scaling for a flat plate under laminar assumpt
 **Guided practice:**
 Compare laminar and turbulent profiles in a simulation and state transition limitations. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on boundary layers and dimensional analysis. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -154,7 +154,7 @@ Apply normal-shock relations to a stated upstream Mach number and compare pressu
 **Guided practice:**
 Plot isentropic and shock processes on a thermodynamic diagram. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on compressible flow and shock relations. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -187,7 +187,7 @@ Derive the Reynolds-stress term and explain why it introduces unknown correlatio
 **Guided practice:**
 Analyse a velocity time series for mean, fluctuations and a power spectrum. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on turbulence, spectra and closure. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -220,7 +220,7 @@ Estimate magnetic Reynolds number and interpret when magnetic advection dominate
 **Guided practice:**
 Simulate a simple induction equation and compare ideal and resistive limits. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on magnetohydrodynamics and frozen-in flux. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -253,7 +253,7 @@ Calculate a Debye length for a stated density and temperature and assess scale s
 **Guided practice:**
 Use a parameter worksheet to test quasi-neutrality and collision regime assumptions. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on plasma parameters and debye shielding. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -286,7 +286,7 @@ Derive density and mean velocity from moments of a distribution function. Presen
 **Guided practice:**
 Numerically inspect a one-dimensional velocity distribution and its moments. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on kinetic theory and the vlasov equation. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -319,7 +319,7 @@ Derive a simple dispersion relation from linearised equations and interpret phas
 **Guided practice:**
 Plot a dispersion curve and examine parameter dependence and growth-rate sign. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on plasma waves and instabilities. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -352,7 +352,7 @@ Use a simplified current-sheet model to identify where resistive or kinetic effe
 **Guided practice:**
 Interpret a spacecraft time series around a reconnection signature without overclaiming causal identification. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on magnetic reconnection and space plasmas. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -385,7 +385,7 @@ Derive the pressure-gradient equation in spherical symmetry and identify boundar
 **Guided practice:**
 Integrate a simplified polytropic model and compare qualitative mass-radius trends. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on stellar structure and hydrostatic equilibrium. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -418,7 +418,7 @@ Solve a simple plane-parallel transfer case under a stated source-function assum
 **Guided practice:**
 Compare optically thin and thick limits and identify line-formation caveats. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on radiative transfer and stellar atmospheres. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -451,7 +451,7 @@ Estimate a characteristic compact-object scale and explain why Newtonian reasoni
 **Guided practice:**
 Interpret a mass-radius plot and identify the role of degeneracy pressure and relativistic effects. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on compact objects and relativistic astrophysics. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -484,7 +484,7 @@ Convert redshift to a qualitative expansion history and identify model parameter
 **Guided practice:**
 Plot distance-redshift relations for alternative cosmological parameters. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on cosmological expansion and distance measures. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -517,7 +517,7 @@ Estimate synchrotron frequency scaling with particle energy and magnetic-field s
 **Guided practice:**
 Interpret a multiwavelength spectral-energy distribution and identify competing emission components. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on high-energy astrophysical processes. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -550,7 +550,7 @@ Run a one-dimensional conservation-law test and calculate mass/energy residuals.
 **Guided practice:**
 Perform a mesh and timestep refinement study on a benchmark shock or wave problem. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on numerical fluid and plasma simulation. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -583,7 +583,7 @@ Fit a simple model to synthetic spectral data and propagate measurement uncertai
 **Guided practice:**
 Compare posterior or confidence intervals under alternative noise models and priors. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on astrophysical data, uncertainty and inference. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -616,7 +616,7 @@ Create a reproducibility manifest for a public space-science dataset and a numer
 **Guided practice:**
 Re-run an analysis from a clean environment and compare checksums and summary statistics. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on research integrity, open data and reproducible simulation. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -649,7 +649,7 @@ Compare a model prediction with a benchmark or public dataset and identify assum
 **Guided practice:**
 Submit code/data provenance, equations, numerical verification, uncertainty budget and scientific discussion. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on integrated continuum/plasma/astrophysics project. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
