@@ -47,3 +47,20 @@ Release conditions:
 **Required reviewers:** abstract algebra; linear algebra; numerical analysis; mathematics education/accessibility.
 
 **Release gate:** do not display a faculty-approved or independently peer-reviewed label until named qualified reviewers have signed off on proofs, calculations, assessment keys, prerequisites, accessibility and programme alignment.
+
+
+## 14 December 2026 — depth and two-pass re-review
+
+### Pass 1 — mathematical correctness and assumptions
+- Rechecked the added group-theory examples: identity and inverse uniqueness, subgroup classification in Z12, right-to-left permutation composition, the A3 normal subgroup of S3, and the kernel/image calculation for the map k↦2k mod 6.
+- Rechecked ring and field examples, including the zero-divisor in Z6, modular inverses, the finite-integral-domain argument, and the dependence of polynomial irreducibility on the coefficient field.
+- Rechecked the linear-algebra derivations: orbit-stabiliser example, rank-nullity, eigenvectors and diagonalisation, Jordan-block powers, Gram–Schmidt, cancellation in the quadratic formula, Newton iteration, interpolation error, conjugate-gradient assumptions and forward-Euler stability interval.
+- Checked that the stated theorems retain their hypotheses, including normality for quotient groups, finiteness for the finite-domain argument, positive definiteness for conjugate gradient, and regularity for interpolation error bounds.
+
+### Pass 2 — progression, teachability and numerical practice
+- Added topic-specific second examples, proof reasoning and common misconceptions to Days 1–19; retained the integrated algebra and numerical mathematics capstone in Day 20.
+- Checked the progression from abstract algebra and group actions through rings, fields, polynomial structures, vector spaces, linear maps, spectral theory, numerical stability and numerical methods.
+- Checked that numerical claims distinguish conditioning, algorithmic stability, residuals and forward error, and that exact algebraic statements are not conflated with floating-point output.
+- Preserved daily learning outcomes, worked examples, guided and independent practice, answer-backed checks, references and evidence requirements.
+
+**Remaining release gates:** This is an AI-assisted internal review, not external peer review or faculty approval. A qualified algebraist and numerical analyst should independently verify theorem statements, proof exercises, matrix calculations, convergence conditions, software/tool versions and assessment keys. The course remains an instructional draft, not an accredited qualification.
