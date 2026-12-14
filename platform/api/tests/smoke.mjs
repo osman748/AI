@@ -574,6 +574,7 @@ try {
   if (courseId) await prisma.course.deleteMany({ where: { id: courseId } }).catch(() => {});
   if (learnerId) await prisma.user.deleteMany({ where: { id: learnerId } }).catch(() => {});
   if (instructorId) await prisma.user.deleteMany({ where: { id: instructorId } }).catch(() => {});
+  if (moderatorId) await prisma.user.deleteMany({ where: { id: moderatorId } }).catch(() => {});
   if (outsiderId) await prisma.user.deleteMany({ where: { id: outsiderId } }).catch(() => {});
   if (completedUserId) await prisma.user.deleteMany({ where: { id: completedUserId } }).catch(() => {});
   server.kill("SIGTERM");
