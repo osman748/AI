@@ -23,6 +23,41 @@ const courses = [
     required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
   },
   {
+    discipline: "Year 5 Chemistry",
+    importerKey: "Chemistry",
+    file: "lessons/chemistry/year-5/TEACHING-EXPANSION.md",
+    importerPath: "lessons/chemistry/year-5/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 5 Biology",
+    importerKey: "Biology",
+    file: "lessons/biology/year-5/TEACHING-EXPANSION.md",
+    importerPath: "lessons/biology/year-5/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 5 Arts & Humanities",
+    importerKey: "Arts & Humanities",
+    file: "lessons/arts-humanities/year-5/TEACHING-EXPANSION.md",
+    importerPath: "lessons/arts-humanities/year-5/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 5 Social Sciences",
+    importerKey: "Social Sciences",
+    file: "lessons/social-sciences/year-5/TEACHING-EXPANSION.md",
+    importerPath: "lessons/social-sciences/year-5/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 5 Business & Management",
+    importerKey: "Business & Management",
+    file: "lessons/business-management/year-5/TEACHING-EXPANSION.md",
+    importerPath: "lessons/business-management/year-5/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
     discipline: "Year 4 Business & Management",
     importerKey: "Business & Management",
     file: "lessons/business-management/year-4/TEACHING-EXPANSION.md",

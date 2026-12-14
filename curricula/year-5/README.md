@@ -26,3 +26,20 @@
 
 ## Publication status
 Source scope transcribed. Separate framework-specific projects, auth/security exercises, Redis cache labs, transaction rollback tests, WCAG assessments and Terraform/Kubernetes/Kafka deployment projects remain to be built.
+
+## Additional faculty course expansions
+
+The following eight faculty courses now have separate 20-day instructional packs connected to the Year 5 course importer. Each pack contains learning outcomes, core teaching, worked examples, guided and independent practice, keyed formative checks, day-level study references, evidence requirements, a capstone and a two-pass internal review record.
+
+| Faculty | Teaching programme | Review record |
+|---|---|---|
+| Mathematics | [20-day expansion](../../lessons/mathematics/year-5/TEACHING-EXPANSION.md) | [Review log](../../lessons/mathematics/year-5/REVIEW-LOG.md) |
+| Physics | [20-day expansion](../../lessons/physics/year-5/TEACHING-EXPANSION.md) | [Review log](../../lessons/physics/year-5/REVIEW-LOG.md) |
+| Engineering | [20-day expansion](../../lessons/engineering/year-5/TEACHING-EXPANSION.md) | [Review log](../../lessons/engineering/year-5/REVIEW-LOG.md) |
+| Chemistry | [20-day expansion](../../lessons/chemistry/year-5/TEACHING-EXPANSION.md) | [Review log](../../lessons/chemistry/year-5/REVIEW-LOG.md) |
+| Biology | [20-day expansion](../../lessons/biology/year-5/TEACHING-EXPANSION.md) | [Review log](../../lessons/biology/year-5/REVIEW-LOG.md) |
+| Arts & Humanities | [20-day expansion](../../lessons/arts-humanities/year-5/TEACHING-EXPANSION.md) | [Review log](../../lessons/arts-humanities/year-5/REVIEW-LOG.md) |
+| Social Sciences | [20-day expansion](../../lessons/social-sciences/year-5/TEACHING-EXPANSION.md) | [Review log](../../lessons/social-sciences/year-5/REVIEW-LOG.md) |
+| Business & Management | [20-day expansion](../../lessons/business-management/year-5/TEACHING-EXPANSION.md) | [Review log](../../lessons/business-management/year-5/REVIEW-LOG.md) |
+
+These are advanced instructional drafts aligned to the current Year 5 course titles. The internal review logs document editorial screening, not external subject-specialist peer review. Faculty lecturers must verify content, readings, assessment, accessibility, local law and all practical/safety requirements before formal adoption.

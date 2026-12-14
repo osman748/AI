@@ -2,7 +2,7 @@
 
 Nova offers seven-year learning pathways across Computer Science and eight additional faculties. This map records the intended course sequence. Each course now has a 20-day daily teaching sequence, a lesson-linked formative check for every lesson, a course-level mastery assessment and an applied assignment. Course availability in the live platform must be checked against the published course catalogue and API health status.
 
-**Curriculum status note:** A 20-day record and automated lesson check do not by themselves establish a complete faculty-level course. Year 1 foundations, Year 2 intermediate courses, Year 3 faculty expansions and the eight Year 4 faculty expansions linked below have dedicated instructional content. Years 5–7 currently retain broader interdisciplinary teaching scaffolds for most additional faculties, except the dedicated Year 5 Mathematics sequence linked below; these are not to be represented as final subject-specific university courses until the remaining discipline-specific expansions, resource verification and faculty reviews are completed. Computer Science follows its separate seven-year pathway and is subject to its own detailed curriculum audit.
+**Curriculum status note:** Year 1 foundations, Year 2 intermediate courses, Year 3 and Year 4 faculty expansions, and all eight additional Year 5 faculty courses now have dedicated instructional content linked to the importer. Years 6–7 still require further subject-specific expansions and review for most additional faculties; do not represent those interim scaffolds as final specialist courses. The Year 5 materials remain instructional drafts pending qualified faculty verification, resource-access checks and institutional approval. Computer Science follows its separate seven-year pathway and is subject to its own detailed curriculum audit.
 
 ## Curriculum quality and resources
 - [Academic quality review standard](./ACADEMIC-QUALITY-REVIEW.md)
@@ -37,13 +37,18 @@ These remain instructional drafts pending qualified faculty verification. All ei
 
 All eight Year 4 faculty sequences now have dedicated teaching expansions and importer mappings.
 
-## Year 5 Mathematics faculty teaching expansion
+## Year 5 faculty teaching expansions
 
 - [Mathematics — Year 5, 20-day teaching expansion](../../lessons/mathematics/year-5/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/mathematics/year-5/REVIEW-LOG.md)
 - [Physics — Year 5, 20-day teaching expansion](../../lessons/physics/year-5/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/physics/year-5/REVIEW-LOG.md)
 - [Engineering — Year 5, 20-day teaching expansion](../../lessons/engineering/year-5/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/engineering/year-5/REVIEW-LOG.md)
+- [Chemistry — Year 5, 20-day teaching expansion](../../lessons/chemistry/year-5/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/chemistry/year-5/REVIEW-LOG.md)
+- [Biology — Year 5, 20-day teaching expansion](../../lessons/biology/year-5/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/biology/year-5/REVIEW-LOG.md)
+- [Arts & Humanities — Year 5, 20-day teaching expansion](../../lessons/arts-humanities/year-5/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/arts-humanities/year-5/REVIEW-LOG.md)
+- [Social Sciences — Year 5, 20-day teaching expansion](../../lessons/social-sciences/year-5/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/social-sciences/year-5/REVIEW-LOG.md)
+- [Business & Management — Year 5, 20-day teaching expansion](../../lessons/business-management/year-5/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/business-management/year-5/REVIEW-LOG.md)
 
-The dedicated Year 5 Mathematics, Physics and Engineering sequences are the import sources for their corresponding courses. Other Year 5 faculties remain on interim interdisciplinary scaffolds pending their subject-specific expansions.
+All eight Year 5 faculty sequences now have dedicated import sources. This does not establish external peer approval, accreditation or professional recognition.
 
 ## Additional faculties — Years 3–7
 
