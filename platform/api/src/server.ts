@@ -1849,7 +1849,7 @@ app.patch("/api/admin/users/:userId/role", authenticate, allowRoles("ADMIN"), as
   if (!parsed.success) return res.status(400).json({ error: "Choose a valid account role." });
   const target = await prisma.user.findUnique({ where: { id: req.params.userId } });
   if (!target) return res.status(404).json({ error: "User not found." });
-  if ([UserRole.INSTRUCTOR, UserRole.ADMIN].includes(parsed.data.role) && !target.emailVerifiedAt) {
+  if ((parsed.data.role === UserRole.INSTRUCTOR || parsed.data.role === UserRole.ADMIN) && !target.emailVerifiedAt) {
     return res.status(409).json({ error: "Verify this account's email before granting instructor or administrator permissions." });
   }
   if (target.id === req.user!.id && parsed.data.role !== "ADMIN") return res.status(400).json({ error: "You cannot remove your own administrator role." });
