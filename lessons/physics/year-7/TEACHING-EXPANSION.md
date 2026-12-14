@@ -37,7 +37,9 @@ It predicts an observable difference under defined conditions and can be challen
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Research question and physical hypothesis**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 02: Literature review and experimental gap
+For **Research question and physical hypothesis**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 02: Literature review and experimental gap
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain literature review and experimental gap, select a suitable research method, formulate a testable physical claim, derive a quantitative prediction and evaluate it against measurement or simulation with explicit uncertainty.
@@ -68,7 +70,9 @@ It determines which effects could be observed and how prior results should be in
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Literature review and experimental gap**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 03: Experimental design and controls
+For **Literature review and experimental gap**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 03: Experimental design and controls
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain experimental design and controls, select a suitable research method, formulate a testable physical claim, derive a quantitative prediction and evaluate it against measurement or simulation with explicit uncertainty.
@@ -99,7 +103,9 @@ They reveal systematic shifts and alternative causes that could mimic the signal
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Experimental design and controls**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 04: Instrumentation architecture and calibration
+For **Experimental design and controls**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 04: Instrumentation architecture and calibration
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain instrumentation architecture and calibration, select a suitable research method, formulate a testable physical claim, derive a quantitative prediction and evaluate it against measurement or simulation with explicit uncertainty.
@@ -130,7 +136,9 @@ Calibration establishes the relation between indication and reference; adjustmen
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Instrumentation architecture and calibration**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 05: Measurement uncertainty and propagation
+For **Instrumentation architecture and calibration**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 05: Measurement uncertainty and propagation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain measurement uncertainty and propagation, select a suitable research method, formulate a testable physical claim, derive a quantitative prediction and evaluate it against measurement or simulation with explicit uncertainty.
@@ -161,7 +169,9 @@ Covariance terms affect the combined uncertainty and can increase or decrease it
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Measurement uncertainty and propagation**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 06: Signal acquisition and filtering
+For **Measurement uncertainty and propagation**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 06: Signal acquisition and filtering
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain signal acquisition and filtering, select a suitable research method, formulate a testable physical claim, derive a quantitative prediction and evaluate it against measurement or simulation with explicit uncertainty.
@@ -192,7 +202,9 @@ Aliasing maps higher-frequency content into lower frequencies during sampling; p
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Signal acquisition and filtering**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 07: Data reduction and background subtraction
+For **Signal acquisition and filtering**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 07: Data reduction and background subtraction
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain data reduction and background subtraction, select a suitable research method, formulate a testable physical claim, derive a quantitative prediction and evaluate it against measurement or simulation with explicit uncertainty.
@@ -223,7 +235,9 @@ Reanalysis may require different corrections, and raw data are essential for aud
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Data reduction and background subtraction**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 08: Statistical inference and model comparison
+For **Data reduction and background subtraction**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 08: Statistical inference and model comparison
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain statistical inference and model comparison, select a suitable research method, formulate a testable physical claim, derive a quantitative prediction and evaluate it against measurement or simulation with explicit uncertainty.
@@ -254,7 +268,9 @@ A more complex model may overfit; model selection should account for complexity 
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Statistical inference and model comparison**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 09: Systematic effects and robustness tests
+For **Statistical inference and model comparison**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 09: Systematic effects and robustness tests
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain systematic effects and robustness tests, select a suitable research method, formulate a testable physical claim, derive a quantitative prediction and evaluate it against measurement or simulation with explicit uncertainty.
@@ -285,7 +301,9 @@ A shared bias persists across repeats and does not average away like independent
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Systematic effects and robustness tests**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 10: Computational simulation and experimental validation
+For **Systematic effects and robustness tests**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 10: Computational simulation and experimental validation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain computational simulation and experimental validation, select a suitable research method, formulate a testable physical claim, derive a quantitative prediction and evaluate it against measurement or simulation with explicit uncertainty.
@@ -316,7 +334,9 @@ Verification asks whether the equations are solved correctly; validation asks wh
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Computational simulation and experimental validation**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 11: Laboratory safety and experimental governance
+For **Computational simulation and experimental validation**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 11: Laboratory safety and experimental governance
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain laboratory safety and experimental governance, select a suitable research method, formulate a testable physical claim, derive a quantitative prediction and evaluate it against measurement or simulation with explicit uncertainty.
@@ -347,7 +367,9 @@ Hazards can change the feasible design, facilities, controls and budget; late re
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Laboratory safety and experimental governance**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 12: Research data management and provenance
+For **Laboratory safety and experimental governance**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 12: Research data management and provenance
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain research data management and provenance, select a suitable research method, formulate a testable physical claim, derive a quantitative prediction and evaluate it against measurement or simulation with explicit uncertainty.
@@ -378,7 +400,9 @@ They support alignment, calibration context, reproducibility and reconstruction 
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Research data management and provenance**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 13: Reproducible analysis and independent checks
+For **Research data management and provenance**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 13: Reproducible analysis and independent checks
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain reproducible analysis and independent checks, select a suitable research method, formulate a testable physical claim, derive a quantitative prediction and evaluate it against measurement or simulation with explicit uncertainty.
@@ -409,7 +433,9 @@ It allows reviewers to audit transformations and detect undocumented manual edit
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Reproducible analysis and independent checks**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 14: Physical interpretation and competing models
+For **Reproducible analysis and independent checks**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 14: Physical interpretation and competing models
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain physical interpretation and competing models, select a suitable research method, formulate a testable physical claim, derive a quantitative prediction and evaluate it against measurement or simulation with explicit uncertainty.
@@ -440,7 +466,9 @@ A fitted parameter describes data under a model; a mechanism requires independen
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Physical interpretation and competing models**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 15: Publication-quality figures and scientific writing
+For **Physical interpretation and competing models**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 15: Publication-quality figures and scientific writing
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain publication-quality figures and scientific writing, select a suitable research method, formulate a testable physical claim, derive a quantitative prediction and evaluate it against measurement or simulation with explicit uncertainty.
@@ -471,7 +499,9 @@ They affect visual interpretation and can exaggerate or conceal physical differe
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Publication-quality figures and scientific writing**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 16: Peer review, preprints and research integrity
+For **Publication-quality figures and scientific writing**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 16: Peer review, preprints and research integrity
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain peer review, preprints and research integrity, select a suitable research method, formulate a testable physical claim, derive a quantitative prediction and evaluate it against measurement or simulation with explicit uncertainty.
@@ -502,7 +532,9 @@ No. It provides scrutiny but errors and limitations can remain; evidence and rep
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Peer review, preprints and research integrity**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 17: Collaboration, authorship and laboratory handover
+For **Peer review, preprints and research integrity**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 17: Collaboration, authorship and laboratory handover
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain collaboration, authorship and laboratory handover, select a suitable research method, formulate a testable physical claim, derive a quantitative prediction and evaluate it against measurement or simulation with explicit uncertainty.
@@ -533,7 +565,9 @@ It should reflect substantial scholarly contribution and accountability under th
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Collaboration, authorship and laboratory handover**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 18: Thesis synthesis and uncertainty narrative
+For **Collaboration, authorship and laboratory handover**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 18: Thesis synthesis and uncertainty narrative
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain thesis synthesis and uncertainty narrative, select a suitable research method, formulate a testable physical claim, derive a quantitative prediction and evaluate it against measurement or simulation with explicit uncertainty.
@@ -564,7 +598,9 @@ It determines how strongly the result supports the physical claim and what futur
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Thesis synthesis and uncertainty narrative**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 19: Conference presentation and oral defence
+For **Thesis synthesis and uncertainty narrative**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 19: Conference presentation and oral defence
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain conference presentation and oral defence, select a suitable research method, formulate a testable physical claim, derive a quantitative prediction and evaluate it against measurement or simulation with explicit uncertainty.
@@ -595,7 +631,9 @@ Acknowledge it, estimate its possible influence, narrow the claim if necessary a
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Conference presentation and oral defence**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 20: Final thesis defence and data handover
+For **Conference presentation and oral defence**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 20: Final thesis defence and data handover
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain final thesis defence and data handover, select a suitable research method, formulate a testable physical claim, derive a quantitative prediction and evaluate it against measurement or simulation with explicit uncertainty.
