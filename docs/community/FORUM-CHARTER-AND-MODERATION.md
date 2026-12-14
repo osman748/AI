@@ -6,7 +6,7 @@
 
 **Implemented in the current codebase**
 - University Commons plus faculty spaces for Arts & Humanities, Business & Management, Computer Science, Engineering, Life Sciences & Biology, Mathematics, Physics, Chemistry, Physical Sciences and Social Sciences.
-- Course discussion spaces generated from the published course catalogue (currently 63 course records).
+- Course discussion spaces generated from the published course catalogue (currently 68 published course records across nine disciplines, including five additional Year 7 Computer Science specialist studios).
 - Authenticated directory, thread listing/search, thread creation, replies and thread detail.
 - Versioned code-of-conduct acceptance recorded on the user account; creating a thread or reply is blocked until the current version is accepted.
 - Private reports for threads and replies, an administrator moderation queue, and administrator actions to pin, lock or hide threads and hide replies.
