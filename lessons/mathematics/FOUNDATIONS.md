@@ -32,6 +32,8 @@ This programme develops the quantitative reasoning used across computing, natura
 **Instructor extension:** Ask learners to prove the statement in two different ways and compare the dependency of each argument on the definitions. Require a peer to identify any hidden quantifier or unsupported inference. The final write-up should state why the result applies to every object in the domain rather than only to the examples considered.
 
 **Review note:** Record the exact domain and quantifiers in the final proof. If a counterexample is used, explain why it satisfies every hypothesis and violates the proposed conclusion.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 2: Algebraic expressions, equations and inequalities
 
 **Learning outcomes.** Simplify expressions using equality-preserving operations; solve linear equations and inequalities; distinguish an expression from an equation; verify solutions by substitution.
@@ -59,6 +61,8 @@ This programme develops the quantitative reasoning used across computing, natura
 **Instructor extension:** Ask learners to solve the same equation by expansion and factorisation, then check whether both methods preserve the original domain. Include one deliberately introduced extraneous root and require a clear explanation of how it arose.
 
 **Review note:** Keep domain restrictions with the final solution and verify any transformed equation in the original statement.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 3: Functions, domain, range and composition
 
 **Learning outcomes.** Define a function as a mapping; determine domain and range; evaluate and compose functions; explain why a relation may fail the function rule.
@@ -86,6 +90,8 @@ This programme develops the quantitative reasoning used across computing, natura
 **Instructor extension:** Compare a function and its inverse using a reflection across y=x. Ask learners to state the domain and range restrictions and explain why a non-injective function may need a restricted domain before an inverse exists.
 
 **Review note:** State the domain and range of both functions and explain why the inverse is defined on the appropriate restricted set.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 4: Linear models, slope and systems
 
 **Learning outcomes.** Interpret slope and intercept; fit a linear model from two points; solve two-variable linear systems; assess whether a linear model is appropriate.
@@ -113,6 +119,8 @@ This programme develops the quantitative reasoning used across computing, natura
 **Instructor extension:** Ask learners to compare algebraic and graphical solutions under a small change in one coefficient. Discuss sensitivity of the intersection and explain how measurement or rounding error affects the contextual interpretation.
 
 **Review note:** Include units and interpret the intersection in the original context rather than reporting coordinates without meaning.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 5: Quadratic and polynomial models
 
 **Learning outcomes.** Recognise polynomial structure; factor simple quadratics; connect roots, intercepts and graph shape; use a quadratic model with stated assumptions.
@@ -140,6 +148,8 @@ This programme develops the quantitative reasoning used across computing, natura
 **Instructor extension:** Require learners to use a sign chart and multiplicity to explain whether the graph crosses or touches the axis at each root. Include a polynomial with a repeated factor and compare the graph with its factorisation.
 
 **Review note:** Use multiplicity and sign changes to explain the graph at each root, and check the factorisation by expansion.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 6: Exponential and logarithmic functions
 
 **Learning outcomes.** Distinguish linear from exponential change; use exponent laws; interpret logarithms as inverse operations; solve simple growth and decay models.
@@ -167,6 +177,8 @@ This programme develops the quantitative reasoning used across computing, natura
 **Instructor extension:** Ask learners to linearise an exponential relationship with logarithms and explain when that transformation is useful. Compare the transformed model's residuals with the original-scale residuals and discuss interpretation of the fitted slope.
 
 **Review note:** Preserve the base of the logarithm and explain the scale used in the transformed model.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 7: Trigonometry and periodic phenomena
 
 **Learning outcomes.** Relate angles to the unit circle; use sine, cosine and tangent; convert degrees and radians; interpret periodic models.
@@ -194,6 +206,8 @@ This programme develops the quantitative reasoning used across computing, natura
 **Instructor extension:** Have learners fit a periodic model to a small dataset and compare the fitted period with a physical estimate. Discuss sampling frequency, phase uncertainty and the risk of mistaking a trend for a periodic cycle.
 
 **Review note:** State the period and sampling assumptions and identify any uncertainty in the fitted phase.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 8: Sequences, series and mathematical induction
 
 **Learning outcomes.** Identify arithmetic and geometric sequences; derive nth-term rules; calculate finite sums; understand induction as a proof method.
@@ -221,6 +235,8 @@ This programme develops the quantitative reasoning used across computing, natura
 **Instructor extension:** Ask learners to write the inductive step as a chain of equalities with the hypothesis explicitly substituted. Then ask them to identify why checking many initial cases is useful for discovery but cannot replace induction.
 
 **Review note:** Label the base case, inductive hypothesis and inductive step so the proof is logically complete.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 9: Limits and continuity
 
 **Learning outcomes.** Explain a limit as a value approached; evaluate simple limits algebraically and graphically; distinguish a function value from a limit; identify continuity conditions.
@@ -248,6 +264,8 @@ This programme develops the quantitative reasoning used across computing, natura
 **Instructor extension:** Compare a removable discontinuity with a jump discontinuity using both a graph and algebraic limit. Require learners to state the left-hand limit, right-hand limit and function value separately.
 
 **Review note:** Report both one-sided limits and the function value before classifying continuity.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 10: Derivatives and rates of change
 
 **Learning outcomes.** Interpret a derivative as an instantaneous rate; apply power, constant, sum and basic product rules; use units to interpret results.
@@ -275,6 +293,8 @@ This programme develops the quantitative reasoning used across computing, natura
 **Instructor extension:** Ask learners to interpret the derivative as a local linear model and estimate the error when the interval is enlarged. Connect the derivative's units to the rate being measured in the real context.
 
 **Review note:** State the units of the derivative and the interval over which the local approximation is intended to apply.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 11: Derivative applications and optimisation
 
 **Learning outcomes.** Find and classify critical points; use derivatives to analyse increasing/decreasing behaviour; formulate constrained optimisation problems; check endpoints.
@@ -302,6 +322,8 @@ This programme develops the quantitative reasoning used across computing, natura
 **Instructor extension:** Ask learners to test the candidate optimum at endpoints and compare it with nearby values. Discuss how a model's assumptions about continuous choice or unconstrained resources can make a mathematical optimum impractical.
 
 **Review note:** Check endpoints and practical constraints before interpreting a stationary point as an optimum.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 12: Antiderivatives and indefinite integrals
 
 **Learning outcomes.** Interpret integration as reversing differentiation; apply basic antiderivative rules; include the constant of integration; use initial conditions.
@@ -329,6 +351,8 @@ This programme develops the quantitative reasoning used across computing, natura
 **Instructor extension:** Compare two antiderivatives that differ by a constant and explain why differentiation cannot recover that constant. Use an initial condition to identify the unique member of the family.
 
 **Review note:** Verify the antiderivative by differentiation and use the initial condition to determine the constant.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 13: Definite integrals and the Fundamental Theorem
 
 **Learning outcomes.** Interpret a definite integral as signed accumulation; estimate area with Riemann sums; apply the Fundamental Theorem of Calculus; distinguish signed area from geometric area.
@@ -356,6 +380,8 @@ This programme develops the quantitative reasoning used across computing, natura
 **Instructor extension:** Ask learners to compare numerical area with an exact integral and explain the sign when the curve lies below the axis. Include a unit interpretation so area is not treated as a number without context.
 
 **Review note:** State the integration limits, orientation and physical units of the accumulated quantity.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 14: Vectors and matrices
 
 **Learning outcomes.** Represent vectors and matrices; calculate vector operations and dot products; interpret matrix multiplication; connect vectors to geometry and data.
@@ -383,6 +409,8 @@ This programme develops the quantitative reasoning used across computing, natura
 **Instructor extension:** Ask learners to apply two matrices in different orders and compare the transformed vector. Explain why matrix multiplication is generally non-commutative and how the order represents a sequence of operations.
 
 **Review note:** Record the order of matrix operations and verify the result on a test vector.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 15: Linear systems, elimination and matrix methods
 
 **Learning outcomes.** Solve linear systems by elimination; interpret pivots and rank; identify inconsistent and underdetermined systems; explain numerical sensitivity.
@@ -410,6 +438,8 @@ This programme develops the quantitative reasoning used across computing, natura
 **Instructor extension:** Ask learners to classify a system by pivot structure and describe the solution set geometrically. Include an inconsistent system and a system with free variables to distinguish no, one and infinitely many solutions.
 
 **Review note:** Include the pivot structure and free variables so the solution set can be independently checked.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 16: Probability, events and conditional reasoning
 
 **Learning outcomes.** Define a sample space and event; calculate probabilities; use complements and unions; distinguish independent from mutually exclusive events; apply conditional probability.
@@ -437,6 +467,8 @@ This programme develops the quantitative reasoning used across computing, natura
 **Instructor extension:** Ask learners to create a real-world example where events are mutually exclusive but not independent. Require a probability tree and a written explanation of the conditional denominator.
 
 **Review note:** State the sample space and conditional denominator in every probability calculation.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 17: Random variables, distributions and expectation
 
 **Learning outcomes.** Define discrete random variables; calculate expectation and variance; interpret common distributions; distinguish expected value from a guaranteed outcome.
@@ -464,6 +496,8 @@ This programme develops the quantitative reasoning used across computing, natura
 **Instructor extension:** Ask learners to compare two distributions with the same mean but different spread and skewness. Explain why a single expected value may hide risk or asymmetry in outcomes.
 
 **Review note:** Include both centre and spread and explain why the distribution's shape matters.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 18: Descriptive statistics and data visualisation
 
 **Learning outcomes.** Calculate centre and spread; choose a suitable graph; identify skew and outliers; explain why summary statistics can hide structure.
@@ -491,6 +525,8 @@ This programme develops the quantitative reasoning used across computing, natura
 **Instructor extension:** Ask learners to choose a chart that preserves the variable's measurement scale and to explain how truncating an axis could distort interpretation. Include a comparison between the mean and median.
 
 **Review note:** Label axes, units and sample size and explain any outlier treatment.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 19: Sampling, estimation and confidence intervals
 
 **Learning outcomes.** Distinguish population and sample; explain sampling variability; interpret a confidence interval correctly; identify bias and non-response.
@@ -518,6 +554,8 @@ This programme develops the quantitative reasoning used across computing, natura
 **Instructor extension:** Ask learners to explain the repeated-sampling meaning of the confidence procedure and how non-response could invalidate the interval. Compare a confidence interval with a prediction interval for a new observation.
 
 **Review note:** State the target population, sampling method and assumptions behind the interval.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 20: Quantitative modelling capstone
 
 **Learning outcomes.** Formulate a quantitative question; select and justify a model; combine algebra, functions, calculus and statistics; test assumptions; communicate conclusions with uncertainty.
@@ -545,3 +583,5 @@ This programme develops the quantitative reasoning used across computing, natura
 **Instructor extension:** Require a model audit: list assumptions, identify which are supported by data, compare residual patterns and state a result that would falsify the model. The capstone should distinguish calculation from interpretation.
 
 **Review note:** Keep the model assumptions, residuals and validation evidence with the final conclusion.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
