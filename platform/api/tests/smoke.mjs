@@ -131,7 +131,7 @@ try {
   const openapi = await request("/api/openapi.json");
   assert(openapi.openapi === "3.1.0" && openapi.info?.title === "Nova Learning Platform API", "The public OpenAPI endpoint must serve the Nova API contract.");
   const documentedOperations = Object.values(openapi.paths || {}).reduce((count, path) => count + Object.keys(path).filter(method => ["get", "post", "put", "patch", "delete"].includes(method)).length, 0);
-  assert(documentedOperations === 95, "The OpenAPI contract must document all 95 public and protected REST operations; found " + documentedOperations + ".");
+  assert(documentedOperations === 96, "The OpenAPI contract must document all 96 public and protected REST operations; found " + documentedOperations + ".");
 
   const readiness = await request("/api/health/ready");
   assert(readiness.features?.privateStorageVerified === true, "The API must verify its S3-compatible object-storage connection during startup.");
@@ -190,15 +190,20 @@ try {
   const supportTicketId = supportMailResult.ticket.id;
   const supportAssignment = await request("/api/admin/support/tickets/" + supportTicketId, { method: "PATCH", token: adminToken, body: { status: "IN_PROGRESS", priority: "HIGH", assignedToId: instructorId } });
   assert(supportAssignment.ticket.status === "IN_PROGRESS" && supportAssignment.ticket.priority === "HIGH" && supportAssignment.ticket.assignedTo.id === instructorId, "Administrators must be able to assign and prioritize a support ticket.");
+  const assignedInstructorQueue = await request("/api/instructor/support/tickets", { token: instructorToken });
+  assert(assignedInstructorQueue.tickets?.some(ticket => ticket.id === supportTicketId), "An instructor must see only support tickets explicitly assigned to them.");
+  const instructorPublicReply = await request("/api/support/tickets/" + supportTicketId + "/messages", { method: "POST", token: instructorToken, body: { message: "I am the assigned instructor and will help resolve this course access issue." } });
+  assert(instructorPublicReply.message?.author?.role === "INSTRUCTOR", "An assigned instructor must be able to send a learner-visible support reply.");
+
   await request("/api/support/tickets/" + supportTicketId + "/messages", { method: "POST", token: adminToken, body: { message: "Internal triage note: check the learner account verification state.", isInternal: true } });
   const learnerPrivateNoteAttempt = await fetch(base + "/api/support/tickets/" + supportTicketId + "/messages", { method: "POST", headers: { authorization: "Bearer " + learnerToken, "content-type": "application/json" }, body: JSON.stringify({ message: "Learners must not write internal staff notes.", isInternal: true }) });
   assert(learnerPrivateNoteAttempt.status === 403, "Learners must not create private internal support notes.");
   await request("/api/support/tickets/" + supportTicketId + "/messages", { method: "POST", token: adminToken, body: { message: "We have received your request and are reviewing the account issue." } });
   const learnerVisibleSupport = await request("/api/support/tickets", { token: learnerToken });
   const learnerTicket = learnerVisibleSupport.tickets.find(ticket => ticket.id === supportTicketId);
-  assert(learnerTicket.status === "WAITING_FOR_LEARNER" && learnerTicket.messages.length === 2 && learnerTicket.messages.every(message => !message.isInternal), "Learners must see public replies but never internal support notes.");
+  assert(learnerTicket.status === "WAITING_FOR_LEARNER" && learnerTicket.messages.length === 3 && learnerTicket.messages.every(message => !message.isInternal), "Learners must see public replies but never internal support notes.");
   await request("/api/support/tickets/" + supportTicketId + "/messages", { method: "POST", token: learnerToken, body: { message: "Thank you. I have confirmed the account email and can sign in now." } });
-  const instructorTicketAccess = await fetch(base + "/api/support/tickets/" + supportTicketId + "/messages", { method: "POST", headers: { authorization: "Bearer " + instructorToken, "content-type": "application/json" }, body: JSON.stringify({ message: "This non-owner instructor must not read or reply to the ticket." }) });
+  const instructorTicketAccess = await fetch(base + "/api/support/tickets/" + supportTicketId + "/messages", { method: "POST", headers: { authorization: "Bearer " + moderatorToken, "content-type": "application/json" }, body: JSON.stringify({ message: "This non-assigned instructor must not read or reply to the ticket." }) });
   assert(instructorTicketAccess.status === 404, "Non-owner instructors must not access another learner's support ticket.");
   const adminSupportQueue = await request("/api/admin/support/tickets?status=OPEN&q=" + encodeURIComponent("Mail bridge support integration"), { token: adminToken });
   const adminVisibleTicket = adminSupportQueue.tickets.find(ticket => ticket.id === supportTicketId);
