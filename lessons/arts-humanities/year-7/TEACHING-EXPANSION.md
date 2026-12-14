@@ -14,7 +14,7 @@ By the end of this session, learners should be able to explain research question
 **Core study:**
 Formulate a bounded question and explain its significance to a specific scholarly debate or public issue. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Research question and interpretive contribution**, define the research question, corpus, archive, edition, time/place context and interpretive contribution. Explain source selection, provenance, genre, language and translation choices; distinguish primary evidence from later scholarship. Compare competing interpretations, identify silences or exclusions, and state how positionality and cultural authority shape the analysis. Verify quotation, rights, consent, archival restrictions and the limits of representativeness.
 
 **Worked example:**
 Refine a broad theme into a question that can be answered through a defined corpus, archive or interpretive method. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -37,9 +37,7 @@ It advances an interpretation, method, edition, archive analysis or evidence-bas
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 02: Historiography and scholarly debate
+For **Research question and interpretive contribution**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 02: Historiography and scholarly debate
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain historiography and scholarly debate, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -47,7 +45,7 @@ By the end of this session, learners should be able to explain historiography an
 **Core study:**
 Map competing interpretations, source traditions and methodological disagreements. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Historiography and scholarly debate**, define the research question, corpus, archive, edition, time/place context and interpretive contribution. Explain source selection, provenance, genre, language and translation choices; distinguish primary evidence from later scholarship. Compare competing interpretations, identify silences or exclusions, and state how positionality and cultural authority shape the analysis. Verify quotation, rights, consent, archival restrictions and the limits of representativeness.
 
 **Worked example:**
 Compare two historians' explanations and identify differences in evidence and causal framing. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -70,9 +68,7 @@ It shows what is already known, where interpretations differ and how the project
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 03: Theory selection and methodological fit
+For **Historiography and scholarly debate**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 03: Theory selection and methodological fit
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain theory selection and methodological fit, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -80,7 +76,7 @@ By the end of this session, learners should be able to explain theory selection 
 **Core study:**
 Choose critical theory or interpretive framework based on the question rather than fashion. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Theory selection and methodological fit**, define the research question, corpus, archive, edition, time/place context and interpretive contribution. Explain source selection, provenance, genre, language and translation choices; distinguish primary evidence from later scholarship. Compare competing interpretations, identify silences or exclusions, and state how positionality and cultural authority shape the analysis. Verify quotation, rights, consent, archival restrictions and the limits of representativeness.
 
 **Worked example:**
 Apply two frameworks to one source and compare what each reveals and obscures. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -103,9 +99,7 @@ No. Frameworks illuminate selected dimensions and should be bounded by evidence 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 04: Primary-source criticism and provenance
+For **Theory selection and methodological fit**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 04: Primary-source criticism and provenance
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain primary-source criticism and provenance, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -113,7 +107,7 @@ By the end of this session, learners should be able to explain primary-source cr
 **Core study:**
 Evaluate authorship, date, audience, purpose, transmission and institutional context. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Primary-source criticism and provenance**, define the research question, corpus, archive, edition, time/place context and interpretive contribution. Explain source selection, provenance, genre, language and translation choices; distinguish primary evidence from later scholarship. Compare competing interpretations, identify silences or exclusions, and state how positionality and cultural authority shape the analysis. Verify quotation, rights, consent, archival restrictions and the limits of representativeness.
 
 **Worked example:**
 Assess a source whose author and date are uncertain and identify corroboration needed. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -136,9 +130,7 @@ A primary source can be strategic, partial, mistaken or mediated. A complete res
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 05: Archival research and access strategy
+For **Primary-source criticism and provenance**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 05: Archival research and access strategy
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain archival research and access strategy, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -146,7 +138,7 @@ By the end of this session, learners should be able to explain archival research
 **Core study:**
 Plan archival searches, catalogues, permissions, digitisation and alternative community-held sources. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Archival research and access strategy**, define the research question, corpus, archive, edition, time/place context and interpretive contribution. Explain source selection, provenance, genre, language and translation choices; distinguish primary evidence from later scholarship. Compare competing interpretations, identify silences or exclusions, and state how positionality and cultural authority shape the analysis. Verify quotation, rights, consent, archival restrictions and the limits of representativeness.
 
 **Worked example:**
 Develop a search strategy for a collection with incomplete metadata and restricted series. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -169,9 +161,7 @@ It affects the scope of the claim and may reflect appraisal, preservation or acc
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 06: Oral history and community consent
+For **Archival research and access strategy**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 06: Oral history and community consent
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain oral history and community consent, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -179,7 +169,7 @@ By the end of this session, learners should be able to explain oral history and 
 **Core study:**
 Design interview protocols that respect participant agency, context, confidentiality and return of materials. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Oral history and community consent**, define the research question, corpus, archive, edition, time/place context and interpretive contribution. Explain source selection, provenance, genre, language and translation choices; distinguish primary evidence from later scholarship. Compare competing interpretations, identify silences or exclusions, and state how positionality and cultural authority shape the analysis. Verify quotation, rights, consent, archival restrictions and the limits of representativeness.
 
 **Worked example:**
 Draft a consent process for a sensitive historical testimony project. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -202,9 +192,7 @@ Participants may change their wishes as context, risk and understanding evolve. 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 07: Textual editing and variant collation
+For **Oral history and community consent**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 07: Textual editing and variant collation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain textual editing and variant collation, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -212,7 +200,7 @@ By the end of this session, learners should be able to explain textual editing a
 **Core study:**
 Compare witnesses, editorial principles, emendations and apparatus conventions. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Textual editing and variant collation**, define the research question, corpus, archive, edition, time/place context and interpretive contribution. Explain source selection, provenance, genre, language and translation choices; distinguish primary evidence from later scholarship. Compare competing interpretations, identify silences or exclusions, and state how positionality and cultural authority shape the analysis. Verify quotation, rights, consent, archival restrictions and the limits of representativeness.
 
 **Worked example:**
 Collate a short passage across two witnesses and justify the adopted reading. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -235,9 +223,7 @@ Readers need to distinguish witness evidence from editor decisions and assess al
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 08: Translation and multilingual source handling
+For **Textual editing and variant collation**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 08: Translation and multilingual source handling
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain translation and multilingual source handling, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -245,7 +231,7 @@ By the end of this session, learners should be able to explain translation and m
 **Core study:**
 Analyse register, idiom, ambiguity, translator positionality and culturally specific concepts. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Translation and multilingual source handling**, define the research question, corpus, archive, edition, time/place context and interpretive contribution. Explain source selection, provenance, genre, language and translation choices; distinguish primary evidence from later scholarship. Compare competing interpretations, identify silences or exclusions, and state how positionality and cultural authority shape the analysis. Verify quotation, rights, consent, archival restrictions and the limits of representativeness.
 
 **Worked example:**
 Compare translations and document where one rendering narrows the source meaning. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -268,9 +254,7 @@ A forced equivalence can impose a meaning not warranted by the source. A complet
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 09: Close reading and evidence discipline
+For **Translation and multilingual source handling**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 09: Close reading and evidence discipline
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain close reading and evidence discipline, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -278,7 +262,7 @@ By the end of this session, learners should be able to explain close reading and
 **Core study:**
 Build an interpretation from specific language, form, structure and contextual evidence. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Close reading and evidence discipline**, define the research question, corpus, archive, edition, time/place context and interpretive contribution. Explain source selection, provenance, genre, language and translation choices; distinguish primary evidence from later scholarship. Compare competing interpretations, identify silences or exclusions, and state how positionality and cultural authority shape the analysis. Verify quotation, rights, consent, archival restrictions and the limits of representativeness.
 
 **Worked example:**
 Test a thesis against a passage that appears to contradict it. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -301,9 +285,7 @@ The writer must explain how the selected wording or form supports the interpreti
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 10: Comparative and transnational method
+For **Close reading and evidence discipline**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 10: Comparative and transnational method
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain comparative and transnational method, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -311,7 +293,7 @@ By the end of this session, learners should be able to explain comparative and t
 **Core study:**
 Select cases and comparison dimensions while avoiding false equivalence. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Comparative and transnational method**, define the research question, corpus, archive, edition, time/place context and interpretive contribution. Explain source selection, provenance, genre, language and translation choices; distinguish primary evidence from later scholarship. Compare competing interpretations, identify silences or exclusions, and state how positionality and cultural authority shape the analysis. Verify quotation, rights, consent, archival restrictions and the limits of representativeness.
 
 **Worked example:**
 Compare two works across language and period using a defined motif or institutional context. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -334,9 +316,7 @@ Selection affects what can be inferred and prevents arbitrary similarity claims.
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 11: Digital humanities and corpus construction
+For **Comparative and transnational method**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 11: Digital humanities and corpus construction
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain digital humanities and corpus construction, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -344,7 +324,7 @@ By the end of this session, learners should be able to explain digital humanitie
 **Core study:**
 Document corpus selection, OCR, tokenisation, metadata and analytical bias. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Digital humanities and corpus construction**, define the research question, corpus, archive, edition, time/place context and interpretive contribution. Explain source selection, provenance, genre, language and translation choices; distinguish primary evidence from later scholarship. Compare competing interpretations, identify silences or exclusions, and state how positionality and cultural authority shape the analysis. Verify quotation, rights, consent, archival restrictions and the limits of representativeness.
 
 **Worked example:**
 Compare word-frequency results before and after OCR correction and contextual reading. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -367,9 +347,7 @@ What is included and omitted shapes the pattern and limits generalisation. A com
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 12: Visual/material culture and image ethics
+For **Digital humanities and corpus construction**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 12: Visual/material culture and image ethics
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain visual/material culture and image ethics, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -377,7 +355,7 @@ By the end of this session, learners should be able to explain visual/material c
 **Core study:**
 Analyse framing, material condition, authorship, rights and representation. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Visual/material culture and image ethics**, define the research question, corpus, archive, edition, time/place context and interpretive contribution. Explain source selection, provenance, genre, language and translation choices; distinguish primary evidence from later scholarship. Compare competing interpretations, identify silences or exclusions, and state how positionality and cultural authority shape the analysis. Verify quotation, rights, consent, archival restrictions and the limits of representativeness.
 
 **Worked example:**
 Evaluate a digitised image for provenance, manipulation and rights context. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -400,9 +378,7 @@ They support provenance, interpretation, lawful reuse and future verification. A
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 13: Ethical research and positionality
+For **Visual/material culture and image ethics**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 13: Ethical research and positionality
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain ethical research and positionality, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -410,7 +386,7 @@ By the end of this session, learners should be able to explain ethical research 
 **Core study:**
 Assess power, representation, confidentiality and positionality in cultural research. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Ethical research and positionality**, define the research question, corpus, archive, edition, time/place context and interpretive contribution. Explain source selection, provenance, genre, language and translation choices; distinguish primary evidence from later scholarship. Compare competing interpretations, identify silences or exclusions, and state how positionality and cultural authority shape the analysis. Verify quotation, rights, consent, archival restrictions and the limits of representativeness.
 
 **Worked example:**
 Write a positionality statement tied to concrete source and interview decisions. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -433,9 +409,7 @@ Researcher position affects access, interpretation, authority and accountability
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 14: Argument architecture and chapter design
+For **Ethical research and positionality**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 14: Argument architecture and chapter design
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain argument architecture and chapter design, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -443,7 +417,7 @@ By the end of this session, learners should be able to explain argument architec
 **Core study:**
 Organise thesis chapters around claims, evidence and interpretive progression. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Argument architecture and chapter design**, define the research question, corpus, archive, edition, time/place context and interpretive contribution. Explain source selection, provenance, genre, language and translation choices; distinguish primary evidence from later scholarship. Compare competing interpretations, identify silences or exclusions, and state how positionality and cultural authority shape the analysis. Verify quotation, rights, consent, archival restrictions and the limits of representativeness.
 
 **Worked example:**
 Map each chapter's central claim to source evidence and contribution. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -466,9 +440,7 @@ A dissertation is an argument, not a collection of unrelated essays. A complete 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 15: Citation, copyright and scholarly apparatus
+For **Argument architecture and chapter design**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 15: Citation, copyright and scholarly apparatus
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain citation, copyright and scholarly apparatus, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -476,7 +448,7 @@ By the end of this session, learners should be able to explain citation, copyrig
 **Core study:**
 Apply consistent citation, fair quotation, rights statements and attribution. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Citation, copyright and scholarly apparatus**, define the research question, corpus, archive, edition, time/place context and interpretive contribution. Explain source selection, provenance, genre, language and translation choices; distinguish primary evidence from later scholarship. Compare competing interpretations, identify silences or exclusions, and state how positionality and cultural authority shape the analysis. Verify quotation, rights, consent, archival restrictions and the limits of representativeness.
 
 **Worked example:**
 Audit a chapter for missing attribution and unsupported factual claims. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -499,9 +471,7 @@ It credits intellectual labour and allows readers to verify claims. A complete r
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 16: Public humanities and accessible outputs
+For **Citation, copyright and scholarly apparatus**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 16: Public humanities and accessible outputs
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain public humanities and accessible outputs, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -509,7 +479,7 @@ By the end of this session, learners should be able to explain public humanities
 **Core study:**
 Translate scholarship into exhibitions, podcasts, digital editions or community resources without flattening complexity. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Public humanities and accessible outputs**, define the research question, corpus, archive, edition, time/place context and interpretive contribution. Explain source selection, provenance, genre, language and translation choices; distinguish primary evidence from later scholarship. Compare competing interpretations, identify silences or exclusions, and state how positionality and cultural authority shape the analysis. Verify quotation, rights, consent, archival restrictions and the limits of representativeness.
 
 **Worked example:**
 Rewrite a specialist argument for a public audience while preserving uncertainty and context. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -532,9 +502,7 @@ Accessible presentation can retain complexity while improving navigation, langua
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 17: Peer review and interpretive challenge
+For **Public humanities and accessible outputs**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 17: Peer review and interpretive challenge
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain peer review and interpretive challenge, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -542,7 +510,7 @@ By the end of this session, learners should be able to explain peer review and i
 **Core study:**
 Respond to criticism about evidence, method, translation and alternative readings. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Peer review and interpretive challenge**, define the research question, corpus, archive, edition, time/place context and interpretive contribution. Explain source selection, provenance, genre, language and translation choices; distinguish primary evidence from later scholarship. Compare competing interpretations, identify silences or exclusions, and state how positionality and cultural authority shape the analysis. Verify quotation, rights, consent, archival restrictions and the limits of representativeness.
 
 **Worked example:**
 Draft a response to a reviewer who challenges the representativeness of a selected archive. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -565,9 +533,7 @@ The claim must fit the evidence; narrowing it is scholarly integrity, not failur
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 18: Dissertation synthesis and source audit
+For **Peer review and interpretive challenge**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 18: Dissertation synthesis and source audit
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain dissertation synthesis and source audit, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -575,7 +541,7 @@ By the end of this session, learners should be able to explain dissertation synt
 **Core study:**
 Integrate thesis, historiography, method, primary evidence and limitations into a coherent work. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Dissertation synthesis and source audit**, define the research question, corpus, archive, edition, time/place context and interpretive contribution. Explain source selection, provenance, genre, language and translation choices; distinguish primary evidence from later scholarship. Compare competing interpretations, identify silences or exclusions, and state how positionality and cultural authority shape the analysis. Verify quotation, rights, consent, archival restrictions and the limits of representativeness.
 
 **Worked example:**
 Trace each chapter's claims to primary or scholarly sources and identify any unverified quotation. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -598,9 +564,7 @@ Disclose the limitation, seek alternative evidence and narrow the claim rather t
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 19: Seminar presentation and oral defence
+For **Dissertation synthesis and source audit**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 19: Seminar presentation and oral defence
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain seminar presentation and oral defence, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -608,7 +572,7 @@ By the end of this session, learners should be able to explain seminar presentat
 **Core study:**
 Defend interpretation, method and evidence to specialist and public audiences. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Seminar presentation and oral defence**, define the research question, corpus, archive, edition, time/place context and interpretive contribution. Explain source selection, provenance, genre, language and translation choices; distinguish primary evidence from later scholarship. Compare competing interpretations, identify silences or exclusions, and state how positionality and cultural authority shape the analysis. Verify quotation, rights, consent, archival restrictions and the limits of representativeness.
 
 **Worked example:**
 Present a thesis argument and respond to a counter-reading with textual or archival evidence. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -631,9 +595,7 @@ A strong argument demonstrates awareness of alternatives and explains why its re
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 20: Final thesis handover and public contribution
+For **Seminar presentation and oral defence**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 20: Final thesis handover and public contribution
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain final thesis handover and public contribution, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -641,7 +603,7 @@ By the end of this session, learners should be able to explain final thesis hand
 **Core study:**
 Submit a scholarly thesis and responsible public-facing output with durable source records. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Final thesis handover and public contribution**, define the research question, corpus, archive, edition, time/place context and interpretive contribution. Explain source selection, provenance, genre, language and translation choices; distinguish primary evidence from later scholarship. Compare competing interpretations, identify silences or exclusions, and state how positionality and cultural authority shape the analysis. Verify quotation, rights, consent, archival restrictions and the limits of representativeness.
 
 **Worked example:**
 Prepare an archival handover and future research plan with rights and access restrictions. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -664,10 +626,7 @@ A clear original argument, transparent method, accurate source use, contextual i
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Integrated capstone
-
+For **Final thesis handover and public contribution**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 **Purpose:** Complete an original research or professional investigation that demonstrates advanced disciplinary judgement. The final recommendation or interpretation must be proportionate to the evidence and context.
 
 **Required submission:** (1) project charter and question; (2) literature/context review; (3) method and assumptions; (4) evidence and provenance; (5) analysis and alternatives; (6) ethics/governance statement; (7) limitations and implementation/future-work plan; and (8) oral defence.
