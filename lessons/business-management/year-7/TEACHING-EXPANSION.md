@@ -14,7 +14,7 @@ By the end of this session, learners should be able to explain capstone problem 
 **Core study:**
 Define the organisation, decision-maker, strategic problem, time horizon and success criteria. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Capstone problem and strategic mandate**, define the strategic or organisational decision, accountable decision-maker, time horizon, stakeholders and success criteria. Distinguish internal records, market observations, survey evidence and forecasts; state the accounting and valuation basis. Test assumptions with scenarios, sensitivity and downside analysis; examine governance, incentives, implementation capacity and unintended effects. Keep recommendations proportionate to the evidence and disclose conflicts and uncertainty.
 
 **Worked example:**
 Turn a broad growth ambition into a specific strategic decision with measurable outcomes. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -37,7 +37,7 @@ The analysis must answer a real decision and distinguish what is within the orga
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Capstone problem and strategic mandate**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 02: Strategic diagnosis and evidence quality
 
@@ -47,7 +47,7 @@ By the end of this session, learners should be able to explain strategic diagnos
 **Core study:**
 Integrate external environment, industry structure, resources and stakeholder analysis. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Strategic diagnosis and evidence quality**, define the strategic or organisational decision, accountable decision-maker, time horizon, stakeholders and success criteria. Distinguish internal records, market observations, survey evidence and forecasts; state the accounting and valuation basis. Test assumptions with scenarios, sensitivity and downside analysis; examine governance, incentives, implementation capacity and unintended effects. Keep recommendations proportionate to the evidence and disclose conflicts and uncertainty.
 
 **Worked example:**
 Compare a competitor claim with independent market, customer and financial evidence. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -70,7 +70,7 @@ Assumptions can be wrong and should be tested rather than treated as observed co
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Strategic diagnosis and evidence quality**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 03: Customer research and market validation
 
@@ -80,7 +80,7 @@ By the end of this session, learners should be able to explain customer research
 **Core study:**
 Use segmentation, interviews, behavioural data and market sizing with transparent assumptions. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Customer research and market validation**, define the strategic or organisational decision, accountable decision-maker, time horizon, stakeholders and success criteria. Distinguish internal records, market observations, survey evidence and forecasts; state the accounting and valuation basis. Test assumptions with scenarios, sensitivity and downside analysis; examine governance, incentives, implementation capacity and unintended effects. Keep recommendations proportionate to the evidence and disclose conflicts and uncertainty.
 
 **Worked example:**
 Estimate serviceable market from reachable segments rather than a top-down headline figure. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -103,7 +103,7 @@ Reach, conversion, willingness to pay, competition and capacity constrain actual
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Customer research and market validation**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 04: Financial modelling and investment appraisal
 
@@ -113,7 +113,7 @@ By the end of this session, learners should be able to explain financial modelli
 **Core study:**
 Build integrated revenue, cost, cash-flow and scenario assumptions for a strategic choice. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Financial modelling and investment appraisal**, define the strategic or organisational decision, accountable decision-maker, time horizon, stakeholders and success criteria. Distinguish internal records, market observations, survey evidence and forecasts; state the accounting and valuation basis. Test assumptions with scenarios, sensitivity and downside analysis; examine governance, incentives, implementation capacity and unintended effects. Keep recommendations proportionate to the evidence and disclose conflicts and uncertainty.
 
 **Worked example:**
 Calculate NPV and runway under base/downside cases and test working-capital sensitivity. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -136,7 +136,7 @@ It reveals exposure to uncertain assumptions and supports contingency planning. 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Financial modelling and investment appraisal**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 05: Operating model and process design
 
@@ -146,7 +146,7 @@ By the end of this session, learners should be able to explain operating model a
 **Core study:**
 Align process, capacity, roles, technology and service levels with strategic objectives. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Operating model and process design**, define the strategic or organisational decision, accountable decision-maker, time horizon, stakeholders and success criteria. Distinguish internal records, market observations, survey evidence and forecasts; state the accounting and valuation basis. Test assumptions with scenarios, sensitivity and downside analysis; examine governance, incentives, implementation capacity and unintended effects. Keep recommendations proportionate to the evidence and disclose conflicts and uncertainty.
 
 **Worked example:**
 Map a bottleneck and estimate throughput before and after a proposed intervention. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -169,7 +169,7 @@ Exceptions, monitoring and maintenance create new tasks and dependencies. A comp
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Operating model and process design**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 06: Organisation, leadership and culture
 
@@ -179,7 +179,7 @@ By the end of this session, learners should be able to explain organisation, lea
 **Core study:**
 Analyse decision rights, leadership behaviour, incentives and enacted culture. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Organisation, leadership and culture**, define the strategic or organisational decision, accountable decision-maker, time horizon, stakeholders and success criteria. Distinguish internal records, market observations, survey evidence and forecasts; state the accounting and valuation basis. Test assumptions with scenarios, sensitivity and downside analysis; examine governance, incentives, implementation capacity and unintended effects. Keep recommendations proportionate to the evidence and disclose conflicts and uncertainty.
 
 **Worked example:**
 Compare formal values with observed promotion and reward decisions. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -202,7 +202,7 @@ Behaviour is shaped by authority, rewards and routines, not only individual trai
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Organisation, leadership and culture**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 07: Human capital and talent strategy
 
@@ -212,7 +212,7 @@ By the end of this session, learners should be able to explain human capital and
 **Core study:**
 Link workforce capability, succession, inclusion and performance to strategic delivery. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Human capital and talent strategy**, define the strategic or organisational decision, accountable decision-maker, time horizon, stakeholders and success criteria. Distinguish internal records, market observations, survey evidence and forecasts; state the accounting and valuation basis. Test assumptions with scenarios, sensitivity and downside analysis; examine governance, incentives, implementation capacity and unintended effects. Keep recommendations proportionate to the evidence and disclose conflicts and uncertainty.
 
 **Worked example:**
 Identify capability gaps and design a fair development and recruitment pathway. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -235,7 +235,7 @@ Sustainable performance depends on fair conditions, trust and capacity, not only
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Human capital and talent strategy**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 08: Digital strategy and enterprise architecture
 
@@ -245,7 +245,7 @@ By the end of this session, learners should be able to explain digital strategy 
 **Core study:**
 Connect digital capabilities, data flows, systems integration and business model change. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Digital strategy and enterprise architecture**, define the strategic or organisational decision, accountable decision-maker, time horizon, stakeholders and success criteria. Distinguish internal records, market observations, survey evidence and forecasts; state the accounting and valuation basis. Test assumptions with scenarios, sensitivity and downside analysis; examine governance, incentives, implementation capacity and unintended effects. Keep recommendations proportionate to the evidence and disclose conflicts and uncertainty.
 
 **Worked example:**
 Map a customer journey across CRM, payment and fulfilment systems and identify control gaps. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -268,7 +268,7 @@ Technology choices must support actual operating needs and avoid duplicative or 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Digital strategy and enterprise architecture**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 09: Governance, ethics and enterprise risk
 
@@ -278,7 +278,7 @@ By the end of this session, learners should be able to explain governance, ethic
 **Core study:**
 Analyse board oversight, conflicts, internal controls, cyber risk and accountability. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Governance, ethics and enterprise risk**, define the strategic or organisational decision, accountable decision-maker, time horizon, stakeholders and success criteria. Distinguish internal records, market observations, survey evidence and forecasts; state the accounting and valuation basis. Test assumptions with scenarios, sensitivity and downside analysis; examine governance, incentives, implementation capacity and unintended effects. Keep recommendations proportionate to the evidence and disclose conflicts and uncertainty.
 
 **Worked example:**
 Build a risk register for a cross-border digital expansion and assign control owners. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -301,7 +301,7 @@ Unowned risks are rarely monitored or mitigated consistently. A complete respons
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Governance, ethics and enterprise risk**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 10: Sustainability and stakeholder value
 
@@ -311,7 +311,7 @@ By the end of this session, learners should be able to explain sustainability an
 **Core study:**
 Assess material impacts, supply-chain due diligence, climate exposure and stakeholder trade-offs. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Sustainability and stakeholder value**, define the strategic or organisational decision, accountable decision-maker, time horizon, stakeholders and success criteria. Distinguish internal records, market observations, survey evidence and forecasts; state the accounting and valuation basis. Test assumptions with scenarios, sensitivity and downside analysis; examine governance, incentives, implementation capacity and unintended effects. Keep recommendations proportionate to the evidence and disclose conflicts and uncertainty.
 
 **Worked example:**
 Compare two sourcing options with cost, labour, environmental and resilience criteria. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -334,7 +334,7 @@ Broad claims can mislead if scope, baselines and supply-chain impacts are omitte
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Sustainability and stakeholder value**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 11: International market selection and entry
 
@@ -344,7 +344,7 @@ By the end of this session, learners should be able to explain international mar
 **Core study:**
 Evaluate country risk, institutional context, trade, currency, regulation and partner capability. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **International market selection and entry**, define the strategic or organisational decision, accountable decision-maker, time horizon, stakeholders and success criteria. Distinguish internal records, market observations, survey evidence and forecasts; state the accounting and valuation basis. Test assumptions with scenarios, sensitivity and downside analysis; examine governance, incentives, implementation capacity and unintended effects. Keep recommendations proportionate to the evidence and disclose conflicts and uncertainty.
 
 **Worked example:**
 Compare two entry modes and calculate exposure to exchange-rate and partner risk. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -367,7 +367,7 @@ Demand, regulation, competition, infrastructure, currency and execution determin
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **International market selection and entry**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 12: International trade and supply-chain resilience
 
@@ -377,7 +377,7 @@ By the end of this session, learners should be able to explain international tra
 **Core study:**
 Analyse logistics, customs, supplier concentration, inventory and geopolitical exposure. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **International trade and supply-chain resilience**, define the strategic or organisational decision, accountable decision-maker, time horizon, stakeholders and success criteria. Distinguish internal records, market observations, survey evidence and forecasts; state the accounting and valuation basis. Test assumptions with scenarios, sensitivity and downside analysis; examine governance, incentives, implementation capacity and unintended effects. Keep recommendations proportionate to the evidence and disclose conflicts and uncertainty.
 
 **Worked example:**
 Model a supplier disruption and compare dual sourcing with inventory buffers. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -400,7 +400,7 @@ Concentration, delays, quality failures and disruption can outweigh unit-price s
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **International trade and supply-chain resilience**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 13: Business analytics and decision science
 
@@ -410,7 +410,7 @@ By the end of this session, learners should be able to explain business analytic
 **Core study:**
 Use descriptive, diagnostic, predictive and prescriptive analytics with clear decision context. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Business analytics and decision science**, define the strategic or organisational decision, accountable decision-maker, time horizon, stakeholders and success criteria. Distinguish internal records, market observations, survey evidence and forecasts; state the accounting and valuation basis. Test assumptions with scenarios, sensitivity and downside analysis; examine governance, incentives, implementation capacity and unintended effects. Keep recommendations proportionate to the evidence and disclose conflicts and uncertainty.
 
 **Worked example:**
 Compare a predictive churn model with an intervention decision and identify causal uncertainty. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -433,7 +433,7 @@ Prediction identifies risk; intervention effects require causal evidence and ope
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Business analytics and decision science**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 14: Innovation portfolio and strategic options
 
@@ -443,7 +443,7 @@ By the end of this session, learners should be able to explain innovation portfo
 **Core study:**
 Manage exploration, exploitation, option value and stage-gate investment. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Innovation portfolio and strategic options**, define the strategic or organisational decision, accountable decision-maker, time horizon, stakeholders and success criteria. Distinguish internal records, market observations, survey evidence and forecasts; state the accounting and valuation basis. Test assumptions with scenarios, sensitivity and downside analysis; examine governance, incentives, implementation capacity and unintended effects. Keep recommendations proportionate to the evidence and disclose conflicts and uncertainty.
 
 **Worked example:**
 Compare two innovation projects under uncertainty and define learning milestones. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -466,7 +466,7 @@ Evidence gates reduce sunk-cost escalation and help redirect investment. A compl
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Innovation portfolio and strategic options**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 15: Change implementation and stakeholder adoption
 
@@ -476,7 +476,7 @@ By the end of this session, learners should be able to explain change implementa
 **Core study:**
 Plan sponsorship, communication, capability building and feedback across a change programme. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Change implementation and stakeholder adoption**, define the strategic or organisational decision, accountable decision-maker, time horizon, stakeholders and success criteria. Distinguish internal records, market observations, survey evidence and forecasts; state the accounting and valuation basis. Test assumptions with scenarios, sensitivity and downside analysis; examine governance, incentives, implementation capacity and unintended effects. Keep recommendations proportionate to the evidence and disclose conflicts and uncertainty.
 
 **Worked example:**
 Map stakeholder resistance to workload, trust, skill or incentive concerns. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -499,7 +499,7 @@ It can reveal legitimate design flaws, capacity gaps or unaddressed stakeholder 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Change implementation and stakeholder adoption**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 16: Performance governance and value realisation
 
@@ -509,7 +509,7 @@ By the end of this session, learners should be able to explain performance gover
 **Core study:**
 Connect strategic objectives to leading/lagging indicators, accountability and review cadence. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Performance governance and value realisation**, define the strategic or organisational decision, accountable decision-maker, time horizon, stakeholders and success criteria. Distinguish internal records, market observations, survey evidence and forecasts; state the accounting and valuation basis. Test assumptions with scenarios, sensitivity and downside analysis; examine governance, incentives, implementation capacity and unintended effects. Keep recommendations proportionate to the evidence and disclose conflicts and uncertainty.
 
 **Worked example:**
 Build a scorecard with a balancing measure to reduce metric gaming. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -532,7 +532,7 @@ Benefits may fail to materialise or shift costs elsewhere; post-implementation e
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Performance governance and value realisation**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 17: Executive communication and board reporting
 
@@ -542,7 +542,7 @@ By the end of this session, learners should be able to explain executive communi
 **Core study:**
 Communicate decision options, assumptions, risks and evidence concisely to senior stakeholders. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Executive communication and board reporting**, define the strategic or organisational decision, accountable decision-maker, time horizon, stakeholders and success criteria. Distinguish internal records, market observations, survey evidence and forecasts; state the accounting and valuation basis. Test assumptions with scenarios, sensitivity and downside analysis; examine governance, incentives, implementation capacity and unintended effects. Keep recommendations proportionate to the evidence and disclose conflicts and uncertainty.
 
 **Worked example:**
 Convert a detailed analysis into a board paper with explicit recommendation and dissenting evidence. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -565,7 +565,7 @@ It shows trade-offs and helps decision-makers assess whether the recommendation 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Executive communication and board reporting**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 18: Dissertation and consultancy report quality
 
@@ -575,7 +575,7 @@ By the end of this session, learners should be able to explain dissertation and 
 **Core study:**
 Structure a research-led management report with method, evidence, analysis, recommendations and limitations. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Dissertation and consultancy report quality**, define the strategic or organisational decision, accountable decision-maker, time horizon, stakeholders and success criteria. Distinguish internal records, market observations, survey evidence and forecasts; state the accounting and valuation basis. Test assumptions with scenarios, sensitivity and downside analysis; examine governance, incentives, implementation capacity and unintended effects. Keep recommendations proportionate to the evidence and disclose conflicts and uncertainty.
 
 **Worked example:**
 Audit a recommendation against customer evidence, financial feasibility and implementation constraints. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -598,7 +598,7 @@ Otherwise the report risks selecting evidence to justify a preferred solution. A
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Dissertation and consultancy report quality**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 19: Stakeholder defence and negotiation
 
@@ -608,7 +608,7 @@ By the end of this session, learners should be able to explain stakeholder defen
 **Core study:**
 Defend strategic trade-offs and respond to financial, workforce, ethical and operational challenges. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Stakeholder defence and negotiation**, define the strategic or organisational decision, accountable decision-maker, time horizon, stakeholders and success criteria. Distinguish internal records, market observations, survey evidence and forecasts; state the accounting and valuation basis. Test assumptions with scenarios, sensitivity and downside analysis; examine governance, incentives, implementation capacity and unintended effects. Keep recommendations proportionate to the evidence and disclose conflicts and uncertainty.
 
 **Worked example:**
 Run a mock board challenge in which the downside case invalidates one key assumption. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -631,7 +631,7 @@ It preserves ethical and legal boundaries while allowing flexibility on implemen
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Stakeholder defence and negotiation**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 20: Final capstone handover and leadership reflection
 
@@ -641,7 +641,7 @@ By the end of this session, learners should be able to explain final capstone ha
 **Core study:**
 Submit a strategic plan, evidence base, financial model, governance and implementation handover. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Final capstone handover and leadership reflection**, define the strategic or organisational decision, accountable decision-maker, time horizon, stakeholders and success criteria. Distinguish internal records, market observations, survey evidence and forecasts; state the accounting and valuation basis. Test assumptions with scenarios, sensitivity and downside analysis; examine governance, incentives, implementation capacity and unintended effects. Keep recommendations proportionate to the evidence and disclose conflicts and uncertainty.
 
 **Worked example:**
 Prepare a 90-day action plan with risks, owners and review metrics. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -664,10 +664,7 @@ Evidence-led diagnosis, realistic economics, coherent execution, accountable gov
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Integrated capstone
-
+For **Final capstone handover and leadership reflection**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 **Purpose:** Complete an original research or professional investigation that demonstrates advanced disciplinary judgement. The final recommendation or interpretation must be proportionate to the evidence and context.
 
 **Required submission:** (1) project charter and question; (2) literature/context review; (3) method and assumptions; (4) evidence and provenance; (5) analysis and alternatives; (6) ethics/governance statement; (7) limitations and implementation/future-work plan; and (8) oral defence.

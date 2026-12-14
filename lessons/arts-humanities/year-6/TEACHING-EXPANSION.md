@@ -14,7 +14,7 @@ By the end of this session, learners should be able to explain genealogy, discou
 **Core study:**
 Use genealogy and discourse analysis to trace how categories, institutions and norms become historically authoritative. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Genealogy, discourse and critical theory**, define the corpus or artefact, provenance, date, genre, archive or edition, language and historical context. Explain selection criteria and the interpretive framework; compare at least one rival reading and identify counterevidence. Distinguish primary evidence from later commentary, disclose translation and positionality choices, and respect consent, cultural authority, copyright and archival access conditions.
 
 **Worked example:**
 Compare two historical uses of a key category and identify changes in institutional purpose and power. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -37,7 +37,7 @@ It analyses how practices and categories emerge through contingent power relatio
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the source/corpus register for **Genealogy, discourse and critical theory**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 02: Decolonial knowledge systems and epistemic justice
 
@@ -47,7 +47,7 @@ By the end of this session, learners should be able to explain decolonial knowle
 **Core study:**
 Distinguish coloniality, epistemic injustice, situated knowledge and plural intellectual traditions. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Decolonial knowledge systems and epistemic justice**, define the corpus or artefact, provenance, date, genre, archive or edition, language and historical context. Explain selection criteria and the interpretive framework; compare at least one rival reading and identify counterevidence. Distinguish primary evidence from later commentary, disclose translation and positionality choices, and respect consent, cultural authority, copyright and archival access conditions.
 
 **Worked example:**
 Analyse a curriculum or archive case for whose concepts are treated as universal and whose knowledge is marginalised. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -70,7 +70,7 @@ Its aim is critical plurality and accountability, not a new exclusionary orthodo
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the source/corpus register for **Decolonial knowledge systems and epistemic justice**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 03: Comparative literature and world literary systems
 
@@ -80,7 +80,7 @@ By the end of this session, learners should be able to explain comparative liter
 **Core study:**
 Analyse translation, circulation, language hierarchy and uneven literary visibility across regions. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Comparative literature and world literary systems**, define the corpus or artefact, provenance, date, genre, archive or edition, language and historical context. Explain selection criteria and the interpretive framework; compare at least one rival reading and identify counterevidence. Distinguish primary evidence from later commentary, disclose translation and positionality choices, and respect consent, cultural authority, copyright and archival access conditions.
 
 **Worked example:**
 Compare a work's reception in its source and translated contexts using publication and review evidence. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -103,7 +103,7 @@ Translation availability, publishing power and language selection shape which wo
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the source/corpus register for **Comparative literature and world literary systems**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 04: Oral history, memory and testimony
 
@@ -113,7 +113,7 @@ By the end of this session, learners should be able to explain oral history, mem
 **Core study:**
 Evaluate oral testimony as situated evidence shaped by memory, interview context and power relations. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Oral history, memory and testimony**, define the corpus or artefact, provenance, date, genre, archive or edition, language and historical context. Explain selection criteria and the interpretive framework; compare at least one rival reading and identify counterevidence. Distinguish primary evidence from later commentary, disclose translation and positionality choices, and respect consent, cultural authority, copyright and archival access conditions.
 
 **Worked example:**
 Compare two accounts of the same event and distinguish factual contradiction from perspective and temporal distance. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -136,7 +136,7 @@ Memory, interviewer prompts, social context and later interpretation shape testi
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the source/corpus register for **Oral history, memory and testimony**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 05: Archive theory and archival silences
 
@@ -146,7 +146,7 @@ By the end of this session, learners should be able to explain archive theory an
 **Core study:**
 Examine appraisal, description, custody, access restrictions and absences as part of archival knowledge production. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Archive theory and archival silences**, define the corpus or artefact, provenance, date, genre, archive or edition, language and historical context. Explain selection criteria and the interpretive framework; compare at least one rival reading and identify counterevidence. Distinguish primary evidence from later commentary, disclose translation and positionality choices, and respect consent, cultural authority, copyright and archival access conditions.
 
 **Worked example:**
 Trace how cataloguing language affects discoverability and interpretation of a historical collection. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -169,7 +169,7 @@ An absence produced or reinforced by collection, preservation, description, acce
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the source/corpus register for **Archive theory and archival silences**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 06: Restitution, repatriation and cultural property
 
@@ -179,7 +179,7 @@ By the end of this session, learners should be able to explain restitution, repa
 **Core study:**
 Compare legal title, ethical ownership, provenance, colonial acquisition and community authority. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Restitution, repatriation and cultural property**, define the corpus or artefact, provenance, date, genre, archive or edition, language and historical context. Explain selection criteria and the interpretive framework; compare at least one rival reading and identify counterevidence. Distinguish primary evidence from later commentary, disclose translation and positionality choices, and respect consent, cultural authority, copyright and archival access conditions.
 
 **Worked example:**
 Evaluate a contested object case by separating verified custody facts from legal and ethical arguments. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -202,7 +202,7 @@ It establishes historical evidence, but justice, law, community claims and insti
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the source/corpus register for **Restitution, repatriation and cultural property**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 07: Aesthetics, materiality and sensory interpretation
 
@@ -212,7 +212,7 @@ By the end of this session, learners should be able to explain aesthetics, mater
 **Core study:**
 Analyse medium, material, form, embodiment and sensory experience beyond purely textual interpretation. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Aesthetics, materiality and sensory interpretation**, define the corpus or artefact, provenance, date, genre, archive or edition, language and historical context. Explain selection criteria and the interpretive framework; compare at least one rival reading and identify counterevidence. Distinguish primary evidence from later commentary, disclose translation and positionality choices, and respect consent, cultural authority, copyright and archival access conditions.
 
 **Worked example:**
 Compare two material forms of the same motif and identify how medium changes audience experience. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -235,7 +235,7 @@ Condition reflects use, damage and conservation history; it does not directly re
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the source/corpus register for **Aesthetics, materiality and sensory interpretation**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 08: Performance, embodiment and cultural transmission
 
@@ -245,7 +245,7 @@ By the end of this session, learners should be able to explain performance, embo
 **Core study:**
 Study performance as event, embodied knowledge, repetition and audience interaction. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Performance, embodiment and cultural transmission**, define the corpus or artefact, provenance, date, genre, archive or edition, language and historical context. Explain selection criteria and the interpretive framework; compare at least one rival reading and identify counterevidence. Distinguish primary evidence from later commentary, disclose translation and positionality choices, and respect consent, cultural authority, copyright and archival access conditions.
 
 **Worked example:**
 Analyse how a performance changes when moved from community context to staged documentation. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -268,7 +268,7 @@ Embodied practice, improvisation, audience relation and situated meaning may not
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the source/corpus register for **Performance, embodiment and cultural transmission**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 09: Religion, ritual and lived practice
 
@@ -278,7 +278,7 @@ By the end of this session, learners should be able to explain religion, ritual 
 **Core study:**
 Compare textual, institutional and lived-religion approaches without reducing practice to doctrine. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Religion, ritual and lived practice**, define the corpus or artefact, provenance, date, genre, archive or edition, language and historical context. Explain selection criteria and the interpretive framework; compare at least one rival reading and identify counterevidence. Distinguish primary evidence from later commentary, disclose translation and positionality choices, and respect consent, cultural authority, copyright and archival access conditions.
 
 **Worked example:**
 Analyse a ritual case through material setting, participant meaning and historical context. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -301,7 +301,7 @@ Access, language, positionality and sacred boundaries limit what can be observed
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the source/corpus register for **Religion, ritual and lived practice**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 10: Philosophy of history and historical explanation
 
@@ -311,7 +311,7 @@ By the end of this session, learners should be able to explain philosophy of his
 **Core study:**
 Compare causal, structural, narrative and interpretive explanations of historical change. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Philosophy of history and historical explanation**, define the corpus or artefact, provenance, date, genre, archive or edition, language and historical context. Explain selection criteria and the interpretive framework; compare at least one rival reading and identify counterevidence. Distinguish primary evidence from later commentary, disclose translation and positionality choices, and respect consent, cultural authority, copyright and archival access conditions.
 
 **Worked example:**
 Assess a claim that one event caused a major transition and identify mediating conditions and counterfactual limits. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -334,7 +334,7 @@ Context shapes conditions and meaning; causal claims require mechanisms and evid
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the source/corpus register for **Philosophy of history and historical explanation**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 11: Digital archives and linked cultural data
 
@@ -344,7 +344,7 @@ By the end of this session, learners should be able to explain digital archives 
 **Core study:**
 Use metadata, identifiers, linked data and digital preservation to improve access while exposing classification choices. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Digital archives and linked cultural data**, define the corpus or artefact, provenance, date, genre, archive or edition, language and historical context. Explain selection criteria and the interpretive framework; compare at least one rival reading and identify counterevidence. Distinguish primary evidence from later commentary, disclose translation and positionality choices, and respect consent, cultural authority, copyright and archival access conditions.
 
 **Worked example:**
 Map an object record across two collections and identify identifier, metadata and rights mismatches. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -367,7 +367,7 @@ Digitisation inherits selection, description and rights decisions from the sourc
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the source/corpus register for **Digital archives and linked cultural data**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 12: Digital text analysis and corpus critique
 
@@ -377,7 +377,7 @@ By the end of this session, learners should be able to explain digital text anal
 **Core study:**
 Apply corpus construction, OCR correction, tokenisation and topic/frequency analysis with interpretive restraint. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Digital text analysis and corpus critique**, define the corpus or artefact, provenance, date, genre, archive or edition, language and historical context. Explain selection criteria and the interpretive framework; compare at least one rival reading and identify counterevidence. Distinguish primary evidence from later commentary, disclose translation and positionality choices, and respect consent, cultural authority, copyright and archival access conditions.
 
 **Worked example:**
 Compare OCR text with page images and measure how correction changes a key-word result. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -400,7 +400,7 @@ It can systematically distort language, names and counts, especially across scri
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the source/corpus register for **Digital text analysis and corpus critique**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 13: Translation theory and multilingual interpretation
 
@@ -410,7 +410,7 @@ By the end of this session, learners should be able to explain translation theor
 **Core study:**
 Compare equivalence, domestication, foreignisation, register and untranslatability as strategic choices. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Translation theory and multilingual interpretation**, define the corpus or artefact, provenance, date, genre, archive or edition, language and historical context. Explain selection criteria and the interpretive framework; compare at least one rival reading and identify counterevidence. Distinguish primary evidence from later commentary, disclose translation and positionality choices, and respect consent, cultural authority, copyright and archival access conditions.
 
 **Worked example:**
 Annotate two translations and explain how each handles a culturally specific term. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -433,7 +433,7 @@ Removing ambiguity can impose an interpretation not warranted by the source text
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the source/corpus register for **Translation theory and multilingual interpretation**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 14: Gender, class and intersectional interpretation
 
@@ -443,7 +443,7 @@ By the end of this session, learners should be able to explain gender, class and
 **Core study:**
 Use intersectionality as an analytic method for interacting structures rather than a checklist of identities. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Gender, class and intersectional interpretation**, define the corpus or artefact, provenance, date, genre, archive or edition, language and historical context. Explain selection criteria and the interpretive framework; compare at least one rival reading and identify counterevidence. Distinguish primary evidence from later commentary, disclose translation and positionality choices, and respect consent, cultural authority, copyright and archival access conditions.
 
 **Worked example:**
 Re-read a cultural text by tracing how gender, class, race, disability and institutional power interact in context. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -466,7 +466,7 @@ Each category contains historical and material differences; interactions vary by
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the source/corpus register for **Gender, class and intersectional interpretation**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 15: Environmental humanities and multispecies thought
 
@@ -476,7 +476,7 @@ By the end of this session, learners should be able to explain environmental hum
 **Core study:**
 Analyse environmental narratives, extraction, climate justice and more-than-human relations. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Environmental humanities and multispecies thought**, define the corpus or artefact, provenance, date, genre, archive or edition, language and historical context. Explain selection criteria and the interpretive framework; compare at least one rival reading and identify counterevidence. Distinguish primary evidence from later commentary, disclose translation and positionality choices, and respect consent, cultural authority, copyright and archival access conditions.
 
 **Worked example:**
 Compare a resource narrative with community testimony and ecological evidence. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -499,7 +499,7 @@ Interpretive insight should be connected to ecological data and material process
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the source/corpus register for **Environmental humanities and multispecies thought**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 16: Public history, museums and community curation
 
@@ -509,7 +509,7 @@ By the end of this session, learners should be able to explain public history, m
 **Core study:**
 Evaluate exhibition narratives, labels, audience, authority and participatory curation. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Public history, museums and community curation**, define the corpus or artefact, provenance, date, genre, archive or edition, language and historical context. Explain selection criteria and the interpretive framework; compare at least one rival reading and identify counterevidence. Distinguish primary evidence from later commentary, disclose translation and positionality choices, and respect consent, cultural authority, copyright and archival access conditions.
 
 **Worked example:**
 Rewrite an exhibit label for accuracy, accessibility and acknowledgement of contested interpretation. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -532,7 +532,7 @@ Meaningful participation can shape selection, interpretation, governance and con
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the source/corpus register for **Public history, museums and community curation**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 17: Ethics of representation and cultural appropriation
 
@@ -542,7 +542,7 @@ By the end of this session, learners should be able to explain ethics of represe
 **Core study:**
 Distinguish influence, exchange, appropriation, extraction and misrepresentation using context and power analysis. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Ethics of representation and cultural appropriation**, define the corpus or artefact, provenance, date, genre, archive or edition, language and historical context. Explain selection criteria and the interpretive framework; compare at least one rival reading and identify counterevidence. Distinguish primary evidence from later commentary, disclose translation and positionality choices, and respect consent, cultural authority, copyright and archival access conditions.
 
 **Worked example:**
 Assess a cultural borrowing case by examining consent, benefit, attribution, sacred restrictions and audience. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -565,7 +565,7 @@ Effects, power asymmetry, context and the represented community's interests also
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the source/corpus register for **Ethics of representation and cultural appropriation**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 18: Scholarly editing and textual transmission
 
@@ -575,7 +575,7 @@ By the end of this session, learners should be able to explain scholarly editing
 **Core study:**
 Analyse variants, manuscripts, editions, editorial interventions and apparatus design. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Scholarly editing and textual transmission**, define the corpus or artefact, provenance, date, genre, archive or edition, language and historical context. Explain selection criteria and the interpretive framework; compare at least one rival reading and identify counterevidence. Distinguish primary evidence from later commentary, disclose translation and positionality choices, and respect consent, cultural authority, copyright and archival access conditions.
 
 **Worked example:**
 Compare two textual witnesses and justify an editorial choice without erasing uncertainty. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -598,7 +598,7 @@ Readers need to distinguish witness evidence from editorial intervention and eva
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the source/corpus register for **Scholarly editing and textual transmission**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 19: Research design, positionality and collaborative scholarship
 
@@ -608,7 +608,7 @@ By the end of this session, learners should be able to explain research design, 
 **Core study:**
 Develop research questions and methods that account for positionality, language, power and reciprocal obligations. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Research design, positionality and collaborative scholarship**, define the corpus or artefact, provenance, date, genre, archive or edition, language and historical context. Explain selection criteria and the interpretive framework; compare at least one rival reading and identify counterevidence. Distinguish primary evidence from later commentary, disclose translation and positionality choices, and respect consent, cultural authority, copyright and archival access conditions.
 
 **Worked example:**
 Write a positionality statement linked to concrete methodological decisions and limits. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -631,7 +631,7 @@ It explains how standpoint and institutional position shape access, interpretati
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the source/corpus register for **Research design, positionality and collaborative scholarship**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 20: Integrated public humanities capstone
 
@@ -641,7 +641,7 @@ By the end of this session, learners should be able to explain integrated public
 **Core study:**
 Synthesize advanced interpretation, archival or community evidence, digital methods and ethical public communication. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Integrated public humanities capstone**, define the corpus or artefact, provenance, date, genre, archive or edition, language and historical context. Explain selection criteria and the interpretive framework; compare at least one rival reading and identify counterevidence. Distinguish primary evidence from later commentary, disclose translation and positionality choices, and respect consent, cultural authority, copyright and archival access conditions.
 
 **Worked example:**
 Evaluate a draft public-history or critical-edition project for evidence, provenance and audience assumptions. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -664,10 +664,7 @@ Transparent evidence, method, context, attribution and ethical accountability re
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Integrated specialist capstone
-
+Retain the source/corpus register for **Integrated public humanities capstone**, item identifiers and provenance, edition or translation decisions, annotated primary evidence, interpretive notes, alternative reading, rights/consent record and a traceable citation list. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 **Purpose:** Complete a research-led or design-led investigation that integrates at least two advanced methods from the programme. State a bounded problem, explain why the chosen approach is appropriate and distinguish established evidence from assumptions or projections.
 
 **Required submission:** (1) question and rationale; (2) literature/context review; (3) method and assumptions; (4) evidence and provenance; (5) analysis and alternatives; (6) sensitivity, ethics and risk review; (7) limitations and next steps; and (8) oral defence.

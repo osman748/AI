@@ -622,7 +622,7 @@ Develop a second example that changes one important assumption in the original p
 
 **Self-check answer:** No. Architecture, diagnostic coverage, common-cause failures, proof testing, systematic faults and lifecycle controls also matter.
 
-**Study references:** IEC functional safety overview: https://www.iec.ch/functional-safety; HSE functional safety guidance: https://www.hse.gov.uk/eci/functional.htm; NIST SP 800-82: https://csrc.nist.gov/pubs/sp/800/82/r3/final.
+**Study references:** IEC functional safety overview: https://www.iec.ch/functional-safety; HSE functional safety guidance: https://www.hse.gov.uk/eci/functional.htm; NIST SP 800-82: https://csrc.nist.gov/pubs/sp/800/82/r3/final. Record the exact standard edition/version and clause, or the exact chapter, dataset, DOI or accession and access date used; verify permitted reuse.
 
 **Evidence:** Submit a hazard log, safety-function concept and a statement of what requires independent professional assessment.
 **Extended lecture and derivation:**
@@ -656,7 +656,7 @@ Develop a second example that changes one important assumption in the original p
 
 **Self-check answer:** Not necessarily. Filters can interact with network impedance and create resonance; assess the full spectrum, system configuration and operating conditions.
 
-**Study references:** IEEE Power & Energy Society: https://www.ieee-pes.org/; IEC electromagnetic compatibility: https://www.iec.ch/electromagnetic-compatibility; NREL grid resources: https://www.nrel.gov/grid/.
+**Study references:** IEEE Power & Energy Society: https://www.ieee-pes.org/; IEC electromagnetic compatibility: https://www.iec.ch/electromagnetic-compatibility; NREL grid resources: https://www.nrel.gov/grid/. Record the exact standard edition/version and clause, or the exact chapter, dataset, DOI or accession and access date used; verify permitted reuse.
 
 **Evidence:** Submit a THD calculation, measurement plan and mitigation trade-off note.
 **Extended lecture and derivation:**

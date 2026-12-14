@@ -14,7 +14,7 @@ By the end of this session, learners should be able to explain research problem 
 **Core study:**
 Define population, context, outcome and contribution while separating research value from advocacy preference. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Research problem and policy relevance**, define the target population, unit of analysis, estimand, outcome, exposure or intervention and comparison. State identification assumptions and the threats posed by confounding, selection, attrition, interference, measurement error and missingness. Pre-specify robustness and heterogeneity analyses, separate descriptive from causal conclusions, and assess distributional effects. Protect participants through consent, minimisation, secure data handling and appropriate ethics review.
 
 **Worked example:**
 Turn a broad policy concern into a bounded question with measurable outcomes and feasible data. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -37,7 +37,7 @@ Effects and mechanisms may differ across groups and periods; scope is needed for
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Research problem and policy relevance**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 02: Theory of change and conceptual framework
 
@@ -47,7 +47,7 @@ By the end of this session, learners should be able to explain theory of change 
 **Core study:**
 Build mechanisms linking intervention, context, behaviour and outcomes. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Theory of change and conceptual framework**, define the target population, unit of analysis, estimand, outcome, exposure or intervention and comparison. State identification assumptions and the threats posed by confounding, selection, attrition, interference, measurement error and missingness. Pre-specify robustness and heterogeneity analyses, separate descriptive from causal conclusions, and assess distributional effects. Protect participants through consent, minimisation, secure data handling and appropriate ethics review.
 
 **Worked example:**
 Map a programme theory and identify an untested causal link. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -70,7 +70,7 @@ It states a causal hypothesis; evaluation is needed to test whether mechanisms a
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Theory of change and conceptual framework**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 03: Identification strategy and causal estimand
 
@@ -80,7 +80,7 @@ By the end of this session, learners should be able to explain identification st
 **Core study:**
 Choose experimental or quasi-experimental designs and define the target effect. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Identification strategy and causal estimand**, define the target population, unit of analysis, estimand, outcome, exposure or intervention and comparison. State identification assumptions and the threats posed by confounding, selection, attrition, interference, measurement error and missingness. Pre-specify robustness and heterogeneity analyses, separate descriptive from causal conclusions, and assess distributional effects. Protect participants through consent, minimisation, secure data handling and appropriate ethics review.
 
 **Worked example:**
 Compare an RCT, DiD and RD option for one policy question and state assumptions. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -103,7 +103,7 @@ The target quantity determines which design and assumptions are relevant. A comp
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Identification strategy and causal estimand**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 04: Data source, measurement and governance
 
@@ -113,7 +113,7 @@ By the end of this session, learners should be able to explain data source, meas
 **Core study:**
 Assess administrative, survey, geospatial and digital data for coverage, validity and lawful access. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Data source, measurement and governance**, define the target population, unit of analysis, estimand, outcome, exposure or intervention and comparison. State identification assumptions and the threats posed by confounding, selection, attrition, interference, measurement error and missingness. Pre-specify robustness and heterogeneity analyses, separate descriptive from causal conclusions, and assess distributional effects. Protect participants through consent, minimisation, secure data handling and appropriate ethics review.
 
 **Worked example:**
 Audit a public dataset's sampling, metadata, missingness and measurement definitions. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -136,7 +136,7 @@ Coverage, recording practices and exclusion can systematically omit populations 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Data source, measurement and governance**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 05: Survey design and field implementation
 
@@ -146,7 +146,7 @@ By the end of this session, learners should be able to explain survey design and
 **Core study:**
 Design sampling, translation, enumerator training, nonresponse and field quality controls. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Survey design and field implementation**, define the target population, unit of analysis, estimand, outcome, exposure or intervention and comparison. State identification assumptions and the threats posed by confounding, selection, attrition, interference, measurement error and missingness. Pre-specify robustness and heterogeneity analyses, separate descriptive from causal conclusions, and assess distributional effects. Protect participants through consent, minimisation, secure data handling and appropriate ethics review.
 
 **Worked example:**
 Revise a leading question and create a neutral response scale. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -169,7 +169,7 @@ It helps detect shifts in meaning and response interpretation across languages. 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Survey design and field implementation**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 06: Qualitative interview and observation design
 
@@ -179,7 +179,7 @@ By the end of this session, learners should be able to explain qualitative inter
 **Core study:**
 Select purposive sampling, interview strategy, observation and reflexive documentation. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Qualitative interview and observation design**, define the target population, unit of analysis, estimand, outcome, exposure or intervention and comparison. State identification assumptions and the threats posed by confounding, selection, attrition, interference, measurement error and missingness. Pre-specify robustness and heterogeneity analyses, separate descriptive from causal conclusions, and assess distributional effects. Protect participants through consent, minimisation, secure data handling and appropriate ethics review.
 
 **Worked example:**
 Draft a semi-structured guide that avoids leading prompts and protects participant privacy. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -202,7 +202,7 @@ Purposive selection supports depth and variation, but claims must remain within 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Qualitative interview and observation design**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 07: Mixed-methods integration
 
@@ -212,7 +212,7 @@ By the end of this session, learners should be able to explain mixed-methods int
 **Core study:**
 Choose design sequence and integration points for quantitative and qualitative strands. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Mixed-methods integration**, define the target population, unit of analysis, estimand, outcome, exposure or intervention and comparison. State identification assumptions and the threats posed by confounding, selection, attrition, interference, measurement error and missingness. Pre-specify robustness and heterogeneity analyses, separate descriptive from causal conclusions, and assess distributional effects. Protect participants through consent, minimisation, secure data handling and appropriate ethics review.
 
 **Worked example:**
 Build a joint display linking statistical results with participant accounts and divergent cases. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -235,7 +235,7 @@ Integration should produce a combined inference and explain convergence or diver
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Mixed-methods integration**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 08: Econometric model specification and diagnostics
 
@@ -245,7 +245,7 @@ By the end of this session, learners should be able to explain econometric model
 **Core study:**
 Choose functional form, fixed effects, clustered errors and robustness based on the research design. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Econometric model specification and diagnostics**, define the target population, unit of analysis, estimand, outcome, exposure or intervention and comparison. State identification assumptions and the threats posed by confounding, selection, attrition, interference, measurement error and missingness. Pre-specify robustness and heterogeneity analyses, separate descriptive from causal conclusions, and assess distributional effects. Protect participants through consent, minimisation, secure data handling and appropriate ethics review.
 
 **Worked example:**
 Interpret residual diagnostics and compare alternative specifications without specification fishing. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -268,7 +268,7 @@ Post-hoc selection can inflate confidence; checks should address plausible threa
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Econometric model specification and diagnostics**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 09: Qualitative analysis and negative cases
 
@@ -278,7 +278,7 @@ By the end of this session, learners should be able to explain qualitative analy
 **Core study:**
 Use coding, thematic analysis, process tracing and negative-case analysis transparently. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Qualitative analysis and negative cases**, define the target population, unit of analysis, estimand, outcome, exposure or intervention and comparison. State identification assumptions and the threats posed by confounding, selection, attrition, interference, measurement error and missingness. Pre-specify robustness and heterogeneity analyses, separate descriptive from causal conclusions, and assess distributional effects. Protect participants through consent, minimisation, secure data handling and appropriate ethics review.
 
 **Worked example:**
 Compare two accounts that contradict the dominant theme and revise the interpretation. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -301,7 +301,7 @@ They test the boundaries of a proposed explanation and reveal variation the main
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Qualitative analysis and negative cases**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 10: Computational social science and digital traces
 
@@ -311,7 +311,7 @@ By the end of this session, learners should be able to explain computational soc
 **Core study:**
 Use platform data, text models and networks while assessing selection, privacy and algorithmic bias. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Computational social science and digital traces**, define the target population, unit of analysis, estimand, outcome, exposure or intervention and comparison. State identification assumptions and the threats posed by confounding, selection, attrition, interference, measurement error and missingness. Pre-specify robustness and heterogeneity analyses, separate descriptive from causal conclusions, and assess distributional effects. Protect participants through consent, minimisation, secure data handling and appropriate ethics review.
 
 **Worked example:**
 Evaluate a digital trace dataset for missing users, bots and platform-specific sampling. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -334,7 +334,7 @@ Platform participation is selective and shaped by access, algorithms, age, langu
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Computational social science and digital traces**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 11: Ethics, safeguarding and research independence
 
@@ -344,7 +344,7 @@ By the end of this session, learners should be able to explain ethics, safeguard
 **Core study:**
 Apply informed consent, risk assessment, confidentiality, data protection and researcher safety. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Ethics, safeguarding and research independence**, define the target population, unit of analysis, estimand, outcome, exposure or intervention and comparison. State identification assumptions and the threats posed by confounding, selection, attrition, interference, measurement error and missingness. Pre-specify robustness and heterogeneity analyses, separate descriptive from causal conclusions, and assess distributional effects. Protect participants through consent, minimisation, secure data handling and appropriate ethics review.
 
 **Worked example:**
 Assess a study involving political or economic vulnerability and define stop/referral procedures. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -367,7 +367,7 @@ No research objective justifies avoidable harm or coercive participation. A comp
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Ethics, safeguarding and research independence**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 12: Fieldwork management and quality assurance
 
@@ -377,7 +377,7 @@ By the end of this session, learners should be able to explain fieldwork managem
 **Core study:**
 Plan logistics, training, supervision, audit trails and adaptive field decisions. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Fieldwork management and quality assurance**, define the target population, unit of analysis, estimand, outcome, exposure or intervention and comparison. State identification assumptions and the threats posed by confounding, selection, attrition, interference, measurement error and missingness. Pre-specify robustness and heterogeneity analyses, separate descriptive from causal conclusions, and assess distributional effects. Protect participants through consent, minimisation, secure data handling and appropriate ethics review.
 
 **Worked example:**
 Create a fieldwork monitoring dashboard with response, refusal and quality indicators. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -400,7 +400,7 @@ They affect comparability and interpretation; transparent records allow sensitiv
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Fieldwork management and quality assurance**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 13: Estimation, interpretation and uncertainty
 
@@ -410,7 +410,7 @@ By the end of this session, learners should be able to explain estimation, inter
 **Core study:**
 Interpret effect sizes, confidence intervals, standard errors and substantive meaning. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Estimation, interpretation and uncertainty**, define the target population, unit of analysis, estimand, outcome, exposure or intervention and comparison. State identification assumptions and the threats posed by confounding, selection, attrition, interference, measurement error and missingness. Pre-specify robustness and heterogeneity analyses, separate descriptive from causal conclusions, and assess distributional effects. Protect participants through consent, minimisation, secure data handling and appropriate ethics review.
 
 **Worked example:**
 Translate a model coefficient into an outcome-scale interpretation with uncertainty. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -433,7 +433,7 @@ Magnitude, distribution, cost, feasibility and uncertainty determine practical r
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Estimation, interpretation and uncertainty**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 14: Robustness, falsification and sensitivity
 
@@ -443,7 +443,7 @@ By the end of this session, learners should be able to explain robustness, falsi
 **Core study:**
 Test alternative definitions, placebo outcomes, missingness and unobserved confounding. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Robustness, falsification and sensitivity**, define the target population, unit of analysis, estimand, outcome, exposure or intervention and comparison. State identification assumptions and the threats posed by confounding, selection, attrition, interference, measurement error and missingness. Pre-specify robustness and heterogeneity analyses, separate descriptive from causal conclusions, and assess distributional effects. Protect participants through consent, minimisation, secure data handling and appropriate ethics review.
 
 **Worked example:**
 Design a placebo test and explain what it can and cannot falsify. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -466,7 +466,7 @@ No. It rules out selected threats but cannot establish every unobserved assumpti
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Robustness, falsification and sensitivity**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 15: Distributional analysis and equity
 
@@ -476,7 +476,7 @@ By the end of this session, learners should be able to explain distributional an
 **Core study:**
 Analyse heterogeneous effects and distribution of benefits, costs and burdens. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Distributional analysis and equity**, define the target population, unit of analysis, estimand, outcome, exposure or intervention and comparison. State identification assumptions and the threats posed by confounding, selection, attrition, interference, measurement error and missingness. Pre-specify robustness and heterogeneity analyses, separate descriptive from causal conclusions, and assess distributional effects. Protect participants through consent, minimisation, secure data handling and appropriate ethics review.
 
 **Worked example:**
 Compare average impact with subgroup and quantile outcomes. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -499,7 +499,7 @@ Small samples, multiple testing and post-hoc selection can create unstable or mi
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Distributional analysis and equity**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 16: Policy translation and implementation realism
 
@@ -509,7 +509,7 @@ By the end of this session, learners should be able to explain policy translatio
 **Core study:**
 Translate findings into feasible recommendations with authority, resources and implementation constraints. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Policy translation and implementation realism**, define the target population, unit of analysis, estimand, outcome, exposure or intervention and comparison. State identification assumptions and the threats posed by confounding, selection, attrition, interference, measurement error and missingness. Pre-specify robustness and heterogeneity analyses, separate descriptive from causal conclusions, and assess distributional effects. Protect participants through consent, minimisation, secure data handling and appropriate ethics review.
 
 **Worked example:**
 Map the evidence to a policy option and identify operational dependencies. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -532,7 +532,7 @@ Evidence estimates likely consequences; values determine which outcomes and trad
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Policy translation and implementation realism**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 17: Peer review and research transparency
 
@@ -542,7 +542,7 @@ By the end of this session, learners should be able to explain peer review and r
 **Core study:**
 Respond to methodological criticism and prepare code/data/materials statements. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Peer review and research transparency**, define the target population, unit of analysis, estimand, outcome, exposure or intervention and comparison. State identification assumptions and the threats posed by confounding, selection, attrition, interference, measurement error and missingness. Pre-specify robustness and heterogeneity analyses, separate descriptive from causal conclusions, and assess distributional effects. Protect participants through consent, minimisation, secure data handling and appropriate ethics review.
 
 **Worked example:**
 Review a mock paper for causal overclaim, selective reporting and missing documentation. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -565,7 +565,7 @@ Readers need to distinguish planned analysis from exploratory decisions and asse
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Peer review and research transparency**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 18: Dissertation synthesis and policy brief
 
@@ -575,7 +575,7 @@ By the end of this session, learners should be able to explain dissertation synt
 **Core study:**
 Integrate theory, methods, evidence, limitations and policy relevance into a thesis and concise brief. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Dissertation synthesis and policy brief**, define the target population, unit of analysis, estimand, outcome, exposure or intervention and comparison. State identification assumptions and the threats posed by confounding, selection, attrition, interference, measurement error and missingness. Pre-specify robustness and heterogeneity analyses, separate descriptive from causal conclusions, and assess distributional effects. Protect participants through consent, minimisation, secure data handling and appropriate ethics review.
 
 **Worked example:**
 Trace each conclusion to an estimand, source and robustness result. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -598,7 +598,7 @@ Report it accurately and explain what it rules out, what remains uncertain and w
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Dissertation synthesis and policy brief**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 19: Viva, stakeholder presentation and defence
 
@@ -608,7 +608,7 @@ By the end of this session, learners should be able to explain viva, stakeholder
 **Core study:**
 Defend identification, interpretation, ethics and policy relevance to academic and practitioner audiences. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Viva, stakeholder presentation and defence**, define the target population, unit of analysis, estimand, outcome, exposure or intervention and comparison. State identification assumptions and the threats posed by confounding, selection, attrition, interference, measurement error and missingness. Pre-specify robustness and heterogeneity analyses, separate descriptive from causal conclusions, and assess distributional effects. Protect participants through consent, minimisation, secure data handling and appropriate ethics review.
 
 **Worked example:**
 Respond to a challenge about external validity or a competing mechanism. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -631,7 +631,7 @@ A recommendation can be conditional and transparent about uncertainty while stil
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+For **Viva, stakeholder presentation and defence**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 20: Final dissertation handover and research legacy
 
@@ -641,7 +641,7 @@ By the end of this session, learners should be able to explain final dissertatio
 **Core study:**
 Submit thesis, data/code, ethics records and a durable handover for future researchers or policy users. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Final dissertation handover and research legacy**, define the target population, unit of analysis, estimand, outcome, exposure or intervention and comparison. State identification assumptions and the threats posed by confounding, selection, attrition, interference, measurement error and missingness. Pre-specify robustness and heterogeneity analyses, separate descriptive from causal conclusions, and assess distributional effects. Protect participants through consent, minimisation, secure data handling and appropriate ethics review.
 
 **Worked example:**
 Prepare a replication note and stakeholder feedback summary. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -664,10 +664,7 @@ A clear question, justified design, transparent evidence, ethical governance, ca
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Integrated capstone
-
+For **Final dissertation handover and research legacy**, retain the research protocol, estimand and variable definitions, sampling and recruitment record, de-identified data dictionary, analysis code, pre-specified robustness checks, consent/ethics record and a limitations statement covering identification and generalisability. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 **Purpose:** Complete an original research or professional investigation that demonstrates advanced disciplinary judgement. The final recommendation or interpretation must be proportionate to the evidence and context.
 
 **Required submission:** (1) project charter and question; (2) literature/context review; (3) method and assumptions; (4) evidence and provenance; (5) analysis and alternatives; (6) ethics/governance statement; (7) limitations and implementation/future-work plan; and (8) oral defence.

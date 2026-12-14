@@ -658,7 +658,7 @@ Develop a second example that changes one important assumption in the original p
 
 **Self-check answer:** No. It stabilises an underdetermined or noisy inference using assumptions or prior structure; results remain conditional on data quality and modelling choices.
 
-**Study references:** NIST Digital Library of Mathematical Functions: https://dlmf.nist.gov/; SIAM inverse problems resources: https://www.siam.org/; FEniCS documentation: https://fenicsproject.org/.
+**Study references:** NIST Digital Library of Mathematical Functions: https://dlmf.nist.gov/; SIAM inverse problems resources: https://www.siam.org/; FEniCS documentation: https://fenicsproject.org/. Record the exact standard edition/version and clause, or the exact chapter, dataset, DOI or accession and access date used; verify permitted reuse.
 
 **Evidence:** Submit a small numerical comparison, a sensitivity plot and a statement of what the data cannot identify.
 **Extended lecture and derivation:**

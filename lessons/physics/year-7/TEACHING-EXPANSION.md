@@ -14,7 +14,7 @@ By the end of this session, learners should be able to explain research question
 **Core study:**
 Define a testable physical question, expected signal, scale and competing mechanisms. Define the physical system, reference frame, state variables, governing equations, initial and boundary conditions, and the observable of interest. Distinguish raw measurements from calibrated values, derived quantities and model predictions. Record instrument range, calibration history, sampling rate, environmental conditions, uncertainty sources, software versions and data provenance. Identify competing physical models and the measurements that could discriminate between them.
 
-Physics research must preserve a traceable chain from hypothesis and governing model to instrument or simulation, raw data, calibration, processing, uncertainty and conclusion. State the regime in which the model is valid, including scale, field strength, temperature, geometry and relevant approximations. Do not generalise beyond the tested parameter range or instrument sensitivity. If competing models fit the data, identify the additional measurement or experiment needed to distinguish them.
+For **Research question and physical hypothesis**, define the physical hypothesis, observable, system boundary, parameter regime and measurable prediction. Derive the expected signal from the governing model, identify approximations and competing mechanisms, and design a measurement or simulation that can discriminate between them. Record calibration, resolution, noise, systematic effects and uncertainty propagation; distinguish a fitted curve from an independently tested physical explanation.
 
 **Worked example:**
 Turn a broad topic into a measurable hypothesis with independent and dependent variables. Show the governing equation, derivation, substitutions, units and numerical assumptions. Check dimensions and limiting cases, propagate measurement uncertainty where relevant, and compare the prediction with an independent calculation or reference result. Distinguish precision from accuracy and statistical uncertainty from systematic effects.
@@ -37,7 +37,7 @@ It predicts an observable difference under defined conditions and can be challen
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+For **Research question and physical hypothesis**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 02: Literature review and experimental gap
 
@@ -47,7 +47,7 @@ By the end of this session, learners should be able to explain literature review
 **Core study:**
 Map foundational theory, current experiments, instrumentation limits and unresolved uncertainty. Define the physical system, reference frame, state variables, governing equations, initial and boundary conditions, and the observable of interest. Distinguish raw measurements from calibrated values, derived quantities and model predictions. Record instrument range, calibration history, sampling rate, environmental conditions, uncertainty sources, software versions and data provenance. Identify competing physical models and the measurements that could discriminate between them.
 
-Physics research must preserve a traceable chain from hypothesis and governing model to instrument or simulation, raw data, calibration, processing, uncertainty and conclusion. State the regime in which the model is valid, including scale, field strength, temperature, geometry and relevant approximations. Do not generalise beyond the tested parameter range or instrument sensitivity. If competing models fit the data, identify the additional measurement or experiment needed to distinguish them.
+For **Literature review and experimental gap**, define the physical hypothesis, observable, system boundary, parameter regime and measurable prediction. Derive the expected signal from the governing model, identify approximations and competing mechanisms, and design a measurement or simulation that can discriminate between them. Record calibration, resolution, noise, systematic effects and uncertainty propagation; distinguish a fitted curve from an independently tested physical explanation.
 
 **Worked example:**
 Compare two studies with different resolution or calibration and explain why their conclusions differ. Show the governing equation, derivation, substitutions, units and numerical assumptions. Check dimensions and limiting cases, propagate measurement uncertainty where relevant, and compare the prediction with an independent calculation or reference result. Distinguish precision from accuracy and statistical uncertainty from systematic effects.
@@ -70,7 +70,7 @@ It determines which effects could be observed and how prior results should be in
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+For **Literature review and experimental gap**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 03: Experimental design and controls
 
@@ -80,7 +80,7 @@ By the end of this session, learners should be able to explain experimental desi
 **Core study:**
 Choose independent variables, controls, replication, randomisation and measurement range. Define the physical system, reference frame, state variables, governing equations, initial and boundary conditions, and the observable of interest. Distinguish raw measurements from calibrated values, derived quantities and model predictions. Record instrument range, calibration history, sampling rate, environmental conditions, uncertainty sources, software versions and data provenance. Identify competing physical models and the measurements that could discriminate between them.
 
-Physics research must preserve a traceable chain from hypothesis and governing model to instrument or simulation, raw data, calibration, processing, uncertainty and conclusion. State the regime in which the model is valid, including scale, field strength, temperature, geometry and relevant approximations. Do not generalise beyond the tested parameter range or instrument sensitivity. If competing models fit the data, identify the additional measurement or experiment needed to distinguish them.
+For **Experimental design and controls**, define the physical hypothesis, observable, system boundary, parameter regime and measurable prediction. Derive the expected signal from the governing model, identify approximations and competing mechanisms, and design a measurement or simulation that can discriminate between them. Record calibration, resolution, noise, systematic effects and uncertainty propagation; distinguish a fitted curve from an independently tested physical explanation.
 
 **Worked example:**
 Design a controlled test that separates a physical effect from temperature drift or detector bias. Show the governing equation, derivation, substitutions, units and numerical assumptions. Check dimensions and limiting cases, propagate measurement uncertainty where relevant, and compare the prediction with an independent calculation or reference result. Distinguish precision from accuracy and statistical uncertainty from systematic effects.
@@ -103,7 +103,7 @@ They reveal systematic shifts and alternative causes that could mimic the signal
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+For **Experimental design and controls**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 04: Instrumentation architecture and calibration
 
@@ -113,7 +113,7 @@ By the end of this session, learners should be able to explain instrumentation a
 **Core study:**
 Relate sensor physics, transduction, bandwidth, linearity, resolution and calibration traceability. Define the physical system, reference frame, state variables, governing equations, initial and boundary conditions, and the observable of interest. Distinguish raw measurements from calibrated values, derived quantities and model predictions. Record instrument range, calibration history, sampling rate, environmental conditions, uncertainty sources, software versions and data provenance. Identify competing physical models and the measurements that could discriminate between them.
 
-Physics research must preserve a traceable chain from hypothesis and governing model to instrument or simulation, raw data, calibration, processing, uncertainty and conclusion. State the regime in which the model is valid, including scale, field strength, temperature, geometry and relevant approximations. Do not generalise beyond the tested parameter range or instrument sensitivity. If competing models fit the data, identify the additional measurement or experiment needed to distinguish them.
+For **Instrumentation architecture and calibration**, define the physical hypothesis, observable, system boundary, parameter regime and measurable prediction. Derive the expected signal from the governing model, identify approximations and competing mechanisms, and design a measurement or simulation that can discriminate between them. Record calibration, resolution, noise, systematic effects and uncertainty propagation; distinguish a fitted curve from an independently tested physical explanation.
 
 **Worked example:**
 Build a calibration curve from reference standards and estimate uncertainty in the fitted response. Show the governing equation, derivation, substitutions, units and numerical assumptions. Check dimensions and limiting cases, propagate measurement uncertainty where relevant, and compare the prediction with an independent calculation or reference result. Distinguish precision from accuracy and statistical uncertainty from systematic effects.
@@ -136,7 +136,7 @@ Calibration establishes the relation between indication and reference; adjustmen
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+For **Instrumentation architecture and calibration**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 05: Measurement uncertainty and propagation
 
@@ -146,7 +146,7 @@ By the end of this session, learners should be able to explain measurement uncer
 **Core study:**
 Apply Type A/Type B evaluation, covariance and uncertainty propagation under a stated model. Define the physical system, reference frame, state variables, governing equations, initial and boundary conditions, and the observable of interest. Distinguish raw measurements from calibrated values, derived quantities and model predictions. Record instrument range, calibration history, sampling rate, environmental conditions, uncertainty sources, software versions and data provenance. Identify competing physical models and the measurements that could discriminate between them.
 
-Physics research must preserve a traceable chain from hypothesis and governing model to instrument or simulation, raw data, calibration, processing, uncertainty and conclusion. State the regime in which the model is valid, including scale, field strength, temperature, geometry and relevant approximations. Do not generalise beyond the tested parameter range or instrument sensitivity. If competing models fit the data, identify the additional measurement or experiment needed to distinguish them.
+For **Measurement uncertainty and propagation**, define the physical hypothesis, observable, system boundary, parameter regime and measurable prediction. Derive the expected signal from the governing model, identify approximations and competing mechanisms, and design a measurement or simulation that can discriminate between them. Record calibration, resolution, noise, systematic effects and uncertainty propagation; distinguish a fitted curve from an independently tested physical explanation.
 
 **Worked example:**
 Propagate uncertainties through a derived quantity and identify dominant contributions. Show the governing equation, derivation, substitutions, units and numerical assumptions. Check dimensions and limiting cases, propagate measurement uncertainty where relevant, and compare the prediction with an independent calculation or reference result. Distinguish precision from accuracy and statistical uncertainty from systematic effects.
@@ -169,7 +169,7 @@ Covariance terms affect the combined uncertainty and can increase or decrease it
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+For **Measurement uncertainty and propagation**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 06: Signal acquisition and filtering
 
@@ -179,7 +179,7 @@ By the end of this session, learners should be able to explain signal acquisitio
 **Core study:**
 Select sampling rate, anti-alias filtering, trigger, dynamic range and digitisation strategy. Define the physical system, reference frame, state variables, governing equations, initial and boundary conditions, and the observable of interest. Distinguish raw measurements from calibrated values, derived quantities and model predictions. Record instrument range, calibration history, sampling rate, environmental conditions, uncertainty sources, software versions and data provenance. Identify competing physical models and the measurements that could discriminate between them.
 
-Physics research must preserve a traceable chain from hypothesis and governing model to instrument or simulation, raw data, calibration, processing, uncertainty and conclusion. State the regime in which the model is valid, including scale, field strength, temperature, geometry and relevant approximations. Do not generalise beyond the tested parameter range or instrument sensitivity. If competing models fit the data, identify the additional measurement or experiment needed to distinguish them.
+For **Signal acquisition and filtering**, define the physical hypothesis, observable, system boundary, parameter regime and measurable prediction. Derive the expected signal from the governing model, identify approximations and competing mechanisms, and design a measurement or simulation that can discriminate between them. Record calibration, resolution, noise, systematic effects and uncertainty propagation; distinguish a fitted curve from an independently tested physical explanation.
 
 **Worked example:**
 Estimate a Nyquist limit and explain why practical sampling needs margin and analogue filtering. Show the governing equation, derivation, substitutions, units and numerical assumptions. Check dimensions and limiting cases, propagate measurement uncertainty where relevant, and compare the prediction with an independent calculation or reference result. Distinguish precision from accuracy and statistical uncertainty from systematic effects.
@@ -202,7 +202,7 @@ Aliasing maps higher-frequency content into lower frequencies during sampling; p
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+For **Signal acquisition and filtering**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 07: Data reduction and background subtraction
 
@@ -212,7 +212,7 @@ By the end of this session, learners should be able to explain data reduction an
 **Core study:**
 Separate raw observations, calibration, background, normalisation and derived physical quantities. Define the physical system, reference frame, state variables, governing equations, initial and boundary conditions, and the observable of interest. Distinguish raw measurements from calibrated values, derived quantities and model predictions. Record instrument range, calibration history, sampling rate, environmental conditions, uncertainty sources, software versions and data provenance. Identify competing physical models and the measurements that could discriminate between them.
 
-Physics research must preserve a traceable chain from hypothesis and governing model to instrument or simulation, raw data, calibration, processing, uncertainty and conclusion. State the regime in which the model is valid, including scale, field strength, temperature, geometry and relevant approximations. Do not generalise beyond the tested parameter range or instrument sensitivity. If competing models fit the data, identify the additional measurement or experiment needed to distinguish them.
+For **Data reduction and background subtraction**, define the physical hypothesis, observable, system boundary, parameter regime and measurable prediction. Derive the expected signal from the governing model, identify approximations and competing mechanisms, and design a measurement or simulation that can discriminate between them. Record calibration, resolution, noise, systematic effects and uncertainty propagation; distinguish a fitted curve from an independently tested physical explanation.
 
 **Worked example:**
 Reduce a detector dataset with dark/background correction and propagate uncertainty. Show the governing equation, derivation, substitutions, units and numerical assumptions. Check dimensions and limiting cases, propagate measurement uncertainty where relevant, and compare the prediction with an independent calculation or reference result. Distinguish precision from accuracy and statistical uncertainty from systematic effects.
@@ -235,7 +235,7 @@ Reanalysis may require different corrections, and raw data are essential for aud
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+For **Data reduction and background subtraction**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 08: Statistical inference and model comparison
 
@@ -245,7 +245,7 @@ By the end of this session, learners should be able to explain statistical infer
 **Core study:**
 Use likelihood, confidence intervals, Bayesian posterior and model comparison with explicit assumptions. Define the physical system, reference frame, state variables, governing equations, initial and boundary conditions, and the observable of interest. Distinguish raw measurements from calibrated values, derived quantities and model predictions. Record instrument range, calibration history, sampling rate, environmental conditions, uncertainty sources, software versions and data provenance. Identify competing physical models and the measurements that could discriminate between them.
 
-Physics research must preserve a traceable chain from hypothesis and governing model to instrument or simulation, raw data, calibration, processing, uncertainty and conclusion. State the regime in which the model is valid, including scale, field strength, temperature, geometry and relevant approximations. Do not generalise beyond the tested parameter range or instrument sensitivity. If competing models fit the data, identify the additional measurement or experiment needed to distinguish them.
+For **Statistical inference and model comparison**, define the physical hypothesis, observable, system boundary, parameter regime and measurable prediction. Derive the expected signal from the governing model, identify approximations and competing mechanisms, and design a measurement or simulation that can discriminate between them. Record calibration, resolution, noise, systematic effects and uncertainty propagation; distinguish a fitted curve from an independently tested physical explanation.
 
 **Worked example:**
 Compare two physical models using residuals and a stated information criterion or likelihood ratio. Show the governing equation, derivation, substitutions, units and numerical assumptions. Check dimensions and limiting cases, propagate measurement uncertainty where relevant, and compare the prediction with an independent calculation or reference result. Distinguish precision from accuracy and statistical uncertainty from systematic effects.
@@ -268,7 +268,7 @@ A more complex model may overfit; model selection should account for complexity 
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+For **Statistical inference and model comparison**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 09: Systematic effects and robustness tests
 
@@ -278,7 +278,7 @@ By the end of this session, learners should be able to explain systematic effect
 **Core study:**
 Identify drift, hysteresis, cross-sensitivity, alignment, environmental and selection effects. Define the physical system, reference frame, state variables, governing equations, initial and boundary conditions, and the observable of interest. Distinguish raw measurements from calibrated values, derived quantities and model predictions. Record instrument range, calibration history, sampling rate, environmental conditions, uncertainty sources, software versions and data provenance. Identify competing physical models and the measurements that could discriminate between them.
 
-Physics research must preserve a traceable chain from hypothesis and governing model to instrument or simulation, raw data, calibration, processing, uncertainty and conclusion. State the regime in which the model is valid, including scale, field strength, temperature, geometry and relevant approximations. Do not generalise beyond the tested parameter range or instrument sensitivity. If competing models fit the data, identify the additional measurement or experiment needed to distinguish them.
+For **Systematic effects and robustness tests**, define the physical hypothesis, observable, system boundary, parameter regime and measurable prediction. Derive the expected signal from the governing model, identify approximations and competing mechanisms, and design a measurement or simulation that can discriminate between them. Record calibration, resolution, noise, systematic effects and uncertainty propagation; distinguish a fitted curve from an independently tested physical explanation.
 
 **Worked example:**
 Estimate how a calibration drift changes a reported physical parameter. Show the governing equation, derivation, substitutions, units and numerical assumptions. Check dimensions and limiting cases, propagate measurement uncertainty where relevant, and compare the prediction with an independent calculation or reference result. Distinguish precision from accuracy and statistical uncertainty from systematic effects.
@@ -301,7 +301,7 @@ A shared bias persists across repeats and does not average away like independent
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+For **Systematic effects and robustness tests**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 10: Computational simulation and experimental validation
 
@@ -311,7 +311,7 @@ By the end of this session, learners should be able to explain computational sim
 **Core study:**
 Distinguish model verification, validation and calibration; compare numerical output with observable data. Define the physical system, reference frame, state variables, governing equations, initial and boundary conditions, and the observable of interest. Distinguish raw measurements from calibrated values, derived quantities and model predictions. Record instrument range, calibration history, sampling rate, environmental conditions, uncertainty sources, software versions and data provenance. Identify competing physical models and the measurements that could discriminate between them.
 
-Physics research must preserve a traceable chain from hypothesis and governing model to instrument or simulation, raw data, calibration, processing, uncertainty and conclusion. State the regime in which the model is valid, including scale, field strength, temperature, geometry and relevant approximations. Do not generalise beyond the tested parameter range or instrument sensitivity. If competing models fit the data, identify the additional measurement or experiment needed to distinguish them.
+For **Computational simulation and experimental validation**, define the physical hypothesis, observable, system boundary, parameter regime and measurable prediction. Derive the expected signal from the governing model, identify approximations and competing mechanisms, and design a measurement or simulation that can discriminate between them. Record calibration, resolution, noise, systematic effects and uncertainty propagation; distinguish a fitted curve from an independently tested physical explanation.
 
 **Worked example:**
 Compare a simulated resonance curve with measured data and identify which parameters are fitted versus predicted. Show the governing equation, derivation, substitutions, units and numerical assumptions. Check dimensions and limiting cases, propagate measurement uncertainty where relevant, and compare the prediction with an independent calculation or reference result. Distinguish precision from accuracy and statistical uncertainty from systematic effects.
@@ -334,7 +334,7 @@ Verification asks whether the equations are solved correctly; validation asks wh
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+For **Computational simulation and experimental validation**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 11: Laboratory safety and experimental governance
 
@@ -344,7 +344,7 @@ By the end of this session, learners should be able to explain laboratory safety
 **Core study:**
 Apply hazard identification, controls, interlocks, training, radiation/laser/cryogenic or electrical safety as relevant. Define the physical system, reference frame, state variables, governing equations, initial and boundary conditions, and the observable of interest. Distinguish raw measurements from calibrated values, derived quantities and model predictions. Record instrument range, calibration history, sampling rate, environmental conditions, uncertainty sources, software versions and data provenance. Identify competing physical models and the measurements that could discriminate between them.
 
-Physics research must preserve a traceable chain from hypothesis and governing model to instrument or simulation, raw data, calibration, processing, uncertainty and conclusion. State the regime in which the model is valid, including scale, field strength, temperature, geometry and relevant approximations. Do not generalise beyond the tested parameter range or instrument sensitivity. If competing models fit the data, identify the additional measurement or experiment needed to distinguish them.
+For **Laboratory safety and experimental governance**, define the physical hypothesis, observable, system boundary, parameter regime and measurable prediction. Derive the expected signal from the governing model, identify approximations and competing mechanisms, and design a measurement or simulation that can discriminate between them. Record calibration, resolution, noise, systematic effects and uncertainty propagation; distinguish a fitted curve from an independently tested physical explanation.
 
 **Worked example:**
 Complete a non-operational hazard analysis for a proposed experiment and identify mandatory approvals. Show the governing equation, derivation, substitutions, units and numerical assumptions. Check dimensions and limiting cases, propagate measurement uncertainty where relevant, and compare the prediction with an independent calculation or reference result. Distinguish precision from accuracy and statistical uncertainty from systematic effects.
@@ -367,7 +367,7 @@ Hazards can change the feasible design, facilities, controls and budget; late re
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+For **Laboratory safety and experimental governance**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 12: Research data management and provenance
 
@@ -377,7 +377,7 @@ By the end of this session, learners should be able to explain research data man
 **Core study:**
 Define raw/processed data, metadata, calibration records, file formats, access and retention. Define the physical system, reference frame, state variables, governing equations, initial and boundary conditions, and the observable of interest. Distinguish raw measurements from calibrated values, derived quantities and model predictions. Record instrument range, calibration history, sampling rate, environmental conditions, uncertainty sources, software versions and data provenance. Identify competing physical models and the measurements that could discriminate between them.
 
-Physics research must preserve a traceable chain from hypothesis and governing model to instrument or simulation, raw data, calibration, processing, uncertainty and conclusion. State the regime in which the model is valid, including scale, field strength, temperature, geometry and relevant approximations. Do not generalise beyond the tested parameter range or instrument sensitivity. If competing models fit the data, identify the additional measurement or experiment needed to distinguish them.
+For **Research data management and provenance**, define the physical hypothesis, observable, system boundary, parameter regime and measurable prediction. Derive the expected signal from the governing model, identify approximations and competing mechanisms, and design a measurement or simulation that can discriminate between them. Record calibration, resolution, noise, systematic effects and uncertainty propagation; distinguish a fitted curve from an independently tested physical explanation.
 
 **Worked example:**
 Build a data dictionary for an instrument campaign and trace each derived result to raw files. Show the governing equation, derivation, substitutions, units and numerical assumptions. Check dimensions and limiting cases, propagate measurement uncertainty where relevant, and compare the prediction with an independent calculation or reference result. Distinguish precision from accuracy and statistical uncertainty from systematic effects.
@@ -400,7 +400,7 @@ They support alignment, calibration context, reproducibility and reconstruction 
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+For **Research data management and provenance**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 13: Reproducible analysis and independent checks
 
@@ -410,7 +410,7 @@ By the end of this session, learners should be able to explain reproducible anal
 **Core study:**
 Use version control, pinned environments, tests and independent calculations to prevent silent analysis changes. Define the physical system, reference frame, state variables, governing equations, initial and boundary conditions, and the observable of interest. Distinguish raw measurements from calibrated values, derived quantities and model predictions. Record instrument range, calibration history, sampling rate, environmental conditions, uncertainty sources, software versions and data provenance. Identify competing physical models and the measurements that could discriminate between them.
 
-Physics research must preserve a traceable chain from hypothesis and governing model to instrument or simulation, raw data, calibration, processing, uncertainty and conclusion. State the regime in which the model is valid, including scale, field strength, temperature, geometry and relevant approximations. Do not generalise beyond the tested parameter range or instrument sensitivity. If competing models fit the data, identify the additional measurement or experiment needed to distinguish them.
+For **Reproducible analysis and independent checks**, define the physical hypothesis, observable, system boundary, parameter regime and measurable prediction. Derive the expected signal from the governing model, identify approximations and competing mechanisms, and design a measurement or simulation that can discriminate between them. Record calibration, resolution, noise, systematic effects and uncertainty propagation; distinguish a fitted curve from an independently tested physical explanation.
 
 **Worked example:**
 Re-run an analysis after a clean install and compare key outputs against a hand-derived benchmark. Show the governing equation, derivation, substitutions, units and numerical assumptions. Check dimensions and limiting cases, propagate measurement uncertainty where relevant, and compare the prediction with an independent calculation or reference result. Distinguish precision from accuracy and statistical uncertainty from systematic effects.
@@ -433,7 +433,7 @@ It allows reviewers to audit transformations and detect undocumented manual edit
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+For **Reproducible analysis and independent checks**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 14: Physical interpretation and competing models
 
@@ -443,7 +443,7 @@ By the end of this session, learners should be able to explain physical interpre
 **Core study:**
 Translate fitted parameters into physical claims and compare alternative mechanisms. Define the physical system, reference frame, state variables, governing equations, initial and boundary conditions, and the observable of interest. Distinguish raw measurements from calibrated values, derived quantities and model predictions. Record instrument range, calibration history, sampling rate, environmental conditions, uncertainty sources, software versions and data provenance. Identify competing physical models and the measurements that could discriminate between them.
 
-Physics research must preserve a traceable chain from hypothesis and governing model to instrument or simulation, raw data, calibration, processing, uncertainty and conclusion. State the regime in which the model is valid, including scale, field strength, temperature, geometry and relevant approximations. Do not generalise beyond the tested parameter range or instrument sensitivity. If competing models fit the data, identify the additional measurement or experiment needed to distinguish them.
+For **Physical interpretation and competing models**, define the physical hypothesis, observable, system boundary, parameter regime and measurable prediction. Derive the expected signal from the governing model, identify approximations and competing mechanisms, and design a measurement or simulation that can discriminate between them. Record calibration, resolution, noise, systematic effects and uncertainty propagation; distinguish a fitted curve from an independently tested physical explanation.
 
 **Worked example:**
 Evaluate whether a parameter trend is consistent with the proposed physical mechanism or a systematic effect. Show the governing equation, derivation, substitutions, units and numerical assumptions. Check dimensions and limiting cases, propagate measurement uncertainty where relevant, and compare the prediction with an independent calculation or reference result. Distinguish precision from accuracy and statistical uncertainty from systematic effects.
@@ -466,7 +466,7 @@ A fitted parameter describes data under a model; a mechanism requires independen
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+For **Physical interpretation and competing models**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 15: Publication-quality figures and scientific writing
 
@@ -476,7 +476,7 @@ By the end of this session, learners should be able to explain publication-quali
 **Core study:**
 Construct figures with units, uncertainty, readable scales and transparent data processing. Define the physical system, reference frame, state variables, governing equations, initial and boundary conditions, and the observable of interest. Distinguish raw measurements from calibrated values, derived quantities and model predictions. Record instrument range, calibration history, sampling rate, environmental conditions, uncertainty sources, software versions and data provenance. Identify competing physical models and the measurements that could discriminate between them.
 
-Physics research must preserve a traceable chain from hypothesis and governing model to instrument or simulation, raw data, calibration, processing, uncertainty and conclusion. State the regime in which the model is valid, including scale, field strength, temperature, geometry and relevant approximations. Do not generalise beyond the tested parameter range or instrument sensitivity. If competing models fit the data, identify the additional measurement or experiment needed to distinguish them.
+For **Publication-quality figures and scientific writing**, define the physical hypothesis, observable, system boundary, parameter regime and measurable prediction. Derive the expected signal from the governing model, identify approximations and competing mechanisms, and design a measurement or simulation that can discriminate between them. Record calibration, resolution, noise, systematic effects and uncertainty propagation; distinguish a fitted curve from an independently tested physical explanation.
 
 **Worked example:**
 Revise a plot that hides uncertainty or truncates axes and explain how the change affects interpretation. Show the governing equation, derivation, substitutions, units and numerical assumptions. Check dimensions and limiting cases, propagate measurement uncertainty where relevant, and compare the prediction with an independent calculation or reference result. Distinguish precision from accuracy and statistical uncertainty from systematic effects.
@@ -499,7 +499,7 @@ They affect visual interpretation and can exaggerate or conceal physical differe
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+For **Publication-quality figures and scientific writing**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 16: Peer review, preprints and research integrity
 
@@ -509,7 +509,7 @@ By the end of this session, learners should be able to explain peer review, prep
 **Core study:**
 Distinguish peer-reviewed publication, preprint, data release and conference communication. Define the physical system, reference frame, state variables, governing equations, initial and boundary conditions, and the observable of interest. Distinguish raw measurements from calibrated values, derived quantities and model predictions. Record instrument range, calibration history, sampling rate, environmental conditions, uncertainty sources, software versions and data provenance. Identify competing physical models and the measurements that could discriminate between them.
 
-Physics research must preserve a traceable chain from hypothesis and governing model to instrument or simulation, raw data, calibration, processing, uncertainty and conclusion. State the regime in which the model is valid, including scale, field strength, temperature, geometry and relevant approximations. Do not generalise beyond the tested parameter range or instrument sensitivity. If competing models fit the data, identify the additional measurement or experiment needed to distinguish them.
+For **Peer review, preprints and research integrity**, define the physical hypothesis, observable, system boundary, parameter regime and measurable prediction. Derive the expected signal from the governing model, identify approximations and competing mechanisms, and design a measurement or simulation that can discriminate between them. Record calibration, resolution, noise, systematic effects and uncertainty propagation; distinguish a fitted curve from an independently tested physical explanation.
 
 **Worked example:**
 Assess a manuscript claim against methods, calibration, uncertainty and data availability. Show the governing equation, derivation, substitutions, units and numerical assumptions. Check dimensions and limiting cases, propagate measurement uncertainty where relevant, and compare the prediction with an independent calculation or reference result. Distinguish precision from accuracy and statistical uncertainty from systematic effects.
@@ -532,7 +532,7 @@ No. It provides scrutiny but errors and limitations can remain; evidence and rep
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+For **Peer review, preprints and research integrity**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 17: Collaboration, authorship and laboratory handover
 
@@ -542,7 +542,7 @@ By the end of this session, learners should be able to explain collaboration, au
 **Core study:**
 Define contributions, authorship criteria, instrument booking, shared facilities and maintenance responsibilities. Define the physical system, reference frame, state variables, governing equations, initial and boundary conditions, and the observable of interest. Distinguish raw measurements from calibrated values, derived quantities and model predictions. Record instrument range, calibration history, sampling rate, environmental conditions, uncertainty sources, software versions and data provenance. Identify competing physical models and the measurements that could discriminate between them.
 
-Physics research must preserve a traceable chain from hypothesis and governing model to instrument or simulation, raw data, calibration, processing, uncertainty and conclusion. State the regime in which the model is valid, including scale, field strength, temperature, geometry and relevant approximations. Do not generalise beyond the tested parameter range or instrument sensitivity. If competing models fit the data, identify the additional measurement or experiment needed to distinguish them.
+For **Collaboration, authorship and laboratory handover**, define the physical hypothesis, observable, system boundary, parameter regime and measurable prediction. Derive the expected signal from the governing model, identify approximations and competing mechanisms, and design a measurement or simulation that can discriminate between them. Record calibration, resolution, noise, systematic effects and uncertainty propagation; distinguish a fitted curve from an independently tested physical explanation.
 
 **Worked example:**
 Create a contribution record for a multi-person experiment and resolve ambiguous ownership. Show the governing equation, derivation, substitutions, units and numerical assumptions. Check dimensions and limiting cases, propagate measurement uncertainty where relevant, and compare the prediction with an independent calculation or reference result. Distinguish precision from accuracy and statistical uncertainty from systematic effects.
@@ -565,7 +565,7 @@ It should reflect substantial scholarly contribution and accountability under th
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+For **Collaboration, authorship and laboratory handover**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 18: Thesis synthesis and uncertainty narrative
 
@@ -575,7 +575,7 @@ By the end of this session, learners should be able to explain thesis synthesis 
 **Core study:**
 Integrate theory, instrumentation, data, uncertainty and interpretation into a coherent physical argument. Define the physical system, reference frame, state variables, governing equations, initial and boundary conditions, and the observable of interest. Distinguish raw measurements from calibrated values, derived quantities and model predictions. Record instrument range, calibration history, sampling rate, environmental conditions, uncertainty sources, software versions and data provenance. Identify competing physical models and the measurements that could discriminate between them.
 
-Physics research must preserve a traceable chain from hypothesis and governing model to instrument or simulation, raw data, calibration, processing, uncertainty and conclusion. State the regime in which the model is valid, including scale, field strength, temperature, geometry and relevant approximations. Do not generalise beyond the tested parameter range or instrument sensitivity. If competing models fit the data, identify the additional measurement or experiment needed to distinguish them.
+For **Thesis synthesis and uncertainty narrative**, define the physical hypothesis, observable, system boundary, parameter regime and measurable prediction. Derive the expected signal from the governing model, identify approximations and competing mechanisms, and design a measurement or simulation that can discriminate between them. Record calibration, resolution, noise, systematic effects and uncertainty propagation; distinguish a fitted curve from an independently tested physical explanation.
 
 **Worked example:**
 Trace one central thesis claim from raw measurement through calibration, fit and physical interpretation. Show the governing equation, derivation, substitutions, units and numerical assumptions. Check dimensions and limiting cases, propagate measurement uncertainty where relevant, and compare the prediction with an independent calculation or reference result. Distinguish precision from accuracy and statistical uncertainty from systematic effects.
@@ -598,7 +598,7 @@ It determines how strongly the result supports the physical claim and what futur
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+For **Thesis synthesis and uncertainty narrative**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 19: Conference presentation and oral defence
 
@@ -608,7 +608,7 @@ By the end of this session, learners should be able to explain conference presen
 **Core study:**
 Present experimental evidence clearly and respond to questions about calibration, assumptions and alternative models. Define the physical system, reference frame, state variables, governing equations, initial and boundary conditions, and the observable of interest. Distinguish raw measurements from calibrated values, derived quantities and model predictions. Record instrument range, calibration history, sampling rate, environmental conditions, uncertainty sources, software versions and data provenance. Identify competing physical models and the measurements that could discriminate between them.
 
-Physics research must preserve a traceable chain from hypothesis and governing model to instrument or simulation, raw data, calibration, processing, uncertainty and conclusion. State the regime in which the model is valid, including scale, field strength, temperature, geometry and relevant approximations. Do not generalise beyond the tested parameter range or instrument sensitivity. If competing models fit the data, identify the additional measurement or experiment needed to distinguish them.
+For **Conference presentation and oral defence**, define the physical hypothesis, observable, system boundary, parameter regime and measurable prediction. Derive the expected signal from the governing model, identify approximations and competing mechanisms, and design a measurement or simulation that can discriminate between them. Record calibration, resolution, noise, systematic effects and uncertainty propagation; distinguish a fitted curve from an independently tested physical explanation.
 
 **Worked example:**
 Defend a measurement result under a hypothetical challenge to calibration or background correction. Show the governing equation, derivation, substitutions, units and numerical assumptions. Check dimensions and limiting cases, propagate measurement uncertainty where relevant, and compare the prediction with an independent calculation or reference result. Distinguish precision from accuracy and statistical uncertainty from systematic effects.
@@ -631,7 +631,7 @@ Acknowledge it, estimate its possible influence, narrow the claim if necessary a
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+For **Conference presentation and oral defence**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 
 ## Day 20: Final thesis defence and data handover
 
@@ -641,7 +641,7 @@ By the end of this session, learners should be able to explain final thesis defe
 **Core study:**
 Defend the physical contribution and provide a durable handover of instrument, data and analysis records. Define the physical system, reference frame, state variables, governing equations, initial and boundary conditions, and the observable of interest. Distinguish raw measurements from calibrated values, derived quantities and model predictions. Record instrument range, calibration history, sampling rate, environmental conditions, uncertainty sources, software versions and data provenance. Identify competing physical models and the measurements that could discriminate between them.
 
-Physics research must preserve a traceable chain from hypothesis and governing model to instrument or simulation, raw data, calibration, processing, uncertainty and conclusion. State the regime in which the model is valid, including scale, field strength, temperature, geometry and relevant approximations. Do not generalise beyond the tested parameter range or instrument sensitivity. If competing models fit the data, identify the additional measurement or experiment needed to distinguish them.
+For **Final thesis defence and data handover**, define the physical hypothesis, observable, system boundary, parameter regime and measurable prediction. Derive the expected signal from the governing model, identify approximations and competing mechanisms, and design a measurement or simulation that can discriminate between them. Record calibration, resolution, noise, systematic effects and uncertainty propagation; distinguish a fitted curve from an independently tested physical explanation.
 
 **Worked example:**
 Answer a challenge by reconstructing the evidence chain from raw data to final conclusion. Show the governing equation, derivation, substitutions, units and numerical assumptions. Check dimensions and limiting cases, propagate measurement uncertainty where relevant, and compare the prediction with an independent calculation or reference result. Distinguish precision from accuracy and statistical uncertainty from systematic effects.
@@ -664,10 +664,7 @@ Traceable calibration, raw data, processing steps, uncertainty, instrument metad
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
-
-## Integrated capstone
-
+For **Final thesis defence and data handover**, retain the hypothesis-to-observable chain, derivation, apparatus or simulation configuration, calibration and uncertainty budget, raw and processed data, analysis scripts, comparison with an independent model or measurement, and a record of failed or anomalous runs. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 **Purpose:** Complete a defensible physics investigation, theoretical derivation, validated computational study or experimental contribution. The final claim must match the model, measurements and uncertainty evidence actually supplied.
 
 **Required submission:** (1) research question and rationale; (2) literature and method review; (3) experimental or simulation protocol and controls; (4) raw/calibrated data and provenance; (5) derivations, model outputs, figures and uncertainty analysis; (6) uncertainty, safety and ethics statement; (7) limitations and next work; and (8) oral defence.

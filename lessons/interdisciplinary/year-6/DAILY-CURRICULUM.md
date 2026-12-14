@@ -3,7 +3,7 @@
 **Open resources:** [Nova's curated open academic resource catalogue](../https://github.com/osman748/AI/blob/main/docs/curriculum/OPEN-RESOURCE-CATALOGUE.md). See also the [academic quality and review standard](../https://github.com/osman748/AI/blob/main/docs/curriculum/ACADEMIC-QUALITY-REVIEW.md).
 
 
-Each faculty pathway contains four thematic blocks, expanded into three daily lessons each (12 lessons per course). The sequence moves from conceptual foundations to analysis and applied evaluation. Open resources are suggestions; verify edition, access terms, local regulations and current data before assigning them.
+This file is a faculty-wide sequence map containing 20 day headings per faculty/year. The full classroom-ready lesson plan is in the corresponding faculty-specific TEACHING-EXPANSION.md file, which is the source imported into Nova's course classroom. Use this map to orient progression; do not treat it as a substitute for the detailed lesson, worked example, guided practice, independent work, checks, evidence and references. Resource suggestions still require edition, access, licence and local-policy verification before assignment.
 
 # Mathematics · Year 6
 

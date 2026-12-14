@@ -14,7 +14,7 @@ By the end of this session, learners should be able to explain comparative genom
 **Core study:**
 Distinguish orthologues, paralogues, gene families, synteny and genome-wide evolutionary inference. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Comparative genomics and phylogenomics**, define the biological unit, population, sampling frame, controls, biological replicates and measured endpoint. Explain assay or sequence-pipeline quality thresholds, batch effects, confounding and missingness. Distinguish association from mechanism, report effect sizes and uncertainty, and state the ethics, consent, privacy and biosafety conditions governing any biological material or dataset.
 
 **Worked example:**
 Compare gene-tree and species-tree hypotheses for a small family and identify duplication/loss alternatives. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -37,7 +37,7 @@ Gene duplication, loss, incomplete lineage sorting, horizontal transfer and samp
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the protocol and sample metadata for **Comparative genomics and phylogenomics** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 02: Genome-wide association and population structure
 
@@ -47,7 +47,7 @@ By the end of this session, learners should be able to explain genome-wide assoc
 **Core study:**
 Interpret GWAS effect estimates, linkage disequilibrium, population stratification and replication requirements. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Genome-wide association and population structure**, define the biological unit, population, sampling frame, controls, biological replicates and measured endpoint. Explain assay or sequence-pipeline quality thresholds, batch effects, confounding and missingness. Distinguish association from mechanism, report effect sizes and uncertainty, and state the ethics, consent, privacy and biosafety conditions governing any biological material or dataset.
 
 **Worked example:**
 Read a Manhattan plot and distinguish association strength from causal-variant identification. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -70,7 +70,7 @@ It may tag a correlated variant through linkage disequilibrium; fine-mapping and
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the protocol and sample metadata for **Genome-wide association and population structure** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 03: Single-cell multi-omics integration
 
@@ -80,7 +80,7 @@ By the end of this session, learners should be able to explain single-cell multi
 **Core study:**
 Compare scRNA-seq, ATAC-seq and paired multiome measurements; understand cell-state and modality matching. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Single-cell multi-omics integration**, define the biological unit, population, sampling frame, controls, biological replicates and measured endpoint. Explain assay or sequence-pipeline quality thresholds, batch effects, confounding and missingness. Distinguish association from mechanism, report effect sizes and uncertainty, and state the ethics, consent, privacy and biosafety conditions governing any biological material or dataset.
 
 **Worked example:**
 Interpret paired gene-expression and chromatin-accessibility signals for a candidate regulatory programme. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -103,7 +103,7 @@ Batch effects, unequal quality and algorithmic alignment can dominate biological
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the protocol and sample metadata for **Single-cell multi-omics integration** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 04: Spatial transcriptomics and tissue context
 
@@ -113,7 +113,7 @@ By the end of this session, learners should be able to explain spatial transcrip
 **Core study:**
 Relate spatial barcodes, spot resolution, cell mixtures and histological registration to spatial gene-expression inference. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Spatial transcriptomics and tissue context**, define the biological unit, population, sampling frame, controls, biological replicates and measured endpoint. Explain assay or sequence-pipeline quality thresholds, batch effects, confounding and missingness. Distinguish association from mechanism, report effect sizes and uncertainty, and state the ethics, consent, privacy and biosafety conditions governing any biological material or dataset.
 
 **Worked example:**
 Interpret a spatial-expression map and identify whether a spot represents one cell or a mixture. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -136,7 +136,7 @@ No. Resolution varies by platform and a spot can contain multiple cells and mixe
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the protocol and sample metadata for **Spatial transcriptomics and tissue context** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 05: Metagenomics and microbiome ecology
 
@@ -146,7 +146,7 @@ By the end of this session, learners should be able to explain metagenomics and 
 **Core study:**
 Distinguish marker-gene surveys from shotgun metagenomics and interpret compositionality, contamination and functional inference. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Metagenomics and microbiome ecology**, define the biological unit, population, sampling frame, controls, biological replicates and measured endpoint. Explain assay or sequence-pipeline quality thresholds, batch effects, confounding and missingness. Distinguish association from mechanism, report effect sizes and uncertainty, and state the ethics, consent, privacy and biosafety conditions governing any biological material or dataset.
 
 **Worked example:**
 Compare relative abundance with absolute abundance and explain why compositional data can create spurious changes. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -169,7 +169,7 @@ Relative abundance is constrained to a total and can rise when another taxon fal
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the protocol and sample metadata for **Metagenomics and microbiome ecology** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 06: Microbial genome assembly and annotation
 
@@ -179,7 +179,7 @@ By the end of this session, learners should be able to explain microbial genome 
 **Core study:**
 Evaluate read quality, assembly contiguity, completeness, contamination and gene annotation. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Microbial genome assembly and annotation**, define the biological unit, population, sampling frame, controls, biological replicates and measured endpoint. Explain assay or sequence-pipeline quality thresholds, batch effects, confounding and missingness. Distinguish association from mechanism, report effect sizes and uncertainty, and state the ethics, consent, privacy and biosafety conditions governing any biological material or dataset.
 
 **Worked example:**
 Interpret N50 alongside completeness and contamination; explain why N50 alone is inadequate. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -202,7 +202,7 @@ Misassemblies, contamination and missing regions can coexist with long contigs; 
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the protocol and sample metadata for **Microbial genome assembly and annotation** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 07: CRISPR design and genome editing outcomes
 
@@ -212,7 +212,7 @@ By the end of this session, learners should be able to explain crispr design and
 **Core study:**
 Explain guide selection, PAM constraints, off-target prediction, repair pathways and mosaic outcomes. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **CRISPR design and genome editing outcomes**, define the biological unit, population, sampling frame, controls, biological replicates and measured endpoint. Explain assay or sequence-pipeline quality thresholds, batch effects, confounding and missingness. Distinguish association from mechanism, report effect sizes and uncertainty, and state the ethics, consent, privacy and biosafety conditions governing any biological material or dataset.
 
 **Worked example:**
 Evaluate two guide candidates using on-target context, off-target risk and experimental controls. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -235,7 +235,7 @@ Predictions are model-dependent; empirical off-target assays and biological cont
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the protocol and sample metadata for **CRISPR design and genome editing outcomes** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 08: Synthetic gene circuits and regulatory logic
 
@@ -245,7 +245,7 @@ By the end of this session, learners should be able to explain synthetic gene ci
 **Core study:**
 Design promoter, operator, regulator and reporter combinations; distinguish circuit logic from dynamic behaviour. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Synthetic gene circuits and regulatory logic**, define the biological unit, population, sampling frame, controls, biological replicates and measured endpoint. Explain assay or sequence-pipeline quality thresholds, batch effects, confounding and missingness. Distinguish association from mechanism, report effect sizes and uncertainty, and state the ethics, consent, privacy and biosafety conditions governing any biological material or dataset.
 
 **Worked example:**
 Model a two-input regulatory gate and identify basal leak, cooperativity and threshold assumptions. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -268,7 +268,7 @@ It omits kinetics, molecular noise, resource competition and context-dependent e
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the protocol and sample metadata for **Synthetic gene circuits and regulatory logic** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 09: Metabolic engineering and flux balance analysis
 
@@ -278,7 +278,7 @@ By the end of this session, learners should be able to explain metabolic enginee
 **Core study:**
 Use stoichiometric matrices, flux constraints and objective functions to reason about metabolic networks. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Metabolic engineering and flux balance analysis**, define the biological unit, population, sampling frame, controls, biological replicates and measured endpoint. Explain assay or sequence-pipeline quality thresholds, batch effects, confounding and missingness. Distinguish association from mechanism, report effect sizes and uncertainty, and state the ethics, consent, privacy and biosafety conditions governing any biological material or dataset.
 
 **Worked example:**
 Set up a small steady-state flux balance problem and explain the role of exchange bounds. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -301,7 +301,7 @@ It depends on steady-state assumptions, objective choice, constraints and regula
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the protocol and sample metadata for **Metabolic engineering and flux balance analysis** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 10: Systems biology and network inference
 
@@ -311,7 +311,7 @@ By the end of this session, learners should be able to explain systems biology a
 **Core study:**
 Interpret gene/protein interaction networks, centrality and pathway topology while accounting for evidence type. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Systems biology and network inference**, define the biological unit, population, sampling frame, controls, biological replicates and measured endpoint. Explain assay or sequence-pipeline quality thresholds, batch effects, confounding and missingness. Distinguish association from mechanism, report effect sizes and uncertainty, and state the ethics, consent, privacy and biosafety conditions governing any biological material or dataset.
 
 **Worked example:**
 Compare a co-expression edge with a curated physical interaction and identify the different claims each supports. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -334,7 +334,7 @@ Network degree is descriptive; causal control requires dynamic or perturbational
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the protocol and sample metadata for **Systems biology and network inference** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 11: Proteogenomics and isoform discovery
 
@@ -344,7 +344,7 @@ By the end of this session, learners should be able to explain proteogenomics an
 **Core study:**
 Integrate transcript and peptide evidence to assess coding isoforms and novel translation claims. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Proteogenomics and isoform discovery**, define the biological unit, population, sampling frame, controls, biological replicates and measured endpoint. Explain assay or sequence-pipeline quality thresholds, batch effects, confounding and missingness. Distinguish association from mechanism, report effect sizes and uncertainty, and state the ethics, consent, privacy and biosafety conditions governing any biological material or dataset.
 
 **Worked example:**
 Evaluate a candidate peptide against uniqueness, spectrum quality and database-search false-discovery controls. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -367,7 +367,7 @@ Search-space effects, shared peptides and false matches require orthogonal evide
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the protocol and sample metadata for **Proteogenomics and isoform discovery** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 12: Epitranscriptomics and RNA modifications
 
@@ -377,7 +377,7 @@ By the end of this session, learners should be able to explain epitranscriptomic
 **Core study:**
 Explain RNA modification types, mapping methods and the distinction between signal detection and site validation. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Epitranscriptomics and RNA modifications**, define the biological unit, population, sampling frame, controls, biological replicates and measured endpoint. Explain assay or sequence-pipeline quality thresholds, batch effects, confounding and missingness. Distinguish association from mechanism, report effect sizes and uncertainty, and state the ethics, consent, privacy and biosafety conditions governing any biological material or dataset.
 
 **Worked example:**
 Interpret a modification-enrichment result and identify sequence/structure biases. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -400,7 +400,7 @@ Cross-reactivity and sequence/structure bias can create enrichment unrelated to 
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the protocol and sample metadata for **Epitranscriptomics and RNA modifications** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 13: Developmental systems and lineage inference
 
@@ -410,7 +410,7 @@ By the end of this session, learners should be able to explain developmental sys
 **Core study:**
 Relate developmental trajectories, lineage tracing, pseudotime and cell fate to experimental evidence. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Developmental systems and lineage inference**, define the biological unit, population, sampling frame, controls, biological replicates and measured endpoint. Explain assay or sequence-pipeline quality thresholds, batch effects, confounding and missingness. Distinguish association from mechanism, report effect sizes and uncertainty, and state the ethics, consent, privacy and biosafety conditions governing any biological material or dataset.
 
 **Worked example:**
 Compare pseudotime ordering with direct lineage tracing and identify what each can establish. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -433,7 +433,7 @@ No. It orders transcriptomic similarity under assumptions; lineage requires dire
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the protocol and sample metadata for **Developmental systems and lineage inference** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 14: Ecological genomics and adaptation
 
@@ -443,7 +443,7 @@ By the end of this session, learners should be able to explain ecological genomi
 **Core study:**
 Connect population genomic variation with environmental gradients, selection hypotheses and ecological context. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Ecological genomics and adaptation**, define the biological unit, population, sampling frame, controls, biological replicates and measured endpoint. Explain assay or sequence-pipeline quality thresholds, batch effects, confounding and missingness. Distinguish association from mechanism, report effect sizes and uncertainty, and state the ethics, consent, privacy and biosafety conditions governing any biological material or dataset.
 
 **Worked example:**
 Interpret a genotype-environment association and identify population structure as a confounder. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -466,7 +466,7 @@ Population history and linkage can create associations; functional and replicate
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the protocol and sample metadata for **Ecological genomics and adaptation** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 15: Evolutionary dynamics and molecular clocks
 
@@ -476,7 +476,7 @@ By the end of this session, learners should be able to explain evolutionary dyna
 **Core study:**
 Understand substitution models, rate variation, calibration and uncertainty in divergence-time inference. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Evolutionary dynamics and molecular clocks**, define the biological unit, population, sampling frame, controls, biological replicates and measured endpoint. Explain assay or sequence-pipeline quality thresholds, batch effects, confounding and missingness. Distinguish association from mechanism, report effect sizes and uncertainty, and state the ethics, consent, privacy and biosafety conditions governing any biological material or dataset.
 
 **Worked example:**
 Compare two molecular-clock calibrations and explain how priors affect estimated divergence. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -499,7 +499,7 @@ Rates vary and calibrations are imperfect; point estimates conceal model and sam
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the protocol and sample metadata for **Evolutionary dynamics and molecular clocks** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 16: Biological data engineering and workflow orchestration
 
@@ -509,7 +509,7 @@ By the end of this session, learners should be able to explain biological data e
 **Core study:**
 Design versioned data pipelines, metadata schemas, containers and workflow checkpoints for biological analyses. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Biological data engineering and workflow orchestration**, define the biological unit, population, sampling frame, controls, biological replicates and measured endpoint. Explain assay or sequence-pipeline quality thresholds, batch effects, confounding and missingness. Distinguish association from mechanism, report effect sizes and uncertainty, and state the ethics, consent, privacy and biosafety conditions governing any biological material or dataset.
 
 **Worked example:**
 Create a sample-to-result provenance graph with stable accessions and immutable input checksums. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -532,7 +532,7 @@ Hidden state, manual steps, unpinned dependencies and undocumented inputs can pr
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the protocol and sample metadata for **Biological data engineering and workflow orchestration** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 17: Functional genomics validation and perturbation
 
@@ -542,7 +542,7 @@ By the end of this session, learners should be able to explain functional genomi
 **Core study:**
 Match CRISPR, RNAi, reporter and rescue experiments to regulatory and gene-function hypotheses. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Functional genomics validation and perturbation**, define the biological unit, population, sampling frame, controls, biological replicates and measured endpoint. Explain assay or sequence-pipeline quality thresholds, batch effects, confounding and missingness. Distinguish association from mechanism, report effect sizes and uncertainty, and state the ethics, consent, privacy and biosafety conditions governing any biological material or dataset.
 
 **Worked example:**
 Design a perturbation/rescue matrix with positive, negative and orthogonal controls. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -565,7 +565,7 @@ Concordant results reduce the chance that an off-target or reagent-specific effe
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the protocol and sample metadata for **Functional genomics validation and perturbation** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 18: Biotechnology scale-up and bioprocess control
 
@@ -575,7 +575,7 @@ By the end of this session, learners should be able to explain biotechnology sca
 **Core study:**
 Relate growth kinetics, oxygen transfer, mixing, nutrient feed and contamination control to bioprocess scale-up. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Biotechnology scale-up and bioprocess control**, define the biological unit, population, sampling frame, controls, biological replicates and measured endpoint. Explain assay or sequence-pipeline quality thresholds, batch effects, confounding and missingness. Distinguish association from mechanism, report effect sizes and uncertainty, and state the ethics, consent, privacy and biosafety conditions governing any biological material or dataset.
 
 **Worked example:**
 Calculate a simplified oxygen-transfer balance and identify scale-dependent limitations. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -598,7 +598,7 @@ Mixing, heat transfer, oxygen transfer and shear scale nonlinearly with vessel s
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the protocol and sample metadata for **Biotechnology scale-up and bioprocess control** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 19: Biosafety, biosecurity and responsible innovation
 
@@ -608,7 +608,7 @@ By the end of this session, learners should be able to explain biosafety, biosec
 **Core study:**
 Apply risk grouping, containment, dual-use awareness, genetic-data privacy and responsible communication. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Biosafety, biosecurity and responsible innovation**, define the biological unit, population, sampling frame, controls, biological replicates and measured endpoint. Explain assay or sequence-pipeline quality thresholds, batch effects, confounding and missingness. Distinguish association from mechanism, report effect sizes and uncertainty, and state the ethics, consent, privacy and biosafety conditions governing any biological material or dataset.
 
 **Worked example:**
 Assess a hypothetical synthetic-biology proposal for exposure, misuse, environmental release and governance risks. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -631,7 +631,7 @@ Biosafety addresses accidental exposure or release; biosecurity addresses loss, 
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the protocol and sample metadata for **Biosafety, biosecurity and responsible innovation** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 20: Integrated systems-genomics research project
 
@@ -641,7 +641,7 @@ By the end of this session, learners should be able to explain integrated system
 **Core study:**
 Combine genome-scale evidence, perturbation, modelling and ethical governance into a bounded biological claim. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Integrated systems-genomics research project**, define the biological unit, population, sampling frame, controls, biological replicates and measured endpoint. Explain assay or sequence-pipeline quality thresholds, batch effects, confounding and missingness. Distinguish association from mechanism, report effect sizes and uncertainty, and state the ethics, consent, privacy and biosafety conditions governing any biological material or dataset.
 
 **Worked example:**
 Review a synthetic multi-omics dossier and rank causal, associative and speculative conclusions. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -664,10 +664,7 @@ Report the observed association and mechanistic hypothesis, but do not claim cau
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Integrated specialist capstone
-
+Retain the protocol and sample metadata for **Integrated systems-genomics research project** without exposing personal identifiers, controls and replicate table, quality-control report, analysis code and parameters, source/accession log, and the relevant ethics, consent and biosafety approvals. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 **Purpose:** Complete a research-led or design-led investigation that integrates at least two advanced methods from the programme. State a bounded problem, explain why the chosen approach is appropriate and distinguish established evidence from assumptions or projections.
 
 **Required submission:** (1) question and rationale; (2) literature/context review; (3) method and assumptions; (4) evidence and provenance; (5) analysis and alternatives; (6) sensitivity, ethics and risk review; (7) limitations and next steps; and (8) oral defence.

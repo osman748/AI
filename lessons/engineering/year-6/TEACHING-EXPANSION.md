@@ -14,7 +14,7 @@ By the end of this session, learners should be able to explain embedded architec
 **Core study:**
 Compare microcontroller, microprocessor, FPGA and SoC architectures; allocate functions across hardware and firmware. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Embedded architecture and hardware-software partitioning**, trace the stakeholder requirement to function, interface, design variable, constraint, failure mode and verification criterion. State load cases, boundary conditions, tolerances, safety factors, material properties and operating environment. Use sensitivity analysis and failure-mode reasoning; distinguish simulation evidence from verification and validation against an independent test.
 
 **Worked example:**
 Partition a sensor-control task by latency, power, safety and maintainability requirements. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -37,7 +37,7 @@ It affects timing, power, cost, reliability, verification and the ability to upd
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the requirement-to-test traceability record for **Embedded architecture and hardware-software partitioning**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 02: Real-time scheduling and deadline analysis
 
@@ -47,7 +47,7 @@ By the end of this session, learners should be able to explain real-time schedul
 **Core study:**
 Distinguish hard/firm/soft real-time constraints and analyse priority, pre-emption and schedulability. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Real-time scheduling and deadline analysis**, trace the stakeholder requirement to function, interface, design variable, constraint, failure mode and verification criterion. State load cases, boundary conditions, tolerances, safety factors, material properties and operating environment. Use sensitivity analysis and failure-mode reasoning; distinguish simulation evidence from verification and validation against an independent test.
 
 **Worked example:**
 Calculate utilisation for periodic tasks and apply a stated rate-monotonic bound with its assumptions. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -70,7 +70,7 @@ No. Blocking, release jitter, deadlines, priority inversion and worst-case execu
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the requirement-to-test traceability record for **Real-time scheduling and deadline analysis**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 03: Interrupts, concurrency and memory safety
 
@@ -80,7 +80,7 @@ By the end of this session, learners should be able to explain interrupts, concu
 **Core study:**
 Explain interrupt latency, race conditions, atomicity and safe shared-state design. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Interrupts, concurrency and memory safety**, trace the stakeholder requirement to function, interface, design variable, constraint, failure mode and verification criterion. State load cases, boundary conditions, tolerances, safety factors, material properties and operating environment. Use sensitivity analysis and failure-mode reasoning; distinguish simulation evidence from verification and validation against an independent test.
 
 **Worked example:**
 Trace a producer-consumer race and design a bounded queue with explicit ownership. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -103,7 +103,7 @@ Long or blocking handlers increase latency and can prevent time-critical tasks f
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the requirement-to-test traceability record for **Interrupts, concurrency and memory safety**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 04: Device drivers, buses and deterministic I/O
 
@@ -113,7 +113,7 @@ By the end of this session, learners should be able to explain device drivers, b
 **Core study:**
 Compare SPI, I2C, UART, CAN and industrial fieldbus at the level of framing, arbitration and fault handling. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Device drivers, buses and deterministic I/O**, trace the stakeholder requirement to function, interface, design variable, constraint, failure mode and verification criterion. State load cases, boundary conditions, tolerances, safety factors, material properties and operating environment. Use sensitivity analysis and failure-mode reasoning; distinguish simulation evidence from verification and validation against an independent test.
 
 **Worked example:**
 Calculate bus occupancy for a periodic sensor frame and identify worst-case delay under arbitration. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -136,7 +136,7 @@ Protocol overhead, arbitration, retries, scheduling and queueing contribute addi
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the requirement-to-test traceability record for **Device drivers, buses and deterministic I/O**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 05: FPGA design and hardware description
 
@@ -146,7 +146,7 @@ By the end of this session, learners should be able to explain fpga design and h
 **Core study:**
 Use synchronous design, finite-state machines, timing constraints and resource utilisation to reason about FPGA implementation. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **FPGA design and hardware description**, trace the stakeholder requirement to function, interface, design variable, constraint, failure mode and verification criterion. State load cases, boundary conditions, tolerances, safety factors, material properties and operating environment. Use sensitivity analysis and failure-mode reasoning; distinguish simulation evidence from verification and validation against an independent test.
 
 **Worked example:**
 Trace a simple pipeline and calculate throughput/latency across stages. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -169,7 +169,7 @@ Physical path delays, clock skew, fan-out and setup/hold constraints can violate
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the requirement-to-test traceability record for **FPGA design and hardware description**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 06: Functional safety and embedded assurance
 
@@ -179,7 +179,7 @@ By the end of this session, learners should be able to explain functional safety
 **Core study:**
 Relate hazard analysis, safety requirements, verification and lifecycle evidence to embedded control. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Functional safety and embedded assurance**, trace the stakeholder requirement to function, interface, design variable, constraint, failure mode and verification criterion. State load cases, boundary conditions, tolerances, safety factors, material properties and operating environment. Use sensitivity analysis and failure-mode reasoning; distinguish simulation evidence from verification and validation against an independent test.
 
 **Worked example:**
 Trace a sensor fault through detection, safe-state transition and recovery requirements. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -202,7 +202,7 @@ Safety assurance also requires hazard analysis, design evidence, traceability, i
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the requirement-to-test traceability record for **Functional safety and embedded assurance**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 07: Industrial Ethernet and time-sensitive networking
 
@@ -212,7 +212,7 @@ By the end of this session, learners should be able to explain industrial ethern
 **Core study:**
 Compare industrial Ethernet architectures, deterministic scheduling, redundancy and clock synchronisation. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Industrial Ethernet and time-sensitive networking**, trace the stakeholder requirement to function, interface, design variable, constraint, failure mode and verification criterion. State load cases, boundary conditions, tolerances, safety factors, material properties and operating environment. Use sensitivity analysis and failure-mode reasoning; distinguish simulation evidence from verification and validation against an independent test.
 
 **Worked example:**
 Estimate traffic load and schedule critical frames against a bounded latency target. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -235,7 +235,7 @@ Events and measurements must be ordered and coordinated; clock error can undermi
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the requirement-to-test traceability record for **Industrial Ethernet and time-sensitive networking**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 08: Operational technology threat modelling
 
@@ -245,7 +245,7 @@ By the end of this session, learners should be able to explain operational techn
 **Core study:**
 Apply asset inventory, trust boundaries, attack paths and defence-in-depth to industrial control environments. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Operational technology threat modelling**, trace the stakeholder requirement to function, interface, design variable, constraint, failure mode and verification criterion. State load cases, boundary conditions, tolerances, safety factors, material properties and operating environment. Use sensitivity analysis and failure-mode reasoning; distinguish simulation evidence from verification and validation against an independent test.
 
 **Worked example:**
 Threat-model remote maintenance access to a PLC network and identify preventive/detective controls. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -268,7 +268,7 @@ Industrial systems control physical processes; security controls must preserve s
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the requirement-to-test traceability record for **Operational technology threat modelling**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 09: Industrial data acquisition and edge computing
 
@@ -278,7 +278,7 @@ By the end of this session, learners should be able to explain industrial data a
 **Core study:**
 Design sampling, buffering, time-stamping and edge processing for industrial telemetry. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Industrial data acquisition and edge computing**, trace the stakeholder requirement to function, interface, design variable, constraint, failure mode and verification criterion. State load cases, boundary conditions, tolerances, safety factors, material properties and operating environment. Use sensitivity analysis and failure-mode reasoning; distinguish simulation evidence from verification and validation against an independent test.
 
 **Worked example:**
 Estimate data rate and storage needs for multiple sensors with stated sampling and retention assumptions. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -301,7 +301,7 @@ Event ordering, correlation, calibration context and trustworthy operational dia
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the requirement-to-test traceability record for **Industrial data acquisition and edge computing**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 10: Digital twins and model-based engineering
 
@@ -311,7 +311,7 @@ By the end of this session, learners should be able to explain digital twins and
 **Core study:**
 Distinguish digital model, shadow and twin; connect model fidelity to validation and operational synchronisation. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Digital twins and model-based engineering**, trace the stakeholder requirement to function, interface, design variable, constraint, failure mode and verification criterion. State load cases, boundary conditions, tolerances, safety factors, material properties and operating environment. Use sensitivity analysis and failure-mode reasoning; distinguish simulation evidence from verification and validation against an independent test.
 
 **Worked example:**
 Map sensor data to model states and identify parameters requiring calibration. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -334,7 +334,7 @@ No. A useful twin requires a defined model, data linkage, validation and a purpo
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the requirement-to-test traceability record for **Digital twins and model-based engineering**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 11: Renewable resource assessment and uncertainty
 
@@ -344,7 +344,7 @@ By the end of this session, learners should be able to explain renewable resourc
 **Core study:**
 Analyse solar/wind resource distributions, capacity factors and measurement uncertainty. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Renewable resource assessment and uncertainty**, trace the stakeholder requirement to function, interface, design variable, constraint, failure mode and verification criterion. State load cases, boundary conditions, tolerances, safety factors, material properties and operating environment. Use sensitivity analysis and failure-mode reasoning; distinguish simulation evidence from verification and validation against an independent test.
 
 **Worked example:**
 Estimate annual energy from a stated capacity factor and explain why nameplate capacity is not annual output. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -367,7 +367,7 @@ Variability, extremes, seasonal patterns, grid constraints and financing assumpt
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the requirement-to-test traceability record for **Renewable resource assessment and uncertainty**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 12: Power converters and grid-interactive control
 
@@ -377,7 +377,7 @@ By the end of this session, learners should be able to explain power converters 
 **Core study:**
 Compare inverter topologies, modulation, DC-link dynamics and grid-following/grid-forming control. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Power converters and grid-interactive control**, trace the stakeholder requirement to function, interface, design variable, constraint, failure mode and verification criterion. State load cases, boundary conditions, tolerances, safety factors, material properties and operating environment. Use sensitivity analysis and failure-mode reasoning; distinguish simulation evidence from verification and validation against an independent test.
 
 **Worked example:**
 Derive a simplified DC-link energy balance and relate power mismatch to voltage dynamics. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -400,7 +400,7 @@ Control stability and fault response depend on grid impedance, system dynamics a
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the requirement-to-test traceability record for **Power converters and grid-interactive control**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 13: Battery storage and degradation
 
@@ -410,7 +410,7 @@ By the end of this session, learners should be able to explain battery storage a
 **Core study:**
 Model state of charge, state of health, round-trip efficiency and degradation mechanisms. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Battery storage and degradation**, trace the stakeholder requirement to function, interface, design variable, constraint, failure mode and verification criterion. State load cases, boundary conditions, tolerances, safety factors, material properties and operating environment. Use sensitivity analysis and failure-mode reasoning; distinguish simulation evidence from verification and validation against an independent test.
 
 **Worked example:**
 Calculate usable energy from nominal capacity, depth-of-discharge and efficiency assumptions. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -433,7 +433,7 @@ Usable capacity, power limits, temperature, degradation, reserve margins and con
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the requirement-to-test traceability record for **Battery storage and degradation**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 14: Microgrids and islanded operation
 
@@ -443,7 +443,7 @@ By the end of this session, learners should be able to explain microgrids and is
 **Core study:**
 Analyse microgrid power balance, droop control, grid-forming sources and islanding transitions. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Microgrids and islanded operation**, trace the stakeholder requirement to function, interface, design variable, constraint, failure mode and verification criterion. State load cases, boundary conditions, tolerances, safety factors, material properties and operating environment. Use sensitivity analysis and failure-mode reasoning; distinguish simulation evidence from verification and validation against an independent test.
 
 **Worked example:**
 Calculate a simplified active/reactive power sharing point and identify voltage/frequency trade-offs. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -466,7 +466,7 @@ The system must isolate safely, maintain balance and match voltage, frequency an
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the requirement-to-test traceability record for **Microgrids and islanded operation**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 15: Power-system stability with inverter-based resources
 
@@ -476,7 +476,7 @@ By the end of this session, learners should be able to explain power-system stab
 **Core study:**
 Distinguish transient, small-signal and control-interaction stability in systems with power-electronic sources. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Power-system stability with inverter-based resources**, trace the stakeholder requirement to function, interface, design variable, constraint, failure mode and verification criterion. State load cases, boundary conditions, tolerances, safety factors, material properties and operating environment. Use sensitivity analysis and failure-mode reasoning; distinguish simulation evidence from verification and validation against an independent test.
 
 **Worked example:**
 Interpret a simplified frequency response after a generation loss and identify synthetic inertia limitations. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -499,7 +499,7 @@ Converter controls, current limits and fast control loops introduce different dy
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the requirement-to-test traceability record for **Power-system stability with inverter-based resources**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 16: Reliability engineering and maintenance optimisation
 
@@ -509,7 +509,7 @@ By the end of this session, learners should be able to explain reliability engin
 **Core study:**
 Use failure modes, hazard rates, availability and condition monitoring to plan maintenance. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Reliability engineering and maintenance optimisation**, trace the stakeholder requirement to function, interface, design variable, constraint, failure mode and verification criterion. State load cases, boundary conditions, tolerances, safety factors, material properties and operating environment. Use sensitivity analysis and failure-mode reasoning; distinguish simulation evidence from verification and validation against an independent test.
 
 **Worked example:**
 Calculate steady-state availability for a simple repairable component and compare preventive strategies. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -532,7 +532,7 @@ Poorly targeted interventions can introduce maintenance-induced failures or cons
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the requirement-to-test traceability record for **Reliability engineering and maintenance optimisation**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 17: Cyber-physical verification and hardware-in-the-loop
 
@@ -542,7 +542,7 @@ By the end of this session, learners should be able to explain cyber-physical ve
 **Core study:**
 Connect model-in-the-loop, software-in-the-loop, processor-in-the-loop and HIL testing. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Cyber-physical verification and hardware-in-the-loop**, trace the stakeholder requirement to function, interface, design variable, constraint, failure mode and verification criterion. State load cases, boundary conditions, tolerances, safety factors, material properties and operating environment. Use sensitivity analysis and failure-mode reasoning; distinguish simulation evidence from verification and validation against an independent test.
 
 **Worked example:**
 Design a test case that injects sensor delay or packet loss and predicts safe system response. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -565,7 +565,7 @@ It exercises real controller hardware and interfaces against a simulated plant, 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the requirement-to-test traceability record for **Cyber-physical verification and hardware-in-the-loop**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 18: Sustainable design and lifecycle assessment
 
@@ -575,7 +575,7 @@ By the end of this session, learners should be able to explain sustainable desig
 **Core study:**
 Compare lifecycle energy, embodied carbon, materials, repairability and end-of-life responsibilities. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Sustainable design and lifecycle assessment**, trace the stakeholder requirement to function, interface, design variable, constraint, failure mode and verification criterion. State load cases, boundary conditions, tolerances, safety factors, material properties and operating environment. Use sensitivity analysis and failure-mode reasoning; distinguish simulation evidence from verification and validation against an independent test.
 
 **Worked example:**
 Calculate a simplified lifecycle inventory and identify the functional unit and system boundary. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -598,7 +598,7 @@ Without a common service/output basis, alternatives may be compared on unequal q
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the requirement-to-test traceability record for **Sustainable design and lifecycle assessment**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 19: Engineering procurement, standards and commissioning
 
@@ -608,7 +608,7 @@ By the end of this session, learners should be able to explain engineering procu
 **Core study:**
 Translate requirements into specifications, verification criteria, supplier evidence and commissioning plans. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Engineering procurement, standards and commissioning**, trace the stakeholder requirement to function, interface, design variable, constraint, failure mode and verification criterion. State load cases, boundary conditions, tolerances, safety factors, material properties and operating environment. Use sensitivity analysis and failure-mode reasoning; distinguish simulation evidence from verification and validation against an independent test.
 
 **Worked example:**
 Create an acceptance matrix for an embedded renewable controller and distinguish factory from site tests. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -631,7 +631,7 @@ It is supplier evidence and may not demonstrate system-level performance under t
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
+Retain the requirement-to-test traceability record for **Engineering procurement, standards and commissioning**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 
 ## Day 20: Integrated embedded-renewable systems project
 
@@ -641,7 +641,7 @@ By the end of this session, learners should be able to explain integrated embedd
 **Core study:**
 Integrate embedded control, industrial communications, energy conversion, storage, cyber risk and assurance. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Integrated embedded-renewable systems project**, trace the stakeholder requirement to function, interface, design variable, constraint, failure mode and verification criterion. State load cases, boundary conditions, tolerances, safety factors, material properties and operating environment. Use sensitivity analysis and failure-mode reasoning; distinguish simulation evidence from verification and validation against an independent test.
 
 **Worked example:**
 Stress-test a microgrid controller against communication loss, sensor bias and power imbalance. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -664,10 +664,7 @@ Traceable requirements, reproducible models/tests, explicit risks, validated int
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Integrated specialist capstone
-
+Retain the requirement-to-test traceability record for **Integrated embedded-renewable systems project**, design calculations, model and parameter versions, load and environment assumptions, risk/FMEA review, verification results, validation evidence and unresolved deviations. Identify the responsible reviewer for safety-critical decisions. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 **Purpose:** Complete a research-led investigation that integrates at least two of the programme's advanced methods. State a bounded question, explain why the selected methods are appropriate, and distinguish established results from model-dependent inference.
 
 **Required submission:** (1) research question and literature/context review; (2) conceptual model and assumptions; (3) derivation or method specification; (4) data, code or practical evidence with provenance; (5) validation, sensitivity and uncertainty analysis; (6) ethics/safety and responsible-practice statement; (7) limitations and next-step proposal; and (8) oral defence.

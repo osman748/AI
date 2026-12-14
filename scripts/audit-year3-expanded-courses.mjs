@@ -352,6 +352,30 @@ for (const course of courses) {
       failures.push(`${course.discipline} ${title}: generic placeholder language detected`);
     }
   }
+  if (/\/year-[567]\//.test(course.file)) {
+    const workedExamples = new Set();
+    const paragraphFrequency = new Map();
+    for (const section of sections) {
+      const title = section.split("\n", 1)[0];
+      const lessonBody = section.split(/^#{1,2}\s+(?:Unit\s+\d+|Integrated capstone|Assessment rubric|Course assessment rubric|References and access notes|Faculty release checklist)\b/m)[0];
+      const yearFive = /\/year-5\//.test(course.file);
+      const extendedExample = yearFive ? lessonBody.match(/\*\*Extended worked analysis:\*\*([\s\S]*?)(?=\n+\*\*Applied studio)/) : null;
+      const example = extendedExample || lessonBody.match(/\*\*Worked example:\*\*([\s\S]*?)(?=\n+\*\*Guided practice:)/);
+      const minimumExampleLength = yearFive && extendedExample ? 250 : yearFive ? 300 : 120;
+      if (!example || example[1].trim().length < minimumExampleLength) failures.push(`${course.discipline} ${title}: substantive worked analysis is too short or missing`);
+      else workedExamples.add(example[1].trim());
+      const referenceBlock = lessonBody.match(/\*\*Study references:\*\*([\s\S]*?)(?=\n\*\*|$)/)?.[1] || "";
+      if (!/edition|version|chapter|course|record|dataset|DOI|accession|standard|access date/i.test(referenceBlock)) {
+        failures.push(`${course.discipline} ${title}: study references lack a traceability cue (edition, version, chapter, course, record, dataset or stable identifier)`);
+      }
+      for (const paragraph of lessonBody.split(/\n\n+/).map(value => value.trim()).filter(value => value.length > 350 && !value.startsWith("**"))) {
+        paragraphFrequency.set(paragraph, (paragraphFrequency.get(paragraph) || 0) + 1);
+      }
+    }
+    if (workedExamples.size < 18) failures.push(`${course.discipline}: only ${workedExamples.size}/20 worked examples are distinct`);
+    const repeated = [...paragraphFrequency.entries()].filter(([paragraph, count]) => count >= 10);
+    if (repeated.length) failures.push(`${course.discipline}: ${repeated.length} long generic paragraphs repeat in at least ten lessons`);
+  }
   const key = course.importerKey || course.discipline;
   const importerKey = /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(key) ? key : JSON.stringify(key);
   const mapped = importer.includes(`${importerKey}: "${course.importerPath}"`);
