@@ -14,7 +14,7 @@ By the end of this session, learners should be able to explain continuum hypothe
 **Core study:**
 Define material and spatial descriptions, velocity fields, material derivatives and deformation gradients. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Continuum hypothesis and fluid kinematics**, define the observable, system boundary, coordinate and sign conventions, initial or boundary conditions, and the physical regime. Derive the model from its governing law, check dimensions and conservation, quantify measurement and model uncertainty, and compare simulation with an independent measurement or limiting case. State calibration, resolution, systematic error and the scale at which the approximation is valid.
 
 **Worked example:**
 Derive the material derivative of a scalar field and distinguish local from advective change. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -37,9 +37,7 @@ A parcel experiences both local time variation and advection through spatial gra
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 02: Conservation laws and Navier–Stokes derivation
+Retain the governing equations and sign conventions for **Continuum hypothesis and fluid kinematics**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 02: Conservation laws and Navier–Stokes derivation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain conservation laws and navier–stokes derivation, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -47,7 +45,7 @@ By the end of this session, learners should be able to explain conservation laws
 **Core study:**
 Derive mass, momentum and energy balances from control-volume reasoning and constitutive assumptions. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Conservation laws and Navier–Stokes derivation**, define the observable, system boundary, coordinate and sign conventions, initial or boundary conditions, and the physical regime. Derive the model from its governing law, check dimensions and conservation, quantify measurement and model uncertainty, and compare simulation with an independent measurement or limiting case. State calibration, resolution, systematic error and the scale at which the approximation is valid.
 
 **Worked example:**
 Reduce the momentum equation for incompressible Newtonian flow and identify pressure, viscous and body-force terms. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -70,9 +68,7 @@ No. Stress, heat flux and material properties require constitutive relations and
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 03: Vorticity, circulation and potential flow
+Retain the governing equations and sign conventions for **Conservation laws and Navier–Stokes derivation**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 03: Vorticity, circulation and potential flow
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain vorticity, circulation and potential flow, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -80,7 +76,7 @@ By the end of this session, learners should be able to explain vorticity, circul
 **Core study:**
 Use vorticity transport, Kelvin circulation and irrotational flow to analyse idealised fluid motion. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Vorticity, circulation and potential flow**, define the observable, system boundary, coordinate and sign conventions, initial or boundary conditions, and the physical regime. Derive the model from its governing law, check dimensions and conservation, quantify measurement and model uncertainty, and compare simulation with an independent measurement or limiting case. State calibration, resolution, systematic error and the scale at which the approximation is valid.
 
 **Worked example:**
 Compute vorticity for a two-dimensional velocity field and identify regions of rotation. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -103,9 +99,7 @@ The no-slip condition creates vorticity and viscous boundary layers absent from 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 04: Boundary layers and dimensional analysis
+Retain the governing equations and sign conventions for **Vorticity, circulation and potential flow**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 04: Boundary layers and dimensional analysis
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain boundary layers and dimensional analysis, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -113,7 +107,7 @@ By the end of this session, learners should be able to explain boundary layers a
 **Core study:**
 Apply Reynolds number and boundary-layer scaling to separate inertial and viscous regions. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Boundary layers and dimensional analysis**, define the observable, system boundary, coordinate and sign conventions, initial or boundary conditions, and the physical regime. Derive the model from its governing law, check dimensions and conservation, quantify measurement and model uncertainty, and compare simulation with an independent measurement or limiting case. State calibration, resolution, systematic error and the scale at which the approximation is valid.
 
 **Worked example:**
 Estimate boundary-layer thickness scaling for a flat plate under laminar assumptions. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -136,9 +130,7 @@ Inertial effects dominate viscous effects at the chosen scale, but transition an
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 05: Compressible flow and shock relations
+Retain the governing equations and sign conventions for **Boundary layers and dimensional analysis**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 05: Compressible flow and shock relations
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain compressible flow and shock relations, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -146,7 +138,7 @@ By the end of this session, learners should be able to explain compressible flow
 **Core study:**
 Use Mach number, conservation jumps and thermodynamic closure to analyse compressible flows. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Compressible flow and shock relations**, define the observable, system boundary, coordinate and sign conventions, initial or boundary conditions, and the physical regime. Derive the model from its governing law, check dimensions and conservation, quantify measurement and model uncertainty, and compare simulation with an independent measurement or limiting case. State calibration, resolution, systematic error and the scale at which the approximation is valid.
 
 **Worked example:**
 Apply normal-shock relations to a stated upstream Mach number and compare pressure and density ratios. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -169,9 +161,7 @@ Its thickness is small relative to the macroscopic scale, so jump conditions app
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 06: Turbulence, spectra and closure
+Retain the governing equations and sign conventions for **Compressible flow and shock relations**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 06: Turbulence, spectra and closure
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain turbulence, spectra and closure, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -179,7 +169,7 @@ By the end of this session, learners should be able to explain turbulence, spect
 **Core study:**
 Interpret Reynolds decomposition, turbulent kinetic energy and closure problems in averaged equations. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Turbulence, spectra and closure**, define the observable, system boundary, coordinate and sign conventions, initial or boundary conditions, and the physical regime. Derive the model from its governing law, check dimensions and conservation, quantify measurement and model uncertainty, and compare simulation with an independent measurement or limiting case. State calibration, resolution, systematic error and the scale at which the approximation is valid.
 
 **Worked example:**
 Derive the Reynolds-stress term and explain why it introduces unknown correlations. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -202,9 +192,7 @@ New correlations of fluctuating velocity appear and require modelling or additio
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 07: Magnetohydrodynamics and frozen-in flux
+Retain the governing equations and sign conventions for **Turbulence, spectra and closure**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 07: Magnetohydrodynamics and frozen-in flux
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain magnetohydrodynamics and frozen-in flux, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -212,7 +200,7 @@ By the end of this session, learners should be able to explain magnetohydrodynam
 **Core study:**
 Combine fluid dynamics with Maxwell equations and Ohm's law to derive ideal and resistive MHD. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Magnetohydrodynamics and frozen-in flux**, define the observable, system boundary, coordinate and sign conventions, initial or boundary conditions, and the physical regime. Derive the model from its governing law, check dimensions and conservation, quantify measurement and model uncertainty, and compare simulation with an independent measurement or limiting case. State calibration, resolution, systematic error and the scale at which the approximation is valid.
 
 **Worked example:**
 Estimate magnetic Reynolds number and interpret when magnetic advection dominates diffusion. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -235,9 +223,7 @@ High conductivity and negligible resistivity on the scale of interest; reconnect
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 08: Plasma parameters and Debye shielding
+Retain the governing equations and sign conventions for **Magnetohydrodynamics and frozen-in flux**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 08: Plasma parameters and Debye shielding
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain plasma parameters and debye shielding, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -245,7 +231,7 @@ By the end of this session, learners should be able to explain plasma parameters
 **Core study:**
 Define plasma frequency, Debye length and coupling parameters; distinguish collective from neutral-gas behaviour. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Plasma parameters and Debye shielding**, define the observable, system boundary, coordinate and sign conventions, initial or boundary conditions, and the physical regime. Derive the model from its governing law, check dimensions and conservation, quantify measurement and model uncertainty, and compare simulation with an independent measurement or limiting case. State calibration, resolution, systematic error and the scale at which the approximation is valid.
 
 **Worked example:**
 Calculate a Debye length for a stated density and temperature and assess scale separation. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -268,9 +254,7 @@ Not necessarily; collective behaviour requires appropriate scale and frequency c
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 09: Kinetic theory and the Vlasov equation
+Retain the governing equations and sign conventions for **Plasma parameters and Debye shielding**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 09: Kinetic theory and the Vlasov equation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain kinetic theory and the vlasov equation, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -278,7 +262,7 @@ By the end of this session, learners should be able to explain kinetic theory an
 **Core study:**
 Connect distribution functions, moments and collisionless kinetic evolution. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Kinetic theory and the Vlasov equation**, define the observable, system boundary, coordinate and sign conventions, initial or boundary conditions, and the physical regime. Derive the model from its governing law, check dimensions and conservation, quantify measurement and model uncertainty, and compare simulation with an independent measurement or limiting case. State calibration, resolution, systematic error and the scale at which the approximation is valid.
 
 **Worked example:**
 Derive density and mean velocity from moments of a distribution function. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -301,9 +285,7 @@ It closes the hierarchy through approximate moments and may omit non-Maxwellian 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 10: Plasma waves and instabilities
+Retain the governing equations and sign conventions for **Kinetic theory and the Vlasov equation**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 10: Plasma waves and instabilities
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain plasma waves and instabilities, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -311,7 +293,7 @@ By the end of this session, learners should be able to explain plasma waves and 
 **Core study:**
 Analyse Langmuir, Alfvén and magnetosonic waves and identify instability mechanisms. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Plasma waves and instabilities**, define the observable, system boundary, coordinate and sign conventions, initial or boundary conditions, and the physical regime. Derive the model from its governing law, check dimensions and conservation, quantify measurement and model uncertainty, and compare simulation with an independent measurement or limiting case. State calibration, resolution, systematic error and the scale at which the approximation is valid.
 
 **Worked example:**
 Derive a simple dispersion relation from linearised equations and interpret phase/group velocity. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -334,9 +316,7 @@ An instability has a growing perturbation, represented by a positive growth rate
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 11: Magnetic reconnection and space plasmas
+Retain the governing equations and sign conventions for **Plasma waves and instabilities**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 11: Magnetic reconnection and space plasmas
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain magnetic reconnection and space plasmas, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -344,7 +324,7 @@ By the end of this session, learners should be able to explain magnetic reconnec
 **Core study:**
 Explain topology change in magnetic fields and compare ideal-MHD constraints with reconnection models. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Magnetic reconnection and space plasmas**, define the observable, system boundary, coordinate and sign conventions, initial or boundary conditions, and the physical regime. Derive the model from its governing law, check dimensions and conservation, quantify measurement and model uncertainty, and compare simulation with an independent measurement or limiting case. State calibration, resolution, systematic error and the scale at which the approximation is valid.
 
 **Worked example:**
 Use a simplified current-sheet model to identify where resistive or kinetic effects become important. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -367,9 +347,7 @@ Ideal flux freezing preserves field-line topology, whereas reconnection changes 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 12: Stellar structure and hydrostatic equilibrium
+Retain the governing equations and sign conventions for **Magnetic reconnection and space plasmas**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 12: Stellar structure and hydrostatic equilibrium
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain stellar structure and hydrostatic equilibrium, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -377,7 +355,7 @@ By the end of this session, learners should be able to explain stellar structure
 **Core study:**
 Combine hydrostatic balance, mass conservation, energy generation and transport to model stellar interiors. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Stellar structure and hydrostatic equilibrium**, define the observable, system boundary, coordinate and sign conventions, initial or boundary conditions, and the physical regime. Derive the model from its governing law, check dimensions and conservation, quantify measurement and model uncertainty, and compare simulation with an independent measurement or limiting case. State calibration, resolution, systematic error and the scale at which the approximation is valid.
 
 **Worked example:**
 Derive the pressure-gradient equation in spherical symmetry and identify boundary conditions. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -400,9 +378,7 @@ Pressure, density, temperature, luminosity and composition determine one another
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 13: Radiative transfer and stellar atmospheres
+Retain the governing equations and sign conventions for **Stellar structure and hydrostatic equilibrium**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 13: Radiative transfer and stellar atmospheres
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain radiative transfer and stellar atmospheres, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -410,7 +386,7 @@ By the end of this session, learners should be able to explain radiative transfe
 **Core study:**
 Use optical depth, source functions and transfer equations to interpret emergent radiation. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Radiative transfer and stellar atmospheres**, define the observable, system boundary, coordinate and sign conventions, initial or boundary conditions, and the physical regime. Derive the model from its governing law, check dimensions and conservation, quantify measurement and model uncertainty, and compare simulation with an independent measurement or limiting case. State calibration, resolution, systematic error and the scale at which the approximation is valid.
 
 **Worked example:**
 Solve a simple plane-parallel transfer case under a stated source-function assumption. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -433,9 +409,7 @@ The accumulated attenuation along a path; it determines how strongly radiation i
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 14: Compact objects and relativistic astrophysics
+Retain the governing equations and sign conventions for **Radiative transfer and stellar atmospheres**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 14: Compact objects and relativistic astrophysics
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain compact objects and relativistic astrophysics, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -443,7 +417,7 @@ By the end of this session, learners should be able to explain compact objects a
 **Core study:**
 Compare white dwarfs, neutron stars and black holes through equations of state and relativistic gravity. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Compact objects and relativistic astrophysics**, define the observable, system boundary, coordinate and sign conventions, initial or boundary conditions, and the physical regime. Derive the model from its governing law, check dimensions and conservation, quantify measurement and model uncertainty, and compare simulation with an independent measurement or limiting case. State calibration, resolution, systematic error and the scale at which the approximation is valid.
 
 **Worked example:**
 Estimate a characteristic compact-object scale and explain why Newtonian reasoning becomes inadequate. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -466,9 +440,7 @@ Relativistic changes to the equation of state and gravitational structure impose
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 15: Cosmological expansion and distance measures
+Retain the governing equations and sign conventions for **Compact objects and relativistic astrophysics**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 15: Cosmological expansion and distance measures
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain cosmological expansion and distance measures, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -476,7 +448,7 @@ By the end of this session, learners should be able to explain cosmological expa
 **Core study:**
 Distinguish scale factor, redshift, comoving distance, luminosity distance and angular-diameter distance. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Cosmological expansion and distance measures**, define the observable, system boundary, coordinate and sign conventions, initial or boundary conditions, and the physical regime. Derive the model from its governing law, check dimensions and conservation, quantify measurement and model uncertainty, and compare simulation with an independent measurement or limiting case. State calibration, resolution, systematic error and the scale at which the approximation is valid.
 
 **Worked example:**
 Convert redshift to a qualitative expansion history and identify model parameters needed for a numerical distance. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -499,9 +471,7 @@ They describe different observational/geometric relations in an expanding spacet
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 16: High-energy astrophysical processes
+Retain the governing equations and sign conventions for **Cosmological expansion and distance measures**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 16: High-energy astrophysical processes
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain high-energy astrophysical processes, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -509,7 +479,7 @@ By the end of this session, learners should be able to explain high-energy astro
 **Core study:**
 Analyse synchrotron, inverse-Compton and accretion processes as radiation mechanisms. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **High-energy astrophysical processes**, define the observable, system boundary, coordinate and sign conventions, initial or boundary conditions, and the physical regime. Derive the model from its governing law, check dimensions and conservation, quantify measurement and model uncertainty, and compare simulation with an independent measurement or limiting case. State calibration, resolution, systematic error and the scale at which the approximation is valid.
 
 **Worked example:**
 Estimate synchrotron frequency scaling with particle energy and magnetic-field strength. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -532,9 +502,7 @@ Different processes and source geometries can produce overlapping spectral signa
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 17: Numerical fluid and plasma simulation
+Retain the governing equations and sign conventions for **High-energy astrophysical processes**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 17: Numerical fluid and plasma simulation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain numerical fluid and plasma simulation, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -542,7 +510,7 @@ By the end of this session, learners should be able to explain numerical fluid a
 **Core study:**
 Compare finite-volume conservation, numerical dissipation, CFL constraints and divergence control. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Numerical fluid and plasma simulation**, define the observable, system boundary, coordinate and sign conventions, initial or boundary conditions, and the physical regime. Derive the model from its governing law, check dimensions and conservation, quantify measurement and model uncertainty, and compare simulation with an independent measurement or limiting case. State calibration, resolution, systematic error and the scale at which the approximation is valid.
 
 **Worked example:**
 Run a one-dimensional conservation-law test and calculate mass/energy residuals. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -565,9 +533,7 @@ Discretisation errors smear gradients and remove energy even when the physical m
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 18: Astrophysical data, uncertainty and inference
+Retain the governing equations and sign conventions for **Numerical fluid and plasma simulation**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 18: Astrophysical data, uncertainty and inference
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain astrophysical data, uncertainty and inference, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -575,7 +541,7 @@ By the end of this session, learners should be able to explain astrophysical dat
 **Core study:**
 Connect instrument response, selection effects, likelihoods and parameter estimation to observational physics. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Astrophysical data, uncertainty and inference**, define the observable, system boundary, coordinate and sign conventions, initial or boundary conditions, and the physical regime. Derive the model from its governing law, check dimensions and conservation, quantify measurement and model uncertainty, and compare simulation with an independent measurement or limiting case. State calibration, resolution, systematic error and the scale at which the approximation is valid.
 
 **Worked example:**
 Fit a simple model to synthetic spectral data and propagate measurement uncertainty. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -598,9 +564,7 @@ Observed counts are filtered by detector sensitivity, resolution and selection; 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 19: Research integrity, open data and reproducible simulation
+Retain the governing equations and sign conventions for **Astrophysical data, uncertainty and inference**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 19: Research integrity, open data and reproducible simulation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain research integrity, open data and reproducible simulation, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -608,7 +572,7 @@ By the end of this session, learners should be able to explain research integrit
 **Core study:**
 Document data provenance, code, environment, calibration, uncertainty and collaborative authorship. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Research integrity, open data and reproducible simulation**, define the observable, system boundary, coordinate and sign conventions, initial or boundary conditions, and the physical regime. Derive the model from its governing law, check dimensions and conservation, quantify measurement and model uncertainty, and compare simulation with an independent measurement or limiting case. State calibration, resolution, systematic error and the scale at which the approximation is valid.
 
 **Worked example:**
 Create a reproducibility manifest for a public space-science dataset and a numerical model. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -631,9 +595,7 @@ Open data provide access; reproducibility also requires code, metadata, methods,
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 20: Integrated continuum/plasma/astrophysics project
+Retain the governing equations and sign conventions for **Research integrity, open data and reproducible simulation**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 20: Integrated continuum/plasma/astrophysics project
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain integrated continuum/plasma/astrophysics project, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -641,7 +603,7 @@ By the end of this session, learners should be able to explain integrated contin
 **Core study:**
 Synthesize continuum equations, plasma processes and astrophysical interpretation in a bounded investigation. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Integrated continuum/plasma/astrophysics project**, define the observable, system boundary, coordinate and sign conventions, initial or boundary conditions, and the physical regime. Derive the model from its governing law, check dimensions and conservation, quantify measurement and model uncertainty, and compare simulation with an independent measurement or limiting case. State calibration, resolution, systematic error and the scale at which the approximation is valid.
 
 **Worked example:**
 Compare a model prediction with a benchmark or public dataset and identify assumptions that dominate the result. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -664,10 +626,7 @@ It should match the model regime, data quality and uncertainty, clearly separati
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Integrated specialist capstone
-
+Retain the governing equations and sign conventions for **Integrated continuum/plasma/astrophysics project**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 **Purpose:** Complete a research-led investigation that integrates at least two of the programme's advanced methods. State a bounded question, explain why the selected methods are appropriate, and distinguish established results from model-dependent inference.
 
 **Required submission:** (1) research question and literature/context review; (2) conceptual model and assumptions; (3) derivation or method specification; (4) data, code or practical evidence with provenance; (5) validation, sensitivity and uncertainty analysis; (6) ethics/safety and responsible-practice statement; (7) limitations and next-step proposal; and (8) oral defence.
