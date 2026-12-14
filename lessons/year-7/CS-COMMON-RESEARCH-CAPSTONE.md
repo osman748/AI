@@ -420,6 +420,10 @@ Freeze a candidate version and create an artifact manifest listing source, tests
 
 **Evidence:** final capstone package, oral defense record and reviewer rubric.
 
+
+**Extended classroom studio — final defense and examiner rubric**
+
+The defense panel should assess the work against five dimensions: problem and literature (20%), method and ethics (20%), technical execution or research quality (25%), evaluation and critical interpretation (20%), and communication/reproducibility (15%). Within each dimension, distinguish excellent, competent, developing and insufficient evidence. Ask the learner to reproduce or explain one result, justify one design trade-off, identify one limitation and respond to an ethical or security scenario. A negative result can earn full credit when the method is sound and the conclusion is honest. Record panel questions, evidence reviewed, conflicts of interest and any required corrections. **Submission check:** progression is based on the complete evidence package and moderated rubric, not presentation confidence or a successful live demo alone.
 ---
 
 ## Assessment and progression
@@ -450,8 +454,3 @@ Freeze a candidate version and create an artifact manifest listing source, tests
 - OpenStax, *Introductory Statistics*: https://openstax.org/details/books/introductory-statistics — free textbook; use relevant methods and chapters.
 
 Check current versions and the specific sections used. This common core is an instructional design, not accreditation, a formal ethics approval, professional certification or a guarantee of publication.
-
-**Extended classroom studio — final defense and examiner rubric**
-
-The defense panel should assess the work against five dimensions: problem and literature (20%), method and ethics (20%), technical execution or research quality (25%), evaluation and critical interpretation (20%), and communication/reproducibility (15%). Within each dimension, distinguish excellent, competent, developing and insufficient evidence. Ask the learner to reproduce or explain one result, justify one design trade-off, identify one limitation and respond to an ethical or security scenario. A negative result can earn full credit when the method is sound and the conclusion is honest. Record panel questions, evidence reviewed, conflicts of interest and any required corrections. **Submission check:** progression is based on the complete evidence package and moderated rubric, not presentation confidence or a successful live demo alone.
-
