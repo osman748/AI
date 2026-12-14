@@ -39,3 +39,8 @@ jobs:
         run: node scripts/audit-years-5-to-7-safety-evidence.mjs
       - name: Audit language and digital-forensics teaching packs
         run: node scripts/audit-language-forensics.mjs
+      - name: Compile and execute the offline synthetic forensic lab
+        run: |
+          python3 -m py_compile lessons/computer-science/digital-forensics/labs/case01_analyze.py
+          python3 lessons/computer-science/digital-forensics/labs/case01_analyze.py lessons/computer-science/digital-forensics/labs/CASE-01-SYNTHETIC-EVIDENCE.json --out /tmp/nova-case01-audit
+          python3 -c 'import json,pathlib; p=pathlib.Path("/tmp/nova-case01-audit"); m=json.loads((p/"evidence_manifest.json").read_text()); assert m["event_count"] == 16, m; assert m["network_activity"] == "None. This parser performs offline file processing only."; assert (p/"normalised_timeline.csv").is_file(); print("Synthetic lab execution: PASS (16 events, manifest and timeline created).")'
