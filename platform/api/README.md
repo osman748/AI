@@ -18,7 +18,7 @@ The API is already deployed as a Render web service. Do not expose database or o
 
 ## Local setup
 1. Install Node.js 22+ and Docker.
-2. Copy `.env.example` to `.env`; set a unique random `JWT_SECRET` of at least 32 characters.
+2. Copy `.env.example` to `.env`; set a unique random `JWT_SECRET` of at least 32 characters. Set `DATABASE_URL` to the runtime connection and `DIRECT_URL` to a direct (non-pooler) PostgreSQL connection for Prisma migrations. For local PostgreSQL, both may point to the same local database.
 3. Start PostgreSQL: `docker compose up -d db`.
 4. Install and prepare: `npm install && npm run db:generate && npm run db:dev -- --name initial`.
 5. Seed the current discipline course shells and assessment templates: `npm run db:seed`.
