@@ -4,6 +4,7 @@ export default function ForumPolicy(){
  return <section className="panel community-charter" aria-labelledby="nova-discussion-agreement">
   <div className="panel-title" id="nova-discussion-agreement">Nova Discussion Usage Agreement & Student Conduct Policy</div>
   <p>This agreement applies to every learner, instructor, administrator and other authorised participant using Nova's University Commons, faculty forums and course discussions. It explains how to participate, what conduct is expected, how reports are handled and what moderation may follow. It is displayed and maintained inside Nova; students do not need a GitHub account or an external repository to read it.</p>
+  <p><b>Policy version:</b> 2026-12-14 · <b>Effective:</b> 14 December 2026. Acceptance of this version is required before posting or replying.</p>
   <h3>1. Purpose and community spaces</h3>
   <ul>
    <li><b>University Commons:</b> announcements, introductions, study groups, peer support, interdisciplinary questions, events and general university conversation.</li>
