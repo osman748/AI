@@ -6,6 +6,7 @@ const courses = [
     importerKey: "Engineering",
     file: "lessons/engineering/year-5/TEACHING-EXPANSION.md",
     importerPath: "lessons/engineering/year-5/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
     required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
   },
   {
@@ -13,6 +14,7 @@ const courses = [
     importerKey: "Physics",
     file: "lessons/physics/year-5/TEACHING-EXPANSION.md",
     importerPath: "lessons/physics/year-5/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
     required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
   },
   {
@@ -20,6 +22,7 @@ const courses = [
     importerKey: "Mathematics",
     file: "lessons/mathematics/year-5/TEACHING-EXPANSION.md",
     importerPath: "lessons/mathematics/year-5/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
     required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
   },
   {
@@ -27,6 +30,7 @@ const courses = [
     importerKey: "Chemistry",
     file: "lessons/chemistry/year-5/TEACHING-EXPANSION.md",
     importerPath: "lessons/chemistry/year-5/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
     required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
   },
   {
@@ -34,6 +38,7 @@ const courses = [
     importerKey: "Biology",
     file: "lessons/biology/year-5/TEACHING-EXPANSION.md",
     importerPath: "lessons/biology/year-5/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
     required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
   },
   {
@@ -41,6 +46,7 @@ const courses = [
     importerKey: "Arts & Humanities",
     file: "lessons/arts-humanities/year-5/TEACHING-EXPANSION.md",
     importerPath: "lessons/arts-humanities/year-5/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
     required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
   },
   {
@@ -48,6 +54,7 @@ const courses = [
     importerKey: "Social Sciences",
     file: "lessons/social-sciences/year-5/TEACHING-EXPANSION.md",
     importerPath: "lessons/social-sciences/year-5/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
     required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
   },
   {
@@ -55,6 +62,7 @@ const courses = [
     importerKey: "Business & Management",
     file: "lessons/business-management/year-5/TEACHING-EXPANSION.md",
     importerPath: "lessons/business-management/year-5/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
     required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
   },
   {
@@ -186,7 +194,7 @@ for (const course of courses) {
     if (!/https:\/\//.test(referenceBlock)) failures.push(`${course.discipline} ${title}: no day-level HTTPS reference`);
     const answer = lessonBody.match(/\*\*Self-check answer:\*\*\s*([\s\S]*?)(?=\n\*\*Study references:\*\*|$)/)?.[1]?.trim() || "";
     if (answer.length < 25) failures.push(`${course.discipline} ${title}: self-check answer is too short`);
-    if (lessonBody.length < 650) failures.push(`${course.discipline} ${title}: lesson body is too short to support the course standard`);
+    if (lessonBody.length < (course.minimumChars ?? 650)) failures.push(`${course.discipline} ${title}: lesson body is too short (minimum ${course.minimumChars ?? 650} characters)`);
     if (/Select a bounded problem|Prepare an evidence-led exercise|Define the principal concept in your own words/i.test(lessonBody)) {
       failures.push(`${course.discipline} ${title}: generic placeholder language detected`);
     }
