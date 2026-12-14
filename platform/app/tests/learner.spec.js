@@ -601,3 +601,30 @@ test("Year 7 learners can choose the common core and one specialist pathway", as
   await expect(page.locator(".lesson-list")).toContainText("10 in view");
   await expect(page.locator(".lesson-list").getByRole("button", { name: /Research core topic 1/ })).toHaveCount(0);
 });
+
+
+test("catalogue loads programme metadata first and retrieves full lessons on demand", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "mathematics-foundations",
+    slug: "mathematics-foundations",
+    year: 1,
+    discipline: "Mathematics",
+    title: "Mathematical Sciences Foundations",
+    description: "Foundational mathematical reasoning.",
+    lessons: [{ id: "math-lesson-1", title: "Sets and statements", summary: "Use set notation and logical statements.", position: 1 }]
+  }] } }));
+  await page.route("**/api/courses/mathematics-foundations", route => route.fulfill({ json: { course: {
+    id: "mathematics-foundations",
+    slug: "mathematics-foundations",
+    year: 1,
+    discipline: "Mathematics",
+    title: "Mathematical Sciences Foundations",
+    lessons: [{ id: "math-lesson-1", title: "Sets and statements", summary: "Use set notation and logical statements.", body: "## Full lesson\n\nFull mathematical lesson content was loaded lazily after the programme was opened.", position: 1 }]
+  } } }));
+  await page.goto("/");
+  const programme = page.locator(".course-card").filter({ hasText: "Mathematical Sciences Foundations" });
+  await expect(programme).toBeVisible();
+  await programme.getByRole("button", { name: "View programme" }).click();
+  await expect(page.getByRole("heading", { name: "Sets and statements" })).toBeVisible();
+  await expect(page.getByText("Full mathematical lesson content was loaded lazily after the programme was opened.")).toBeVisible();
+});

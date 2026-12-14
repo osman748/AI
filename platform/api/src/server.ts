@@ -308,7 +308,7 @@ app.get("/api/courses", asyncRoute(async (_req, res) => {
     where: { published: true },
     orderBy: { year: "asc" },
     include: {
-      lessons: { where: { published: true }, orderBy: { position: "asc" }, select: { id: true, title: true, summary: true, body: true, position: true } },
+      lessons: { where: { published: true }, orderBy: { position: "asc" }, select: { id: true, title: true, summary: true, position: true } },
       _count: { select: { lessons: true, enrollments: true } }
     }
   });
