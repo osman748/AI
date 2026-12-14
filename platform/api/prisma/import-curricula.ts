@@ -81,6 +81,12 @@ function extractCoreSummary(body: string): string {
 }
 
 function parseKnowledgeCheck(body: string): AssessmentQuestion[] {
+  const inline = body.match(/\\*\\*Knowledge check:\\*\\*\\s*([^\\n]*?)\\s*\\*\\*Answer:\\*\\*\\s*([^\\n]+)/i);
+  if (inline) {
+    const prompt = cleanAssessmentText(inline[1], 500);
+    const answer = cleanAssessmentText(inline[2], 500);
+    if (prompt.length >= 15 && answer.length >= 8) return [{ prompt, answer, explanation: `The lesson provides this answer: ${answer}`, options: [] }];
+  }
   const block = body.match(/(?:^|\n)#{2,4}\s*(?:\d+\.\s*)?Knowledge check\s*\n([\s\S]*?)(?=\n#{2,4}\s|\n\*\*Mastery evidence|\n\*\*Homework|\n\*\*Suggested open resources|$)/i)?.[1];
   if (!block) return [];
   const chunks = block.split(/(?=^\s*\d+\.\s+)/m).filter(chunk => /^\s*\d+\.\s+/.test(chunk));
