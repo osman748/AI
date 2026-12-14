@@ -100,14 +100,15 @@ Use the existing 0–4 quality rubric. Minimum release score: 24/32, with no zer
 - Run build, API, database, learner journey, accessibility and deployed smoke tests.
 - Record a human-review queue; do not self-certify as peer-reviewed.
 
-### P2 — Deepen teaching and evidence across the eight additional faculties
-Mathematics Year 3 and Year 4 have completed depth remediation and production verification. The seven other additional faculties also now have Year 3–4 teaching expansions and two-pass internal review records, and their 16 course records are present in production. This closes the earlier Year 3–4 expansion queue, but not the academic release gate: the next task is Year 5–7 depth and evidence, followed by lesson-level technical verification and qualified human review. Do not add headings merely to increase counts. For each remaining course-year (beginning with Years 5–7), and for any Year 3–4 lesson found weak during the detailed audit:
-- Deepen lessons that lack full classroom instruction with derivations or disciplinary reasoning, worked examples, misconceptions, progressive exercises and answer rationales.
-- Review all seven years for discipline-specific teaching, authentic practicals and coherent progression; replace any remaining generic or cross-discipline template language.
-- Add core/supplementary textbooks, university courseware, dictionaries, journals, videos, software, datasets, standards and simulators.
-- Provide exact access/licence/pricing notes and genuinely free alternatives.
-- Add cumulative assessments, assignments and rubrics; verify against current official comparator syllabi.
-- Do not publish a faculty as complete until every year and course has passed the same release gate.
+### P2 — Complete curriculum expansion; close the academic release gate
+The curriculum expansion phase is now complete across nine disciplines and seven year levels. The eight additional faculties have 56 published course records and 1,128 importer-visible instructional sections; Computer Science has its seven-year pathway and 270 corpus sections. The expansion work is covered by the merged Year 1–2, Year 3–4 and Year 5–7 curriculum reviews and continuous CI audits (PRs #123, #122 and #130). Internal review records use two passes for structure/teaching quality and technical/source/safety/assessment concerns. This is AI-assisted editorial and automated quality assurance, not qualified external academic peer review.
+The remaining P2 work is evidence verification and formal subject review, not adding course headings or inflating lesson counts:
+- Execute code and reproducible labs in clean environments; independently recompute mathematical and scientific examples; validate every quiz key, rubric and answer rationale.
+- Verify every assigned source at lesson level: exact title, edition/version, chapter/section, stable URL, access date, access cost, licence/reuse conditions and a genuinely free alternative.
+- Check prerequisite sufficiency and progression across all seven years, including the proposed Computer Science prerequisite map, before introducing enrolment gates.
+- Complete accessibility review of equations, diagrams, tables, media, keyboard navigation, captions and screen-reader alternatives.
+- Obtain named qualified subject reviewers for each discipline, plus appropriate laboratory-safety, research-ethics and community/rights-holder approvals where relevant. Record reviewer, date, scope, score, corrections and unresolved issues.
+- Do not label a programme faculty-approved, accredited, professionally qualifying or degree-equivalent until the competent human/institutional authority has formally approved it.
 
 ### P3 — Close university operations gaps
 - Complete admissions/registration workflows, academic records, faculty authoring/review, advising/support, forum appeals and moderation controls.
@@ -135,7 +136,7 @@ A task is closed only when the register links to:
 ## 8. Known limitations after the 14 December 2026 audit
 
 - Repository presence, course counts and successful imports do not prove teaching quality.
-- All eight additional faculties now have daily teaching sequences across all seven years. The Year 3 and Year 4 pathways for Mathematics, Physics, Engineering, Chemistry, Biology, Arts & Humanities, Social Sciences and Business & Management have teaching-expansion files and two-pass internal review logs. Production database checks confirm 20 published lessons in each of these 16 course records; lesson-body lengths vary by course and still require substantive review rather than a character-count pass. Years 5–7 across all faculties still require technical verification and qualified human subject review. None of the 56 non-CS discipline-year combinations should be labelled academically complete solely because 20-day files exist.
+- All eight additional faculties now have daily teaching sequences across all seven years: 56 published courses and 1,128 instructional sections. Year 1–2, Year 3–4 and Year 5–7 teaching expansions have merged internal review and CI quality gates (PRs #123, #122 and #130). These are AI-assisted and automated checks, not qualified external peer review. Lesson-by-lesson technical execution, answer-key verification, source/licence validation, accessibility and qualified human subject review remain release gates. None of the 56 non-CS discipline-year combinations should be labelled academically complete solely because 20-day files exist.
 - Computer Science remains the first programme benchmark, but its 270 corpus sections still require substantive academic review and content corrections.
 - Forum implementation has a documented list of missing learner and delegated-moderation capabilities.
 - Render free-tier hosting may sleep and is not a public-scale capacity guarantee.
@@ -159,10 +160,11 @@ A task is closed only when the register links to:
 
 ## 10. Verified remediation progress — 14 December 2026
 
-### Year 3–4 multidisciplinary depth remediation
-- Mathematics, Physics, Engineering, Chemistry, Biology, Arts & Humanities, Social Sciences and Business & Management each have Year 3 and Year 4 teaching-expansion files and two-pass internal review logs.
-- Production checks confirm 20 published lessons in each of the 16 course records; the lesson-body lengths are substantive but vary and are not a proxy for academic correctness.
-- The review outcomes remain AI-assisted internal editorial checks. Qualified faculty, exercise-key verification, accessibility review, source/licence verification and discipline-specific safety sign-off remain outstanding.
+### Seven-year multidisciplinary curriculum expansion
+- Merged curriculum work covers Year 1–2 (PR #123), Year 3–4 (PR #122) and Year 5–7 (PR #130) across all eight additional faculties.
+- Production inventory: 63 published courses and 1,398 instructional sections across nine disciplines; the eight additional faculties account for 56 courses and 1,128 sections, while Computer Science accounts for 270 sections.
+- The curriculum quality gates include two internal review passes, lesson-structure and depth checks, evidence/deliverable requirements, HTTPS source checks, placeholder detection and applied-science safety framing.
+- These checks do not establish external peer review, complete technical execution, source/licence validity, accessibility compliance or accreditation. Qualified subject review and evidence-level verification remain outstanding.
 
 ### Mathematics depth remediation
 - Year 3: 20 production lesson records; minimum body length 2,373 characters; maximum 3,178.
