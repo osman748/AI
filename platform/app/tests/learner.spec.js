@@ -3,6 +3,8 @@ import { test, expect } from "@playwright/test";
 test("Nova opens as a multi-faculty university catalogue and learners can enrol", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Faculties and programmes" })).toBeVisible();
+  await expect(page.locator(".faculty-section")).toHaveCount(9);
+  await expect(page.locator(".course-card")).toHaveCount(63);
   await expect(page.getByText("Computer Science", { exact: true }).first()).toBeVisible();
   const course = page.locator(".course-card").filter({ hasText: "Computation and Language Engineering" });
   await expect(course).toBeVisible();
