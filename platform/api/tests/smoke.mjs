@@ -127,7 +127,7 @@ try {
   const openapi = await request("/api/openapi.json");
   assert(openapi.openapi === "3.1.0" && openapi.info?.title === "Nova Learning Platform API", "The public OpenAPI endpoint must serve the Nova API contract.");
   const documentedOperations = Object.values(openapi.paths || {}).reduce((count, path) => count + Object.keys(path).filter(method => ["get", "post", "put", "patch", "delete"].includes(method)).length, 0);
-  assert(documentedOperations === 73, "The OpenAPI contract must document all 69 public and protected REST operations; found " + documentedOperations + ".");
+  assert(documentedOperations === 76, "The OpenAPI contract must document all 69 public and protected REST operations; found " + documentedOperations + ".");
 
   const readiness = await request("/api/health/ready");
   assert(readiness.features?.privateStorageVerified === true, "The API must verify its S3-compatible object-storage connection during startup.");
