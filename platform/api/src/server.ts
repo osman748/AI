@@ -1857,7 +1857,7 @@ app.patch("/api/admin/users/:userId/role", authenticate, allowRoles("ADMIN"), as
     const admins = await prisma.user.count({ where: { role: "ADMIN" } });
     if (admins <= 1) return res.status(409).json({ error: "The final administrator account cannot be demoted." });
   }
-  const user = await prisma.user.update({ where: { id: target.id }, data: { role: parsed.data.role }, select: { id: true, name: true, email: true, role: true } });
+  const user = await prisma.user.update({ where: { id: target.id }, data: { role: parsed.data.role }, select: { id: true, name: true, email: true, role: true, emailVerifiedAt: true } });
   await audit(req, "USER_ROLE_CHANGED", "User", user.id, { previousRole: target.role, newRole: user.role });
   return res.json({ user });
 }));
