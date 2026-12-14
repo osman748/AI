@@ -1015,7 +1015,15 @@ const forumReportSchema = z.object({ targetType: z.enum(["THREAD", "REPLY"]), ta
 const requireCourseForumAccess = async (userId: string, category: { kind: string; courseId: string | null }) => {
   if (category.kind !== "COURSE" || !category.courseId) return true;
   const member = await prisma.user.findUnique({ where: { id: userId }, select: { role: true } });
-  if (member?.role === "ADMIN" || member?.role === "INSTRUCTOR") return true;
+  if (member?.role === "ADMIN") return true;
+  if (member?.role === "INSTRUCTOR") {
+    const assignment = await prisma.courseInstructor.findUnique({
+      where: { courseId_instructorId: { courseId: category.courseId, instructorId: userId } },
+      select: { id: true }
+    });
+    return Boolean(assignment);
+  }
+  if (member?.role !== "LEARNER") return false;
   const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId, courseId: category.courseId } }, select: { status: true } });
   return enrollment?.status === "ACTIVE" || enrollment?.status === "COMPLETED";
 };
@@ -1035,9 +1043,11 @@ app.post("/api/forums/policy/accept", authenticate, asyncRoute(async (req, res) 
 app.get("/api/forums", authenticate, asyncRoute(async (req, res) => {
   await ensureForumCategories();
   const member = await prisma.user.findUnique({ where: { id: req.user!.id }, select: { role: true } });
-  const courseIds = member?.role === "ADMIN" || member?.role === "INSTRUCTOR"
+  const courseIds = member?.role === "ADMIN"
     ? undefined
-    : (await prisma.enrollment.findMany({ where: { userId: req.user!.id, status: { in: ["ACTIVE", "COMPLETED"] } }, select: { courseId: true } })).map(item => item.courseId);
+    : member?.role === "INSTRUCTOR"
+      ? (await prisma.courseInstructor.findMany({ where: { instructorId: req.user!.id }, select: { courseId: true } })).map(item => item.courseId)
+      : (await prisma.enrollment.findMany({ where: { userId: req.user!.id, status: { in: ["ACTIVE", "COMPLETED"] } }, select: { courseId: true } })).map(item => item.courseId);
   const categories = await prisma.forumCategory.findMany({
     where: courseIds === undefined ? undefined : { OR: [{ kind: { not: "COURSE" } }, { courseId: { in: courseIds } }] },
     orderBy: [{ kind: "asc" }, { name: "asc" }],
