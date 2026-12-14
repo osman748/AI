@@ -44,6 +44,8 @@ Stakeholder map, value proposition and assumptions register.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
 **Applied business exercise:** Build a stakeholder map for a small organisation and compare value created for customers, employees, suppliers and the wider community. Identify a conflict between two stakeholder interests and explain how transparent governance could address it.
+
+**Evidence note:** Preserve the data source, period, calculation and assumptions so another learner can reproduce the business decision.
 ## Day 2: Entrepreneurship and opportunity validation
 
 **Estimated study time:** 75–100 minutes  
@@ -78,6 +80,8 @@ Opportunity canvas, interview guide and experiment plan.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
 **Applied business exercise:** Test a customer problem with a short interview guide and a simple demand estimate. Separate evidence of interest from evidence of willingness to pay and define a result that would cause the idea to change.
+
+**Evidence note:** Preserve the data source, period, calculation and assumptions so another learner can reproduce the business decision.
 ## Day 3: Accounting foundations and the accounting equation
 
 **Estimated study time:** 75–100 minutes  
@@ -112,6 +116,8 @@ Journal entries, ledger summary and balanced trial balance.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
 **Applied business exercise:** Record three transactions and show their effect on assets, liabilities and equity. Explain why every transaction must preserve the accounting equation and why source documents support the audit trail.
+
+**Evidence note:** Preserve the data source, period, calculation and assumptions so another learner can reproduce the business decision.
 ## Day 4: Financial statements: income, position and cash flows
 
 **Estimated study time:** 75–100 minutes  
@@ -146,6 +152,8 @@ Statement linkage diagram and financial-statement interpretation.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
 **Applied business exercise:** Reconcile a simplified income statement with a cash-flow summary. Identify a credit sale and a non-cash expense and explain why profit and cash are different measures.
+
+**Evidence note:** Preserve the data source, period, calculation and assumptions so another learner can reproduce the business decision.
 ## Day 5: Budgeting, cost behaviour and break-even analysis
 
 **Estimated study time:** 75–100 minutes  
@@ -180,6 +188,8 @@ Budget, break-even calculation and sensitivity note.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
 **Applied business exercise:** Calculate contribution and break-even volume, then test a lower selling price and higher variable cost. Explain how capacity and quality constraints affect the decision.
+
+**Evidence note:** Preserve the data source, period, calculation and assumptions so another learner can reproduce the business decision.
 ## Day 6: Management functions and organisational design
 
 **Estimated study time:** 75–100 minutes  
@@ -214,6 +224,8 @@ Organisation chart, responsibility matrix and trade-off analysis.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
 **Applied business exercise:** Compare functional and divisional organisation structures for a growing firm. Identify decision rights, coordination costs and the risk of unclear accountability.
+
+**Evidence note:** Preserve the data source, period, calculation and assumptions so another learner can reproduce the business decision.
 ## Day 7: Leadership, motivation and organisational behaviour
 
 **Estimated study time:** 75–100 minutes  
@@ -248,6 +260,8 @@ Case analysis and performance-measure design.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
 **Applied business exercise:** Compare leadership responses to a team conflict and identify how feedback, fairness and role clarity affect motivation. Protect employee privacy in any proposed measurement.
+
+**Evidence note:** Preserve the data source, period, calculation and assumptions so another learner can reproduce the business decision.
 ## Day 8: Marketing strategy, segmentation and positioning
 
 **Estimated study time:** 75–100 minutes  
@@ -282,6 +296,8 @@ Segmentation table, positioning statement and marketing-mix plan.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
 **Applied business exercise:** Define a target segment and value proposition using customer needs and evidence. Explain how positioning differs from a slogan and how competitors may respond.
+
+**Evidence note:** Preserve the data source, period, calculation and assumptions so another learner can reproduce the business decision.
 ## Day 9: Customer research, service design and retention
 
 **Estimated study time:** 75–100 minutes  
@@ -316,6 +332,8 @@ Journey map, service blueprint and improvement experiment.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
 **Applied business exercise:** Map the customer journey and identify one friction point. Propose a service improvement and a measure of retention or satisfaction that does not rely only on clicks.
+
+**Evidence note:** Preserve the data source, period, calculation and assumptions so another learner can reproduce the business decision.
 ## Day 10: Pricing, revenue models and unit economics
 
 **Estimated study time:** 75–100 minutes  
@@ -350,6 +368,8 @@ Pricing rationale, unit-economics spreadsheet and sensitivity analysis.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
 **Applied business exercise:** Calculate unit contribution and customer acquisition cost from a small dataset. Explain how churn and repeat purchase change the revenue model.
+
+**Evidence note:** Preserve the data source, period, calculation and assumptions so another learner can reproduce the business decision.
 ## Day 11: Operations management and process improvement
 
 **Estimated study time:** 75–100 minutes  
@@ -384,6 +404,8 @@ Process map, bottleneck analysis and improvement plan.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
 **Applied business exercise:** Map a process from input to output and identify the bottleneck. Compare a process improvement with an extra capacity option using quality and lead-time measures.
+
+**Evidence note:** Preserve the data source, period, calculation and assumptions so another learner can reproduce the business decision.
 ## Day 12: Supply chain, procurement and inventory
 
 **Estimated study time:** 75–100 minutes  
@@ -418,6 +440,8 @@ Reorder-point calculation and supplier evaluation matrix.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
 **Applied business exercise:** Calculate a reorder point and compare two supplier options using lead time, reliability and total cost. Explain how a disruption could affect service.
+
+**Evidence note:** Preserve the data source, period, calculation and assumptions so another learner can reproduce the business decision.
 ## Day 13: Human resources, inclusion and employment practice
 
 **Estimated study time:** 75–100 minutes  
@@ -452,6 +476,8 @@ Role profile, interview rubric and onboarding plan.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
 **Applied business exercise:** Design a fair recruitment process with job-related criteria, structured interviews and accessibility safeguards. Identify how employment rules should be checked in the relevant jurisdiction.
+
+**Evidence note:** Preserve the data source, period, calculation and assumptions so another learner can reproduce the business decision.
 ## Day 14: Project management and delivery governance
 
 **Estimated study time:** 75–100 minutes  
@@ -486,6 +512,8 @@ Project plan, dependency map and change-control record.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
 **Applied business exercise:** Create a simple project schedule with milestones, dependencies, owner and risk. Explain how a change request should be assessed for scope, time, cost and quality.
+
+**Evidence note:** Preserve the data source, period, calculation and assumptions so another learner can reproduce the business decision.
 ## Day 15: Business finance and investment decisions
 
 **Estimated study time:** 75–100 minutes  
@@ -520,6 +548,8 @@ NPV model, assumptions register and sensitivity analysis.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
 **Applied business exercise:** Compare debt and equity financing in terms of repayment, control, dilution and risk. Treat the numbers as classroom scenarios rather than a recommendation to borrow or invest.
+
+**Evidence note:** Preserve the data source, period, calculation and assumptions so another learner can reproduce the business decision.
 ## Day 16: Business ethics, governance and legal context
 
 **Estimated study time:** 75–100 minutes  
@@ -554,6 +584,8 @@ Ethics decision record and governance responsibility map.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
 **Applied business exercise:** Analyse a conflict-of-interest scenario and identify disclosure, escalation and recordkeeping controls. Distinguish ethical responsibility from minimum legal compliance.
+
+**Evidence note:** Preserve the data source, period, calculation and assumptions so another learner can reproduce the business decision.
 ## Day 17: Business analytics and evidence-based decisions
 
 **Estimated study time:** 75–100 minutes  
@@ -588,6 +620,8 @@ KPI tree, dashboard mock-up and evidence-based decision memo.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
 **Applied business exercise:** Use a small dataset to calculate a business indicator and explain its limitations. Identify the source, time period and missing data before making a recommendation.
+
+**Evidence note:** Preserve the data source, period, calculation and assumptions so another learner can reproduce the business decision.
 ## Day 18: Digital business, platforms and cybersecurity basics
 
 **Estimated study time:** 75–100 minutes  
@@ -622,6 +656,8 @@ Platform model, data-flow diagram and digital risk register.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
 **Applied business exercise:** Map a digital customer journey and identify account, payment and data-security risks. Explain why access control, backups and staff awareness matter.
+
+**Evidence note:** Preserve the data source, period, calculation and assumptions so another learner can reproduce the business decision.
 ## Day 19: Sustainability, responsible business and impact measurement
 
 **Estimated study time:** 75–100 minutes  
@@ -656,6 +692,8 @@ Value-chain map, impact matrix and transparent trade-off memo.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
 **Applied business exercise:** Compare two sustainability measures using a clear functional unit and boundary. Identify a trade-off and avoid claims that cannot be supported by the data.
+
+**Evidence note:** Preserve the data source, period, calculation and assumptions so another learner can reproduce the business decision.
 ## Day 20: Integrated business plan and venture capstone
 
 **Estimated study time:** 75–100 minutes  
@@ -700,3 +738,5 @@ Business plan, financial model, risk register and validation roadmap. Rubric: cu
 **Academic integrity:** Distinguish forecasts from actual results. Cite data and sources. Verify local laws and licences; do not present classroom models as professional accounting, investment or legal advice.
 
 **Applied business exercise:** Present an integrated venture plan with customer evidence, unit economics, operations, governance and risk. State the strongest uncertainty and the next test needed before scaling.
+
+**Evidence note:** Preserve the data source, period, calculation and assumptions so another learner can reproduce the business decision.
