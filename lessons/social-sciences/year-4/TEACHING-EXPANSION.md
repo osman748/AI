@@ -42,6 +42,8 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Reporting note:** Label the estimand and target population in the first paragraph of any result summary.
 
+**Reproducibility note:** Preserve a reproducible record of the analytic decisions and the evidence that supports the final interpretation.
+
 ## Day 02: Regression, confounding and model specification
 
 **Learning outcomes:** Interpret linear regression; distinguish confounding from mediation; evaluate functional form and omitted-variable bias.
@@ -71,6 +73,8 @@ Every study must define its target population, unit of analysis, time period, es
 **Further inquiry:** Re-estimate with a defensible alternative specification and explain whether the substantive conclusion changes.
 
 **Reporting note:** Include the unit of analysis and uncertainty estimate beside every coefficient.
+
+**Reproducibility note:** Preserve a reproducible record of the analytic decisions and the evidence that supports the final interpretation.
 
 ## Day 03: Randomised experiments and field-trial design
 
@@ -102,6 +106,8 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Reporting note:** Report assignment, attrition and deviations from the pre-specified protocol.
 
+**Reproducibility note:** Preserve a reproducible record of the analytic decisions and the evidence that supports the final interpretation.
+
 ## Day 04: Quasi-experiments: difference-in-differences and event studies
 
 **Learning outcomes:** Explain difference-in-differences; state parallel-trends assumptions; interpret event-study coefficients cautiously.
@@ -131,6 +137,8 @@ Every study must define its target population, unit of analysis, time period, es
 **Further inquiry:** Compare a second comparison group and explain whether it makes the parallel-trends assumption more plausible.
 
 **Reporting note:** Display the pre-period evidence and identify the comparison group explicitly.
+
+**Reproducibility note:** Preserve a reproducible record of the analytic decisions and the evidence that supports the final interpretation.
 
 ## Day 05: Instrumental variables, regression discontinuity and natural experiments
 
@@ -162,6 +170,8 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Reporting note:** State the local nature of the estimate and the assumptions behind it.
 
+**Reproducibility note:** Preserve a reproducible record of the analytic decisions and the evidence that supports the final interpretation.
+
 ## Day 06: Survey sampling, weighting and measurement error
 
 **Learning outcomes:** Distinguish probability and non-probability samples; calculate basic weights; assess nonresponse and measurement error.
@@ -191,6 +201,8 @@ Every study must define its target population, unit of analysis, time period, es
 **Further inquiry:** Identify a population missing from the frame and explain how its exclusion changes the target of inference.
 
 **Reporting note:** Report the sampling frame, weights and field dates with the estimate.
+
+**Reproducibility note:** Preserve a reproducible record of the analytic decisions and the evidence that supports the final interpretation.
 
 ## Day 07: Qualitative research, ethnography and interpretive validity
 
@@ -222,6 +234,8 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Reporting note:** Separate participant words, field observation and researcher interpretation.
 
+**Reproducibility note:** Preserve a reproducible record of the analytic decisions and the evidence that supports the final interpretation.
+
 ## Day 08: Mixed methods and integration
 
 **Learning outcomes:** Distinguish convergent, explanatory sequential and exploratory sequential designs; plan how qualitative and quantitative evidence will be integrated.
@@ -251,6 +265,8 @@ Every study must define its target population, unit of analysis, time period, es
 **Further inquiry:** Identify a discrepancy that should lead to revising the research question rather than selecting only the preferred result.
 
 **Reporting note:** Explain how each method changes the interpretation of the other.
+
+**Reproducibility note:** Preserve a reproducible record of the analytic decisions and the evidence that supports the final interpretation.
 
 ## Day 09: Measurement, construct validity and scale development
 
@@ -282,6 +298,8 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Reporting note:** State the indicator definition and its cross-group limitations.
 
+**Reproducibility note:** Preserve a reproducible record of the analytic decisions and the evidence that supports the final interpretation.
+
 ## Day 10: Social stratification, inequality and intersectionality
 
 **Learning outcomes:** Compare income, wealth and multidimensional inequality; explain intersectionality and limits of aggregate indicators.
@@ -311,6 +329,8 @@ Every study must define its target population, unit of analysis, time period, es
 **Further inquiry:** Explain how a different category definition could alter the observed intersectional pattern.
 
 **Reporting note:** Protect identities where small-cell combinations could reveal a person.
+
+**Reproducibility note:** Preserve a reproducible record of the analytic decisions and the evidence that supports the final interpretation.
 
 ## Day 11: Migration, urbanisation and population change
 
@@ -342,6 +362,8 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Reporting note:** Keep aggregate patterns separate from claims about individuals.
 
+**Reproducibility note:** Preserve a reproducible record of the analytic decisions and the evidence that supports the final interpretation.
+
 ## Day 12: Political economy, institutions and development
 
 **Learning outcomes:** Analyse institutions, incentives and power in development; distinguish growth, structural transformation and human development.
@@ -371,6 +393,8 @@ Every study must define its target population, unit of analysis, time period, es
 **Further inquiry:** Identify a source that could challenge the assumed incentive or influence of one actor.
 
 **Reporting note:** Attribute claims about interests and incentives to the supporting evidence.
+
+**Reproducibility note:** Preserve a reproducible record of the analytic decisions and the evidence that supports the final interpretation.
 
 ## Day 13: Public policy design, implementation and evaluation
 
@@ -402,6 +426,8 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Reporting note:** Report outcomes and unintended consequences, not output counts alone.
 
+**Reproducibility note:** Preserve a reproducible record of the analytic decisions and the evidence that supports the final interpretation.
+
 ## Day 14: Governance, accountability and corruption research
 
 **Learning outcomes:** Compare vertical, horizontal and social accountability; analyse corruption risks without assuming every irregularity has the same cause.
@@ -431,6 +457,8 @@ Every study must define its target population, unit of analysis, time period, es
 **Further inquiry:** Identify a public record that could resolve an ambiguity without repeating an unverified allegation.
 
 **Reporting note:** Use neutral language and link each conclusion to a verifiable record.
+
+**Reproducibility note:** Preserve a reproducible record of the analytic decisions and the evidence that supports the final interpretation.
 
 ## Day 15: Social movements, collective action and civil society
 
@@ -462,6 +490,8 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Reporting note:** State what the participation measure does not capture.
 
+**Reproducibility note:** Preserve a reproducible record of the analytic decisions and the evidence that supports the final interpretation.
+
 ## Day 16: Computational social science and digital trace data
 
 **Learning outcomes:** Assess digital trace data; explain platform selection bias, privacy and algorithmic mediation; distinguish prediction from explanation.
@@ -491,6 +521,8 @@ Every study must define its target population, unit of analysis, time period, es
 **Further inquiry:** Identify a privacy-preserving aggregation level that still answers the research question.
 
 **Reporting note:** Describe the privacy risk and the chosen aggregation level.
+
+**Reproducibility note:** Preserve a reproducible record of the analytic decisions and the evidence that supports the final interpretation.
 
 ## Day 17: Statistics, uncertainty and transparent inference
 
@@ -522,6 +554,8 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Reporting note:** Report uncertainty and practical significance together.
 
+**Reproducibility note:** Preserve a reproducible record of the analytic decisions and the evidence that supports the final interpretation.
+
 ## Day 18: Research ethics, privacy and community accountability
 
 **Learning outcomes:** Apply informed consent, confidentiality, data minimisation and risk-benefit review; explain power and reciprocity in community research.
@@ -552,6 +586,8 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Reporting note:** Document consent scope, retention and secondary-use restrictions.
 
+**Reproducibility note:** Preserve a reproducible record of the analytic decisions and the evidence that supports the final interpretation.
+
 ## Day 19: Comparative politics, institutions and policy implementation
 
 **Learning outcomes:** Compare political institutions across cases; distinguish most-similar and most-different case designs; analyse policy implementation and institutional variation.
@@ -581,6 +617,8 @@ Every study must define its target population, unit of analysis, time period, es
 **Further inquiry:** Identify a historical difference that limits the comparability of the two cases.
 
 **Reporting note:** State the contextual limits of the comparison.
+
+**Reproducibility note:** Preserve a reproducible record of the analytic decisions and the evidence that supports the final interpretation.
 
 ## Day 20: Integrated causal policy and social-research capstone
 
@@ -638,3 +676,5 @@ Hernán and Robins' Causal Inference: What If is freely available online. OpenIn
 **Further inquiry:** State one recommendation that should be deferred until the missing evidence is obtained.
 
 **Reporting note:** Distinguish evidence-based recommendation from provisional proposal.
+
+**Reproducibility note:** Preserve a reproducible record of the analytic decisions and the evidence that supports the final interpretation.
