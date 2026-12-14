@@ -2,6 +2,62 @@ import { readFile } from "node:fs/promises";
 
 const courses = [
   {
+    discipline: "Year 4 Business & Management",
+    importerKey: "Business & Management",
+    file: "lessons/business-management/year-4/TEACHING-EXPANSION.md",
+    importerPath: "lessons/business-management/year-4/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 4 Social Sciences",
+    importerKey: "Social Sciences",
+    file: "lessons/social-sciences/year-4/TEACHING-EXPANSION.md",
+    importerPath: "lessons/social-sciences/year-4/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 4 Arts & Humanities",
+    importerKey: "Arts & Humanities",
+    file: "lessons/arts-humanities/year-4/TEACHING-EXPANSION.md",
+    importerPath: "lessons/arts-humanities/year-4/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 4 Biology",
+    importerKey: "Biology",
+    file: "lessons/biology/year-4/TEACHING-EXPANSION.md",
+    importerPath: "lessons/biology/year-4/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 4 Chemistry",
+    importerKey: "Chemistry",
+    file: "lessons/chemistry/year-4/TEACHING-EXPANSION.md",
+    importerPath: "lessons/chemistry/year-4/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 4 Engineering",
+    importerKey: "Engineering",
+    file: "lessons/engineering/year-4/TEACHING-EXPANSION.md",
+    importerPath: "lessons/engineering/year-4/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 4 Physics",
+    importerKey: "Physics",
+    file: "lessons/physics/year-4/TEACHING-EXPANSION.md",
+    importerPath: "lessons/physics/year-4/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 4 Mathematics",
+    importerKey: "Mathematics",
+    file: "lessons/mathematics/year-4/TEACHING-EXPANSION.md",
+    importerPath: "lessons/mathematics/year-4/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
     discipline: "Mathematics",
     file: "lessons/mathematics/year-3/TEACHING-EXPANSION.md",
     importerPath: "lessons/mathematics/year-3/TEACHING-EXPANSION.md",
@@ -79,7 +135,8 @@ for (const course of courses) {
       failures.push(`${course.discipline} ${title}: generic placeholder language detected`);
     }
   }
-  const importerKey = /^[A-Za-z_$][\w$]*$/.test(course.discipline) ? course.discipline : JSON.stringify(course.discipline);
+  const key = course.importerKey || course.discipline;
+  const importerKey = /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(key) ? key : JSON.stringify(key);
   const mapped = importer.includes(`${importerKey}: "${course.importerPath}"`);
   if (!mapped) failures.push(`${course.discipline}: importer mapping is missing`);
   console.log(`${course.discipline}: ${sections.length}/20 daily lessons; ${sections.filter(section => section.includes("**Self-check answer:**") && section.includes("**Study references:**")).length}/20 answer-and-reference complete.`);
