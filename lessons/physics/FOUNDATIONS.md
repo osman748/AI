@@ -25,6 +25,11 @@ This first-year pathway builds a quantitative model of the physical world, from 
 1. NIST, SI units and the International System of Units: https://www.nist.gov/pml/owm/metric-si/si-units (free official reference; public technical information, but verify reuse notices for reproduced material).
 2. OpenStax, *University Physics Volume 1*, units and measurement: https://openstax.org/details/books/university-physics-volume-1 (free-to-read textbook; check the edition's licence before reuse).
 
+**Further practice:** Convert a measurement between SI units and propagate a stated instrument resolution into a derived quantity. Compare random scatter with a systematic offset and explain why calibration and repeated readings address different sources of uncertainty.
+
+**Evidence:** Submit the unit conversion, uncertainty calculation and calibration explanation.
+
+**Instructor extension:** Ask learners to repeat the uncertainty calculation with a calibration offset and explain why taking more readings does not remove systematic bias. Require them to report the measurement range and traceability of the reference instrument.
 ## Day 2: One-dimensional motion and graphs
 
 **Learning outcomes.** Interpret position, displacement, velocity and acceleration; read motion graphs; use constant-acceleration equations with consistent sign conventions.
@@ -45,6 +50,11 @@ This first-year pathway builds a quantitative model of the physical world, from 
 1. OpenStax, *University Physics Volume 1*, motion along a straight line: https://openstax.org/details/books/university-physics-volume-1 (free-to-read; verify licence and chapter numbering).
 2. MIT OpenCourseWare, 8.01SC Classical Mechanics, kinematics: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/ (free course materials; item-level reuse terms apply).
 
+**Further practice:** Interpret position–time, velocity–time and acceleration–time graphs for the same motion. Calculate displacement from signed area and explain why distance and displacement can differ.
+
+**Evidence:** Submit all three motion graphs and displacement/velocity calculations.
+
+**Instructor extension:** Ask learners to differentiate the position function and integrate the velocity graph, then compare both routes. Discuss sign conventions and why the area under a velocity curve is displacement rather than total distance.
 ## Day 3: Vectors and two-dimensional motion
 
 **Learning outcomes.** Resolve vectors into components; add vectors; model projectile motion; distinguish horizontal and vertical motion.
@@ -65,6 +75,11 @@ This first-year pathway builds a quantitative model of the physical world, from 
 1. OpenStax, *University Physics Volume 1*, vectors and projectile motion: https://openstax.org/details/books/university-physics-volume-1 (free-to-read; confirm the relevant chapter and licence).
 2. PhET, Projectile Motion interactive simulation: https://phet.colorado.edu/en/simulations/projectile-motion (free browser simulation; review the current use and attribution terms).
 
+**Further practice:** Resolve a projectile's velocity into horizontal and vertical components and calculate its position at a stated time. Explain why horizontal and vertical motions share time but have different accelerations.
+
+**Evidence:** Submit the component diagram, trajectory calculation and time interpretation.
+
+**Instructor extension:** Change the launch angle while keeping speed fixed and compare range and maximum height. Ask learners to state which conclusions depend on equal launch and landing heights and negligible air resistance.
 ## Day 4: Newton's laws and free-body diagrams
 
 **Learning outcomes.** State Newton's three laws; draw free-body diagrams; apply ΣF = ma; distinguish action-reaction pairs from balanced forces.
@@ -85,6 +100,11 @@ This first-year pathway builds a quantitative model of the physical world, from 
 1. OpenStax, *University Physics Volume 1*, Newton's laws of motion: https://openstax.org/details/books/university-physics-volume-1 (free-to-read; verify licence).
 2. MIT OpenCourseWare, 8.01SC Classical Mechanics, Newton's laws and forces: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/ (free course materials; item-level terms apply).
 
+**Further practice:** Draw a free-body diagram for an object on an incline and resolve weight into parallel and perpendicular components. Explain how an omitted normal force or incorrect friction direction changes the result.
+
+**Evidence:** Submit the free-body diagram, force components and friction reasoning.
+
+**Instructor extension:** Compare the same object on two incline angles and identify the threshold for impending motion. Ask learners to justify the friction direction from the tendency of relative motion.
 ## Day 5: Friction, circular motion and constraints
 
 **Learning outcomes.** Distinguish static and kinetic friction; calculate centripetal acceleration; analyse constrained motion; avoid treating centripetal force as an additional interaction.
@@ -105,6 +125,11 @@ This first-year pathway builds a quantitative model of the physical world, from 
 1. OpenStax, *University Physics Volume 1*, friction and uniform circular motion: https://openstax.org/details/books/university-physics-volume-1 (free-to-read; check licence).
 2. PhET, Forces and Motion: Basics simulation: https://phet.colorado.edu/en/simulations/forces-and-motion-basics (free browser simulation; verify attribution terms).
 
+**Further practice:** Compare static and kinetic friction in a circular-motion scenario. Identify the maximum available centripetal force and explain what happens when the required force exceeds it.
+
+**Evidence:** Submit the force comparison, circular-motion calculation and limiting condition.
+
+**Instructor extension:** Compare the required centripetal force with the maximum static friction available. Ask learners to identify the speed at which the object can no longer follow the circular path.
 ## Day 6: Work, energy and power
 
 **Learning outcomes.** Calculate work by a constant force; use kinetic and potential energy; apply conservation of energy; interpret power and efficiency.
@@ -125,6 +150,11 @@ This first-year pathway builds a quantitative model of the physical world, from 
 1. OpenStax, *University Physics Volume 1*, work and kinetic energy: https://openstax.org/details/books/university-physics-volume-1 (free-to-read; verify licence).
 2. MIT OpenCourseWare, 8.01SC Classical Mechanics, work and energy: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/ (free course materials; item-level reuse terms apply).
 
+**Further practice:** Calculate work from a variable force using an area or integral and compare it with the change in kinetic energy. Identify conservative and non-conservative work in the system.
+
+**Evidence:** Submit the work calculation and energy balance with system boundary.
+
+**Instructor extension:** Compare a constant force with a position-dependent force over the same displacement. Ask learners to explain why the area under the force–displacement graph gives work and how negative work changes mechanical energy.
 ## Day 7: Momentum, impulse and collisions
 
 **Learning outcomes.** Define momentum and impulse; apply momentum conservation; distinguish elastic and inelastic collisions; analyse external impulse.
@@ -145,6 +175,11 @@ This first-year pathway builds a quantitative model of the physical world, from 
 1. OpenStax, *University Physics Volume 1*, linear momentum and collisions: https://openstax.org/details/books/university-physics-volume-1 (free-to-read; check licence).
 2. PhET, Collision Lab: https://phet.colorado.edu/en/simulations/collision-lab (free browser simulation; verify current attribution and use terms).
 
+**Further practice:** Use impulse to estimate the average force during a collision and compare elastic and inelastic outcomes. Explain why momentum conservation can hold while kinetic energy decreases.
+
+**Evidence:** Submit the impulse calculation and momentum/energy comparison.
+
+**Instructor extension:** Compare a collision in which objects stick together with one in which they rebound. Require a momentum diagram before and after impact and a clear statement of the external impulse assumption.
 ## Day 8: Rotational motion and torque
 
 **Learning outcomes.** Relate angular and linear quantities; calculate torque; apply rotational dynamics; interpret moment of inertia.
@@ -165,6 +200,11 @@ This first-year pathway builds a quantitative model of the physical world, from 
 1. OpenStax, *University Physics Volume 1*, fixed-axis rotation and torque: https://openstax.org/details/books/university-physics-volume-1 (free-to-read; verify licence).
 2. MIT OpenCourseWare, 8.01SC Classical Mechanics, rotational dynamics: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/ (free course materials; item-level terms apply).
 
+**Further practice:** Calculate torque from a force applied at an angle and compare clockwise and anticlockwise contributions. Identify the pivot and explain how the lever arm affects rotational equilibrium.
+
+**Evidence:** Submit the torque diagram and rotational-equilibrium calculation.
+
+**Instructor extension:** Ask learners to calculate torque about a second pivot and explain why equilibrium is independent of the chosen reference point when all forces are included.
 ## Day 9: Gravitation and orbital motion
 
 **Learning outcomes.** Apply Newton's law of gravitation; distinguish gravitational field from force; model circular orbits; explain why orbital motion is continuous free fall.
@@ -185,6 +225,11 @@ This first-year pathway builds a quantitative model of the physical world, from 
 1. OpenStax, *University Physics Volume 1*, gravitation: https://openstax.org/details/books/university-physics-volume-1 (free-to-read; check licence).
 2. NASA, Basics of Space Flight, orbital mechanics reference: https://science.nasa.gov/learn/basics-of-space-flight/ (free educational resource; check page-specific reuse notices).
 
+**Further practice:** Use Newton's law of gravitation to compare orbital speed at two radii. Explain how gravitational potential energy changes with distance and why circular-orbit assumptions matter.
+
+**Evidence:** Submit the orbital calculation and gravitational-energy explanation.
+
+**Instructor extension:** Compare two orbital radii and explain how orbital period changes. Ask learners to distinguish gravitational force, field strength and potential energy.
 ## Day 10: Fluids, pressure and buoyancy
 
 **Learning outcomes.** Calculate pressure; apply hydrostatic pressure; use Archimedes' principle; distinguish density from specific weight.
@@ -205,6 +250,11 @@ This first-year pathway builds a quantitative model of the physical world, from 
 1. OpenStax, *University Physics Volume 1*, fluid statics and buoyancy: https://openstax.org/details/books/university-physics-volume-1 (free-to-read; verify licence).
 2. PhET, Under Pressure simulation: https://phet.colorado.edu/en/simulations/under-pressure (free browser simulation; review current terms).
 
+**Further practice:** Calculate pressure at depth and buoyant force for a submerged object. Compare floating and sinking conditions using average density and displaced-fluid volume.
+
+**Evidence:** Submit the pressure/buoyancy calculation and floating condition.
+
+**Instructor extension:** Compare an object with average density below and above the fluid density. Ask learners to identify the displaced volume and explain why buoyancy equals the weight of displaced fluid.
 ## Day 11: Oscillations, simple harmonic motion and waves
 
 **Learning outcomes.** Describe periodic motion; use amplitude, period and frequency; relate restoring force to simple harmonic motion; interpret wave speed.
@@ -225,6 +275,11 @@ This first-year pathway builds a quantitative model of the physical world, from 
 1. OpenStax, *University Physics Volume 1*, oscillations and waves: https://openstax.org/details/books/university-physics-volume-1 (free-to-read; verify licence).
 2. PhET, Masses and Springs simulation: https://phet.colorado.edu/en/simulations/masses-and-springs (free browser simulation; check attribution terms).
 
+**Further practice:** Determine the period of a simple pendulum for a stated length and compare with a spring oscillator. Explain the small-angle approximation and energy exchange between kinetic and potential forms.
+
+**Evidence:** Submit the period calculation and small-angle assumption note.
+
+**Instructor extension:** Compare a pendulum's period at small and larger amplitudes and discuss when the small-angle approximation begins to fail. Ask learners to track total mechanical energy.
 ## Day 12: Sound, resonance and wave behaviour
 
 **Learning outcomes.** Relate sound frequency to pitch and amplitude to intensity; calculate wave behaviour; explain resonance, standing waves and Doppler shift qualitatively.
@@ -245,6 +300,11 @@ This first-year pathway builds a quantitative model of the physical world, from 
 1. OpenStax, *University Physics Volume 1*, sound and wave interference: https://openstax.org/details/books/university-physics-volume-1 (free-to-read; verify licence).
 2. PhET, Wave Interference simulation: https://phet.colorado.edu/en/simulations/wave-interference (free browser simulation; verify current terms).
 
+**Further practice:** Compare standing-wave modes on a string with resonance in an air column. Identify nodes and antinodes and explain how boundary conditions determine allowed frequencies.
+
+**Evidence:** Submit the mode diagram and boundary-condition explanation.
+
+**Instructor extension:** Ask learners to predict how changing string tension or length shifts the allowed standing-wave frequencies. Include the distinction between a driven resonance and a free normal mode.
 ## Day 13: Temperature, heat and thermal expansion
 
 **Learning outcomes.** Distinguish temperature from heat transfer; convert temperature scales; calculate thermal expansion; interpret specific heat capacity.
@@ -265,6 +325,11 @@ This first-year pathway builds a quantitative model of the physical world, from 
 1. OpenStax, *University Physics Volume 2*, temperature and heat: https://openstax.org/details/books/university-physics-volume-2 (free-to-read; verify licence).
 2. NIST, temperature measurement and thermodynamic temperature: https://www.nist.gov/pml/owm/si-units-temperature (free official reference; check reuse notices).
 
+**Further practice:** Calculate heat transfer using mass, specific heat and temperature change, then compare linear thermal expansion with a real structural allowance. State the material and temperature range.
+
+**Evidence:** Submit the heat/expansion calculation and material assumptions.
+
+**Instructor extension:** Compare two materials with different expansion coefficients and explain how a constrained joint can develop thermal stress. State why the free-expansion formula is not enough for a restrained structure.
 ## Day 14: First law of thermodynamics and heat engines
 
 **Learning outcomes.** Apply energy conservation to thermal systems; distinguish heat and work; interpret internal energy; calculate ideal efficiency limits.
@@ -285,6 +350,11 @@ This first-year pathway builds a quantitative model of the physical world, from 
 1. OpenStax, *University Physics Volume 2*, the first law of thermodynamics and heat engines: https://openstax.org/details/books/university-physics-volume-2 (free-to-read; verify licence).
 2. MIT OpenCourseWare, thermodynamics course materials: https://ocw.mit.edu/search/?q=thermodynamics (free course materials; choose a relevant course and check item-level reuse terms).
 
+**Further practice:** Apply the first law to a gas process and compare heat-engine efficiency with a reversible upper bound. Explain why waste heat cannot be eliminated in a real cyclic engine.
+
+**Evidence:** Submit the first-law balance and engine-efficiency comparison.
+
+**Instructor extension:** Compare an idealised cycle with one including friction and finite temperature differences. Ask learners to identify entropy generation and why it reduces useful work.
 ## Day 15: Electrostatics and electric fields
 
 **Learning outcomes.** Apply Coulomb's law; distinguish electric force from electric field; use superposition; interpret electric potential energy and voltage.
@@ -305,6 +375,11 @@ This first-year pathway builds a quantitative model of the physical world, from 
 1. OpenStax, *University Physics Volume 2*, electric charges and fields: https://openstax.org/details/books/university-physics-volume-2 (free-to-read; verify licence).
 2. PhET, Charges and Fields simulation: https://phet.colorado.edu/en/simulations/charges-and-fields (free browser simulation; review current terms).
 
+**Further practice:** Calculate electric field from two point charges and sketch the direction at a test point. Compare the field with the force on positive and negative test charges.
+
+**Evidence:** Submit the electric-field sketch and force-direction explanation.
+
+**Instructor extension:** Ask learners to compare field superposition with potential superposition and explain why one is vector addition and the other scalar addition.
 ## Day 16: Electric potential, current and DC circuits
 
 **Learning outcomes.** Relate voltage, current and resistance; apply Ohm's law; analyse series and parallel circuits; use Kirchhoff's rules.
@@ -325,6 +400,11 @@ This first-year pathway builds a quantitative model of the physical world, from 
 1. OpenStax, *University Physics Volume 2*, current, resistance and direct-current circuits: https://openstax.org/details/books/university-physics-volume-2 (free-to-read; verify licence).
 2. PhET, Circuit Construction Kit: DC: https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc (free browser simulation; check attribution terms).
 
+**Further practice:** Solve a series/parallel DC circuit using Ohm's and Kirchhoff's laws. Calculate power and explain how internal resistance changes terminal voltage.
+
+**Evidence:** Submit the circuit solution, power calculation and resistance note.
+
+**Instructor extension:** Introduce a battery internal resistance and calculate terminal voltage at two currents. Ask learners to distinguish emf from terminal potential difference.
 ## Day 17: Magnetism and magnetic forces
 
 **Learning outcomes.** Interpret magnetic fields; calculate force on a moving charge or current-carrying wire; apply direction rules; explain the role of magnetic flux.
@@ -345,6 +425,11 @@ This first-year pathway builds a quantitative model of the physical world, from 
 1. OpenStax, *University Physics Volume 2*, magnetic forces and fields: https://openstax.org/details/books/university-physics-volume-2 (free-to-read; verify licence).
 2. MIT OpenCourseWare, 8.02 Electricity and Magnetism: https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2019/ (free course materials; item-specific reuse terms apply).
 
+**Further practice:** Calculate magnetic force on a current-carrying wire and compare force direction for reversed current. Explain the role of field orientation and the right-hand rule.
+
+**Evidence:** Submit the magnetic-force calculation and direction diagram.
+
+**Instructor extension:** Reverse the current and then reverse the magnetic field separately. Ask learners to predict the force direction in each case using a consistent coordinate system.
 ## Day 18: Electromagnetic induction and alternating current
 
 **Learning outcomes.** Explain Faraday's law and Lenz's law; calculate induced emf; distinguish AC from DC; connect induction to generators and transformers.
@@ -365,6 +450,11 @@ This first-year pathway builds a quantitative model of the physical world, from 
 1. OpenStax, *University Physics Volume 2*, electromagnetic induction: https://openstax.org/details/books/university-physics-volume-2 (free-to-read; verify licence).
 2. PhET, Faraday's Electromagnetic Lab: https://phet.colorado.edu/en/simulations/faradays-electromagnetic-lab (free browser simulation; check attribution terms).
 
+**Further practice:** Calculate induced emf from a changing magnetic flux and compare with a transformer ratio. Explain how frequency and coil turns affect an AC voltage.
+
+**Evidence:** Submit the flux/emf calculation and transformer comparison.
+
+**Instructor extension:** Compare the induced emf for a faster flux change and a larger coil. Ask learners to explain the sign using Lenz's law and the energy-conservation interpretation.
 ## Day 19: Geometrical optics and image formation
 
 **Learning outcomes.** Apply reflection and refraction laws; use the thin-lens equation; distinguish real and virtual images; interpret magnification.
@@ -385,6 +475,11 @@ This first-year pathway builds a quantitative model of the physical world, from 
 1. OpenStax, *University Physics Volume 3*, geometric optics and lenses: https://openstax.org/details/books/university-physics-volume-3 (free-to-read; verify licence).
 2. PhET, Geometric Optics simulation: https://phet.colorado.edu/en/simulations/geometric-optics (free browser simulation; check current attribution terms).
 
+**Further practice:** Construct a ray diagram for a converging lens and calculate image distance and magnification. Compare real and virtual images and state the sign convention.
+
+**Evidence:** Submit the ray diagram, image calculation and sign convention.
+
+**Instructor extension:** Change object distance across the focal point and ask learners to predict the transition from real to virtual image. Require a ray diagram before applying the lens equation.
 ## Day 20: Physics modelling capstone
 
 **Learning outcomes.** Define a physical system; select governing principles; derive and test a model; report uncertainty, assumptions and safety limits.
@@ -404,3 +499,9 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **References**
 1. OpenStax, *University Physics Volumes 1–3*, mechanics, thermodynamics, electricity, magnetism and optics: https://openstax.org/subjects/science (free-to-read textbook collection; select the relevant volume and verify its licence).
 2. MIT OpenCourseWare, introductory mechanics and electricity/magnetism course materials: https://ocw.mit.edu/search/?q=classical%20mechanics%20electricity%20magnetism (free course materials; identify the exact item and check its reuse terms).
+
+**Further practice:** Develop a physics model with equations, units, assumptions and a data comparison. Calculate residuals and identify whether the disagreement is due to measurement, approximation or model omission.
+
+**Evidence:** Submit the model, residual table, units and limitation statement.
+
+**Instructor extension:** Ask learners to identify the single assumption with the largest effect on the prediction and propose a measurement that could test it. The capstone should separate simulated from measured data.
