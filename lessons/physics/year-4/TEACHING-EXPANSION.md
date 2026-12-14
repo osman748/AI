@@ -352,6 +352,9 @@ Every derivation must state the coordinate system, units, material model, bounda
 
 **Evidence:** Submit a derivation or calculation with units, one diagram or model, and a short statement of assumptions and limitations.
 
+### Covariance, fields and experimental interpretation
+Electric and magnetic fields are frame-dependent components of the electromagnetic field tensor; a field that is purely electric in one inertial frame can include a magnetic component in another. The invariant combinations E²−c²B² and E·B (with convention-dependent tensor signs) provide frame-independent checks. Avoid treating the Lorentz transformation of E and B as independent scalar corrections: field components parallel and perpendicular to the relative velocity transform differently. **Worked reasoning:** analyse a simple uniform field under a boost parallel to one field direction, identify unchanged parallel components and transformed perpendicular components, and verify the invariants. **Evidence workshop:** compare a modern-physics claim with the actual observable, calibration chain, uncertainty budget and alternative explanations. For particle or nuclear measurements, distinguish detector counts from inferred physical quantities and account for background, efficiency and selection effects. **Exercise:** write a short evidence note separating direct observation, model-dependent reconstruction and theoretical interpretation.
+
 ## Day 18: Relativistic electrodynamics and modern-physics evidence
 
 **Learning outcomes:** Relate electric and magnetic fields across frames; explain the photoelectric effect and Compton scattering at an introductory level.
