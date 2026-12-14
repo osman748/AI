@@ -71,6 +71,7 @@ export default function ModerationQueue({ apiBase }) {
         <div><b>{submission.assignment.title}</b><span>{submission.assignment.course.title} · {submission.assignment.course.discipline} · Year {submission.assignment.course.year}</span></div>
         <strong>{submission.score}/{submission.assignment.maxPoints}</strong>
       </div>
+      <p><b>Marking brief:</b> {submission.assignment.instructions}</p>
       <p><b>Learner:</b> {submission.learner.name} · {submission.learner.email}</p>
       <p><b>Original grader:</b> {submission.grader?.name || "Unavailable"}</p>
       <div className="moderation-submission">{submission.content || "The learner submitted supporting attachments."}</div>
