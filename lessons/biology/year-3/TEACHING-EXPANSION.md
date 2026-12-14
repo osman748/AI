@@ -36,6 +36,8 @@ For every biological claim, identify the organism or biological system, level of
 
 **Evidence and critique:** Submit the cell-compartment map and micrograph annotation. Identify what the image directly shows and what requires functional evidence.
 
+**Model-limit check:** A micrograph is a sample from a preparation and may contain staining or fixation artefacts. Support claims about cell function with biochemical, imaging or perturbation evidence.
+
 ## Day 02: Membrane structure, transport and electrochemical gradients
 
 **Learning outcomes:** Explain membrane fluidity and selective permeability; compare diffusion, facilitated diffusion, osmosis and active transport; predict transport from gradients.
@@ -59,6 +61,8 @@ For every biological claim, identify the organism or biological system, level of
 **Extended worked application — membrane transport:** Compare diffusion, facilitated diffusion, active transport and osmosis across a selectively permeable membrane. Use a concentration gradient and membrane-potential diagram to predict net movement, then explain how an ion pump can maintain a gradient used by a secondary transporter. **Validation:** Track charge and concentration separately; transport direction depends on the electrochemical gradient, not concentration alone.
 
 **Evidence and critique:** Submit the transport comparison and electrochemical-gradient diagram. Explain the energy source for active transport and the direction of net ion movement.
+
+**Model-limit check:** The electrochemical gradient includes both concentration and electrical components. A concentration-only sketch can predict the wrong direction for charged solutes.
 
 ## Day 03: Protein structure, enzyme catalysis and kinetics
 
@@ -84,6 +88,8 @@ For every biological claim, identify the organism or biological system, level of
 
 **Evidence and critique:** Submit the rate fit, inhibitor comparison and residual check. Explain the model assumptions and the limits of interpreting Km.
 
+**Model-limit check:** Michaelis–Menten behaviour assumes an appropriate initial-rate regime and simplified enzyme kinetics. Cooperativity, substrate inhibition and enzyme instability may require another model.
+
 ## Day 04: Cellular respiration, ATP coupling and metabolic control
 
 **Learning outcomes:** Trace glycolysis, pyruvate oxidation, the citric-acid cycle and oxidative phosphorylation; distinguish substrate-level from oxidative phosphorylation; analyse ATP coupling.
@@ -107,6 +113,8 @@ For every biological claim, identify the organism or biological system, level of
 **Extended worked application — ATP coupling:** Build a simplified energy-accounting diagram for glycolysis, pyruvate oxidation, the citric-acid cycle and oxidative phosphorylation. Explain how electron carriers connect oxidation to proton-gradient formation and ATP synthesis. Compare the theoretical ATP yield with a realistic range and identify where shuttle systems and cell type matter. **Validation:** Avoid presenting one ATP yield as universal across organisms and conditions.
 
 **Evidence and critique:** Submit the ATP accounting diagram and a range-based yield explanation. Identify which stages and cell-specific shuttles affect the estimate.
+
+**Model-limit check:** ATP yield varies with organism, substrate and coupling efficiency. State the convention and avoid treating a single textbook value as a universal cellular constant.
 
 ## Day 05: Cell signalling, cell cycle and regulated cell death
 
@@ -132,6 +140,8 @@ For every biological claim, identify the organism or biological system, level of
 
 **Evidence and critique:** Submit the checkpoint map and regulator perturbation prediction. Distinguish cell-cycle arrest, apoptosis and uncontrolled proliferation.
 
+**Model-limit check:** Checkpoint proteins act in networks and depend on cell context. A single altered regulator may not reproduce a complex disease phenotype.
+
 ## Day 06: DNA structure, replication and genome integrity
 
 **Learning outcomes:** Explain DNA antiparallel structure and base pairing; outline semiconservative replication; analyse replication fidelity and DNA repair.
@@ -155,6 +165,8 @@ For every biological claim, identify the organism or biological system, level of
 **Extended worked application — replication fidelity:** Draw a replication fork and label leading/lagging strands, primers, polymerase direction and Okazaki-fragment processing. Explain how proofreading and mismatch repair reduce error, then estimate the effect of a hypothetical mutation rate across a stated genome size. **Validation:** Distinguish replication error, repair failure and mutation fixation; the observed mutation burden depends on cell division and selection.
 
 **Evidence and critique:** Submit the replication-fork diagram and mutation-rate calculation. Explain the roles of proofreading and repair.
+
+**Model-limit check:** Replication-fork diagrams simplify a coordinated protein complex. Mutation probability depends on repair, cell type, exposure and selection as well as polymerase fidelity.
 
 ## Day 07: Transcription, RNA processing and gene expression
 
@@ -180,6 +192,8 @@ For every biological claim, identify the organism or biological system, level of
 
 **Evidence and critique:** Submit the transcription map and promoter/transcription-factor comparison. State the organism and gene-regulation context.
 
+**Model-limit check:** Promoter activity depends on chromatin, transcription factors and cell context. A reporter assay may not reproduce the native genomic environment.
+
 ## Day 08: Translation, protein targeting and gene regulation
 
 **Learning outcomes:** Explain codon-based translation; describe ribosome function and protein targeting; compare transcriptional and post-transcriptional regulation.
@@ -203,6 +217,8 @@ For every biological claim, identify the organism or biological system, level of
 **Extended worked application — translation and targeting:** Follow an mRNA from ribosome initiation to polypeptide synthesis and protein targeting. Explain how a signal peptide can direct a nascent chain toward the endoplasmic reticulum and how a codon change may be synonymous, missense or nonsense. **Validation:** Check reading frame and codon table, and distinguish predicted sequence consequence from measured protein abundance or activity.
 
 **Evidence and critique:** Submit the translation and targeting pathway with codon consequence. Identify which predictions require protein-level confirmation.
+
+**Model-limit check:** Codon prediction does not determine protein stability, localisation or function. Include transcript isoform and post-translational context.
 
 ## Day 09: Mendelian inheritance, probability and pedigrees
 
@@ -228,6 +244,8 @@ For every biological claim, identify the organism or biological system, level of
 
 **Evidence and critique:** Submit the pedigree, probability calculation and inheritance-model comparison. State penetrance and family-data assumptions.
 
+**Model-limit check:** Pedigrees can be ambiguous with small families, incomplete penetrance or phenocopies. State the evidence needed for molecular confirmation.
+
 ## Day 10: Linkage, recombination and genetic mapping
 
 **Learning outcomes:** Explain linkage and crossing-over; calculate recombination frequency; evaluate mapping limits and marker data.
@@ -251,6 +269,8 @@ For every biological claim, identify the organism or biological system, level of
 **Extended worked application — linkage mapping:** Use recombination counts from a test cross to estimate recombination frequency and an approximate map distance. Explain why multiple crossovers can cause underestimation of distance for widely separated loci and why mapping functions may be needed. **Validation:** Check sample size and phase, and distinguish genetic map distance from physical base-pair distance.
 
 **Evidence and critique:** Submit the recombination calculation and map interpretation. Explain the limitations of recombination frequency as a physical-distance measure.
+
+**Model-limit check:** Recombination frequency is bounded and can underestimate long distances because of multiple crossovers. State mapping assumptions and sample size.
 
 ## Day 11: Population genetics and Hardy–Weinberg reasoning
 
@@ -276,6 +296,8 @@ For every biological claim, identify the organism or biological system, level of
 
 **Evidence and critique:** Submit expected genotype frequencies and the sample comparison. Identify which Hardy–Weinberg assumptions may be violated.
 
+**Model-limit check:** Hardy–Weinberg deviation does not identify one cause. Sampling structure, relatedness and genotyping error can mimic biological effects.
+
 ## Day 12: Natural selection, adaptation and evolutionary inference
 
 **Learning outcomes:** Distinguish natural selection from genetic drift and gene flow; interpret fitness in context; assess evidence for adaptation.
@@ -299,6 +321,8 @@ For every biological claim, identify the organism or biological system, level of
 **Extended worked application — selection and adaptation:** Compare allele-frequency change under a simple selection scenario and explain the difference between relative fitness and individual survival. Use a graph to distinguish directional, stabilising and disruptive selection. **Validation:** Avoid teleological language; selection acts on heritable variation in a specific environment and does not guarantee an optimal outcome.
 
 **Evidence and critique:** Submit the selection graphs and allele-frequency explanation. Use non-teleological language and state the environmental context.
+
+**Model-limit check:** Selection acts on heritable variation and depends on the environment. A trait's advantage may reverse when ecological conditions change.
 
 ## Day 13: Phylogenetics, systematics and biodiversity
 
@@ -324,6 +348,8 @@ For every biological claim, identify the organism or biological system, level of
 
 **Evidence and critique:** Submit the character matrix, cladogram and molecular-tree comparison. Identify the outgroup and one source of uncertainty.
 
+**Model-limit check:** Phylogenetic topology depends on markers, model choice and taxon sampling. Convergent evolution can mislead a morphology-only analysis.
+
 ## Day 14: Speciation, biodiversity and conservation evidence
 
 **Learning outcomes:** Explain reproductive isolation and speciation; compare biodiversity measures; evaluate conservation decisions using evidence.
@@ -347,6 +373,8 @@ For every biological claim, identify the organism or biological system, level of
 **Extended worked application — conservation genetics:** Compare two small populations with different effective population sizes and predict how drift and inbreeding risk differ. Explain why habitat fragmentation can reduce gene flow and why a conservation plan should consider both genetic and ecological evidence. **Validation:** Distinguish census size from effective population size and avoid treating one genetic metric as a complete measure of population viability.
 
 **Evidence and critique:** Submit the population comparison and conservation recommendation. Include effective population size and habitat-connectivity considerations.
+
+**Model-limit check:** Effective population size can vary over time and across loci. A single estimate cannot represent every demographic or ecological risk.
 
 ## Day 15: Microbial diversity, growth and control
 
@@ -372,6 +400,8 @@ For every biological claim, identify the organism or biological system, level of
 
 **Evidence and critique:** Submit the growth-rate calculation and condition comparison. Include the data proxy and safety boundary.
 
+**Model-limit check:** Growth proxies can be affected by cell size, aggregation and dead biomass. State the measurement method and use appropriate viability evidence.
+
 ## Day 16: Plant physiology: water, transport and photosynthesis
 
 **Learning outcomes:** Explain xylem transport and stomatal regulation; trace photosynthetic energy conversion; relate environmental variables to plant responses.
@@ -395,6 +425,8 @@ For every biological claim, identify the organism or biological system, level of
 **Extended worked application — plant water relations:** Use water-potential components to predict water movement from soil to root, xylem and leaf. Explain how stomatal opening balances CO₂ uptake with water loss and how drought signalling changes the response. **Validation:** State environmental conditions and plant species; a simplified water-potential model does not capture every hydraulic resistance.
 
 **Evidence and critique:** Submit the water-potential diagram and stomatal trade-off explanation. State species and environmental assumptions.
+
+**Model-limit check:** Water potential and stomatal response vary with species, soil and atmospheric demand. A simplified plant model should not be extrapolated across all environments.
 
 ## Day 17: Animal physiology: circulation, gas exchange and transport
 
@@ -420,6 +452,8 @@ For every biological claim, identify the organism or biological system, level of
 
 **Evidence and critique:** Submit the gas-exchange and oxygen-transport comparison. Explain the role of ventilation/perfusion and haemoglobin affinity.
 
+**Model-limit check:** Oxygen delivery depends on cardiac output and tissue extraction as well as diffusion. State whether the analysis concerns lungs, blood or whole-body transport.
+
 ## Day 18: Nervous, endocrine and homeostatic control
 
 **Learning outcomes:** Compare neural and endocrine signalling; explain negative feedback; interpret control-system responses and physiological set points.
@@ -444,6 +478,8 @@ For every biological claim, identify the organism or biological system, level of
 
 **Evidence and critique:** Submit the feedback diagram and disturbance prediction. Identify the controlled variable and timescale.
 
+**Model-limit check:** Physiological feedback includes delays, saturation and interacting controllers. A linear negative-feedback diagram may not predict all transient responses.
+
 ## Day 19: Ecology, populations and ecosystem processes
 
 **Learning outcomes:** Model population growth; distinguish density-dependent and independent factors; explain energy flow and nutrient cycling.
@@ -467,6 +503,8 @@ For every biological claim, identify the organism or biological system, level of
 **Extended worked application — ecosystem processes:** Use a food-web diagram and energy-transfer table to compare primary production, trophic transfer and nutrient cycling. Explain how a change in one population can propagate through the system and why energy flow differs from matter cycling. **Validation:** State spatial and temporal scale and avoid assuming a fixed transfer efficiency across ecosystems.
 
 **Evidence and critique:** Submit the energy-transfer table and food-web explanation. Distinguish energy flow from nutrient cycling.
+
+**Model-limit check:** Food-web boundaries and trophic categories vary by ecosystem and season. State the scale and data source before interpreting transfer efficiency.
 
 ## Day 20: Integrated biological investigation and research defence
 
@@ -518,3 +556,5 @@ OpenStax Biology 2e is the principal open textbook spine for this draft. NCBI Bo
 **Extended worked application — integrated biological investigation:** Design a study connecting a molecular mechanism to a cellular or ecological outcome. Define the hypothesis, independent and dependent variables, biological replicates, controls, analysis plan and alternative explanations. **Release gate:** Live experiments require appropriate biosafety review, ethical approval and qualified supervision; a proposal or dataset exercise is not permission to conduct regulated work.
 
 **Evidence and critique:** Submit the research design, controls and alternative hypotheses. Identify ethical and biosafety approvals required before any real experiment.
+
+**Model-limit check:** A sound proposal is not evidence of an observed biological effect. Separate planned methods from results and state the approvals needed for implementation.
