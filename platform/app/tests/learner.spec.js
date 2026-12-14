@@ -563,3 +563,41 @@ test("authenticated students can send a support request from the Help button", a
   await page.getByRole("button", { name: "Send to Nova" }).click();
   await expect(page.getByRole("status")).toContainText("ticket-123");
 });
+
+
+test("Year 7 learners can choose the common core and one specialist pathway", async ({ page }) => {
+  const common = Array.from({ length: 20 }, (_, i) => ({
+    id: `common-${i + 1}`,
+    title: `CS-COMMON-RESEARCH-CAPSTONE · Day ${i + 1} — Research core topic ${i + 1}`,
+    summary: "Shared research and capstone preparation.",
+    body: "## Research core\n\nDevelop a reproducible research plan."
+  }));
+  const tracks = ["TRACK-A", "TRACK-B", "TRACK-C1", "TRACK-C2", "TRACK-C3"].flatMap(track =>
+    Array.from({ length: 10 }, (_, i) => ({
+      id: `${track}-${i + 1}`,
+      title: `${track} · Day ${i + 1}: Specialist topic ${i + 1}`,
+      summary: "Specialist pathway lesson.",
+      body: "## Specialist study\n\nApply the pathway methods."
+    }))
+  );
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "cs-year-7",
+    slug: "year-7-specialisation-research",
+    year: 7,
+    discipline: "Computer Science",
+    title: "Specialisation and Research",
+    description: "Common capstone core and specialist pathways.",
+    lessons: [...common, ...tracks]
+  }] } }));
+  await page.goto("/");
+  const programme = page.locator(".course-card").filter({ hasText: "Specialisation and Research" });
+  await expect(programme).toBeVisible();
+  await programme.getByRole("button", { name: "View programme" }).click();
+  await expect(page.getByRole("heading", { name: "Choose one specialist pathway" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Research core topic 1/ })).toBeVisible();
+  await expect(page.locator(".lesson-list")).toContainText("20 in view");
+  await page.getByLabel("Year 7 specialisation pathway").selectOption("TRACK-B");
+  await expect(page.getByRole("button", { name: /TRACK-B · Day 1/ })).toBeVisible();
+  await expect(page.locator(".lesson-list")).toContainText("10 in view");
+  await expect(page.getByRole("button", { name: /Research core topic 1/ })).toHaveCount(0);
+});
