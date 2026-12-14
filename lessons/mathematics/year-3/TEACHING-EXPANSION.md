@@ -227,6 +227,13 @@ On $\mathbb R^2$, let $d_1((x_1,x_2),(y_1,y_2))=|x_1-y_1|+|x_2-y_2|$. Nonnegativ
 
 **Evidence:** A metric-axiom proof and three labelled ball sketches.
 
+
+**Second worked example — equivalence of standard metrics on R²:**
+
+For x=(x₁,x₂) and y=(y₁,y₂), let d₂ be Euclidean distance, d₁ taxicab distance and d∞ maximum-coordinate distance. Since max(|a|,|b|)≤√(a²+b²)≤|a|+|b| and |a|+|b|≤2max(|a|,|b|), we obtain d∞≤d₂≤d₁≤2d∞. Thus the three metrics induce the same notion of convergence and the same open sets on R², although their unit balls have different shapes. In finite-dimensional Euclidean space, equivalent norms produce the same topology. This does not mean that the numerical distances are equal.
+
+**Common misconception:** A metric must satisfy the triangle inequality. Squared Euclidean distance generally fails it: for points 0, 1 and 2 on the real line, d(0,2)=4 while d(0,1)+d(1,2)=2. A formula that looks like a distance is not a metric until all four axioms are verified.
+
 ## Day 07: Open and closed sets; interior, closure and boundary
 
 **Learning outcomes:**
@@ -253,6 +260,15 @@ For A=(0,1) in R, the interior is (0,1), the closure is [0,1], and the boundary 
 **Study references:** MIT OpenCourseWare, 18.901 Introduction to Topology (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/; 18.100B Real Analysis: https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/.
 
 **Evidence:** Proofs of the two topological closure properties and a set-diagram explanation.
+
+
+**Second worked example — closure of the rationals:**
+
+In R with the usual metric, the interior of Q is empty because every open interval contains irrational numbers. The closure of Q is all of R because every open interval also contains rational numbers. Therefore the boundary of Q is R. By contrast, the closure of (0,1) is [0,1], and its boundary is {0,1}. The same set can have different interior, closure and boundary when the ambient space changes; always state the topology or metric space in which the calculation is performed.
+
+**Proof practice — finite versus infinite intersections:** An arbitrary union of open sets is open: if x belongs to the union, it belongs to at least one open member, which contains a ball around x. A finite intersection of open sets is open by taking the minimum of finitely many positive radii. For an infinite intersection there may be no positive minimum radius. Indeed, the intersection of (−1/n,1/n) over all n is {0}, which is not open in R.
+
+**Common misconception:** “Closed” does not mean “contains its boundary” in every informal drawing; it means the set contains all its limit points in the stated ambient space.
 
 ## Day 08: Convergence and Cauchy sequences in metric spaces
 
@@ -281,6 +297,15 @@ In Q with the usual distance, choose rational decimal truncations of $\sqrt2$. T
 
 **Evidence:** A general proof plus one explicit incomplete-space example.
 
+
+**Second worked example — a Cauchy sequence in an incomplete space:**
+
+Let q_n be the decimal truncation of √2 to n decimal places. Each q_n is rational, and |q_n−q_m| can be made smaller than 10^(−N) once n and m are sufficiently large. Thus (q_n) is Cauchy in Q. If it converged to a rational q, then continuity of squaring would give q²=2, which is impossible for rational q. The sequence is Cauchy but has no limit in Q. It converges in R, showing that completeness depends on the space in which convergence is required.
+
+**Proof practice — convergent implies Cauchy:** If x_n→x, choose N so that d(x_n,x)<ε/2 for n≥N. For m,n≥N, the triangle inequality gives d(x_m,x_n)≤d(x_m,x)+d(x,x_n)<ε. The converse is exactly the completeness property and cannot be assumed in an arbitrary metric space.
+
+**Common misconception:** A sequence can approach a point that is not in its domain. In (0,1), the sequence 1/n is Cauchy but its limit 0 is outside the interval.
+
 ## Day 09: Compactness and sequential compactness
 
 **Learning outcomes:**
@@ -307,6 +332,15 @@ The interval [0,1] is compact by Heine–Borel. The open interval (0,1) is bound
 **Study references:** MIT OpenCourseWare, 18.901 Introduction to Topology (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/; 18.100B Real Analysis: https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/.
 
 **Evidence:** One proof using open covers and one Heine–Borel classification table.
+
+
+**Second worked example — sequential compactness and extrema:**
+
+The interval [0,1] is compact by Heine–Borel. Every sequence in [0,1] therefore has a convergent subsequence whose limit remains in [0,1]. If f:[0,1]→R is continuous, the extreme-value theorem guarantees that f attains a maximum and minimum. The theorem gives existence, not the location of the extrema. For f(x)=x(1−x), calculus identifies the maximum 1/4 at x=1/2 and the minima 0 at the endpoints.
+
+The open interval (0,1) is not compact. The cover U_n=(1/n,1) for n≥2 has no finite subcover: a finite selection has a largest index N, and every selected interval is contained in (1/N,1), leaving points near zero uncovered. This open-cover argument is stronger than merely observing that the interval is not closed; it exhibits the failure in the defining property.
+
+**Common misconception:** Boundedness alone does not imply compactness, and compactness is not simply a synonym for “finite”. In Rⁿ, the closed-and-bounded characterisation is a special theorem; do not transfer it to arbitrary metric or topological spaces without checking the relevant result.
 
 ## Day 10: Uniform continuity and function spaces
 
@@ -338,6 +372,15 @@ For f(x)=x² on [0,2], $|x²-y²|=|x-y||x+y|\leq4|x-y|$. Given epsilon, choose d
 ---
 
 # Unit 3 — Sequences, series and convergence
+
+
+**Second worked example — a uniform continuity estimate:**
+
+For x,y≥0, assume x≥y. Then |√x−√y|=(x−y)/(√x+√y). A direct denominator bound is awkward near zero, but squaring gives a useful inequality: |√x−√y|²≤|x−y|. Therefore |√x−√y|≤√|x−y|. Given ε>0, choose δ=ε²; whenever |x−y|<δ, the output difference is less than ε. The same δ works for every pair x,y≥0, so √x is uniformly continuous on [0,∞).
+
+For f(x)=x² on R, choose x_n=n and y_n=n+1/n. Then |x_n−y_n|=1/n→0, but |f(x_n)−f(y_n)|=2+1/n² does not tend to zero. This contradicts the sequential characterisation of uniform continuity.
+
+**Common misconception:** Continuity at each individual point allows the chosen δ to depend on that point. Uniform continuity requires one δ for the entire domain. Compactness plus continuity is a sufficient route to uniform continuity, but an unbounded domain can still support uniformly continuous functions such as f(x)=3x+1.
 
 ## Day 11: Monotone convergence and subsequences
 
