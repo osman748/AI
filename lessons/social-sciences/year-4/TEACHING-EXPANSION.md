@@ -372,7 +372,27 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
 
-## Day 19: Integrated causal policy and social-research capstone
+## Day 19: Comparative politics, institutions and policy implementation
+
+**Learning outcomes:** Compare political institutions across cases; distinguish most-similar and most-different case designs; analyse policy implementation and institutional variation.
+
+**Core study:** Comparative politics explains similarities and differences across political systems, institutions and policy outcomes. Case selection shapes inference: most-similar designs hold some conditions relatively constant while examining differences; most-different designs seek common mechanisms across varied contexts. Neither design automatically controls confounding. Institutional rules interact with informal norms, state capacity, political coalitions and historical trajectories. Policy implementation varies across levels of government and frontline organisations.
+
+**Worked example:** Two districts adopt the same decentralised education policy but show different outcomes. Compare staffing, fiscal capacity, local accountability, population distribution and implementation incentives before attributing the difference to one institution.
+
+**Guided practice:** Build a comparison table for two countries or districts with outcome definitions, institutional features and contextual differences.
+
+**Independent work:** Write a case-selection memo for a comparative public-policy question; identify what evidence could support or challenge the proposed mechanism.
+
+**Check:** Why can comparing two countries with different outcomes fail to identify the causal effect of one institutional difference?
+
+**Self-check answer:** Other historical, economic, demographic and political conditions may differ too; case selection and process evidence must address rival explanations.
+
+**Study references:** OpenStax Introduction to Political Science: https://openstax.org/details/books/introduction-political-science; International IDEA: https://www.idea.int/; World Bank governance resources: https://www.worldbank.org/en/topic/governance.
+
+**Evidence:** Submit a comparative case matrix, a mechanism diagram and a short rival-explanation note.
+
+## Day 20: Integrated causal policy and social-research capstone
 
 **Learning outcomes:** Integrate causal design, measurement, qualitative evidence, policy analysis and ethics; defend a proportionate conclusion.
 
