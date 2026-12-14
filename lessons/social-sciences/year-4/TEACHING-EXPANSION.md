@@ -108,7 +108,7 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Self-check answer:** It may directly affect the outcome or share causes with the outcome; exclusion and independence are substantive assumptions, not statistical facts.
 
-**Study references:** Causal Inference: What If; World Bank impact evaluation resources. Verify dataset definitions, methods, editions, access terms and item-level reuse licences.
+**Study references:** Causal Inference: What If: https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/; World Bank impact evaluation resources: https://www.worldbank.org/en/topic/impactevaluation. Verify dataset definitions, methods, editions, access terms and item-level reuse licences.
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
 
@@ -408,7 +408,7 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Self-check answer:** It states the target population and estimand, justifies assumptions and methods, reports uncertainty and alternative explanations, and avoids claims beyond the data.
 
-**Study references:** Causal Inference: What If; World Bank impact evaluation; UK Data Service; OpenIntro Statistics. Verify dataset definitions, methods, editions, access terms and item-level reuse licences.
+**Study references:** Causal Inference: What If: https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/; World Bank impact evaluation: https://www.worldbank.org/en/topic/impactevaluation; UK Data Service: https://ukdataservice.ac.uk/; OpenIntro Statistics: https://www.openintro.org/book/os/. Verify dataset definitions, methods, editions, access terms and item-level reuse licences.
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
 
