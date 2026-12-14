@@ -105,15 +105,15 @@ The curriculum expansion phase is present across nine disciplines and seven year
 The remaining P2 work is evidence verification and formal subject review, not adding course headings or inflating lesson counts:
 - Execute code and reproducible labs in clean environments; independently recompute mathematical and scientific examples; validate every quiz key, rubric and answer rationale.
 - Verify every assigned source at lesson level: exact title, edition/version, chapter/section, stable URL, access date, access cost, licence/reuse conditions and a genuinely free alternative.
-- Check prerequisite sufficiency and progression across all seven years, including the proposed Computer Science prerequisite map, before introducing enrolment gates.
+- Validate the implemented course-level progression graph and manually map individual lesson dependencies across all seven years, including Java/C bridges and cycle checks. Do not add new enrolment gates until qualified CS educators approve the lesson-level map.
 - Complete accessibility review of equations, diagrams, tables, media, keyboard navigation, captions and screen-reader alternatives.
 - Obtain named qualified subject reviewers for each discipline, plus appropriate laboratory-safety, research-ethics and community/rights-holder approvals where relevant. Record reviewer, date, scope, score, corrections and unresolved issues.
 - Do not label a programme faculty-approved, accredited, professionally qualifying or degree-equivalent until the competent human/institutional authority has formally approved it.
 
 ### P3 — Close university operations gaps
-- Admissions applications, administrator decisions and Year 1 activation are implemented (PR #140); complete eligibility/consent guidance, decision notices, capacity policy and appeals. Build learner transcript/export and corrections, faculty authoring/review, advising/support case management, forum appeals and delegated moderation controls.
+- Admissions applications, administrator decisions and Year 1 activation are implemented (PR #140); complete eligibility/consent guidance, decision notices, capacity policy and appeals. Learner academic record/CSV and private support ticket workflow are implemented (PRs #145–146); complete record correction/retention policy, named support staffing, faculty authoring/review, forum appeals and delegated moderation controls.
 - Finish private file learner acceptance tests and storage backup/restore.
-- Verify email sender and notification flows.
+- Verify sender-domain and learner notification flows. In-platform support ticketing is live; external support forwarding remains unconfigured and is optional.
 - Complete security, privacy, accessibility, safeguarding and incident-response reviews.
 - Add monitoring, dependency updates, deploy rollback and sustainable capacity planning.
 
