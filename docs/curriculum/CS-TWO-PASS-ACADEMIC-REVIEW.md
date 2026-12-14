@@ -184,7 +184,7 @@ This is a two-pass AI-assisted academic review of the repository corpus with det
 
 **Revised source:** `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md`  
 **Revision commit:** `0bfd33fd376471bb658ad881431b5fb1e2241c41`  
-**Revised source size:** 62,473 characters after merging the original extended seminars with the 20 new classroom studios.  
+**Revised source size:** 69,249 characters after merging the original extended seminars, 20 new classroom studios and 20 verified daily reading pointers.  
 **Scope:** all 20 common-core days, the course-wide assessment boundary, the common reference list, and the new importer-facing lesson structure.
 
 ### Revision Pass 1 — instructional depth and sequence
@@ -192,7 +192,7 @@ This is a two-pass AI-assisted academic review of the repository corpus with det
 - Rechecked all 20 day boundaries after the additions. Each day now contains its original outcome, instruction, worked example, guided practice, independent task, knowledge check, answer and evidence, plus a separate extended classroom studio.
 - Confirmed the extended studio is placed inside its corresponding day, including Day 20 before the course-wide assessment section.
 - Confirmed the lessons move in a defensible sequence: problem framing; question and criteria; search; critical reading; ethics; reproducibility; requirements/threat modelling; architecture; evaluation; prototype; correctness; performance/reliability; security; accessibility; interpretation; writing; release; defense; final audit; final defense.
-- Measured the importer-bounded daily sections at 2,251–3,544 characters. The 19 pre-existing extended seminars were preserved, and all 20 days now also contain a separate extended classroom studio. The course-wide assessment and reference list are excluded from the Day 20 lesson body by the revised importer.
+- Measured the importer-bounded daily sections at 2,638–3,877 characters. The 19 pre-existing extended seminars were preserved, and all 20 days now also contain a separate extended classroom studio. The course-wide assessment and reference list are excluded from the Day 20 lesson body by the revised importer.
 - Confirmed the final assessment weights total 100%, and the final defense rubric weights total 100%.
 - **Pass 1 finding:** the revised common core has a more substantial daily classroom structure and assessable practice. It remains a research-methods spine, not a substitute for specialist technical instruction or supervised laboratory work.
 
@@ -204,21 +204,37 @@ This is a two-pass AI-assisted academic review of the repository corpus with det
 - Rechecked reproducibility and evaluation guidance: versioned environments, raw-data retention, controlled baselines, sample/workload definitions, test oracles, uncertainty, alternative explanations and validity threats.
 - Rechecked that simulation, local prototypes and measured physical results are not conflated, and that negative or null results can be reported honestly.
 - Rechecked the inline knowledge-check format: all 20 days contain a question and an explicit answer; all 20 now also contain a separate extended classroom studio. The importer parser now recognises this format and constructs lesson-level answer-keyed quizzes when the importer runs.
-- **Pass 2 finding:** no critical conceptual contradiction was identified in this AI review. The quiz generation and mastery records still require runtime integration testing; references still require edition/section, access and licence verification.
+- **Pass 2 finding:** no critical conceptual contradiction was identified in this AI review. The quiz generation and mastery records still require runtime integration testing; the 20 common-core daily reading pointers now have verified source identity, access, edition/status and lesson relevance; resource verification for the remaining 250 CS sections is still pending.
 
 ### Platform integration correction
 
-The importer now has a dedicated Year 7 common-core course specification, recognises the em-dash day-heading format, stops Day 20 at the course-wide assessment boundary, and parses inline knowledge checks. The current main-branch importer improvements were preserved while the course mapping was revised. The seed data now defines the common-core course and its capstone assessment. The production database already contains the 70 Year 7 lessons, but they are currently bundled in one legacy course. The merged deployment separates the 20-day common core and five 10-day elective studios into six published course records; the post-deploy curriculum audit must confirm that the 270 CS lessons and assessment coverage are preserved.
+The importer now has a dedicated Year 7 common-core course specification, recognises the em-dash day-heading format, stops Day 20 at the course-wide assessment boundary, and parses inline knowledge checks. The current main-branch importer improvements were preserved while the course mapping was revised. The seed data now defines the common-core course and its capstone assessment. The production deployment now separates the 20-day common core and five 10-day elective studios into six published course records. The live catalogue and audit confirmed 68 published courses and 1,398 lessons overall, including 270 CS lessons; Year 7 contains the 20-day core and five distinct 10-day electives.
 
-The five Year 7 specialist studios are now defined as five separate elective course records rather than one 50-lesson bundle. The earlier course-wide teaching seminars in the common-core source were preserved during the merge. Learner enrolment is gated on mastery of all 20 common-core lessons and limited to one active or completed specialist studio enrolment at a time; a withdrawn enrolment can be replaced. The corresponding smoke tests are included in the working branch; runtime confirmation remains pending.
+The five Year 7 specialist studios are now defined as five separate elective course records rather than one 50-lesson bundle. The earlier course-wide teaching seminars in the common-core source were preserved during the merge. Learner enrolment is gated on mastery of all 20 common-core lessons and limited to one active or completed specialist studio enrolment at a time; a withdrawn enrolment can be replaced. The corresponding API smoke tests passed in CI, including the common-core enrolment/mastery gate and one-studio restriction.
+
+
+### Resource verification — two focused passes, 14 December 2026
+
+**Pass 1: source identity and access.** The 20 common-core lessons now contain explicit daily reading links. Official/publisher sources were checked for ACM ethics, the joint ACM/IEEE-CS software-engineering code, NIST SSDF 1.1, NIST AI RMF 1.0, WCAG 2.2, OpenStax Statistics 2e, Google SRE, Git/Pro Git, Hypothesis, OWASP WSTG v4.2 and Zenodo. The Kitchenham report and FAIR paper were checked against their document/publisher metadata.
+
+**Pass 2: edition, currency, relevance and licence caveats.**
+- NIST SSDF 1.1 is the final February 2022 publication; SSDF 1.2 remains an initial public draft in this verification.
+- NIST AI RMF 1.0 remains the final 2023 framework. SI RMF 2.0 was released as a draft on 9 December 2026, with comments due 8 February 2027; the lessons label it as draft, not a final standard.
+- WCAG 2.2 is a W3C Recommendation. OWASP WSTG v4.2 is pinned as the stable assessment reference while v5.0 remains in development.
+- Google announced a rewritten SRE second edition on 12 October 2026. The lesson links to the official hub and uses verified first-edition chapter pages for free, directly accessible reading; access to all second-edition content is not assumed.
+- Pro Git's online second edition is from 2014 and states CC BY-NC-SA 3.0. Current Git reference documentation is linked separately.
+- The ACM/IEEE-CS Software Engineering Code remains Version 5.2, identified by ACM as current for the joint code but dated January 2008; its age is disclosed.
+- Zenodo's help pages are free. Its CC-BY default is not permission to relicense third-party material; learners are instructed to confirm rights before publishing.
+- Kitchenham & Charters' 2007 Version 2.3 report is a foundational, dated method and the linked PDF is hosted by a university mirror; the course links to it and does not redistribute it.
+- OpenStax 2e, the FAIR article, Hypothesis documentation and the other listed reading portals are freely accessible as checked.
+
+The register now marks the 20 Year 7 common-core reading pointers as verified at the link/version level. This is not a full audit of all 270 CS sections, not a claim that every source is openly licensed for redistribution, and not external peer review.
 
 ### Remaining release evidence
 
-1. Run the complete CI and curriculum-quality workflows against the final branch state.
-2. Run the importer against a test database and verify exactly 20 common-core lessons, five separate 10-lesson studios, 20 common-core knowledge checks and the five specialist assessment packs.
-3. Verify that a learner without common-core mastery is blocked, a learner with all 20 mastery records can enrol in one studio, and a second studio enrolment is rejected.
-4. Verify every daily resource's exact edition/section, current access and licence; the current course-level references do not complete that work.
-5. Obtain qualified human subject review and learner-facing mobile/low-spec acceptance evidence.
+1. Re-run CI and the Render curriculum audit after the latest reading-map and resource-audit documentation changes.
+2. Continue exact edition, access and licence verification for the remaining 250 CS lesson sections; the 20 Year 7 common-core pointers have been checked and caveats recorded.
+3. Obtain qualified human subject review and learner-facing mobile/low-spec acceptance evidence before claiming academic release.
 
 **Release decision remains: NOT APPROVED.** This revision improves the academic design and importer implementation; it does not constitute external peer review, accreditation or completed production acceptance.
 
