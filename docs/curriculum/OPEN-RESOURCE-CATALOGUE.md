@@ -71,6 +71,45 @@ This catalogue prioritises free-to-access, institutionally maintained learning m
 - [Ghana Revenue Authority](https://gra.gov.gh/) — current Ghana tax guidance; confirm effective dates and seek qualified advice for compliance decisions.
 - [IFRS educational resources](https://www.ifrs.org/) — standards and learning material; some detailed standards require paid access.
 
+## Year 5 specialist study pathways
+
+The following are additional advanced starting points for the Year 5 faculty expansions. They complement, rather than replace, the course-level references. Availability and licence are resource-specific; check the exact item, dataset, software and edition before assigning it.
+
+### Chemistry — mechanism, synthesis and structure elucidation
+- [IUPAC Compendium of Chemical Terminology (Gold Book)](https://goldbook.iupac.org/) — standardised terminology; useful for checking definitions rather than replacing mechanistic teaching.
+- [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/) — curated thermochemical and spectral reference data; record the compound identifier and data provenance.
+- [PubChem](https://pubchem.ncbi.nlm.nih.gov/) — identifiers, computed and deposited properties, links to safety and literature sources; distinguish depositor data from computed values.
+- [Chemistry LibreTexts](https://chem.libretexts.org/) — open teaching chapters; verify chapter author, edition and derivations.
+- [Royal Society of Chemistry](https://www.rsc.org/) — research and education material; some content or publications may require institutional access.
+
+### Biology — functional genomics and proteomics
+- [Ensembl](https://www.ensembl.org/) — genome assemblies, gene models and comparative genomics; always report assembly and release.
+- [EMBL-EBI Training](https://www.ebi.ac.uk/training/) — bioinformatics learning paths and practical tutorials.
+- [Galaxy Training Network](https://training.galaxyproject.org/) — reproducible, browser-based bioinformatics tutorials and workflows.
+- [NCBI Gene and GEO](https://www.ncbi.nlm.nih.gov/) — gene records and public functional-genomics datasets; inspect study design and sample metadata.
+- [UniProt](https://www.uniprot.org/) — protein sequence and functional annotation; distinguish reviewed records from unreviewed predictions.
+
+### Arts & Humanities — political philosophy, aesthetics and interpretation
+- [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) — expert-reviewed reference essays with bibliographies; use them to locate primary scholarship.
+- [Internet Encyclopedia of Philosophy](https://iep.utm.edu/) — accessible philosophical introductions; check authorship and scope.
+- [British Library collections](https://www.bl.uk/collection) — collection catalogues and historical materials; follow item-specific rights and access terms.
+- [Project Gutenberg](https://www.gutenberg.org/) — public-domain texts; verify edition quality and jurisdiction-specific copyright.
+- [Europeana](https://www.europeana.eu/) — cultural heritage items with rights statements; review provenance and reuse permissions item by item.
+
+### Social Sciences — causal inference and policy evaluation
+- [World Bank Development Impact (DIME)](https://www.worldbank.org/en/research/dime) — impact-evaluation methods, research and tools.
+- [J-PAL methods and resources](https://www.povertyactionlab.org/) — experimental design and evidence summaries; consider external validity and local institutional context.
+- [Afrobarometer](https://www.afrobarometer.org/) — African public-opinion data and reports; follow access terms and survey documentation.
+- [Ghana Statistical Service](https://statsghana.gov.gh/) — official national statistical publications and metadata.
+- [OECD evaluation resources](https://www.oecd.org/gov/) — public-governance and evaluation materials; distinguish policy guidance from causal evidence.
+
+### Business & Management — strategy, organisation and human capital
+- [OpenStax Business](https://openstax.org/subjects/business) — open textbooks for management and business foundations.
+- [International Labour Organization](https://www.ilo.org/) — labour standards, employment research and decent-work resources; verify applicable conventions and Ghanaian law.
+- [OECD Corporate Governance](https://www.oecd.org/corporate/) — governance principles and comparative policy material.
+- [IFRS Foundation](https://www.ifrs.org/) — accounting standards and educational resources; detailed standards may require paid access.
+- [World Bank Enterprise Surveys](https://www.enterprisesurveys.org/) — firm-level data and methodology; assess sample coverage before drawing conclusions about a local market.
+
 ## Resource selection and review rules
 1. Prefer open textbooks, university courseware, government statistics, research repositories and professional bodies.
 2. Verify author, institution, publication/update date, edition, licence and stable URL before adding a resource to a lesson.
