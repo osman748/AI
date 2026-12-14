@@ -1621,19 +1621,30 @@ app.post("/api/support/tickets/:ticketId/messages", authenticate, supportLimiter
   const ticket = await prisma.supportTicket.findUnique({ where: { id: req.params.ticketId } });
   if (!ticket) return res.status(404).json({ error: "Support ticket not found." });
   const isAdmin = req.user!.role === "ADMIN";
-  if (!isAdmin && ticket.userId !== req.user!.id) return res.status(404).json({ error: "Support ticket not found." });
+  const isAssignedInstructor = req.user!.role === "INSTRUCTOR" && ticket.assignedToId === req.user!.id;
+  const isOwner = ticket.userId === req.user!.id;
+  if (!isAdmin && !isAssignedInstructor && !isOwner) return res.status(404).json({ error: "Support ticket not found." });
   if (parsed.data.isInternal && !isAdmin) return res.status(403).json({ error: "Only administrators may add private support notes." });
   const message = await prisma.supportTicketMessage.create({
     data: { ticketId: ticket.id, authorId: req.user!.id, body: parsed.data.message, isInternal: isAdmin && parsed.data.isInternal },
     include: { author: { select: { name: true, role: true } } }
   });
-  const nextStatus = parsed.data.isInternal ? ticket.status : isAdmin ? "WAITING_FOR_LEARNER" : "OPEN";
+  const nextStatus = parsed.data.isInternal ? ticket.status : (isAdmin || isAssignedInstructor) ? "WAITING_FOR_LEARNER" : "OPEN";
   await prisma.supportTicket.update({
     where: { id: ticket.id },
     data: { status: nextStatus, resolvedAt: nextStatus === "OPEN" || nextStatus === "WAITING_FOR_LEARNER" ? null : ticket.resolvedAt }
   });
   await audit(req, parsed.data.isInternal ? "SUPPORT_TICKET_INTERNAL_NOTE" : "SUPPORT_TICKET_MESSAGE", "SupportTicket", ticket.id, { status: nextStatus });
   return res.status(201).json({ message });
+}));
+
+app.get("/api/instructor/support/tickets", authenticate, allowRoles("INSTRUCTOR"), asyncRoute(async (req, res) => {
+  const tickets = await prisma.supportTicket.findMany({
+    where: { assignedToId: req.user!.id },
+    include: { user: { select: { id: true, name: true, email: true } }, messages: { where: { isInternal: false }, include: { author: { select: { id: true, name: true, role: true } } }, orderBy: { createdAt: "asc" } } },
+    orderBy: [{ priority: "desc" }, { updatedAt: "asc" }]
+  });
+  return res.json({ tickets });
 }));
 
 app.get("/api/admin/support/tickets", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
