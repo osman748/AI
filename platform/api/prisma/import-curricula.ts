@@ -37,7 +37,8 @@ const courses: Array<{ year: number; slug: string; files: string[]; mode: "day";
 ];
 const facultyYearFiveExpansions: Record<string, string> = {
   Mathematics: "lessons/mathematics/year-5/TEACHING-EXPANSION.md",
-  Physics: "lessons/physics/year-5/TEACHING-EXPANSION.md"
+  Physics: "lessons/physics/year-5/TEACHING-EXPANSION.md",
+  Engineering: "lessons/engineering/year-5/TEACHING-EXPANSION.md"
 };
 const facultyYearFourExpansions: Record<string, string> = {
   Mathematics: "lessons/mathematics/year-4/TEACHING-EXPANSION.md",
