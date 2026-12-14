@@ -412,6 +412,27 @@ try {
   assert(fileSubmission.submission?.attachmentIds?.includes(fileRecord.asset.id), "A document-only assignment submission must persist its uploaded attachment.");
   const instructorDownload = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { headers: { Authorization: "Bearer " + instructorToken } });
   assert(instructorDownload.status === 200 && Buffer.from(await instructorDownload.arrayBuffer()).equals(expectedFileBytes), "The instructor must be able to download a learner document attached to a submitted assignment.");
+  const moderatorDownload = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { headers: { Authorization: "Bearer " + moderatorToken } });
+  assert(moderatorDownload.status === 200 && Buffer.from(await moderatorDownload.arrayBuffer()).equals(expectedFileBytes), "An independently assigned moderator must be able to inspect learner submission evidence.");
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "INSTRUCTOR" } });
+  const unassignedInstructorLogin = await request("/api/auth/login", { method: "POST", body: { email: `nova-outsider-${suffix}@example.test`, password } });
+  const unassignedInstructorDownload = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { headers: { Authorization: "Bearer " + unassignedInstructorLogin.token } });
+  assert(unassignedInstructorDownload.status === 403, "An instructor must not download submitted files from a course to which they are not assigned.");
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
+  const moderationSubmission = await request(`/api/assignments/${moderationAssignment.assignment.id}/submissions`, { method: "POST", token: learnerToken, body: { content: "The learner has provided a complete practical explanation for independent marking.", attachmentIds: [fileRecord.asset.id] } });
+  await request(`/api/instructor/submissions/${moderationSubmission.submission.id}/grade`, { method: "POST", token: instructorToken, body: { score: 8, feedback: "A sound response that needs one further explanation." } });
+  const moderationQueueWithEvidence = await request("/api/instructor/moderation", { token: moderatorToken });
+  assert(moderationQueueWithEvidence.submissions?.some(item => item.id === moderationSubmission.submission.id && item.attachments?.some(file => file.id === fileRecord.asset.id)), "The second marker must receive private attachment metadata with the assessment.");
+  const returnedSubmission = await request(`/api/instructor/submissions/${moderationSubmission.submission.id}/moderation`, { method: "PATCH", token: moderatorToken, body: { decision: "RETURN", feedback: "Please explain the test coverage and justify the conclusion against the published rubric." } });
+  assert(returnedSubmission.submission?.moderationStatus === "RETURNED", "The independent marker must be able to return work to the original grader.");
+  const hiddenReturnedGrade = await request("/api/me/submissions", { token: learnerToken });
+  assert(hiddenReturnedGrade.submissions?.some(item => item.id === moderationSubmission.submission.id && item.score === null && item.feedback === null && item.gradePending === true && item.moderationFeedback === null), "Learners must not see an unapproved grade or internal moderation rationale.");
+  const wrongRegrader = await fetch(base + `/api/instructor/submissions/${moderationSubmission.submission.id}/grade`, { method: "POST", headers: { authorization: "Bearer " + moderatorToken, "content-type": "application/json" }, body: JSON.stringify({ score: 9, feedback: "Only the original grader may revise this returned work." }) });
+  assert(wrongRegrader.status === 403, "A second marker must not regrade work returned to the original grader.");
+  await request(`/api/instructor/submissions/${moderationSubmission.submission.id}/grade`, { method: "POST", token: instructorToken, body: { score: 9, feedback: "Revised with a clearer explanation of test coverage." } });
+  const regradedQueue = await request("/api/instructor/moderation", { token: moderatorToken });
+  assert(regradedQueue.submissions?.some(item => item.id === moderationSubmission.submission.id), "A regraded returned submission must re-enter the independent moderation queue.");
+
   const attachedDelete = await fetch(base + "/api/files/" + fileRecord.asset.id, { method: "DELETE", headers: { Authorization: "Bearer " + learnerToken } });
   assert(attachedDelete.status === 409, "A document attached to submitted work must not be deletable.");
   const outsiderUploadBytes = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { method: "PUT", headers: { Authorization: "Bearer " + outsider.token, "content-type": "application/octet-stream" }, body: Buffer.alloc(1234, "x") });
