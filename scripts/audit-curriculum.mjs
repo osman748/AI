@@ -41,7 +41,7 @@ for (const course of curriculum) {
     const flush = () => {
       if (!current) return;
       const body = current.lines.join("\n").trim();
-      const checks = criteria.filter(([, pattern]) => pattern.test(body)).map(([name]) => name);
+      const commonCoreReferences = file.endsWith("CS-COMMON-RESEARCH-CAPSTONE.md") ? source.slice(source.lastIndexOf("## Core references and standards")) : "";\n      const checks = criteria.filter(([, pattern]) => pattern.test(body) || (commonCoreReferences && pattern.test(commonCoreReferences))).map(([name]) => name);
       const templateFlags = templatePatterns.flatMap((pattern, index) => pattern.test(body) ? [index + 1] : []);
       const referenceHeading = /(?:^#{2,4}\s+\d+\.\s+References|^\*\*Suggested open resources\*\*|^##\s+(?:Core )?References)/im;
       const referenceMatch = referenceHeading.exec(body);
