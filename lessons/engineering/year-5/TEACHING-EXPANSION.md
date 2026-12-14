@@ -48,7 +48,7 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 
 **Self-check answer:** No. It may amplify noise, reduce robustness, excite unmodelled dynamics or exceed actuator limits.
 
-**Study references:** MIT OCW 2.14; NPTEL Control Systems. Verify current editions, standards and item-level reuse licences.
+**Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108/106/108106098. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 
@@ -68,7 +68,7 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 
 **Self-check answer:** Parameter uncertainty, delays and unmodelled dynamics can move poles or destabilise the real plant despite nominal stability.
 
-**Study references:** MIT OCW 2.14; NPTEL Control Systems. Verify current editions, standards and item-level reuse licences.
+**Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108/106/108106098. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 
@@ -88,7 +88,7 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 
 **Self-check answer:** High-frequency phase lag and loop gain can produce an unstable closed-loop condition; the full frequency response matters.
 
-**Study references:** MIT OCW 2.14. Verify current editions, standards and item-level reuse licences.
+**Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 
@@ -128,7 +128,7 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 
 **Self-check answer:** They are distinct properties: controllability concerns influence through inputs, observability concerns inference from outputs.
 
-**Study references:** MIT OCW 2.14; NPTEL Control Systems. Verify current editions, standards and item-level reuse licences.
+**Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108/106/108106098. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 
@@ -168,7 +168,7 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 
 **Self-check answer:** No. Linearisation is local; global behaviour may include other equilibria, saturation, limit cycles or large-amplitude instability.
 
-**Study references:** MIT OCW 2.14; NPTEL control. Verify current editions, standards and item-level reuse licences.
+**Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108/106/108106098. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 
@@ -248,7 +248,7 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 
 **Self-check answer:** A non-zero slip is required to induce rotor currents and produce electromagnetic torque.
 
-**Study references:** NPTEL Electrical Machines. Verify current editions, standards and item-level reuse licences.
+**Study references:** NPTEL Electrical Machines: https://nptel.ac.in/courses/108/105/108105017. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 
@@ -408,7 +408,7 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 
 **Self-check answer:** Traceable requirements, valid models, independently checked protection, explicit failure modes, measurable acceptance criteria and qualified engineering review.
 
-**Study references:** MIT OCW 2.14; NPTEL Control Systems and Electrical Machines; NIST SP 800-82; IEEE PES. Verify current editions, standards and item-level reuse licences.
+**Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108/106/108106098 and Electrical Machines: https://nptel.ac.in/courses/108/105/108105017; NIST SP 800-82: https://csrc.nist.gov/pubs/sp/800/82/r3/final; IEEE PES: https://www.ieee-pes.org/. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 
