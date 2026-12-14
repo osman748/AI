@@ -22,7 +22,7 @@ Interpret a molecular orbital diagram and explain how basis-set choice changes p
 **Guided practice:**
 Use an approved computational chemistry teaching environment on a small molecule; record functional, basis set and convergence settings. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on quantum chemistry models and electronic structure. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -55,7 +55,7 @@ Compare a minimum with a first-order saddle point using Hessian eigenvalues. Pre
 **Guided practice:**
 Optimise a small molecule and verify the stationary point through vibrational analysis. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on geometry optimisation and potential-energy surfaces. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -88,7 +88,7 @@ Estimate a time step from vibrational timescales and explain energy drift in an 
 **Guided practice:**
 Run a short teaching trajectory and inspect temperature, energy and structural observables. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on molecular dynamics and statistical sampling. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -121,7 +121,7 @@ Explain a thermodynamic cycle for relative binding free energy and identify canc
 **Guided practice:**
 Analyse a small binding dataset and compare a qualitative docking score with a rigorous free-energy concept. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on free-energy methods and molecular binding. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -154,7 +154,7 @@ Assign a set of calculated vibrational modes and explain scaling-factor limitati
 **Guided practice:**
 Compare simulated and reference spectra for a small molecule, documenting alignment and uncertainty. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on spectroscopic simulation and vibrational assignment. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -187,7 +187,7 @@ Compare calculated shifts for two candidate structures and identify discriminati
 **Guided practice:**
 Create a structure-assignment evidence matrix combining predicted and measured NMR data. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on nmr prediction and molecular structure validation. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -220,7 +220,7 @@ Interpret a Jablonski diagram and identify radiative and non-radiative pathways.
 **Guided practice:**
 Analyse a fluorescence lifetime/quantum-yield dataset and propose a mechanism consistent with evidence. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on photochemistry and excited-state dynamics. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -253,7 +253,7 @@ Compare Langmuir and Langmuir–Hinshelwood rate forms under stated assumptions.
 **Guided practice:**
 Fit a simple kinetic dataset and inspect whether mass-transfer limitation could mimic intrinsic kinetics. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on heterogeneous catalysis and surface science. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -286,7 +286,7 @@ Trace a catalytic cycle and identify the step consistent with observed kinetic o
 **Guided practice:**
 Use a literature case to compare ligand, substrate and solvent effects while separating evidence from mechanistic proposal. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on homogeneous catalysis and organometallic cycles. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -319,7 +319,7 @@ Interpret a Tafel plot and identify the assumptions behind extracting a slope. P
 **Guided practice:**
 Analyse polarisation data with controls for resistance, area normalisation and transport. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on electrocatalysis and interfacial kinetics. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -352,7 +352,7 @@ Estimate Km and Vmax from a supplied dataset and discuss parameter uncertainty. 
 **Guided practice:**
 Fit initial-rate data using nonlinear regression and compare with a linearised plot. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on enzyme kinetics and catalytic mechanisms. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -385,7 +385,7 @@ Interpret a thermal-denaturation curve and distinguish apparent midpoint from fu
 **Guided practice:**
 Compare sequence variants using a structure viewer and document confidence/experimental provenance. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on protein structure, folding and stability. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -418,7 +418,7 @@ Convert a dissociation constant to standard binding free energy under stated sta
 **Guided practice:**
 Compare ligand-binding datasets and identify assay artefacts or aggregation risks. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on molecular recognition and binding thermodynamics. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -451,7 +451,7 @@ Interpret an ITC binding isotherm and identify stoichiometry, enthalpy and conce
 **Guided practice:**
 Design an orthogonal validation plan using two methods with different artefact profiles. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on biomolecular interactions and biophysical methods. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -484,7 +484,7 @@ Evaluate a fluorescent probe's signal against binding, localisation and photophy
 **Guided practice:**
 Create a probe-validation matrix including inactive analogues and competition controls. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on chemical biology and molecular probes. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -517,7 +517,7 @@ Interpret a feature table and distinguish accurate mass from confirmed metabolit
 **Guided practice:**
 Build a reproducible metabolomics workflow with pooled QC, blanks and annotation confidence levels. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on metabolomics and analytical workflows. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -550,7 +550,7 @@ Compare batch and continuous stirred-tank performance using a simple rate law. P
 **Guided practice:**
 Model a thermal/transport constraint and identify scale-up risks before experimental work. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on reaction engineering and catalytic process scale-up. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -583,7 +583,7 @@ Compare two synthesis routes using a consistent system boundary and waste accoun
 **Guided practice:**
 Prepare a process comparison with missing-data disclosure and sensitivity analysis. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on green process design and lifecycle metrics. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -616,7 +616,7 @@ Interpret a QSAR prediction and identify whether the query molecule lies within 
 **Guided practice:**
 Build a small model validation plan with scaffold split, calibration and external test data. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on chemical data science and model validation. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
@@ -649,7 +649,7 @@ Compare computational predictions with experimental or public reference data and
 **Guided practice:**
 Submit model provenance, calculation settings, raw outputs, validation, safety/ethics statement and research defence. Work in a supervised seminar or reproducible computational notebook. One learner presents the analysis, another challenges assumptions and proposes an alternative, and the group revises the conclusion. Keep a dated record of data, code, parameters, output and unresolved issues. Any practical activity involving specialist equipment must remain within approved institutional procedures.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word technical note or equivalent computational artefact on integrated molecular science research project. Include the research question, governing model, assumptions, method, evidence, result, sensitivity or error analysis, limitations and next experiment or calculation. Cite at least two sources and identify the exact sections, datasets or software versions used.
 
 **Check:**
