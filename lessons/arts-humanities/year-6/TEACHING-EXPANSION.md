@@ -22,7 +22,7 @@ Compare two historical uses of a key category and identify changes in institutio
 **Guided practice:**
 Build a source genealogy with dated evidence and explicit limits on continuity claims. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on genealogy, discourse and critical theory. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -55,7 +55,7 @@ Analyse a curriculum or archive case for whose concepts are treated as universal
 **Guided practice:**
 Design a reading list that places African-authored primary scholarship in dialogue with relevant global debates. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on decolonial knowledge systems and epistemic justice. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -88,7 +88,7 @@ Compare a work's reception in its source and translated contexts using publicati
 **Guided practice:**
 Create a comparative corpus with transparent language, period and selection criteria. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on comparative literature and world literary systems. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -121,7 +121,7 @@ Compare two accounts of the same event and distinguish factual contradiction fro
 **Guided practice:**
 Draft an oral-history protocol with consent, recording, transcription, return of materials and withdrawal procedures. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on oral history, memory and testimony. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -154,7 +154,7 @@ Trace how cataloguing language affects discoverability and interpretation of a h
 **Guided practice:**
 Prepare an archival audit that records provenance, missing series, restrictions and community-held alternatives. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on archive theory and archival silences. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -187,7 +187,7 @@ Evaluate a contested object case by separating verified custody facts from legal
 **Guided practice:**
 Create a stakeholder and evidence matrix with community consultation and rights-sensitive handling. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on restitution, repatriation and cultural property. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -220,7 +220,7 @@ Compare two material forms of the same motif and identify how medium changes aud
 **Guided practice:**
 Create a sensory/object analysis with conservation context and documented provenance. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on aesthetics, materiality and sensory interpretation. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -253,7 +253,7 @@ Analyse how a performance changes when moved from community context to staged do
 **Guided practice:**
 Develop an ethical documentation plan that includes performer consent, attribution and context. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on performance, embodiment and cultural transmission. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -286,7 +286,7 @@ Analyse a ritual case through material setting, participant meaning and historic
 **Guided practice:**
 Prepare a fieldwork design that minimises intrusion and respects sacred restrictions. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on religion, ritual and lived practice. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -319,7 +319,7 @@ Assess a claim that one event caused a major transition and identify mediating c
 **Guided practice:**
 Write a historiographical comparison of two explanations using primary and secondary evidence. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on philosophy of history and historical explanation. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -352,7 +352,7 @@ Map an object record across two collections and identify identifier, metadata an
 **Guided practice:**
 Create a small interoperable metadata record with provenance and rights statements. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on digital archives and linked cultural data. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -385,7 +385,7 @@ Compare OCR text with page images and measure how correction changes a key-word 
 **Guided practice:**
 Build a reproducible text-analysis notebook with inclusion rules and qualitative spot checks. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on digital text analysis and corpus critique. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -418,7 +418,7 @@ Annotate two translations and explain how each handles a culturally specific ter
 **Guided practice:**
 Produce a translation commentary with alternative renderings and consultation notes where appropriate. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on translation theory and multilingual interpretation. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -451,7 +451,7 @@ Re-read a cultural text by tracing how gender, class, race, disability and insti
 **Guided practice:**
 Create an evidence matrix that distinguishes textual representation from claims about social groups. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on gender, class and intersectional interpretation. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -484,7 +484,7 @@ Compare a resource narrative with community testimony and ecological evidence. S
 **Guided practice:**
 Build a case study that links cultural representation to environmental history and policy. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on environmental humanities and multispecies thought. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -517,7 +517,7 @@ Rewrite an exhibit label for accuracy, accessibility and acknowledgement of cont
 **Guided practice:**
 Design a community-curated exhibition plan with consent, attribution and feedback routes. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on public history, museums and community curation. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -550,7 +550,7 @@ Assess a cultural borrowing case by examining consent, benefit, attribution, sac
 **Guided practice:**
 Draft an ethical decision memo with stakeholder perspectives and a transparent rationale. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on ethics of representation and cultural appropriation. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -583,7 +583,7 @@ Compare two textual witnesses and justify an editorial choice without erasing un
 **Guided practice:**
 Prepare a sample critical apparatus and record transcription conventions. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on scholarly editing and textual transmission. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -616,7 +616,7 @@ Write a positionality statement linked to concrete methodological decisions and 
 **Guided practice:**
 Create a collaborative research protocol with authorship, data stewardship and community-return commitments. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on research design, positionality and collaborative scholarship. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -649,7 +649,7 @@ Evaluate a draft public-history or critical-edition project for evidence, proven
 **Guided practice:**
 Submit a scholarly output and public-facing version with source notes, accessibility review and community/rights statement. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent research task:**
+**Independent work and research task:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on integrated public humanities capstone. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
