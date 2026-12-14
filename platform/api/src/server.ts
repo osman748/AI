@@ -190,6 +190,7 @@ app.get("/api/health/ready", asyncRoute(async (_req, res) => {
 
 const researchLimiter = rateLimit({ windowMs: 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false });
 const supportLimiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 5, standardHeaders: true, legacyHeaders: false });
+const supportMessageLimiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false });
 app.get("/api/research/search", researchLimiter, asyncRoute(async (req, res) => {
   const parsed = z.object({ q: z.string().trim().min(2).max(300), source: z.enum(["both", "crossref", "semantic"]).default("both") }).safeParse(req.query);
   if (!parsed.success) return res.status(400).json({ error: "Provide a search query between 2 and 300 characters." });
@@ -1612,7 +1613,7 @@ app.get("/api/support/tickets", authenticate, asyncRoute(async (req, res) => {
   return res.json({ tickets });
 }));
 
-app.post("/api/support/tickets/:ticketId/messages", authenticate, supportLimiter, asyncRoute(async (req, res) => {
+app.post("/api/support/tickets/:ticketId/messages", authenticate, supportMessageLimiter, asyncRoute(async (req, res) => {
   const parsed = z.object({
     message: z.string().trim().min(10).max(5000),
     isInternal: z.boolean().optional().default(false)
