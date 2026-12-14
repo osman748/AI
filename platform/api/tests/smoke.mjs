@@ -236,7 +236,7 @@ try {
   const completedEnrollment = await prisma.enrollment.create({ data: { userId: completedUser.id, courseId, status: "COMPLETED", completedAt: new Date() } });
   const completedWithdrawal = await fetch(base + `/api/admin/enrollments/${completedEnrollment.id}/status`, { method: "PATCH", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ status: "WITHDRAWN" }) });
   assert(completedWithdrawal.status === 409, "Administrators must not silently overwrite an academically completed enrolment.");
-  await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
+
 
   const skippedProfile = await request("/api/me/profile", { token: outsider.token });
   assert(skippedProfile.onboardingRequired === true, "A second new learner must still require onboarding.");
