@@ -41,8 +41,9 @@ All eight Year 4 faculty sequences now have dedicated teaching expansions and im
 
 - [Mathematics — Year 5, 20-day teaching expansion](../../lessons/mathematics/year-5/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/mathematics/year-5/REVIEW-LOG.md)
 - [Physics — Year 5, 20-day teaching expansion](../../lessons/physics/year-5/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/physics/year-5/REVIEW-LOG.md)
+- [Engineering — Year 5, 20-day teaching expansion](../../lessons/engineering/year-5/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/engineering/year-5/REVIEW-LOG.md)
 
-The dedicated Year 5 Mathematics and Physics sequences are the import sources for their corresponding courses. Other Year 5 faculties remain on interim interdisciplinary scaffolds pending their subject-specific expansions.
+The dedicated Year 5 Mathematics, Physics and Engineering sequences are the import sources for their corresponding courses. Other Year 5 faculties remain on interim interdisciplinary scaffolds pending their subject-specific expansions.
 
 ## Additional faculties — Years 3–7
 
