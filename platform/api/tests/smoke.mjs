@@ -206,6 +206,12 @@ try {
   }});
   await request(`/api/instructor/courses/${courseId}`, { method: "PATCH", token: instructorToken, body: { published: true } });
   const catalogue = await request("/api/courses");
+  const year7Core = catalogue.courses?.find(course => course.slug === "year-7-common-research-capstone");
+  const year7Studios = catalogue.courses?.filter(course => course.slug.startsWith("year-7-track-")) || [];
+  assert(year7Core?.lessons?.length === 20, "Year 7 common core must publish twenty daily lessons.");
+  assert(year7Studios.length === 5 && year7Studios.every(course => course.lessons?.length === 10), "Year 7 must publish five separate ten-day specialist studios, not one combined elective sequence.");
+  const prematureStudioEnrollment = await fetch(base + "/api/courses/year-7-track-a-enterprise-databases/enroll", { method: "POST", headers: { authorization: "Bearer " + learnerToken } });
+  assert(prematureStudioEnrollment.status === 403, "Learners must complete all common-core mastery checks before specialist enrolment.");
   const listedCourse = catalogue.courses?.find(course => course.id === courseId);
   assert(listedCourse?.lessons?.some(item => item.title === "Integration lesson"), "Published programme and its lessons are missing from the public catalogue.");
   await request(`/api/courses/${courseId}/enroll`, { method: "POST", token: learnerToken });
