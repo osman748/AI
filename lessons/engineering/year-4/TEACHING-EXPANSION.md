@@ -34,6 +34,8 @@ Every calculation must state units, coordinate system, assumptions, load or oper
 
 **Extended worked application — kinematic closure and sensitivity:** Model a crank–slider with crank radius r and connecting-rod length l. At a specified crank angle, write the geometric closure equation before differentiating it to obtain slider velocity and acceleration. Compare the result with a finite-difference estimate from a short time-stepped simulation. Repeat with l/r changed and explain why the long-rod approximation becomes less reliable as the ratio falls. Record the coordinate convention, angular units, numerical time step and the location where acceleration peaks. **Validation:** Check zero velocity at a genuine dead-centre position only when the mechanism geometry supports it; do not confuse zero slider velocity with zero angular velocity of every link.
 
+**Further practice and evidence:** Submit a velocity and acceleration table at three crank angles, a labelled mechanism diagram and a short comparison of the analytic and numerical methods. Explain the source of any discrepancy and identify the geometric assumption that dominates it.
+
 ## Day 02: Newton–Euler equations, momentum and impact
 
 **Learning outcomes:** Apply force and moment balances to rigid bodies; calculate impulse and angular momentum; analyse idealised impacts.
@@ -55,6 +57,8 @@ Every calculation must state units, coordinate system, assumptions, load or oper
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
 **Extended worked application — impulse and angular momentum:** Draw separate free-body diagrams immediately before, during and after impact. For a short-duration collision, compare the estimated external impulse with the contact impulse before neglecting it. Use momentum conservation and a stated coefficient of restitution to solve the post-impact velocities, then calculate the change in kinetic energy. A negative change in system kinetic energy is not a violation of energy conservation; it identifies energy transferred into deformation, heat, sound and internal vibration. **Validation:** Check both linear and angular momentum about a clearly named point, retain signs, and report whether the assumed impact geometry permits the bodies to separate after contact.
+
+**Further practice and evidence:** Submit the pre-impact and post-impact free-body diagrams, a momentum table and an energy account. State why the chosen conservation equations apply over the impact interval and identify one measurement that would most reduce uncertainty in the restitution estimate.
 
 ## Day 03: Vibration, resonance and dynamic response
 
@@ -83,6 +87,8 @@ For an undamped mass–spring system, the natural angular frequency is ωn=√(k
 
 **Extended worked application — resonance and measurement:** Build a frequency-response table for a single-degree-of-freedom oscillator at frequency ratios 0.5, 0.8, 1.0, 1.2 and 2.0 for two damping ratios. Calculate amplitude magnification and phase, then explain how damping changes the peak and bandwidth. In a simulated free-decay record, estimate the logarithmic decrement from peaks several cycles apart rather than adjacent noisy peaks. **Validation:** State the sensor sample rate and record length; a visually smooth trace is not proof that the system's highest relevant mode has been resolved. Distinguish a model's natural frequency from the measured resonance peak.
 
+**Further practice and evidence:** Submit the frequency-response plot, the damping estimate and a short operating-envelope recommendation. Identify the frequency range that should be avoided, the evidence needed to justify the margin and one limitation of the single-degree-of-freedom model.
+
 ## Day 04: Machine elements, gears and power transmission
 
 ### Design calculation: gear ratio, torque and efficiency
@@ -109,6 +115,8 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 
 **Extended worked application — transmission efficiency:** For a two-stage gear train, multiply the signed speed ratios and multiply stage efficiencies to obtain the overall efficiency. Calculate output speed, torque and power, then close the power balance by identifying the difference between input and useful output power as losses. Evaluate how backlash, shaft misalignment, bearing friction and lubrication affect performance. **Design check:** A tooth-count ratio is not a gear-strength calculation. Identify the contact and bending fatigue checks, material and heat-treatment data, service factor, lubrication regime and recognised rating standard required before any real machine is specified.
 
+**Further practice and evidence:** Submit the gear-train sketch, signed ratio calculation, power balance and a component-level risk list. Explain how a change in ratio affects output speed, torque, tooth loading and guarding requirements rather than treating ratio as an isolated design choice.
+
 ## Day 05: Fatigue, tribology and machine reliability
 
 **Learning outcomes:** Distinguish static failure from fatigue; explain wear and lubrication regimes; use a basic reliability model.
@@ -130,6 +138,8 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
 **Extended worked application — fatigue and reliability:** Construct a hypothetical load spectrum with high-cycle low-amplitude events and a smaller number of severe events. Explain how a fatigue assessment differs from a static yield check, and show how a cumulative-damage estimate depends on the selected S–N data and cycle-counting method. Compare a lubricated rolling contact with a boundary-lubrication regime and identify the likely wear mechanisms. **Validation:** Treat an S–N curve as material-, surface-, environment- and reliability-dependent evidence, not a universal constant. State inspection intervals and failure consequences; do not infer a safe service life from one idealised stress value.
+
+**Further practice and evidence:** Submit an assumptions register covering load history, material condition, lubrication, environment and inspection. Explain which evidence would be needed to replace the illustrative fatigue estimate with a defensible engineering assessment.
 
 ## Day 06: First law of thermodynamics and energy accounting
 
@@ -153,6 +163,8 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 
 **Extended worked application — open-system energy balance:** Choose a steady-flow control volume such as a turbine, compressor or heat exchanger. Write the first-law balance with heat transfer, shaft work, enthalpy, kinetic energy and potential energy terms before deciding which terms are negligible. Use a consistent sign convention and compare the simplified result with the complete balance. **Validation:** Check dimensions of every term and distinguish a closed-system internal-energy change from a steady-flow enthalpy change. A temperature change alone does not determine energy transfer unless the process path, property model and mass basis are specified.
 
+**Further practice and evidence:** Submit the chosen control-volume boundary, a term-by-term energy table and a reasoned simplification. Include a unit check and explain how the result would change if the process were transient rather than steady.
+
 ## Day 07: Second law, entropy and exergy
 
 **Learning outcomes:** Explain entropy generation; compare reversible and irreversible processes; estimate ideal limits on efficiency.
@@ -174,6 +186,8 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
 **Extended worked application — exergy accounting:** For a simple heat-transfer process, compare energy quantity with its ability to produce useful work relative to a stated environment. Identify the reference temperature and pressure, then explain why friction, finite-temperature heat transfer and throttling generate entropy and destroy exergy. Use an entropy balance to locate irreversibility rather than treating entropy as a synonym for disorder. **Validation:** Exergy is reference-environment dependent; disclose the dead-state assumptions and do not claim that energy has been destroyed when useful-work potential has been degraded.
+
+**Further practice and evidence:** Submit an entropy-generation map and identify the component with the greatest exergy loss in your chosen example. State the reference environment and explain why reducing one irreversibility may create a cost, mass or maintenance trade-off elsewhere.
 
 ## Day 08: Thermodynamic cycles and power systems
 
@@ -197,6 +211,8 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 
 **Extended worked application — cycle comparison:** Draw the state-point sequence for a simple Rankine or Brayton cycle and tabulate pressure, temperature and enthalpy at each idealised state. Calculate heat supplied, work produced and thermal efficiency, then compare the ideal result with a case that includes pump/compressor and turbine inefficiencies. **Design check:** Explain how pressure ratio, maximum temperature, condenser conditions and component losses change performance. Clearly distinguish a reversible reference cycle from an achievable plant; material limits, cooling, emissions and operating constraints govern real designs.
 
+**Further practice and evidence:** Submit a state-point table, cycle diagram and efficiency comparison. Explain the effect of one changed operating parameter and identify the materials, cooling and emissions constraints that prevent the ideal cycle from being treated as a plant specification.
+
 ## Day 09: Fluid statics, pressure and hydrostatic systems
 
 **Learning outcomes:** Calculate pressure variation with depth; analyse buoyancy and manometry; identify assumptions in static-fluid models.
@@ -218,6 +234,8 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
 **Extended worked application — hydrostatic resultant:** For a vertical rectangular gate with its top edge below a liquid free surface, derive the pressure distribution p=ρgh and integrate it over the area to obtain the resultant force. Locate the centre of pressure and compare it with the geometric centroid. Repeat for a different fluid density and explain how the force scales. **Validation:** State whether pressure is gauge or absolute, include the correct depth datum, and check the limiting case as the gate approaches the free surface. A real gate design also requires structural, seal, corrosion and actuation checks.
+
+**Further practice and evidence:** Submit the pressure profile, resultant-force calculation and centre-of-pressure location. Add a short note on how density, gate orientation and the free-surface datum affect the result and which structural checks remain outside this hydrostatics exercise.
 
 ## Day 10: Fluid flow, Bernoulli and pipe networks
 
@@ -241,6 +259,8 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 
 **Extended worked application — Bernoulli with losses:** Apply the extended energy equation between two pipe sections, including pump head, turbine head and friction/minor losses. Calculate the flow rate only after stating the pipe diameter, roughness, fluid properties and fitting assumptions. Estimate Reynolds number and justify the friction-factor correlation used. **Validation:** Bernoulli's ideal form is not a licence to ignore losses. Check that pressure, velocity and elevation heads use consistent units, and compare the operating point with a pump curve rather than assuming a pump delivers its nominal flow under every system condition.
 
+**Further practice and evidence:** Submit the extended energy equation, Reynolds-number calculation, friction-factor choice and pump operating point. Explain how uncertainty in roughness or fluid viscosity changes the predicted flow and why a field measurement may be required before commissioning.
+
 ## Day 11: AC circuits, phasors and power
 
 **Learning outcomes:** Analyse sinusoidal RLC circuits using impedance and phasors; distinguish real, reactive and apparent power.
@@ -262,6 +282,8 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
 **Extended worked application — complex power:** Convert a sinusoidal voltage and current to RMS phasors, calculate impedance, phase angle, real power, reactive power and apparent power, then verify the power triangle. Compare a lagging inductive load with a corrected power-factor case and quantify the current reduction for the same real power. **Validation:** Use RMS values in standard power equations, preserve phase signs and distinguish kW from kVA. A lower current can reduce conductor losses, but capacitor selection must account for harmonics, resonance, switching and the actual load profile.
+
+**Further practice and evidence:** Submit the phasor diagram, power triangle and power-factor comparison. Explain the consequences for conductor sizing and utility demand, and identify the harmonic or resonance checks required before adding compensation equipment.
 
 ## Day 12: Power electronics, converters and motor drives
 
@@ -285,6 +307,8 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 
 **Extended worked application — converter duty and losses:** For an ideal buck converter in continuous-conduction mode, relate output voltage to duty ratio and calculate average inductor current from the load. Then identify how switch resistance, diode drop, inductor resistance and switching transitions reduce efficiency. Compare a nominal operating point with light load, where discontinuous conduction may invalidate the simple ratio. **Safety boundary:** Keep the exercise at low-voltage simulation or an isolated training platform; mains-connected power electronics require qualified supervision, isolation, protective equipment and approved test procedures.
 
+**Further practice and evidence:** Submit the converter schematic, operating-point calculation and loss budget. Explain which ideal assumptions are least realistic at light load and identify the protective limits that would be required even on a low-voltage educational rig.
+
 ## Day 13: Sensors, transducers and signal conditioning
 
 **Learning outcomes:** Choose sensors for range, sensitivity, accuracy and bandwidth; design a measurement chain and calibration plan.
@@ -306,6 +330,8 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
 **Extended worked application — sensor calibration:** Create a calibration table using known reference inputs across the intended operating range. Fit a linear model only after plotting residuals; calculate sensitivity, offset, repeatability and hysteresis, then identify where a nonlinear calibration is justified. Compare the uncertainty of an interpolated reading with that of an extrapolated reading. **Validation:** A sensor's resolution is not its accuracy. Record reference-standard traceability, environmental conditions, warm-up time and calibration date, and do not use a calibration outside its validated range.
+
+**Further practice and evidence:** Submit the raw calibration table, fitted model, residual plot and uncertainty statement. Explain whether the chosen calibration is suitable for interpolation, what would invalidate it and how often the reference check should be repeated.
 
 ## Day 14: Instrumentation, data acquisition and uncertainty
 
@@ -329,6 +355,8 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 
 **Extended worked application — sampling and uncertainty:** For a slowly varying temperature signal and a vibration signal, choose different sampling rates based on the highest frequency of interest and an anti-aliasing filter. Propagate independent input uncertainties through a simple derived quantity using sensitivity coefficients, then compare the result with a Monte Carlo estimate. **Validation:** State the measurement model, calibration uncertainty, sampling interval, quantisation and data-cleaning rules. More decimal places do not improve measurement quality, and filtering must not remove a real transient without justification.
 
+**Further practice and evidence:** Submit the sampling plan, filter rationale and uncertainty budget. Include a reproducible data-processing record and explain how you would detect clipping, missing samples, drift or an aliased component before interpreting the signal.
+
 ## Day 15: Control instrumentation and system response
 
 **Learning outcomes:** Model first- and second-order instrument dynamics; interpret calibration, response time and closed-loop measurement.
@@ -350,6 +378,8 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
 **Extended worked application — closed-loop response:** Represent a first-order plant with a transfer function and predict its time constant and steady-state gain. Compare open-loop and closed-loop step responses, then explain how proportional, integral and derivative actions change steady-state error, overshoot and noise sensitivity. Use a simulation to test actuator saturation and a simple disturbance. **Validation:** Report the performance criteria used and check stability before tuning for speed. A mathematically stable controller can still be unsafe if sensor failure, actuator limits or unmodelled delay are ignored.
+
+**Further practice and evidence:** Submit a block diagram, step-response plot and tuning rationale. Identify the performance measure that matters most to the application and explain how you would detect actuator saturation, sensor bias or an unexpected delay.
 
 ## Day 16: Metrology, tolerances and measurement systems analysis
 
@@ -373,6 +403,8 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 
 **Extended worked application — tolerance stack and gauge study:** Combine a small set of dimensional tolerances using both worst-case and root-sum-square methods, stating when independence assumptions are defensible. Use repeated measurements of a reference artefact to separate repeatability from reproducibility and identify operator or fixture effects. **Validation:** A drawing tolerance, a process capability estimate and a measurement-system uncertainty are different quantities. State the datum scheme, instrument resolution, calibration status and decision rule before accepting or rejecting a part.
 
+**Further practice and evidence:** Submit the datum reference frame, tolerance stack, measurement plan and gauge-study interpretation. Explain the consequences of a false accept and false reject and justify the decision rule used for the sample part.
+
 ## Day 17: Manufacturing process selection and design for manufacture
 
 **Learning outcomes:** Compare casting, forming, machining, joining and additive manufacturing; select processes using geometry, material, volume and quality.
@@ -394,6 +426,8 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
 **Extended worked application — process selection matrix:** Compare two candidate manufacturing routes against material compatibility, geometry, volume, surface finish, tolerance, energy, waste, lead time and total cost. Weight criteria transparently and test whether the preferred process changes when one weight is varied. Explain how a high-volume process may be uneconomic at low demand and why a low unit cost does not automatically imply a sustainable choice. **Validation:** Use supplier or textbook data with a date and scope; identify tooling, setup, inspection and rework costs rather than comparing only raw machine rates.
+
+**Further practice and evidence:** Submit the weighted process matrix and a sensitivity check on the two highest-weight criteria. Include a lifecycle or waste consideration and explain what additional supplier evidence would be needed before a purchasing decision.
 
 ## Day 18: CNC, additive manufacturing and process planning
 
@@ -417,6 +451,8 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 
 **Extended worked application — digital process planning:** Convert a simple prismatic component into a sequence of setup, datum, tool, operation and inspection decisions. For CNC, explain the coordinate origin, tool offsets, feed, speed and dry-run verification; for additive manufacturing, compare build orientation, support volume, anisotropy and post-processing. **Safety boundary:** G-code and slicer previews are not proof of collision-free or safe operation. Actual machinery requires approved guarding, machine-specific procedures, trained operators and material-specific hazard controls.
 
+**Further practice and evidence:** Submit the process plan, annotated setup sequence and inspection checkpoints. Explain how build orientation or toolpath choice affects quality, and list the machine-specific risk assessment and operator approvals required before any physical production.
+
 ## Day 19: Quality engineering, reliability and lifecycle design
 
 **Learning outcomes:** Use process capability and control-chart concepts; distinguish common and special causes; evaluate lifecycle impacts.
@@ -438,6 +474,8 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
 **Extended worked application — process capability and failure analysis:** Given a stable process with measured mean and standard deviation, calculate Cp and Cpk against stated specification limits and explain why capability indices are misleading if the process is unstable or the data are non-normal. Use a small FMEA to rank severity, occurrence and detectability, then propose a control that reduces a credible failure mode. **Validation:** Capability is a statement about a defined process and measurement system, not a guarantee for every future part. Link corrective action to evidence and re-measure after changes.
+
+**Further practice and evidence:** Submit the capability calculation, FMEA table and proposed corrective action. State the stability evidence, sample size and measurement-system assumptions; do not use Cp or Cpk as a substitute for process control or root-cause analysis.
 
 ## Day 20: Integrated machine, thermal-fluid and instrumentation design
 
@@ -488,3 +526,5 @@ Develop a conceptual machine or process-system proposal that integrates a mechan
 OpenStax University Physics supports mechanics, fluids and thermodynamics fundamentals. MIT OpenCourseWare and NPTEL provide engineering dynamics, thermodynamics, fluid mechanics, circuits and controls courses. NIST and ASQ resources support metrology and quality methods. SKF and NI resources are useful manufacturer/industry references, not neutral substitutes for peer-reviewed textbooks. Verify local standards and item-level licences before reuse.
 
 **Extended worked application — integrated design verification:** Translate a brief into measurable requirements for a small machine subsystem, including load, speed, thermal limit, measurement accuracy, maintainability, cost and safety. Build a traceability matrix linking each requirement to a calculation, simulation, inspection or test evidence. Compare two design options using a transparent trade-off matrix and identify the assumptions most likely to change the decision. **Release gate:** A classroom model is not a certified design. State unresolved hazards, standards, specialist sign-offs and the limits of the available evidence before recommending any physical build.
+
+**Further practice and evidence:** Submit the requirement-to-evidence matrix, option comparison and unresolved-risk register. Include a concise design review explaining which claims are supported by calculation, simulation or inspection and which still require specialist review or controlled testing.
