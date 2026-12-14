@@ -215,3 +215,5 @@
 .community-my-appeals .community-reply{border-top:1px solid #e5ece7;padding-top:12px}
 
 .pronunciation-practice{margin:16px 0}.pronunciation-practice>p{line-height:1.65}.pronunciation-controls,.pronunciation-playback{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pronunciation-playback audio{width:min(100%,420px)}.pronunciation-practice .api-footnote{margin-top:10px}
+
+.lesson-markdown bdi[dir="rtl"]{direction:rtl;unicode-bidi:isolate;font-family:"Noto Naskh Arabic","Amiri","Noto Sans Arabic",serif}.lesson-markdown [lang="zh-Hans"]{font-family:"Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei",sans-serif;unicode-bidi:isolate}
