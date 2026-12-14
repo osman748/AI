@@ -14,7 +14,7 @@ By the end of this session, learners should be able to explain research question
 **Core study:**
 Define a biologically meaningful question, population/system, mechanism and feasible measurable outcome. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Research question and biological significance**, define the biological question, population or system, sampling unit, experimental unit, controls, replicates and primary endpoint. Pre-specify inclusion/exclusion criteria and quality thresholds; account for batch effects, confounding, biological variation and missing data. Distinguish molecular association from causal mechanism and organism-level generalisation. Address ethics, consent, privacy, animal welfare, biosafety and data stewardship before collecting or analysing restricted material.
 
 **Worked example:**
 Narrow a broad disease or ecology topic into a testable gene-function or ecosystem hypothesis. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -37,9 +37,7 @@ It identifies a defined system and measurable uncertainty that can be addressed 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 02: Literature synthesis and evidence grading
+For **Research question and biological significance**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 02: Literature synthesis and evidence grading
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain literature synthesis and evidence grading, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -47,7 +45,7 @@ By the end of this session, learners should be able to explain literature synthe
 **Core study:**
 Compare primary studies by design, organism, assay, sample size, effect and reproducibility. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Literature synthesis and evidence grading**, define the biological question, population or system, sampling unit, experimental unit, controls, replicates and primary endpoint. Pre-specify inclusion/exclusion criteria and quality thresholds; account for batch effects, confounding, biological variation and missing data. Distinguish molecular association from causal mechanism and organism-level generalisation. Address ethics, consent, privacy, animal welfare, biosafety and data stewardship before collecting or analysing restricted material.
 
 **Worked example:**
 Map a proposed mechanism across genetic, cellular and organismal evidence and identify missing links. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -70,9 +68,7 @@ Species differences, environment and experimental context limit external validit
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 03: Experimental design, replication and power
+For **Literature synthesis and evidence grading**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 03: Experimental design, replication and power
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain experimental design, replication and power, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -80,7 +76,7 @@ By the end of this session, learners should be able to explain experimental desi
 **Core study:**
 Plan biological replicates, randomisation, blocking, blinding and sample-size reasoning. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Experimental design, replication and power**, define the biological question, population or system, sampling unit, experimental unit, controls, replicates and primary endpoint. Pre-specify inclusion/exclusion criteria and quality thresholds; account for batch effects, confounding, biological variation and missing data. Distinguish molecular association from causal mechanism and organism-level generalisation. Address ethics, consent, privacy, animal welfare, biosafety and data stewardship before collecting or analysing restricted material.
 
 **Worked example:**
 Calculate a simple sample-size scenario and explain the role of effect size and variance. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -103,9 +99,7 @@ Technical repeats measure assay variability; biological replicates capture varia
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 04: Ethics, consent and participant governance
+For **Experimental design, replication and power**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 04: Ethics, consent and participant governance
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain ethics, consent and participant governance, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -113,7 +107,7 @@ By the end of this session, learners should be able to explain ethics, consent a
 **Core study:**
 Apply informed consent, privacy, data minimisation and review requirements to human-derived samples/data. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Ethics, consent and participant governance**, define the biological question, population or system, sampling unit, experimental unit, controls, replicates and primary endpoint. Pre-specify inclusion/exclusion criteria and quality thresholds; account for batch effects, confounding, biological variation and missing data. Distinguish molecular association from causal mechanism and organism-level generalisation. Address ethics, consent, privacy, animal welfare, biosafety and data stewardship before collecting or analysing restricted material.
 
 **Worked example:**
 Assess a sample collection plan for consent scope, secondary use and re-identification risk. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -136,9 +130,7 @@ No. Genomic data and linked metadata can enable re-identification; controlled ac
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 05: Sampling, field protocols and contamination control
+For **Ethics, consent and participant governance**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 05: Sampling, field protocols and contamination control
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain sampling, field protocols and contamination control, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -146,7 +138,7 @@ By the end of this session, learners should be able to explain sampling, field p
 **Core study:**
 Design sampling frames, metadata, transport, storage and contamination controls. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Sampling, field protocols and contamination control**, define the biological question, population or system, sampling unit, experimental unit, controls, replicates and primary endpoint. Pre-specify inclusion/exclusion criteria and quality thresholds; account for batch effects, confounding, biological variation and missing data. Distinguish molecular association from causal mechanism and organism-level generalisation. Address ethics, consent, privacy, animal welfare, biosafety and data stewardship before collecting or analysing restricted material.
 
 **Worked example:**
 Create a field sampling plan with time, location, environmental covariates and chain of custody. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -169,9 +161,7 @@ It provides context needed to interpret variation, detect confounding and reprod
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 06: Molecular assay design and validation
+For **Sampling, field protocols and contamination control**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 06: Molecular assay design and validation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain molecular assay design and validation, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -179,7 +169,7 @@ By the end of this session, learners should be able to explain molecular assay d
 **Core study:**
 Select PCR, qPCR, sequencing or protein assays and define controls, sensitivity and specificity. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Molecular assay design and validation**, define the biological question, population or system, sampling unit, experimental unit, controls, replicates and primary endpoint. Pre-specify inclusion/exclusion criteria and quality thresholds; account for batch effects, confounding, biological variation and missing data. Distinguish molecular association from causal mechanism and organism-level generalisation. Address ethics, consent, privacy, animal welfare, biosafety and data stewardship before collecting or analysing restricted material.
 
 **Worked example:**
 Interpret a qPCR standard curve and distinguish amplification efficiency from biological expression. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -202,9 +192,7 @@ It can reveal contamination or non-specific amplification in the reaction system
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 07: Omics study design and batch control
+For **Molecular assay design and validation**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 07: Omics study design and batch control
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain omics study design and batch control, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -212,7 +200,7 @@ By the end of this session, learners should be able to explain omics study desig
 **Core study:**
 Design RNA-seq, proteomics or metabolomics studies with balanced groups and batch-aware randomisation. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Omics study design and batch control**, define the biological question, population or system, sampling unit, experimental unit, controls, replicates and primary endpoint. Pre-specify inclusion/exclusion criteria and quality thresholds; account for batch effects, confounding, biological variation and missing data. Distinguish molecular association from causal mechanism and organism-level generalisation. Address ethics, consent, privacy, animal welfare, biosafety and data stewardship before collecting or analysing restricted material.
 
 **Worked example:**
 Detect a treatment/batch confound in a sample sheet and propose a corrected allocation. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -235,9 +223,7 @@ Their effects cannot be separately identified, so observed differences may be te
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 08: Bioinformatics workflow and reference versioning
+For **Omics study design and batch control**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 08: Bioinformatics workflow and reference versioning
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain bioinformatics workflow and reference versioning, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -245,7 +231,7 @@ By the end of this session, learners should be able to explain bioinformatics wo
 **Core study:**
 Select reference genomes, annotation releases, aligners and workflow tools with provenance. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Bioinformatics workflow and reference versioning**, define the biological question, population or system, sampling unit, experimental unit, controls, replicates and primary endpoint. Pre-specify inclusion/exclusion criteria and quality thresholds; account for batch effects, confounding, biological variation and missing data. Distinguish molecular association from causal mechanism and organism-level generalisation. Address ethics, consent, privacy, animal welfare, biosafety and data stewardship before collecting or analysing restricted material.
 
 **Worked example:**
 Reproduce a small public-data workflow and compare results after changing a reference release. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -268,9 +254,7 @@ Coordinates and gene models change between releases, affecting mapping and inter
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 09: Statistical analysis and multiple testing
+For **Bioinformatics workflow and reference versioning**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 09: Statistical analysis and multiple testing
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain statistical analysis and multiple testing, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -278,7 +262,7 @@ By the end of this session, learners should be able to explain statistical analy
 **Core study:**
 Choose models appropriate to outcome distributions, repeated measures and multiple comparisons. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Statistical analysis and multiple testing**, define the biological question, population or system, sampling unit, experimental unit, controls, replicates and primary endpoint. Pre-specify inclusion/exclusion criteria and quality thresholds; account for batch effects, confounding, biological variation and missing data. Distinguish molecular association from causal mechanism and organism-level generalisation. Address ethics, consent, privacy, animal welfare, biosafety and data stewardship before collecting or analysing restricted material.
 
 **Worked example:**
 Interpret adjusted p-values and effect sizes in a transcriptomic results table. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -301,9 +285,7 @@ Effect size, uncertainty, mechanism and context determine practical/biological r
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 10: Functional validation and orthogonal evidence
+For **Statistical analysis and multiple testing**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 10: Functional validation and orthogonal evidence
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain functional validation and orthogonal evidence, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -311,7 +293,7 @@ By the end of this session, learners should be able to explain functional valida
 **Core study:**
 Choose perturbation, rescue, reporter, biochemical or imaging methods to test a computational hypothesis. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Functional validation and orthogonal evidence**, define the biological question, population or system, sampling unit, experimental unit, controls, replicates and primary endpoint. Pre-specify inclusion/exclusion criteria and quality thresholds; account for batch effects, confounding, biological variation and missing data. Distinguish molecular association from causal mechanism and organism-level generalisation. Address ethics, consent, privacy, animal welfare, biosafety and data stewardship before collecting or analysing restricted material.
 
 **Worked example:**
 Design a gene perturbation with independent guides, controls and rescue logic. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -334,9 +316,7 @@ Restoration of the phenotype after restoring the target strengthens causal attri
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 11: Single-cell and spatial interpretation
+For **Functional validation and orthogonal evidence**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 11: Single-cell and spatial interpretation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain single-cell and spatial interpretation, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -344,7 +324,7 @@ By the end of this session, learners should be able to explain single-cell and s
 **Core study:**
 Interpret cell-state clusters, trajectories and spatial signals with attention to resolution and batch. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Single-cell and spatial interpretation**, define the biological question, population or system, sampling unit, experimental unit, controls, replicates and primary endpoint. Pre-specify inclusion/exclusion criteria and quality thresholds; account for batch effects, confounding, biological variation and missing data. Distinguish molecular association from causal mechanism and organism-level generalisation. Address ethics, consent, privacy, animal welfare, biosafety and data stewardship before collecting or analysing restricted material.
 
 **Worked example:**
 Compare pseudotime with lineage tracing and identify which claim is supported by each. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -367,9 +347,7 @@ Clusters depend on data, resolution and parameters; independent markers and func
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 12: Evolution, ecology and population inference
+For **Single-cell and spatial interpretation**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 12: Evolution, ecology and population inference
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain evolution, ecology and population inference, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -377,7 +355,7 @@ By the end of this session, learners should be able to explain evolution, ecolog
 **Core study:**
 Connect phylogeny, population structure, selection and environmental context to biological hypotheses. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Evolution, ecology and population inference**, define the biological question, population or system, sampling unit, experimental unit, controls, replicates and primary endpoint. Pre-specify inclusion/exclusion criteria and quality thresholds; account for batch effects, confounding, biological variation and missing data. Distinguish molecular association from causal mechanism and organism-level generalisation. Address ethics, consent, privacy, animal welfare, biosafety and data stewardship before collecting or analysing restricted material.
 
 **Worked example:**
 Evaluate a genotype-environment association and identify historical and spatial confounders. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -400,9 +378,7 @@ Shared ancestry can correlate genotype with exposure or phenotype and create spu
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 13: Biostatistics and reproducible computational analysis
+For **Evolution, ecology and population inference**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 13: Biostatistics and reproducible computational analysis
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain biostatistics and reproducible computational analysis, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -410,7 +386,7 @@ By the end of this session, learners should be able to explain biostatistics and
 **Core study:**
 Use model diagnostics, uncertainty, version control and reproducible workflows in biological inference. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Biostatistics and reproducible computational analysis**, define the biological question, population or system, sampling unit, experimental unit, controls, replicates and primary endpoint. Pre-specify inclusion/exclusion criteria and quality thresholds; account for batch effects, confounding, biological variation and missing data. Distinguish molecular association from causal mechanism and organism-level generalisation. Address ethics, consent, privacy, animal welfare, biosafety and data stewardship before collecting or analysing restricted material.
 
 **Worked example:**
 Re-run an analysis from raw public data and compare expected summary statistics. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -433,9 +409,7 @@ They allow audit, reprocessing and diagnosis of errors introduced by transformat
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 14: Biosafety and biosecurity review
+For **Biostatistics and reproducible computational analysis**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 14: Biosafety and biosecurity review
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain biosafety and biosecurity review, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -443,7 +417,7 @@ By the end of this session, learners should be able to explain biosafety and bio
 **Core study:**
 Apply risk assessment, containment, waste management, dual-use awareness and institutional approval. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Biosafety and biosecurity review**, define the biological question, population or system, sampling unit, experimental unit, controls, replicates and primary endpoint. Pre-specify inclusion/exclusion criteria and quality thresholds; account for batch effects, confounding, biological variation and missing data. Distinguish molecular association from causal mechanism and organism-level generalisation. Address ethics, consent, privacy, animal welfare, biosafety and data stewardship before collecting or analysing restricted material.
 
 **Worked example:**
 Assess a hypothetical research proposal for accidental exposure, release and misuse risks. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -466,9 +440,7 @@ The same material or information can create risks from intentional misuse, theft
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 15: Data governance and responsible sharing
+For **Biosafety and biosecurity review**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 15: Data governance and responsible sharing
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain data governance and responsible sharing, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -476,7 +448,7 @@ By the end of this session, learners should be able to explain data governance a
 **Core study:**
 Set access tiers, consent-compatible sharing, metadata minimisation and retention rules. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Data governance and responsible sharing**, define the biological question, population or system, sampling unit, experimental unit, controls, replicates and primary endpoint. Pre-specify inclusion/exclusion criteria and quality thresholds; account for batch effects, confounding, biological variation and missing data. Distinguish molecular association from causal mechanism and organism-level generalisation. Address ethics, consent, privacy, animal welfare, biosafety and data stewardship before collecting or analysing restricted material.
 
 **Worked example:**
 Classify a mixed dataset and decide which elements can be openly released or controlled. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -499,9 +471,7 @@ Consent, licence, platform terms or sensitive attributes may limit permissible r
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 16: Research writing and biological figures
+For **Data governance and responsible sharing**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 16: Research writing and biological figures
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain research writing and biological figures, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -509,7 +479,7 @@ By the end of this session, learners should be able to explain research writing 
 **Core study:**
 Construct methods/results sections with organism, strain, assay, n, statistics and image provenance. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Research writing and biological figures**, define the biological question, population or system, sampling unit, experimental unit, controls, replicates and primary endpoint. Pre-specify inclusion/exclusion criteria and quality thresholds; account for batch effects, confounding, biological variation and missing data. Distinguish molecular association from causal mechanism and organism-level generalisation. Address ethics, consent, privacy, animal welfare, biosafety and data stewardship before collecting or analysing restricted material.
 
 **Worked example:**
 Revise a figure legend so an independent reader can reconstruct the experiment. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -532,9 +502,7 @@ Processing can alter interpretation; transparent records protect integrity and e
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 17: Peer review and reproducibility challenge
+For **Research writing and biological figures**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 17: Peer review and reproducibility challenge
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain peer review and reproducibility challenge, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -542,7 +510,7 @@ By the end of this session, learners should be able to explain peer review and r
 **Core study:**
 Evaluate methods, controls, statistical assumptions and claims in a manuscript. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Peer review and reproducibility challenge**, define the biological question, population or system, sampling unit, experimental unit, controls, replicates and primary endpoint. Pre-specify inclusion/exclusion criteria and quality thresholds; account for batch effects, confounding, biological variation and missing data. Distinguish molecular association from causal mechanism and organism-level generalisation. Address ethics, consent, privacy, animal welfare, biosafety and data stewardship before collecting or analysing restricted material.
 
 **Worked example:**
 Review a hypothetical paper and identify one fatal design issue and two fixable reporting gaps. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -565,9 +533,7 @@ It identifies a specific methodological or evidential problem and explains its e
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 18: Research translation and stakeholder engagement
+For **Peer review and reproducibility challenge**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 18: Research translation and stakeholder engagement
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain research translation and stakeholder engagement, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -575,7 +541,7 @@ By the end of this session, learners should be able to explain research translat
 **Core study:**
 Translate findings for clinical, agricultural, conservation or public-health stakeholders without overstating maturity. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Research translation and stakeholder engagement**, define the biological question, population or system, sampling unit, experimental unit, controls, replicates and primary endpoint. Pre-specify inclusion/exclusion criteria and quality thresholds; account for batch effects, confounding, biological variation and missing data. Distinguish molecular association from causal mechanism and organism-level generalisation. Address ethics, consent, privacy, animal welfare, biosafety and data stewardship before collecting or analysing restricted material.
 
 **Worked example:**
 Prepare a translation pathway with evidence stage, beneficiary, regulatory route and uncertainty. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -598,9 +564,7 @@ A discovery requires further safety, efficacy, implementation and regulatory evi
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 19: Dissertation synthesis and final evidence audit
+For **Research translation and stakeholder engagement**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 19: Dissertation synthesis and final evidence audit
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain dissertation synthesis and final evidence audit, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -608,7 +572,7 @@ By the end of this session, learners should be able to explain dissertation synt
 **Core study:**
 Integrate hypothesis, methods, data, statistical inference, validation and ethics into a coherent thesis. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Dissertation synthesis and final evidence audit**, define the biological question, population or system, sampling unit, experimental unit, controls, replicates and primary endpoint. Pre-specify inclusion/exclusion criteria and quality thresholds; account for batch effects, confounding, biological variation and missing data. Distinguish molecular association from causal mechanism and organism-level generalisation. Address ethics, consent, privacy, animal welfare, biosafety and data stewardship before collecting or analysing restricted material.
 
 **Worked example:**
 Trace each conclusion to raw data, code, controls and the pre-specified analysis plan. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -631,9 +595,7 @@ Report the result accurately, examine alternative explanations and identify what
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 20: Final defence and research handover
+For **Dissertation synthesis and final evidence audit**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 20: Final defence and research handover
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain final defence and research handover, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -641,7 +603,7 @@ By the end of this session, learners should be able to explain final defence and
 **Core study:**
 Defend biological contribution and transfer data, protocols and governance records responsibly. Define the research object, scope, context and intended contribution. Distinguish primary evidence from interpretation, association from causation and normative judgement from empirical finding. State whose knowledge or interests are represented, what may be missing and which alternative explanation remains plausible. Keep a dated decision log and record data, source and method provenance.
 
-A final-year project must demonstrate command of method as well as subject matter. Explain why the chosen approach fits the question, what assumptions it relies on and how a reviewer could challenge it. Quantitative analysis should include data quality, measurement, uncertainty and sensitivity; qualitative or interpretive work should include source criticism, positionality and a transparent audit trail; organisational recommendations should include feasibility, accountability and stakeholder impact. Do not present projections as observed outcomes or a case study as universal evidence.
+For **Final defence and research handover**, define the biological question, population or system, sampling unit, experimental unit, controls, replicates and primary endpoint. Pre-specify inclusion/exclusion criteria and quality thresholds; account for batch effects, confounding, biological variation and missing data. Distinguish molecular association from causal mechanism and organism-level generalisation. Address ethics, consent, privacy, animal welfare, biosafety and data stewardship before collecting or analysing restricted material.
 
 **Worked example:**
 Respond to a challenge about confounding or assay validity by tracing controls and evidence. Show the reasoning from evidence to conclusion. Identify the assumptions, explain what the result does not establish and test one alternative scenario. Where money, time or performance figures are used, show units and calculation basis; where interpretation is used, cite the exact source or observation.
@@ -664,10 +626,7 @@ Traceable samples, validated assays, metadata, raw data, code, statistical metho
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Integrated capstone
-
+For **Final defence and research handover**, retain the approved protocol, sample and metadata dictionary, controls and replicate plan, raw-data accession, quality-control and exclusion log, analysis code, ethics/consent/biosafety approvals, and a record of uncertainty and limitations. Remove direct identifiers and protect sensitive genomic or health data. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
 **Purpose:** Complete an original research or professional investigation that demonstrates advanced disciplinary judgement. The final recommendation or interpretation must be proportionate to the evidence and context.
 
 **Required submission:** (1) project charter and question; (2) literature/context review; (3) method and assumptions; (4) evidence and provenance; (5) analysis and alternatives; (6) ethics/governance statement; (7) limitations and implementation/future-work plan; and (8) oral defence.
