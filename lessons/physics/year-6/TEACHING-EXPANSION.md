@@ -37,7 +37,9 @@ A parcel experiences both local time variation and advection through spatial gra
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the governing equations and sign conventions for **Continuum hypothesis and fluid kinematics**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 02: Conservation laws and Navier–Stokes derivation
+Retain the governing equations and sign conventions for **Continuum hypothesis and fluid kinematics**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 02: Conservation laws and Navier–Stokes derivation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain conservation laws and navier–stokes derivation, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -68,7 +70,9 @@ No. Stress, heat flux and material properties require constitutive relations and
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the governing equations and sign conventions for **Conservation laws and Navier–Stokes derivation**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 03: Vorticity, circulation and potential flow
+Retain the governing equations and sign conventions for **Conservation laws and Navier–Stokes derivation**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 03: Vorticity, circulation and potential flow
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain vorticity, circulation and potential flow, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -99,7 +103,9 @@ The no-slip condition creates vorticity and viscous boundary layers absent from 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the governing equations and sign conventions for **Vorticity, circulation and potential flow**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 04: Boundary layers and dimensional analysis
+Retain the governing equations and sign conventions for **Vorticity, circulation and potential flow**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 04: Boundary layers and dimensional analysis
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain boundary layers and dimensional analysis, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -130,7 +136,9 @@ Inertial effects dominate viscous effects at the chosen scale, but transition an
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the governing equations and sign conventions for **Boundary layers and dimensional analysis**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 05: Compressible flow and shock relations
+Retain the governing equations and sign conventions for **Boundary layers and dimensional analysis**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 05: Compressible flow and shock relations
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain compressible flow and shock relations, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -161,7 +169,9 @@ Its thickness is small relative to the macroscopic scale, so jump conditions app
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the governing equations and sign conventions for **Compressible flow and shock relations**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 06: Turbulence, spectra and closure
+Retain the governing equations and sign conventions for **Compressible flow and shock relations**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 06: Turbulence, spectra and closure
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain turbulence, spectra and closure, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -192,7 +202,9 @@ New correlations of fluctuating velocity appear and require modelling or additio
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the governing equations and sign conventions for **Turbulence, spectra and closure**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 07: Magnetohydrodynamics and frozen-in flux
+Retain the governing equations and sign conventions for **Turbulence, spectra and closure**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 07: Magnetohydrodynamics and frozen-in flux
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain magnetohydrodynamics and frozen-in flux, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -223,7 +235,9 @@ High conductivity and negligible resistivity on the scale of interest; reconnect
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the governing equations and sign conventions for **Magnetohydrodynamics and frozen-in flux**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 08: Plasma parameters and Debye shielding
+Retain the governing equations and sign conventions for **Magnetohydrodynamics and frozen-in flux**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 08: Plasma parameters and Debye shielding
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain plasma parameters and debye shielding, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -254,7 +268,9 @@ Not necessarily; collective behaviour requires appropriate scale and frequency c
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the governing equations and sign conventions for **Plasma parameters and Debye shielding**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 09: Kinetic theory and the Vlasov equation
+Retain the governing equations and sign conventions for **Plasma parameters and Debye shielding**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 09: Kinetic theory and the Vlasov equation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain kinetic theory and the vlasov equation, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -285,7 +301,9 @@ It closes the hierarchy through approximate moments and may omit non-Maxwellian 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the governing equations and sign conventions for **Kinetic theory and the Vlasov equation**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 10: Plasma waves and instabilities
+Retain the governing equations and sign conventions for **Kinetic theory and the Vlasov equation**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 10: Plasma waves and instabilities
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain plasma waves and instabilities, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -316,7 +334,9 @@ An instability has a growing perturbation, represented by a positive growth rate
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the governing equations and sign conventions for **Plasma waves and instabilities**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 11: Magnetic reconnection and space plasmas
+Retain the governing equations and sign conventions for **Plasma waves and instabilities**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 11: Magnetic reconnection and space plasmas
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain magnetic reconnection and space plasmas, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -347,7 +367,9 @@ Ideal flux freezing preserves field-line topology, whereas reconnection changes 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the governing equations and sign conventions for **Magnetic reconnection and space plasmas**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 12: Stellar structure and hydrostatic equilibrium
+Retain the governing equations and sign conventions for **Magnetic reconnection and space plasmas**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 12: Stellar structure and hydrostatic equilibrium
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain stellar structure and hydrostatic equilibrium, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -378,7 +400,9 @@ Pressure, density, temperature, luminosity and composition determine one another
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the governing equations and sign conventions for **Stellar structure and hydrostatic equilibrium**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 13: Radiative transfer and stellar atmospheres
+Retain the governing equations and sign conventions for **Stellar structure and hydrostatic equilibrium**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 13: Radiative transfer and stellar atmospheres
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain radiative transfer and stellar atmospheres, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -409,7 +433,9 @@ The accumulated attenuation along a path; it determines how strongly radiation i
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the governing equations and sign conventions for **Radiative transfer and stellar atmospheres**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 14: Compact objects and relativistic astrophysics
+Retain the governing equations and sign conventions for **Radiative transfer and stellar atmospheres**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 14: Compact objects and relativistic astrophysics
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain compact objects and relativistic astrophysics, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -440,7 +466,9 @@ Relativistic changes to the equation of state and gravitational structure impose
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the governing equations and sign conventions for **Compact objects and relativistic astrophysics**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 15: Cosmological expansion and distance measures
+Retain the governing equations and sign conventions for **Compact objects and relativistic astrophysics**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 15: Cosmological expansion and distance measures
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain cosmological expansion and distance measures, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -471,7 +499,9 @@ They describe different observational/geometric relations in an expanding spacet
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the governing equations and sign conventions for **Cosmological expansion and distance measures**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 16: High-energy astrophysical processes
+Retain the governing equations and sign conventions for **Cosmological expansion and distance measures**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 16: High-energy astrophysical processes
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain high-energy astrophysical processes, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -502,7 +532,9 @@ Different processes and source geometries can produce overlapping spectral signa
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the governing equations and sign conventions for **High-energy astrophysical processes**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 17: Numerical fluid and plasma simulation
+Retain the governing equations and sign conventions for **High-energy astrophysical processes**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 17: Numerical fluid and plasma simulation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain numerical fluid and plasma simulation, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -533,7 +565,9 @@ Discretisation errors smear gradients and remove energy even when the physical m
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the governing equations and sign conventions for **Numerical fluid and plasma simulation**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 18: Astrophysical data, uncertainty and inference
+Retain the governing equations and sign conventions for **Numerical fluid and plasma simulation**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 18: Astrophysical data, uncertainty and inference
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain astrophysical data, uncertainty and inference, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -564,7 +598,9 @@ Observed counts are filtered by detector sensitivity, resolution and selection; 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the governing equations and sign conventions for **Astrophysical data, uncertainty and inference**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 19: Research integrity, open data and reproducible simulation
+Retain the governing equations and sign conventions for **Astrophysical data, uncertainty and inference**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 19: Research integrity, open data and reproducible simulation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain research integrity, open data and reproducible simulation, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -595,7 +631,9 @@ Open data provide access; reproducibility also requires code, metadata, methods,
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the governing equations and sign conventions for **Research integrity, open data and reproducible simulation**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 20: Integrated continuum/plasma/astrophysics project
+Retain the governing equations and sign conventions for **Research integrity, open data and reproducible simulation**, raw and processed data, instrument or simulation settings, calibration record, uncertainty budget, dimensional and conservation checks, and an independent comparison. Record deviations from the planned method. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 20: Integrated continuum/plasma/astrophysics project
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain integrated continuum/plasma/astrophysics project, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
