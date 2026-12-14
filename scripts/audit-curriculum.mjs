@@ -41,15 +41,17 @@ for (const course of curriculum) {
     const flush = () => {
       if (!current) return;
       const body = current.lines.join("\n").trim();
-      const commonCoreReferences = file.endsWith("CS-COMMON-RESEARCH-CAPSTONE.md") ? source.slice(source.lastIndexOf("## Core references and standards")) : "";\n      const checks = criteria.filter(([, pattern]) => pattern.test(body) || (commonCoreReferences && pattern.test(commonCoreReferences))).map(([name]) => name);
+      const commonCoreReferences = file.endsWith("CS-COMMON-RESEARCH-CAPSTONE.md") ? source.slice(source.lastIndexOf("## Core references and standards")) : "";
+      const checks = criteria.filter(([, pattern]) => pattern.test(body) || (commonCoreReferences && pattern.test(commonCoreReferences))).map(([name]) => name);
       const templateFlags = templatePatterns.flatMap((pattern, index) => pattern.test(body) ? [index + 1] : []);
       const referenceHeading = /(?:^#{2,4}\s+\d+\.\s+References|^\*\*Suggested open resources\*\*|^##\s+(?:Core )?References)/im;
       const referenceMatch = referenceHeading.exec(body);
-      const commonCoreReferences = file.endsWith("CS-COMMON-RESEARCH-CAPSTONE.md") ? source.slice(source.lastIndexOf("## Core references and standards")) : "";\n      const referenceBody = referenceMatch ? body.slice(referenceMatch.index) : commonCoreReferences;
+\n      const referenceBody = referenceMatch ? body.slice(referenceMatch.index) : commonCoreReferences;
       const resourceUrls = (referenceBody.match(/https:\/\/[^\s)]+/g) || []).length;
       const referenceEntries = (referenceBody.match(/^\s*(?:[-*]|\d+[.)])\s+.+/gm) || []).length;
       const accessNotes = (referenceBody.match(/\b(?:free|paid|audit|registration|library access|access|licen[cs]e|subscription|preview)\b/gi) || []).length;
-      const minimumChars = file.endsWith("CS-COMMON-RESEARCH-CAPSTONE.md") ? 1000 : 1500;\n      all.push({ year: course.year, file, title: current.title, chars: body.length, minimumChars, checks, templateFlags, resourceUrls, referenceEntries, accessNotes });
+      const minimumChars = file.endsWith("CS-COMMON-RESEARCH-CAPSTONE.md") ? 1000 : 1500;
+      all.push({ year: course.year, file, title: current.title, chars: body.length, minimumChars, checks, templateFlags, resourceUrls, referenceEntries, accessNotes });
     };
     for (const line of lines) {
       if (heading.test(line)) {
@@ -63,7 +65,7 @@ for (const course of curriculum) {
 
 console.log("NOVA CURRICULUM QUALITY AUDIT (automated screening only; it does not certify teaching quality)");
 console.log("A candidate needs >= 1,500 characters (>= 1,000 for the Year 7 common research core), all eight component keyword checks, at least two HTTPS links in its references section, two reference entries, an access-status note and no generic lesson-template phrases. Link counts do not prove that a page is live, relevant, correctly scoped or licensed. Human review is still required.");
-const expectedCounts = { 1: 20, 2: 20, 3: 20, 4: 20, 5: 20, 6: 100, 7: 50 };
+const expectedCounts = { 1: 20, 2: 20, 3: 20, 4: 20, 5: 20, 6: 100, 7: 70 };
 let countMismatch = false;
 for (let year = 1; year <= 7; year++) {
   const lessons = all.filter(x => x.year === year);
