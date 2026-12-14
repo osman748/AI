@@ -22,6 +22,12 @@ The following expanded course files are the current import sources for their cor
 
 These remain instructional drafts pending qualified faculty verification. All eight additional Year 3 faculties now have dedicated teaching expansions. Computer Science retains its separate seven-year curriculum and specialisation pathway.
 
+## Year 4 Mathematics faculty teaching expansion
+
+- [Mathematics — Year 4, 20-day teaching expansion](../../lessons/mathematics/year-4/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/mathematics/year-4/REVIEW-LOG.md)
+
+This specialised Year 4 Mathematics sequence is the import source for the corresponding Year 4 course. Other faculty Year 4 courses retain their interdisciplinary daily curricula pending faculty-specific expansions.
+
 ## Additional faculties — Years 3–7
 
 | Faculty | Year 3 | Year 4 | Year 5 | Year 6 | Year 7 |
