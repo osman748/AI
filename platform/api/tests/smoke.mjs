@@ -473,10 +473,10 @@ try {
   assert(revokedCertificate.valid === false && revokedCertificate.certificate.revokedAt, "A certificate must be revoked when an administrator reopens an approved assessment.");
   const reapprovedGrade = await request(`/api/instructor/submissions/${submission.submission.id}/moderation`, { method: "PATCH", token: moderatorToken, body: { decision: "APPROVE", feedback: "The reassessed score is supported by the rubric and the learner's submitted evidence." } });
   assert(reapprovedGrade.submission?.moderationStatus === "APPROVED", "The moderator must be able to approve an administrator-reopened assessment.");
-  const reissuedCertificate = await request(`/api/courses/${courseId}/certificate`, { method: "POST", token: learnerToken });
-  assert(reissuedCertificate.certificate?.certificateNumber === certificate.certificate.certificateNumber, "The certificate should become valid again after all reopened assessments are independently approved.");
-  const reverifiedCertificate = await request(`/api/certificates/${certificate.certificate.certificateNumber}/verify`);
-  assert(reverifiedCertificate.valid === true, "Certificate verification must reflect re-approval after reassessment.");
+  const moderationReissuedCertificate = await request(`/api/courses/${courseId}/certificate`, { method: "POST", token: learnerToken });
+  assert(moderationReissuedCertificate.certificate?.certificateNumber === certificate.certificate.certificateNumber, "The certificate should become valid again after all reopened assessments are independently approved.");
+  const moderationReverifiedCertificate = await request(`/api/certificates/${certificate.certificate.certificateNumber}/verify`);
+  assert(moderationReverifiedCertificate.valid === true, "Certificate verification must reflect re-approval after reassessment.");
   await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
   const revokedEvidence = await request("/api/instructor/evidence/" + duplicateEvidence.evidence.id + "/review", { method: "PATCH", token: instructorToken, body: { status: "RETURNED", score: 0, feedback: "Revoke the final qualifying practical evidence for the certificate test." } });
   assert(revokedEvidence.mastery === null, "Returning the final approved practical evidence must revoke lesson mastery.");
