@@ -48,7 +48,7 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Self-check answer:** It removes topological obstructions from holes that can prevent a locally defined conjugate from being globally single-valued.
 
-**Study references:** MIT OCW 18.04; OpenStax Calculus Volume 3. Verify exact lecture coverage, edition and reuse licence.
+**Study references:** MIT OCW 18.04: https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/; OpenStax Calculus Volume 3: https://openstax.org/details/books/calculus-volume-3. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 
@@ -68,7 +68,7 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Self-check answer:** The theorem requires analyticity throughout the relevant domain, including the interior bounded by the contour.
 
-**Study references:** MIT OCW 18.04. Verify exact lecture coverage, edition and reuse licence.
+**Study references:** MIT OCW 18.04: https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 
@@ -88,7 +88,7 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Self-check answer:** The formula applies to points enclosed by the contour; outside points require a different argument and do not satisfy the same evaluation.
 
-**Study references:** MIT OCW 18.04. Verify exact lecture coverage, edition and reuse licence.
+**Study references:** MIT OCW 18.04: https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 
@@ -148,7 +148,7 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Self-check answer:** A zero derivative can collapse directions and fail to preserve angles locally.
 
-**Study references:** MIT OCW 18.04. Verify exact lecture coverage, edition and reuse licence.
+**Study references:** MIT OCW 18.04: https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 
@@ -248,7 +248,7 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Self-check answer:** Self-adjointness and the eigenvalue equations imply orthogonality for distinct eigenvalues under the associated weighted inner product.
 
-**Study references:** MIT OCW 18.303. Verify exact lecture coverage, edition and reuse licence.
+**Study references:** MIT OCW 18.303: https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 
@@ -268,7 +268,7 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Self-check answer:** The decay rate is proportional to k², so higher spatial frequencies are damped more rapidly.
 
-**Study references:** MIT OCW 18.303; NIST DLMF. Verify exact lecture coverage, edition and reuse licence.
+**Study references:** MIT OCW 18.303: https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/; NIST DLMF: https://dlmf.nist.gov/. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 
@@ -288,7 +288,7 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Self-check answer:** Only wavelengths compatible with zero displacement at both ends satisfy the boundary conditions, quantising the allowed modes.
 
-**Study references:** MIT OCW 18.303. Verify exact lecture coverage, edition and reuse licence.
+**Study references:** MIT OCW 18.303: https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 
@@ -308,7 +308,7 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Self-check answer:** If the problem is well-posed and a candidate satisfies the PDE and boundary data, uniqueness means no other solution can differ under the theorem's assumptions.
 
-**Study references:** MIT OCW 18.303; OpenStax Calculus Volume 3. Verify exact lecture coverage, edition and reuse licence.
+**Study references:** MIT OCW 18.303: https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/; OpenStax Calculus Volume 3: https://openstax.org/details/books/calculus-volume-3. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 
@@ -328,7 +328,7 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Self-check answer:** The boundary conditions are part of the operator problem; an incompatible kernel would not produce a solution satisfying the physical or mathematical constraints.
 
-**Study references:** MIT OCW 18.303; NIST DLMF. Verify exact lecture coverage, edition and reuse licence.
+**Study references:** MIT OCW 18.303: https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/; NIST DLMF: https://dlmf.nist.gov/. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 
@@ -368,7 +368,7 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Self-check answer:** No. Stability prevents certain error growth but does not remove discretisation, solver, model or boundary-condition errors.
 
-**Study references:** FEniCS; MIT OCW 18.303; NIST DLMF. Verify exact lecture coverage, edition and reuse licence.
+**Study references:** FEniCS: https://fenicsproject.org/; MIT OCW 18.303: https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/; NIST DLMF: https://dlmf.nist.gov/. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 
@@ -408,7 +408,7 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Self-check answer:** It states the function space and domain, justifies theorems and boundary data, documents the numerical method and error, and distinguishes proof from computational evidence.
 
-**Study references:** MIT OCW 18.04; MIT OCW 18.303; FEniCS documentation; NIST DLMF. Verify exact lecture coverage, edition and reuse licence.
+**Study references:** MIT OCW 18.04: https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/; MIT OCW 18.303: https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/; FEniCS documentation: https://fenicsproject.org/; NIST DLMF: https://dlmf.nist.gov/. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 
