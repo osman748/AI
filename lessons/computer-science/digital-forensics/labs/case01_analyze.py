@@ -88,9 +88,14 @@ def main() -> int:
                 skipped.append({"location": location, "event_id": "", "reason": "event is not a JSON object"})
                 continue
 
-            event_id = event.get("eventId", "")
-            if event_id:
-                observed_ids.append(event_id)
+            raw_event_id = event.get("eventId", "")
+            if isinstance(raw_event_id, str):
+                event_id = raw_event_id
+                if event_id:
+                    observed_ids.append(event_id)
+            else:
+                event_id = json.dumps(raw_event_id, sort_keys=True) if raw_event_id is not None else ""
+                warnings.append(f"{location} has a non-string eventId")
             original = event.get("timestamp")
             if not isinstance(original, str) or not original.strip():
                 skipped.append({"location": location, "event_id": event_id, "reason": "missing or non-string timestamp"})
