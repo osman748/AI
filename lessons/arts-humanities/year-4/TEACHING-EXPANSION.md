@@ -32,6 +32,10 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
 
+**Extended interpretive application — ethical theories:** Apply virtue, duty-based and consequentialist reasoning to one bounded case, such as allocation of a scarce public resource. Identify the morally relevant facts, affected parties, duties, likely outcomes and character virtues, then explain where the theories reach different judgements. **Method check:** Separate empirical assumptions from normative premises and test whether the conclusion changes when one contested fact changes.
+
+**Evidence and critique:** Submit the three-theory comparison and identify the factual premise most likely to change the conclusion.
+
 ## Day 02: Applied ethics, interpretation and moral pluralism
 
 **Learning outcomes:** Analyse ethical conflicts in research, culture and public communication; distinguish relativism, pluralism and criticism.
@@ -51,6 +55,10 @@ Distinguish normative argument from historical description, evidence from interp
 **Study references:** Oral History Association Principles and Best Practices: https://oralhistory.org/principles-and-best-practices-revised-2018/; SEP. Verify exact entry, edition, source context and item-level reuse licence.
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
+
+**Extended interpretive application — plural moral frameworks:** Compare how two ethical traditions might reason about consent, harm, obligation or collective responsibility in the same case. Represent each framework accurately before evaluating it; do not reduce a tradition to one slogan or treat internal disagreement as inconsistency. **Method check:** State whose interpretation is being used, the historical context and the limits of cross-cultural comparison.
+
+**Evidence and critique:** Submit the framework comparison with source attribution. Explain how you avoided flattening internal diversity within each tradition.
 
 ## Day 03: Political authority, legitimacy and the state
 
@@ -72,6 +80,10 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
 
+**Extended interpretive application — legitimacy:** Compare legal authority, sociological acceptance and normative legitimacy in a hypothetical constitutional dispute. Use a short primary-source extract and one scholarly interpretation to identify the grounds on which authority is claimed and challenged. **Method check:** Distinguish what an institution legally may do from what it morally ought to do, and explain how historical context changes the interpretation.
+
+**Evidence and critique:** Submit the source extract, authority map and legitimacy analysis. Separate legal status from normative justification.
+
 ## Day 04: Justice, equality and rights
 
 **Learning outcomes:** Compare distributive, procedural and recognitional justice; evaluate equality claims and rights conflicts.
@@ -91,6 +103,10 @@ Distinguish normative argument from historical description, evidence from interp
 **Study references:** SEP, distributive justice: https://plato.stanford.edu/entries/justice-distributive/; UN human rights: https://www.ohchr.org/. Verify exact entry, edition, source context and item-level reuse licence.
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
+
+**Extended interpretive application — justice and rights:** Analyse a policy that distributes benefits and burdens unevenly. Compare equality of opportunity, equality of outcome, capability and rights-based arguments, then identify the evidence needed to describe the distribution accurately. **Method check:** Do not assume that equal treatment always produces equitable outcomes or that one metric captures every dimension of justice.
+
+**Evidence and critique:** Submit the distribution table and theory comparison. Identify which dimensions of justice are not captured by the chosen metric.
 
 ## Day 05: Democracy, citizenship, deliberation and public reason
 
@@ -112,6 +128,10 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
 
+**Extended interpretive application — deliberative democracy:** Evaluate a public consultation using criteria such as inclusion, access to information, reason-giving, responsiveness and accountability. Compare a majority vote with deliberative procedures and identify how power, language and unequal participation shape whose reasons are heard. **Method check:** Distinguish democratic legitimacy from simple popularity and disclose whose voices are absent from the record.
+
+**Evidence and critique:** Submit the consultation evaluation and an inclusion audit. Identify whose voices are absent and why that matters.
+
 ## Day 06: Aesthetics, art and the philosophy of experience
 
 **Learning outcomes:** Compare formalist, contextual, expressionist and institutional accounts of art; justify interpretations with observable features.
@@ -131,6 +151,10 @@ Distinguish normative argument from historical description, evidence from interp
 **Study references:** Tate Art Terms: https://www.tate.org.uk/art/art-terms; Stanford Encyclopedia of Philosophy, aesthetics: https://plato.stanford.edu/entries/aesthetics/. Verify exact entry, edition, source context and item-level reuse licence.
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
+
+**Extended interpretive application — aesthetic judgement:** Compare two works using formal analysis, historical context and a stated theory of aesthetic value. Explain whether your judgement depends on beauty, expression, originality, political significance or audience experience. **Method check:** Support claims with observable features of the work and avoid treating personal preference as a universal standard.
+
+**Evidence and critique:** Submit the comparative analysis with observable formal evidence. Distinguish your judgement from the criteria used to support it.
 
 ## Day 07: Art history, visual culture and material analysis
 
@@ -152,6 +176,10 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
 
+**Extended interpretive application — visual and material evidence:** Analyse an artwork or object through composition, material, scale, patronage, provenance and display context. Compare a museum label with a scholarly catalogue entry and identify how the framing changes the interpretation. **Method check:** Do not infer the maker's intention solely from present-day reception; distinguish documented provenance from speculation.
+
+**Evidence and critique:** Submit the object analysis, provenance notes and display-context comparison. Mark documented facts and interpretive hypotheses separately.
+
 ## Day 08: Modernism, modernity and contemporary cultural practice
 
 **Learning outcomes:** Explain selected modernist debates; analyse how technology, urbanisation and institutions reshape artistic forms.
@@ -171,6 +199,10 @@ Distinguish normative argument from historical description, evidence from interp
 **Study references:** Tate art terms: https://www.tate.org.uk/art/art-terms; Smarthistory: https://smarthistory.org/. Verify exact entry, edition, source context and item-level reuse licence.
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
+
+**Extended interpretive application — modernity and modernism:** Compare two cultural works that respond differently to urbanisation, industrialisation, colonial encounter or technological change. Identify formal innovation and the social conditions that make the work intelligible. **Method check:** Avoid presenting modernism as a single universal sequence; locate movements in their specific languages, institutions and historical settings.
+
+**Evidence and critique:** Submit the two-work comparison and historical context note. Explain why a single universal account of modernism would be inadequate.
 
 ## Day 09: Literary theory, genre and close reading
 
@@ -192,6 +224,10 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
 
+**Extended interpretive application — literary theory:** Read a short passage through two theoretical lenses, such as formalism, Marxist criticism, feminist criticism or reader-response. Identify what each lens makes visible and what it leaves underexplained. **Method check:** Anchor interpretation in textual details and explain why the chosen framework is appropriate rather than using theory as a label.
+
+**Evidence and critique:** Submit both readings and a theory-method note. Explain how textual details support each interpretation.
+
 ## Day 10: Narrative, memory and cultural representation
 
 **Learning outcomes:** Analyse narrative voice, memory and representation; evaluate who is authorised to tell a story.
@@ -211,6 +247,10 @@ Distinguish normative argument from historical description, evidence from interp
 **Study references:** Oral History Association best practices; British Library oral history resources: https://www.bl.uk/. Verify exact entry, edition, source context and item-level reuse licence.
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
+
+**Extended interpretive application — narrative and memory:** Compare a narrator's account with a second representation of the same event, noting chronology, focalisation, omission and retrospective framing. Explain how genre and audience shape the memory being constructed. **Method check:** A narrative can be meaningful evidence of memory without being a transparent record of every event it describes.
+
+**Evidence and critique:** Submit the narrative comparison and a table of focalisation, chronology and omission. Explain what the sources can and cannot establish.
 
 ## Day 11: Colonialism, empire and the politics of knowledge
 
@@ -232,6 +272,10 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
 
+**Extended interpretive application — empire and knowledge:** Examine an imperial archive, travel account or administrative record for categories, silences and asymmetries of power. Compare the document with a source produced by people represented in it. **Method check:** Treat colonial records as situated evidence, not neutral descriptions; explain who created the record, for whom and under what institutional conditions.
+
+**Evidence and critique:** Submit the source criticism and comparison source. Identify institutional purpose, silence and provenance gaps.
+
 ## Day 12: Postcolonial theory, hybridity and representation
 
 **Learning outcomes:** Compare key postcolonial concepts; analyse ambivalence, hybridity, mimicry and subaltern representation critically.
@@ -251,6 +295,10 @@ Distinguish normative argument from historical description, evidence from interp
 **Study references:** Stanford Encyclopedia of Philosophy, postcolonialism: https://plato.stanford.edu/; Postcolonial Studies Association: https://www.postcolonialstudiesassociation.co.uk/. Verify exact entry, edition, source context and item-level reuse licence.
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
+
+**Extended interpretive application — hybridity and representation:** Analyse a cultural text that combines languages, genres or traditions. Identify whether hybridity is represented as agency, negotiation, constraint or marketable identity, and compare interpretations from different scholarly positions. **Method check:** Avoid assuming that cultural mixture automatically removes unequal power relations.
+
+**Evidence and critique:** Submit the hybridity analysis and competing scholarly readings. Explain how power and agency are represented.
 
 ## Day 13: Decolonial thought, epistemic justice and knowledge pluralism
 
@@ -272,6 +320,10 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
 
+**Extended interpretive application — epistemic justice:** Compare who is recognised as a knower in a public debate and whose concepts or evidence are excluded. Use a case involving language, community knowledge or institutional expertise to identify testimonial and interpretive injustice. **Method check:** Do not romanticise community knowledge or dismiss specialist knowledge; evaluate methods, accountability and power in both.
+
+**Evidence and critique:** Submit the epistemic-justice case analysis. Identify the knowledge claim, excluded perspective and accountability standard.
+
 ## Day 14: Language, translation and intercultural interpretation
 
 **Learning outcomes:** Analyse translation choices, untranslatability and power; distinguish literal equivalence from pragmatic and cultural meaning.
@@ -291,6 +343,10 @@ Distinguish normative argument from historical description, evidence from interp
 **Study references:** UNESCO language resources: https://www.unesco.org/en/languages; WIPO traditional knowledge resources: https://www.wipo.int/tk/en/. Verify exact entry, edition, source context and item-level reuse licence.
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
+
+**Extended interpretive application — translation decisions:** Translate a short passage or compare two published translations, documenting choices about register, idiom, ambiguity and cultural reference. Explain what is preserved, changed or made explicit. **Method check:** A translation is an interpretive act, not a neutral substitution; cite the source edition and distinguish your choices from an established translation.
+
+**Evidence and critique:** Submit the translation comparison and decision log. Identify one ambiguity that cannot be fully preserved.
 
 ## Day 15: Archives, oral history and source criticism
 
@@ -312,6 +368,10 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
 
+**Extended interpretive application — oral history and archives:** Design an oral-history question set and an archive comparison plan for a bounded community-history topic. Explain consent, ownership, access, transcription, anonymisation and the treatment of conflicting memories. **Method check:** Oral testimony is evidence of remembered experience and meaning; corroboration should not erase the narrator's perspective or agency.
+
+**Evidence and critique:** Submit the interview protocol and archive plan. Include consent, access and data-protection safeguards.
+
 ## Day 16: Memory, heritage, restitution and cultural rights
 
 **Learning outcomes:** Analyse heritage claims and restitution debates; distinguish legal title, ethical responsibility and community authority.
@@ -331,6 +391,10 @@ Distinguish normative argument from historical description, evidence from interp
 **Study references:** UNESCO 1970 Convention: https://www.unesco.org/en/fight-illicit-trafficking; ICOM: https://icom.museum/. Verify exact entry, edition, source context and item-level reuse licence.
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
+
+**Extended interpretive application — restitution and cultural rights:** Compare a contested collection object's provenance record, acquisition context and current claims. Identify legal, ethical, cultural and practical dimensions without assuming that one category settles every question. **Method check:** Distinguish documented facts from unresolved provenance gaps and represent affected communities' positions accurately.
+
+**Evidence and critique:** Submit the provenance timeline and stakeholder-position summary. Mark unresolved gaps and avoid unsupported claims of ownership.
 
 ## Day 17: Digital humanities, text analysis and critical data practice
 
@@ -352,6 +416,10 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
 
+**Extended interpretive application — digital text analysis:** Build a small reproducible text-analysis exercise using a public-domain corpus. Compare a word-frequency result with close reading and explain how tokenisation, corpus selection and metadata influence the result. **Method check:** A computational pattern is a prompt for interpretation, not proof of authorial intention or social causation.
+
+**Evidence and critique:** Submit the reproducible text-analysis notebook or paper workflow and a close-reading comparison. State corpus and tokenisation limits.
+
 ## Day 18: Humanities research design, citation and interpretive accountability
 
 **Learning outcomes:** Formulate a research question; select primary and secondary sources; build a defensible argument and transparent method.
@@ -372,6 +440,10 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
 
+**Extended interpretive application — research accountability:** Turn a broad humanities interest into a bounded research question, source strategy and interpretive method. Build a citation trail that lets another reader locate each quotation, archival item or digital object. **Method check:** Explain selection criteria, translation choices, missing evidence and any rights or privacy constraints.
+
+**Evidence and critique:** Submit the research question, source log and citation audit. Explain selection bias and rights/privacy limitations.
+
 ## Day 19: Public humanities, museums and community co-curation
 
 **Learning outcomes:** Design public-facing humanities work; assess accessibility, participation, interpretation and accountability.
@@ -391,6 +463,10 @@ Distinguish normative argument from historical description, evidence from interp
 **Study references:** American Alliance of Museums: https://www.aam-us.org/; UNESCO intangible heritage: https://ich.unesco.org/. Verify exact entry, edition, source context and item-level reuse licence.
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
+
+**Extended interpretive application — co-curation:** Design a small public-facing exhibit or digital story with a defined community audience. Specify whose knowledge shapes selection, captions, access formats, permissions and review. **Method check:** Participation must be meaningful rather than decorative; identify who can correct, withdraw or contest the representation.
+
+**Evidence and critique:** Submit the exhibit plan, access design and community-review process. Identify who can contest or amend the interpretation.
 
 ## Day 20: Integrated ethics, political thought and decolonial humanities capstone
 
@@ -438,3 +514,7 @@ Choose a bounded cultural, political, historical or heritage question. Integrate
 ## References and access notes
 
 Stanford Encyclopedia of Philosophy provides scholarly overviews; OpenStax provides accessible introductory texts. UNESCO, ICOM and oral-history bodies supply institutional frameworks. Smarthistory and Tate offer interpretive teaching resources; Programming Historian and Voyant support digital methods. These resources have different authority and reuse conditions; verify item-level rights before redistribution.
+
+**Extended interpretive application — capstone synthesis:** Develop a research argument that links ethical reasoning, political thought, cultural interpretation and decolonial critique without collapsing their differences. Present a claim, evidence chain, counter-reading and public communication plan. **Release gate:** Clearly label interpretive uncertainty, rights restrictions and the limits of the source set; do not claim archival or community access that did not occur.
+
+**Evidence and critique:** Submit the capstone argument, counter-reading and public communication plan. Distinguish evidence, interpretation and unresolved uncertainty.
