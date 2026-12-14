@@ -17,26 +17,26 @@
 
 | Programme section | Day | Lesson | Source | Code/calculation run | Answer keys | References/licence | Human reviewer | Release |
 |---|---:|---|---|---|---|---|---|---|
-| Year 1 | 1 | Python environment, expressions and the REPL | `lessons/year-1/README.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 1 | 2 | Names, assignment and LEGB scope | `lessons/year-1/README.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 1 | 3 | Boolean algebra and truth tables | `lessons/year-1/README.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 1 | 4 | Predicates, quantifiers and logical reasoning | `lessons/year-1/README.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 1 | 5 | CPython execution, names and memory model | `lessons/year-1/README.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 1 | 6 | Conditionals, Boolean reasoning and branch invariants | `lessons/year-1/README.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 1 | 7 | Loops, iteration and loop invariants | `lessons/year-1/README.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 1 | 8 | Functions, parameters, return values and contracts | `lessons/year-1/README.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 1 | 9 | Lists, tuples, slicing and sequence semantics | `lessons/year-1/README.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 1 | 10 | Dictionaries, sets, hashing and data aggregation | `lessons/year-1/README.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 1 | 11 | Python's iteration protocol — iterators, iter and next | `lessons/year-1/README.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 1 | 12 | Generators, yield and lazy evaluation | `lessons/year-1/README.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 1 | 13 | Exceptions, debugging and pytest | `lessons/year-1/README.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 1 | 14 | Object-oriented foundations — classes, state and invariants | `lessons/year-1/README.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 1 | 15 | Composition, inheritance and polymorphism | `lessons/year-1/README.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 1 | 16 | Abstract data types and algorithmic problem solving | `lessons/year-1/README.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 1 | 17 | Calculus I for computing — functions, limits and continuity | `lessons/year-1/README.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 1 | 18 | Derivatives, rates of change and optimization | `lessons/year-1/README.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 1 | 19 | Discrete structures and digital logic synthesis | `lessons/year-1/README.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 1 | 20 | Integrated Year 1 capstone — a tested data summariser and NAND logic design | `lessons/year-1/README.md` | Pending | Pending | Pending | Pending | Not approved |
+| Year 1 | 1 | Python environment, expressions and the REPL | `lessons/year-1/README.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 1 | 2 | Names, assignment and LEGB scope | `lessons/year-1/README.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 1 | 3 | Boolean algebra and truth tables | `lessons/year-1/README.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 1 | 4 | Predicates, quantifiers and logical reasoning | `lessons/year-1/README.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 1 | 5 | CPython execution, names and memory model | `lessons/year-1/README.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 1 | 6 | Conditionals, Boolean reasoning and branch invariants | `lessons/year-1/README.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 1 | 7 | Loops, iteration and loop invariants | `lessons/year-1/README.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 1 | 8 | Functions, parameters, return values and contracts | `lessons/year-1/README.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 1 | 9 | Lists, tuples, slicing and sequence semantics | `lessons/year-1/README.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 1 | 10 | Dictionaries, sets, hashing and data aggregation | `lessons/year-1/README.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 1 | 11 | Python's iteration protocol — iterators, iter and next | `lessons/year-1/README.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 1 | 12 | Generators, yield and lazy evaluation | `lessons/year-1/README.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 1 | 13 | Exceptions, debugging and pytest | `lessons/year-1/README.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 1 | 14 | Object-oriented foundations — classes, state and invariants | `lessons/year-1/README.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 1 | 15 | Composition, inheritance and polymorphism | `lessons/year-1/README.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 1 | 16 | Abstract data types and algorithmic problem solving | `lessons/year-1/README.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 1 | 17 | Calculus I for computing — functions, limits and continuity | `lessons/year-1/README.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 1 | 18 | Derivatives, rates of change and optimization | `lessons/year-1/README.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 1 | 19 | Discrete structures and digital logic synthesis | `lessons/year-1/README.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 1 | 20 | Integrated Year 1 capstone — a tested data summariser and NAND logic design | `lessons/year-1/README.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
 | Year 2 | 1 | JVM execution model | `lessons/year-2/README.md` | Pending | Pending | Pending | Pending | Not approved |
 | Year 2 | 2 | Stack frames and method calls | `lessons/year-2/README.md` | Pending | Pending | Pending | Pending | Not approved |
 | Year 2 | 3 | Heap objects and references | `lessons/year-2/README.md` | Pending | Pending | Pending | Pending | Not approved |
@@ -327,6 +327,36 @@ For each row:
 **Resource audit result:** all 20 Year 7 common-core lessons now contain a specific reading pointer. The sources are predominantly free to access; edition age, draft status, hosted-copy provenance and licence caveats are stated where relevant. This does not verify every specialist-track reference or the remaining 250 CS lesson resource lists.
 
 **Still pending for these 20 lessons:** confirm the readings remain available during the next annual review; check that each learner-facing course page renders the links; obtain a qualified subject reviewer’s judgement on source suitability and workload; and verify that any excerpts or derivative teaching material comply with source licences.
+
+
+## Year 1 CS resource audit — 14 December 2026
+
+**Scope:** all 64 distinct external URLs in `lessons/year-1/README.md` (repository-internal links to the catalogue and review documents are excluded). The corrected source file now points to the working MIT OCW 6.100L Fall 2022 course URL.
+
+**Result:** 61 URLs returned page content in the direct fetch pass. Three required follow-up:
+- The former MIT OCW URL used the wrong course slug and returned HTTP 404. It was replaced with the verified official course page: [MIT 6.100L — Introduction to CS and Programming using Python, Fall 2022](https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/).
+- [OpenStax Calculus Volume 1](https://openstax.org/details/books/calculus-volume-1) returned empty content in the browser extraction, but the official OpenStax search result confirms the free web/PDF textbook and its chapter pages. Link retained; a direct PDF is available from OpenStax.
+- [All About Circuits — Digital Circuits](https://www.allaboutcircuits.com/textbook/digital/) was bot-blocked during fetch. Search results confirmed the publisher page and individual digital-logic chapters; link retained as a supplementary reading, not redistributed.
+- [Khan Academy Differential Calculus](https://www.khanacademy.org/math/differential-calculus) presented an automated client challenge. Search results confirmed the official free course and derivative lessons; link retained as optional practice.
+
+The other 61 resources returned titles/content. The 64 external URLs resolve to maintained or archived primary learning sources, official documentation, open textbooks, courseware or supplementary video. No other broken external URL was identified in this pass.
+
+| Resource family | Version/access observation | Appropriate use and caveat |
+|---|---|---|
+| [Python 3 documentation](https://docs.python.org/3/) and [Python Enhancement Proposals](https://peps.python.org/) | Official Python documentation and PEPs; URLs use the maintained Python 3 documentation branch. | Primary language semantics, execution model, built-ins, data model, generators, exceptions, style and typing. Check the displayed Python version when reproducing bytecode or runtime-specific examples. |
+| [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/) | Official Harvard course page; free course materials. | Structured beginner reinforcement; it is a supplemental course, not the sole normative reference. |
+| [MIT OCW 6.100L, Fall 2022](https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/) | Official archived undergraduate course page; lecture notes, videos, problem sets and assignments are accessible. | Introductory programming and computational problem-solving. The 2022 course is archived, not represented as a current MIT syllabus. |
+| [MIT OCW 6.042J, Spring 2015](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/) and [6.006, Spring 2020](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/) | Official archived MIT courses; materials are accessible. | Discrete mathematics, proof, algorithmic reasoning and complexity. The dates are stated because the courses are archived. |
+| [Nand2Tetris](https://www.nand2tetris.org/), [OpenDSA](https://opendsa-server.cs.vt.edu/) and [Open Data Structures](https://opendatastructures.org/) | Maintained project/course sites and free online learning material. | Digital systems, data structures and algorithm visualisation. Verify tool/runtime compatibility before requiring a local install. |
+| [OpenStax Calculus Volume 1](https://openstax.org/details/books/calculus-volume-1) and [Khan Academy Differential Calculus](https://www.khanacademy.org/math/differential-calculus) | OpenStax textbook is free online/PDF; Khan Academy offers free online lessons. | Supplementary mathematical support. Neither is a substitute for the CS lesson's own proof or programming tasks. |
+| [pytest documentation](https://docs.pytest.org/en/stable/) | Current stable documentation branch; free. | Parameterised tests, test discovery, fixtures and beginner testing practice. Pin a version when reproducing exact CLI behaviour. |
+| [All About Circuits — Digital Circuits](https://www.allaboutcircuits.com/textbook/digital/) | Free-to-read digital electronics textbook; automated fetch was blocked but chapter pages were confirmed by search. | Optional digital-logic explanations; link only because redistribution terms were not established. |
+| [Logisim Evolution](https://github.com/logisim-evolution/logisim-evolution) | Public open-source circuit simulator repository. | Optional digital-logic lab tool; confirm device compatibility and licence before redistribution. |
+| [Neso Academy](https://www.youtube.com/@nesoacademy) | Public video channel; availability confirmed. | Supplementary explanation only; primary learning objectives and assessment remain in the course text. |
+
+**Year 1 resource status:** 20 lesson rows now have verified resource pointers. The single confirmed broken URL was corrected. The two automated-fetch blocks and one empty-content page were resolved through official-site search; their limitations are recorded rather than described as successful direct fetches.
+
+**Still pending:** lesson-by-lesson subject review, practical/code execution evidence, manual answer-key validation, software-version pinning for reproducible lab environments, and qualified human review.
 
 ## Programme prerequisite map — current known links and bridges
 
