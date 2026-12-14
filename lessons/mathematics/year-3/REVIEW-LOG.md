@@ -54,3 +54,19 @@ Corrections and safeguards:
 **Required next reviewers:** (1) a mathematics lecturer with real-analysis experience; (2) a second reviewer independently checking proofs, examples and assessment solutions; (3) an accessibility reviewer for mathematical notation and screen-reader output.
 
 **Release gate:** do not publish this expansion as a mastered or faculty-approved course until the named review work is recorded and resource links, exact assigned sections, access conditions and licences are verified.
+
+
+## 14 December 2026 — depth and two-pass re-review
+
+### Pass 1 — mathematical correctness and proof assumptions
+- Rechecked the added derivations and counterexamples for the supremum property, rational density, epsilon-delta limits, quotient limits, continuity without differentiability, metric equivalence, open/closed sets, Cauchy sequences, compactness, uniform continuity, monotone convergence, comparison and alternating-series tests, power-series endpoints, uniform convergence, differentiation, Taylor remainder, Riemann integration and improper integrals.
+- Checked quantifier order and theorem hypotheses, including denominator bounds, compactness, completeness, monotonicity, convergence conditions and differentiability/continuity requirements.
+- Rechecked the numerical examples and error bounds, including the Taylor remainder for e^0.1 and the p-series and alternating-series comparisons.
+- Distinguished finite computational evidence from proof and identified where a numerical approximation requires a justified error estimate.
+
+### Pass 2 — instructional depth and assessment
+- Added a second worked example, further proof reasoning or misconception analysis to Days 1–19; the integrated capstone remains the longer Day 20 synthesis.
+- Preserved the 20-day progression and all existing lesson components, with two day-level study references, guided and independent practice, keyed formative checks and evidence to retain.
+- Strengthened the links between definitions, theorem hypotheses, counterexamples and proof strategy so learners must justify each step rather than only state a result.
+
+**Remaining release gates:** This is an AI-assisted internal review, not external peer review or faculty approval. A qualified real-analysis lecturer must independently verify the proofs and exercise keys, assign exact reading sections, check the appropriateness of the workload and review notation accessibility. The sequence remains an instructional draft, not an accredited qualification.
