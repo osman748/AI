@@ -18,6 +18,10 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Rewrite the theorem using explicit quantifiers, then identify whether the proof depends on a hidden assumption such as non-zero denominator or integer domain. Exchange proofs for peer review and ask the reviewer to find the first unsupported inference. Marking criteria: logical validity, definition use, notation and counterexample quality.
 
+**Extended worked application:** Construct a proof about a finite set or a divisibility relation. State the domain, definitions and quantifiers, then identify whether direct proof, contradiction or induction is most efficient. Rewrite an informal claim as a precise proposition and test the converse separately. **Common error:** Assuming that examples establish a universal theorem. **Further practice:** Produce a counterexample to one false converse and explain exactly which hypothesis is missing.
+
+**Evidence:** Submit the proposition, proof outline, counterexample and a short note distinguishing theorem from conjecture.
+
 ## Mathematics · Day 02: Linear algebra and vector spaces
 **Learning outcomes:** interpret vectors, linear combinations, span and linear independence.
 **Core study:** Vectors represent quantities with components. A linear combination scales and adds vectors; a set spans a space when every vector in that space can be expressed by such a combination.
@@ -30,6 +34,10 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare a spanning set with a basis by removing dependent vectors and checking whether the span changes. Relate the number of basis vectors to dimension, and explain why different bases can represent the same vector space. Submit a basis-reduction table and a geometric interpretation.
+
+**Extended worked application:** Test whether a proposed set of vectors is a subspace by checking zero inclusion, closure under addition and closure under scalar multiplication. Then express one vector in two candidate spanning sets and determine whether coordinates are unique. **Common error:** Treating linear independence and spanning as interchangeable. **Further practice:** Construct a basis, state its dimension and explain how a change of basis alters coordinates without changing the underlying vector.
+
+**Evidence:** Submit the subspace test, basis and coordinate calculation with a clear independence argument.
 
 ## Mathematics · Day 03: Matrices and linear systems
 **Learning outcomes:** perform matrix operations and interpret a system geometrically.
@@ -44,6 +52,10 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Connect pivot positions to rank and free variables, then explain the rank condition for consistency. Test the solution with substitution and use a numerical solver only as a cross-check, not as a replacement for reasoning. Submit row operations, rank and solution classification.
 
+**Extended worked application:** Solve a parameterised linear system using row reduction and identify the values of the parameter that change rank. Interpret the solution as unique, inconsistent or infinitely many solutions, and verify by substitution into the original equations. **Common error:** Dividing by a parameter before checking whether it may be zero. **Further practice:** Report pivot columns, free variables and the rank–nullity relationship.
+
+**Evidence:** Submit the row-reduction steps, parameter cases, rank and substitution check.
+
 ## Mathematics · Day 04: Eigenvalues and applications
 **Learning outcomes:** explain eigenvectors and eigenvalues and compute a simple example.
 **Core study:** For a square matrix A, a nonzero vector v is an eigenvector when Av=λv. The direction is preserved while its magnitude is scaled or reversed.
@@ -56,6 +68,10 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare diagonalisation with repeated matrix multiplication and explain when an eigenbasis simplifies a recurrence. Use a small transition matrix to inspect long-run behaviour, while checking whether the matrix is stochastic under the chosen convention. Submit a short stability note.
+
+**Extended worked application:** Find eigenvalues and eigenvectors of a small matrix, then use diagonalisation to compute a matrix power or describe repeated system evolution. Compare the result with direct multiplication and explain why repeated eigenvalues do not guarantee a complete eigenbasis. **Common error:** Confusing algebraic multiplicity with geometric multiplicity. **Further practice:** State the conditions under which diagonalisation is valid.
+
+**Evidence:** Submit eigenpairs, diagonalisation conditions and an independent matrix-power check.
 
 ## Mathematics · Day 05: Multivariable functions and partial derivatives
 **Learning outcomes:** read a function of several variables and compute partial derivatives.
@@ -70,6 +86,10 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Apply the multivariable chain rule to a composite function and compare the result with a numerical finite-difference estimate. Explain the role of the gradient and the conditions under which a local linear approximation is useful. Submit symbolic steps and an error comparison.
 
+**Extended worked application:** For a two-variable function, compute partial derivatives, gradient and directional derivative at a stated point. Use the gradient to identify the direction of steepest increase and compare a local linear approximation with the actual function nearby. **Common error:** Treating a partial derivative as the full rate of change in every direction. **Further practice:** State the point, direction vector and normalisation used.
+
+**Evidence:** Submit the gradient calculation, directional derivative and approximation-error comparison.
+
 ## Mathematics · Day 06: Optimisation and constrained reasoning
 **Learning outcomes:** identify stationary points and explain the role of constraints.
 **Core study:** Optimisation seeks extrema of an objective over a feasible set. First-order conditions locate candidates; second-order analysis and boundary checks help classify them.
@@ -82,6 +102,10 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Compare an unconstrained optimum with the best feasible point when a boundary is active. State whether the objective is convex and whether the feasible region is convex before claiming a global optimum. Submit a plot, candidate points and a reasoned optimality statement.
+
+**Extended worked application:** Solve a constrained optimisation problem using a Lagrange multiplier and compare it with a numerical grid search. Interpret the multiplier as a local marginal value of relaxing the constraint, then test whether the candidate is a maximum, minimum or saddle. **Common error:** Reporting stationary points without checking feasibility or second-order behaviour. **Further practice:** State the constraint qualification and boundary cases.
+
+**Evidence:** Submit the Lagrange system, feasible candidates and a boundary/second-order check.
 
 ## Mathematics · Day 07: Probability distributions
 **Learning outcomes:** distinguish discrete and continuous random variables and calculate expectations.
@@ -96,6 +120,10 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Use a probability mass or density plot to explain support, tail behaviour and parameter changes. Calculate expectation as a weighted average and variance as spread around the mean. Compare a theoretical probability with a simulated estimate and explain sampling variation.
 
+**Extended worked application:** Compare a discrete distribution with a continuous density. Calculate expectation and variance, then use a cumulative distribution to answer a probability question. Explain why a density value is not itself the probability at a single point. **Common error:** Confusing probability mass with probability density. **Further practice:** Verify that total probability is one and interpret units.
+
+**Evidence:** Submit the distribution table, expectation, variance and probability calculation with units.
+
 ## Mathematics · Day 08: Statistical inference
 **Learning outcomes:** interpret sampling distributions, confidence intervals and hypothesis tests.
 **Core study:** Inference quantifies uncertainty under a sampling model. A p-value is the probability, assuming the null and model, of data at least as extreme as observed; it is not the probability the null is true.
@@ -108,6 +136,10 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Distinguish confidence-interval coverage from the probability that a fixed parameter lies in one realised interval. State the sampling and model assumptions behind a test, and report effect size alongside uncertainty. Submit a plain-language interpretation that avoids the phrase 'probability the null is true'.
+
+**Extended worked application:** Construct a confidence interval for a mean and explain how sample size, variability and confidence level affect its width. Compare a confidence interval with a prediction interval and state which question each answers. **Common error:** Interpreting a 95% confidence interval as a 95% probability statement about a fixed parameter after observing the data. **Further practice:** Include assumptions about sampling and distribution.
+
+**Evidence:** Submit the confidence interval, interpretation and sampling assumptions.
 
 ## Mathematics · Day 09: Numerical methods and error
 **Learning outcomes:** explain approximation error and apply a basic iterative method.
@@ -122,6 +154,10 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Separate truncation error, round-off and conditioning. Compare absolute and relative error and explain why tolerance should reflect the scale and purpose of the calculation. Submit a short numerical-method note identifying the stopping rule and one failure mode.
 
+**Extended worked application:** Approximate a definite integral using two numerical methods and compare the error as the step size changes. Solve a nonlinear equation with a bracketed method and a Newton iteration, documenting convergence and stopping criteria. **Common error:** Assuming that a small residual guarantees a small solution error for an ill-conditioned problem. **Further practice:** Report truncation, rounding and conditioning separately.
+
+**Evidence:** Submit numerical outputs, convergence table and separate error/conditioning notes.
+
 ## Mathematics · Day 10: Discrete structures and graph theory
 **Learning outcomes:** model networks with graphs and distinguish paths, cycles and connectivity.
 **Core study:** A graph consists of vertices and edges. Directed/undirected and weighted/unweighted choices encode different relationships.
@@ -135,6 +171,10 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare adjacency-list and adjacency-matrix storage for sparse and dense graphs. Estimate the time cost of breadth-first search and explain why the representation affects memory use. Submit a small graph, traversal trace and complexity explanation.
 
+**Extended worked application:** Model a small network as a graph and calculate degree, path length, connected components and a shortest path. Compare an unweighted path with a weighted path and explain how the edge definition changes the interpretation. **Common error:** Treating a graph drawing as the mathematical object rather than the vertex and edge sets. **Further practice:** State whether the graph is directed, weighted or multigraph.
+
+**Evidence:** Submit the graph model, path calculation and interpretation of the edge definition.
+
 ## Mathematics · Day 11: Mathematical modelling and sensitivity
 **Learning outcomes:** formulate a model, state assumptions and test parameter sensitivity.
 **Core study:** A model is a purposeful simplification, not reality itself. Sensitivity analysis asks how outputs change when inputs or assumptions change.
@@ -147,6 +187,10 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 **Deepening activity and assessment:** Perform a one-at-a-time parameter sweep, then explain why interactions between parameters may require a joint sensitivity analysis. Identify which assumptions are empirical and which are structural. Submit a model card and a short recommendation about what data would improve the model.
+
+**Extended worked application:** Build a mathematical model for a quantity that depends on two inputs. Vary one parameter at a time, then perform a small sensitivity analysis to identify which assumption drives the output most strongly. **Common error:** Changing several parameters at once and attributing the result to one factor. **Further practice:** Record baseline, units, ranges and a reproducible calculation.
+
+**Evidence:** Submit the baseline model, sensitivity table and explanation of the dominant parameter.
 
 ## Mathematics · Day 12: Year 2 synthesis and reproducible investigation
 **Learning outcomes:** integrate proof, linear algebra, calculus, probability and computation in a defensible analysis.
@@ -1261,6 +1305,10 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Test consistency between customer demand, capacity, staffing, cash flow and governance assumptions. Identify the condition under which the venture should not proceed. Submit a decision-ready portfolio with risks and evidence gaps.
 
+**Extended worked application:** Develop a short investigation from question to model, assumptions, derivation, numerical check and interpretation. Compare a theorem-based conclusion with a computational observation and state what additional proof would be required to generalise. **Common error:** Presenting code output as proof. **Further practice:** Include a clear data or code provenance record and a limitation statement.
+
+**Evidence:** Submit the investigation report, reproducibility record and limits on generalisation.
+
 ## Mathematics · Day 13: Multivariable optimisation and constraints: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of multivariable optimisation and constraints; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1280,6 +1328,10 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Compare gradient-based stationary conditions with constrained Lagrange conditions. Work a two-variable problem, check the Hessian and test boundary points before claiming a global optimum. **Evidence:** submit a fully annotated derivation and a plot of the feasible region. **Further study:** [SageMath](https://www.sagemath.org/) and [GeoGebra](https://www.geogebra.org/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+
+**Extended worked application:** Solve a constrained multivariable optimisation problem with two constraints and compare the Lagrange system with a geometric interpretation of feasible directions. Test candidate points on the boundary and identify whether the optimum is local or global. **Common error:** Ignoring boundary extrema or assuming every stationary point is feasible. **Further practice:** Explain the role of constraint regularity.
+
+**Evidence:** Submit the constrained solution, boundary analysis and explanation of local/global status.
 
 ## Mathematics · Day 14: Probability distributions and expectation: Applied problem-solving and evidence review
 
@@ -1301,6 +1353,10 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
+**Extended worked application:** Calculate expectation and variance for a transformed random variable and compare analytic values with a reproducible simulation. Explain the law of total expectation or variance in a two-stage model. **Common error:** Using simulation agreement as proof of the exact distribution. **Further practice:** State the random seed, sample size and Monte Carlo uncertainty.
+
+**Evidence:** Submit the analytic derivation and simulation comparison with uncertainty statement.
+
 ## Mathematics · Day 15: Statistical estimation and confidence intervals: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of statistical estimation and confidence intervals; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1320,6 +1376,10 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Compare point estimates with interval estimates and explain how sample size and variability affect interval width. Use a bootstrap resampling exercise to explore uncertainty without treating resamples as new independent observations. **Evidence:** submit the estimate, interval, assumptions and a bootstrap plot. **Further study:** [OpenIntro Statistics](https://www.openintro.org/book/os/) and [JASP](https://jasp-stats.org/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+
+**Extended worked application:** Estimate a population parameter from a sample and compare a point estimate with a confidence interval. Explain the effect of standard error, sample design and non-response, then interpret a difference between two estimates without equating statistical significance with practical importance. **Common error:** Ignoring the sampling mechanism. **Further practice:** State the estimand and assumptions.
+
+**Evidence:** Submit the estimand, point estimate, interval and sampling-design note.
 
 ## Mathematics · Day 16: Numerical integration and root finding: Applied problem-solving and evidence review
 
@@ -1341,6 +1401,10 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
+**Extended worked application:** Apply a numerical integration rule and a root-finding method to the same model, then halve the step size or tolerance to assess convergence. Compare computational cost with error reduction. **Common error:** Reporting many decimal places without an error estimate. **Further practice:** Include an independent limiting-case check.
+
+**Evidence:** Submit the numerical method comparison, tolerance and independent check.
+
 ## Mathematics · Day 17: Differential equations and stability: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of differential equations and stability; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1360,6 +1424,10 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Interpret a first-order differential equation as a rule for how a state changes over time. Solve a simple linear model, identify equilibrium points and use a direction field to discuss stability. **Evidence:** submit an analytic solution, a numerical approximation and a comparison of their errors. **Further study:** [OpenStax Calculus Volume 3](https://openstax.org/details/books/calculus-volume-3) and [GNU Octave](https://octave.org/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+
+**Extended worked application:** Solve a first-order differential equation and classify equilibrium stability from the sign of the derivative near the fixed point. Compare the analytic solution with a numerical time step and explain how step size affects stability. **Common error:** Confusing a numerical oscillation with physical oscillation. **Further practice:** State initial conditions and the time interval.
+
+**Evidence:** Submit the differential-equation solution, stability classification and step-size comparison.
 
 ## Mathematics · Day 18: Linear transformations and eigenstructure: Applied problem-solving and evidence review
 
@@ -1381,6 +1449,10 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
+**Extended worked application:** Interpret a linear transformation geometrically and compute its eigenstructure. Compare the action on basis vectors with the matrix representation, then explain invariant subspaces and the effect of repeated eigenvalues. **Common error:** Treating eigenvectors as a basis when they are not independent. **Further practice:** Verify each eigenpair directly.
+
+**Evidence:** Submit the transformation matrix, invariant-subspace analysis and verified eigenpairs.
+
 ## Mathematics · Day 19: Mathematical modelling and sensitivity analysis: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of mathematical modelling and sensitivity analysis; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1400,6 +1472,10 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Use local sensitivity, scenario analysis and parameter sweeps to distinguish robust conclusions from fragile ones. Record the range over which the model remains meaningful and identify when a nonlinear effect invalidates a linear approximation. **Evidence:** submit a sensitivity chart, parameter table and limitations statement. **Further study:** [R](https://www.r-project.org/) and [Jupyter](https://jupyter.org/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+
+**Extended worked application:** Perform a sensitivity analysis on a model with uncertain inputs. Compare local derivatives with a finite-difference estimate and explain when nonlinear interactions make one-at-a-time sensitivity insufficient. **Common error:** Reporting sensitivity without a baseline or input scale. **Further practice:** Include a small scenario table and identify uncertainty that dominates the output.
+
+**Evidence:** Submit the sensitivity/scenario table and explain the limits of local derivatives.
 
 ## Mathematics · Day 20: Proof writing and counterexamples: Applied problem-solving and evidence review
 
@@ -2540,3 +2616,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Translate strategy into objectives, leading and lagging indicators, owners, milestones and review cadence. Avoid KPI gaming by pairing quantity with quality, customer and risk measures. **Evidence:** submit a strategy map, balanced scorecard and quarterly review agenda. **Further study:** [OpenStax Principles of Management](https://openstax.org/details/books/principles-management) and [Wharton Academics](https://undergrad.wharton.upenn.edu/academics/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+
+**Extended worked application:** Write a proof with explicit assumptions, intermediate lemmas and a conclusion. Test a proposed converse and a boundary case, then use a small computation only to discover patterns or counterexamples. **Common error:** Hiding a key inference behind phrases such as “clearly” or “obviously”. **Further practice:** Ask a peer to identify the first unsupported step.
+
+**Evidence:** Submit the proof, converse test, counterexample search and peer-review response.
