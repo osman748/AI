@@ -1661,6 +1661,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the causal graph, estimand and identification assumptions.
 
 **Further practice:** Identify a plausible unmeasured confounder and explain how it could change the estimated direction or size of effect.
+
+**Research quality review:** State whether the question is descriptive, explanatory, causal or normative. Each requires a different evidence standard. Identify the target population, time horizon and plausible alternative explanations before interpreting the result.
 ## Social Sciences · Day 02: Sampling and measurement
 **Learning outcomes:** evaluate sampling frames, nonresponse and construct validity.
 **Core study:** Measures operationalise constructs but may omit important dimensions. Sampling and response processes shape generalisability.
@@ -1679,6 +1681,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the sampling design, weighted estimate and non-response note.
 
 **Further practice:** Identify a group missing from the sampling frame and explain how its absence changes the target population.
+
+**Research quality review:** Explain how the sampling frame was built and which groups may be systematically missing. Report the selection process and do not imply population representativeness without a defensible probability design or explicit adjustment assumptions.
 ## Social Sciences · Day 03: Regression and statistical inference
 **Learning outcomes:** interpret regression coefficients, uncertainty and model diagnostics.
 **Core study:** Regression describes conditional relationships under model assumptions. Omitted variables, measurement error and selection threaten interpretation.
@@ -1697,6 +1701,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the regression interpretation, diagnostic table and confounding discussion.
 
 **Further practice:** Re-estimate with a second defensible specification and explain whether the substantive conclusion changes.
+
+**Research quality review:** Explain the model's functional form, unit of analysis and uncertainty estimator. Identify omitted-variable risk and distinguish a conditional association from a causal effect.
 ## Social Sciences · Day 04: Qualitative methods and mixed methods
 **Learning outcomes:** compare interviews, observation, document analysis and mixed-method designs.
 **Core study:** Qualitative methods examine meaning and process; rigour includes transparent sampling, reflexivity, coding decisions and ethical care.
@@ -1715,6 +1721,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the interview guide, codebook and ethics plan.
 
 **Further practice:** Identify a negative case that challenges the emerging theme and explain how the codebook should respond.
+
+**Research quality review:** Preserve the difference between participant testimony, observation and researcher interpretation. Explain consent, confidentiality and the risk of identifying a participant through contextual details.
 ## Social Sciences · Day 05: Sociology, inequality and institutions
 **Learning outcomes:** analyse social stratification and institutional mechanisms.
 **Core study:** Inequality is multidimensional and produced through interacting institutions, policies and histories. Avoid treating group averages as individual traits.
@@ -1733,6 +1741,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the inequality comparison and category/denominator notes.
 
 **Further practice:** Compare the group average with a within-group distribution and explain what becomes visible.
+
+**Research quality review:** State how social categories were defined and measured. Explain how intersectional variation, changing identities and missing categories affect the interpretation.
 ## Social Sciences · Day 06: Economics and public policy
 **Learning outcomes:** apply incentives, opportunity cost and market-failure concepts.
 **Core study:** Economic models clarify trade-offs but depend on assumptions. Externalities, information asymmetry and public goods can motivate policy intervention.
@@ -1751,6 +1761,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the policy model, distributional table and assumption register.
 
 **Further practice:** Identify an externality or information problem not represented in the model and explain its effect.
+
+**Research quality review:** Identify the assumptions about information, incentives and institutions. Explain how distributional outcomes differ across stakeholders and why a model may not describe the full policy context.
 ## Social Sciences · Day 07: Political institutions and governance
 **Learning outcomes:** compare institutions, accountability and collective-action problems.
 **Core study:** Governance includes formal rules and informal practices. Institutional comparisons require attention to historical and contextual differences.
@@ -1769,6 +1781,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the power map and formal/informal authority comparison.
 
 **Further practice:** Identify one informal actor or resource flow that could alter the implementation.
+
+**Research quality review:** Distinguish formal authority from implementation power. Identify which decision record, budget or accountability mechanism supports the conclusion.
 ## Social Sciences · Day 08: Psychology and behavioural evidence
 **Learning outcomes:** evaluate behavioural claims and research designs.
 **Core study:** Psychological findings depend on sampling, measurement, replication and context. Avoid generalising narrow samples to all populations.
@@ -1787,6 +1801,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the behavioural evidence summary and generalisation limits.
 
 **Further practice:** Propose a replication in a different population and explain which assumptions may not transfer.
+
+**Research quality review:** State the study population, instrument and context. Behavioural findings from one sample should not be generalised to all cultures or institutions without replication.
 ## Social Sciences · Day 09: Human geography and spatial analysis
 **Learning outcomes:** interpret spatial patterns and geographic data limitations.
 **Core study:** Spatial data reflect boundaries, scale, mobility and uneven measurement. Maps can create misleading impressions through classification and denominator choices.
@@ -1805,6 +1821,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the spatial map and geographic-unit interpretation.
 
 **Further practice:** Re-map the data using a different geographic unit and explain the change in pattern.
+
+**Research quality review:** State the geographic unit and check whether aggregation creates an ecological inference risk. Compare the map with a non-spatial source where possible.
 ## Social Sciences · Day 10: Development, environment and global systems
 **Learning outcomes:** analyse development indicators and environmental justice.
 **Core study:** Composite indicators hide weighting choices. Development is multidimensional and environmental costs/benefits are unevenly distributed.
@@ -1823,6 +1841,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the indicator comparison and data-source statement.
 
 **Further practice:** Compare the index with a non-composite measure and explain what the composite hides.
+
+**Research quality review:** Cite the data source, collection period and indicator definition. Composite indices depend on weights and missing-data choices that should be visible.
 ## Social Sciences · Day 11: Ethics, privacy and policy evaluation
 **Learning outcomes:** protect participants and evaluate policy evidence.
 **Core study:** Consent, confidentiality, minimisation, secure storage and equitable treatment matter. Evaluation design must consider spillovers and unintended effects.
@@ -1841,6 +1861,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the privacy review, theory of change and evaluation plan.
 
 **Further practice:** Identify one indirect identifier and propose a privacy-preserving aggregation.
+
+**Research quality review:** Human-participant data require purpose limitation, access controls, retention rules and appropriate consent. De-identification does not eliminate every re-identification risk.
 ## Social Sciences · Day 12: Evidence-to-policy capstone
 **Learning outcomes:** produce a transparent research brief with proportionate recommendations.
 **Core study:** A policy brief should separate evidence, uncertainty, values and recommendation; state who benefits, who bears costs and what would change the conclusion.
@@ -1860,6 +1882,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the evidence-to-decision brief and uncertainty statement.
 
 **Further practice:** State a decision threshold and explain what new evidence would justify changing the recommendation.
+
+**Research quality review:** Separate empirical findings from value judgements and recommendations. State the evidence threshold that would justify a policy change.
 ## Business & Management · Day 01: Financial statements and accounting analysis
 **Learning outcomes:** interpret income statements, balance sheets and cash-flow statements.
 **Core study:** Accrual profit differs from cash. Accounting policies, estimates and reporting periods shape interpretation.
@@ -3430,6 +3454,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the adjustment-set comparison and sensitivity plan.
 
 **Further practice:** Identify a collider or mediator in the graph and show how inappropriate adjustment could bias the result.
+
+**Research quality review:** Draw the graph before selecting controls. Explain why the adjustment set follows the causal question and how unmeasured confounding remains possible.
 ## Social Sciences · Day 14: Regression interpretation and diagnostics: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of regression interpretation and diagnostics; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3454,6 +3480,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the residual/influence analysis and uncertainty method.
 
 **Further practice:** Compare cluster-robust uncertainty with the conventional estimate and state the sampling structure.
+
+**Research quality review:** Match the uncertainty method to the sample structure. Report influential observations and model limitations rather than hiding them through automated diagnostics.
 ## Social Sciences · Day 15: Survey design, sampling and weighting: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of survey design, sampling and weighting; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3478,6 +3506,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the survey instrument, sampling frame and weighting note.
 
 **Further practice:** Identify a question that could introduce leading or social-desirability bias and rewrite it neutrally.
+
+**Research quality review:** Test question wording and response options. Explain how non-response, social desirability and mode effects could bias the observed pattern.
 ## Social Sciences · Day 16: Qualitative coding and thematic analysis: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of qualitative coding and thematic analysis; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3502,6 +3532,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the codebook, coding comparison and reflexive memo.
 
 **Further practice:** Explain how a second coder or participant feedback could challenge the interpretation.
+
+**Research quality review:** Explain how codes were developed, revised and checked. A second coder can reveal disagreement but cannot remove interpretive judgement.
 ## Social Sciences · Day 17: Policy implementation and evaluation: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of policy implementation and evaluation; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3526,6 +3558,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the implementation map and outcome evaluation strategy.
 
 **Further practice:** Identify an unintended effect and propose an indicator to detect it.
+
+**Research quality review:** Distinguish implementation fidelity from programme impact. Identify the comparison strategy and external conditions that could explain the observed outcome.
 ## Social Sciences · Day 18: Development indicators and inequality: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of development indicators and inequality; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3550,6 +3584,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the indicator calculations and measurement limitations.
 
 **Further practice:** Recalculate one indicator with a different denominator or weight and explain the ranking change.
+
+**Research quality review:** State whether indicators are comparable across time and groups. Inflation, denominator and category changes can create apparent trends.
 ## Social Sciences · Day 19: Governance, institutions and accountability: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of governance, institutions and accountability; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3574,6 +3610,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the governance comparison and context statement.
 
 **Further practice:** Identify a contextual difference that makes a direct institutional ranking misleading.
+
+**Research quality review:** Compare institutional functions in their historical context. Avoid ranking systems with indicators that do not measure equivalent constructs.
 ## Social Sciences · Day 20: Research ethics and mixed-method synthesis: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of research ethics and mixed-method synthesis; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3598,6 +3636,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the integrated evidence table, alternative explanation and further-study proposal.
 
 **Further practice:** Identify the missing evidence that would most reduce uncertainty before policy action.
+
+**Research quality review:** Preserve an audit trail from source data to recommendation. Identify the strongest alternative explanation and the evidence still needed.
 ## Business & Management · Day 13: Financial ratio and cash-flow analysis: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of financial ratio and cash-flow analysis; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
