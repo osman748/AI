@@ -46,7 +46,8 @@ for (const course of curriculum) {
       const templateFlags = templatePatterns.flatMap((pattern, index) => pattern.test(body) ? [index + 1] : []);
       const referenceHeading = /(?:^#{2,4}\s+\d+\.\s+References|^\*\*Suggested open resources\*\*|^##\s+(?:Core )?References)/im;
       const referenceMatch = referenceHeading.exec(body);
-\n      const referenceBody = referenceMatch ? body.slice(referenceMatch.index) : commonCoreReferences;
+
+      const referenceBody = referenceMatch ? body.slice(referenceMatch.index) : commonCoreReferences;
       const resourceUrls = (referenceBody.match(/https:\/\/[^\s)]+/g) || []).length;
       const referenceEntries = (referenceBody.match(/^\s*(?:[-*]|\d+[.)])\s+.+/gm) || []).length;
       const accessNotes = (referenceBody.match(/\b(?:free|paid|audit|registration|library access|access|licen[cs]e|subscription|preview)\b/gi) || []).length;
