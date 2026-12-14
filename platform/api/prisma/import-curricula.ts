@@ -263,7 +263,7 @@ async function main() {
           discipline: spec.discipline || "Computer Science",
           title: spec.title || spec.slug,
           description: spec.description || "Supplemental Nova learning pathway.",
-          published: true
+          published: false
         }
       });
     }
@@ -298,8 +298,8 @@ async function main() {
         ? existing
         : await prisma.lesson.upsert({
             where: { courseId_position: { courseId: course.id, position } },
-            update: { title: section.title, summary, body: section.body, published: true },
-            create: { courseId: course.id, title: section.title, summary, body: section.body, position, published: true }
+            update: { title: section.title, summary, body: section.body, published: !spec.createIfMissing },
+            create: { courseId: course.id, title: section.title, summary, body: section.body, position, published: !spec.createIfMissing }
           });
       const title = `${section.title} — knowledge check`;
       const description = "Lesson-specific formative assessment with content-derived answer keys and explanations.";
@@ -308,7 +308,7 @@ async function main() {
       const currentQuestions = currentQuiz?.questions || [];
       const quizIsCurrent = Boolean(
         currentQuiz && currentQuiz.title === title && currentQuiz.description === description &&
-        currentQuiz.published && currentQuiz.passingScore === 80 &&
+        currentQuiz.published === !spec.createIfMissing && currentQuiz.passingScore === 80 &&
         currentQuestions.length === assessmentQuestions.length &&
         assessmentQuestions.every((question, index) => {
           const current = currentQuestions[index];
@@ -320,8 +320,8 @@ async function main() {
       if (!quizIsCurrent) {
         const lessonQuiz = await prisma.quiz.upsert({
           where: { lessonId: lesson.id },
-          update: { title, description, published: true, passingScore: 80 },
-          create: { courseId: course.id, lessonId: lesson.id, title, description, published: true, passingScore: 80 }
+          update: { title, description, published: !spec.createIfMissing, passingScore: 80 },
+          create: { courseId: course.id, lessonId: lesson.id, title, description, published: !spec.createIfMissing, passingScore: 80 }
         });
         for (let questionIndex = 0; questionIndex < assessmentQuestions.length; questionIndex++) {
           const question = assessmentQuestions[questionIndex];
@@ -339,10 +339,10 @@ async function main() {
       let courseQuiz = await prisma.quiz.findFirst({ where: { courseId: course.id, lessonId: null, title: courseQuizTitle } });
       if (!courseQuiz) {
         courseQuiz = await prisma.quiz.create({
-          data: { courseId: course.id, title: courseQuizTitle, description: "Course-wide formative assessment for the supplemental pathway.", published: true, passingScore: 80 }
+          data: { courseId: course.id, title: courseQuizTitle, description: "Course-wide formative assessment for the supplemental pathway.", published: false, passingScore: 80 }
         });
       } else {
-        courseQuiz = await prisma.quiz.update({ where: { id: courseQuiz.id }, data: { published: true, passingScore: 80 } });
+        courseQuiz = await prisma.quiz.update({ where: { id: courseQuiz.id }, data: { published: false, passingScore: 80 } });
       }
       const questions = spec.discipline === "Computer Science" ? [
         { prompt: "Which practice is essential before examining digital evidence?", answer: "Establish lawful authority and a defined, proportionate scope.", explanation: "Technical access does not itself establish permission; authority and scope must be documented.", wrong: ["Copy every available account without review.", "Begin analysis before recording the evidence source.", "Assume an IP address identifies a person."] },
@@ -370,13 +370,13 @@ async function main() {
             title: `${course.title} — Applied Learning Portfolio`,
             instructions: spec.assignmentInstructions || "Submit a portfolio demonstrating the course learning outcomes, with methods, evidence, reflection and limitations.",
             maxPoints: 100,
-            published: true
+            published: false
           }
         });
       } else {
         await prisma.assignment.update({
           where: { id: existingAssignment.id },
-          data: { instructions: spec.assignmentInstructions || existingAssignment.instructions, published: true }
+          data: { instructions: spec.assignmentInstructions || existingAssignment.instructions, published: false }
         });
       }
     }
