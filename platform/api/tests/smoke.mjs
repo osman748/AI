@@ -184,7 +184,7 @@ try {
   assert(ownAcademicRecord.record?.learner?.id === learnerId && Array.isArray(ownAcademicRecord.record.courses) && ownAcademicRecord.record.disclaimer.includes("not an accredited"), "Learners must receive their own accurate, explicitly non-accredited learning record.");
   const academicCsvResponse = await fetch(base + "/api/me/academic-record?format=csv", { headers: { authorization: "Bearer " + learnerToken } });
   const academicCsv = await academicCsvResponse.text();
-  assert(academicCsvResponse.ok && academicCsvResponse.headers.get("content-type")?.includes("text/csv") && academicCsvResponse.headers.get("content-disposition")?.includes("nova-learning-record.csv") && academicCsv.startsWith("\uFEFF\"Learner\""), "Learners must be able to export their own academic record as a correctly labelled CSV.");
+  assert(academicCsvResponse.ok && academicCsvResponse.headers.get("content-type")?.includes("text/csv") && academicCsvResponse.headers.get("content-disposition")?.includes("nova-learning-record.csv") && academicCsv.startsWith("\uFEFF\"Learner\""), "Academic CSV export failed: " + JSON.stringify({ status: academicCsvResponse.status, contentType: academicCsvResponse.headers.get("content-type"), disposition: academicCsvResponse.headers.get("content-disposition"), prefix: academicCsv.slice(0, 80) }));
   const learnerAdminRecordDenied = await fetch(base + "/api/admin/learners/" + learnerId + "/academic-record", { headers: { authorization: "Bearer " + learnerToken } });
   assert(learnerAdminRecordDenied.status === 403, "Learners must not access the administrator academic-record endpoint.");
   const administratorAcademicRecord = await request("/api/admin/learners/" + learnerId + "/academic-record", { token: adminToken });
