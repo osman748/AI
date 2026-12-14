@@ -1,14 +1,16 @@
 import { test, expect } from "@playwright/test";
 
-test("learner can browse, enrol and find a programme", async ({ page }) => {
+test("Nova opens as a multi-faculty university catalogue and learners can enrol", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Python environment and first program" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Classroom" })).toHaveClass(/active/);
-  await page.locator(".sidebar nav").getByRole("button", { name: "Programme pathways" }).click();
+  await expect(page.getByRole("heading", { name: "Faculties and programmes" })).toBeVisible();
+  await expect(page.getByText("Computer Science", { exact: true }).first()).toBeVisible();
   const course = page.locator(".course-card").filter({ hasText: "Computation and Language Engineering" });
   await expect(course).toBeVisible();
-  await course.getByRole("button", { name: /Enrol/ }).click();
-  await page.getByRole("button", { name: "My learning" }).click();
+  await course.getByRole("button", { name: "View programme" }).click();
+  await expect(page.getByRole("heading", { name: "Computation and Language Engineering" })).toBeVisible();
+  await page.locator(".sidebar nav").getByRole("button", { name: "Programme pathways" }).click();
+  await course.getByRole("button", { name: "Enrol +" }).click();
+  await page.locator(".sidebar nav").getByRole("button", { name: "My learning" }).click();
   await expect(page.locator(".course-card").filter({ hasText: "Computation and Language Engineering" })).toBeVisible();
 });
 
@@ -25,7 +27,7 @@ test("learner can use interactive digital-logic and calculus workspaces", async 
       { id: "lesson-calculus", title: "Calculus I for computing — functions, limits and continuity", summary: "Explore polynomial functions and derivatives.", body: "## Polynomial functions\n\nUse the power rule to derive a polynomial." }
     ]
   }] } }));
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await expect(page.getByRole("heading", { name: "Boolean algebra and truth tables" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Boolean gate simulator" })).toBeVisible();
   await page.getByLabel("Logic gate").selectOption("XOR");
@@ -49,7 +51,7 @@ test("learner can step through sorting algorithms and compare results", async ({
     description: "Algorithms and data structures.",
     lessons: [{ id: "lesson-sort", title: "Sorting algorithms and complexity", summary: "Compare sorting procedures.", body: "## Sorting\n\nTrace each comparison and shift." }]
   }] } }));
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await expect(page.getByRole("heading", { name: "Sorting algorithms and complexity" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Sorting algorithm visualizer" })).toBeVisible();
   await expect(page.getByRole("img", { name: "Array state: 7, 3, 5, 1, 8" })).toBeVisible();
@@ -71,7 +73,7 @@ test("learner can compare CPU scheduling policies with a Gantt chart", async ({ 
     description: "Processes, scheduling and systems.",
     lessons: [{ id: "lesson-scheduling", title: "CPU scheduling and deadlock analysis", summary: "Compare scheduling policies.", body: "## Scheduling\n\nCalculate waiting and turnaround times." }]
   }] } }));
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await expect(page.getByRole("heading", { name: "CPU scheduling and deadlock analysis" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "CPU scheduling simulator" })).toBeVisible();
   await expect(page.getByRole("img", { name: "CPU schedule: P1 from 0 to 5; P2 from 5 to 8; P3 from 8 to 10" })).toBeVisible();
@@ -92,7 +94,7 @@ test("learner can tokenize, parse and evaluate arithmetic expressions", async ({
     description: "Formal languages and compilers.",
     lessons: [{ id: "lesson-compiler", title: "Compiler pipeline: lexing, parsing and ASTs", summary: "Build a recursive-descent parser.", body: "## Parsing\n\nRespect operator precedence and associativity." }]
   }] } }));
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await expect(page.getByRole("heading", { name: "Compiler pipeline: lexing, parsing and ASTs" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Lexer, parser and AST playground" })).toBeVisible();
   await expect(page.locator(".math-results")).toContainText("Evaluated result: 11.5");
@@ -111,7 +113,7 @@ test("learner can train and inspect a linear regression model", async ({ page })
     description: "Machine learning foundations.",
     lessons: [{ id: "lesson-ml", title: "Supervised learning: linear regression and gradient descent", summary: "Fit a linear model.", body: "## Gradient descent\n\nMinimise mean squared error." }]
   }] } }));
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await expect(page.getByRole("heading", { name: "Linear regression and gradient descent" }).first()).toBeVisible();
   await expect(page.locator(".math-results")).toContainText("Model: y =");
   await expect(page.locator(".math-results")).toContainText("Initial MSE:");
@@ -121,7 +123,7 @@ test("learner can train and inspect a linear regression model", async ({ page })
 });
 
 test("assessment centre clearly requires an account", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await page.locator(".sidebar nav").getByRole("button", { name: /Assessments/ }).click();
   await expect(page.getByRole("heading", { name: "Sign in required" })).toBeVisible();
 });
@@ -136,7 +138,7 @@ test("lesson references render as safe external links", async ({ page }) => {
     description: "Python foundations.",
     lessons: [{ id: "lesson-links", title: "Python names and objects", summary: "Inspect names and objects.", body: "## References\\n\\n[Python execution model](https://docs.python.org/3/reference/executionmodel.html)\\n\\nhttps://docs.python.org/3/library/dis.html" }]
   }] } }));
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   const named = page.getByRole("link", { name: "Python execution model" });
   await expect(named).toHaveAttribute("href", "https://docs.python.org/3/reference/executionmodel.html");
   await expect(named).toHaveAttribute("rel", "noopener noreferrer");
@@ -154,7 +156,7 @@ test("learner can query a relational database in the browser", async ({ page }) 
     description: "Relational data and database systems.",
     lessons: [{ id: "lesson-database", title: "Relational data and SQL transactions", summary: "Query a relational schema.", body: "## Relational data\\n\\nUse joins to connect related records." }]
   }] } }));
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await expect(page.getByRole("heading", { name: "SQL query and relational-data lab" })).toBeVisible();
   await expect(page.getByLabel("SQL editor")).toHaveValue(/JOIN enrollments/);
   await page.getByRole("button", { name: "Run SQL" }).click();
@@ -175,7 +177,7 @@ test("learner can trace a TCP handshake and data acknowledgement", async ({ page
     description: "Systems and networking.",
     lessons: [{ id: "lesson-tcp", title: "TCP sockets, sequence numbers and acknowledgements", summary: "Trace a TCP exchange.", body: "## TCP\\n\\nTrack sequence and acknowledgement numbers." }]
   }] } }));
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await expect(page.getByRole("heading", { name: "TCP handshake and sequence-number simulator" })).toBeVisible();
   await expect(page.locator(".saved-note")).toContainText("SYN");
   await page.getByRole("button", { name: "Next packet" }).click();
@@ -197,7 +199,7 @@ test("learner can reason about Raft quorum under a network partition", async ({ 
     description: "Distributed systems.",
     lessons: [{ id: "lesson-raft", title: "Raft consensus, elections and replicated logs", summary: "Understand majority quorum.", body: "## Raft\\n\\nA majority is required to commit." }]
   }] } }));
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await expect(page.getByRole("heading", { name: "Raft election and log-replication simulator" })).toBeVisible();
   await page.getByLabel("Unavailable follower(s)").selectOption("A,C");
   await page.getByRole("button", { name: "Next step" }).click();
@@ -224,7 +226,7 @@ test("learner can resolve a simulated virtual-memory page fault", async ({ page 
     description: "Virtual memory.",
     lessons: [{ id: "lesson-mmu", title: "MMU and virtual-memory address translation", summary: "Translate virtual addresses.", body: "## Address translation\\n\\nSplit the address into a page number and offset." }]
   }] } }));
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await expect(page.getByRole("heading", { name: "Virtual-memory address translation lab" })).toBeVisible();
   await page.getByRole("button", { name: "Translate address" }).click();
   await expect(page.locator(".saved-note").last()).toContainText("Page fault");
@@ -246,7 +248,7 @@ test("learner can inspect TF-IDF statistics and ranked search results", async ({
     description: "Information retrieval.",
     lessons: [{ id: "lesson-tfidf", title: "TF-IDF ranking, term statistics and relevance", summary: "Rank a small corpus.", body: "## TF-IDF\\n\\nCompare term frequency and inverse document frequency." }]
   }] } }));
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await expect(page.getByRole("heading", { name: "TF-IDF and document-ranking lab" })).toBeVisible();
   await page.getByLabel("Search query").fill("database SQL");
   await expect(page.locator(".search-ranking li").first()).toContainText("Database systems");
@@ -263,7 +265,7 @@ test("learner can execute a DFA and inspect acceptance", async ({ page }) => {
     description: "Formal languages and automata.",
     lessons: [{ id: "lesson-dfa", title: "Automata and regular languages", summary: "Trace a finite automaton.", body: "## DFA\\n\\nA finite automaton recognizes a regular language." }]
   }] } }));
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await expect(page.getByRole("heading", { name: "Deterministic finite automaton (DFA) simulator" })).toBeVisible();
   await page.getByRole("button", { name: "Run to end" }).click();
   await expect(page.getByRole("status")).toContainText("Accepted");
@@ -286,7 +288,7 @@ test("learner can run Python experiments in a browser worker", async ({ page }) 
       { id: "lesson-loops", title: "Loops, iteration and loop invariants", summary: "Repeat work safely.", body: "## Loops\\n\\nTrace an iteration." }
     ]
   }] } }));
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await page.getByRole("button", { name: /Loops, iteration and loop invariants/ }).click();
   await expect(page.getByRole("heading", { name: "Python practice console" })).toBeVisible();
   await page.getByLabel("Python editor").fill("print(2 + 3)");
@@ -304,7 +306,7 @@ test("learner can calculate a global DNA sequence alignment", async ({ page }) =
     description: "Advanced specialization pathways.",
     lessons: [{ id: "lesson-alignment", title: "TRACK-B · Day 1: Sequence alignment mathematics — global and local alignment", summary: "Align DNA sequences.", body: "## Sequence alignment\\n\\nUse dynamic programming to find an optimal alignment." }]
   }] } }));
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await expect(page.getByRole("heading", { name: "DNA global sequence-alignment lab" })).toBeVisible();
   await expect(page.locator(".saved-note")).toContainText("One optimal alignment");
   await page.getByLabel("Sequence A (A, C, G, T)").fill("AAAA");
@@ -323,7 +325,7 @@ test("learner can manipulate embedded register bits safely in a simulator", asyn
     description: "Embedded systems.",
     lessons: [{ id: "lesson-register", title: "TRACK-C2 · Day 2: C and Rust embedded foundations — memory-mapped I/O and safe interfaces", summary: "Explore register bit masks.", body: "## Registers\\n\\nSet and clear register bits using masks." }]
   }] } }));
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await expect(page.getByRole("heading", { name: "8-bit register and bit-mask simulator" })).toBeVisible();
   await page.getByLabel("Bit index (0 = least significant bit)").fill("1");
   await page.getByLabel("Operation").selectOption("set");
@@ -343,7 +345,7 @@ test("learner can build a defensive STRIDE threat register", async ({ page }) =>
     description: "Security research.",
     lessons: [{ id: "lesson-threat", title: "TRACK-C1 · Day 1: Safe security research lab, authorisation and evidence handling", summary: "Model security threats.", body: "## Threat modelling\\n\\nIdentify trust boundaries and mitigations." }]
   }] } }));
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await expect(page.getByRole("heading", { name: "STRIDE threat-modelling workspace" })).toBeVisible();
   await page.getByLabel("Likelihood (1–5)").selectOption("5");
   await page.getByLabel("Impact (1–5)").selectOption("5");
@@ -363,7 +365,7 @@ test("learner can compose 2D graphics transformations", async ({ page }) => {
     description: "Interactive graphics.",
     lessons: [{ id: "lesson-graphics", title: "TRACK-C3 · Day 1: Graphics pipeline foundations — geometry, rasterization and shaders", summary: "Apply affine transformations.", body: "## Graphics pipeline\\n\\nCompose scale, rotation and translation matrices." }]
   }] } }));
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await expect(page.getByRole("heading", { name: "2D affine transformation workspace" })).toBeVisible();
   await expect(page.locator(".algorithm-metrics")).toContainText("Transformed x");
   await expect(page.locator(".algorithm-metrics")).toContainText("3.0000");
@@ -401,7 +403,7 @@ test("study completion is separate from instructor-reviewed mastery evidence", a
     studyCompleted = route.request().method() === "POST";
     await route.fulfill({ json: { progress: { completed: studyCompleted } } });
   });
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await page.getByRole("button", { name: /Loops, iteration and loop invariants/ }).click();
 
   const completionButton = page.getByRole("button", { name: /Mark lesson complete/ });
@@ -442,7 +444,7 @@ test("learner private-files screen uses authenticated API transfer endpoints", a
     if (path === "/api/files/file-1" && method === "DELETE") { uploaded = false; return route.fulfill({ json: { ok: true } }); }
     return route.fulfill({ status: 404, json: { error: "Unexpected private-file test route." } });
   });
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await page.evaluate(() => {
     localStorage.setItem("nova_token", "test-learner-token");
     localStorage.setItem("nova_user", JSON.stringify({ id: "learner-1", name: "Test Learner", email: "learner@example.test", role: "LEARNER" }));
@@ -482,7 +484,7 @@ test("learner can attempt an enrolled programme quiz and review explanations", a
     id: "attempt-1", score: 2, totalPoints: 2,
     answers: [{ id: "answer-1", answer: "A correct answer", isCorrect: true, question: { prompt: "Which statement is true?", correctAnswer: "A correct answer", explanation: "The correct option follows from the definition taught in the lesson.", position: 1 } }]
   } } }));
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await expect(page.getByText("Authenticated account")).toBeVisible();
   await page.locator(".sidebar nav").getByRole("button", { name: "Assessments" }).click();
   await expect(page.getByRole("heading", { name: "Quizzes and assignments" })).toBeVisible();
@@ -500,7 +502,7 @@ test("Physics pathway provides a working projectile-motion workspace", async ({ 
     title: "Physics Foundations", description: "Mechanics, waves and electromagnetism.",
     lessons: [{ id: "physics-1", title: "Projectile motion and vectors", summary: "Resolve launch velocity into components.", body: "## Projectile motion\n\nAssume constant gravity and negligible air resistance." }]
   }] } }));
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await expect(page.getByRole("heading", { name: "Projectile motion and vectors" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Model, calculate and check physical predictions" })).toBeVisible();
   await expect(page.locator(".physics-results")).toContainText("Horizontal range");
@@ -526,7 +528,7 @@ test("learner can attach a private document and submit an assignment without tex
   await page.route("**/api/files", async route => route.request().method() === "POST" ? route.fulfill({ status: 201, json: { asset } }) : route.fulfill({ json: { assets: [] } }));
   await page.route("**/api/files/assignment-file-1/content", route => route.fulfill({ status: 201, json: { uploaded: true, asset } }));
   await page.route("**/api/assignments/assignment-1/submissions", async route => { submittedBody = route.request().postDataJSON(); return route.fulfill({ status: 201, json: { submission: { id: "submission-1" } } }); });
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await expect(page.getByText("Authenticated account")).toBeVisible();
   await page.locator(".sidebar nav").getByRole("button", { name: "Assessments" }).click();
   await expect(page.getByText("Practical report")).toBeVisible();
@@ -552,7 +554,7 @@ test("authenticated students can send a support request from the Help button", a
     expect(body.category).toBe("UPLOAD");
     return route.fulfill({ status: 202, json: { ticketId: "ticket-123", emailQueued: false, message: "Your message was saved to Nova's support queue. Email forwarding is not configured yet." } });
   });
-  await page.goto("/");
+  await page.goto("/?view=classroom");
   await expect(page.getByText("Authenticated account")).toBeVisible();
   await page.getByRole("button", { name: "Help" }).click();
   await page.getByLabel("Concern category").selectOption("UPLOAD");
