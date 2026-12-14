@@ -54,6 +54,9 @@ Every calculation must state units, coordinate system, assumptions, load or oper
 
 ## Day 03: Vibration, resonance and dynamic response
 
+### Single-degree-of-freedom vibration analysis
+For an undamped mass–spring system, the natural angular frequency is ωn=√(k/m), and fn=ωn/(2π). With viscous damping c, define damping ratio ζ=c/(2√(km)); for an underdamped system the damped frequency is ωd=ωn√(1−ζ²). **Worked example:** a 2.0 kg mass on a 200 N m⁻¹ spring has ωn=10 rad s⁻¹ and fn≈1.59 Hz. If ζ=0.10, ωd≈9.95 rad s⁻¹. Under harmonic forcing, response amplitude depends on forcing-frequency ratio and damping; resonance is a dynamic amplification condition, not simply “the frequency matches” in every damped system. **Exercise:** sketch amplitude and phase trends as frequency ratio increases, compare damping levels and identify a safe operating margin. **Lab/simulation:** estimate damping from a free-decay envelope and state measurement uncertainty, sensor sampling rate and boundary conditions.
+
 **Learning outcomes:** Model single-degree-of-freedom vibration; calculate natural frequency and damping ratio; interpret resonance and transmissibility.
 
 **Core study:** A mass-spring-damper system obeys m x¨+c x˙+kx=F(t). Its undamped natural frequency is ω_n=√(k/m); damping ratio ζ=c/(2√km). Resonance response depends on damping and forcing frequency. Real structures have multiple modes, uncertain boundary conditions and frequency-dependent damping.
@@ -76,6 +79,9 @@ Every calculation must state units, coordinate system, assumptions, load or oper
 
 ## Day 04: Machine elements, gears and power transmission
 
+### Design calculation: gear ratio, torque and efficiency
+For an ideal external gear pair, speed ratio is inversely proportional to tooth count: ωout/ωin = −Nin/Nout, where the negative sign denotes reversed rotation. Ideal power conservation gives Tout/Tin = Nout/Nin; real output torque is reduced by losses, so Tout ≈ ηTin(Nout/Nin) for efficiency η. **Worked example:** a 20-tooth pinion drives a 60-tooth gear at 1,200 rpm. The output speed is 400 rpm in the opposite direction. At 90% efficiency and 10 N·m input torque, output torque is approximately 27 N·m. Check power: input is about 1.26 kW and output about 1.13 kW. **Design exercise:** select a ratio for a required speed/torque envelope, then assess tooth bending/contact stress, lubrication, alignment, bearing loads, backlash, noise and guarding. Identify which calculations require a recognised gear rating standard and material data; a ratio calculation alone is not a safe gear design.
+
 **Learning outcomes:** Analyse gear ratios, torque and power; select bearings and shafts using load paths and stated design factors.
 
 **Core study:** Machine elements transmit or constrain motion and load. For ideal gears, angular speed ratio is inverse to tooth-count ratio; torque scales inversely when power is conserved. Shafts experience combined torsion and bending; bearings carry radial and/or axial loads. Design requires load spectra, material data, fatigue criteria, lubrication and standards, not just static stress.
@@ -94,8 +100,6 @@ Every calculation must state units, coordinate system, assumptions, load or oper
 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
-### Design calculation: gear ratio, torque and efficiency
-For an ideal external gear pair, speed ratio is inversely proportional to tooth count: ωout/ωin = −Nin/Nout, where the negative sign denotes reversed rotation. Ideal power conservation gives Tout/Tin = Nout/Nin; real output torque is reduced by losses, so Tout ≈ ηTin(Nout/Nin) for efficiency η. **Worked example:** a 20-tooth pinion drives a 60-tooth gear at 1,200 rpm. The output speed is 400 rpm in the opposite direction. At 90% efficiency and 10 N·m input torque, output torque is approximately 27 N·m. Check power: input is about 1.26 kW and output about 1.13 kW. **Design exercise:** select a ratio for a required speed/torque envelope, then assess tooth bending/contact stress, lubrication, alignment, bearing loads, backlash, noise and guarding. Identify which calculations require a recognised gear rating standard and material data; a ratio calculation alone is not a safe gear design.
 
 ## Day 05: Fatigue, tribology and machine reliability
 

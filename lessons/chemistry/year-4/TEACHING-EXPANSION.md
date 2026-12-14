@@ -34,6 +34,9 @@ Use supplied data, paper calculations and validated simulations by default. No l
 
 ## Day 02: Entropy, Gibbs energy and spontaneity
 
+### Gibbs-energy calculation and interpretation
+For a process at constant temperature and pressure, ΔG=ΔH−TΔS determines thermodynamic favourability under the stated conditions; it does not determine reaction rate. Keep units consistent: convert ΔS from J mol⁻¹ K⁻¹ to kJ mol⁻¹ K⁻¹ when ΔH is in kJ mol⁻¹. **Worked example:** if ΔH=−40.0 kJ mol⁻¹ and ΔS=−100 J mol⁻¹ K⁻¹, then at 298 K, ΔG=−40.0−298(−0.100)=−10.2 kJ mol⁻¹. The sign may change with temperature; solve ΔG=0 for the crossover temperature only when ΔH and ΔS can be treated as approximately constant. **Exercise:** classify all four sign combinations of ΔH and ΔS and state the temperature dependence. Distinguish system entropy from total entropy and explain why spontaneity is not synonymous with speed.
+
 **Learning outcomes:** Interpret entropy and Gibbs energy; calculate ΔG under standard conditions; distinguish thermodynamic favourability from reaction rate.
 
 **Core study:** The second law constrains spontaneous change through total entropy. At constant temperature and pressure, ΔG=ΔH−TΔS. A negative ΔG indicates thermodynamic favourability in the specified direction under the stated conditions; it does not establish a fast rate. Standard-state values are reference conditions and actual reaction quotient changes ΔG.
@@ -56,6 +59,9 @@ Use supplied data, paper calculations and validated simulations by default. No l
 
 ## Day 03: Phase equilibria and chemical potential
 
+### Thermodynamic derivation and phase-diagram workshop
+Chemical potential μᵢ is the partial molar Gibbs energy and determines the direction of matter transfer. At phase equilibrium for a pure substance, the chemical potentials of the coexisting phases are equal. A phase boundary is therefore an equality condition, not simply a line memorised from a diagram. Use dG=VdP−SdT for a closed, fixed-composition system and combine phase-equilibrium differentials to obtain the Clapeyron relation dP/dT=ΔHtrans/(TΔV). **Worked reasoning:** the sign of the slope depends on ΔH and ΔV; water's solid–liquid boundary has an unusual negative slope because ice occupies more volume than liquid water. **Exercise:** interpret a supplied phase diagram, identify stable regions and triple/critical points, then estimate a boundary slope from tabulated data. State assumptions and units; do not extrapolate the linear approximation across a broad temperature range without justification.
+
 **Learning outcomes:** Interpret phase diagrams; explain chemical potential and phase stability; apply the lever rule in a simple binary diagram.
 
 **Core study:** Phase equilibria occur when chemical potentials of a component are equal across coexisting phases. Phase diagrams show stable regions as temperature, pressure and composition vary. A tie line identifies coexisting phase compositions; the lever rule estimates phase fractions in a two-phase region under equilibrium assumptions. Real materials may exhibit metastability and kinetic limitations.
@@ -74,8 +80,6 @@ Use supplied data, paper calculations and validated simulations by default. No l
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
-### Thermodynamic derivation and phase-diagram workshop
-Chemical potential μᵢ is the partial molar Gibbs energy and determines the direction of matter transfer. At phase equilibrium for a pure substance, the chemical potentials of the coexisting phases are equal. A phase boundary is therefore an equality condition, not simply a line memorised from a diagram. Use dG=VdP−SdT for a closed, fixed-composition system and combine phase-equilibrium differentials to obtain the Clapeyron relation dP/dT=ΔHtrans/(TΔV). **Worked reasoning:** the sign of the slope depends on ΔH and ΔV; water's solid–liquid boundary has an unusual negative slope because ice occupies more volume than liquid water. **Exercise:** interpret a supplied phase diagram, identify stable regions and triple/critical points, then estimate a boundary slope from tabulated data. State assumptions and units; do not extrapolate the linear approximation across a broad temperature range without justification.
 
 ## Day 04: Chemical equilibrium, reaction quotient and K
 
@@ -139,6 +143,9 @@ Chemical potential μᵢ is the partial molar Gibbs energy and determines the di
 
 ## Day 07: Integrated rate laws and reaction half-life
 
+### Deriving and using integrated rate laws
+For a first-order reaction, −d[A]/dt=k[A], integration gives ln([A]t/[A]₀)=−kt and t½=ln2/k. For a second-order single-reactant process, 1/[A]t=1/[A]₀+kt and t½=1/(k[A]₀). Units of k depend on reaction order; check them before substituting. **Worked example:** a first-order process has k=0.0231 min⁻¹, so t½≈30.0 min. After 60.0 min the remaining fraction is exp(−0.0231×60)=0.250, approximately one quarter. **Data workshop:** transform concentration-time observations using ln[A] or 1/[A], inspect residuals rather than relying only on a straight-line appearance, and compare candidate orders. **Exercise:** derive the half-life expression for a second-order reaction and explain why it depends on initial concentration, unlike the first-order half-life.
+
 **Learning outcomes:** Use zero-, first- and second-order integrated laws; interpret linear plots and concentration-dependent half-life.
 
 **Core study:** Integrated rate laws connect concentration to time. For first-order decay, ln[A]t=ln[A]₀−kt and t₁/₂=ln2/k. For zero order, [A]t=[A]₀−kt; for second order in A, 1/[A]t=1/[A]₀+kt. Plot selection must be justified by residuals and measurement uncertainty, not visual preference alone.
@@ -158,6 +165,9 @@ Chemical potential μᵢ is the partial molar Gibbs energy and determines the di
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
 ## Day 08: Temperature dependence, activation energy and catalysis
+
+### Arrhenius analysis and catalyst evidence
+The Arrhenius relation k=A exp(−Ea/RT) gives ln k=ln A−Ea/(RT). A plot of ln k against 1/T has slope −Ea/R when the same mechanism and regime apply. Convert Celsius to kelvin and use R in units consistent with Ea. **Worked example:** if the fitted slope is −6.0×10³ K, Ea≈(6.0×10³)(8.314)=49.9 kJ mol⁻¹. State uncertainty in the fitted slope and avoid extrapolating far beyond the measured range. A catalyst provides an alternative pathway with a lower activation barrier; it does not change the equilibrium constant or overall ΔG at fixed temperature. **Exercise:** interpret two Arrhenius lines and discuss whether a slope change could indicate a mechanism change. **Practical/data task:** fit a rate-constant dataset, plot residuals, estimate Ea with uncertainty and identify controls for temperature stability and concentration.
 
 **Learning outcomes:** Use Arrhenius plots; estimate activation energy; explain homogeneous and heterogeneous catalysis.
 
@@ -181,6 +191,9 @@ Chemical potential μᵢ is the partial molar Gibbs energy and determines the di
 
 ## Day 09: Reaction mechanisms, intermediates and rate-determining steps
 
+### Mechanism consistency and kinetic diagnosis
+A proposed mechanism must reproduce the observed rate law, conserve atoms and charge in every elementary step, and yield the net balanced reaction after intermediates cancel. The slow-step approximation is useful only when its assumptions hold; a pre-equilibrium or steady-state treatment may be required when intermediates appear in the rate expression. **Worked example:** for A ⇌ I (fast pre-equilibrium) followed by I + B → products (slow), derive [I] from K₁=[I]/[A] and substitute into rate = k₂[I][B], giving rate = k₂K₁[A][B] under the stated approximation. **Exercise:** test a proposed multistep mechanism against a measured rate law and identify which step or assumption fails. Discuss how isotope effects, reaction orders, temperature dependence or spectroscopic intermediate detection could discriminate between competing mechanisms. A mechanism is a model supported by converging evidence, not a unique story inferred from one rate measurement.
+
 **Learning outcomes:** Distinguish elementary steps from overall reactions; test mechanisms against rate laws; explain intermediates and transition states.
 
 **Core study:** A mechanism is a sequence of elementary steps whose sum gives the overall reaction. Intermediates are formed and consumed; catalysts are regenerated. A proposed mechanism must satisfy stoichiometry and be consistent with observed kinetics. The slow-step approximation is useful only under conditions where it is justified; pre-equilibrium and steady-state approximations have distinct assumptions.
@@ -201,10 +214,11 @@ Chemical potential μᵢ is the partial molar Gibbs energy and determines the di
 
 
 
-### Mechanism consistency and kinetic diagnosis
-A proposed mechanism must reproduce the observed rate law, conserve atoms and charge in every elementary step, and yield the net balanced reaction after intermediates cancel. The slow-step approximation is useful only when its assumptions hold; a pre-equilibrium or steady-state treatment may be required when intermediates appear in the rate expression. **Worked example:** for A ⇌ I (fast pre-equilibrium) followed by I + B → products (slow), derive [I] from K₁=[I]/[A] and substitute into rate = k₂[I][B], giving rate = k₂K₁[A][B] under the stated approximation. **Exercise:** test a proposed multistep mechanism against a measured rate law and identify which step or assumption fails. Discuss how isotope effects, reaction orders, temperature dependence or spectroscopic intermediate detection could discriminate between competing mechanisms. A mechanism is a model supported by converging evidence, not a unique story inferred from one rate measurement.
 
 ## Day 10: Photochemical and electrochemical kinetics
+
+### Coupled light and electron-transfer processes
+Photochemical rates depend on absorbed photon flux, quantum yield, concentration, optical path and competing relaxation pathways. Distinguish incident photons from absorbed photons; a low observed rate may reflect poor absorption rather than intrinsically slow chemistry. In electrochemical kinetics, current depends on electron-transfer rate, electrode area, mass transport, overpotential and solution resistance. **Workshop:** use a simplified dataset to calculate quantum yield as molecules transformed per photon absorbed, stating how photon absorption was estimated. For an electrochemical polarisation curve, identify activation-controlled and transport-limited regions and explain why uncompensated resistance distorts the apparent overpotential. **Exercise:** propose controls for dark reaction, blank electrode, reference electrode stability and mass-transfer effects. Discuss why a measured current alone does not identify a reaction pathway without product analysis and appropriate controls.
 
 **Learning outcomes:** Explain coupled reaction pathways; distinguish kinetic control from thermodynamic control; analyse simple electrochemical rates.
 
@@ -223,9 +237,6 @@ A proposed mechanism must reproduce the observed rate law, conserve atoms and ch
 **Study references:** OpenStax Chemistry 2e, electrochemistry; NIST constants: https://physics.nist.gov/cuu/Constants/. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
-
-### Coupled light and electron-transfer processes
-Photochemical rates depend on absorbed photon flux, quantum yield, concentration, optical path and competing relaxation pathways. Distinguish incident photons from absorbed photons; a low observed rate may reflect poor absorption rather than intrinsically slow chemistry. In electrochemical kinetics, current depends on electron-transfer rate, electrode area, mass transport, overpotential and solution resistance. **Workshop:** use a simplified dataset to calculate quantum yield as molecules transformed per photon absorbed, stating how photon absorption was estimated. For an electrochemical polarisation curve, identify activation-controlled and transport-limited regions and explain why uncompensated resistance distorts the apparent overpotential. **Exercise:** propose controls for dark reaction, blank electrode, reference electrode stability and mass-transfer effects. Discuss why a measured current alone does not identify a reaction pathway without product analysis and appropriate controls.
 
 
 ## Day 11: Acid-base theories and equilibrium constants
