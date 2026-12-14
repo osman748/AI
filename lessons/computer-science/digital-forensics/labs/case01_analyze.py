@@ -140,7 +140,7 @@ def main() -> int:
         "dataset_sha256": hashlib.sha256(raw).hexdigest(),
         "processing_status": status,
         "source_event_count": source_event_count,
-        "processed_event_count": len(records),
+        "event_count": len(records),  # Backward-compatible alias used by the existing curriculum CI.\n        "processed_event_count": len(records),
         "skipped_event_count": len(skipped),
         "skipped_events": skipped,
         "duplicate_event_ids": duplicate_ids,
