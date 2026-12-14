@@ -57,6 +57,7 @@ model User {
   auditEvents    AuditEvent[] @relation("ActorEvents")
   fileAssets     FileAsset[]
   createdResources CourseResource[] @relation("ResourceAuthor")
+  courseAssignments CourseInstructor[]
   certificates   Certificate[]
   lessonMastery  LessonMastery[]
   authTokens     AuthToken[]
@@ -78,6 +79,7 @@ model Course {
   updatedAt   DateTime     @updatedAt
   lessons     Lesson[]
   resources   CourseResource[]
+  instructorAssignments CourseInstructor[]
   assignments Assignment[]
   quizzes     Quiz[]
   enrollments Enrollment[]
@@ -424,4 +426,18 @@ model CourseResource {
   createdBy   User?    @relation("ResourceAuthor", fields: [createdById], references: [id], onDelete: SetNull)
   @@index([courseId, published, createdAt])
   @@index([createdById, createdAt])
+}
+
+
+model CourseInstructor {
+  id           String   @id @default(cuid())
+  courseId     String
+  instructorId String
+  assignedAt   DateTime @default(now())
+  course       Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  instructor   User     @relation(fields: [instructorId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, instructorId])
+  @@index([instructorId, assignedAt])
+  @@index([courseId, assignedAt])
 }
