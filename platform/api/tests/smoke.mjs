@@ -229,6 +229,34 @@ try {
   await request(`/api/admin/enrollments/${adminEnrollment.id}/status`, { method: "PATCH", token: adminToken, body: { status: "ACTIVE" } });
   const reactivatedEnrollment = await prisma.enrollment.findUnique({ where: { id: adminEnrollment.id } });
   assert(reactivatedEnrollment?.status === "ACTIVE", "Administrators must be able to reactivate a withdrawn enrolment.");
+  const firstYearCs = await prisma.course.findFirst({ where: { discipline: "Computer Science", year: 1, published: true } });
+  assert(firstYearCs?.id, "The published Computer Science Year 1 programme must exist for admissions acceptance tests.");
+  const admission = await request("/api/admissions/applications", { method: "POST", token: learnerToken, body: {
+    discipline: "Computer Science",
+    personalStatement: "I want to study computer science because I am interested in understanding how software systems are designed, tested and used to solve practical problems. I am prepared to build foundations in mathematics, programming and responsible research.",
+    priorLearning: "Independent Python study and introductory programming exercises."
+  }});
+  assert(admission.application?.status === "SUBMITTED", "A learner must be able to submit a free faculty application.");
+  const myApplications = await request("/api/admissions/me", { token: learnerToken });
+  assert(myApplications.applications?.some(item => item.id === admission.application.id), "Learners must be able to view only their own applications.");
+  const adminApplications = await request("/api/admin/admissions?status=SUBMITTED&q=" + encodeURIComponent(learnerEmail), { token: adminToken });
+  assert(adminApplications.applications?.some(item => item.id === admission.application.id), "Administrators must be able to search submitted applications.");
+  const reviewingApplication = await request("/api/admin/admissions/" + admission.application.id, { method: "PATCH", token: adminToken, body: { status: "REVIEWING", adminNotes: "Application received for academic review." } });
+  assert(reviewingApplication.application?.status === "REVIEWING", "Administrators must be able to move an application into review.");
+  const acceptedApplication = await request("/api/admin/admissions/" + admission.application.id, { method: "PATCH", token: adminToken, body: { status: "ACCEPTED", adminNotes: "Accepted for the published Year 1 pathway." } });
+  assert(acceptedApplication.application?.status === "ACCEPTED" && acceptedApplication.enrolledCourseId === firstYearCs.id, "Acceptance must activate the applicant's Year 1 faculty enrolment.");
+  const admissionEnrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: learnerId, courseId: firstYearCs.id } } });
+  assert(admissionEnrollment?.status === "ACTIVE", "Accepted applicants must receive an active Year 1 enrolment.");
+  const duplicateAdmission = await fetch(base + "/api/admissions/applications", { method: "POST", headers: { authorization: "Bearer " + learnerToken, "content-type": "application/json" }, body: JSON.stringify({ discipline: "Computer Science", personalStatement: "This duplicate application must be rejected because an accepted application already exists for this faculty. The learner should use their existing academic record instead." }) });
+  assert(duplicateAdmission.status === 409, "Learners must not submit duplicate active applications to the same faculty.");
+  const physicsApplication = await request("/api/admissions/applications", { method: "POST", token: learnerToken, body: { discipline: "Physics", personalStatement: "I want to study physics to understand matter, energy and the mathematical models that describe natural phenomena. I am ready to develop my quantitative reasoning and learn to evaluate experimental evidence carefully." } });
+  await request("/api/admissions/applications/" + physicsApplication.application.id + "/withdraw", { method: "PATCH", token: learnerToken });
+  const withdrawnApplication = await request("/api/admissions/me", { token: learnerToken });
+  assert(withdrawnApplication.applications?.some(item => item.id === physicsApplication.application.id && item.status === "WITHDRAWN"), "Learners must be able to withdraw an application before a decision.");
+  const learnerAdmissionsAccess = await fetch(base + "/api/admin/admissions", { headers: { authorization: "Bearer " + learnerToken } });
+  assert(learnerAdmissionsAccess.status === 403, "Learners must not access the administrator admissions queue.");
+  const instructorApplicationAccess = await fetch(base + "/api/admissions/applications", { method: "POST", headers: { authorization: "Bearer " + instructorToken, "content-type": "application/json" }, body: JSON.stringify({ discipline: "Physics", personalStatement: "This instructor application must be rejected because faculty applications are reserved for learner accounts." }) });
+  assert(instructorApplicationAccess.status === 403, "Instructor accounts must not submit learner admissions applications.");
   const invalidCompletionOverride = await fetch(base + `/api/admin/enrollments/${adminEnrollment.id}/status`, { method: "PATCH", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ status: "COMPLETED" }) });
   assert(invalidCompletionOverride.status === 400, "Administrators must not bypass academic completion and mastery requirements by manually marking a course complete.");
   const completedUser = await prisma.user.create({ data: { name: "Nova Completed Test Learner", email: `nova-completed-${suffix}@example.test`, passwordHash: "integration-test-only-hash" } });
