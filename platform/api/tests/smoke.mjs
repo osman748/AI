@@ -238,7 +238,7 @@ try {
   }});
   assert(admission.application?.status === "SUBMITTED", "A learner must be able to submit a free faculty application.");
   const myApplications = await request("/api/admissions/me", { token: learnerToken });
-  assert(myApplications.applications?.some(item => item.id === admission.application.id), "Learners must be able to view only their own applications.");
+  assert(myApplications.applications?.some(item => item.id === admission.application.id && item.adminNotes === undefined), "Learners must see their own application status but must not receive private administrator notes.");
   const adminApplications = await request("/api/admin/admissions?status=SUBMITTED&q=" + encodeURIComponent(learnerEmail), { token: adminToken });
   assert(adminApplications.applications?.some(item => item.id === admission.application.id), "Administrators must be able to search submitted applications.");
   const reviewingApplication = await request("/api/admin/admissions/" + admission.application.id, { method: "PATCH", token: adminToken, body: { status: "REVIEWING", adminNotes: "Application received for academic review." } });
