@@ -2,7 +2,7 @@
 
 **Scope:** 270 instructional sections: 250 across Years 1–6 and five Year 7 specialist options, plus 20 shared Year 7 research/capstone core days.  
 **Branch:** `work/university-completion-audit`  
-**Review state:** Two AI review passes completed at programme/corpus level; detailed human review, code execution and lesson-specific sign-off remain pending. No row is considered academically verified merely because it is listed here.
+**Review state:** Two AI academic review passes completed at programme/corpus level. Year 7 common-core reading pointers have been checked for source identity, URL access, version and lesson relevance; the remaining 250 CS sections still require lesson-specific resource verification. Detailed human review, code execution and answer-key sign-off remain pending. No row is considered academically verified merely because it is listed here.
 
 ## Status definitions
 
@@ -280,26 +280,53 @@ For each row:
 7. Record the qualified human reviewer's name/credentials, date, scope, rubric score, corrections and unresolved issues.
 8. Only then change the release state to approved.
 
-| Year 7 Common Core | 1 | From topic to problem statement | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 7 Common Core | 2 | Research questions, hypotheses and success criteria | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 7 Common Core | 3 | Literature search and source credibility | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 7 Common Core | 4 | Critical reading and evidence extraction | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 7 Common Core | 5 | Research ethics, privacy, security and licensing | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 7 Common Core | 6 | Reproducible project design and version control | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 7 Common Core | 7 | Requirements, constraints and threat model | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 7 Common Core | 8 | Architecture and design alternatives | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 7 Common Core | 9 | Data, measurement and evaluation plan | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 7 Common Core | 10 | Prototype milestone and test strategy | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 7 Common Core | 11 | Correctness, edge cases and formal reasoning | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 7 Common Core | 12 | Performance, reliability and resource evaluation | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 7 Common Core | 13 | Security, privacy and abuse-resistance review | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 7 Common Core | 14 | Accessibility, usability and inclusive design | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 7 Common Core | 15 | Results, uncertainty and limitations | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 7 Common Core | 16 | Technical writing and citation practice | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 7 Common Core | 17 | Project integration and release readiness | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 7 Common Core | 18 | Draft defense and adversarial questioning | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 7 Common Core | 19 | Final audit, reproducibility and submission | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Pending | Pending | Not approved |
-| Year 7 Common Core | 20 | Final technical defense and reflective evaluation | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Pending | Pending | Not approved |
+| Year 7 Common Core | 1 | From topic to problem statement | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 2 | Research questions, hypotheses and success criteria | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 3 | Literature search and source credibility | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 4 | Critical reading and evidence extraction | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 5 | Research ethics, privacy, security and licensing | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 6 | Reproducible project design and version control | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 7 | Requirements, constraints and threat model | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 8 | Architecture and design alternatives | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 9 | Data, measurement and evaluation plan | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 10 | Prototype milestone and test strategy | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 11 | Correctness, edge cases and formal reasoning | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 12 | Performance, reliability and resource evaluation | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 13 | Security, privacy and abuse-resistance review | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 14 | Accessibility, usability and inclusive design | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 15 | Results, uncertainty and limitations | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 16 | Technical writing and citation practice | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 17 | Project integration and release readiness | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 18 | Draft defense and adversarial questioning | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 19 | Final audit, reproducibility and submission | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 20 | Final technical defense and reflective evaluation | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+
+
+## Year 7 common-core resource audit — 14 December 2026
+
+**Scope:** the 20 daily recommended-reading pointers in `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md`. URL/title checks were performed against the issuing organisations or the publisher/hosted document. “Verified pointer” means the reading target and stated edition/status were checked; it does not mean the learner has completed the reading or that every underlying claim has been independently peer-reviewed. Link to sources rather than copying or redistributing them.
+
+| Resource | Verified edition/status | Free-access and licence note | Relevant use |
+|---|---|---|---|
+| [Kitchenham & Charters, Guidelines for Systematic Literature Reviews in Software Engineering](https://cin.ufpe.br/~in1037/leitura/kitchenham2007guidelines.pdf) | Version 2.3, EBSE-2007-01, 9 July 2007; title and contents verified in the PDF. | Free PDF copy hosted by the Federal University of Pernambuco; this is a hosted copy of the Keele/Durham report. No redistribution licence was established, so link only. It is foundational and dated. | Days 1–4 and 16: research questions, protocol, search strategy, selection, quality appraisal, extraction and synthesis. |
+| [OpenStax Introductory Statistics 2e](https://openstax.org/details/books/introductory-statistics-2e) | Second edition; Chapters 1 and 7–10 checked against the current web text. | Free web view and PDF; OpenStax provides the text for open educational use under its stated licence. | Days 1–2, 9, 12 and 15: sampling, confidence intervals, hypothesis tests and uncertainty. |
+| [ACM Code of Ethics and Professional Conduct](https://acm.org/code-of-ethics) | 2018 Code; official ACM page checked. | Free official web text; link to the code rather than reproducing it wholesale. | Days 5, 16, 18 and 20: public interest, professional responsibility, privacy, competence and accountability. |
+| [ACM/IEEE-CS Software Engineering Code of Ethics and Professional Practice](https://www.acm.org/code-of-ethics/software-engineering-code) | Version 5.2; official joint code. The ACM page identifies it as the standard for teaching and practice; the version is current as of January 2008. | Free official web text. Its age is disclosed in the daily lesson; it is not presented as a newly revised 2026 standard. | Days 5, 18 and 20: public, client/employer, product, judgment, profession and colleague responsibilities. |
+| [NIST SP 800-218, SSDF 1.1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf) | Final Version 1.1, February 2022; PDF and practice groups verified. | Free official NIST publication; NIST states it is not subject to U.S. copyright. | Days 7, 10–13 and 17: organisational preparation, threat/risk modelling, secure coding, testing, vulnerability response and release integrity. |
+| [NIST SP 800-218 Rev. 1 / SSDF 1.2 initial public draft](https://csrc.nist.gov/pubs/sp/800/218/r1/ipd) | Draft published 17 December 2025; public-comment period closed 30 January 2026. No final 1.2 publication was identified in this check. | Free official draft, but it is not a final standard. | Version-awareness note only; SSDF 1.1 remains the final baseline used in the lesson pointers. |
+| [NIST AI RMF 1.0](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf) | Final January 2023 framework; functions Govern, Map, Measure and Manage verified. | Free official NIST PDF. | Days 7, 9 and 15: governance, context mapping, measurement and risk treatment for AI-related projects. |
+| [NIST SI RMF 2.0 initial public draft](https://www.nist.gov/itl/ai-risk-management-framework) | Draft announced 9 December 2026; public comments due 8 February 2027. It is a draft successor/update, not a final replacement. | Free official draft and announcement. | Days 7 and 15: current-policy awareness only; learners must label it as draft and continue to distinguish it from AI RMF 1.0. |
+| [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/) | W3C Recommendation published 5 October 2023; the normative standard and WAI Understanding pages checked. | Free public W3C standard. | Day 14: keyboard accessibility, input modalities and input assistance. |
+| [Wilkinson et al., FAIR Guiding Principles](https://www.nature.com/articles/sdata201618) | Scientific Data 3, 160018 (2016), DOI 10.1038/sdata.2016.18; publisher article and abstract checked. | Open article page; link to the publisher's version. | Days 4, 6 and 19: findability, accessibility, interoperability and reusability of research data. |
+| [Google SRE book hub](https://sre.google/books/) and [first-edition table of contents](https://sre.google/sre-book/table-of-contents/) | First edition's chapter pages checked. Google announced a rewritten second edition on 12 October 2026; the official hub lists an online reading route for the new edition. | First-edition chapter pages are freely accessible. Do not assume all second-edition material has the same free-access terms; the hub is the current access point. | Days 8, 12 and 17: risk, SLOs, monitoring, release engineering and reliability testing. |
+| [Pro Git, 2nd edition](https://git-scm.com/book/en/v2) and [Git documentation](https://git-scm.com/docs) | Official book page and current documentation checked. The book is the 2014 second edition. | The online book states CC BY-NC-SA 3.0; current Git reference documentation is separately maintained. | Days 6, 10 and 19: commits, history, branching, reproducibility and collaboration. |
+| [Hypothesis Quickstart](https://hypothesis.readthedocs.io/en/latest/quickstart.html) | Documentation version 6.173.3 observed at verification. | Free public documentation; optional Python tooling, not a mandatory platform dependency. | Day 11: property-based tests and generated inputs. |
+| [OWASP Web Security Testing Guide v4.2](https://wstg.owasp.org/v4.2/) | Stable v4.2 guide checked. WSTG 5.0 is in development; the moving “latest” guide is not used as the pinned assessment version. | Free/open project guide. Testing exercises remain restricted to authorised local labs. | Day 13: authentication and authorisation testing. |
+| [Zenodo: create a new upload](https://help.zenodo.org/docs/deposit/create-new-upload) and [licences and rights](https://help.zenodo.org/docs/deposit/describe-records/licenses) | Current help pages checked for metadata, DOI and licence workflow. | Free help documentation. Zenodo's default CC-BY 4.0 is not blanket permission to relicense material; depositors must have the necessary rights. | Days 6 and 19: versioned artefacts, DOI reservation, metadata and lawful sharing. |
+
+**Resource audit result:** all 20 Year 7 common-core lessons now contain a specific reading pointer. The sources are predominantly free to access; edition age, draft status, hosted-copy provenance and licence caveats are stated where relevant. This does not verify every specialist-track reference or the remaining 250 CS lesson resource lists.
+
+**Still pending for these 20 lessons:** confirm the readings remain available during the next annual review; check that each learner-facing course page renders the links; obtain a qualified subject reviewer’s judgement on source suitability and workload; and verify that any excerpts or derivative teaching material comply with source licences.
 
 ## Programme prerequisite map — current known links and bridges
 
