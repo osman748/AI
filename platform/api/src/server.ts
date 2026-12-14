@@ -679,8 +679,8 @@ async function buildAcademicRecord(userId: string) {
       include: { course: { select: { id: true, slug: true, title: true, discipline: true, year: true, published: true, lessons: { where: { published: true }, select: { id: true } } } } },
       orderBy: { enrolledAt: "asc" }
     }),
-    prisma.lessonProgress.findMany({ where: { userId, completed: true }, select: { lessonId: true, lesson: { select: { courseId: true } } } }),
-    prisma.lessonMastery.findMany({ where: { userId }, select: { lessonId: true, assessmentScore: true, passingScore: true, demonstratedAt: true, lesson: { select: { courseId: true } } } }),
+    prisma.lessonProgress.findMany({ where: { userId, completed: true, lesson: { published: true } }, select: { lessonId: true, lesson: { select: { courseId: true } } } }),
+    prisma.lessonMastery.findMany({ where: { userId, lesson: { published: true } }, select: { lessonId: true, assessmentScore: true, passingScore: true, demonstratedAt: true, lesson: { select: { courseId: true } } } }),
     prisma.quizAttempt.findMany({
       where: { userId },
       include: { quiz: { select: { id: true, title: true, courseId: true, course: { select: { title: true, year: true, discipline: true } } } } },
