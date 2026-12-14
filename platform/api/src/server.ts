@@ -642,6 +642,7 @@ app.get("/api/me/dashboard", authenticate, asyncRoute(async (req, res) => {
   }));
   const mastered = await prisma.lessonMastery.findMany({ where: { userId }, include: { lesson: { select: { id: true, title: true, courseId: true, course: { select: { title: true, year: true, slug: true } } } } }, orderBy: { demonstratedAt: "desc" } });
   return res.json({ courseProgress, progress, submissions: submissions.map(item => ({ ...item, gradePending: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED", score: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.score, feedback: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.feedback,
+    moderationFeedback: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.moderationFeedback,
     moderationFeedback: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.moderationFeedback })), quizAttempts, evidence, mastered });
 }));
 
@@ -812,7 +813,8 @@ app.get("/api/me/submissions", authenticate, asyncRoute(async (req, res) => {
     ...item,
     gradePending: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED",
     score: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.score,
-    feedback: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.feedback
+    feedback: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.feedback,
+    moderationFeedback: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.moderationFeedback
   })) });
 }));
 
