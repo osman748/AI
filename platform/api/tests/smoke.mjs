@@ -567,9 +567,10 @@ try {
   assert(history.attempts?.[0]?.answers?.length === 2, "Quiz attempt review data is missing.");
   const grades = await request("/api/me/submissions", { token: learnerToken });
   assert(grades.submissions?.some(item => item.score === 9 && item.feedback === "Good test submission."), "Learner cannot retrieve grading feedback for an existing graded submission.");
+  const deliveredMailBeforeUploadSupport = deliveredMail.length;
   const support = await request("/api/support", { method: "POST", token: learnerToken, body: { category: "UPLOAD", subject: "Upload test", message: "The smoke test is checking Nova support request persistence." } });
   assert(support.ticket?.id && support.ticket.status === "OPEN" && support.emailQueued === true, "Support request should be stored and forwarded through the configured mail bridge.");
-  assert(deliveredMail.length === 3 && deliveredMail[2].to === supportEmail && deliveredMail[2].subject.includes("Upload test"), "The support ticket must be delivered to the configured support inbox.");
+  assert(deliveredMail.length === deliveredMailBeforeUploadSupport + 1 && deliveredMail[deliveredMail.length - 1].to === supportEmail && deliveredMail[deliveredMail.length - 1].subject.includes("Upload test"), "The support ticket must be delivered to the configured support inbox.");
   const progress = await request(`/api/courses/${courseId}/lessons/1/complete`, { method: "POST", token: learnerToken });
   assert(progress.progress?.completed === true, "Lesson completion did not persist.");
   const moderationBlockedCertificate = await fetch(base + `/api/courses/${courseId}/certificate`, { method: "POST", headers: { Authorization: "Bearer " + learnerToken } });
