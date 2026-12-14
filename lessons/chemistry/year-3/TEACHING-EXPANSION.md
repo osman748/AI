@@ -40,6 +40,8 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Model check:** Compare the calculated transition with a reference value and state whether the difference is within the combined wavelength and model uncertainty. Identify why electron–electron interactions shift many-electron spectra.
 
+**Additional check:** Explain which approximation contributes most to the predicted line position and what higher-level model or measurement would be needed to improve it.
+
 ## Day 02: Quantum numbers, orbitals and probability
 
 **Learning outcomes:** define the four quantum numbers; distinguish an orbital from an electron path; interpret orbital shapes as probability distributions.
@@ -63,6 +65,8 @@ For every chemical system, identify species, phases, conditions, units, balanced
 **Evidence and critique:** Submit the allowed-quantum-number table and probability sketches. Explain the distinction between a probability distribution and a trajectory.
 
 **Model check:** Verify normalisation over the relevant space and distinguish a node from a boundary where the wavefunction is constrained. Explain why orbital pictures are representations of probability, not literal shapes occupied by an electron.
+
+**Additional check:** Explain how the probability changes when the integration region is enlarged. Include a statement about normalisation and the meaning of the chosen orbital representation.
 
 ## Day 03: Electron configurations and periodic organisation
 
@@ -88,6 +92,8 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Model check:** Confirm the electron count for the neutral atom and ion separately. Explain any exception using measured or accepted energy ordering rather than forcing every species into a single simplified filling rule.
 
+**Additional check:** Compare the neutral atom and its most common ion, showing how electron removal changes occupancy and the relative energy of the remaining subshells.
+
 ## Day 04: Periodic trends and effective nuclear charge
 
 **Learning outcomes:** explain atomic-radius, ionisation-energy and electronegativity trends; use shielding and effective nuclear charge; identify exceptions to simple trend rules.
@@ -111,6 +117,8 @@ For every chemical system, identify species, phases, conditions, units, balanced
 **Evidence and critique:** Submit a trend table and a written explanation of one exception. Distinguish the qualitative model from measured values.
 
 **Model check:** Compare the same property for atoms and ions only when charge state is specified. Shielding, subshell structure and electron pairing can create exceptions to a simple left-to-right trend.
+
+**Additional check:** Use shielding and effective nuclear charge to explain one trend and one exception. Do not treat the periodic table as a rule that overrides measured evidence.
 
 ## Day 05: Atomic properties, spectroscopy and chemical evidence
 
@@ -140,6 +148,8 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Model check:** Identify which spectral feature is diagnostic and which may be caused by overlap or instrument response. A plausible peak assignment should be supported by more than one independent observation.
 
+**Additional check:** State the calibration and reference spectrum needed to support the peak assignment. Identify a second technique that could confirm the interpretation.
+
 ## Day 06: Lewis structures, formal charge and resonance
 
 **Learning outcomes:** draw Lewis structures; calculate formal charge; identify resonance contributors; distinguish formal charge from oxidation state.
@@ -163,6 +173,8 @@ For every chemical system, identify species, phases, conditions, units, balanced
 **Evidence and critique:** Submit Lewis structures, formal-charge calculations and resonance comparison. Explain why one contributor is more important than another.
 
 **Model check:** Confirm total valence electrons and formal-charge sum match the molecular or ionic charge. A visually tidy Lewis structure is not necessarily the dominant resonance contributor.
+
+**Additional check:** Compare the formal-charge distribution across two resonance contributors and explain why the real structure is a weighted delocalised description.
 
 ## Day 07: VSEPR, electron geometry and molecular shape
 
@@ -188,6 +200,8 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Model check:** Distinguish an idealised bond angle from a measured value. Lone-pair repulsion, ligand identity and crystal environment can produce deviations from the simple VSEPR prediction.
 
+**Additional check:** Compare the geometry prediction with a supplied structural measurement and explain why bond-angle deviations are expected in a simplified model.
+
 ## Day 08: Molecular orbital theory and bond order
 
 **Learning outcomes:** distinguish bonding and antibonding molecular orbitals; calculate simple bond order; connect unpaired electrons with paramagnetism.
@@ -212,6 +226,8 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Model check:** Confirm the number of electrons and the order of orbital filling before calculating bond order. A bond-order result is a model prediction and should be compared with experimental evidence where available.
 
+**Additional check:** Relate bond order to bond length and strength qualitatively, then identify the experimental evidence needed to test the prediction.
+
 ## Day 09: Bond polarity, molecular polarity and intermolecular forces
 
 **Learning outcomes:** distinguish bond polarity from molecular polarity; relate molecular geometry to dipole cancellation; compare London dispersion, dipole-dipole and hydrogen bonding.
@@ -235,6 +251,8 @@ For every chemical system, identify species, phases, conditions, units, balanced
 **Evidence and critique:** Submit dipole diagrams and a property comparison. Explain how symmetry and polarizability affect the result.
 
 **Model check:** Sum bond-dipole vectors rather than adding their magnitudes. Compare shape and symmetry before assigning molecular polarity or predicting intermolecular behaviour.
+
+**Additional check:** Compare two isomers with different symmetry and explain how their dipole moments and boiling points may differ despite similar molecular formulae.
 
 ## Day 10: Bonding, structure and material properties
 
@@ -263,6 +281,8 @@ For every chemical system, identify species, phases, conditions, units, balanced
 **Evidence and critique:** Submit the structure–property table and a short explanation of the graphite/diamond contrast. Link each claim to a bonding model.
 
 **Model check:** Explain whether conductivity, hardness or melting behaviour follows from mobile charge, network connectivity or intermolecular attraction. Avoid inferring all solid properties from one bonding label.
+
+**Additional check:** Explain why graphite conducts along its layers while diamond does not under ordinary conditions, linking the answer to bonding and electronic structure.
 
 ## Day 11: Balanced equations, mole concept and reaction quantities
 
@@ -293,6 +313,8 @@ Begin by balancing the chemical equation; coefficients express mole ratios, not 
 
 **Model check:** Balance atoms and charge before using stoichiometric ratios. Recalculate the result from moles rather than applying mass ratios directly.
 
+**Additional check:** Include a limiting-reagent check and a significant-figure statement. Explain how purity of the starting material affects the theoretical yield.
+
 ## Day 12: Limiting reagents, yield and reaction efficiency
 
 ### Quantitative workshop: reaction extent and uncertainty
@@ -320,6 +342,8 @@ Use a balanced equation as a mole-ratio model, not as a mass-ratio shortcut. For
 **Evidence and critique:** Submit theoretical and isolated yield calculations. Explain whether the loss is due to conversion, selectivity or recovery.
 
 **Model check:** Report the actual isolated product mass and purity basis. Yield comparisons are meaningful only when the product identity and analytical method are consistent.
+
+**Additional check:** Identify the largest likely source of product loss and propose a measurement that distinguishes reaction failure from work-up loss.
 
 ## Day 13: Solutions, concentration and quantitative analysis
 
@@ -350,6 +374,8 @@ Distinguish amount concentration (mol L⁻¹), mass concentration (g L⁻¹), ma
 
 **Model check:** Confirm that the final volume is the total solution volume, not simply the solvent volume added. Record glassware tolerance and temperature where the concentration basis requires it.
 
+**Additional check:** Report the dilution factor at every step and explain how a volumetric error propagates into the final concentration.
+
 ## Day 14: Thermochemistry and chemical equilibrium
 
 ### Worked thermochemistry and equilibrium reasoning
@@ -377,6 +403,8 @@ Apply Hess's law by reversing equations (change the sign of ΔH) and scaling equ
 **Evidence and critique:** Submit the calorimetric calculation and equilibrium discussion. Explain why enthalpy alone is insufficient to predict spontaneity.
 
 **Model check:** State whether the calorimeter is open or closed and whether the reaction is at constant pressure or volume. Match the thermodynamic quantity to the experimental constraint.
+
+**Additional check:** Compare the measured temperature change with the predicted sign of heat flow. Explain why entropy and temperature must be considered together for spontaneity.
 
 ## Day 15: Acids, bases, buffers and redox foundations
 
@@ -406,6 +434,8 @@ Apply Hess's law by reversing equations (change the sign of ΔH) and scaling equ
 
 **Model check:** Verify oxidation states and electron balance independently of atom balance. For acid/base work, identify conjugate pairs and state whether the strong/weak approximation is valid.
 
+**Additional check:** Explain why a balanced redox equation and a pH calculation are separate tasks, then show how both may be required to describe an aqueous reaction.
+
 ## Day 16: Chemical kinetics and reaction rates
 
 **Learning outcomes:** define reaction rate; interpret rate laws; distinguish reaction order from stoichiometric coefficients; explain activation energy and catalysts.
@@ -429,6 +459,8 @@ Apply Hess's law by reversing equations (change the sign of ΔH) and scaling equ
 **Evidence and critique:** Submit the rate table, order estimate and controlled-variable list. Explain why the overall stoichiometric equation does not determine the rate law.
 
 **Model check:** Use initial-rate data from a controlled temperature and mixing protocol. Check whether a proposed rate law predicts the observed dependence across more than one dataset.
+
+**Additional check:** State the measured concentration interval and explain whether the rate law remains valid when a reactant becomes depleted.
 
 ## Day 17: Gases, equations of state and molecular motion
 
@@ -459,6 +491,8 @@ Use PV=nRT with absolute temperature and consistent units; identify whether pres
 
 **Model check:** Use Kelvin and absolute pressure in the ideal gas equation. Near condensation or at high pressure, compare the ideal prediction with a real-gas model and its data limits.
 
+**Additional check:** Identify the pressure and temperature range where the chosen equation of state is appropriate and justify any real-gas correction.
+
 ## Day 18: Liquids, vapour pressure and intermolecular effects
 
 ### Molecular interpretation and phase-change calculations
@@ -487,6 +521,8 @@ Vapour pressure is the equilibrium pressure of vapour above its liquid at a spec
 
 **Model check:** Use absolute temperature in the Clausius–Clapeyron relation and state whether ΔHvap is assumed constant. A narrow data interval supports a more defensible estimate than broad extrapolation.
 
+**Additional check:** Compare the predicted and measured vapour pressure at one point and discuss the uncertainty introduced by temperature measurement.
+
 ## Day 19: Solids, crystal structures and phase diagrams
 
 **Learning outcomes:** distinguish crystalline and amorphous solids; interpret a unit cell; relate phase diagrams to stable phases and phase transitions.
@@ -510,6 +546,8 @@ Vapour pressure is the equilibrium pressure of vapour above its liquid at a spec
 **Evidence and critique:** Submit the unit-cell calculations and density comparison. Identify the hard-sphere assumptions and possible real-material deviations.
 
 **Model check:** Keep lattice parameter and atomic radius definitions consistent for each unit-cell geometry. Defects and thermal expansion cause real densities to differ from ideal calculations.
+
+**Additional check:** Calculate theoretical density from the unit cell and compare it with a reference value, explaining the role of defects and composition.
 
 ## Day 20: Integrated chemistry investigation and oral defence
 
@@ -583,3 +621,5 @@ Choose a safe, well-documented system from a published dataset or approved micro
 **Evidence and critique:** Submit the investigation plan, variables, data table template and risk note. Separate simulated evidence from any work requiring laboratory approval.
 
 **Model check:** Define stop conditions, waste handling and responsible data recording before any practical. A risk assessment must be specific to the actual substance, concentration, apparatus and supervision.
+
+**Additional check:** Include an ethics note describing how raw data, exclusions, calculations and deviations from the planned method will be documented.
