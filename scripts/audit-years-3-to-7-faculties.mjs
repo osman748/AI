@@ -19,25 +19,25 @@ for (let year = 3; year <= 7; year++) {
 }
 
 const commonCorePath = "lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md";
-const commonCore = (await readFile(commonCorePath, "utf8")).split(/^## Assessment and progression\\s*$/m)[0];
-const commonCoreDays = commonCore.split(/(?=^## Day \\d+\\s+[—-])/m).filter(section => /^## Day \\d+\\s+[—-]/m.test(section));
+const commonCore = (await readFile(commonCorePath, "utf8")).split(/^## Assessment and progression\s*$/m)[0];
+const commonCoreDays = commonCore.split(/(?=^## Day \d+\s+[—-])/m).filter(section => /^## Day \d+\s+[—-]/m.test(section));
 const coreMarkers = [
-  [/\\*\\*Outcomes:\\*\\*/i, "learning outcomes"],
-  [/\\*\\*(?:Teacher-led instruction|Instruction):\\*\\*/i, "teacher-led instruction"],
-  [/\\*\\*Worked example:\\*\\*/i, "worked example"],
-  [/\\*\\*Guided practice:\\*\\*/i, "guided practice"],
-  [/\\*\\*Independent task:\\*\\*/i, "independent task"],
-  [/\\*\\*Knowledge check:\\*\\*/i, "knowledge check"],
-  [/\\*\\*Answer:\\*\\*/i, "answer rationale"],
-  [/\\*\\*Evidence:\\*\\*/i, "assessable evidence"],
-  [/\\*\\*Extended classroom studio/i, "extended classroom studio"]
+  [/\*\*Outcomes:\*\*/i, "learning outcomes"],
+  [/\*\*(?:Teacher-led instruction|Instruction):\*\*/i, "teacher-led instruction"],
+  [/\*\*Worked example:\*\*/i, "worked example"],
+  [/\*\*Guided practice:\*\*/i, "guided practice"],
+  [/\*\*Independent task:\*\*/i, "independent task"],
+  [/\*\*Knowledge check:\*\*/i, "knowledge check"],
+  [/\*\*Answer:\*\*/i, "answer rationale"],
+  [/\*\*Evidence:\*\*/i, "assessable evidence"],
+  [/\*\*Extended classroom studio/i, "extended classroom studio"]
 ];
 if (commonCoreDays.length !== 20) {
   console.error(`Year 7 CS common core: FAIL — expected 20 daily lessons, found ${commonCoreDays.length}`);
   failed = true;
 } else {
   for (const lesson of commonCoreDays) {
-    const title = lesson.split("\\n", 1)[0];
+    const title = lesson.split("\n", 1)[0];
     const issues = coreMarkers.filter(([pattern]) => !pattern.test(lesson)).map(([, label]) => label);
     if (lesson.length < 1800) issues.push("lesson below 1,800 characters");
     console.log(`${title}: ${issues.length ? "FAIL — " + issues.join(", ") : "PASS — developed daily classroom studio"}`);
@@ -53,14 +53,14 @@ const specialistTracks = [
 ];
 for (const [label, path] of specialistTracks) {
   const markdown = await readFile(path, "utf8");
-  const lessons = markdown.split(/(?=^## Day \\d+\\s*:)/m).filter(section => /^## Day \\d+\\s*:/m.test(section));
+  const lessons = markdown.split(/(?=^## Day \d+\s*:)/m).filter(section => /^## Day \d+\s*:/m.test(section));
   const issues = [];
   if (lessons.length !== 10) issues.push(`expected 10 elective lessons, found ${lessons.length}`);
   for (const lesson of lessons) {
     for (const marker of ["Learning outcomes", "Independent practice", "Knowledge check", "Mastery evidence", "References"]) {
-      if (!lesson.includes(marker)) { issues.push(lesson.split("\\n", 1)[0] + " missing " + marker); break; }
+      if (!lesson.includes(marker)) { issues.push(lesson.split("\n", 1)[0] + " missing " + marker); break; }
     }
-    if (lesson.length < 3500) issues.push(lesson.split("\\n", 1)[0] + " is below the developed specialist-lesson threshold");
+    if (lesson.length < 3500) issues.push(lesson.split("\n", 1)[0] + " is below the developed specialist-lesson threshold");
   }
   console.log(`Year 7 CS ${label}: ${issues.length ? "FAIL — " + issues.join("; ") : "PASS — 10 developed elective lessons"}`);
   if (issues.length) failed = true;
