@@ -22,7 +22,7 @@ async function main() {
         failures.push(`Missing published course: ${discipline}, Year ${year}`);
         continue;
       }
-      if (course.lessons.length < 20) failures.push(`${course.slug}: expected at least 20 published lessons, found ${course.lessons.length}`);
+      if (year === 7 && discipline === "Computer Science" ? course.lessons.length !== 20 : course.lessons.length < 20) failures.push(`${course.slug}: expected ${year === 7 && discipline === "Computer Science" ? "exactly 20" : "at least 20"} published lessons, found ${course.lessons.length}`);
       const withoutQuiz = course.lessons.filter(lesson => !lesson.quiz || !lesson.quiz.published);
       if (withoutQuiz.length) failures.push(`${course.slug}: ${withoutQuiz.length} published lessons lack a published lesson-linked quiz`);
       for (const lesson of course.lessons) {
@@ -61,6 +61,7 @@ async function main() {
     if (withoutQuiz.length) failures.push(course.slug + ": " + withoutQuiz.length + " published specialist lessons lack a published lesson-linked quiz");
     for (const lesson of course.lessons) {
       const questions = lesson.quiz?.questions || [];
+      if (!questions.length) { failures.push(course.slug + " / " + lesson.title + ": specialist lesson quiz has no questions"); continue; }
       for (const question of questions) {
         const options = Array.isArray(question.options) ? question.options.map(option => String(option).trim()) : [];
         const distinctOptions = new Set(options.map(option => option.toLowerCase()));
