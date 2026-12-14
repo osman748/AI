@@ -597,7 +597,7 @@ test("Year 7 learners can choose the common core and one specialist pathway", as
   await expect(page.locator(".lesson-list").getByRole("button", { name: /Research core topic 1/ }).first()).toBeVisible();
   await expect(page.locator(".lesson-list")).toContainText("20 in view");
   await page.getByLabel("Year 7 specialisation pathway").selectOption("TRACK-B");
-  await expect(page.getByRole("button", { name: /TRACK-B · Day 1/ })).toBeVisible();
+  await expect(page.locator(".lesson-list").getByRole("button", { name: /TRACK-B · Day 1/ }).first()).toBeVisible();
   await expect(page.locator(".lesson-list")).toContainText("10 in view");
   await expect(page.locator(".lesson-list").getByRole("button", { name: /Research core topic 1/ })).toHaveCount(0);
 });
