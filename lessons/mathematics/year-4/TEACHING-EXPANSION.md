@@ -467,6 +467,15 @@ For x²−10⁸x+1=0, the smaller positive root from the standard formula is [10
 
 **Evidence:** Submit a proof or derivation, a worked calculation and a short note identifying one assumption or numerical limitation.
 
+
+**Second worked example — Newton's method and multiple roots:**
+
+For f(x)=x²−2, Newton's iteration is x_(n+1)=x_n−(x_n²−2)/(2x_n)=(x_n+2/x_n)/2. Starting from x₀=1 gives x₁=1.5, x₂≈1.41667 and x₃≈1.41422, approaching √2 rapidly. The local convergence is quadratic for a simple root when the standard smoothness and nonzero-derivative conditions hold. For a multiple root, convergence is generally slower; the derivative can also vanish or the initial value can enter an unsuitable region.
+
+**Bisection guarantee:** If f is continuous on [a,b] and f(a)f(b)<0, the intermediate value theorem guarantees at least one root in the interval. Each bisection step preserves a sign-changing subinterval and halves its width. After n steps the width is (b−a)/2ⁿ. This gives a transparent error bound for the bracket, though it does not prove uniqueness unless additional conditions such as monotonicity are established.
+
+**Common misconception:** Newton's method is not guaranteed to converge from every starting value. A small residual also does not always imply a small root error when the derivative is small.
+
 ## Day 17: Interpolation, approximation and error bounds
 
 **Learning outcomes:** Construct interpolation polynomials; compare interpolation and least-squares approximation; interpret error and overfitting.
@@ -486,6 +495,15 @@ For x²−10⁸x+1=0, the smaller positive root from the standard formula is [10
 **Study references:** MIT OCW 18.335J Numerical Methods: https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/; numerical analysis topics: https://ocw.mit.edu/search/?q=numerical%20analysis. MIT OpenCourseWare materials are free to read; verify the item-level licence and exact assigned lecture before redistribution.
 
 **Evidence:** Submit a proof or derivation, a worked calculation and a short note identifying one assumption or numerical limitation.
+
+
+**Second worked example — Lagrange interpolation and error:**
+
+For distinct nodes x₀,x₁,x₂, the quadratic interpolant is P₂(x)=Σ f(x_i)L_i(x), where L_i(x)=Π_(j≠i)(x−x_j)/(x_i−x_j). Each basis polynomial satisfies L_i(x_j)=1 when i=j and zero otherwise, so P₂(x_i)=f(x_i) at every node. If f has a bounded third derivative on the interval, the interpolation error has the form f(x)−P₂(x)=f'''(ξ_x)(x−x₀)(x−x₁)(x−x₂)/3! for some ξ_x in the interval. This formula makes node placement and smoothness part of the error analysis.
+
+**Interpolation versus least squares:** Exact interpolation reproduces every data point, including measurement noise. Least squares chooses coefficients to minimise a sum of squared residuals and may be more appropriate when observations are noisy or numerous. The choice depends on whether the data are exact function values, noisy measurements or constraints that must be met exactly.
+
+**Common misconception:** A polynomial passing through all data points is not necessarily a good approximation between them. High-degree interpolation at poorly chosen nodes can oscillate strongly, as in the Runge phenomenon.
 
 ## Day 18: Numerical linear algebra: direct and iterative methods
 
@@ -507,6 +525,15 @@ For x²−10⁸x+1=0, the smaller positive root from the standard formula is [10
 
 **Evidence:** Submit a proof or derivation, a worked calculation and a short note identifying one assumption or numerical limitation.
 
+
+**Second worked example — conjugate gradient and a positive-definite system:**
+
+For a symmetric positive-definite matrix A, the solution of Ax=b minimises the quadratic function φ(x)=1/2 xᵀAx−bᵀx. The conjugate-gradient method builds mutually A-conjugate search directions and, in exact arithmetic, reaches the solution in at most n steps for an n-dimensional system. In floating-point arithmetic, loss of conjugacy and conditioning affect practical convergence, so stopping criteria and residual history must be reported. The method is not directly justified for an arbitrary nonsymmetric or indefinite matrix.
+
+**Least squares and QR:** For an overdetermined system, QR factorisation A=QR with Q having orthonormal columns transforms the least-squares problem into minimising ||Rx−Qᵀb||. This is generally more numerically reliable than forming the normal equations AᵀAx=Aᵀb, which square the condition number in the 2-norm under standard full-rank assumptions.
+
+**Common misconception:** A solver returning a vector does not establish that the result is accurate. Check residual, conditioning, backward error, scaling and whether the matrix assumptions required by the method actually hold.
+
 ## Day 19: Numerical integration, differential equations and model validation
 
 **Learning outcomes:** Apply quadrature and basic ODE solvers; compare local and global error; validate numerical output against analytic or independent checks.
@@ -526,6 +553,15 @@ For x²−10⁸x+1=0, the smaller positive root from the standard formula is [10
 **Study references:** MIT OCW 18.335J Numerical Methods: https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/; MIT OCW computational mathematics: https://ocw.mit.edu/search/?q=numerical%20methods. MIT OpenCourseWare materials are free to read; verify the item-level licence and exact assigned lecture before redistribution.
 
 **Evidence:** Submit a proof or derivation, a worked calculation and a short note identifying one assumption or numerical limitation.
+
+
+**Second worked example — stability of forward Euler:**
+
+Apply forward Euler to y'=−λy with λ>0. The update is y_(n+1)=(1−hλ)y_n. The numerical solution decays without alternating growth when 0≤1−hλ≤1, which requires 0≤hλ≤1. Absolute stability only requires |1−hλ|≤1, giving 0≤hλ≤2. Thus the method's stability restriction depends on the step size relative to λ. For a system with widely separated decay rates, an explicit method may require a very small step even when the slow component changes little; this is a common feature of stiffness.
+
+**Numerical integration and validation:** A quadrature or ODE calculation should be checked against an exact solution, conservation law, invariant, limiting case or independent solver. Report step-size refinement and observed order. If the model is calibrated to data, keep model validation distinct from numerical verification: a stable solver can accurately solve an inadequate model.
+
+**Common misconception:** Reducing step size generally improves truncation error only within the method's convergence regime; it does not automatically fix model error, poor conditioning, incorrect boundary data or an unstable implementation.
 
 ## Day 20: Integrated algebra and numerical mathematics investigation
 
