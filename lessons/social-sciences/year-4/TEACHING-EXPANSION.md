@@ -32,6 +32,10 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
 
+**Extended worked application — counterfactual reasoning:** Define a treatment, outcome, unit and time horizon for a policy question. Draw a causal diagram and explain the unobserved counterfactual that prevents direct comparison of treated and untreated outcomes. Compare selection bias with a genuine treatment effect and state which assumptions make the proposed estimate credible. **Validation:** A before/after difference is not automatically causal; define the target population and explain what evidence would challenge the identification strategy.
+
+**Evidence and critique:** Submit the causal diagram, target estimand and identification assumptions. Explain the unobserved counterfactual and one plausible threat.
+
 ## Day 02: Regression, confounding and model specification
 
 **Learning outcomes:** Interpret linear regression; distinguish confounding from mediation; evaluate functional form and omitted-variable bias.
@@ -51,6 +55,10 @@ Every study must define its target population, unit of analysis, time period, es
 **Study references:** OpenIntro Statistics: https://www.openintro.org/book/os/; UCLA Statistical Methods and Data Analytics: https://stats.oarc.ucla.edu/. Verify dataset definitions, methods, editions, access terms and item-level reuse licences.
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
+
+**Extended worked application — regression specification:** Use a small synthetic dataset to compare a bivariate regression with a model that includes a plausible confounder. Interpret the coefficient change, standard error and residual pattern, then explain why adding variables can introduce post-treatment or collider bias. **Validation:** State the unit of analysis, functional form and uncertainty estimator; a statistically significant coefficient is not proof of a causal mechanism.
+
+**Evidence and critique:** Submit both model specifications, coefficient comparison and residual check. Explain the risk of omitted-variable and post-treatment bias.
 
 ## Day 03: Randomised experiments and field-trial design
 
@@ -72,6 +80,10 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
 
+**Extended worked application — randomised trial:** Design a hypothetical low-risk evaluation with a clear assignment unit, treatment, comparison group and pre-specified outcome. Explain randomisation, allocation concealment, attrition and intention-to-treat analysis. Use a simple difference in means to estimate the assignment effect. **Validation:** Randomisation supports internal validity only when implementation and follow-up are credible; consider spillovers, non-compliance, ethics and external validity.
+
+**Evidence and critique:** Submit the trial protocol, randomisation plan and intention-to-treat calculation. Include attrition, spillover and ethics considerations.
+
 ## Day 04: Quasi-experiments: difference-in-differences and event studies
 
 **Learning outcomes:** Explain difference-in-differences; state parallel-trends assumptions; interpret event-study coefficients cautiously.
@@ -91,6 +103,10 @@ Every study must define its target population, unit of analysis, time period, es
 **Study references:** World Bank impact evaluation resources: https://www.worldbank.org/en/topic/impactevaluation; Callaway and Sant'Anna resources: https://bcallaway11.github.io/. Verify dataset definitions, methods, editions, access terms and item-level reuse licences.
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
+
+**Extended worked application — difference-in-differences:** Construct a two-group, two-period table and calculate the difference-in-differences estimate. Plot pre-treatment trends and explain the parallel-trends assumption, anticipation and concurrent policy changes. Discuss why more time periods and event-study plots can reveal, but cannot automatically eliminate, threats. **Validation:** State the treatment timing and comparison group; do not claim parallel trends merely because a pre-trend test is statistically insignificant.
+
+**Evidence and critique:** Submit the two-period table, DiD calculation and pre-trend plot. State the parallel-trends assumption and one threat to it.
 
 ## Day 05: Instrumental variables, regression discontinuity and natural experiments
 
@@ -112,6 +128,10 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
 
+**Extended worked application — instruments and discontinuities:** Compare an instrumental-variable design with a regression-discontinuity design. For an instrument, explain relevance, exclusion and independence; for a cutoff design, assess manipulation and continuity near the threshold. Use a hypothetical example to identify the local population to which the estimate applies. **Validation:** A strong first stage does not prove exclusion, and a visible cutoff pattern does not prove the assignment rule was unmanipulated.
+
+**Evidence and critique:** Submit the IV/RD comparison and assumption checklist. Identify the local population and the evidence needed to support identification.
+
 ## Day 06: Survey sampling, weighting and measurement error
 
 **Learning outcomes:** Distinguish probability and non-probability samples; calculate basic weights; assess nonresponse and measurement error.
@@ -131,6 +151,10 @@ Every study must define its target population, unit of analysis, time period, es
 **Study references:** UN Statistics survey guidance: https://unstats.un.org/; World Bank LSMS: https://www.worldbank.org/en/programs/lsms. Verify dataset definitions, methods, editions, access terms and item-level reuse licences.
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
+
+**Extended worked application — survey inference:** Draw a sampling frame and compare simple random sampling with stratified sampling. Calculate a weighted estimate from a small synthetic sample and explain how non-response and coverage error can bias results. **Validation:** State the target population, field dates, response rate, weighting variables and design effect; a large unweighted sample can still be unrepresentative.
+
+**Evidence and critique:** Submit the sampling design, weighted estimate and non-response note. State the population coverage and design limitations.
 
 ## Day 07: Qualitative research, ethnography and interpretive validity
 
@@ -152,6 +176,10 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
 
+**Extended worked application — ethnographic validity:** Develop a field-note template that separates observed actions, participant accounts and researcher interpretation. Compare a short interview excerpt with an observation record and identify how researcher position and access shape the evidence. **Ethics boundary:** Use fictional or published excerpts; real recruitment and fieldwork require appropriate ethics approval and informed consent.
+
+**Evidence and critique:** Submit the observation/interview template and reflexivity note. Do not present fictional excerpts as real fieldwork.
+
 ## Day 08: Mixed methods and integration
 
 **Learning outcomes:** Distinguish convergent, explanatory sequential and exploratory sequential designs; plan how qualitative and quantitative evidence will be integrated.
@@ -171,6 +199,10 @@ Every study must define its target population, unit of analysis, time period, es
 **Study references:** NIH Best Practices for Mixed Methods Research: https://obssr.od.nih.gov/training/mixed-methods-research; UK Data Service. Verify dataset definitions, methods, editions, access terms and item-level reuse licences.
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
+
+**Extended worked application — mixed-method integration:** Build a joint display that aligns a quantitative pattern with qualitative themes. Identify convergence, complementarity and contradiction, then explain how a follow-up sample or interview question could investigate a discrepancy. **Validation:** Integration is more than placing two result summaries side by side; explain how each method changes the interpretation of the other.
+
+**Evidence and critique:** Submit the joint display and explain one convergence and one contradiction between methods.
 
 ## Day 09: Measurement, construct validity and scale development
 
@@ -192,6 +224,10 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
 
+**Extended worked application — construct validity:** Define an abstract concept such as trust, political participation or wellbeing and propose indicators. Compare face, content, convergent, discriminant and criterion validity, then identify measurement invariance issues across groups. **Validation:** Reliability is not validity; a consistent measure may systematically capture the wrong construct.
+
+**Evidence and critique:** Submit the construct/indicator table and validity argument. Explain why reliability alone is insufficient.
+
 ## Day 10: Social stratification, inequality and intersectionality
 
 **Learning outcomes:** Compare income, wealth and multidimensional inequality; explain intersectionality and limits of aggregate indicators.
@@ -211,6 +247,10 @@ Every study must define its target population, unit of analysis, time period, es
 **Study references:** World Inequality Database: https://wid.world/; World Bank Poverty and Inequality Platform: https://pip.worldbank.org/. Verify dataset definitions, methods, editions, access terms and item-level reuse licences.
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
+
+**Extended worked application — intersectional analysis:** Compare a group-level inequality table across two intersecting dimensions, such as gender and income or disability and location. Explain why a single average can hide within-group variation and how small cell sizes create disclosure risk. **Validation:** Avoid treating identity categories as fixed or exhaustive; define how categories were measured and whose experiences may be excluded.
+
+**Evidence and critique:** Submit the intersectional table and disclosure-risk note. Explain the limitations of category definitions and small cells.
 
 ## Day 11: Migration, urbanisation and population change
 
@@ -232,6 +272,10 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
 
+**Extended worked application — migration and urban change:** Interpret a migration-flow table with origin, destination, time period and population denominator. Distinguish net migration from gross flows and explain how housing, labour markets and services may respond differently across neighbourhoods. **Validation:** Do not infer individual motives from aggregate flows or assume that correlation between migration and local change establishes causation.
+
+**Evidence and critique:** Submit the migration-flow calculation and neighbourhood analysis. State the denominator and avoid ecological inference.
+
 ## Day 12: Political economy, institutions and development
 
 **Learning outcomes:** Analyse institutions, incentives and power in development; distinguish growth, structural transformation and human development.
@@ -251,6 +295,10 @@ Every study must define its target population, unit of analysis, time period, es
 **Study references:** UNDP Human Development Reports: https://hdr.undp.org/; World Bank Data. Verify dataset definitions, methods, editions, access terms and item-level reuse licences.
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
+
+**Extended worked application — political economy:** Map the actors, resources, institutions and incentives involved in a development or labour-market policy. Compare who gains, who bears costs and which groups can influence implementation. **Validation:** Separate stated policy objectives from distributional outcomes and identify the evidence needed to test claims about capture or exclusion.
+
+**Evidence and critique:** Submit the actor/incentive map and distributional analysis. Identify which claims are documented and which remain hypotheses.
 
 ## Day 13: Public policy design, implementation and evaluation
 
@@ -272,6 +320,10 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
 
+**Extended worked application — policy evaluation:** Build a theory of change linking inputs, activities, outputs, outcomes and long-term impacts. Choose indicators for each stage and identify a plausible comparison strategy, implementation risks and unintended consequences. **Validation:** An output count is not an outcome measure; explain how timing and context affect attribution.
+
+**Evidence and critique:** Submit the theory of change, indicator table and evaluation strategy. Distinguish outputs from outcomes.
+
 ## Day 14: Governance, accountability and corruption research
 
 **Learning outcomes:** Compare vertical, horizontal and social accountability; analyse corruption risks without assuming every irregularity has the same cause.
@@ -291,6 +343,10 @@ Every study must define its target population, unit of analysis, time period, es
 **Study references:** Transparency International: https://www.transparency.org/; Open Contracting Partnership: https://www.open-contracting.org/. Verify dataset definitions, methods, editions, access terms and item-level reuse licences.
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
+
+**Extended worked application — governance and corruption research:** Analyse a public procurement or service-delivery case using documented process indicators, audit findings and institutional safeguards. Distinguish an allegation, a verified irregularity and a legal finding. **Ethics boundary:** Use public records and published cases; do not publish unverified allegations about identifiable individuals.
+
+**Evidence and critique:** Submit the public-record analysis and evidence classification. Avoid unverified allegations about identifiable people.
 
 ## Day 15: Social movements, collective action and civil society
 
@@ -312,6 +368,10 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
 
+**Extended worked application — collective action:** Compare mobilisation resources, framing, networks, political opportunity and repression in two social-movement cases. Identify how digital communication changes coordination without assuming that online visibility equals durable organisation. **Validation:** Explain whose participation is counted and how informal, local or risky forms of action may be missing from public data.
+
+**Evidence and critique:** Submit the case comparison and participation-measure note. Explain the limits of public visibility as a proxy for mobilisation.
+
 ## Day 16: Computational social science and digital trace data
 
 **Learning outcomes:** Assess digital trace data; explain platform selection bias, privacy and algorithmic mediation; distinguish prediction from explanation.
@@ -331,6 +391,10 @@ Every study must define its target population, unit of analysis, time period, es
 **Study references:** Oxford Internet Institute: https://www.oii.ox.ac.uk/; Association of Internet Researchers ethics: https://aoir.org/ethics/. Verify dataset definitions, methods, editions, access terms and item-level reuse licences.
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
+
+**Extended worked application — digital trace data:** Define a platform population and construct a sampling strategy for public posts or network records. Discuss bots, deleted content, algorithmic ranking, platform access and demographic under-coverage. **Privacy boundary:** Use public, lawfully accessible or synthetic data; do not deanonymise users or collect sensitive personal information.
+
+**Evidence and critique:** Submit the data-sampling plan and privacy assessment. State the platform coverage and re-identification safeguards.
 
 ## Day 17: Statistics, uncertainty and transparent inference
 
@@ -352,6 +416,10 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
 
+**Extended worked application — uncertainty and inference:** Calculate a confidence interval for a sample estimate and compare it with a practical effect-size threshold. Explain multiple testing, model uncertainty and the difference between statistical and substantive significance. **Validation:** Report the estimator, sampling design and uncertainty method; a p-value is not the probability that a hypothesis is true.
+
+**Evidence and critique:** Submit the interval calculation, effect-size comparison and uncertainty statement. Explain the difference between statistical and substantive significance.
+
 ## Day 18: Research ethics, privacy and community accountability
 
 **Learning outcomes:** Apply informed consent, confidentiality, data minimisation and risk-benefit review; explain power and reciprocity in community research.
@@ -372,6 +440,10 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
 
+**Extended worked application — research ethics and privacy:** Conduct a data-protection review of a hypothetical social-science dataset. Identify direct and indirect identifiers, consent limits, retention, access control and re-identification risks, then propose a proportionate minimisation plan. **Release gate:** Real human-participant research requires prior institutional ethics review and consent where applicable.
+
+**Evidence and critique:** Submit the data-protection review and minimisation plan. Identify approvals and consent required before real participant data are collected.
+
 ## Day 19: Comparative politics, institutions and policy implementation
 
 **Learning outcomes:** Compare political institutions across cases; distinguish most-similar and most-different case designs; analyse policy implementation and institutional variation.
@@ -391,6 +463,10 @@ Every study must define its target population, unit of analysis, time period, es
 **Study references:** OpenStax Introduction to Political Science: https://openstax.org/details/books/introduction-political-science; International IDEA: https://www.idea.int/; World Bank governance resources: https://www.worldbank.org/en/topic/governance.
 
 **Evidence:** Submit a comparative case matrix, a mechanism diagram and a short rival-explanation note.
+
+**Extended worked application — comparative institutions:** Compare two policy systems using a common analytical framework while preserving their different histories and institutional contexts. Identify case-selection logic and explain whether the comparison is most-similar, most-different or process-tracing oriented. **Validation:** Avoid ranking institutions without a defensible outcome measure and contextual explanation.
+
+**Evidence and critique:** Submit the comparative framework and case-selection rationale. Explain the limits of cross-context ranking.
 
 ## Day 20: Integrated causal policy and social-research capstone
 
@@ -438,3 +514,7 @@ Select a bounded Ghanaian or comparative policy question. Define the target popu
 ## References and access notes
 
 Hernán and Robins' Causal Inference: What If is freely available online. OpenIntro provides free statistics texts. World Bank, UN DESA, UNDP, J-PAL, UK Data Service and NCBI-style institutional portals provide datasets and methods resources; access and reuse terms vary. Ghanaian datasets and laws must be checked for current definitions and permissions.
+
+**Extended worked application — capstone synthesis:** Develop a policy-research question, causal or interpretive framework, public-data plan and stakeholder communication strategy. Present the strongest alternative explanation and identify what evidence would change the conclusion. **Release gate:** Clearly separate observed results, model-based estimates, normative recommendations and claims requiring further ethical or field review.
+
+**Evidence and critique:** Submit the capstone question, method, alternative explanation and public brief. Separate empirical results from normative recommendations.
