@@ -5479,6 +5479,252 @@
           }
         ]
       }
+    },
+    "/api/admissions/applications": {
+      "post": {
+        "tags": [
+          "Admissions"
+        ],
+        "summary": "Submit a free faculty application",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "discipline",
+                  "personalStatement"
+                ],
+                "properties": {
+                  "discipline": {
+                    "type": "string",
+                    "enum": [
+                      "Computer Science",
+                      "Mathematics",
+                      "Physics",
+                      "Engineering",
+                      "Chemistry",
+                      "Biology",
+                      "Arts & Humanities",
+                      "Social Sciences",
+                      "Business & Management"
+                    ]
+                  },
+                  "personalStatement": {
+                    "type": "string",
+                    "minLength": 100,
+                    "maxLength": 5000
+                  },
+                  "priorLearning": {
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Application submitted"
+          },
+          "400": {
+            "description": "Invalid application"
+          },
+          "409": {
+            "description": "An active application already exists"
+          }
+        }
+      }
+    },
+    "/api/admissions/me": {
+      "get": {
+        "tags": [
+          "Admissions"
+        ],
+        "summary": "List the authenticated learner's applications",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Learner applications"
+          },
+          "403": {
+            "description": "Learner role required"
+          }
+        }
+      }
+    },
+    "/api/admissions/applications/{applicationId}/withdraw": {
+      "patch": {
+        "tags": [
+          "Admissions"
+        ],
+        "summary": "Withdraw a submitted application",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Application withdrawn"
+          },
+          "403": {
+            "description": "Not the applicant"
+          },
+          "409": {
+            "description": "Application cannot be withdrawn"
+          }
+        }
+      }
+    },
+    "/api/admin/admissions": {
+      "get": {
+        "tags": [
+          "Administration"
+        ],
+        "summary": "Search faculty applications",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "discipline",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SUBMITTED",
+                "REVIEWING",
+                "ACCEPTED",
+                "DECLINED",
+                "WITHDRAWN"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Admissions queue"
+          },
+          "403": {
+            "description": "Administrator role required"
+          }
+        }
+      }
+    },
+    "/api/admin/admissions/{applicationId}": {
+      "patch": {
+        "tags": [
+          "Administration"
+        ],
+        "summary": "Review or decide a faculty application",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "REVIEWING",
+                      "ACCEPTED",
+                      "DECLINED"
+                    ]
+                  },
+                  "adminNotes": {
+                    "type": "string",
+                    "maxLength": 4000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Application decision saved; acceptance activates Year 1 enrolment"
+          },
+          "400": {
+            "description": "Invalid decision"
+          },
+          "409": {
+            "description": "Invalid application transition or Year 1 course unavailable"
+          }
+        }
+      }
     }
   }
 }
