@@ -59,9 +59,9 @@ Expected outputs:
 - `output/normalised_timeline.csv`
 - `output/evidence_manifest.json`
 
-The manifest must identify the case as training-only synthetic, report the input hash and byte size, state the number of parsed events, hash the generated timeline, and explicitly record that no network activity occurred.
+The manifest must identify the case as training-only synthetic; record parser and Python versions; report source, processed and skipped event counts; list skipped records and reasons; flag duplicate event IDs without silently deleting them; hash the input and generated timeline; and explicitly record that no network activity occurred. A `completed_with_warnings` status requires investigator review and must not be treated as complete.
 
-The timeline must contain both `original_timestamp` and `normalised_utc`. Only the endpoint source is adjusted by two minutes. All other timestamps remain unchanged. Never overwrite the original timestamp.
+The timeline must contain both `original_timestamp` and `normalised_utc`. Only the endpoint source is adjusted by two minutes, as a rule defined by this synthetic exercise. All other timestamps remain unchanged. Never overwrite the original timestamp. Timestamped records with duplicate IDs are retained and flagged; missing or invalid timestamps are reported as skipped.
 
 ## 5. Guided analysis
 
