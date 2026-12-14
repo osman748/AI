@@ -2,6 +2,8 @@
 
 Nova offers seven-year learning pathways across Computer Science and eight additional faculties. This map records the intended course sequence. Each course now has a 20-day daily teaching sequence, a lesson-linked formative check for every lesson, a course-level mastery assessment and an applied assignment. Course availability in the live platform must be checked against the published course catalogue and API health status.
 
+**Curriculum status note:** A 20-day record and automated lesson check do not by themselves establish a complete faculty-level course. Year 1 foundations, Year 2 intermediate courses, Year 3 faculty expansions and the eight Year 4 faculty expansions linked below have dedicated instructional content. Years 5–7 currently retain broader interdisciplinary teaching scaffolds for most additional faculties; these are not to be represented as final subject-specific university courses until the remaining discipline-specific expansions, resource verification and faculty reviews are completed. Computer Science follows its separate seven-year pathway and is subject to its own detailed curriculum audit.
+
 ## Curriculum quality and resources
 - [Academic quality review standard](./ACADEMIC-QUALITY-REVIEW.md)
 - [Open academic resource catalogue](./OPEN-RESOURCE-CATALOGUE.md)
