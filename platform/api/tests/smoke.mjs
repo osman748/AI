@@ -131,7 +131,7 @@ try {
   const openapi = await request("/api/openapi.json");
   assert(openapi.openapi === "3.1.0" && openapi.info?.title === "Nova Learning Platform API", "The public OpenAPI endpoint must serve the Nova API contract.");
   const documentedOperations = Object.values(openapi.paths || {}).reduce((count, path) => count + Object.keys(path).filter(method => ["get", "post", "put", "patch", "delete"].includes(method)).length, 0);
-  assert(documentedOperations === 91, "The OpenAPI contract must document all 91 public and protected REST operations; found " + documentedOperations + ".");
+  assert(documentedOperations === 95, "The OpenAPI contract must document all 95 public and protected REST operations; found " + documentedOperations + ".");
 
   const readiness = await request("/api/health/ready");
   assert(readiness.features?.privateStorageVerified === true, "The API must verify its S3-compatible object-storage connection during startup.");
@@ -170,8 +170,11 @@ try {
   const supportMailResult = await request("/api/support", { method: "POST", token: learnerToken, body: {
     category: "OTHER", subject: "Mail bridge support integration", message: "Confirm that Nova support messages use the configured Google mail bridge."
   }});
-  assert(supportMailResult.emailQueued === true && deliveredMail.length === 2, "Support forwarding must dispatch through the configured mail bridge.");
+  assert(supportMailResult.ticket?.id && supportMailResult.ticket.status === "OPEN" && supportMailResult.emailQueued === true && deliveredMail.length === 2, "Support requests must persist as open tickets and dispatch an optional email notification when configured.");
   assert(deliveredMail[1].to === supportEmail && deliveredMail[1].subject.includes("Mail bridge support integration") && deliveredMail[1].text.includes("configured Google mail bridge"), "The support mail bridge must receive the configured destination and support ticket content.");
+  const ownSupportTickets = await request("/api/support/tickets", { token: learnerToken });
+  assert(ownSupportTickets.tickets?.some(ticket => ticket.id === supportMailResult.ticket.id && ticket.messages.some(message => message.body.includes("configured Google mail bridge"))), "Learners must be able to view their own persistent support ticket and public message history.");
+
   const created = await request("/api/instructor/courses", { method: "POST", token: instructorToken, body: {
     slug: `integration-${suffix}`, year: 1, title: "Integration Test Programme",
     description: "A temporary programme used to validate Nova's core learning workflows.", published: false
@@ -180,6 +183,27 @@ try {
   const instructorProgrammes = await request("/api/instructor/courses", { token: instructorToken });
   assert(instructorProgrammes.courses.some(item => item.id === courseId && item.instructorAssignments.some(assignment => assignment.instructor.id === instructorId)), "An instructor who creates a course must be assigned to it automatically and see the assignment.");
   await prisma.user.update({ where: { id: outsiderId }, data: { role: "ADMIN" } });
+  const adminSupportAccessDenied = await fetch(base + "/api/admin/support/tickets", { headers: { authorization: "Bearer " + learnerToken } });
+  assert(adminSupportAccessDenied.status === 403, "Learners must not access the administrator support queue.");
+  const instructorSupportAccessDenied = await fetch(base + "/api/admin/support/tickets", { headers: { authorization: "Bearer " + instructorToken } });
+  assert(instructorSupportAccessDenied.status === 403, "Instructors must not access the administrator support queue.");
+  const supportTicketId = supportMailResult.ticket.id;
+  const supportAssignment = await request("/api/admin/support/tickets/" + supportTicketId, { method: "PATCH", token: adminToken, body: { status: "IN_PROGRESS", priority: "HIGH", assignedToId: instructorId } });
+  assert(supportAssignment.ticket.status === "IN_PROGRESS" && supportAssignment.ticket.priority === "HIGH" && supportAssignment.ticket.assignedTo.id === instructorId, "Administrators must be able to assign and prioritize a support ticket.");
+  await request("/api/support/tickets/" + supportTicketId + "/messages", { method: "POST", token: adminToken, body: { message: "Internal triage note: check the learner account verification state.", isInternal: true } });
+  const learnerPrivateNoteAttempt = await fetch(base + "/api/support/tickets/" + supportTicketId + "/messages", { method: "POST", headers: { authorization: "Bearer " + learnerToken, "content-type": "application/json" }, body: JSON.stringify({ message: "Learners must not write internal staff notes.", isInternal: true }) });
+  assert(learnerPrivateNoteAttempt.status === 403, "Learners must not create private internal support notes.");
+  await request("/api/support/tickets/" + supportTicketId + "/messages", { method: "POST", token: adminToken, body: { message: "We have received your request and are reviewing the account issue." } });
+  const learnerVisibleSupport = await request("/api/support/tickets", { token: learnerToken });
+  const learnerTicket = learnerVisibleSupport.tickets.find(ticket => ticket.id === supportTicketId);
+  assert(learnerTicket.status === "WAITING_FOR_LEARNER" && learnerTicket.messages.length === 2 && learnerTicket.messages.every(message => !message.isInternal), "Learners must see public replies but never internal support notes.");
+  await request("/api/support/tickets/" + supportTicketId + "/messages", { method: "POST", token: learnerToken, body: { message: "Thank you. I have confirmed the account email and can sign in now." } });
+  const instructorTicketAccess = await fetch(base + "/api/support/tickets/" + supportTicketId + "/messages", { method: "POST", headers: { authorization: "Bearer " + instructorToken, "content-type": "application/json" }, body: JSON.stringify({ message: "This non-owner instructor must not read or reply to the ticket." }) });
+  assert(instructorTicketAccess.status === 404, "Non-owner instructors must not access another learner's support ticket.");
+  const adminSupportQueue = await request("/api/admin/support/tickets?status=OPEN&q=" + encodeURIComponent("Mail bridge support integration"), { token: adminToken });
+  const adminVisibleTicket = adminSupportQueue.tickets.find(ticket => ticket.id === supportTicketId);
+  assert(adminVisibleTicket && adminVisibleTicket.messages.some(message => message.isInternal && message.body.includes("Internal triage note")), "Administrators must see internal notes in the support queue while learners cannot.");
+
   const ownAcademicRecord = await request("/api/me/academic-record", { token: learnerToken });
   assert(ownAcademicRecord.record?.learner?.id === learnerId && Array.isArray(ownAcademicRecord.record.courses) && ownAcademicRecord.record.disclaimer.includes("not an accredited"), "Learners must receive their own accurate, explicitly non-accredited learning record.");
   const academicCsvResponse = await fetch(base + "/api/me/academic-record?format=csv", { headers: { authorization: "Bearer " + learnerToken } });
