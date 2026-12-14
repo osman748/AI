@@ -2,6 +2,7 @@ import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
 import { extendedCourses } from "./extended-courses.js";
 import { extendedAssignmentPacks } from "./extended-assignment-packs.js";
+import { yearTwoAssignmentPacks } from "./year-two-assignment-packs.js";
 import { extendedCourseAssessmentPacks } from "./extended-course-assessment-packs.js";
 const prisma = new PrismaClient();
 
@@ -376,7 +377,7 @@ async function main() {
       }
     }
     const courseAssignment = await prisma.assignment.findFirst({ where: { courseId: course.id, published: true } });
-    const yearTwoPack = course.year === 2 ? extendedAssignmentPacks[`${course.discipline}:${course.year}`] : undefined;
+    const yearTwoPack = course.year === 2 ? yearTwoAssignmentPacks[course.discipline] : undefined;
     if (yearTwoPack && courseAssignment) {
       await prisma.assignment.update({ where: { id: courseAssignment.id }, data: { title: yearTwoPack.title, instructions: yearTwoPack.instructions, maxPoints: 100, published: true } });
     } else if (yearTwoPack) {
