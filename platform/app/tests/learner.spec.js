@@ -680,7 +680,7 @@ test("administrator can review and withdraw a learner enrolment without bypassin
   });
 
   await page.goto("/");
-  await page.getByRole("button", { name: "Admin console" }).click();
+  await page.getByRole("button", { name: /Admin console/ }).click();
   await expect(page.getByRole("heading", { name: "Admin console" })).toBeVisible();
   await expect(page.getByText("Course instructor allocation")).toBeVisible();
   await expect(page.getByText("Learner enrolment oversight")).toBeVisible();
