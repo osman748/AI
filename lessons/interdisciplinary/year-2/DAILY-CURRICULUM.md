@@ -24,6 +24,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Instructor extension:** Ask learners to identify the exact point where the proof would fail if one hypothesis were removed. Require a second proof strategy or a counterexample, and have them annotate the logical dependency of each step. The submitted work should make quantifiers, domain restrictions and the conclusion visible to a reader who has not seen the classroom discussion.
 
+**Review note:** Preserve the statement, definitions and dependency of each proof step so a second reader can verify the logic without reconstructing hidden assumptions.
 ## Mathematics · Day 02: Linear algebra and vector spaces
 **Learning outcomes:** interpret vectors, linear combinations, span and linear independence.
 **Core study:** Vectors represent quantities with components. A linear combination scales and adds vectors; a set spans a space when every vector in that space can be expressed by such a combination.
@@ -43,6 +44,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Instructor extension:** Have learners compare two bases for the same vector space and calculate the coordinate-change matrix. Ask them to verify that transforming to the new coordinates and back recovers the original vector. Discuss why a basis is a representational choice rather than a change in the underlying geometric object.
 
+**Review note:** Keep the basis, coordinate convention and transformation matrix together; a coordinate list without its basis is not a complete mathematical description.
 ## Mathematics · Day 03: Matrices and linear systems
 **Learning outcomes:** perform matrix operations and interpret a system geometrically.
 **Core study:** A matrix encodes a linear transformation or a system of equations. Row operations preserve the solution set when applied correctly.
@@ -62,6 +64,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Instructor extension:** Give learners a system whose rank changes at one parameter value. Require a case split before division, a geometric interpretation of the solution set and a verification in the original equations. Ask them to explain how the null space describes the family of solutions when the system is consistent.
 
+**Review note:** Retain the row operations and parameter cases. A final vector alone does not show whether the system was solved consistently.
 ## Mathematics · Day 04: Eigenvalues and applications
 **Learning outcomes:** explain eigenvectors and eigenvalues and compute a simple example.
 **Core study:** For a square matrix A, a nonzero vector v is an eigenvector when Av=λv. The direction is preserved while its magnitude is scaled or reversed.
@@ -81,6 +84,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Instructor extension:** Compare a diagonalizable matrix with a defective matrix of the same size. Ask learners to determine whether independent eigenvectors exist and explain what Jordan structure contributes when diagonalisation fails. Require an explicit check by multiplying the proposed eigenvector or basis matrix.
 
+**Review note:** Verify each eigenpair by direct substitution and state whether the eigenvectors span the full space.
 ## Mathematics · Day 05: Multivariable functions and partial derivatives
 **Learning outcomes:** read a function of several variables and compute partial derivatives.
 **Core study:** A multivariable function maps an input tuple to an output. A partial derivative measures local change in one variable while holding the others fixed.
@@ -100,6 +104,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Instructor extension:** Ask learners to compare a directional derivative with a finite difference along the same direction. They should state the step size, estimate truncation effects and explain why a local linear approximation becomes less accurate farther from the expansion point.
 
+**Review note:** Record the evaluation point, direction vector and units so the local derivative can be independently reproduced.
 ## Mathematics · Day 06: Optimisation and constrained reasoning
 **Learning outcomes:** identify stationary points and explain the role of constraints.
 **Core study:** Optimisation seeks extrema of an objective over a feasible set. First-order conditions locate candidates; second-order analysis and boundary checks help classify them.
@@ -119,6 +124,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Instructor extension:** Ask learners to interpret the multiplier under a small relaxation of the constraint and compare the predicted change in the optimum with a re-solved numerical case. Discuss the assumptions required for this marginal-value interpretation and how active constraints can change.
 
+**Review note:** Keep the feasible set and boundary analysis visible alongside the stationary-point calculation.
 ## Mathematics · Day 07: Probability distributions
 **Learning outcomes:** distinguish discrete and continuous random variables and calculate expectations.
 **Core study:** A probability model assigns probabilities to outcomes. Expected value is a long-run average, not a prediction that one trial must equal the mean.
@@ -138,6 +144,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Instructor extension:** Have learners simulate repeated samples from the distribution and compare empirical mean and variance with theoretical values. Require them to explain sampling variability and why a finite simulation may not match the exact expectation.
 
+**Review note:** Distinguish exact probabilities from simulated frequencies and state the sample size used in any computational check.
 ## Mathematics · Day 08: Statistical inference
 **Learning outcomes:** interpret sampling distributions, confidence intervals and hypothesis tests.
 **Core study:** Inference quantifies uncertainty under a sampling model. A p-value is the probability, assuming the null and model, of data at least as extreme as observed; it is not the probability the null is true.
@@ -157,6 +164,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Instructor extension:** Ask learners to explain the repeated-sampling meaning of the confidence procedure and construct a second interval under a different confidence level. Compare interval width and the practical consequence of choosing a larger sample rather than a higher confidence level.
 
+**Review note:** Report the sampling procedure, standard error and interval interpretation together; do not detach a confidence statement from its design assumptions.
 ## Mathematics · Day 09: Numerical methods and error
 **Learning outcomes:** explain approximation error and apply a basic iterative method.
 **Core study:** Numerical methods approximate solutions when exact solutions are unavailable or inefficient. Distinguish truncation error, rounding error, stability and convergence.
@@ -176,6 +184,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Instructor extension:** Require a convergence table with at least three resolutions and an explanation of whether the error decreases at the expected rate. Ask learners to identify when a root is poorly conditioned and how a bracketed method can provide a safer guarantee than an unconstrained iteration.
 
+**Review note:** Include the method, tolerance, step size and independent check with every numerical result.
 ## Mathematics · Day 10: Discrete structures and graph theory
 **Learning outcomes:** model networks with graphs and distinguish paths, cycles and connectivity.
 **Core study:** A graph consists of vertices and edges. Directed/undirected and weighted/unweighted choices encode different relationships.
@@ -195,6 +204,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Instructor extension:** Ask learners to compare a graph with the same vertices but a different edge rule. Discuss how degree, reachability and centrality change, and why the interpretation of a network depends on the meaning and provenance of the recorded relationship.
 
+**Review note:** State what vertices and edges represent and how the network was constructed before interpreting graph statistics.
 ## Mathematics · Day 11: Mathematical modelling and sensitivity
 **Learning outcomes:** formulate a model, state assumptions and test parameter sensitivity.
 **Core study:** A model is a purposeful simplification, not reality itself. Sensitivity analysis asks how outputs change when inputs or assumptions change.
@@ -214,6 +224,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Instructor extension:** Require learners to vary both a high-sensitivity and a low-sensitivity parameter, then compare one-at-a-time analysis with a two-factor scenario. Discuss interactions, uncertainty ranges and why a local derivative should not be extrapolated across a large parameter change.
 
+**Review note:** Record baseline inputs, parameter ranges and output units so sensitivity claims can be compared across scenarios.
 ## Mathematics · Day 12: Year 2 synthesis and reproducible investigation
 **Learning outcomes:** integrate proof, linear algebra, calculus, probability and computation in a defensible analysis.
 **Core study:** A rigorous mathematical report defines notation, states assumptions, shows derivations, checks units/domains and separates exact results from numerical approximations.
@@ -233,6 +244,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the investigation report, reproducibility record and limits on generalisation.
 
 **Instructor extension:** Ask learners to provide a reproducible appendix containing assumptions, definitions, source data, calculation steps and code or pseudocode. A reviewer should be able to recreate the result and identify which conclusion depends most strongly on an assumption.
+
+**Review note:** Separate observed data, mathematical deduction and conjecture in the final investigation report.
 ## Physics · Day 01: Mathematical tools and physical modelling
 **Learning outcomes:** use vectors, dimensions and approximations to represent physical systems.
 **Core study:** Physical models connect measurable quantities through assumptions. Dimensional consistency is necessary but not sufficient for correctness.
@@ -1364,6 +1377,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Instructor extension:** Ask learners to check whether the candidate satisfies every constraint and to compare feasible boundary points. Discuss how the geometry of the feasible region affects the interpretation of a stationary point and why a numerical optimiser needs a stopping and feasibility check.
 
+**Review note:** State all constraints and verify feasibility before comparing objective values or claiming an optimum.
 ## Mathematics · Day 14: Probability distributions and expectation: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of probability distributions and expectation; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1390,6 +1404,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Instructor extension:** Have learners compare the simulated distribution with the theoretical distribution using a plot and a simple discrepancy measure. Require a note on random seed, sample size and Monte Carlo error, and prohibit claims of exact proof from numerical agreement.
 
+**Review note:** Preserve the random seed, distribution assumptions and Monte Carlo uncertainty for reproducible simulation.
 ## Mathematics · Day 15: Statistical estimation and confidence intervals: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of statistical estimation and confidence intervals; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1416,6 +1431,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Instructor extension:** Ask learners to explain how interval estimates change under a different sampling design or variance estimator. Require them to distinguish uncertainty due to sampling from uncertainty due to model specification and missing data.
 
+**Review note:** Identify the estimand and sampling frame before interpreting an interval or comparing two estimates.
 ## Mathematics · Day 16: Numerical integration and root finding: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of numerical integration and root finding; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1442,6 +1458,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Instructor extension:** Ask learners to compare the numerical root with an analytic limiting case and document the effect of tightening tolerance. Discuss when extra computation produces no meaningful accuracy because input data or model parameters are uncertain.
 
+**Review note:** Report convergence behaviour and error estimates rather than relying on displayed numerical precision.
 ## Mathematics · Day 17: Differential equations and stability: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of differential equations and stability; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1468,6 +1485,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Instructor extension:** Require learners to compare phase-line reasoning with a numerical solution from two nearby initial conditions. Ask them to identify stable, unstable or semi-stable equilibria and explain how numerical step size can create false oscillation or overshoot.
 
+**Review note:** State the initial condition, equilibrium point and time step used to classify stability.
 ## Mathematics · Day 18: Linear transformations and eigenstructure: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of linear transformations and eigenstructure; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1494,6 +1512,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Instructor extension:** Ask learners to identify invariant directions and explain the effect of the transformation on each eigenspace. If the matrix is not diagonalizable, require them to explain what the missing eigenvector means for repeated application of the transformation.
 
+**Review note:** Distinguish an invariant subspace from an eigenvector and verify the transformation on a basis.
 ## Mathematics · Day 19: Mathematical modelling and sensitivity analysis: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of mathematical modelling and sensitivity analysis; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1520,6 +1539,7 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Instructor extension:** Ask learners to compare local and global sensitivity measures and identify a parameter interaction that a one-at-a-time method misses. Require a clear statement of the baseline, units, range and uncertainty distribution used.
 
+**Review note:** Explain the baseline and scale for each sensitivity measure and identify any interactions omitted.
 ## Mathematics · Day 20: Proof writing and counterexamples: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of proof writing and counterexamples; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1544,6 +1564,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the proof, converse test, counterexample search and peer-review response.
 
 **Instructor extension:** Require a proof audit in which each claim is labelled as definition, assumption, lemma or inference. Ask learners to provide one counterexample to a tempting but false generalisation and to revise the theorem statement accordingly.
+
+**Review note:** Label definitions, assumptions, lemmas and conclusions separately so the proof can be audited.
 ## Physics · Day 13: Electrostatic fields and potential: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of electrostatic fields and potential; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
