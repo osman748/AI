@@ -28,5 +28,5 @@ jobs:
         run: node scripts/audit-curriculum.mjs
       - name: Audit additional faculty pathways
         run: node scripts/audit-disciplinary-curricula.mjs
-      - name: Audit expanded Year 3 and Year 4 faculty teaching courses
+      - name: Audit expanded Year 3–5 faculty teaching courses
         run: node scripts/audit-year3-expanded-courses.mjs
