@@ -45,7 +45,15 @@ for (const pathway of pathways) {
     if (entries < 2) missing.push("two reference entries");
     if (!access) missing.push("reference access/licence status");
     const template = generic.some(pattern => pattern.test(body));
-    lessons.push({ title: current.title, chars: body.length, missing, template });
+    let outcome = null;
+    if (pathway.discipline === "Social Sciences") {
+      const outcomeMatch = /### Learning outcomes\s+([\s\S]*?)(?=\n### )/i.exec(body);
+      const masteryMatch = /### Mastery evidence\s+([\s\S]*?)(?=\n### |$)/i.exec(body);
+      if (!outcomeMatch || !outcomeMatch[1].trim()) missing.push("topic-specific learning outcome");
+      else outcome = outcomeMatch[1].trim().replace(/\s+/g, " ").toLowerCase();
+      if (!masteryMatch || !masteryMatch[1].trim() || /^undefined$/i.test(masteryMatch[1].trim())) missing.push("concrete mastery evidence and rubric");
+    }
+    lessons.push({ title: current.title, chars: body.length, missing, template, outcome });
   };
   for (const line of lines) {
     if (/^#{2,3}\s+.*\bDay\s+\d+\s*:/i.test(line)) {
@@ -54,6 +62,13 @@ for (const pathway of pathways) {
     } else if (current) current.lines.push(line);
   }
   flush();
+  if (pathway.discipline === "Social Sciences") {
+    const outcomes = lessons.map(x => x.outcome).filter(Boolean);
+    if (outcomes.length !== pathway.expected || new Set(outcomes).size !== pathway.expected) {
+      failed = true;
+      console.error("Social Sciences Year 1: expected 20 distinct topic-specific outcomes; found " + new Set(outcomes).size + " unique outcomes.");
+    }
+  }
   const incomplete = lessons.filter(x => x.chars < 1500 || x.missing.length || x.template);
   console.log(pathway.discipline + ": " + (lessons.length - incomplete.length) + "/" + lessons.length + " automated-screen candidates; expected " + pathway.expected);
   if (lessons.length !== pathway.expected || incomplete.length) {
