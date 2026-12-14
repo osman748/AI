@@ -14,7 +14,7 @@ By the end of this session, learners should be able to explain opportunity disco
 **Core study:**
 Distinguish customer problem, proposed solution, market size and evidence of willingness to pay. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Opportunity discovery and problem validation**, define the organisation, market, stakeholder groups, decision-maker, decision horizon and value or cost drivers. Separate observed results from forecasts, specify KPI definitions and accounting basis, and test base, downside and upside scenarios. Evaluate sensitivity, cash-flow timing, governance, incentives and stakeholder impacts; do not generalise a single case or market estimate beyond its evidence.
 
 **Worked example:**
 Convert interview observations into testable hypotheses and separate stated interest from observed behaviour. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -37,9 +37,7 @@ A market estimate does not establish customer pain, reachable demand, willingnes
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 02: Business model experimentation and lean testing
+Retain the evidence register and assumptions for **Opportunity discovery and problem validation**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 02: Business model experimentation and lean testing
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain business model experimentation and lean testing, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -47,7 +45,7 @@ By the end of this session, learners should be able to explain business model ex
 **Core study:**
 Use hypotheses, minimum viable experiments and learning milestones to reduce uncertainty. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Business model experimentation and lean testing**, define the organisation, market, stakeholder groups, decision-maker, decision horizon and value or cost drivers. Separate observed results from forecasts, specify KPI definitions and accounting basis, and test base, downside and upside scenarios. Evaluate sensitivity, cash-flow timing, governance, incentives and stakeholder impacts; do not generalise a single case or market estimate beyond its evidence.
 
 **Worked example:**
 Compare a landing-page test with a paid pilot and identify what each can validate. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -70,9 +68,7 @@ They can grow without retention, willingness to pay or meaningful customer value
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 03: Venture finance and capital structure
+Retain the evidence register and assumptions for **Business model experimentation and lean testing**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 03: Venture finance and capital structure
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain venture finance and capital structure, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -80,7 +76,7 @@ By the end of this session, learners should be able to explain venture finance a
 **Core study:**
 Compare bootstrapping, grants, debt, equity and convertible instruments; understand dilution and runway. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Venture finance and capital structure**, define the organisation, market, stakeholder groups, decision-maker, decision horizon and value or cost drivers. Separate observed results from forecasts, specify KPI definitions and accounting basis, and test base, downside and upside scenarios. Evaluate sensitivity, cash-flow timing, governance, incentives and stakeholder impacts; do not generalise a single case or market estimate beyond its evidence.
 
 **Worked example:**
 Calculate cash runway and post-money ownership under a simple funding scenario. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -103,9 +99,7 @@ It introduces dilution, governance obligations, growth pressure and future finan
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 04: Unit economics and cohort retention
+Retain the evidence register and assumptions for **Venture finance and capital structure**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 04: Unit economics and cohort retention
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain unit economics and cohort retention, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -113,7 +107,7 @@ By the end of this session, learners should be able to explain unit economics an
 **Core study:**
 Analyse contribution margin, acquisition cost, lifetime value, payback and cohort behaviour. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Unit economics and cohort retention**, define the organisation, market, stakeholder groups, decision-maker, decision horizon and value or cost drivers. Separate observed results from forecasts, specify KPI definitions and accounting basis, and test base, downside and upside scenarios. Evaluate sensitivity, cash-flow timing, governance, incentives and stakeholder impacts; do not generalise a single case or market estimate beyond its evidence.
 
 **Worked example:**
 Calculate contribution margin and CAC payback from a cohort dataset with explicit gross-margin assumptions. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -136,9 +130,7 @@ A high ratio can coexist with long payback, working-capital stress or unstable r
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 05: Product management and discovery systems
+Retain the evidence register and assumptions for **Unit economics and cohort retention**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 05: Product management and discovery systems
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain product management and discovery systems, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -146,7 +138,7 @@ By the end of this session, learners should be able to explain product managemen
 **Core study:**
 Connect product vision, roadmap, user research, prioritisation and delivery metrics. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Product management and discovery systems**, define the organisation, market, stakeholder groups, decision-maker, decision horizon and value or cost drivers. Separate observed results from forecasts, specify KPI definitions and accounting basis, and test base, downside and upside scenarios. Evaluate sensitivity, cash-flow timing, governance, incentives and stakeholder impacts; do not generalise a single case or market estimate beyond its evidence.
 
 **Worked example:**
 Prioritise a feature backlog using impact, confidence, effort and risk rather than stakeholder volume. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -169,9 +161,7 @@ Outcome framing allows teams to adapt solutions while preserving the strategic o
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 06: Platform business and network effects
+Retain the evidence register and assumptions for **Product management and discovery systems**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 06: Platform business and network effects
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain platform business and network effects, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -179,7 +169,7 @@ By the end of this session, learners should be able to explain platform business
 **Core study:**
 Distinguish direct/indirect network effects, multi-sided markets, governance and platform envelopment. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Platform business and network effects**, define the organisation, market, stakeholder groups, decision-maker, decision horizon and value or cost drivers. Separate observed results from forecasts, specify KPI definitions and accounting basis, and test base, downside and upside scenarios. Evaluate sensitivity, cash-flow timing, governance, incentives and stakeholder impacts; do not generalise a single case or market estimate beyond its evidence.
 
 **Worked example:**
 Map cross-side value creation and identify cold-start and disintermediation risks. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -202,9 +192,7 @@ Congestion, low-quality participation, trust failures and asymmetric value can r
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 07: Digital transformation and operating-model redesign
+Retain the evidence register and assumptions for **Platform business and network effects**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 07: Digital transformation and operating-model redesign
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain digital transformation and operating-model redesign, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -212,7 +200,7 @@ By the end of this session, learners should be able to explain digital transform
 **Core study:**
 Analyse process digitisation, organisational capability, data architecture and change dependencies. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Digital transformation and operating-model redesign**, define the organisation, market, stakeholder groups, decision-maker, decision horizon and value or cost drivers. Separate observed results from forecasts, specify KPI definitions and accounting basis, and test base, downside and upside scenarios. Evaluate sensitivity, cash-flow timing, governance, incentives and stakeholder impacts; do not generalise a single case or market estimate beyond its evidence.
 
 **Worked example:**
 Map an end-to-end service process and identify where automation shifts rather than removes work. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -235,9 +223,7 @@ Transformation changes processes, decision rights, skills, data and operating mo
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 08: Enterprise architecture and information systems
+Retain the evidence register and assumptions for **Digital transformation and operating-model redesign**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 08: Enterprise architecture and information systems
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain enterprise architecture and information systems, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -245,7 +231,7 @@ By the end of this session, learners should be able to explain enterprise archit
 **Core study:**
 Relate business capability maps, application architecture, integration patterns and data flows. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Enterprise architecture and information systems**, define the organisation, market, stakeholder groups, decision-maker, decision horizon and value or cost drivers. Separate observed results from forecasts, specify KPI definitions and accounting basis, and test base, downside and upside scenarios. Evaluate sensitivity, cash-flow timing, governance, incentives and stakeholder impacts; do not generalise a single case or market estimate beyond its evidence.
 
 **Worked example:**
 Create a context/container diagram for a small enterprise service and identify system boundaries. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -268,9 +254,7 @@ Technology choices need to support strategy, operating requirements and long-ter
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 09: Data governance, privacy and stewardship
+Retain the evidence register and assumptions for **Enterprise architecture and information systems**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 09: Data governance, privacy and stewardship
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain data governance, privacy and stewardship, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -278,7 +262,7 @@ By the end of this session, learners should be able to explain data governance, 
 **Core study:**
 Define data ownership, quality, lineage, retention, access and privacy responsibilities. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Data governance, privacy and stewardship**, define the organisation, market, stakeholder groups, decision-maker, decision horizon and value or cost drivers. Separate observed results from forecasts, specify KPI definitions and accounting basis, and test base, downside and upside scenarios. Evaluate sensitivity, cash-flow timing, governance, incentives and stakeholder impacts; do not generalise a single case or market estimate beyond its evidence.
 
 **Worked example:**
 Create a data classification and retention matrix for customer and employee records. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -301,9 +285,7 @@ Business functions decide purpose, quality and use; legal, operational and ethic
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 10: Cyber risk and business continuity
+Retain the evidence register and assumptions for **Data governance, privacy and stewardship**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 10: Cyber risk and business continuity
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain cyber risk and business continuity, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -311,7 +293,7 @@ By the end of this session, learners should be able to explain cyber risk and bu
 **Core study:**
 Relate threat modelling, controls, recovery objectives, third-party risk and resilience. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Cyber risk and business continuity**, define the organisation, market, stakeholder groups, decision-maker, decision horizon and value or cost drivers. Separate observed results from forecasts, specify KPI definitions and accounting basis, and test base, downside and upside scenarios. Evaluate sensitivity, cash-flow timing, governance, incentives and stakeholder impacts; do not generalise a single case or market estimate beyond its evidence.
 
 **Worked example:**
 Calculate a simplified RTO/RPO scenario and identify business consequences of data loss. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -334,9 +316,7 @@ Restoration must be tested, consistent, secure and achievable within the require
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 11: Customer analytics and experimentation
+Retain the evidence register and assumptions for **Cyber risk and business continuity**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 11: Customer analytics and experimentation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain customer analytics and experimentation, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -344,7 +324,7 @@ By the end of this session, learners should be able to explain customer analytic
 **Core study:**
 Use segmentation, funnel analysis, experimentation and causal caution in customer decision-making. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Customer analytics and experimentation**, define the organisation, market, stakeholder groups, decision-maker, decision horizon and value or cost drivers. Separate observed results from forecasts, specify KPI definitions and accounting basis, and test base, downside and upside scenarios. Evaluate sensitivity, cash-flow timing, governance, incentives and stakeholder impacts; do not generalise a single case or market estimate beyond its evidence.
 
 **Worked example:**
 Interpret conversion rates with confidence intervals and identify selection effects in an A/B test. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -367,9 +347,7 @@ Repeated unadjusted testing changes the probability of a false discovery; use a 
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 12: Supply-chain digitalisation and traceability
+Retain the evidence register and assumptions for **Customer analytics and experimentation**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 12: Supply-chain digitalisation and traceability
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain supply-chain digitalisation and traceability, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -377,7 +355,7 @@ By the end of this session, learners should be able to explain supply-chain digi
 **Core study:**
 Analyse procurement, inventory, logistics, data standards and supplier interoperability. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Supply-chain digitalisation and traceability**, define the organisation, market, stakeholder groups, decision-maker, decision horizon and value or cost drivers. Separate observed results from forecasts, specify KPI definitions and accounting basis, and test base, downside and upside scenarios. Evaluate sensitivity, cash-flow timing, governance, incentives and stakeholder impacts; do not generalise a single case or market estimate beyond its evidence.
 
 **Worked example:**
 Map a product traceability chain and identify missing event or identity data. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -400,9 +378,7 @@ Without consistent identifiers, timestamps and stewardship, records cannot be re
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 13: Digital payments and financial inclusion
+Retain the evidence register and assumptions for **Supply-chain digitalisation and traceability**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 13: Digital payments and financial inclusion
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain digital payments and financial inclusion, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -410,7 +386,7 @@ By the end of this session, learners should be able to explain digital payments 
 **Core study:**
 Compare payment rails, interoperability, settlement, fraud, agent networks and consumer protection. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Digital payments and financial inclusion**, define the organisation, market, stakeholder groups, decision-maker, decision horizon and value or cost drivers. Separate observed results from forecasts, specify KPI definitions and accounting basis, and test base, downside and upside scenarios. Evaluate sensitivity, cash-flow timing, governance, incentives and stakeholder impacts; do not generalise a single case or market estimate beyond its evidence.
 
 **Worked example:**
 Map a digital payment transaction and identify authorisation, settlement and reconciliation points. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -433,9 +409,7 @@ Authorisation and clearing may precede settlement; reconciliation and dispute ha
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 14: Revenue models and pricing experiments
+Retain the evidence register and assumptions for **Digital payments and financial inclusion**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 14: Revenue models and pricing experiments
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain revenue models and pricing experiments, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -443,7 +417,7 @@ By the end of this session, learners should be able to explain revenue models an
 **Core study:**
 Compare subscription, usage, freemium, transaction and outcome-based pricing. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Revenue models and pricing experiments**, define the organisation, market, stakeholder groups, decision-maker, decision horizon and value or cost drivers. Separate observed results from forecasts, specify KPI definitions and accounting basis, and test base, downside and upside scenarios. Evaluate sensitivity, cash-flow timing, governance, incentives and stakeholder impacts; do not generalise a single case or market estimate beyond its evidence.
 
 **Worked example:**
 Calculate contribution under alternative price/volume assumptions and identify elasticity questions. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -466,9 +440,7 @@ Different users have different value, constraints and ability to pay; one averag
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 15: Venture operations and scaling constraints
+Retain the evidence register and assumptions for **Revenue models and pricing experiments**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 15: Venture operations and scaling constraints
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain venture operations and scaling constraints, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -476,7 +448,7 @@ By the end of this session, learners should be able to explain venture operation
 **Core study:**
 Relate process capacity, quality, staffing, service levels and working capital to scale. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Venture operations and scaling constraints**, define the organisation, market, stakeholder groups, decision-maker, decision horizon and value or cost drivers. Separate observed results from forecasts, specify KPI definitions and accounting basis, and test base, downside and upside scenarios. Evaluate sensitivity, cash-flow timing, governance, incentives and stakeholder impacts; do not generalise a single case or market estimate beyond its evidence.
 
 **Worked example:**
 Calculate bottleneck throughput and identify the marginal process step limiting growth. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -499,9 +471,7 @@ Capacity, training and process control may lag demand, increasing defects and de
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 16: Governance, founder roles and stakeholder alignment
+Retain the evidence register and assumptions for **Venture operations and scaling constraints**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 16: Governance, founder roles and stakeholder alignment
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain governance, founder roles and stakeholder alignment, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -509,7 +479,7 @@ By the end of this session, learners should be able to explain governance, found
 **Core study:**
 Analyse board oversight, founder conflict, fiduciary duties, equity incentives and stakeholder commitments. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Governance, founder roles and stakeholder alignment**, define the organisation, market, stakeholder groups, decision-maker, decision horizon and value or cost drivers. Separate observed results from forecasts, specify KPI definitions and accounting basis, and test base, downside and upside scenarios. Evaluate sensitivity, cash-flow timing, governance, incentives and stakeholder impacts; do not generalise a single case or market estimate beyond its evidence.
 
 **Worked example:**
 Draft a decision-rights matrix for a founder-led venture and identify conflict-of-interest controls. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -532,9 +502,7 @@ Clear roles, vesting, IP ownership and exit mechanisms reduce ambiguity when inc
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 17: Responsible AI and algorithmic business systems
+Retain the evidence register and assumptions for **Governance, founder roles and stakeholder alignment**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 17: Responsible AI and algorithmic business systems
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain responsible ai and algorithmic business systems, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -542,7 +510,7 @@ By the end of this session, learners should be able to explain responsible ai an
 **Core study:**
 Assess model purpose, data provenance, bias, explainability, human oversight and vendor accountability. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Responsible AI and algorithmic business systems**, define the organisation, market, stakeholder groups, decision-maker, decision horizon and value or cost drivers. Separate observed results from forecasts, specify KPI definitions and accounting basis, and test base, downside and upside scenarios. Evaluate sensitivity, cash-flow timing, governance, incentives and stakeholder impacts; do not generalise a single case or market estimate beyond its evidence.
 
 **Worked example:**
 Review an automated decision workflow for disparate impact and appeal mechanisms. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -565,9 +533,7 @@ Errors may be unevenly distributed and high-impact decisions require context, re
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 18: International expansion and digital regulation
+Retain the evidence register and assumptions for **Responsible AI and algorithmic business systems**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 18: International expansion and digital regulation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain international expansion and digital regulation, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -575,7 +541,7 @@ By the end of this session, learners should be able to explain international exp
 **Core study:**
 Evaluate market selection, local partners, payments, tax, data transfer and jurisdictional requirements. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **International expansion and digital regulation**, define the organisation, market, stakeholder groups, decision-maker, decision horizon and value or cost drivers. Separate observed results from forecasts, specify KPI definitions and accounting basis, and test base, downside and upside scenarios. Evaluate sensitivity, cash-flow timing, governance, incentives and stakeholder impacts; do not generalise a single case or market estimate beyond its evidence.
 
 **Worked example:**
 Compare two market-entry options using regulatory and operational criteria. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -598,9 +564,7 @@ Rules differ by jurisdiction and may govern data, payments, consumer rights, emp
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 19: Impact measurement and sustainable venture design
+Retain the evidence register and assumptions for **International expansion and digital regulation**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 19: Impact measurement and sustainable venture design
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain impact measurement and sustainable venture design, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -608,7 +572,7 @@ By the end of this session, learners should be able to explain impact measuremen
 **Core study:**
 Connect theory of change, additionality, outcomes, stakeholder effects and financial sustainability. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Impact measurement and sustainable venture design**, define the organisation, market, stakeholder groups, decision-maker, decision horizon and value or cost drivers. Separate observed results from forecasts, specify KPI definitions and accounting basis, and test base, downside and upside scenarios. Evaluate sensitivity, cash-flow timing, governance, incentives and stakeholder impacts; do not generalise a single case or market estimate beyond its evidence.
 
 **Worked example:**
 Build an impact logic model and identify indicators that distinguish outputs from outcomes. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -631,9 +595,7 @@ It measures reach, not depth, durability, additionality or distribution of outco
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 20: Integrated digital venture capstone
+Retain the evidence register and assumptions for **Impact measurement and sustainable venture design**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 20: Integrated digital venture capstone
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain integrated digital venture capstone, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -641,7 +603,7 @@ By the end of this session, learners should be able to explain integrated digita
 **Core study:**
 Integrate validated opportunity, business model, unit economics, information architecture, governance and responsible growth. Begin by defining the unit of analysis, scope, context and assumptions. Distinguish descriptive evidence, explanatory mechanisms, causal claims and normative judgements. Identify whose perspective or data are represented, what may be missing and which alternative interpretation remains plausible. Record source provenance and the conditions under which the analysis could be reproduced.
 
-Advanced practice requires more than applying a framework by name. Explain why the framework fits the question, compare it with at least one alternative, and state what observation would challenge the preferred explanation. Where a quantitative or computational model is used, inspect data quality, model assumptions, uncertainty and subgroup behaviour. Where interpretation or fieldwork is used, document positionality, consent, power and context. Do not present a case study or illustrative exercise as universal evidence.
+For **Integrated digital venture capstone**, define the organisation, market, stakeholder groups, decision-maker, decision horizon and value or cost drivers. Separate observed results from forecasts, specify KPI definitions and accounting basis, and test base, downside and upside scenarios. Evaluate sensitivity, cash-flow timing, governance, incentives and stakeholder impacts; do not generalise a single case or market estimate beyond its evidence.
 
 **Worked example:**
 Stress-test a venture plan under slower adoption, higher acquisition cost and a data-security incident. Show the reasoning from evidence to conclusion. Identify the assumptions, define each measure and explain what the result does not establish. Use a counterexample or sensitivity check to test whether the conclusion depends on one choice. Where numerical quantities are involved, show units and a reasonableness check; where qualitative interpretation is involved, cite the specific source or observation.
@@ -664,10 +626,7 @@ Traceable customer evidence, realistic economics, coherent operations, responsib
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-A dated analytical artefact, source log, method record, formative response and a short reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Integrated specialist capstone
-
+Retain the evidence register and assumptions for **Integrated digital venture capstone**, KPI definitions, calculations and spreadsheet formulas, source dates, scenario and sensitivity outputs, cash-flow basis, stakeholder/risk review and decision log. Mark forecasts and illustrative data explicitly. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 **Purpose:** Complete a research-led or design-led investigation that integrates at least two advanced methods from the programme. State a bounded problem, explain why the chosen approach is appropriate and distinguish established evidence from assumptions or projections.
 
 **Required submission:** (1) question and rationale; (2) literature/context review; (3) method and assumptions; (4) evidence and provenance; (5) analysis and alternatives; (6) sensitivity, ethics and risk review; (7) limitations and next steps; and (8) oral defence.
