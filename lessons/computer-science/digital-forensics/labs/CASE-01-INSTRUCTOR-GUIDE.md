@@ -1,69 +1,47 @@
-# Digital Forensics Lab — Case 01 Instructor Guide
+# Digital Forensics Case 01 — Instructor Key and Reproducibility Notes
 
 **Dataset:** `CASE-01-SYNTHETIC-EVIDENCE.json`  
-**Use:** Instructor-led formative practicum only. This is not a real incident and must not be used to accuse or identify anyone.  
-**Data provenance:** All names, account IDs, domains, timestamps and addresses are fictional. IPs use documentation-only ranges (RFC 5737 TEST-NET). Domains use the reserved `.invalid` suffix.
+**Parser:** `case01_analyze.py`  
+**Status:** Synthetic, offline, formative practical. Instructor validation is required before cohort use.
 
-## Learning outcomes
+## Expected parser behaviour
 
-Students should:
-1. Preserve the original data and record a SHA-256 hash of the downloaded dataset.
-2. Register E01–E04 in an evidence register and state the scope.
-3. Correct E01 timestamps by two minutes in a separate normalised field, preserving source values.
-4. Correlate endpoint, identity, network and browser events without treating correlation as attribution.
-5. Build at least two competing hypotheses.
-6. Identify evidence gaps and state what further authorised data would be needed.
-7. Write a balanced report with explicit limitations.
+- Refuses datasets without the `TRAINING_ONLY_SYNTHETIC` classification.
+- Reads only the supplied local JSON file; it makes no network connections.
+- Parses timestamped events from E01–E04.
+- Preserves source timestamps in `original_timestamp`.
+- Subtracts exactly two minutes only for E01 (endpoint event source), writing the result separately as `normalised_utc`.
+- Sorts by normalised UTC, evidence ID and event ID.
+- Writes a SHA-256/byte-count manifest and output timeline hash.
 
-## Instructor setup
+Expected event count: 16 (6 endpoint, 4 identity-provider, 3 network-flow, 3 browser-history events). Confirm against the supplied dataset before distributing the lab.
 
-1. Distribute only the student JSON file.
-2. Ask learners to work on a copy; retain the supplied original unchanged.
-3. Have each learner record file name, size, SHA-256, acquisition time, tool/version and operator.
-4. Do not connect to any IP address or domain in the dataset. All network values are documentation-only placeholders.
-5. Provide a blank evidence register, timeline worksheet and hypothesis matrix.
-6. For a spreadsheet alternative, learners may import each events array into a local CSV/worksheet; no internet connection is needed.
+## Expected analytical boundaries
 
-## Expected analysis points
+- EP-001 source time 09:00:12Z normalises to 08:58:12Z. Do not alter the source field.
+- EP-003 and EP-004 are endpoint observations. The archive event does not list archive contents.
+- NW-202 is encrypted flow metadata. It cannot identify a transferred file or payload.
+- ID-103 and NW-203 show service-account activity; service ownership/configuration is absent.
+- EP-005 and EP-006 record lock/new logon events. They do not identify the human operator.
+- BR-302 is a browser-history entry; it does not prove that a person read or understood a page.
+- ID-104 is one failed sign-in with no reason code. It does not establish malicious activity.
 
-- E01 is two minutes fast. A corrected copy of EP-001 at 09:00:12Z becomes 09:00:12Z minus two minutes = 08:58:12Z. Preserve 09:00:12Z as the original value and label the adjusted value as a normalised interpretation.
-- EP-003, EP-004 and NW-202 occur near one another, but the available records do not establish that the archive contents were transferred.
-- NW-202 is encrypted flow metadata. It does not reveal payload, exact file, application action or human operator.
-- ID-103 and NW-203 show a separate service-account flow. They may be related to a scheduled process, but the owner/configuration is missing.
-- EP-005 and EP-006 show a locked session followed by a new interactive logon record. They do not identify the person who operated the session.
-- BR-302 and NW-202 are close in time but do not prove that the browser action caused the network flow or that a specific person read the page.
-- ID-104 is one failed sign-in record. It is not proof of malicious activity.
+Acceptable hypotheses include routine user activity, authorised automated synchronisation, another operator/process, and insufficient evidence to choose. Students must not select a hypothesis solely because it sounds plausible.
 
-## Acceptable competing hypotheses
+## Validation before use
 
-A strong student may compare:
-- H1: the account holder performed a routine training-file workflow.
-- H2: an authorised background/synchronisation service generated some activity.
-- H3: another user or process operated a shared session/account.
-- H4: the available records are insufficient to determine which explanation is correct.
+1. Run the parser using the supported Python version on a clean workstation.
+2. Verify it emits 16 records and both output files.
+3. Recompute output hashes independently.
+4. Confirm no network connections are made (static review plus operating-system process/network observation where available).
+5. Check the student copy against the instructor master hash.
+6. Confirm reset procedure works from a clean copy.
+7. Record parser commit/version, Python version, operating system, test date and instructor initials in the cohort delivery record.
 
-Students must not choose one solely because it sounds plausible. They should identify what would discriminate between hypotheses, such as approved device assignment records, service ownership/configuration, relevant file metadata, a properly acquired training disk image or additional identity-provider context.
+## Instructor-only answer boundary
 
-## Marking rubric (100 points)
+The justified conclusion is that the synthetic records support limited event correlation. They do not determine the human operator, archive contents or exact transfer. Award marks for disciplined uncertainty, transparent methods and proportionate requests for further authorised evidence—not confident speculation.
 
-- Scope and evidence register: 15
-- Original-data preservation and hash record: 15
-- Correct timestamp normalisation: 15
-- Timeline and source correlation: 15
-- Competing hypotheses and alternative explanations: 15
-- Findings, uncertainty and limitations: 15
-- Clear, reproducible reporting: 10
+## Limitations and future practical work
 
-## Common errors to correct
-
-- Changing the source timestamps rather than adding a separate normalised field.
-- Treating a hash as proof of authorship or truth.
-- Treating an IP address or account ID as a person.
-- Claiming that encrypted flow metadata identifies a file.
-- Inferring intent from an archive creation or failed sign-in event.
-- Omitting the missing service-account owner and absent payload.
-- Treating a synthetic exercise as a real investigation.
-
-## Instructor answer boundary
-
-There is no single justified human attribution. The expected high-quality conclusion is that the supplied records support a limited event correlation but are insufficient to determine the human operator, archive contents or exact transfer. Marks should reward defensible uncertainty and the quality of proposed additional evidence, not confident speculation.
+This is an offline structured-log analysis exercise, not a substitute for validated disk, memory, mobile, cloud or packet-capture acquisition laboratories. Those require separately sourced synthetic images/PCAPs, tool-version matrices, verified expected outputs, safe reset procedures and practitioner review. Do not claim those capabilities based on this case alone.
