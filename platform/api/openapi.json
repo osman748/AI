@@ -1183,7 +1183,14 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "additionalProperties": true
+                "additionalProperties": true,
+                "properties": {
+                  "requiresModeration": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Require approval by a different assigned instructor before releasing the grade."
+                  }
+                }
               }
             }
           }
@@ -5331,6 +5338,136 @@
           },
           "403": {
             "description": "The authenticated account lacks permission."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/instructor/moderation": {
+      "get": {
+        "operationId": "get_instructor_moderation",
+        "tags": [
+          "Instructor"
+        ],
+        "summary": "List graded submissions awaiting an independent second marker",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission or is the original grader."
+          },
+          "404": {
+            "description": "Submission was not found."
+          },
+          "409": {
+            "description": "Submission is not awaiting independent moderation."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/instructor/submissions/{submissionId}/moderation": {
+      "patch": {
+        "operationId": "patch_instructor_submissions_submissionId_moderation",
+        "tags": [
+          "Instructor"
+        ],
+        "summary": "Approve or return a graded submission through independent moderation",
+        "parameters": [
+          {
+            "name": "submissionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "decision",
+                  "feedback"
+                ],
+                "properties": {
+                  "decision": {
+                    "type": "string",
+                    "enum": [
+                      "APPROVE",
+                      "RETURN"
+                    ]
+                  },
+                  "feedback": {
+                    "type": "string",
+                    "minLength": 20,
+                    "maxLength": 10000
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission or is the original grader."
+          },
+          "404": {
+            "description": "Submission was not found."
+          },
+          "409": {
+            "description": "Submission is not awaiting independent moderation."
           },
           "500": {
             "description": "Unexpected server error."
