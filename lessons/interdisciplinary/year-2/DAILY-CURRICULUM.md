@@ -228,6 +228,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Include a clear research question, a mathematical method, a validation check and a reproducibility statement. Ask a peer to rerun the notebook from a clean session and record any missing dependency or undocumented step. Submit the notebook, report and peer-review response.
 
+**Extended worked application:** Develop a short investigation from question to model, assumptions, derivation, numerical check and interpretation. Compare a theorem-based conclusion with a computational observation and state what additional proof would be required to generalise. **Common error:** Presenting code output as proof. **Further practice:** Include a clear data or code provenance record and a limitation statement.
+
+**Evidence:** Submit the investigation report, reproducibility record and limits on generalisation.
+
+**Instructor extension:** Ask learners to provide a reproducible appendix containing assumptions, definitions, source data, calculation steps and code or pseudocode. A reviewer should be able to recreate the result and identify which conclusion depends most strongly on an assumption.
 ## Physics · Day 01: Mathematical tools and physical modelling
 **Learning outcomes:** use vectors, dimensions and approximations to represent physical systems.
 **Core study:** Physical models connect measurable quantities through assumptions. Dimensional consistency is necessary but not sufficient for correctness.
@@ -1534,7 +1539,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Revise a proof for logical completeness, not rhetorical confidence. Test a universal claim by identifying its quantifiers and constructing the smallest counterexample; use induction only after defining the base case and induction hypothesis precisely. **Evidence:** submit one polished proof, one refutation and a peer-review checklist. **Further study:** [Book of Proof](https://www.people.vcu.edu/~rhammack/BookOfProof/) and [MIT 6.042J](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Write a proof with explicit assumptions, intermediate lemmas and a conclusion. Test a proposed converse and a boundary case, then use a small computation only to discover patterns or counterexamples. **Common error:** Hiding a key inference behind phrases such as “clearly” or “obviously”. **Further practice:** Ask a peer to identify the first unsupported step.
 
+**Evidence:** Submit the proof, converse test, counterexample search and peer-review response.
+
+**Instructor extension:** Require a proof audit in which each claim is labelled as definition, assumption, lemma or inference. Ask learners to provide one counterexample to a tempting but false generalisation and to revise the theorem statement accordingly.
 ## Physics · Day 13: Electrostatic fields and potential: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of electrostatic fields and potential; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2655,8 +2664,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
 
-**Extended worked application:** Write a proof with explicit assumptions, intermediate lemmas and a conclusion. Test a proposed converse and a boundary case, then use a small computation only to discover patterns or counterexamples. **Common error:** Hiding a key inference behind phrases such as “clearly” or “obviously”. **Further practice:** Ask a peer to identify the first unsupported step.
 
-**Evidence:** Submit the proof, converse test, counterexample search and peer-review response.
 
-**Instructor extension:** Require a proof audit in which each claim is labelled as definition, assumption, lemma or inference. Ask learners to provide one counterexample to a tempting but false generalisation and to revise the theorem statement accordingly.
+
+
+
