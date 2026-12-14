@@ -387,6 +387,43 @@ for (const check of disciplineIsolationChecks) {
   }
 }
 
+
+function extractImporterDayBodies(markdown) {
+  const sections = [];
+  let current = null;
+  const dayHeading = /^#{2,3}\s+.*\bDay\s+\d+\s*(?::|[—–-])/i;
+  const courseBoundary = /^#{1,2}\s+(?:Unit\s+\d+|Integrated capstone|Assessment rubric|Course assessment rubric|References and access notes|Faculty release checklist)\b/i;
+  for (const line of markdown.replace(/\r\n/g, "\n").split("\n")) {
+    if (dayHeading.test(line)) {
+      if (current?.body.trim()) sections.push(current);
+      current = { title: line.replace(/^#{2,3}\s+/, "").trim(), body: line + "\n" };
+    } else if (current && courseBoundary.test(line)) {
+      sections.push(current);
+      current = null;
+    } else if (current) {
+      current.body += line + "\n";
+    }
+  }
+  if (current?.body.trim()) sections.push(current);
+  return sections;
+}
+
+for (const file of [
+  "lessons/mathematics/year-3/TEACHING-EXPANSION.md",
+  "lessons/mathematics/year-4/TEACHING-EXPANSION.md"
+]) {
+  const markdown = await readFile(file, "utf8");
+  const importedDays = extractImporterDayBodies(markdown);
+  if (importedDays.length !== 20) {
+    failures.push(file + ": importer would produce " + importedDays.length + " daily lessons; expected 20");
+  }
+  for (const day of importedDays) {
+    if (day.body.trim().length < 2300) {
+      failures.push(file + ": " + day.title + " imports only " + day.body.trim().length + " characters; expected at least 2300");
+    }
+  }
+}
+
 if (failures.length) {
   for (const failure of failures) console.error("FAIL: " + failure);
   process.exitCode = 1;
