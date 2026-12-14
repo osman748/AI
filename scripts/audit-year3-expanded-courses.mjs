@@ -2,6 +2,78 @@ import { readFile } from "node:fs/promises";
 
 const courses = [
   {
+    discipline: "Year 6 Mathematics",
+    importerKey: "Mathematics",
+    file: "lessons/mathematics/year-6/TEACHING-EXPANSION.md",
+    importerPath: "lessons/mathematics/year-6/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
+    minimumReferences: 2,
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 6 Physics",
+    importerKey: "Physics",
+    file: "lessons/physics/year-6/TEACHING-EXPANSION.md",
+    importerPath: "lessons/physics/year-6/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
+    minimumReferences: 2,
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 6 Engineering",
+    importerKey: "Engineering",
+    file: "lessons/engineering/year-6/TEACHING-EXPANSION.md",
+    importerPath: "lessons/engineering/year-6/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
+    minimumReferences: 2,
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 6 Chemistry",
+    importerKey: "Chemistry",
+    file: "lessons/chemistry/year-6/TEACHING-EXPANSION.md",
+    importerPath: "lessons/chemistry/year-6/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
+    minimumReferences: 2,
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 6 Biology",
+    importerKey: "Biology",
+    file: "lessons/biology/year-6/TEACHING-EXPANSION.md",
+    importerPath: "lessons/biology/year-6/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
+    minimumReferences: 2,
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 6 Arts & Humanities",
+    importerKey: "Arts & Humanities",
+    file: "lessons/arts-humanities/year-6/TEACHING-EXPANSION.md",
+    importerPath: "lessons/arts-humanities/year-6/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
+    minimumReferences: 2,
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 6 Social Sciences",
+    importerKey: "Social Sciences",
+    file: "lessons/social-sciences/year-6/TEACHING-EXPANSION.md",
+    importerPath: "lessons/social-sciences/year-6/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
+    minimumReferences: 2,
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
+    discipline: "Year 6 Business & Management",
+    importerKey: "Business & Management",
+    file: "lessons/business-management/year-6/TEACHING-EXPANSION.md",
+    importerPath: "lessons/business-management/year-6/TEACHING-EXPANSION.md",
+    minimumChars: 3500,
+    minimumReferences: 2,
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
     discipline: "Year 5 Engineering",
     importerKey: "Engineering",
     file: "lessons/engineering/year-5/TEACHING-EXPANSION.md",

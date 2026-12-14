@@ -2,7 +2,7 @@
 
 Nova offers seven-year learning pathways across Computer Science and eight additional faculties. This map records the intended course sequence. Each course now has a 20-day daily teaching sequence, a lesson-linked formative check for every lesson, a course-level mastery assessment and an applied assignment. Course availability in the live platform must be checked against the published course catalogue and API health status.
 
-**Curriculum status note:** Year 1 foundations, Year 2 intermediate courses, Year 3 and Year 4 faculty expansions, and all eight additional Year 5 faculty courses now have dedicated instructional content linked to the importer. Years 6–7 still require further subject-specific expansions and review for most additional faculties; do not represent those interim scaffolds as final specialist courses. The Year 5 materials remain instructional drafts pending qualified faculty verification, resource-access checks and institutional approval. Computer Science follows its separate seven-year pathway and is subject to its own detailed curriculum audit.
+**Curriculum status note:** Year 1 foundations, Year 2 intermediate courses, Year 3 and Year 4 faculty expansions, and all eight additional Year 5 faculty courses now have dedicated instructional content linked to the importer. Year 6 now has dedicated 20-day specialist teaching drafts for all eight additional faculties, connected to the importer and subject to faculty verification. Year 7 still requires further subject-specific expansions and review for most additional faculties; do not represent its interim scaffolds as final specialist courses. The Year 5 materials remain instructional drafts pending qualified faculty verification, resource-access checks and institutional approval. Computer Science follows its separate seven-year pathway and is subject to its own detailed curriculum audit.
 
 ## Curriculum quality and resources
 - [Academic quality review standard](./ACADEMIC-QUALITY-REVIEW.md)
@@ -49,6 +49,19 @@ All eight Year 4 faculty sequences now have dedicated teaching expansions and im
 - [Business & Management — Year 5, 20-day teaching expansion](../../lessons/business-management/year-5/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/business-management/year-5/REVIEW-LOG.md)
 
 All eight Year 5 faculty sequences now have dedicated import sources. This does not establish external peer approval, accreditation or professional recognition.
+
+## Year 6 faculty specialisation expansions
+
+- [Mathematics — Year 6, 20-day specialist programme](../../lessons/mathematics/year-6/TEACHING-EXPANSION.md) · [two-pass review](../../lessons/mathematics/year-6/REVIEW-LOG.md)
+- [Physics — Year 6, 20-day specialist programme](../../lessons/physics/year-6/TEACHING-EXPANSION.md) · [two-pass review](../../lessons/physics/year-6/REVIEW-LOG.md)
+- [Engineering — Year 6, 20-day specialist programme](../../lessons/engineering/year-6/TEACHING-EXPANSION.md) · [two-pass review](../../lessons/engineering/year-6/REVIEW-LOG.md)
+- [Chemistry — Year 6, 20-day specialist programme](../../lessons/chemistry/year-6/TEACHING-EXPANSION.md) · [two-pass review](../../lessons/chemistry/year-6/REVIEW-LOG.md)
+- [Biology — Year 6, 20-day specialist programme](../../lessons/biology/year-6/TEACHING-EXPANSION.md) · [two-pass review](../../lessons/biology/year-6/REVIEW-LOG.md)
+- [Arts & Humanities — Year 6, 20-day specialist programme](../../lessons/arts-humanities/year-6/TEACHING-EXPANSION.md) · [two-pass review](../../lessons/arts-humanities/year-6/REVIEW-LOG.md)
+- [Social Sciences — Year 6, 20-day specialist programme](../../lessons/social-sciences/year-6/TEACHING-EXPANSION.md) · [two-pass review](../../lessons/social-sciences/year-6/REVIEW-LOG.md)
+- [Business & Management — Year 6, 20-day specialist programme](../../lessons/business-management/year-6/TEACHING-EXPANSION.md) · [two-pass review](../../lessons/business-management/year-6/REVIEW-LOG.md)
+
+All eight Year 6 faculty files are connected to the Year 6 importer. The materials are advanced instructional drafts, not external peer approval or accredited qualifications.
 
 ## Additional faculties — Years 3–7
 

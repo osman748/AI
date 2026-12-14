@@ -110,6 +110,58 @@ The following are additional advanced starting points for the Year 5 faculty exp
 - [IFRS Foundation](https://www.ifrs.org/) — accounting standards and educational resources; detailed standards may require paid access.
 - [World Bank Enterprise Surveys](https://www.enterprisesurveys.org/) — firm-level data and methodology; assess sample coverage before drawing conclusions about a local market.
 
+## Year 6 advanced specialist resources
+
+These resources support the Year 6 specialist programmes. The course files use them as starting points; lecturers should select exact readings, datasets, technical standards and software versions. Access, licences and suitability vary by item.
+
+### Mathematics — measure theory, geometry and computational analysis
+- [NIST Digital Library of Mathematical Functions](https://dlmf.nist.gov/) — special functions and mathematical identities.
+- [MIT OpenCourseWare](https://ocw.mit.edu/) — advanced mathematics courses and problem sets; select course-specific material.
+- [Society for Industrial and Applied Mathematics](https://www.siam.org/) — computational mathematics, numerical analysis and applied research.
+- [The Stacks Project](https://stacks.math.columbia.edu/) — advanced algebraic geometry reference; use only where appropriate to the selected topic.
+
+### Physics — continuum, plasma and astrophysical systems
+- [NASA](https://www.nasa.gov/) — mission data, technical resources and astrophysical research context.
+- [European Space Agency](https://www.esa.int/) — mission science and observational datasets.
+- [NASA Astrophysics Data System](https://ui.adsabs.harvard.edu/) — bibliographic discovery for astrophysics and space science.
+- [MIT OpenCourseWare](https://ocw.mit.edu/) — fluid dynamics, plasma, statistical physics and quantum course materials.
+
+### Engineering — embedded systems, industrial networks and renewable power
+- [NPTEL](https://nptel.ac.in/) — embedded systems, control, power electronics and energy-system courses.
+- [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework) — cybersecurity risk-management guidance; check the current version and applicability.
+- [U.S. Department of Energy](https://www.energy.gov/) — grid, storage and renewable-energy technical resources; jurisdictional context must be stated.
+- [Engineering LibreTexts](https://eng.libretexts.org/) — open engineering chapters; verify authorship and edition.
+
+### Chemistry — computational molecular science and catalysis
+- [IUPAC Gold Book](https://goldbook.iupac.org/) — authoritative chemical terminology.
+- [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/) — thermochemical and spectral data with traceable compound identifiers.
+- [PubChem](https://pubchem.ncbi.nlm.nih.gov/) — compound records, identifiers and links to deposited data.
+- [PubMed](https://pubmed.ncbi.nlm.nih.gov/) — biomedical and biochemical literature discovery.
+
+### Biology — bioinformatics, synthetic biology and systems genomics
+- [NCBI](https://www.ncbi.nlm.nih.gov/) — sequence, gene, literature and functional-genomics resources.
+- [EMBL-EBI](https://www.ebi.ac.uk/) — molecular databases and bioinformatics services.
+- [Galaxy Training Network](https://training.galaxyproject.org/) — reproducible browser-based analysis tutorials.
+- [Ensembl](https://www.ensembl.org/) — genome assemblies and gene annotation; record release and assembly.
+
+### Arts & Humanities — decolonial inquiry, archives and public scholarship
+- [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) — expert-reviewed philosophical reference essays.
+- [British Library collections](https://www.bl.uk/collection) — archival and cultural materials with item-level rights/access terms.
+- [Europeana](https://www.europeana.eu/) — cultural heritage objects and rights statements.
+- [Project Gutenberg](https://www.gutenberg.org/) — public-domain texts; verify edition and jurisdictional copyright.
+
+### Social Sciences — advanced econometrics and participatory research
+- [World Bank Development Impact (DIME)](https://www.worldbank.org/en/research/dime) — impact evaluation methods and research.
+- [Afrobarometer](https://www.afrobarometer.org/) — African public-opinion surveys and reports.
+- [OECD](https://www.oecd.org/) — governance, policy and evaluation materials.
+- [Ghana Statistical Service](https://statsghana.gov.gh/) — official statistics and metadata for local context.
+
+### Business & Management — venture design and digital information systems
+- [OpenStax Business](https://openstax.org/subjects/business) — open business and management textbooks.
+- [International Labour Organization](https://www.ilo.org/) — labour standards and employment research.
+- [OECD Corporate Governance](https://www.oecd.org/corporate/) — governance principles and comparative material.
+- [IFRS Foundation](https://www.ifrs.org/) — accounting standards and education; detailed standards may require paid access.
+
 ## Resource selection and review rules
 1. Prefer open textbooks, university courseware, government statistics, research repositories and professional bodies.
 2. Verify author, institution, publication/update date, edition, licence and stable URL before adding a resource to a lesson.
