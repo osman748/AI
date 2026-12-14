@@ -40,6 +40,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Further analysis:** Identify one transaction that could be misclassified and explain how the correction would flow through the statements.
 
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
 ## Day 02: Financial statements and integrated reporting
 
 **Learning outcomes:** Prepare and interpret an income statement, statement of financial position and cash-flow statement; explain how the statements connect.
@@ -67,6 +69,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Control check:** Identify the timing difference and working-capital item that explains the gap between profit and cash. State the accrual assumptions.
 
 **Further analysis:** Reconcile operating cash flow with net profit using working-capital movements and non-cash adjustments.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
 
 ## Day 03: Financial ratio analysis, working capital and performance
 
@@ -96,6 +100,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Further analysis:** Compare the ratio with a second benchmark and explain how accounting policy differences affect comparability.
 
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
 ## Day 04: Cost behaviour, contribution and managerial decisions
 
 **Learning outcomes:** Distinguish fixed, variable and mixed costs; calculate contribution and break-even; use relevant costs without confusing accounting profit and cash.
@@ -123,6 +129,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Control check:** Identify which costs are avoidable and which are sunk or committed. Explain whether the decision changes when capacity is constrained.
 
 **Further analysis:** Compare the decision with a long-run option and explain how fixed-cost commitments change the result.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
 
 ## Day 05: Budgets, variance analysis and management control
 
@@ -152,6 +160,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Further analysis:** Propose one non-financial indicator that would prevent a manager from optimising the variance at the expense of quality.
 
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
 ## Day 06: Microeconomics, demand, supply and elasticity
 
 **Learning outcomes:** Model market equilibrium; distinguish shifts from movements; calculate price elasticity and explain incidence and market adjustment.
@@ -179,6 +189,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Control check:** Identify the source of price and quantity variation and explain why observed changes may reflect income, seasonality or substitute availability.
 
 **Further analysis:** Identify a credible substitute and explain how its availability changes price sensitivity over time.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
 
 ## Day 07: Production, market structures and competition
 
@@ -208,6 +220,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Further analysis:** Explain how a change in regulation or technology could alter the market boundary and competitive forces.
 
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
 ## Day 08: Macroeconomic environment and business cycles
 
 **Learning outcomes:** Interpret inflation, interest rates, exchange rates, unemployment and output; explain how macroeconomic shocks affect firms.
@@ -235,6 +249,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Control check:** Compare the indicator with its previous period and identify the relevant policy or market context. Avoid attributing a change to one macro factor without evidence.
 
 **Further analysis:** Compare the macro indicator with a second independent source and explain any revision or measurement difference.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
 
 ## Day 09: Management theory, organisational design and culture
 
@@ -264,6 +280,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Further analysis:** Identify a communication or incentive mechanism that could reduce the coordination cost in the proposed structure.
 
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
 ## Day 10: Leadership, teams, motivation and decision-making
 
 **Learning outcomes:** Compare leadership approaches; explain team dynamics and motivation; evaluate decision processes and organisational power.
@@ -291,6 +309,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Control check:** Explain how role clarity, workload and employee voice affect the proposed leadership response. Avoid generalising from one team.
 
 **Further analysis:** Propose a way to collect employee feedback without coercion or unnecessary personal data.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
 
 ## Day 11: Human resource management and organisational behaviour
 
@@ -320,6 +340,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Further analysis:** Identify one accessibility or adverse-impact risk and explain how the process would be reviewed.
 
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
 ## Day 12: Operations management, process design and quality
 
 **Learning outcomes:** Map processes; distinguish capacity, throughput and utilisation; compare quality-management approaches and continuous improvement.
@@ -347,6 +369,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Control check:** Distinguish a bottleneck measure from an overall quality measure. Explain how the proposed change affects the entire process rather than one stage.
 
 **Further analysis:** Compare the process result with a customer outcome and explain whether the improvement is meaningful.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
 
 ## Day 13: Supply chains, procurement and inventory
 
@@ -376,6 +400,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Further analysis:** Test a longer lead-time scenario and explain how the reorder point and buffer policy should change.
 
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
 ## Day 14: Marketing strategy, segmentation and customer value
 
 **Learning outcomes:** Define customer value; segment markets; select target customers; develop positioning supported by evidence.
@@ -403,6 +429,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Control check:** Explain how the segment was identified and whether the data are sufficient. Avoid sensitive profiling and unsupported stereotypes.
 
 **Further analysis:** Compare the segment with an adjacent customer group and explain why the value proposition may not transfer.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
 
 ## Day 15: Marketing research, digital channels and customer analytics
 
@@ -432,6 +460,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Further analysis:** Identify a behavioural measure that could validate the stated preference without collecting unnecessary personal data.
 
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
 ## Day 16: Corporate finance, time value and funding decisions
 
 **Learning outcomes:** Calculate present and future value; compare debt and equity; interpret risk-return trade-offs and working-capital needs.
@@ -459,6 +489,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Control check:** Match the discount period to the cash-flow timing and distinguish nominal and real rates. Check the compounding convention.
 
 **Further analysis:** Compare the result under a different inflation assumption and explain the impact on real purchasing power.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
 
 ## Day 17: Investment appraisal, capital budgeting and risk
 
@@ -488,6 +520,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Further analysis:** Identify a scenario where IRR gives a misleading ranking and explain how NPV resolves it.
 
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
 ## Day 18: Entrepreneurship, business models and venture validation
 
 **Learning outcomes:** Distinguish an idea from a validated opportunity; map business models; test customer, channel, cost and revenue assumptions.
@@ -516,6 +550,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Further analysis:** Identify one customer test that could reveal a willingness-to-pay gap before scaling the venture.
 
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
 ## Day 19: Governance, business ethics, law and sustainability
 
 **Learning outcomes:** Explain board oversight, internal controls and stakeholder accountability; identify ethical conflicts; assess sustainability and impact claims.
@@ -543,6 +579,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Control check:** Identify the decision owner, disclosure route and evidence needed to investigate the concern fairly.
 
 **Further analysis:** Identify the control that would prevent recurrence and the evidence needed to verify it works.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
 
 ## Day 20: Integrated business case, strategy and management defence
 
@@ -598,3 +636,5 @@ OpenStax Principles of Accounting, Principles of Finance, Principles of Manageme
 **Control check:** Identify the assumption that most threatens the business case and the next measurement needed to reduce uncertainty.
 
 **Further analysis:** State a clear decision threshold and explain what new evidence would justify revisiting the recommendation.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
