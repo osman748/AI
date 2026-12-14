@@ -372,7 +372,27 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
 
-## Day 19: Integrated corporate strategy and governance capstone
+## Day 19: Business ethics, organisational culture and stakeholder accountability
+
+**Learning outcomes:** Analyse ethical conflicts in corporate decisions; explain how culture and incentives shape conduct; design speak-up and accountability mechanisms.
+
+**Core study:** Business ethics considers duties, consequences, rights, fairness and stakeholder impact. Organisational culture is expressed through everyday decisions, incentives, informal norms and leadership behaviour, not only published values. Speak-up systems require safe reporting channels, non-retaliation, fair investigation, feedback and proportionate remediation. Conflicts of interest, corruption, misleading disclosure and data misuse require clear controls and accountable ownership.
+
+**Worked example:** A sales team is rewarded only for new contracts and begins to misrepresent product capabilities. The issue is not just individual misconduct: targets, supervision, training, customer disclosures and complaint monitoring shape incentives.
+
+**Guided practice:** Map a corporate ethical dilemma using affected stakeholders, duties, harms, alternatives and controls.
+
+**Independent work:** Draft a board-level ethics and culture dashboard with leading indicators, complaint handling, audit findings, training and remediation measures.
+
+**Check:** Why is a code of conduct insufficient on its own to create an ethical organisation?
+
+**Self-check answer:** Behaviour depends on leadership, incentives, reporting safety, enforcement, transparency and whether concerns lead to fair action.
+
+**Study references:** OECD responsible business conduct: https://www.oecd.org/corporate/mne/; UN Global Compact principles: https://unglobalcompact.org/what-is-gc/mission/principles; ILO labour standards: https://www.ilo.org/international-labour-standards.
+
+**Evidence:** Submit an ethics risk map, control design and accountability dashboard with indicators and limitations.
+
+## Day 20: Integrated corporate strategy and governance capstone
 
 **Learning outcomes:** Integrate accounting, finance, strategy, operations, people, digital systems, trade and sustainability; defend a coherent board-level recommendation.
 
