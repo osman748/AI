@@ -43,6 +43,15 @@ Let $A=\{x\in\mathbb R:0\leq x<3\}$. Every number at least 3 is an upper bound. 
 
 **Evidence:** Submit definitions in your own words and two complete supremum proofs. Do not rely on a graph as proof.
 
+
+**Second worked example — supremum versus maximum:**
+
+Let B=[0,3]. The same argument shows that 3 is an upper bound and that no number smaller than 3 is an upper bound. Unlike A=[0,3), however, B contains 3. Therefore sup B=3 and max B=3. The difference is membership: the supremum is determined by the order structure of the set, while a maximum must also be an element of the set. For C={1−1/n:n∈N}, every term is less than 1 and the terms approach 1. Thus sup C=1, but C has no maximum. This example connects the supremum property with convergence of sequences.
+
+**Common misconception:** A set need not contain its supremum, and a supremum is not simply the largest number seen in a finite sample. To prove that s=sup A, show both that s is an upper bound and that for every ε>0 there is an element a∈A with s−ε<a≤s. The second condition establishes that no smaller number can be an upper bound.
+
+**Further independent proof:** Prove that if A is nonempty and bounded above, then its supremum is unique. If s and t are both least upper bounds, use s≤t and t≤s to conclude s=t. State where the leastness property is used.
+
 ## Day 02: The Archimedean property and density
 
 **Learning outcomes:**
@@ -69,6 +78,15 @@ Let $a<b$. Choose n so that $n(b-a)>1$. There is an integer m with $na<m\leq na+
 **Study references:** MIT OpenCourseWare, 18.100B Real Analysis (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/; Abbott, Understanding Analysis (paid/library access).
 
 **Evidence:** A proof using the Archimedean property, with the integer-selection step made explicit.
+
+
+**Second worked example — infinitely many rationals in an interval:**
+
+First use density to choose rationals q and r with a<q<r<b. This can be done by applying the density theorem twice, first to (a,b), then to (q,b). For every integer k≥2, define q_k=q+(r−q)/k. Each q_k is rational because q and r are rational, and q<q_k<r. Distinct values of k give distinct rationals, so (a,b) contains infinitely many rational numbers. The construction shows why one rational point is not the end of the argument: density can be applied repeatedly inside a smaller rational interval.
+
+**Approximation interpretation:** The Archimedean property also guarantees rational mesh sizes smaller than any prescribed tolerance. If ε>0, choose n>1/ε; then 1/n<ε. This is the basic reason decimal and rational approximations can be made arbitrarily fine. It does not mean that a finite decimal expansion equals every real number; it means the approximation error can be controlled.
+
+**Common misconception:** Density and completeness answer different questions. Density says there are points between distinct points. Completeness says bounded nonempty sets have least upper bounds in the space. Q is dense but incomplete; R is complete.
 
 ## Day 03: Epsilon language and the definition of a limit
 
@@ -97,6 +115,15 @@ For $f(x)=5x-2$, show $\lim_{x\to2}f(x)=8$. Since $|f(x)-8|=5|x-2|$, choose $\de
 
 **Evidence:** One fully annotated epsilon-delta proof and a quantifier-order explanation.
 
+
+**Second worked example — a nonlinear limit:**
+
+Prove that lim as x approaches 1 of x² equals 1. Start with |x²−1|=|x−1||x+1|. The second factor depends on x, so first restrict |x−1|<1. Then 0<x<2 and |x+1|<3. Choose δ=min(1,ε/3). Whenever 0<|x−1|<δ, we obtain |x²−1|<3δ≤ε. The choice of δ controls both the neighbourhood needed to bound |x+1| and the error tolerance ε.
+
+**Quantifier audit:** The definition has the order “for every ε>0, there exists δ>0, such that for every x…”. A proof must not choose δ after seeing x. The same δ must work for all points in the punctured neighbourhood. The point x=a is excluded because the limit describes nearby behaviour; f(a) may be different or undefined.
+
+**Common misconception:** Writing “x is close to a, so f(x) is close to L” repeats the claim rather than proving it. A direct proof must identify a numerical relationship between |f(x)−L| and |x−a|, then choose δ from that relationship.
+
 ## Day 04: Limit laws and proof by estimates
 
 **Learning outcomes:**
@@ -123,6 +150,15 @@ If $f(x)\to2$ and $g(x)\to-1$, then $f(x)+g(x)\to1$: for a target epsilon, choos
 **Study references:** MIT OpenCourseWare, 18.100B Real Analysis (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/; Abbott, Understanding Analysis (paid/library access).
 
 **Evidence:** A proof that explicitly identifies every bound and the final choice of delta.
+
+
+**Second worked example — a quotient limit:**
+
+Show that lim as x approaches 1 of x/(x+1)=1/2. The target difference is |x/(x+1)−1/2|=|x−1|/(2|x+1|). If |x−1|<1/2, then x>1/2 and |x+1|>3/2. Therefore the difference is less than |x−1|/3. Choose δ=min(1/2,3ε). Then 0<|x−1|<δ implies the required error is less than ε. The key step is establishing a positive lower bound for the denominator before dividing.
+
+**Why the denominator condition matters:** If g(x) tends to a nonzero value L, then sufficiently near a the denominator remains bounded away from zero. If g(x) tends to zero, the quotient may diverge, oscillate or converge depending on the numerator; the quotient law cannot be applied automatically. For example, x/x tends to 1 for x≠0, while 1/x has no finite limit at zero.
+
+**Common misconception:** A quotient rule for limits is conditional. Always state that the denominator limit is nonzero and identify the neighbourhood in which division is legitimate.
 
 ## Day 05: Continuity, sequential limits and discontinuities
 
@@ -154,6 +190,15 @@ Define $f(x)=\sin x/x$ for x nonzero and $f(0)=1$. The standard squeeze argument
 ---
 
 # Unit 2 — Metric spaces and continuity
+
+
+**Second worked example — continuity without differentiability:**
+
+The function f(x)=|x| is continuous at zero because |f(x)−f(0)|=|x|, so choosing δ=ε makes |f(x)−f(0)|<ε whenever |x|<δ. However, the difference quotient at zero is |h|/h, which equals 1 for h>0 and −1 for h<0. The one-sided limits differ, so f is not differentiable at zero. Continuity controls the size of the function-value change; differentiability requires a single linear rate of change.
+
+**Discontinuity classification:** A removable discontinuity occurs when the two-sided limit exists and is finite but the function value is missing or different. A jump discontinuity has unequal finite one-sided limits. An unbounded discontinuity occurs when function values grow without bound near the point. These classifications require limit arguments, not only inspection of a graph.
+
+**Common misconception:** A graph can suggest continuity or a discontinuity, but the definition is decisive. For a proposed limit, test sequences approaching from both sides. One sequence whose function values fail to approach the claimed limit is enough to disprove it; matching behaviour on a few sequences is not by itself a proof.
 
 ## Day 06: Metrics, open balls and examples
 
