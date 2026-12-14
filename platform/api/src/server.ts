@@ -1452,7 +1452,7 @@ app.get("/api/forums/:slug/threads", authenticate, forumLimiter, asyncRoute(asyn
   if (!category) return res.status(404).json({ error: "Discussion space not found." });
   if (!(await requireCourseForumAccess(req.user!.id, category))) return res.status(403).json({ error: "Enrol in this course to view its private discussion space." });
   const q = parsed.data.q;
-  const visibility = req.user!.role === "ADMIN"
+  const visibility: Prisma.ForumThreadWhereInput = req.user!.role === "ADMIN"
     ? { status: { in: ["PUBLISHED", "HIDDEN"] } }
     : { OR: [{ status: "PUBLISHED" }, { status: "HIDDEN", authorId: req.user!.id }] };
   const threads = await prisma.forumThread.findMany({
