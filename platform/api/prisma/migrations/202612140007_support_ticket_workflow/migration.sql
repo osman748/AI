@@ -44,3 +44,41 @@ ALTER TABLE "SupportTicketMessage"
 ALTER TABLE "SupportTicketMessage"
   ADD CONSTRAINT "SupportTicketMessage_authorId_fkey"
   FOREIGN KEY ("authorId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- Preserve earlier support requests that were stored as audit events.
+INSERT INTO "SupportTicket"
+  ("id", "userId", "category", "subject", "status", "priority", "createdAt", "updatedAt")
+SELECT
+  event."entityId",
+  event."actorId",
+  (event."metadata"->>'category')::"SupportTicketCategory",
+  COALESCE(event."metadata"->>'subject', 'Legacy support request'),
+  'OPEN'::"SupportTicketStatus",
+  'NORMAL'::"SupportTicketPriority",
+  event."createdAt",
+  event."createdAt"
+FROM "AuditEvent" event
+WHERE event."action" = 'SUPPORT_REQUESTED'
+  AND event."entity" = 'SupportRequest'
+  AND event."actorId" IS NOT NULL
+  AND event."entityId" IS NOT NULL
+  AND COALESCE(event."metadata"->>'message', '') <> ''
+  AND (event."metadata"->>'category') IN ('ACCOUNT', 'COURSE', 'ASSIGNMENT', 'UPLOAD', 'ACCESSIBILITY', 'OTHER')
+ON CONFLICT ("id") DO NOTHING;
+
+INSERT INTO "SupportTicketMessage"
+  ("id", "ticketId", "authorId", "body", "isInternal", "createdAt")
+SELECT
+  'legacy-support-message-' || md5(event."entityId"),
+  event."entityId",
+  event."actorId",
+  event."metadata"->>'message',
+  false,
+  event."createdAt"
+FROM "AuditEvent" event
+JOIN "SupportTicket" ticket ON ticket."id" = event."entityId"
+WHERE event."action" = 'SUPPORT_REQUESTED'
+  AND event."entity" = 'SupportRequest'
+  AND event."actorId" IS NOT NULL
+  AND COALESCE(event."metadata"->>'message', '') <> ''
+ON CONFLICT ("id") DO NOTHING;
