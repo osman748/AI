@@ -522,7 +522,7 @@ app.post("/api/instructor/courses/:courseId/assignments", authenticate, allowRol
   if (!course) return res.status(404).json({ error: "Course not found." });
   if (!(await requireCourseManagement(req, res, course.id))) return;
   const assignment = await prisma.assignment.create({ data: { ...parsed.data, dueAt: parsed.data.dueAt ? new Date(parsed.data.dueAt) : null, courseId: course.id } });
-  await audit(req, "ASSIGNMENT_CREATED", "Assignment", assignment.id);
+  await audit(req, "ASSIGNMENT_CREATED", "Assignment", assignment.id, { requiresModeration: assignment.requiresModeration, maxPoints: assignment.maxPoints });
   return res.status(201).json({ assignment });
 }));
 
