@@ -492,170 +492,245 @@ Submit the derivation and a reproducible record of the investigation. State what
 
 **Evidence to retain:** A dated mathematical notebook, derivation or model specification, code or calculation record where applicable, independent verification, and a concise limitations statement.
 
-## Day 11: Geometry/topology methods and invariant interpretation
+## Day 11: Geometry and topology methods; invariant interpretation
 
 **Learning outcomes:**
-By the end of this session, learners should be able to explain geometry/topology methods and invariant interpretation, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
+- Distinguish geometric properties from topological properties.
+- Compute or interpret a basic fundamental group or homology invariant in simple examples.
+- Explain what an invariant can distinguish and what it cannot establish.
+- State the hypotheses and equivalence relation under which an invariant is preserved.
 
 **Core study:**
-Select topological or geometric invariants that answer the research question and explain their limitations. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+Geometry studies structures involving distance, angle, curvature and shape; topology studies properties preserved under continuous deformation of the relevant kind. A topological invariant assigns the same mathematical object or value to spaces that are equivalent under the chosen notion, such as homeomorphism or homotopy equivalence. Invariants are useful because they can rule out equivalence: if two spaces have non-isomorphic fundamental groups, they cannot be homotopy equivalent. The converse is generally false; equality of one invariant rarely proves that two spaces are equivalent.
+
+The fundamental group records homotopy classes of loops based at a point, with composition given by concatenation. For a path-connected space, the group is independent of base point up to isomorphism, though a chosen base point is part of the construction. The circle has fundamental group isomorphic to the integers, while an interval is contractible and has trivial fundamental group. Homology provides a family of abelian invariants that can be easier to compute. The Euler characteristic, when defined from a finite cell structure, is an alternating sum of cell counts or Betti numbers.
+
+For geometric research, metric quantities and topological invariants answer different questions. Two spaces may be homeomorphic but have very different distances or curvature. A theorem about curvature may require smoothness and a Riemannian metric; a topological theorem may require only continuity or a suitable topological structure. State the category of spaces and maps before using an invariant.
+
+A strong mathematical submission distinguishes definitions, assumptions, propositions, computational observations and conclusions. It should be possible for another mathematician to locate the exact step on which a claim depends. Where a proof uses an external theorem, name it and verify its hypotheses. Where computation is used, state the domain searched, arithmetic precision, implementation and what the computation does not prove.
 
 **Worked example:**
-Compare two spaces using a fundamental group or homology invariant and explain why equal invariants do not prove equivalence. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
+
+Compare the interval I=[0,1] and the circle S¹. The interval is contractible: the homotopy H(x,t)=(1−t)x+t/2 continuously deforms every point to 1/2. A contractible space has trivial fundamental group, so π₁(I)=0. The circle is not contractible; loops can wind around it an integer number of times, and π₁(S¹)≅Z. Since the fundamental groups are not isomorphic, I and S¹ are not homotopy equivalent and therefore cannot be homeomorphic.
+
+The argument is a one-way obstruction. If two spaces have isomorphic fundamental groups, that alone does not prove they are homeomorphic. For example, different spaces can share simple invariants. Stronger classification may require homology, cohomology, characteristic classes, local structure or geometric information.
+
+The example should be checked independently. Re-derive the key expression or conclusion rather than relying on a software output alone. If an invariant, algorithm or proof method is applied outside its assumptions, identify the failure and state what additional condition would be needed.
 
 **Guided practice:**
-Document a computation or proof of an invariant with assumptions and a small worked example. Work in a supervised seminar or approved computational/laboratory environment. A second learner should challenge controls, provenance and interpretation. Retain the raw record and document every deviation. Wet-lab activity requires supervisor approval and institutional safety procedures.
+
+Compute the Euler characteristic of a circle using a cell decomposition with one vertex and one edge, and of a sphere using one 0-cell and one 2-cell. Explain why the alternating sum is unchanged by subdividing a cell structure. Then identify what additional information is lost when only the Euler characteristic is retained.
+
+In peer discussion, challenge one definition, one hypothesis and one inference. Record the response and revise the mathematical statement or exposition where necessary. An unresolved objection should be listed openly rather than hidden in the final draft.
 
 **Independent work:**
-Prepare a 700–1,000 word research note or analytical artefact on geometry/topology methods and invariant interpretation. Include question, method, controls, evidence, analysis, uncertainty, limitations, safety/ethics and next step. Cite at least two sources and record the exact chapter, dataset, method or standard used.
 
-**Check:**
-Why does equality of one invariant not establish that two spaces are homeomorphic?
+Choose two spaces or geometric objects and select an invariant appropriate to the question. Define the objects and equivalence relation; compute the invariant with every step shown; state what a difference proves; and explain why equality does not necessarily prove equivalence. Include a diagram or computational representation only as an aid to the mathematical argument.
 
-**Self-check answer:**
-Invariants can be incomplete; distinct spaces may share the same value. A complete answer should show the evidence or calculation, state the conditions under which it holds and identify a limitation or competing explanation.
+Submit a complete mathematical artefact with definitions, exact claims, intermediate reasoning, source attribution and limitations. Preserve code, data or proof scripts where they form part of the evidence. State which conclusions are established deductively and which remain computational or empirical observations.
+
+**Check:** If two spaces have isomorphic fundamental groups, have you proved that they are homeomorphic?
+
+**Self-check answer:** No. Isomorphic fundamental groups are a necessary condition for homotopy equivalence, but many non-equivalent spaces can share the same fundamental group. An invariant can obstruct equivalence when it differs; equality of one invariant is usually insufficient for classification.
 
 **Study references:**
-- https://www.siam.org/ — authoritative chemical reference portal; select and cite the exact entry or dataset used.
-- https://ocw.mit.edu/ — complementary resource for checking terminology, properties or literature context; verify item-level access and reuse terms.
-- Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
+- MIT OpenCourseWare 18.901 Introduction to Topology: https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/ (consult the relevant section and verify current version, publication status and item-level reuse terms).
+- MIT OpenCourseWare 18.905 Algebraic Topology I: https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/ (consult the relevant section and verify current version, publication status and item-level reuse terms).
 
-**Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+**Evidence to retain:** A dated proof or research note, peer comments and revisions, source and attribution record, and reproducible computational materials where relevant.
 
 ## Day 12: Data-driven mathematical discovery
 
 **Learning outcomes:**
-By the end of this session, learners should be able to explain data-driven mathematical discovery, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
+- Use computational exploration to identify patterns and candidate mathematical relationships.
+- Distinguish conjecture generation from proof and from statistical inference.
+- Design searches that record domains, precision, exclusions and reproducibility.
+- Use counterexample search and independent checks to assess a candidate statement.
 
 **Core study:**
-Use exploratory computation to detect patterns while controlling for sampling, numerical artefacts and conjecture bias. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+Data-driven mathematical discovery uses computation, symbolic algebra, numerical experiments or datasets to suggest patterns and candidate theorems. It is valuable in combinatorics, number theory, dynamical systems, geometry and applied mathematics, but the evidential role must be stated. A finite table can reveal a pattern; it cannot establish an infinite universal statement without a theorem that reduces the problem to finitely many cases. A numerical fit can suggest a formula; it does not prove that the formula is exact.
+
+Search design affects what is found. Specify the object class, parameter range, sampling method, precision, arithmetic type and stopping condition. Exact integer or rational arithmetic should be used when the question is exact; floating-point arithmetic can create false equalities or conceal small counterexamples. Random search may find a counterexample quickly but cannot prove none exists. A failed search is evidence only about the searched region.
+
+A robust discovery workflow separates exploration, conjecture formulation, proof and verification. Keep raw output and code, record failed cases, use an independent implementation where feasible, and test boundary and degenerate cases. If a machine-learning model or heuristic is used to suggest a pattern, explain its training data and failure modes. A computational result should be reproducible and accompanied by a proof or a clear statement that it remains conjectural.
+
+A strong mathematical submission distinguishes definitions, assumptions, propositions, computational observations and conclusions. It should be possible for another mathematician to locate the exact step on which a claim depends. Where a proof uses an external theorem, name it and verify its hypotheses. Where computation is used, state the domain searched, arithmetic precision, implementation and what the computation does not prove.
 
 **Worked example:**
-Generate a counterexample search over a bounded parameter domain and document search completeness. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
+
+Suppose computation suggests that the number of regions formed by n lines in general position in the plane is R(n)=1+n(n+1)/2. Test n=0,1,2,3: the counts are 1,2,4,7. The pattern is plausible. To prove it, add the nth line. In general position it intersects the previous n−1 lines at distinct points, so it is divided into n segments. Each segment splits one existing region, adding n regions. Thus R(n)=R(n−1)+n with R(0)=1. Summing gives R(n)=1+n(n+1)/2. The computation suggested the formula; the recurrence and induction establish it.
+
+If lines are parallel or three or more meet at one point, the “general position” condition fails and the formula may overcount. The condition is part of the theorem, not a cosmetic phrase.
+
+The example should be checked independently. Re-derive the key expression or conclusion rather than relying on a software output alone. If an invariant, algorithm or proof method is applied outside its assumptions, identify the failure and state what additional condition would be needed.
 
 **Guided practice:**
-Create a notebook that separates exploratory results from formal proof and stores failed cases. Work in a supervised seminar or approved computational/laboratory environment. A second learner should challenge controls, provenance and interpretation. Retain the raw record and document every deviation. Wet-lab activity requires supervisor approval and institutional safety procedures.
+
+Write a short script to compute the first 15 values of a sequence defined recursively. Search for a simple closed form and test it using exact integer arithmetic. Then derive a recurrence or induction proof. Introduce one boundary case that violates the pattern and revise the conjecture with explicit hypotheses.
+
+In peer discussion, challenge one definition, one hypothesis and one inference. Record the response and revise the mathematical statement or exposition where necessary. An unresolved objection should be listed openly rather than hidden in the final draft.
 
 **Independent work:**
-Prepare a 700–1,000 word research note or analytical artefact on data-driven mathematical discovery. Include question, method, controls, evidence, analysis, uncertainty, limitations, safety/ethics and next step. Cite at least two sources and record the exact chapter, dataset, method or standard used.
 
-**Check:**
-How should a counterexample search be reported?
+Prepare a computational discovery dossier: state the conjecture with quantifiers; define the explored object class; provide code and exact input range; distinguish exact from floating-point calculations; record counterexamples and failed runs; formulate a proof strategy; and identify what remains unproved. Where the result is statistical rather than exact, state the sampling model and uncertainty instead of using theorem language.
 
-**Self-check answer:**
-State the search domain, discretisation, algorithm and limits; failure to find a counterexample is not proof. A complete answer should show the evidence or calculation, state the conditions under which it holds and identify a limitation or competing explanation.
+Submit a complete mathematical artefact with definitions, exact claims, intermediate reasoning, source attribution and limitations. Preserve code, data or proof scripts where they form part of the evidence. State which conclusions are established deductively and which remain computational or empirical observations.
+
+**Check:** What is the difference between computational evidence for a conjecture and a proof of the conjecture?
+
+**Self-check answer:** Computational evidence checks finitely many cases or estimates behaviour under a specified algorithm and precision. A proof establishes the statement for every object covered by its quantifiers, using valid mathematical reasoning or a theorem reducing the claim to a finite verified set.
 
 **Study references:**
-- https://ocw.mit.edu/ — authoritative chemical reference portal; select and cite the exact entry or dataset used.
-- https://dlmf.nist.gov/ — complementary resource for checking terminology, properties or literature context; verify item-level access and reuse terms.
-- Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
+- MIT OpenCourseWare 18.821 Project Laboratory in Mathematics: https://ocw.mit.edu/courses/18-821-project-laboratory-in-mathematics-spring-2008/ (consult the relevant section and verify current version, publication status and item-level reuse terms).
+- OEIS, The On-Line Encyclopedia of Integer Sequences: https://oeis.org/ (a discovery aid; verify definitions and prove any claimed identity independently) (consult the relevant section and verify current version, publication status and item-level reuse terms).
 
-**Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+**Evidence to retain:** A dated proof or research note, peer comments and revisions, source and attribution record, and reproducible computational materials where relevant.
 
 ## Day 13: Software verification and formal methods
 
 **Learning outcomes:**
-By the end of this session, learners should be able to explain software verification and formal methods, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
+- Translate a mathematical specification into executable properties and invariants.
+- Distinguish testing, verification, validation and formal proof.
+- Use boundary cases and property-based tests to detect implementation errors.
+- Explain the limits of floating-point computation and computer-assisted proof.
 
 **Core study:**
-Apply property-based tests, invariants, proof assistants or independent implementations to verify mathematical software. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+Mathematical software is part of the evidence chain when a result depends on computation. Verification asks whether the implementation satisfies its specification; validation asks whether the specification represents the intended mathematical problem. Unit tests check selected examples. Property-based tests check general properties over generated inputs. Formal verification uses logic, types, proof assistants or model checking to establish properties under explicit assumptions. None of these should be described as a substitute for understanding the mathematical statement.
+
+A specification should define inputs, outputs, domain restrictions, invariants, preconditions and postconditions. For a sorting algorithm, the postcondition includes both sorted order and preservation of the input multiset. For a matrix routine, dimensions and rank assumptions matter. For a numerical solver, residual tolerances and conditioning must be reported. Tests should include empty inputs, degenerate cases, extreme values and cases close to a mathematical boundary.
+
+Floating-point arithmetic follows finite-precision rules and can violate familiar algebraic identities because rounding occurs after operations. For example, floating-point addition may not be associative. Exact integer, rational or interval arithmetic may be more appropriate for some claims. Computer-assisted proof can establish a theorem when the finite reduction, code, arithmetic and trusted proof kernel are documented; a plot or a program returning “true” is not by itself a proof.
+
+A strong mathematical submission distinguishes definitions, assumptions, propositions, computational observations and conclusions. It should be possible for another mathematician to locate the exact step on which a claim depends. Where a proof uses an external theorem, name it and verify its hypotheses. Where computation is used, state the domain searched, arithmetic precision, implementation and what the computation does not prove.
 
 **Worked example:**
-Test an algorithm against a known theorem, boundary case and independently computed small instance. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
+
+Consider a function that checks whether a square matrix is invertible by testing whether its computed determinant is nonzero. The mathematical specification is that a real square matrix is invertible exactly when its determinant is nonzero. But a floating-point determinant close to zero may be rounded to zero or to a small nonzero value. A robust numerical implementation should not treat an arbitrary tolerance as a proof of singularity. It should examine rank-revealing factorizations, condition estimates and the scale of the matrix.
+
+A property-based test can generate random matrices with known structure: duplicate rows must produce singular matrices; a diagonal matrix with nonzero diagonal entries must be invertible; multiplying a matrix by a nonzero scalar changes its determinant by a predictable power. These tests do not prove the implementation correct, but they detect common defects and complement a mathematical specification.
+
+The example should be checked independently. Re-derive the key expression or conclusion rather than relying on a software output alone. If an invariant, algorithm or proof method is applied outside its assumptions, identify the failure and state what additional condition would be needed.
 
 **Guided practice:**
-Build a verification plan with unit tests, property tests, numerical tolerances and versioned dependencies. Work in a supervised seminar or approved computational/laboratory environment. A second learner should challenge controls, provenance and interpretation. Retain the raw record and document every deviation. Wet-lab activity requires supervisor approval and institutional safety procedures.
+
+Specify a matrix multiplication routine. State dimension preconditions and the postcondition for each output entry. Write tests for identity matrices, zero matrices, rectangular compatible matrices and dimension mismatch. Add a property test for associativity using exact integer matrices, then explain why floating-point implementations require tolerances and may not satisfy exact associativity.
+
+In peer discussion, challenge one definition, one hypothesis and one inference. Record the response and revise the mathematical statement or exposition where necessary. An unresolved objection should be listed openly rather than hidden in the final draft.
 
 **Independent work:**
-Prepare a 700–1,000 word research note or analytical artefact on software verification and formal methods. Include question, method, controls, evidence, analysis, uncertainty, limitations, safety/ethics and next step. Cite at least two sources and record the exact chapter, dataset, method or standard used.
 
-**Check:**
-Why can two implementations agreeing still be wrong?
+Choose a mathematical algorithm used in your research. Write a formal or semi-formal specification; identify preconditions, invariants and postconditions; create unit and property-based tests; include boundary and adversarial cases; compare with an independent implementation or exact small case; and document numeric precision and software dependencies. State clearly which properties are tested and which are proved.
 
-**Self-check answer:**
-They may share the same flawed assumption or algorithm; independent theory and benchmark checks remain necessary. A complete answer should show the evidence or calculation, state the conditions under which it holds and identify a limitation or competing explanation.
+Submit a complete mathematical artefact with definitions, exact claims, intermediate reasoning, source attribution and limitations. Preserve code, data or proof scripts where they form part of the evidence. State which conclusions are established deductively and which remain computational or empirical observations.
+
+**Check:** Does a program passing one thousand tests prove that its algorithm is correct for every permitted input?
+
+**Self-check answer:** No. Tests sample inputs and can expose defects, but do not establish a universal property unless the problem has been reduced to a finite exhaustive set with a valid proof. A formal specification and proof or verified algorithmic argument are needed for a general correctness claim.
 
 **Study references:**
-- https://dlmf.nist.gov/ — authoritative chemical reference portal; select and cite the exact entry or dataset used.
-- https://www.siam.org/ — complementary resource for checking terminology, properties or literature context; verify item-level access and reuse terms.
-- Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
+- The Lean theorem prover documentation: https://lean-lang.org/documentation/ (formal proof environment; record version and trusted assumptions) (consult the relevant section and verify current version, publication status and item-level reuse terms).
+- Python documentation, floating-point arithmetic: https://docs.python.org/3/tutorial/floatingpoint.html (implementation-specific numerical behaviour; use exact arithmetic where required) (consult the relevant section and verify current version, publication status and item-level reuse terms).
 
-**Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+**Evidence to retain:** A dated proof or research note, peer comments and revisions, source and attribution record, and reproducible computational materials where relevant.
 
 ## Day 14: Research ethics, open mathematics and attribution
 
 **Learning outcomes:**
-By the end of this session, learners should be able to explain research ethics, open mathematics and attribution, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
+- Apply attribution and citation standards to proofs, data, code and computational tools.
+- Distinguish open access from open licensing and permission to reuse.
+- Document collaboration and automated assistance transparently.
+- Assess reproducibility, research integrity and responsible disclosure of errors.
 
 **Core study:**
-Apply attribution, data/software licences, reproducibility and responsible use of automated proof tools. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+Mathematical research ethics includes honest attribution of definitions, lemmas, proof ideas, code, datasets and computational assistance. A result may be mathematically correct yet improperly presented if borrowed reasoning is not acknowledged. Cite the source of a theorem and identify whether the proof is original, adapted or reproduced. If a proof assistant, symbolic algebra system or generative tool contributes to a derivation, disclose the role and independently verify the mathematical content under the institution's policy.
+
+Open access means that a reader can access a work; it does not automatically mean the work can be copied, modified or redistributed. A licence specifies permitted reuse. Check the exact licence attached to a paper, dataset, software package or image. Respect copyright, software licences, privacy and data-use restrictions. Keep confidential or restricted research data out of public repositories unless permission and governance are in place.
+
+Reproducibility requires durable records: versioned code, dependencies, exact inputs, proof scripts, random seeds, computational settings and a clear description of the mathematical method. Preserve negative results and corrections. If an error is discovered, assess which claims depend on it, notify collaborators or readers where appropriate, and issue a transparent correction. A culture of correction strengthens mathematical reliability.
+
+A strong mathematical submission distinguishes definitions, assumptions, propositions, computational observations and conclusions. It should be possible for another mathematician to locate the exact step on which a claim depends. Where a proof uses an external theorem, name it and verify its hypotheses. Where computation is used, state the domain searched, arithmetic precision, implementation and what the computation does not prove.
 
 **Worked example:**
-Audit a computational proof for dependencies, provenance and unverified external lemmas. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
+
+Suppose a dissertation uses a lemma from a published paper, adapts its proof to a different normed space and verifies a finite set of examples with a computer algebra system. The author should cite the original lemma, state the changed assumptions, identify which proof steps are adapted, and distinguish the new argument from the source result. The computational check should be described as verification of examples, not proof of the general lemma.
+
+If the paper is freely available online under a restrictive copyright notice, its availability does not grant permission to reproduce large sections. Quote only what is permitted, paraphrase with attribution and check the licence before redistributing figures or code. If a software package is used, include its licence and version in the project record.
+
+The example should be checked independently. Re-derive the key expression or conclusion rather than relying on a software output alone. If an invariant, algorithm or proof method is applied outside its assumptions, identify the failure and state what additional condition would be needed.
 
 **Guided practice:**
-Prepare a disclosure note for software, AI assistance, code reuse and data licensing. Work in a supervised seminar or approved computational/laboratory environment. A second learner should challenge controls, provenance and interpretation. Retain the raw record and document every deviation. Wet-lab activity requires supervisor approval and institutional safety procedures.
+
+Audit a sample mathematical paper or computational notebook. Mark every imported theorem, copied definition, adapted proof, external code dependency and dataset. Create an attribution table with source, material used, licence or access condition, modification and citation location. Draft a disclosure statement for any automated assistance used.
+
+In peer discussion, challenge one definition, one hypothesis and one inference. Record the response and revise the mathematical statement or exposition where necessary. An unresolved objection should be listed openly rather than hidden in the final draft.
 
 **Independent work:**
-Prepare a 700–1,000 word research note or analytical artefact on research ethics, open mathematics and attribution. Include question, method, controls, evidence, analysis, uncertainty, limitations, safety/ethics and next step. Cite at least two sources and record the exact chapter, dataset, method or standard used.
 
-**Check:**
-Why should computational or AI-assisted proof steps be disclosed?
+Prepare a research-integrity and reproducibility statement for your proposed dissertation. Include source attribution, proof provenance, code and data licences, collaboration contributions, use of automated tools, privacy or confidentiality constraints, version control and a correction procedure. Identify one plausible integrity risk and explain how your workflow prevents it.
 
-**Self-check answer:**
-Readers need to assess provenance, verification, reproducibility and the boundary between generated exploration and checked proof. A complete answer should show the evidence or calculation, state the conditions under which it holds and identify a limitation or competing explanation.
+Submit a complete mathematical artefact with definitions, exact claims, intermediate reasoning, source attribution and limitations. Preserve code, data or proof scripts where they form part of the evidence. State which conclusions are established deductively and which remain computational or empirical observations.
+
+**Check:** Does a freely downloadable mathematical paper automatically permit unrestricted copying and redistribution?
+
+**Self-check answer:** No. Free access and reuse rights are different. The work's copyright notice or licence governs copying, modification and redistribution. Check the item-specific terms and attribute all borrowed mathematical ideas and text.
 
 **Study references:**
-- https://www.siam.org/ — authoritative chemical reference portal; select and cite the exact entry or dataset used.
-- https://ocw.mit.edu/ — complementary resource for checking terminology, properties or literature context; verify item-level access and reuse terms.
-- Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
+- Committee on Publication Ethics, guidance and resources: https://publicationethics.org/resources (consult the relevant section and verify current version, publication status and item-level reuse terms).
+- MIT Libraries, scholarly publishing and open access resources: https://libraries.mit.edu/scholarly/ (consult the relevant section and verify current version, publication status and item-level reuse terms).
 
-**Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+**Evidence to retain:** A dated proof or research note, peer comments and revisions, source and attribution record, and reproducible computational materials where relevant.
 
 ## Day 15: Dissertation architecture and mathematical exposition
 
 **Learning outcomes:**
-By the end of this session, learners should be able to explain dissertation architecture and mathematical exposition, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
+- Organise a mathematical dissertation around a precise central claim and logical dependency structure.
+- Write definitions, lemmas, propositions and theorems with consistent notation and explicit hypotheses.
+- Present proofs with enough intermediate reasoning for independent verification.
+- Integrate computational evidence without confusing it with deductive proof.
 
 **Core study:**
-Organise definitions, propositions, proof dependencies, figures and computational evidence into a coherent thesis. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+A mathematical dissertation is an argument, not a diary of everything attempted. Its structure should guide the reader from the problem and definitions to the main result, proof dependencies, examples, computational evidence and limitations. The introduction states the question, context, contribution and scope. The preliminaries chapter defines notation and records results that will be used. Main chapters develop lemmas and theorems in a dependency order. A final discussion states what has been established, what remains open and how the work relates to prior literature.
+
+Mathematical exposition requires precision and economy. Every symbol should be defined before or at first use. State domains and quantifiers explicitly. A theorem should have a clear hypothesis-conclusion structure. A proof should explain the strategy, justify non-obvious steps and identify where each hypothesis is used. Avoid phrases such as “obviously” when a reader may need a calculation or lemma. Diagrams and numerical experiments can support intuition, but they do not replace a proof when the claim is universal.
+
+Notation should be stable. Do not use the same symbol for unrelated objects in adjacent sections without warning. Distinguish vectors, scalars, operators, random variables and functions through consistent conventions. Number equations that are referenced later. Use cross-references to avoid repeating long arguments, and include a notation table when the project contains many spaces, indices or parameters.
+
+A strong mathematical submission distinguishes definitions, assumptions, propositions, computational observations and conclusions. It should be possible for another mathematician to locate the exact step on which a claim depends. Where a proof uses an external theorem, name it and verify its hypotheses. Where computation is used, state the domain searched, arithmetic precision, implementation and what the computation does not prove.
 
 **Worked example:**
-Reorder a fragmented proof narrative into a sequence of definitions, lemmas, theorem and consequences. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
+
+Consider a dissertation whose main result is a convergence theorem for an iterative method. A coherent dependency chain might be: define the normed space and iteration map; prove the map is well-defined; establish a contraction estimate; invoke the contraction mapping theorem to obtain a unique fixed point; derive an error bound; then test the bound on a numerical example. The theorem must state that the space is complete and that the map sends the space into itself. The proof should show the contraction constant q satisfies 0≤q<1.
+
+A weak exposition might state “the iteration converges by Banach” without specifying the space, completeness, self-map property or contraction constant. A strong exposition names each hypothesis and points to the lemma that verifies it. The computational example illustrates the rate but is not the proof of convergence.
+
+The example should be checked independently. Re-derive the key expression or conclusion rather than relying on a software output alone. If an invariant, algorithm or proof method is applied outside its assumptions, identify the failure and state what additional condition would be needed.
 
 **Guided practice:**
-Prepare a chapter outline and notation table; test whether each chapter advances the central claim. Work in a supervised seminar or approved computational/laboratory environment. A second learner should challenge controls, provenance and interpretation. Retain the raw record and document every deviation. Wet-lab activity requires supervisor approval and institutional safety procedures.
+
+Take a proof you have written and restructure it into definitions, assumptions, lemma, theorem and proof. Remove undefined notation, add missing hypotheses and mark every invocation of an external result. Ask a peer to identify the first point at which the argument becomes unclear or unsupported.
+
+In peer discussion, challenge one definition, one hypothesis and one inference. Record the response and revise the mathematical statement or exposition where necessary. An unresolved objection should be listed openly rather than hidden in the final draft.
 
 **Independent work:**
-Prepare a 700–1,000 word research note or analytical artefact on dissertation architecture and mathematical exposition. Include question, method, controls, evidence, analysis, uncertainty, limitations, safety/ethics and next step. Cite at least two sources and record the exact chapter, dataset, method or standard used.
 
-**Check:**
-What makes a mathematical exposition readable without sacrificing rigour?
+Prepare a dissertation architecture with a one-paragraph contribution statement, chapter outline, notation table, theorem dependency graph and a sample polished proof. Include a section explaining the role of computational evidence and a limitations statement. Provide a cross-reference plan so that each main theorem can be traced to the definitions and lemmas it requires.
 
-**Self-check answer:**
-Consistent notation, explicit dependencies, motivated definitions and complete proof steps make the argument auditable. A complete answer should show the evidence or calculation, state the conditions under which it holds and identify a limitation or competing explanation.
+Submit a complete mathematical artefact with definitions, exact claims, intermediate reasoning, source attribution and limitations. Preserve code, data or proof scripts where they form part of the evidence. State which conclusions are established deductively and which remain computational or empirical observations.
+
+**Check:** Why is “the result follows by a standard theorem” inadequate in a dissertation proof?
+
+**Self-check answer:** The reader must know which theorem is used, its exact hypotheses, why those hypotheses hold in the current setting and how its conclusion yields the stated result. Without those details, the logical dependency cannot be independently checked.
 
 **Study references:**
-- https://ocw.mit.edu/ — authoritative chemical reference portal; select and cite the exact entry or dataset used.
-- https://dlmf.nist.gov/ — complementary resource for checking terminology, properties or literature context; verify item-level access and reuse terms.
-- Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
+- MIT OpenCourseWare 18.821 Project Laboratory in Mathematics: https://ocw.mit.edu/courses/18-821-project-laboratory-in-mathematics-spring-2008/ (consult the relevant section and verify current version, publication status and item-level reuse terms).
+- Society for Industrial and Applied Mathematics, SIAM Journal on Applied Mathematics: https://www.siam.org/publications/siam-journals/ (consult the relevant section and verify current version, publication status and item-level reuse terms).
 
-**Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+**Evidence to retain:** A dated proof or research note, peer comments and revisions, source and attribution record, and reproducible computational materials where relevant.
 
 ## Day 16: Peer review and response to mathematical criticism
 
