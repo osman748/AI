@@ -15,7 +15,7 @@ const requiredGroups = [
   ["**Check:**"],
   ["**Self-check answer:**"],
   ["**Study references:**"],
-  ["**Evidence", "**Evidence to retain:**"]
+  ["**Evidence"]
 ];
 const forbidden = [/\bTODO\b/i, /\bTBD\b/i, /lorem ipsum/i, /example\.com/i, /coming soon/i];
 let failures = 0;
@@ -42,30 +42,26 @@ for (const year of years) {
       continue;
     }
 
-    const sections = source.split(/^## Day\\s+/m).slice(1);
+    const sections = source.split(/^## Day\s+/m).slice(1);
     const issues = [];
-    if (sections.length !== 20) {
-      issues.push(`expected 20 daily lessons, found ${sections.length}`);
-    }
-    const preamble = source.split(/^## Day\\s+/m, 1)[0];
+    if (sections.length !== 20) issues.push(`expected 20 daily lessons, found ${sections.length}`);
+    const preamble = source.split(/^## Day\s+/m, 1)[0];
     if (appliedScience.has(faculty) && !/safety|supervis|risk assessment|biosafety/i.test(preamble)) {
       issues.push("course introduction lacks safety/supervision boundaries");
     }
 
     for (let index = 0; index < sections.length; index++) {
       const lesson = sections[index];
-      const title = lesson.split("\\n", 1)[0].trim() || `Day ${index + 1}`;
+      const title = lesson.split("\n", 1)[0].trim() || `Day ${index + 1}`;
       totalLessons++;
       if (lesson.length < 2500) issues.push(`${title}: under 2,500 characters (${lesson.length})`);
       for (const group of requiredGroups) {
-        if (!group.some(marker => lesson.includes(marker))) {
-          issues.push(`${title}: missing ${group.join(" or ")}`);
-        }
+        if (!group.some(marker => lesson.includes(marker))) issues.push(`${title}: missing ${group.join(" or ")}`);
       }
-      const urls = [...lesson.matchAll(/https:\\/\\/[^\\s)]+/g)];
+      const urls = [...lesson.matchAll(/https:\/\/[^\s)]+/g)];
       totalHttps += urls.length;
       if (urls.length < 1) issues.push(`${title}: no HTTPS study reference`);
-      if (/http:\\/\\//.test(lesson)) issues.push(`${title}: contains non-HTTPS URL`);
+      if (/http:\/\//.test(lesson)) issues.push(`${title}: contains non-HTTPS URL`);
       for (const pattern of forbidden) {
         if (pattern.test(lesson)) issues.push(`${title}: unfinished-content placeholder detected`);
       }
