@@ -40,7 +40,7 @@ Acceptable hypotheses include routine user activity, authorised automated synchr
 
 ## Instructor-only answer boundary
 
-The justified conclusion is that the synthetic records support limited event correlation. They do not determine the human operator, archive contents or exact transfer. Award marks for disciplined uncertainty, transparent methods and proportionate requests for further authorised evidence—not confident speculation.
+There is no single justified human attribution. The justified conclusion is that the synthetic records support limited event correlation. They do not determine the human operator, archive contents or exact transfer. Award marks for disciplined uncertainty, transparent methods and proportionate requests for further authorised evidence—not confident speculation.
 
 ## Limitations and future practical work
 
