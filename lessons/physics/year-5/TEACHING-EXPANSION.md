@@ -48,7 +48,7 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 
 **Self-check answer:** Small energy denominators make corrections large; the coupled subspace must be diagonalised before applying perturbation theory.
 
-**Study references:** MIT OCW 8.05; Griffiths and Schroeter, Introduction to Quantum Mechanics (library access). Verify edition, lecture coverage and item-level reuse licence.
+**Study references:** MIT OCW 8.05: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/; Griffiths and Schroeter, Introduction to Quantum Mechanics (library access). Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 
@@ -88,7 +88,7 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 
 **Self-check answer:** The scattering matrix must satisfy unitarity for a closed system; approximations violating it may be outside their valid regime.
 
-**Study references:** MIT OCW 8.05; NIST DLMF. Verify edition, lecture coverage and item-level reuse licence.
+**Study references:** MIT OCW 8.05: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/; NIST DLMF: https://dlmf.nist.gov/. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 
@@ -108,7 +108,7 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 
 **Self-check answer:** The tensor-product Hilbert space has dimension 2×2=4, decomposing into one singlet and three triplet states.
 
-**Study references:** MIT OCW 8.05. Verify edition, lecture coverage and item-level reuse licence.
+**Study references:** MIT OCW 8.05: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 
@@ -188,7 +188,7 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 
 **Self-check answer:** Both arise from derivatives of the partition function; response measures how averages change when conjugate parameters vary.
 
-**Study references:** MIT OCW 8.044; NIST DLMF. Verify edition, lecture coverage and item-level reuse licence.
+**Study references:** MIT OCW 8.044: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; NIST DLMF: https://dlmf.nist.gov/. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 
@@ -208,7 +208,7 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 
 **Self-check answer:** Their many-particle states obey different exchange symmetry and occupancy rules, producing different counting statistics.
 
-**Study references:** MIT OCW 8.044; OpenStax University Physics Volume 3. Verify edition, lecture coverage and item-level reuse licence.
+**Study references:** MIT OCW 8.044: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; OpenStax University Physics Volume 3: https://openstax.org/details/books/university-physics-volume-3. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 
@@ -228,7 +228,7 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 
 **Self-check answer:** States deep below the Fermi level are occupied and blocked by Pauli exclusion; thermal excitation mainly affects states within order kBT of the Fermi energy.
 
-**Study references:** MIT OCW 8.044; Ashcroft and Mermin, Solid State Physics (library access). Verify edition, lecture coverage and item-level reuse licence.
+**Study references:** MIT OCW 8.044: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; Ashcroft and Mermin, Solid State Physics (library access). Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 
@@ -408,7 +408,7 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 
 **Self-check answer:** It specifies the model and assumptions, documents numerical methods and parameters, verifies limiting cases, reports uncertainty and avoids claims beyond the approximation.
 
-**Study references:** MIT OCW 8.05; MIT OCW 8.044; NIST DLMF; NumPy and SciPy documentation. Verify edition, lecture coverage and item-level reuse licence.
+**Study references:** MIT OCW 8.05: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/; MIT OCW 8.044: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; NIST DLMF: https://dlmf.nist.gov/; NumPy: https://numpy.org/doc/; SciPy: https://scipy.org/. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 
