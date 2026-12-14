@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test("Nova opens as a multi-faculty university catalogue and learners can enrol", async ({ page }) => {
-  await page.goto("/?view=classroom");
+  await page.goto("/");
   await expect(page.getByRole("heading", { name: "Faculties and programmes" })).toBeVisible();
   await expect(page.getByText("Computer Science", { exact: true }).first()).toBeVisible();
   const course = page.locator(".course-card").filter({ hasText: "Computation and Language Engineering" });
