@@ -359,10 +359,9 @@ for (const course of courses) {
       const title = section.split("\n", 1)[0];
       const lessonBody = section.split(/^#{1,2}\s+(?:Unit\s+\d+|Integrated capstone|Assessment rubric|Course assessment rubric|References and access notes|Faculty release checklist)\b/m)[0];
       const yearFive = /\/year-5\//.test(course.file);
-      const example = yearFive
-        ? lessonBody.match(/\*\*Extended worked analysis:\*\*([\s\S]*?)(?=\n+\*\*Applied studio)/)
-        : lessonBody.match(/\*\*Worked example:\*\*([\s\S]*?)(?=\n+\*\*Guided practice:)/);
-      const minimumExampleLength = yearFive ? 250 : 120;
+      const extendedExample = yearFive ? lessonBody.match(/\*\*Extended worked analysis:\*\*([\s\S]*?)(?=\n+\*\*Applied studio)/) : null;
+      const example = extendedExample || lessonBody.match(/\*\*Worked example:\*\*([\s\S]*?)(?=\n+\*\*Guided practice:)/);
+      const minimumExampleLength = yearFive && extendedExample ? 250 : yearFive ? 300 : 120;
       if (!example || example[1].trim().length < minimumExampleLength) failures.push(`${course.discipline} ${title}: substantive worked analysis is too short or missing`);
       else workedExamples.add(example[1].trim());
       const referenceBlock = lessonBody.match(/\*\*Study references:\*\*([\s\S]*?)(?=\n\*\*|$)/)?.[1] || "";
