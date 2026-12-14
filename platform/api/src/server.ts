@@ -848,9 +848,16 @@ const forumFacultySpaces = [
   { slug: "social-sciences", name: "Social Sciences", kind: "FACULTY", description: "Sociology, psychology, economics, politics, public policy and research methods." }
 ];
 let forumCategoriesPromise: Promise<void> | null = null;
+let forumCategoryCourseCount = -1;
 async function ensureForumCategories() {
-  if (forumCategoriesPromise) return forumCategoriesPromise;
-  forumCategoriesPromise = (async () => {
+  const currentCourseCount = await prisma.course.count();
+  if (forumCategoriesPromise) {
+    if (forumCategoryCourseCount === currentCourseCount) return forumCategoriesPromise;
+    await forumCategoriesPromise;
+    return ensureForumCategories();
+  }
+  forumCategoryCourseCount = currentCourseCount;
+  const initialization = (async () => {
     for (const category of forumFacultySpaces) {
       await prisma.forumCategory.upsert({ where: { slug: category.slug }, create: category, update: { name: category.name, description: category.description, kind: category.kind } });
     }
@@ -863,11 +870,16 @@ async function ensureForumCategories() {
         update: { name: course.title + " — Course discussion", description: "Questions, explanations and peer learning for " + course.title + " (" + course.discipline + ")." }
       });
     }
+    forumCategoryCourseCount = courses.length;
   })();
+  forumCategoriesPromise = initialization;
   try {
-    await forumCategoriesPromise;
+    await initialization;
   } catch (error) {
-    forumCategoriesPromise = null;
+    if (forumCategoriesPromise === initialization) {
+      forumCategoriesPromise = null;
+      forumCategoryCourseCount = -1;
+    }
     throw error;
   }
 }
