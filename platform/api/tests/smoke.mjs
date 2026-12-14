@@ -204,7 +204,7 @@ try {
   assert(learnerTicket.status === "WAITING_FOR_LEARNER" && learnerTicket.messages.length === 3 && learnerTicket.messages.every(message => !message.isInternal), "Learners must see public replies but never internal support notes.");
   await request("/api/support/tickets/" + supportTicketId + "/messages", { method: "POST", token: learnerToken, body: { message: "Thank you. I have confirmed the account email and can sign in now." } });
   const instructorTicketAccess = await fetch(base + "/api/support/tickets/" + supportTicketId + "/messages", { method: "POST", headers: { authorization: "Bearer " + moderatorToken, "content-type": "application/json" }, body: JSON.stringify({ message: "This non-assigned instructor must not read or reply to the ticket." }) });
-  assert(instructorTicketAccess.status === 404, "Non-owner instructors must not access another learner's support ticket.");
+  assert(instructorTicketAccess.status === 404, "Non-assigned instructors must not access another learner support ticket.");
   const adminSupportQueue = await request("/api/admin/support/tickets?status=OPEN&q=" + encodeURIComponent("Mail bridge support integration"), { token: adminToken });
   const adminVisibleTicket = adminSupportQueue.tickets.find(ticket => ticket.id === supportTicketId);
   assert(adminVisibleTicket && adminVisibleTicket.messages.some(message => message.isInternal && message.body.includes("Internal triage note")), "Administrators must see internal notes in the support queue while learners cannot.");
