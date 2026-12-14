@@ -148,7 +148,7 @@ Every calculation must state units, coordinate system, assumptions, load or oper
 
 **Self-check answer:** No. The second law imposes a limit based on heat-source and sink temperatures; friction reduction cannot remove all thermodynamic irreversibility.
 
-**Study references:** OpenStax University Physics Volume 2; NPTEL Thermodynamics. Verify the assigned chapter or module, edition, local standards and reuse licence.
+**Study references:** OpenStax University Physics Volume 2: https://openstax.org/details/books/university-physics-volume-2; NPTEL Thermodynamics: https://nptel.ac.in/courses/112/105/112105266. Verify the assigned chapter or module, edition, local standards and reuse licence.
 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
@@ -368,7 +368,7 @@ Every calculation must state units, coordinate system, assumptions, load or oper
 
 **Self-check answer:** A syntactically valid program can still cause collisions, tool breakage, unsafe motion or incorrect geometry due to offsets and setup errors.
 
-**Study references:** NIST manufacturing resources; MIT OCW manufacturing processes. Verify the assigned chapter or module, edition, local standards and reuse licence.
+**Study references:** NIST manufacturing resources: https://www.nist.gov/manufacturing; MIT OCW manufacturing processes: https://ocw.mit.edu/search/?q=manufacturing. Verify the assigned chapter or module, edition, local standards and reuse licence.
 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
