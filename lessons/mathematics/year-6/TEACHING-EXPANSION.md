@@ -37,7 +37,9 @@ Limits of sequences and countable probability operations require closure under c
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the definitions and hypotheses used for **Measure spaces and sigma-algebras**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 02: Lebesgue measure and measurable functions
+Retain the definitions and hypotheses used for **Measure spaces and sigma-algebras**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 02: Lebesgue measure and measurable functions
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain lebesgue measure and measurable functions, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -68,7 +70,9 @@ Yes. Countable sets such as the rationals have Lebesgue measure zero despite con
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the definitions and hypotheses used for **Lebesgue measure and measurable functions**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 03: Lebesgue integration and convergence theorems
+Retain the definitions and hypotheses used for **Lebesgue measure and measurable functions**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 03: Lebesgue integration and convergence theorems
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain lebesgue integration and convergence theorems, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -99,7 +103,9 @@ A measurable integrable dominating function must bound the absolute values almos
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the definitions and hypotheses used for **Lebesgue integration and convergence theorems**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 04: Lp spaces and norm convergence
+Retain the definitions and hypotheses used for **Lebesgue integration and convergence theorems**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 04: Lp spaces and norm convergence
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain lp spaces and norm convergence, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -130,7 +136,9 @@ Functions equal almost everywhere have the same Lp norm and represent the same e
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the definitions and hypotheses used for **Lp spaces and norm convergence**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 05: Hilbert spaces and orthogonal projection
+Retain the definitions and hypotheses used for **Lp spaces and norm convergence**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 05: Hilbert spaces and orthogonal projection
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain hilbert spaces and orthogonal projection, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -161,7 +169,9 @@ The error is orthogonal to the subspace, giving the unique minimum-distance proj
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the definitions and hypotheses used for **Hilbert spaces and orthogonal projection**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 06: Bounded operators and spectral foundations
+Retain the definitions and hypotheses used for **Hilbert spaces and orthogonal projection**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 06: Bounded operators and spectral foundations
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain bounded operators and spectral foundations, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -192,7 +202,9 @@ In infinite-dimensional spaces, the operator may fail to be invertible even when
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the definitions and hypotheses used for **Bounded operators and spectral foundations**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 07: Weak convergence and compactness
+Retain the definitions and hypotheses used for **Bounded operators and spectral foundations**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 07: Weak convergence and compactness
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain weak convergence and compactness, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -223,7 +235,9 @@ No. An orthonormal sequence converges weakly to zero in a Hilbert space but its 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the definitions and hypotheses used for **Weak convergence and compactness**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 08: Algebraic topology and fundamental groups
+Retain the definitions and hypotheses used for **Weak convergence and compactness**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 08: Algebraic topology and fundamental groups
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain algebraic topology and fundamental groups, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -254,7 +268,9 @@ It detects loop classes that cannot be continuously contracted to a point while 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the definitions and hypotheses used for **Algebraic topology and fundamental groups**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 09: Covering spaces and homology intuition
+Retain the definitions and hypotheses used for **Algebraic topology and fundamental groups**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 09: Covering spaces and homology intuition
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain covering spaces and homology intuition, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -285,7 +301,9 @@ It converts topological structure into algebraic invariants that can be computed
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the definitions and hypotheses used for **Covering spaces and homology intuition**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 10: Smooth manifolds and coordinate charts
+Retain the definitions and hypotheses used for **Covering spaces and homology intuition**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 10: Smooth manifolds and coordinate charts
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain smooth manifolds and coordinate charts, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -316,7 +334,9 @@ A different chart may remove the coordinate failure; intrinsic smoothness is ind
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the definitions and hypotheses used for **Smooth manifolds and coordinate charts**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 11: Tangent and cotangent bundles
+Retain the definitions and hypotheses used for **Smooth manifolds and coordinate charts**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 11: Tangent and cotangent bundles
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain tangent and cotangent bundles, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -347,7 +367,9 @@ Vectors transform by the Jacobian; covectors transform by the inverse transpose 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the definitions and hypotheses used for **Tangent and cotangent bundles**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 12: Differential forms and Stokes' theorem
+Retain the definitions and hypotheses used for **Tangent and cotangent bundles**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 12: Differential forms and Stokes' theorem
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain differential forms and stokes' theorem, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -378,7 +400,9 @@ The induced boundary orientation determines the sign of the integral and must be
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the definitions and hypotheses used for **Differential forms and Stokes' theorem**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 13: Riemannian metrics and geodesics
+Retain the definitions and hypotheses used for **Differential forms and Stokes' theorem**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 13: Riemannian metrics and geodesics
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain riemannian metrics and geodesics, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -409,7 +433,9 @@ No. They are locally stationary paths; global minimality can fail beyond cut loc
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the definitions and hypotheses used for **Riemannian metrics and geodesics**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 14: Curvature and geometric invariants
+Retain the definitions and hypotheses used for **Riemannian metrics and geodesics**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 14: Curvature and geometric invariants
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain curvature and geometric invariants, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -440,7 +466,9 @@ Intrinsic curvature is determined by the metric and can be measured within the s
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the definitions and hypotheses used for **Curvature and geometric invariants**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 15: Variational methods and Euler–Lagrange equations
+Retain the definitions and hypotheses used for **Curvature and geometric invariants**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 15: Variational methods and Euler–Lagrange equations
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain variational methods and euler–lagrange equations, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -471,7 +499,9 @@ No. It gives a stationary condition; second variation and global comparison are 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the definitions and hypotheses used for **Variational methods and Euler–Lagrange equations**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 16: Functional analysis for PDE weak solutions
+Retain the definitions and hypotheses used for **Variational methods and Euler–Lagrange equations**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 16: Functional analysis for PDE weak solutions
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain functional analysis for pde weak solutions, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -502,7 +532,9 @@ Weak derivatives are defined through integration against test functions, allowin
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the definitions and hypotheses used for **Functional analysis for PDE weak solutions**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 17: Convex optimisation and duality
+Retain the definitions and hypotheses used for **Functional analysis for PDE weak solutions**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 17: Convex optimisation and duality
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain convex optimisation and duality, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -533,7 +565,9 @@ Under suitable regularity conditions such as Slater's condition for many convex 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the definitions and hypotheses used for **Convex optimisation and duality**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 18: Stochastic processes and martingale methods
+Retain the definitions and hypotheses used for **Convex optimisation and duality**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 18: Stochastic processes and martingale methods
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain stochastic processes and martingale methods, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -564,7 +598,9 @@ No. Additional boundedness or integrability conditions are required; otherwise t
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the definitions and hypotheses used for **Stochastic processes and martingale methods**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 19: Numerical functional analysis and inverse stability
+Retain the definitions and hypotheses used for **Stochastic processes and martingale methods**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 19: Numerical functional analysis and inverse stability
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain numerical functional analysis and inverse stability, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -595,7 +631,9 @@ The inverse operator may be unbounded or ill-conditioned, amplifying components 
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain the definitions and hypotheses used for **Numerical functional analysis and inverse stability**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 20: Integrated mathematical research investigation
+Retain the definitions and hypotheses used for **Numerical functional analysis and inverse stability**, a complete derivation or counterexample, boundary-case checks, and a reproducible notebook with software version, precision and parameters where computation is used. Label proof, conjecture and numerical observation separately. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 20: Integrated mathematical research investigation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain integrated mathematical research investigation, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
