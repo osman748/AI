@@ -40,6 +40,8 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Further inquiry:** Identify one alternative identification strategy and explain which assumption it would replace or add.
 
+**Reporting note:** Label the estimand and target population in the first paragraph of any result summary.
+
 ## Day 02: Regression, confounding and model specification
 
 **Learning outcomes:** Interpret linear regression; distinguish confounding from mediation; evaluate functional form and omitted-variable bias.
@@ -67,6 +69,8 @@ Every study must define its target population, unit of analysis, time period, es
 **Specification check:** Compare the coefficient interpretation across models and explain whether the functional form is justified. Report robust or clustered uncertainty only when the sampling and dependence structure support it.
 
 **Further inquiry:** Re-estimate with a defensible alternative specification and explain whether the substantive conclusion changes.
+
+**Reporting note:** Include the unit of analysis and uncertainty estimate beside every coefficient.
 
 ## Day 03: Randomised experiments and field-trial design
 
@@ -96,6 +100,8 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Further inquiry:** Identify one implementation failure that would make the intention-to-treat estimate difficult to interpret.
 
+**Reporting note:** Report assignment, attrition and deviations from the pre-specified protocol.
+
 ## Day 04: Quasi-experiments: difference-in-differences and event studies
 
 **Learning outcomes:** Explain difference-in-differences; state parallel-trends assumptions; interpret event-study coefficients cautiously.
@@ -123,6 +129,8 @@ Every study must define its target population, unit of analysis, time period, es
 **Identification check:** Explain why treated and comparison groups would have followed parallel trends without the policy. A short pre-period or non-significant test cannot establish this counterfactual assumption.
 
 **Further inquiry:** Compare a second comparison group and explain whether it makes the parallel-trends assumption more plausible.
+
+**Reporting note:** Display the pre-period evidence and identify the comparison group explicitly.
 
 ## Day 05: Instrumental variables, regression discontinuity and natural experiments
 
@@ -152,6 +160,8 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Further inquiry:** Identify an observable implication of the exclusion or continuity assumption and a limitation of that diagnostic.
 
+**Reporting note:** State the local nature of the estimate and the assumptions behind it.
+
 ## Day 06: Survey sampling, weighting and measurement error
 
 **Learning outcomes:** Distinguish probability and non-probability samples; calculate basic weights; assess nonresponse and measurement error.
@@ -179,6 +189,8 @@ Every study must define its target population, unit of analysis, time period, es
 **Sampling check:** Distinguish sampling error from coverage, non-response and measurement error. Weighting corrects only the imbalances addressed by its model and cannot repair every missing group.
 
 **Further inquiry:** Identify a population missing from the frame and explain how its exclusion changes the target of inference.
+
+**Reporting note:** Report the sampling frame, weights and field dates with the estimate.
 
 ## Day 07: Qualitative research, ethnography and interpretive validity
 
@@ -208,6 +220,8 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Further inquiry:** Explain how a different researcher relationship could change the interview or observation record.
 
+**Reporting note:** Separate participant words, field observation and researcher interpretation.
+
 ## Day 08: Mixed methods and integration
 
 **Learning outcomes:** Distinguish convergent, explanatory sequential and exploratory sequential designs; plan how qualitative and quantitative evidence will be integrated.
@@ -235,6 +249,8 @@ Every study must define its target population, unit of analysis, time period, es
 **Integration check:** Explain why the methods are complementary and how contradictory findings change the research question. A joint display should preserve each method's distinct evidence standard.
 
 **Further inquiry:** Identify a discrepancy that should lead to revising the research question rather than selecting only the preferred result.
+
+**Reporting note:** Explain how each method changes the interpretation of the other.
 
 ## Day 09: Measurement, construct validity and scale development
 
@@ -264,6 +280,8 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Further inquiry:** Test whether the indicator has the same meaning across two groups and identify the evidence needed for invariance.
 
+**Reporting note:** State the indicator definition and its cross-group limitations.
+
 ## Day 10: Social stratification, inequality and intersectionality
 
 **Learning outcomes:** Compare income, wealth and multidimensional inequality; explain intersectionality and limits of aggregate indicators.
@@ -291,6 +309,8 @@ Every study must define its target population, unit of analysis, time period, es
 **Equity check:** Define the categories with participants' context in mind and avoid treating them as natural or exhaustive. Suppress small cells where disclosure could identify individuals.
 
 **Further inquiry:** Explain how a different category definition could alter the observed intersectional pattern.
+
+**Reporting note:** Protect identities where small-cell combinations could reveal a person.
 
 ## Day 11: Migration, urbanisation and population change
 
@@ -320,6 +340,8 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Further inquiry:** Identify one additional denominator or contextual variable needed to interpret the migration flow responsibly.
 
+**Reporting note:** Keep aggregate patterns separate from claims about individuals.
+
 ## Day 12: Political economy, institutions and development
 
 **Learning outcomes:** Analyse institutions, incentives and power in development; distinguish growth, structural transformation and human development.
@@ -347,6 +369,8 @@ Every study must define its target population, unit of analysis, time period, es
 **Political-economy check:** Identify the evidence supporting each actor's incentive and influence. A distributional hypothesis should not be presented as a verified account of intent.
 
 **Further inquiry:** Identify a source that could challenge the assumed incentive or influence of one actor.
+
+**Reporting note:** Attribute claims about interests and incentives to the supporting evidence.
 
 ## Day 13: Public policy design, implementation and evaluation
 
@@ -376,6 +400,8 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Further inquiry:** Propose a follow-up measure that tests whether the observed output led to a meaningful outcome.
 
+**Reporting note:** Report outcomes and unintended consequences, not output counts alone.
+
 ## Day 14: Governance, accountability and corruption research
 
 **Learning outcomes:** Compare vertical, horizontal and social accountability; analyse corruption risks without assuming every irregularity has the same cause.
@@ -403,6 +429,8 @@ Every study must define its target population, unit of analysis, time period, es
 **Integrity check:** Separate public documentation, audit findings, allegations and legal determinations. Use neutral language and cite the exact record.
 
 **Further inquiry:** Identify a public record that could resolve an ambiguity without repeating an unverified allegation.
+
+**Reporting note:** Use neutral language and link each conclusion to a verifiable record.
 
 ## Day 15: Social movements, collective action and civil society
 
@@ -432,6 +460,8 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Further inquiry:** Compare offline participation data with online visibility and explain how each misses different forms of action.
 
+**Reporting note:** State what the participation measure does not capture.
+
 ## Day 16: Computational social science and digital trace data
 
 **Learning outcomes:** Assess digital trace data; explain platform selection bias, privacy and algorithmic mediation; distinguish prediction from explanation.
@@ -459,6 +489,8 @@ Every study must define its target population, unit of analysis, time period, es
 **Privacy check:** Public accessibility does not remove privacy obligations. Minimise collection, avoid user-level profiling and explain how platform algorithms shape the available sample.
 
 **Further inquiry:** Identify a privacy-preserving aggregation level that still answers the research question.
+
+**Reporting note:** Describe the privacy risk and the chosen aggregation level.
 
 ## Day 17: Statistics, uncertainty and transparent inference
 
@@ -488,6 +520,8 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Further inquiry:** Explain how the result changes under a different reasonable confidence level or effect-size threshold.
 
+**Reporting note:** Report uncertainty and practical significance together.
+
 ## Day 18: Research ethics, privacy and community accountability
 
 **Learning outcomes:** Apply informed consent, confidentiality, data minimisation and risk-benefit review; explain power and reciprocity in community research.
@@ -516,6 +550,8 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Further inquiry:** Identify the point at which a secondary use of the dataset would require new consent or ethics review.
 
+**Reporting note:** Document consent scope, retention and secondary-use restrictions.
+
 ## Day 19: Comparative politics, institutions and policy implementation
 
 **Learning outcomes:** Compare political institutions across cases; distinguish most-similar and most-different case designs; analyse policy implementation and institutional variation.
@@ -543,6 +579,8 @@ Every study must define its target population, unit of analysis, time period, es
 **Comparison check:** Explain how historical and institutional context affects the meaning of each indicator. Comparable labels do not guarantee equivalent constructs or policy environments.
 
 **Further inquiry:** Identify a historical difference that limits the comparability of the two cases.
+
+**Reporting note:** State the contextual limits of the comparison.
 
 ## Day 20: Integrated causal policy and social-research capstone
 
@@ -598,3 +636,5 @@ Hernán and Robins' Causal Inference: What If is freely available online. OpenIn
 **Synthesis check:** Mark which conclusions depend on assumptions and which are directly observed. Recommendations should be proportionate to evidence quality and disclose unresolved uncertainty.
 
 **Further inquiry:** State one recommendation that should be deferred until the missing evidence is obtained.
+
+**Reporting note:** Distinguish evidence-based recommendation from provisional proposal.
