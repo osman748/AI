@@ -1954,6 +1954,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Business review:** Check that recognition, measurement and disclosure follow the stated accounting framework. Preserve source documents and explain estimates that materially affect reported performance.
 
 **Further analysis:** Identify one accounting estimate that could materially change the result and explain the supporting evidence required.
+
+**Reproducibility record:** Preserve the data source, calculation, period, assumptions and decision rule so the analysis can be independently reviewed.
 ## Business & Management · Day 02: Managerial accounting and decisions
 **Learning outcomes:** use contribution margin, break-even and relevant-cost reasoning.
 **Core study:** Decision models separate fixed and variable costs within a relevant range. Sunk costs should not determine forward-looking choices.
@@ -1976,6 +1978,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Business review:** State the relevant cost range and capacity assumption. A short-run contribution decision should not be presented as a complete long-run pricing policy.
 
 **Further analysis:** Compare the special-order decision with a long-run capacity decision and explain how fixed costs change relevance.
+
+**Reproducibility record:** Preserve the data source, calculation, period, assumptions and decision rule so the analysis can be independently reviewed.
 ## Business & Management · Day 03: Corporate finance and investment appraisal
 **Learning outcomes:** explain time value of money, NPV and risk.
 **Core study:** Discounted cash flow compares cash flows at a common valuation date. Forecast uncertainty and discount-rate assumptions matter.
@@ -1998,6 +2002,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Business review:** Separate price, volume, mix and efficiency effects. Explain how incentive design could encourage cost shifting or reduced quality.
 
 **Further analysis:** Propose a balanced performance measure that would reveal quality or service damage hidden by the cost variance.
+
+**Reproducibility record:** Preserve the data source, calculation, period, assumptions and decision rule so the analysis can be independently reviewed.
 ## Business & Management · Day 04: Marketing research and customer insight
 **Learning outcomes:** design ethical customer research and distinguish stated preference from behaviour.
 **Core study:** Segmentation and positioning require evidence. Surveys, interviews and behavioural data each have biases and limits.
@@ -2020,6 +2026,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Business review:** Define the market and time horizon before interpreting elasticity. A short-run response may differ from a long-run response as substitutes emerge.
 
 **Further analysis:** Identify a substitute or time horizon that could reverse the demand response.
+
+**Reproducibility record:** Preserve the data source, calculation, period, assumptions and decision rule so the analysis can be independently reviewed.
 ## Business & Management · Day 05: Operations and process improvement
 **Learning outcomes:** model process flow, capacity and bottlenecks.
 **Core study:** Throughput is constrained by bottlenecks; local efficiency improvements can worsen overall flow if they shift queues.
@@ -2042,6 +2050,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Business review:** Market labels are simplified analytical tools. Explain the geographic and product boundaries and any regulation or platform effects.
 
 **Further analysis:** Explain how a new entrant or regulatory change could alter the market boundary.
+
+**Reproducibility record:** Preserve the data source, calculation, period, assumptions and decision rule so the analysis can be independently reviewed.
 ## Business & Management · Day 06: Supply chains and procurement
 **Learning outcomes:** evaluate suppliers, inventory and resilience.
 **Core study:** Supply chains trade off cost, lead time, quality, resilience and environmental impact. Procurement requires transparent criteria and conflict-of-interest controls.
@@ -2064,6 +2074,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Business review:** Use current, dated macroeconomic sources and distinguish nominal from real values. Avoid attributing every business outcome to one macro indicator.
 
 **Further analysis:** Compare a second macro data source and explain any difference in revision or definition.
+
+**Reproducibility record:** Preserve the data source, calculation, period, assumptions and decision rule so the analysis can be independently reviewed.
 ## Business & Management · Day 07: Strategy and competitive analysis
 **Learning outcomes:** assess industry structure, capabilities and strategic fit.
 **Core study:** Frameworks organise inquiry but do not replace evidence. Competitive advantage depends on capabilities and context, not slogans.
@@ -2086,6 +2098,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Business review:** Define the segment using proportionate evidence and avoid sensitive profiling. Check whether the value proposition is viable after service and retention costs.
 
 **Further analysis:** Identify one retention or service cost that changes the economics of the target segment.
+
+**Reproducibility record:** Preserve the data source, calculation, period, assumptions and decision rule so the analysis can be independently reviewed.
 ## Business & Management · Day 08: People management and organisational behaviour
 **Learning outcomes:** analyse motivation, teams, performance and organisational culture.
 **Core study:** Management practices interact with incentives, power, job design and psychological safety. Avoid universal claims from narrow studies.
@@ -2108,6 +2122,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Business review:** Explain the sample, question wording and behavioural evidence. Self-reported intentions can differ from actual purchasing decisions.
 
 **Further analysis:** Design a test that compares stated preference with observed behaviour while protecting customer privacy.
+
+**Reproducibility record:** Preserve the data source, calculation, period, assumptions and decision rule so the analysis can be independently reviewed.
 ## Business & Management · Day 09: Entrepreneurship and business-model validation
 **Learning outcomes:** test assumptions before committing resources.
 **Core study:** A business model links customers, value, delivery and revenue. Experiments should test the riskiest assumptions at low cost.
@@ -2130,6 +2146,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Business review:** Use consistent job-related criteria and protect applicant and employee data. Verify current employment and accessibility obligations before implementation.
 
 **Further analysis:** Identify a fair selection safeguard and explain how an adverse-impact review would be conducted.
+
+**Reproducibility record:** Preserve the data source, calculation, period, assumptions and decision rule so the analysis can be independently reviewed.
 ## Business & Management · Day 10: Governance, law and responsible conduct
 **Learning outcomes:** identify governance duties, conflicts and compliance questions.
 **Core study:** Governance assigns oversight and accountability. Legal requirements vary by jurisdiction and must be checked against current official sources.
@@ -2152,6 +2170,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Business review:** Consider culture, role clarity and worker wellbeing alongside output. Do not assume one leadership approach fits every team.
 
 **Further analysis:** Identify a team-level feedback measure that can reveal psychological safety and role clarity.
+
+**Reproducibility record:** Preserve the data source, calculation, period, assumptions and decision rule so the analysis can be independently reviewed.
 ## Business & Management · Day 11: Digital business, analytics and sustainability
 **Learning outcomes:** use metrics responsibly and assess digital operating risks.
 **Core study:** Metrics can create perverse incentives. Data governance, cybersecurity, accessibility and lifecycle impacts are part of digital strategy.
@@ -2174,6 +2194,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Business review:** Measure customer quality and process reliability as well as throughput. A local efficiency improvement may shift delays or defects elsewhere.
 
 **Further analysis:** Compare the process change with a second system-level measure to detect displaced defects or delays.
+
+**Reproducibility record:** Preserve the data source, calculation, period, assumptions and decision rule so the analysis can be independently reviewed.
 ## Business & Management · Day 12: Integrated venture and management portfolio
 **Learning outcomes:** integrate customer evidence, operations, finance, governance and impact.
 **Core study:** A credible plan separates verified facts, estimates and hypotheses; includes downside scenarios and clear decision gates.
@@ -2203,6 +2225,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Business review:** State the demand distribution, lead-time range and service target. Supplier risk and resilience may justify inventory that appears inefficient in a simple cost model.
 
 **Further analysis:** Test a disruption scenario and explain which supplier dependency is most consequential.
+
+**Reproducibility record:** Preserve the data source, calculation, period, assumptions and decision rule so the analysis can be independently reviewed.
 ## Mathematics · Day 13: Multivariable optimisation and constraints: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of multivariable optimisation and constraints; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3854,6 +3878,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Business review:** A venture test should be designed to disconfirm the riskiest assumption. Positive comments are not equivalent to willingness to pay.
 
 **Further analysis:** Define a stop/go threshold before running the test and explain what result would falsify the idea.
+
+**Reproducibility record:** Preserve the data source, calculation, period, assumptions and decision rule so the analysis can be independently reviewed.
 ## Business & Management · Day 14: Capital budgeting and net present value: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of capital budgeting and net present value; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3882,6 +3908,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Business review:** Validate customer, revenue and cost assumptions independently. A business-model canvas is a hypothesis map, not a forecast or proof of demand.
 
 **Further analysis:** Identify the revenue assumption most sensitive to customer churn and propose a validation method.
+
+**Reproducibility record:** Preserve the data source, calculation, period, assumptions and decision rule so the analysis can be independently reviewed.
 ## Business & Management · Day 15: Market segmentation and positioning: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of market segmentation and positioning; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3910,6 +3938,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Business review:** State nominal/real rate, compounding convention and timing. The calculation is educational and does not constitute a recommendation to invest.
 
 **Further analysis:** Recalculate the value under a second inflation scenario and explain the real-return difference.
+
+**Reproducibility record:** Preserve the data source, calculation, period, assumptions and decision rule so the analysis can be independently reviewed.
 ## Business & Management · Day 16: Operations bottlenecks and quality control: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of operations bottlenecks and quality control; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3938,6 +3968,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Business review:** Forecast uncertainty and project risk should inform the discount rate. Avoid false precision in cash-flow estimates.
 
 **Further analysis:** Identify the assumption with the greatest NPV sensitivity and how a better estimate could be obtained.
+
+**Reproducibility record:** Preserve the data source, calculation, period, assumptions and decision rule so the analysis can be independently reviewed.
 ## Business & Management · Day 17: Supply-chain risk and inventory policy: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of supply-chain risk and inventory policy; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3966,6 +3998,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Business review:** Legal obligations depend on jurisdiction and facts and can change. The exercise is not legal advice and must not be used as a filing or contract template.
 
 **Further analysis:** Identify the current Ghanaian authority or qualified professional source needed to verify the issue.
+
+**Reproducibility record:** Preserve the data source, calculation, period, assumptions and decision rule so the analysis can be independently reviewed.
 ## Business & Management · Day 18: Human-resource performance and inclusion: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of human-resource performance and inclusion; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -3994,6 +4028,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Business review:** Governance requires effective challenge, disclosure and enforcement. A formal code is not enough if incentives or reporting channels undermine it.
 
 **Further analysis:** Propose an independent control owner and a measurable indicator of remediation effectiveness.
+
+**Reproducibility record:** Preserve the data source, calculation, period, assumptions and decision rule so the analysis can be independently reviewed.
 ## Business & Management · Day 19: Corporate governance and business ethics: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of corporate governance and business ethics; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -4022,6 +4058,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Business review:** Define the lifecycle boundary and functional unit and disclose estimates. Avoid claiming net positive impact without complete and credible evidence.
 
 **Further analysis:** Recalculate the impact under a different functional unit or energy source.
+
+**Reproducibility record:** Preserve the data source, calculation, period, assumptions and decision rule so the analysis can be independently reviewed.
 ## Business & Management · Day 20: Strategy execution and performance measurement: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of strategy execution and performance measurement; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -4050,3 +4088,5 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Business review:** Separate empirical findings, ethical judgement and recommendation. Identify the qualified professional review required for real-world decisions.
 
 **Further analysis:** Identify a counterargument and explain what new evidence would cause the recommendation to change.
+
+**Reproducibility record:** Preserve the data source, calculation, period, assumptions and decision rule so the analysis can be independently reviewed.
