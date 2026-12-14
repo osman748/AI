@@ -409,6 +409,15 @@ Let $a_1=1$ and $a_{n+1}=\sqrt{2+a_n}$. Show inductively that 1≤a_n≤2 and th
 
 **Evidence:** An induction proof, monotonicity argument and limit calculation.
 
+
+**Second worked example — monotone convergence with an explicit limit:**
+
+Let a₁=1 and a_(n+1)=√(2+a_n). First show 1≤a_n≤2 by induction. If 1≤a_n≤2, then 1≤√(2+a_n)≤2. Next show the sequence increases: for 1≤a_n<2, the inequality √(2+a_n)>a_n is equivalent, after squaring positive quantities, to 2+a_n>a_n², or (2−a_n)(a_n+1)>0. Since the sequence is increasing and bounded above, it converges to L. Passing to the limit gives L=√(2+L); solving L²−L−2=0 and using L≥1 gives L=2.
+
+**Subsequence distinction:** The sequence (−1)^n is bounded but does not converge. Its even subsequence converges to 1 and its odd subsequence converges to −1. Bolzano–Weierstrass guarantees at least one convergent subsequence for every bounded real sequence; it does not guarantee convergence of the full sequence.
+
+**Common misconception:** Monotonicity alone is insufficient. An increasing sequence may diverge to +∞. The boundedness hypothesis is what ensures a finite real limit.
+
 ## Day 12: Series, comparison and absolute convergence
 
 **Learning outcomes:**
@@ -435,6 +444,15 @@ For $\sum_{n=1}^\infty1/n^2$, compare with the p-series criterion p=2>1; the ser
 **Study references:** MIT OpenCourseWare, 18.100B Real Analysis (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/; OpenStax Calculus Volume 2 (free online textbook; see book-page licence): https://openstax.org/details/books/calculus-volume-2.
 
 **Evidence:** A convergence-test decision tree with hypotheses stated beside each test.
+
+
+**Second worked example — comparison with a p-series:**
+
+Consider Σ n/(n³+1). For n≥1, n³+1≥n³, so 0≤n/(n³+1)≤1/n². Since Σ1/n² converges, the comparison test proves that the given series converges. The comparison must be in the correct direction: a smaller nonnegative term sequence is controlled by a known convergent series. For divergence, compare from below with a known divergent series.
+
+**Absolute versus conditional convergence:** The alternating harmonic series Σ(−1)^(n+1)/n converges by the alternating-series test because 1/n decreases to zero. Its absolute series Σ1/n diverges. Therefore it is conditionally convergent. Absolute convergence is stronger and is preserved under rearrangement in ways conditional convergence is not; do not assume that reordering a conditionally convergent series preserves its sum.
+
+**Common misconception:** The condition a_n→0 is necessary but not sufficient for Σa_n to converge. The harmonic series is the standard counterexample. The ratio test is also inconclusive when its limiting ratio equals one.
 
 ## Day 13: Power series and radius of convergence
 
@@ -463,6 +481,15 @@ For $\sum x^n/n$, n≥1, the ratio test gives radius R=1. At x=1 the harmonic se
 
 **Evidence:** A complete radius-and-endpoint analysis.
 
+
+**Second worked example — endpoint analysis:**
+
+For Σ (x−2)^n/3^n, the ratio test gives radius R=3. The series converges absolutely when |x−2|<3 and diverges when |x−2|>3. At x=5, the series becomes Σ1, which diverges. At x=−1, it becomes Σ(−1)^n, whose terms do not tend to zero, so it also diverges. The interval of convergence is therefore (−1,5). The radius alone does not determine whether either endpoint is included.
+
+**Why termwise operations are controlled:** Inside the open interval of convergence, a power series converges uniformly on every compact subinterval strictly inside the radius. This local uniform convergence supports termwise differentiation and integration under the relevant theorems. Endpoint behaviour can differ and must be analysed separately. Differentiating or integrating a formal series outside its convergence region is not justified by symbolic manipulation alone.
+
+**Common misconception:** A power series may converge at one endpoint and diverge at the other. Always test each endpoint in the original series, not merely the ratio-test expression.
+
 ## Day 14: Uniform convergence and interchange of limits
 
 **Learning outcomes:**
@@ -489,6 +516,17 @@ On [0,1], let f_n(x)=x^n. Pointwise, f_n(x) tends to 0 for x<1 and to 1 at x=1. 
 **Study references:** MIT OpenCourseWare, 18.100B Real Analysis (free-to-read course materials; verify item-level licence): https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/; OpenStax Calculus Volume 2 (free online textbook; see book-page licence): https://openstax.org/details/books/calculus-volume-2.
 
 **Evidence:** A pointwise-versus-uniform comparison with a rigorous counterexample.
+
+
+**Second worked example — the M-test:**
+
+Consider Σ x^n/2^n on [0,1]. For every x in the interval, |x^n/2^n|≤1/2^n. Since Σ1/2^n converges, the Weierstrass M-test proves uniform convergence on [0,1]. Each partial sum is continuous, so the uniform limit is continuous. The series can also be summed as 1/(1−x/2) on this interval. The uniform bound controls the tail independently of x.
+
+By contrast, f_n(x)=x^n on [0,1] converges pointwise to a function that is zero on [0,1) and one at x=1. The limit is discontinuous, whereas every f_n is continuous. This proves that pointwise limits need not preserve continuity and therefore illustrates why uniform convergence is a stronger hypothesis.
+
+**Interchanging operations:** Uniform convergence can justify passage of a limit through an integral on a compact interval under standard hypotheses. Differentiation is more delicate: uniform convergence of f_n alone is not enough to conclude that derivatives converge to the derivative of the limit. A common theorem also requires convergence of derivatives at a point and suitable uniform convergence of the derivative sequence.
+
+**Common misconception:** Do not interchange limits, integrals or derivatives merely because the expressions look similar. State the theorem and verify its exact hypotheses.
 
 ## Day 15: Integrated sequence and series investigation
 
@@ -520,6 +558,17 @@ Investigate $\sum_{n=1}^\infty(-1)^{n+1}/\sqrt n$. The terms decrease to zero, s
 ---
 
 # Unit 4 — Differentiation, integration and synthesis
+
+
+**Second worked example — alternating-series error estimate:**
+
+Let S=Σ(−1)^(n+1)/n. The alternating-series test establishes convergence because 1/n decreases to zero. The remainder after N terms satisfies |S−S_N|≤1/(N+1). To guarantee an absolute error below 0.001, it is sufficient to choose N so that 1/(N+1)<0.001, for example N=1000. This is a rigorous error bound, not an estimate inferred from two numerical partial sums.
+
+Compare this with a conditionally convergent series whose terms do not decrease monotonically from the beginning. The alternating-series test may not apply until a finite initial segment is removed; that finite segment does not affect convergence, but the tail must satisfy the theorem's hypotheses. A numerical experiment should report both the partial sum and a mathematically justified remainder bound where available.
+
+**Integrated proof strategy:** First test whether the terms tend to zero. If not, the series diverges immediately. If they do, inspect sign, monotonicity, comparison structure and ratio behaviour. Choose a test whose hypotheses can be proved. If a test is inconclusive, do not report it as a proof; choose another method or state that the investigation remains unresolved.
+
+**Common misconception:** A small difference between two computed partial sums does not prove that the infinite tail is small. Use a theorem-based remainder estimate or a justified numerical error bound.
 
 ## Day 16: Differentiability and the derivative as a limit
 
