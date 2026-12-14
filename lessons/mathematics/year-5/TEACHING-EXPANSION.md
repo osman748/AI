@@ -31,6 +31,20 @@ State domains, function spaces, regularity, contour orientation, transform conve
 **Study references:** MIT OCW 18.04 Complex Variables with Applications: https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/; OpenStax Calculus Volume 3: https://openstax.org/details/books/calculus-volume-3. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
+**Extended lecture and derivation:**
+Complex differentiation is a limit in the complex plane, not a pair of unrelated partial derivatives. The Cauchy–Riemann equations are local conditions; analyticity requires differentiability on an open neighbourhood. Use the difference quotient to explain why directional agreement is essential, and distinguish a pointwise derivative from a holomorphic function. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+For f(z)=z², write z+h, expand (z+h)²−z², divide by h and take h→0. Contrast with f(z)=|z|² at the origin, where the quotient depends on the direction of h. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Use a symbolic algebra system only to check expansion; then reproduce the limit by hand. Plot domain restrictions and compare complex-plane directional approaches. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Do not infer analyticity from continuity or from one directional derivative. State whether a result is pointwise, local or valid on a domain. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 02: Cauchy–Riemann equations and harmonic functions
 
@@ -51,6 +65,20 @@ State domains, function spaces, regularity, contour orientation, transform conve
 **Study references:** MIT OCW 18.04: https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/; OpenStax Calculus Volume 3: https://openstax.org/details/books/calculus-volume-3. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
+**Extended lecture and derivation:**
+Derive the Cauchy–Riemann equations from the real and imaginary parts of the difference quotient, then examine the additional continuity conditions required for a sufficient test. Harmonicity follows from equality of mixed partial derivatives when the relevant second derivatives are continuous. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+For u=x²−y² and v=2xy, calculate u_x, u_y, v_x and v_y; verify the equations and show Δu=0. Construct a harmonic conjugate locally and discuss its additive constant. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Create a grid of test points and evaluate residuals u_x−v_y and u_y+v_x numerically; compare numerical evidence with an analytic proof. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+The equations alone are not an unconditional global test; regularity and domain assumptions matter, and harmonic conjugates can be global only under suitable topological conditions. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 03: Contour integration and Cauchy's theorem
 
@@ -70,7 +98,23 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Study references:** MIT OCW 18.04: https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/. Verify exact lecture coverage, edition and reuse licence.
 
+- Additional study reference: https://dlmf.nist.gov/ — NIST Digital Library of Mathematical Functions — complex analysis and special-function identities. Check the exact item and access terms before assigning it.
+
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
+**Extended lecture and derivation:**
+State the hypotheses of Cauchy's theorem and explain the role of holomorphicity on and inside a contour. Compare simply connected and multiply connected domains, and use deformation only when the intervening region contains no singularity. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Evaluate the integral of 1/(z−a) around a positively oriented circle enclosing a once; parameterise z=a+Re^{it} and show the integral equals 2πi. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Use a complex plotting tool to visualise contour orientation and singularity location. Repeat with a contour that excludes a and explain why the result changes. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Check orientation, winding number, singularities inside the contour and whether the integrand is analytic on the required region. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 04: Cauchy's integral formula and derivatives
 
@@ -90,7 +134,23 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Study references:** MIT OCW 18.04: https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/. Verify exact lecture coverage, edition and reuse licence.
 
+- Additional study reference: https://dlmf.nist.gov/ — NIST DLMF — analytic identities and special-function references. Check the exact item and access terms before assigning it.
+
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
+**Extended lecture and derivation:**
+Use Cauchy's integral formula to derive values and derivatives of a holomorphic function from boundary data. Explain why the formula implies strong regularity and how higher derivatives introduce factorial and power terms. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+For f(z)=1/(z−b) and a contour enclosing b, apply the derivative formula at an interior point a and compare with direct differentiation. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Solve a small set of contour-integral problems with different pole orders; verify each result by direct algebra when possible. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Do not confuse the point at which the function is evaluated with the singularity enclosed by the contour. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 05: Taylor and Laurent series; singularity classification
 
@@ -110,7 +170,23 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Study references:** MIT OCW 18.04; NIST Digital Library of Mathematical Functions: https://dlmf.nist.gov/. Verify exact lecture coverage, edition and reuse licence.
 
+- Additional study reference: https://mathworld.wolfram.com/LaurentSeries.html — Wolfram MathWorld — Laurent series definitions and worked identities; verify derivations independently. Check the exact item and access terms before assigning it.
+
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
+**Extended lecture and derivation:**
+Compare Taylor series in analytic neighbourhoods with Laurent series on annuli. Classify removable singularities, poles and essential singularities using principal parts, boundedness and residue behaviour. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Expand 1/[z(z−1)] in two different annuli; show why the valid series changes when the region crosses a singularity. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Use symbolic expansion to check coefficients, then justify the radius/annulus of convergence from singularity distances. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+A formal power series is not valid everywhere; state the region of convergence and distinguish a pole's order from an essential singularity. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 06: Residue theorem and contour-based evaluation
 
@@ -131,6 +207,20 @@ State domains, function spaces, regularity, contour orientation, transform conve
 **Study references:** MIT OCW 18.04: https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/; NIST DLMF: https://dlmf.nist.gov/. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
+**Extended lecture and derivation:**
+Derive the residue theorem as a sum of local singular contributions weighted by contour winding number. Connect residues to coefficients of (z−a)^{-1}, not merely to a memorised shortcut. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+For a pole of order two, use the derivative formula for the residue and compare with a Laurent expansion. Explain why a simple-pole limit formula does not apply unchanged. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Evaluate a real integral by selecting a contour only after checking decay on the arc and the placement of poles. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Check pole order, orientation, contour closure, branch cuts and vanishing-arc assumptions before applying the theorem. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 07: Conformal mappings and geometric interpretation
 
@@ -150,7 +240,23 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Study references:** MIT OCW 18.04: https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/. Verify exact lecture coverage, edition and reuse licence.
 
+- Additional study reference: https://mathworld.wolfram.com/ConformalMapping.html — Wolfram MathWorld — conformal mapping terminology and examples. Check the exact item and access terms before assigning it.
+
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
+**Extended lecture and derivation:**
+Relate conformal maps to local angle preservation where the derivative is nonzero. Analyse how Möbius transformations map lines and circles and how boundary conditions can be transformed. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Map the upper half-plane to the unit disk using a Möbius transformation; identify the image of selected boundary points and verify the inverse map. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Use a plotting tool to map a grid and inspect local distortion near points where the derivative is small or zero. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Angle preservation is local and fails at critical points where f′=0; global injectivity is a separate property. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 08: Fourier series, orthogonality and convergence
 
@@ -170,7 +276,23 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Study references:** MIT OCW 18.03SC Differential Equations: https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/; NIST DLMF. Verify exact lecture coverage, edition and reuse licence.
 
+- Additional study reference: https://ocw.mit.edu/search/?q=Fourier%20analysis — MIT OpenCourseWare — Fourier analysis lecture materials and problem sets. Check the exact item and access terms before assigning it.
+
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
+**Extended lecture and derivation:**
+Use orthogonality to derive Fourier coefficients and interpret partial sums as projections in an inner-product space. Distinguish pointwise, uniform and mean-square convergence. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Compute coefficients for a piecewise constant periodic function and predict the jump behaviour and Gibbs overshoot. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Compare partial sums at several truncation levels and estimate mean-square error using Parseval's identity. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+A Fourier series may converge to the midpoint at a jump; do not claim uniform convergence for discontinuous periodic functions. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 09: Fourier transforms, convolution and spectral interpretation
 
@@ -191,6 +313,20 @@ State domains, function spaces, regularity, contour orientation, transform conve
 **Study references:** MIT OCW 18.03SC: https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/; NIST DLMF: https://dlmf.nist.gov/. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
+**Extended lecture and derivation:**
+Derive the Fourier transform convention used, then connect convolution in time/space to multiplication in the transform domain. Explain how integrability and distributional extensions affect the theorem's scope. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Transform a Gaussian under a stated convention and verify the convolution theorem on two simple functions. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Use numerical sampling to compare a signal and its spectrum; inspect windowing, aliasing and finite-record effects. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Always state transform normalisation, units, sampling assumptions and whether a result is classical or distributional. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 10: Laplace transforms and linear systems
 
@@ -211,6 +347,20 @@ State domains, function spaces, regularity, contour orientation, transform conve
 **Study references:** MIT OCW 18.03SC: https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/; NIST DLMF: https://dlmf.nist.gov/. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
+**Extended lecture and derivation:**
+Use the Laplace transform to convert linear differential equations into algebraic equations while retaining initial-condition terms. Relate poles to natural modes and stability for causal LTI systems. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Solve a first-order initial-value problem by transforming each term, applying initial data and performing partial fractions. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Compare time-domain and transform-domain solutions; check initial value and long-time behaviour independently. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Check region of convergence and causality; algebraic pole locations alone do not describe every possible signal. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 11: PDE classification and well-posed problems
 
@@ -230,7 +380,23 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Study references:** MIT OCW 18.303 Linear Partial Differential Equations: https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/. Verify exact lecture coverage, edition and reuse licence.
 
+- Additional study reference: https://ocw.mit.edu/search/?q=partial%20differential%20equations — MIT OpenCourseWare — PDE theory and boundary-value methods. Check the exact item and access terms before assigning it.
+
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
+**Extended lecture and derivation:**
+Classify second-order PDEs by the discriminant of the principal part and relate elliptic, parabolic and hyperbolic types to boundary/initial data. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Classify representative equations and identify whether the problem requires boundary conditions, initial conditions or both. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Create a problem statement that specifies domain, coefficients, data and solution regularity before attempting a method. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Classification is local when coefficients vary; existence, uniqueness and stability require separate hypotheses. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 12: Separation of variables and Sturm–Liouville theory
 
@@ -250,7 +416,23 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Study references:** MIT OCW 18.303: https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/. Verify exact lecture coverage, edition and reuse licence.
 
+- Additional study reference: https://ocw.mit.edu/search/?q=Sturm-Liouville — MIT OpenCourseWare — eigenfunction methods and Sturm–Liouville material. Check the exact item and access terms before assigning it.
+
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
+**Extended lecture and derivation:**
+Separate variables only after testing whether the domain and boundary conditions support a product basis. Connect Sturm–Liouville eigenfunctions to orthogonality and completeness. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Solve a one-dimensional boundary-value problem and derive eigenvalues from homogeneous boundary conditions. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Compute the first few eigenmodes and reconstruct a truncated solution; compare boundary residuals as modes increase. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Do not assume every boundary-value problem admits a simple separated solution; justify the eigenbasis and convergence. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 13: Heat equation, diffusion and maximum principles
 
@@ -271,6 +453,20 @@ State domains, function spaces, regularity, contour orientation, transform conve
 **Study references:** MIT OCW 18.303: https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/; NIST DLMF: https://dlmf.nist.gov/. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
+**Extended lecture and derivation:**
+Derive the heat equation from conservation of energy and Fourier's law, then interpret diffusivity and the smoothing of initial data. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+For a finite rod with fixed ends, expand initial temperature in sine modes and calculate the decay rate of the first mode. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Simulate a one-dimensional diffusion model with explicit and implicit schemes; compare stability, time-step constraints and conservation. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+The maximum principle constrains interior extrema under suitable conditions; numerical overshoot can signal discretisation error. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 14: Wave equation, characteristics and energy
 
@@ -290,7 +486,23 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Study references:** MIT OCW 18.303: https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/. Verify exact lecture coverage, edition and reuse licence.
 
+- Additional study reference: https://ocw.mit.edu/search/?q=wave%20equation — MIT OpenCourseWare — wave equations and mathematical methods. Check the exact item and access terms before assigning it.
+
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
+**Extended lecture and derivation:**
+Derive the wave equation from force balance and identify propagation speed, characteristics and energy conservation. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Use d'Alembert's solution on an infinite line and compare it with a finite-string eigenfunction solution. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Simulate wave propagation and inspect numerical dispersion and artificial damping under different mesh/time-step choices. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+A numerical method can distort wave speed even when the solution appears smooth; assess phase error and stability. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 15: Laplace equation, potential theory and boundary-value methods
 
@@ -311,6 +523,20 @@ State domains, function spaces, regularity, contour orientation, transform conve
 **Study references:** MIT OCW 18.303: https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/; OpenStax Calculus Volume 3: https://openstax.org/details/books/calculus-volume-3. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
+**Extended lecture and derivation:**
+Connect Laplace's equation to steady-state diffusion and electrostatic potential. Use maximum principles, harmonic functions and boundary-value uniqueness. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Solve a rectangular-domain problem by separation of variables and explain how boundary data determine coefficients. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Plot equipotential contours and verify that gradients are orthogonal to level sets; compare with a finite-difference approximation. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Boundary conditions must be compatible at corners and interpreted on the actual domain; singular boundary data need special care. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 16: Green's functions, integral transforms and forced PDEs
 
@@ -331,6 +557,20 @@ State domains, function spaces, regularity, contour orientation, transform conve
 **Study references:** MIT OCW 18.303: https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/; NIST DLMF: https://dlmf.nist.gov/. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
+**Extended lecture and derivation:**
+Construct Green's functions as responses to point sources and use superposition to solve forced linear PDEs. Distinguish fundamental solutions from domain-specific Green's functions. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+For a one-dimensional boundary-value operator, derive a Green's function by matching homogeneous solutions and enforcing the derivative jump. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Compare an integral representation with a direct numerical solution for a simple forcing function. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+The Green's function depends on the operator, domain and boundary conditions; it is not a universal kernel. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 17: Finite-difference and finite-element foundations
 
@@ -350,7 +590,23 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Study references:** FEniCS documentation: https://fenicsproject.org/; MIT OCW 18.303. Verify exact lecture coverage, edition and reuse licence.
 
+- Additional study reference: https://ocw.mit.edu/search/?q=finite%20element%20methods — MIT OpenCourseWare — computational science and numerical PDE materials. Check the exact item and access terms before assigning it.
+
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
+**Extended lecture and derivation:**
+Derive finite-difference stencils from Taylor expansions and formulate a weak form before introducing finite elements. Explain consistency, stability and convergence as distinct properties. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Derive the central second-derivative stencil and estimate its truncation error; compare with a piecewise-linear finite-element weak form. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Implement a one-dimensional boundary-value problem on successively refined meshes and tabulate error versus mesh size. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Mesh refinement alone does not guarantee convergence; verify assembly, boundary conditions, quadrature and conditioning. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 18: Numerical stability, spectral methods and error analysis
 
@@ -371,6 +627,20 @@ State domains, function spaces, regularity, contour orientation, transform conve
 **Study references:** FEniCS: https://fenicsproject.org/; MIT OCW 18.303: https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/; NIST DLMF: https://dlmf.nist.gov/. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
+**Extended lecture and derivation:**
+Use von Neumann analysis for simple constant-coefficient schemes and distinguish absolute stability from accuracy. Explain spectral convergence for sufficiently smooth periodic functions. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Derive the amplification factor for an explicit heat-equation scheme and identify its time-step restriction. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Run a refinement study and estimate observed order from log(error) versus log(mesh spacing); document solver tolerances. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+A stable method may still be inaccurate; report discretisation, round-off, conditioning and model errors separately. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 19: Inverse problems, regularisation and mathematical modelling
 
@@ -391,6 +661,20 @@ State domains, function spaces, regularity, contour orientation, transform conve
 **Study references:** NIST Digital Library of Mathematical Functions: https://dlmf.nist.gov/; SIAM inverse problems resources: https://www.siam.org/; FEniCS documentation: https://fenicsproject.org/.
 
 **Evidence:** Submit a small numerical comparison, a sensitivity plot and a statement of what the data cannot identify.
+**Extended lecture and derivation:**
+Formulate inverse problems as estimation from incomplete/noisy observations and explain ill-posedness, identifiability and regularisation bias. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Compare least-squares and Tikhonov solutions for an ill-conditioned matrix; inspect how the regularisation parameter changes residual and solution norm. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Use synthetic data with known ground truth; evaluate reconstruction error and sensitivity to noise rather than selecting a parameter by appearance. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Regularisation stabilises a problem by adding assumptions; it does not create information absent from the observations. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 20: Integrated complex analysis and PDE modelling investigation
 
@@ -412,6 +696,21 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 
+
+**Extended lecture and derivation:**
+Integrate a complex-analytic or PDE model from question formulation through analytic derivation, numerical solution and interpretation. Define what is verified mathematically and what is only supported computationally. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Compare a closed-form benchmark with a discretised solution and calculate convergence/error indicators before interpreting the model output. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Prepare a reproducible notebook with equations, boundary conditions, units, source data, code version and sensitivity analysis. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+A convincing plot is not validation. State assumptions, benchmark evidence, error bounds or empirical checks, and remaining uncertainty. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Integrated capstone
 

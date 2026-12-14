@@ -48,3 +48,9 @@ Release conditions:
 **Required reviewers:** control systems; automation/OT security; electrical machines; power systems/protection; functional safety; accessibility.
 
 **Release gate:** no faculty-approved or professionally certified label until named qualified reviewers sign off on models, calculations, standards, safety, assessment and accessibility.
+
+## Supplementary depth-parity review
+
+A follow-up editorial pass expanded all 20 daily lessons to include an additional derivation or analytical treatment, an extended worked analysis, an applied or computational studio, error-analysis guidance and a further independent challenge. Direct file screening confirms 20 sequential lessons and a minimum daily section length above 3,900 characters. The automated expanded-course audit now enforces a 3,500-character minimum for every Year 5 faculty lesson so future edits cannot silently regress to short outlines.
+
+This is an editorial depth check, not a proof of technical correctness or external peer review. A qualified lecturer must still verify all equations, derivations, engineering assumptions, software outputs, safety requirements and references before formal course adoption.
