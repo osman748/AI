@@ -71,7 +71,7 @@ for (let year = 5; year <= 7; year++) {
     const slug = faculty.toLowerCase().replaceAll(" & ", "-").replaceAll(" ", "-");
     const relative = "lessons/" + slug + "/year-" + year + "/TEACHING-EXPANSION.md";
     const expansion = await readFile(relative, "utf8");
-    const lessons = expansion.split(/^## Day\\s+/m).slice(1);
+    const lessons = expansion.split(/^## Day\s+/m).slice(1);
     const issues = [];
     if (lessons.length !== 20) issues.push("expected 20 importer-visible teaching lessons, found " + lessons.length);
     const markers = ["**Learning outcomes:**","**Core study:**","**Worked example:**","**Guided practice:**","**Independent work:**","**Check:**","**Self-check answer:**","**Study references:**"];
@@ -79,29 +79,29 @@ for (let year = 5; year <= 7; year++) {
     const paragraphFrequency = new Map();
     let totalUrls = 0;
     for (const lesson of lessons) {
-      const title = lesson.split("\\n", 1)[0];
+      const title = lesson.split("\n", 1)[0];
       if (lesson.length < 3000) issues.push(title + " is under the 3,000-character university lesson threshold (" + lesson.length + ")");
       for (const marker of markers) if (!lesson.includes(marker)) { issues.push(title + " missing " + marker); break; }
       if (!lesson.includes("**Evidence:**") && !lesson.includes("**Evidence to retain:**")) issues.push(title + " lacks a learner evidence/deliverable requirement");
-      const example = lesson.match(/\\*\\*Worked example:\\*\\*([\\s\\S]*?)(?=\\n\\*\\*Guided practice:)/);
+      const example = lesson.match(/\*\*Worked example:\*\*([\s\S]*?)(?=\n\*\*Guided practice:)/);
       if (!example || example[1].trim().length < 120) issues.push(title + " lacks a substantive worked example");
       else workedExamples.add(example[1].trim());
-      const urls = [...lesson.matchAll(/https:\\/\\/[^\\s)]+/g)];
+      const urls = [...lesson.matchAll(/https:\/\/[^\s)]+/g)];
       totalUrls += urls.length;
       if (urls.length < 2) issues.push(title + " has fewer than two HTTPS study references");
-      if (/http:\\/\\//.test(lesson)) issues.push(title + " contains a non-HTTPS study reference");
-      const evidence = /\\*\\*Evidence(?: to retain)?:\\*\\*[\\s\\S]*?(?=\\n\\*\\*|$)/.test(lesson);
+      if (/http:\/\//.test(lesson)) issues.push(title + " contains a non-HTTPS study reference");
+      const evidence = /\*\*Evidence(?: to retain)?:\*\*[\s\S]*?(?=\n\*\*|$)/.test(lesson);
       if (!evidence) issues.push(title + " evidence requirement is not readable as a labelled section");
-      const forbidden = [/\\bTODO\\b/i,/\\bTBD\\b/i,/lorem ipsum/i,/example\\.com/i,/coming soon/i];
+      const forbidden = [/\bTODO\b/i,/\bTBD\b/i,/lorem ipsum/i,/example\.com/i,/coming soon/i];
       for (const pattern of forbidden) if (pattern.test(lesson)) issues.push(title + " contains an unfinished-content placeholder");
-      for (const paragraph of lesson.split(/\\n\\n+/).map(value => value.trim()).filter(value => value.length > 350 && !value.startsWith("**"))) {
+      for (const paragraph of lesson.split(/\n\n+/).map(value => value.trim()).filter(value => value.length > 350 && !value.startsWith("**"))) {
         paragraphFrequency.set(paragraph, (paragraphFrequency.get(paragraph) || 0) + 1);
       }
     }
     if (workedExamples.size < 18) issues.push("worked examples are not sufficiently distinct (" + workedExamples.size + " unique across " + lessons.length + " lessons)");
     const repeatedBoilerplate = [...paragraphFrequency.entries()].filter(([paragraph,count]) => count >= 10);
     if (repeatedBoilerplate.length) issues.push(repeatedBoilerplate.length + " long non-labelled paragraphs repeat in 10 or more lessons; replace generic boilerplate with discipline- and topic-specific instruction");
-    if (["Engineering","Chemistry","Biology"].includes(faculty) && !/safety|supervis|risk assessment|biosafety|ethics approval/i.test(expansion.split(/^## Day\\s+/m,1)[0])) {
+    if (["Engineering","Chemistry","Biology"].includes(faculty) && !/safety|supervis|risk assessment|biosafety|ethics approval/i.test(expansion.split(/^## Day\s+/m,1)[0])) {
       issues.push("applied-science introduction lacks an explicit safety/supervision boundary");
     }
     console.log("Year " + year + " / " + faculty + " importer-visible academic review: " + (issues.length ? "FAIL — " + issues.join("; ") : "PASS — 20 lessons, 3,000+ characters each, distinct worked examples, two or more HTTPS resources, evidence and safety checks") + " (" + totalUrls + " HTTPS references)");
@@ -115,18 +115,18 @@ for (let year = 5; year <= 7; year++) {
     const slug = faculty.toLowerCase().replaceAll(" & ", "-").replaceAll(" ", "-");
     const relative = "lessons/" + slug + "/year-" + year + "/TEACHING-EXPANSION.md";
     const expansion = await readFile(relative, "utf8");
-    const lessons = expansion.split(/^## Day\\s+/m).slice(1);
+    const lessons = expansion.split(/^## Day\s+/m).slice(1);
     const issues = [];
     for (const lesson of lessons) {
-      const title = lesson.split("\\n",1)[0];
-      const urls = [...lesson.matchAll(/https:\\/\\/[^\\s)]+/g)];
+      const title = lesson.split("\n",1)[0];
+      const urls = [...lesson.matchAll(/https:\/\/[^\s)]+/g)];
       if (!urls.length) issues.push(title + " has no HTTPS study reference");
-      if (/http:\\/\\//.test(lesson)) issues.push(title + " has a non-HTTPS reference");
-      if (!/edition|version|chapter|course|record|dataset|DOI|accession|standard/i.test(lesson.match(/\\*\\*Study references:\\*\\*[\\s\\S]*?(?=\\n\\*\\*Evidence|$)/)?.[0] || "")) {
+      if (/http:\/\//.test(lesson)) issues.push(title + " has a non-HTTPS reference");
+      if (!/edition|version|chapter|course|record|dataset|DOI|accession|standard/i.test(lesson.match(/\*\*Study references:\*\*[\s\S]*?(?=\n\*\*Evidence|$)/)?.[0] || "")) {
         issues.push(title + " resource guidance lacks an edition, version, chapter, course, record or stable identifier cue");
       }
     }
-    const preamble = expansion.split(/^## Day\\s+/m,1)[0];
+    const preamble = expansion.split(/^## Day\s+/m,1)[0];
     if (["Engineering","Chemistry","Biology"].includes(faculty) && !/safety|supervis|risk assessment|biosafety|ethics approval/i.test(preamble)) {
       issues.push("applied-science preamble lacks a safety or approval boundary");
     }
