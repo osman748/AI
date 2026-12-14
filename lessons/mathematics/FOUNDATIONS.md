@@ -25,6 +25,15 @@ This programme develops the quantitative reasoning used across computing, natura
 1. OpenStax, *Contemporary Mathematics*, sections on sets and logic: https://openstax.org/details/books/contemporary-mathematics (free-to-read textbook; check the edition's licence before reuse)
 2. MIT OpenCourseWare, *Mathematics for Computer Science*, logic and sets: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/ (free course materials; individual item reuse terms vary).
 
+**Further practice:** Translate a word statement into a quantified proposition, then write its negation without changing the logical scope. Compare a universal statement with an existential counterexample and explain why definitions must be fixed before a proof begins.
+
+**Evidence:** Submit the proposition, its negation, a truth-condition table and a short proof or counterexample.
+
+**Instructor extension:** Ask learners to prove the statement in two different ways and compare the dependency of each argument on the definitions. Require a peer to identify any hidden quantifier or unsupported inference. The final write-up should state why the result applies to every object in the domain rather than only to the examples considered.
+
+**Review note:** Record the exact domain and quantifiers in the final proof. If a counterexample is used, explain why it satisfies every hypothesis and violates the proposed conclusion.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 2: Algebraic expressions, equations and inequalities
 
 **Learning outcomes.** Simplify expressions using equality-preserving operations; solve linear equations and inequalities; distinguish an expression from an equation; verify solutions by substitution.
@@ -45,6 +54,15 @@ This programme develops the quantitative reasoning used across computing, natura
 1. OpenStax, *College Algebra 2e*, sections on linear equations and inequalities: https://openstax.org/details/books/college-algebra-2e (free-to-read; verify licence on the book page)
 2. OpenStax, *Elementary Algebra 2e*, equations and inequalities: https://openstax.org/details/books/elementary-algebra-2e (free-to-read; check attribution and adaptation requirements before reuse).
 
+**Further practice:** Solve an equation and inequality involving fractions, then verify the result in the original domain. Identify values excluded by a denominator and explain why algebraic manipulation can introduce extraneous solutions.
+
+**Evidence:** Submit the domain restrictions, algebraic solution and verification in the original equation.
+
+**Instructor extension:** Ask learners to solve the same equation by expansion and factorisation, then check whether both methods preserve the original domain. Include one deliberately introduced extraneous root and require a clear explanation of how it arose.
+
+**Review note:** Keep domain restrictions with the final solution and verify any transformed equation in the original statement.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 3: Functions, domain, range and composition
 
 **Learning outcomes.** Define a function as a mapping; determine domain and range; evaluate and compose functions; explain why a relation may fail the function rule.
@@ -65,6 +83,15 @@ This programme develops the quantitative reasoning used across computing, natura
 1. OpenStax, *Precalculus 2e*, functions and function notation: https://openstax.org/details/books/precalculus-2e (free-to-read; confirm the current book licence)
 2. MIT OpenCourseWare, *Single Variable Calculus*, functions and graphs: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/ (free course materials; item-level reuse conditions apply).
 
+**Further practice:** Compose two functions and determine the domain on which the composition is defined. Compare an inverse function with a reciprocal and use a graph to test one-to-one behaviour.
+
+**Evidence:** Submit the composition, domain analysis, inverse test and graph annotation.
+
+**Instructor extension:** Compare a function and its inverse using a reflection across y=x. Ask learners to state the domain and range restrictions and explain why a non-injective function may need a restricted domain before an inverse exists.
+
+**Review note:** State the domain and range of both functions and explain why the inverse is defined on the appropriate restricted set.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 4: Linear models, slope and systems
 
 **Learning outcomes.** Interpret slope and intercept; fit a linear model from two points; solve two-variable linear systems; assess whether a linear model is appropriate.
@@ -85,6 +112,15 @@ This programme develops the quantitative reasoning used across computing, natura
 1. OpenStax, *College Algebra 2e*, linear functions and systems: https://openstax.org/details/books/college-algebra-2e (free-to-read; licence terms are edition-specific)
 2. MIT OpenCourseWare, *Linear Algebra*, systems of equations: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/ (free course materials; check individual item terms).
 
+**Further practice:** Solve a two-variable system graphically and algebraically, then interpret the intersection in a real context. Explain how parallel, coincident and intersecting lines correspond to the number of solutions.
+
+**Evidence:** Submit both solution methods and an interpretation of the intersection or absence of intersection.
+
+**Instructor extension:** Ask learners to compare algebraic and graphical solutions under a small change in one coefficient. Discuss sensitivity of the intersection and explain how measurement or rounding error affects the contextual interpretation.
+
+**Review note:** Include units and interpret the intersection in the original context rather than reporting coordinates without meaning.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 5: Quadratic and polynomial models
 
 **Learning outcomes.** Recognise polynomial structure; factor simple quadratics; connect roots, intercepts and graph shape; use a quadratic model with stated assumptions.
@@ -105,6 +141,15 @@ This programme develops the quantitative reasoning used across computing, natura
 1. OpenStax, *College Algebra 2e*, quadratic functions and equations: https://openstax.org/details/books/college-algebra-2e (free-to-read; verify licence before reproducing)
 2. OpenStax, *Precalculus 2e*, polynomial and rational functions: https://openstax.org/details/books/precalculus-2e (free-to-read; check edition and licence details).
 
+**Further practice:** Factor a polynomial, identify its roots and compare the algebraic multiplicity with the graph's behaviour near each root. Use a sign chart to determine intervals where the polynomial is positive or negative.
+
+**Evidence:** Submit the factorisation, roots, multiplicities and sign chart.
+
+**Instructor extension:** Require learners to use a sign chart and multiplicity to explain whether the graph crosses or touches the axis at each root. Include a polynomial with a repeated factor and compare the graph with its factorisation.
+
+**Review note:** Use multiplicity and sign changes to explain the graph at each root, and check the factorisation by expansion.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 6: Exponential and logarithmic functions
 
 **Learning outcomes.** Distinguish linear from exponential change; use exponent laws; interpret logarithms as inverse operations; solve simple growth and decay models.
@@ -125,6 +170,15 @@ This programme develops the quantitative reasoning used across computing, natura
 1. OpenStax, *Precalculus 2e*, exponential and logarithmic functions: https://openstax.org/details/books/precalculus-2e (free-to-read; check current licence)
 2. OpenStax, *College Algebra 2e*, exponential and logarithmic equations: https://openstax.org/details/books/college-algebra-2e (free-to-read; verify chapter and licence before reuse).
 
+**Further practice:** Solve an exponential growth or decay problem and compare linear, exponential and logarithmic scales. Explain how a change in base affects the graph but not the underlying relationship.
+
+**Evidence:** Submit the growth/decay model, parameter estimates and graph comparison.
+
+**Instructor extension:** Ask learners to linearise an exponential relationship with logarithms and explain when that transformation is useful. Compare the transformed model's residuals with the original-scale residuals and discuss interpretation of the fitted slope.
+
+**Review note:** Preserve the base of the logarithm and explain the scale used in the transformed model.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 7: Trigonometry and periodic phenomena
 
 **Learning outcomes.** Relate angles to the unit circle; use sine, cosine and tangent; convert degrees and radians; interpret periodic models.
@@ -145,6 +199,15 @@ This programme develops the quantitative reasoning used across computing, natura
 1. OpenStax, *Precalculus 2e*, trigonometric functions and identities: https://openstax.org/details/books/precalculus-2e (free-to-read; verify edition licence)
 2. MIT OpenCourseWare, *Single Variable Calculus*, trigonometric functions: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/ (free course materials; item-specific reuse terms apply).
 
+**Further practice:** Model a periodic phenomenon using sine or cosine, identifying amplitude, period, phase shift and vertical offset. Compare the model with data and explain where a constant-period assumption may fail.
+
+**Evidence:** Submit the periodic model, fitted parameters and residual note.
+
+**Instructor extension:** Have learners fit a periodic model to a small dataset and compare the fitted period with a physical estimate. Discuss sampling frequency, phase uncertainty and the risk of mistaking a trend for a periodic cycle.
+
+**Review note:** State the period and sampling assumptions and identify any uncertainty in the fitted phase.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 8: Sequences, series and mathematical induction
 
 **Learning outcomes.** Identify arithmetic and geometric sequences; derive nth-term rules; calculate finite sums; understand induction as a proof method.
@@ -165,6 +228,15 @@ This programme develops the quantitative reasoning used across computing, natura
 1. OpenStax, *Precalculus 2e*, sequences and series: https://openstax.org/details/books/precalculus-2e (free-to-read; check licence)
 2. MIT OpenCourseWare, *Mathematics for Computer Science*, induction and sums: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/ (free materials; verify individual item reuse conditions).
 
+**Further practice:** Use induction to prove a finite-sum identity and identify the base case, inductive hypothesis and inductive step. Compare a sequence's explicit and recursive definitions.
+
+**Evidence:** Submit the induction proof with all three logical stages clearly labelled.
+
+**Instructor extension:** Ask learners to write the inductive step as a chain of equalities with the hypothesis explicitly substituted. Then ask them to identify why checking many initial cases is useful for discovery but cannot replace induction.
+
+**Review note:** Label the base case, inductive hypothesis and inductive step so the proof is logically complete.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 9: Limits and continuity
 
 **Learning outcomes.** Explain a limit as a value approached; evaluate simple limits algebraically and graphically; distinguish a function value from a limit; identify continuity conditions.
@@ -185,6 +257,15 @@ This programme develops the quantitative reasoning used across computing, natura
 1. OpenStax, *Calculus Volume 1*, limits and continuity: https://openstax.org/details/books/calculus-volume-1 (free-to-read; verify the book's licence)
 2. MIT OpenCourseWare, *Single Variable Calculus*, limits and continuity: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/ (free course materials; item-level reuse terms apply).
 
+**Further practice:** Evaluate a one-sided limit from a graph and algebraic expression, then identify continuity at the point. Explain why the function value, limit and one-sided limits are distinct.
+
+**Evidence:** Submit the one-sided limits, function value and continuity conclusion.
+
+**Instructor extension:** Compare a removable discontinuity with a jump discontinuity using both a graph and algebraic limit. Require learners to state the left-hand limit, right-hand limit and function value separately.
+
+**Review note:** Report both one-sided limits and the function value before classifying continuity.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 10: Derivatives and rates of change
 
 **Learning outcomes.** Interpret a derivative as an instantaneous rate; apply power, constant, sum and basic product rules; use units to interpret results.
@@ -205,6 +286,15 @@ This programme develops the quantitative reasoning used across computing, natura
 1. OpenStax, *Calculus Volume 1*, derivatives and differentiation rules: https://openstax.org/details/books/calculus-volume-1 (free-to-read; verify licence)
 2. MIT OpenCourseWare, *Single Variable Calculus*, derivative rules and applications: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/ (free course materials; item-specific reuse terms apply).
 
+**Further practice:** Estimate an instantaneous rate from a secant slope with shrinking intervals. Compare the derivative at a point with the average rate over a finite interval and state the units.
+
+**Evidence:** Submit the secant table, derivative estimate and units.
+
+**Instructor extension:** Ask learners to interpret the derivative as a local linear model and estimate the error when the interval is enlarged. Connect the derivative's units to the rate being measured in the real context.
+
+**Review note:** State the units of the derivative and the interval over which the local approximation is intended to apply.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 11: Derivative applications and optimisation
 
 **Learning outcomes.** Find and classify critical points; use derivatives to analyse increasing/decreasing behaviour; formulate constrained optimisation problems; check endpoints.
@@ -225,6 +315,15 @@ This programme develops the quantitative reasoning used across computing, natura
 1. OpenStax, *Calculus Volume 1*, applied optimisation problems: https://openstax.org/details/books/calculus-volume-1 (free-to-read; licence terms apply)
 2. MIT OpenCourseWare, *Single Variable Calculus*, extrema and optimisation: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/ (free materials; verify individual reuse terms).
 
+**Further practice:** Optimise a quantity under a realistic constraint and interpret the derivative's sign around the stationary point. Compare the mathematical optimum with practical limits and assumptions.
+
+**Evidence:** Submit the objective function, constraint, stationary point and practical limitation note.
+
+**Instructor extension:** Ask learners to test the candidate optimum at endpoints and compare it with nearby values. Discuss how a model's assumptions about continuous choice or unconstrained resources can make a mathematical optimum impractical.
+
+**Review note:** Check endpoints and practical constraints before interpreting a stationary point as an optimum.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 12: Antiderivatives and indefinite integrals
 
 **Learning outcomes.** Interpret integration as reversing differentiation; apply basic antiderivative rules; include the constant of integration; use initial conditions.
@@ -245,6 +344,15 @@ This programme develops the quantitative reasoning used across computing, natura
 1. OpenStax, *Calculus Volume 1*, antiderivatives: https://openstax.org/details/books/calculus-volume-1 (free-to-read; verify licence)
 2. MIT OpenCourseWare, *Single Variable Calculus*, integration basics: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/ (free course materials; reuse conditions vary).
 
+**Further practice:** Integrate a polynomial and verify the antiderivative by differentiation. Explain why the constant of integration is required and how an initial condition determines it.
+
+**Evidence:** Submit the antiderivative check and initial-condition calculation.
+
+**Instructor extension:** Compare two antiderivatives that differ by a constant and explain why differentiation cannot recover that constant. Use an initial condition to identify the unique member of the family.
+
+**Review note:** Verify the antiderivative by differentiation and use the initial condition to determine the constant.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 13: Definite integrals and the Fundamental Theorem
 
 **Learning outcomes.** Interpret a definite integral as signed accumulation; estimate area with Riemann sums; apply the Fundamental Theorem of Calculus; distinguish signed area from geometric area.
@@ -265,6 +373,15 @@ This programme develops the quantitative reasoning used across computing, natura
 1. OpenStax, *Calculus Volume 1*, definite integrals and the Fundamental Theorem: https://openstax.org/details/books/calculus-volume-1 (free-to-read; verify licence)
 2. MIT OpenCourseWare, *Single Variable Calculus*, definite integrals and accumulation: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/ (free materials; check individual item terms).
 
+**Further practice:** Calculate area between two curves and interpret a definite integral as accumulated change. Check the order of integration limits and explain how reversing them changes the sign.
+
+**Evidence:** Submit the integral setup, area calculation and sign interpretation.
+
+**Instructor extension:** Ask learners to compare numerical area with an exact integral and explain the sign when the curve lies below the axis. Include a unit interpretation so area is not treated as a number without context.
+
+**Review note:** State the integration limits, orientation and physical units of the accumulated quantity.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 14: Vectors and matrices
 
 **Learning outcomes.** Represent vectors and matrices; calculate vector operations and dot products; interpret matrix multiplication; connect vectors to geometry and data.
@@ -285,6 +402,15 @@ This programme develops the quantitative reasoning used across computing, natura
 1. OpenStax, *Precalculus 2e*, vectors and matrices: https://openstax.org/details/books/precalculus-2e (free-to-read; check licence)
 2. MIT OpenCourseWare, *Linear Algebra*, vectors and matrices: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/ (free materials; item-level reuse terms apply).
 
+**Further practice:** Represent a geometric displacement as a vector and perform a matrix transformation. Compare the original and transformed coordinates and explain the effect of matrix order.
+
+**Evidence:** Submit the vector and matrix calculation with a coordinate diagram.
+
+**Instructor extension:** Ask learners to apply two matrices in different orders and compare the transformed vector. Explain why matrix multiplication is generally non-commutative and how the order represents a sequence of operations.
+
+**Review note:** Record the order of matrix operations and verify the result on a test vector.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 15: Linear systems, elimination and matrix methods
 
 **Learning outcomes.** Solve linear systems by elimination; interpret pivots and rank; identify inconsistent and underdetermined systems; explain numerical sensitivity.
@@ -305,6 +431,15 @@ This programme develops the quantitative reasoning used across computing, natura
 1. MIT OpenCourseWare, *Linear Algebra*, Gaussian elimination and rank: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/ (free course materials; item-level reuse terms apply)
 2. OpenStax, *College Algebra 2e*, systems of linear equations: https://openstax.org/details/books/college-algebra-2e (free-to-read; check licence).
 
+**Further practice:** Solve a three-variable linear system by elimination and verify the solution by substitution. Identify when a pivot is zero and why row swaps preserve the solution set.
+
+**Evidence:** Submit row-reduction steps, pivot structure and substitution check.
+
+**Instructor extension:** Ask learners to classify a system by pivot structure and describe the solution set geometrically. Include an inconsistent system and a system with free variables to distinguish no, one and infinitely many solutions.
+
+**Review note:** Include the pivot structure and free variables so the solution set can be independently checked.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 16: Probability, events and conditional reasoning
 
 **Learning outcomes.** Define a sample space and event; calculate probabilities; use complements and unions; distinguish independent from mutually exclusive events; apply conditional probability.
@@ -325,6 +460,15 @@ This programme develops the quantitative reasoning used across computing, natura
 1. OpenStax, *Introductory Statistics 2e*, probability topics: https://openstax.org/details/books/introductory-statistics-2e (free-to-read; verify licence)
 2. NIST/SEMATECH, *e-Handbook of Statistical Methods*, probability distributions and concepts: https://www.itl.nist.gov/div898/handbook/ (free online handbook; cite the relevant section and check reuse terms).
 
+**Further practice:** Calculate conditional probability from a two-way table and compare independence with mutual exclusivity. Explain why confusing these concepts produces incorrect probability statements.
+
+**Evidence:** Submit the probability tree or table and the independence comparison.
+
+**Instructor extension:** Ask learners to create a real-world example where events are mutually exclusive but not independent. Require a probability tree and a written explanation of the conditional denominator.
+
+**Review note:** State the sample space and conditional denominator in every probability calculation.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 17: Random variables, distributions and expectation
 
 **Learning outcomes.** Define discrete random variables; calculate expectation and variance; interpret common distributions; distinguish expected value from a guaranteed outcome.
@@ -345,6 +489,15 @@ This programme develops the quantitative reasoning used across computing, natura
 1. OpenStax, *Introductory Statistics 2e*, discrete random variables and distributions: https://openstax.org/details/books/introductory-statistics-2e (free-to-read; check licence)
 2. NIST/SEMATECH, *e-Handbook*, probability distributions: https://www.itl.nist.gov/div898/handbook/eda/section3/eda366.htm (free online; verify the section and reuse conditions).
 
+**Further practice:** Calculate expectation and variance for a discrete random variable and interpret them in context. Compare the distribution's shape with its mean and explain why a mean need not be a typical outcome.
+
+**Evidence:** Submit the distribution table, expectation, variance and contextual interpretation.
+
+**Instructor extension:** Ask learners to compare two distributions with the same mean but different spread and skewness. Explain why a single expected value may hide risk or asymmetry in outcomes.
+
+**Review note:** Include both centre and spread and explain why the distribution's shape matters.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 18: Descriptive statistics and data visualisation
 
 **Learning outcomes.** Calculate centre and spread; choose a suitable graph; identify skew and outliers; explain why summary statistics can hide structure.
@@ -365,6 +518,15 @@ This programme develops the quantitative reasoning used across computing, natura
 1. OpenStax, *Introductory Statistics 2e*, descriptive statistics and data displays: https://openstax.org/details/books/introductory-statistics-2e (free-to-read; licence terms apply)
 2. NIST/SEMATECH, *e-Handbook*, exploratory data analysis: https://www.itl.nist.gov/div898/handbook/eda/eda.htm (free online handbook; cite exact sections).
 
+**Further practice:** Compare mean, median and mode for a skewed dataset and explain the effect of an outlier. Choose a graph suited to the measurement scale and avoid misleading axes.
+
+**Evidence:** Submit the summary statistics and chart with an explanation of the outlier effect.
+
+**Instructor extension:** Ask learners to choose a chart that preserves the variable's measurement scale and to explain how truncating an axis could distort interpretation. Include a comparison between the mean and median.
+
+**Review note:** Label axes, units and sample size and explain any outlier treatment.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 19: Sampling, estimation and confidence intervals
 
 **Learning outcomes.** Distinguish population and sample; explain sampling variability; interpret a confidence interval correctly; identify bias and non-response.
@@ -385,6 +547,15 @@ This programme develops the quantitative reasoning used across computing, natura
 1. OpenStax, *Introductory Statistics 2e*, sampling distributions and confidence intervals: https://openstax.org/details/books/introductory-statistics-2e (free-to-read; verify licence)
 2. NIST/SEMATECH, *e-Handbook*, statistical inference: https://www.itl.nist.gov/div898/handbook/ (free online handbook; identify the precise inference section used).
 
+**Further practice:** Construct a confidence interval from a sample summary and explain how sample size affects precision. Distinguish a confidence interval for a population mean from a prediction interval for an individual observation.
+
+**Evidence:** Submit the confidence interval, assumptions and interpretation in context.
+
+**Instructor extension:** Ask learners to explain the repeated-sampling meaning of the confidence procedure and how non-response could invalidate the interval. Compare a confidence interval with a prediction interval for a new observation.
+
+**Review note:** State the target population, sampling method and assumptions behind the interval.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
 ## Day 20: Quantitative modelling capstone
 
 **Learning outcomes.** Formulate a quantitative question; select and justify a model; combine algebra, functions, calculus and statistics; test assumptions; communicate conclusions with uncertainty.
@@ -404,3 +575,13 @@ This programme develops the quantitative reasoning used across computing, natura
 **References**
 1. MIT OpenCourseWare, *Mathematics for Computer Science*, proof and modelling foundations: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/ (free materials; item-level reuse terms apply)
 2. OpenStax, *Introductory Statistics 2e*, inference and regression: https://openstax.org/details/books/introductory-statistics-2e (free-to-read; verify licence and edition).
+
+**Further practice:** Build a quantitative model from a question, assumptions, equations and data. Compare predicted and observed values, calculate residuals and state which conclusion is supported rather than merely suggested.
+
+**Evidence:** Submit the model, residual table, assumptions and limitation statement.
+
+**Instructor extension:** Require a model audit: list assumptions, identify which are supported by data, compare residual patterns and state a result that would falsify the model. The capstone should distinguish calculation from interpretation.
+
+**Review note:** Keep the model assumptions, residuals and validation evidence with the final conclusion.
+
+**Reproducibility check:** Retain the definitions, units, calculation steps and assumptions so a second learner can independently verify the result.
