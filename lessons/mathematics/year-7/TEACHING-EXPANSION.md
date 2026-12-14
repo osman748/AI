@@ -255,167 +255,242 @@ Submit the mathematical reasoning, not only a conclusion. Include definitions, t
 ## Day 06: Numerical experiment design and reproducibility
 
 **Learning outcomes:**
-By the end of this session, learners should be able to explain numerical experiment design and reproducibility, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
+- Design a computational experiment with a mathematical question, controlled parameters and predeclared diagnostics.
+- Distinguish verification, validation, convergence testing and exploratory computation.
+- Record random seeds, precision, solver settings, software versions and data provenance.
+- Explain what a numerical experiment can and cannot establish.
 
 **Core study:**
-Design computational experiments with controls, parameter sweeps, random seeds and pre-defined diagnostics. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+A numerical experiment is a controlled investigation of a mathematical or computational claim. It begins with a question and a testable prediction, not with an attractive plot. Specify the mathematical problem, parameter domain, initial and boundary conditions, algorithm, discretisation, stopping rule and diagnostics before running the experiment. Identify a baseline case with a known exact or independently computed solution wherever possible.
+
+Verification asks whether the algorithm has been implemented and solved correctly for the stated mathematical model. Validation asks whether the model is an adequate representation of the phenomenon or application. Convergence testing studies what happens as a discretisation parameter or approximation order is refined. Sensitivity analysis studies how outputs change when assumptions or inputs vary. These questions are related but not interchangeable: a perfectly verified code can solve a poor model, and agreement with one benchmark does not validate every regime.
+
+Reproducibility requires enough information for another person to rerun the computation. Record source code, package versions, compiler or interpreter, hardware where relevant, random-number generator and seed, precision, tolerances, input data, boundary conditions and exact commands. Preserve failed runs and explain exclusions. A numerical experiment should have a predeclared success criterion, an independent check and a record of uncertainty or error.
+
+A mathematical research notebook should distinguish assumptions, derived statements, numerical observations and interpretation. State the domain and all parameter restrictions before applying a theorem. Keep exact results separate from finite-precision calculations. When a computation is used to support a claim, document the input, algorithm, precision and independent check so that the result can be reproduced and challenged.
 
 **Worked example:**
-Construct a convergence experiment that varies mesh size and solver tolerance independently. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
+
+Consider y'=−y, y(0)=1 on 0≤t≤1. The exact solution is y(t)=e^(−t). Apply forward Euler with step h: y_(k+1)=(1−h)y_k. Thus y_n=(1−h)^n at t_n=nh. For h=0.2, at t=1 there are five steps and y_5=0.8^5=0.32768, while e^(−1)≈0.367879. The absolute error is about 0.04020. With h=0.1, y_10=0.9^10≈0.348678 and the error is about 0.01920. The error decreases as the mesh is refined, consistent with first-order global convergence, but two values alone do not prove the asymptotic order.
+
+A reproducible experiment stores h, the exact endpoint, the update formula, floating-point precision, software version and the calculation output. A second implementation or an independently derived expression should check the result. If the stopping rule changes or the final time is not exactly reached, the comparison is invalid unless that difference is documented.
+
+In the worked derivation, identify the mathematical principle behind each transformation. Check units or dimensions when the model has physical quantities, and check limiting cases when it is purely mathematical. State whether the result is exact, asymptotic, estimated or empirical. A formula that is correct under one set of assumptions must not be reused after changing the domain, boundary conditions or regularity without a new argument.
 
 **Guided practice:**
-Create a versioned computational plan with environment, input checksums, code tests and expected outputs. Work in a supervised seminar or approved computational/laboratory environment. A second learner should challenge controls, provenance and interpretation. Retain the raw record and document every deviation. Wet-lab activity requires supervisor approval and institutional safety procedures.
+
+Build a small table for h=0.2, 0.1, 0.05 and 0.025. Compute the endpoint approximation and absolute error. Estimate the observed order p from the ratio E(h)/E(h/2). Check whether the ratios approach 2, as expected for a first-order method. Record the formula, precision and a reproducible script.
+
+Compare your reasoning with a peer's independent solution. Identify one step where an assumption is needed and one step where an alternative method could be used. If the result disagrees with a reference calculation, preserve the discrepancy and locate its source rather than adjusting the output without explanation.
 
 **Independent work:**
-Prepare a 700–1,000 word research note or analytical artefact on numerical experiment design and reproducibility. Include question, method, controls, evidence, analysis, uncertainty, limitations, safety/ethics and next step. Cite at least two sources and record the exact chapter, dataset, method or standard used.
 
-**Check:**
-Why should a numerical experiment define success criteria before execution?
+Design a numerical experiment for a mathematical problem in your chosen specialism. State the hypothesis before computation; define the exact test problem, parameter sweep, baseline, numerical method and expected behaviour. Separate implementation verification from model validation. Include at least one convergence or refinement table, one sensitivity check, an independent benchmark and a limitations section. Submit code or pseudocode, exact software versions, inputs, seeds and outputs.
 
-**Self-check answer:**
-Predefined criteria reduce post-hoc selection and make it possible to distinguish validation from result-driven adjustment. A complete answer should show the evidence or calculation, state the conditions under which it holds and identify a limitation or competing explanation.
+Submit the derivation and a reproducible record of the investigation. State what has been established, what remains conjectural, and which conclusions depend on modelling or numerical assumptions. Include a limitations paragraph and a source record that identifies the exact section or documentation used.
+
+**Check:** Why is a plot that looks smooth not sufficient evidence that a numerical method is accurate?
+
+**Self-check answer:** Visual smoothness does not measure error or establish convergence. Accuracy requires a defined reference or error estimate, controlled refinement, stated tolerances and independent checks. A smooth plot can still represent a biased or unstable numerical solution.
 
 **Study references:**
-- https://ocw.mit.edu/ — authoritative chemical reference portal; select and cite the exact entry or dataset used.
-- https://dlmf.nist.gov/ — complementary resource for checking terminology, properties or literature context; verify item-level access and reuse terms.
-- Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
+- MIT OpenCourseWare 18.335J Introduction to Numerical Methods: https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/ (consult the relevant lecture or section; verify version and item-level reuse terms).
+- NIST Digital Library of Mathematical Functions, numerical methods and computation: https://dlmf.nist.gov/ (consult the relevant lecture or section; verify version and item-level reuse terms).
 
-**Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+**Evidence to retain:** A dated mathematical notebook, derivation or model specification, code or calculation record where applicable, independent verification, and a concise limitations statement.
 
 ## Day 07: Error bounds and numerical verification
 
 **Learning outcomes:**
-By the end of this session, learners should be able to explain error bounds and numerical verification, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
+- Separate truncation, discretisation, round-off, conditioning and model error.
+- Derive or interpret an error bound for a finite-difference approximation.
+- Estimate observed convergence order from refinement data.
+- Explain why a small residual does not necessarily imply a small solution error.
 
 **Core study:**
-Separate truncation, round-off, discretisation, conditioning and model error; use a priori or a posteriori estimates appropriately. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+Numerical error has several sources. Truncation error arises when an infinite process or exact expression is replaced by a finite approximation. Discretisation error arises when a continuous problem is represented on a finite grid. Round-off error comes from finite-precision arithmetic. Conditioning describes how sensitive the exact problem is to perturbations in its data. Model error arises when the mathematical equations do not fully represent the target system. These components should be identified separately because they require different remedies.
+
+An error bound is a mathematical statement relating an approximation to an exact quantity under stated assumptions. It may be an a priori bound, derived before the computation, or an a posteriori estimate, calculated from the numerical result. An observed convergence rate is empirical evidence from a sequence of refinements; it is not automatically a proof of the theoretical rate. If the problem is nonsmooth or the mesh is not yet in the asymptotic regime, observed rates may differ from the expected order.
+
+Residuals and errors are different. For Ax=b and an approximate solution x_h, the residual is r=b−Ax_h. The solution error satisfies x−x_h=A^(-1)r when A is invertible. Therefore ||x−x_h||≤||A^(-1)|| ||r||. A small residual can coexist with a large solution error when A is ill-conditioned. A reliable numerical report considers both residual and conditioning, along with discretisation and modelling assumptions.
+
+A mathematical research notebook should distinguish assumptions, derived statements, numerical observations and interpretation. State the domain and all parameter restrictions before applying a theorem. Keep exact results separate from finite-precision calculations. When a computation is used to support a claim, document the input, algorithm, precision and independent check so that the result can be reproduced and challenged.
 
 **Worked example:**
-Estimate observed convergence order from a refinement table and compare it with the theoretical order. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
+
+For a smooth function f, the centred difference approximation to f'(x) is D_h f(x)=[f(x+h)−f(x−h)]/(2h). Taylor expansion about x gives f(x+h)=f(x)+hf'(x)+h²f''(x)/2+h³f'''(x)/6+O(h⁴), and f(x−h)=f(x)−hf'(x)+h²f''(x)/2−h³f'''(x)/6+O(h⁴). Subtracting and dividing by 2h yields D_h f(x)=f'(x)+(h²/6)f'''(x)+O(h⁴). Thus the leading truncation error is O(h²) when the required derivatives are bounded.
+
+For f(x)=e^x at x=0, the exact derivative is 1. The centred difference is (e^h−e^(−h))/(2h)=sinh(h)/h. Its expansion is 1+h²/6+h⁴/120+…. Halving h should reduce the leading truncation error by approximately a factor of four, provided round-off has not begun to dominate.
+
+In the worked derivation, identify the mathematical principle behind each transformation. Check units or dimensions when the model has physical quantities, and check limiting cases when it is purely mathematical. State whether the result is exact, asymptotic, estimated or empirical. A formula that is correct under one set of assumptions must not be reused after changing the domain, boundary conditions or regularity without a new argument.
 
 **Guided practice:**
-Run a benchmark problem and produce error-versus-resolution plots with solver settings recorded. Work in a supervised seminar or approved computational/laboratory environment. A second learner should challenge controls, provenance and interpretation. Retain the raw record and document every deviation. Wet-lab activity requires supervisor approval and institutional safety procedures.
+
+Compute the centred difference for e^x at zero for h=0.2, 0.1, 0.05 and 0.025. Record absolute errors and estimate the observed order. Then use much smaller h values and observe whether the error continues to decrease. Explain why subtractive cancellation and division by a small h can eventually increase round-off effects.
+
+Compare your reasoning with a peer's independent solution. Identify one step where an assumption is needed and one step where an alternative method could be used. If the result disagrees with a reference calculation, preserve the discrepancy and locate its source rather than adjusting the output without explanation.
 
 **Independent work:**
-Prepare a 700–1,000 word research note or analytical artefact on error bounds and numerical verification. Include question, method, controls, evidence, analysis, uncertainty, limitations, safety/ethics and next step. Cite at least two sources and record the exact chapter, dataset, method or standard used.
 
-**Check:**
-Does a small residual guarantee a small solution error?
+Choose a numerical method and derive one local or global error estimate under explicit smoothness and stability assumptions. Test the prediction on an exact benchmark. Report the refinement table, observed order, residual, conditioning estimate and precision. Identify which error source dominates in each tested regime and explain why the estimate may fail outside the stated assumptions.
 
-**Self-check answer:**
-Not necessarily; conditioning and stability determine how residuals relate to forward error. A complete answer should show the evidence or calculation, state the conditions under which it holds and identify a limitation or competing explanation.
+Submit the derivation and a reproducible record of the investigation. State what has been established, what remains conjectural, and which conclusions depend on modelling or numerical assumptions. Include a limitations paragraph and a source record that identifies the exact section or documentation used.
+
+**Check:** Does a small residual guarantee that an approximate solution is close to the exact solution?
+
+**Self-check answer:** No. The error is bounded by the inverse operator or matrix norm times the residual. If the problem is ill-conditioned, a small residual can correspond to a large solution error. Conditioning and the residual must be considered together.
 
 **Study references:**
-- https://dlmf.nist.gov/ — authoritative chemical reference portal; select and cite the exact entry or dataset used.
-- https://www.siam.org/ — complementary resource for checking terminology, properties or literature context; verify item-level access and reuse terms.
-- Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
+- MIT OpenCourseWare 18.335J Introduction to Numerical Methods: https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/ (consult the relevant lecture or section; verify version and item-level reuse terms).
+- NIST Digital Library of Mathematical Functions, numerical computation: https://dlmf.nist.gov/ (consult the relevant lecture or section; verify version and item-level reuse terms).
 
-**Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+**Evidence to retain:** A dated mathematical notebook, derivation or model specification, code or calculation record where applicable, independent verification, and a concise limitations statement.
 
 ## Day 08: Stochastic model specification and inference
 
 **Learning outcomes:**
-By the end of this session, learners should be able to explain stochastic model specification and inference, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
+- Define a probability model using a sample space, probability law and information structure.
+- Distinguish independent increments, the Markov property and conditional dependence.
+- Compute transition probabilities and stationary distributions for a finite Markov chain.
+- State assumptions and limitations when inferring a stochastic model from data.
 
 **Core study:**
-Specify probability space, filtration, transition law and parameter assumptions for a stochastic model. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+A stochastic model represents uncertainty through a probability space (Ω,F,P). A random variable is a measurable function from outcomes to values. For processes indexed by time, the information available up to each time is represented by a filtration (F_t). The filtration matters because a conditional expectation or martingale statement depends on what information is available at the time of prediction. A stochastic model should define its state space, time index, transition or dependence structure, parameters and observation mechanism.
+
+The Markov property states that, conditional on the present state, the future is independent of the past. It does not mean that successive states are unconditionally independent. A Markov chain is specified by an initial distribution and a transition matrix P whose entries are nonnegative and whose rows sum to one under the row-vector convention. A stationary distribution π satisfies πP=π and sums to one. Existence and uniqueness depend on properties such as irreducibility and aperiodicity in a finite chain; do not assume convergence to a unique stationary law without checking the conditions.
+
+Inference adds another layer. Observed transitions are data generated under a model, not proof that the model is correct. Check state definitions, sampling interval, missing observations, structural breaks and alternative dependence. Uncertainty in estimated transition probabilities should be reported, especially with small samples or rare states.
+
+A mathematical research notebook should distinguish assumptions, derived statements, numerical observations and interpretation. State the domain and all parameter restrictions before applying a theorem. Keep exact results separate from finite-precision calculations. When a computation is used to support a claim, document the input, algorithm, precision and independent check so that the result can be reproduced and challenged.
 
 **Worked example:**
-Compare a Markov model with a non-Markov alternative using conditional dependence and residual diagnostics. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
+
+Consider a two-state Markov chain with states A and B and transition matrix P=[[0.8,0.2],[0.3,0.7]]. Let π=(p,1−p). The stationarity condition πP=π gives p=0.8p+0.3(1−p)=0.5p+0.3, so p=0.6. Therefore π=(0.6,0.4). Check: 0.6(0.8)+0.4(0.3)=0.6 and 0.6(0.2)+0.4(0.7)=0.4. The long-run state proportions are described by this stationary distribution under the chain's conditions; it does not mean every finite sample has exactly those proportions.
+
+If the chain begins in A, the probability of being in B after one step is 0.2. After two steps it is 0.8(0.2)+0.2(0.7)=0.30. This calculation uses conditional transition probabilities. Treating the two steps as independent would give an incorrect result because the second transition depends on the intermediate state.
+
+In the worked derivation, identify the mathematical principle behind each transformation. Check units or dimensions when the model has physical quantities, and check limiting cases when it is purely mathematical. State whether the result is exact, asymptotic, estimated or empirical. A formula that is correct under one set of assumptions must not be reused after changing the domain, boundary conditions or regularity without a new argument.
 
 **Guided practice:**
-Simulate paths under alternative parameterisations and assess uncertainty in derived quantities. Work in a supervised seminar or approved computational/laboratory environment. A second learner should challenge controls, provenance and interpretation. Retain the raw record and document every deviation. Wet-lab activity requires supervisor approval and institutional safety procedures.
+
+For a three-state transition matrix, verify nonnegativity and row sums, solve πP=π with Σπ_i=1, and check the answer by multiplication. Simulate a long chain from two different initial states and compare empirical frequencies with π. Explain burn-in, finite-sample variation and why simulation is not a proof of convergence.
+
+Compare your reasoning with a peer's independent solution. Identify one step where an assumption is needed and one step where an alternative method could be used. If the result disagrees with a reference calculation, preserve the discrepancy and locate its source rather than adjusting the output without explanation.
 
 **Independent work:**
-Prepare a 700–1,000 word research note or analytical artefact on stochastic model specification and inference. Include question, method, controls, evidence, analysis, uncertainty, limitations, safety/ethics and next step. Cite at least two sources and record the exact chapter, dataset, method or standard used.
 
-**Check:**
-Why should a stochastic model specify its filtration or information structure?
+Specify a stochastic process for a bounded research question. Define the state space, filtration or information structure, transition law, initial distribution and observation model. Derive one quantity analytically, estimate a parameter from a clearly described dataset or synthetic sample, and report uncertainty. Test the Markov assumption against a plausible alternative and explain which conclusions depend on that assumption.
 
-**Self-check answer:**
-Adaptedness and conditional expectations depend on what information is available at each time. A complete answer should show the evidence or calculation, state the conditions under which it holds and identify a limitation or competing explanation.
+Submit the derivation and a reproducible record of the investigation. State what has been established, what remains conjectural, and which conclusions depend on modelling or numerical assumptions. Include a limitations paragraph and a source record that identifies the exact section or documentation used.
+
+**Check:** Does the Markov property imply that consecutive states in a Markov chain are independent?
+
+**Self-check answer:** No. It states that the future is conditionally independent of the past given the present state. Consecutive states are generally dependent because the transition law links the next state to the current one.
 
 **Study references:**
-- https://www.siam.org/ — authoritative chemical reference portal; select and cite the exact entry or dataset used.
-- https://ocw.mit.edu/ — complementary resource for checking terminology, properties or literature context; verify item-level access and reuse terms.
-- Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
+- MIT OpenCourseWare 6.262 Discrete Stochastic Processes: https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/ (consult the relevant lecture or section; verify version and item-level reuse terms).
+- MIT OpenCourseWare 18.445 Introduction to Stochastic Processes: https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/ (consult the relevant lecture or section; verify version and item-level reuse terms).
 
-**Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+**Evidence to retain:** A dated mathematical notebook, derivation or model specification, code or calculation record where applicable, independent verification, and a concise limitations statement.
 
 ## Day 09: Optimisation and sensitivity analysis
 
 **Learning outcomes:**
-By the end of this session, learners should be able to explain optimisation and sensitivity analysis, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
+- Formulate an optimisation problem with a clear objective, feasible set and constraints.
+- Derive first-order optimality conditions for a differentiable convex problem.
+- Interpret Lagrange multipliers and Karush–Kuhn–Tucker conditions.
+- Analyse how optimal values and solutions respond to parameter perturbations.
 
 **Core study:**
-Use convexity, duality, constraints and sensitivity to assess whether an optimum is stable and interpretable. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+An optimisation problem consists of an objective function and a feasible set. The global minimiser is a feasible point whose objective value is no larger than at any other feasible point. A local minimiser only has this property in a neighbourhood. Convexity is powerful because, for a convex objective over a convex feasible set, any local minimiser is global. Strict convexity often gives uniqueness, subject to the domain and constraints.
+
+For equality constraints g(x)=0, the Lagrangian is L(x,λ)=f(x)+λᵀg(x). At a regular constrained optimum, stationarity requires ∇_x L=0 together with primal feasibility. Inequality constraints add dual feasibility and complementary slackness; the full Karush–Kuhn–Tucker conditions also require a constraint qualification for their necessity. KKT conditions are not automatically sufficient for nonconvex problems. For convex problems with suitable regularity, they provide a powerful characterisation.
+
+Sensitivity analysis studies the effect of changing data, coefficients or constraints. A solution can be mathematically optimal but practically fragile if a small parameter change causes a large shift in the decision. Examine changes in the objective value, optimiser, active constraints and feasibility. Distinguish sensitivity of the optimiser from sensitivity of the optimal value, and state whether derivatives are local or global.
+
+A mathematical research notebook should distinguish assumptions, derived statements, numerical observations and interpretation. State the domain and all parameter restrictions before applying a theorem. Keep exact results separate from finite-precision calculations. When a computation is used to support a claim, document the input, algorithm, precision and independent check so that the result can be reproduced and challenged.
 
 **Worked example:**
-Derive KKT conditions for a research model and test active constraints under parameter perturbations. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
+
+Minimise f(x)=1/2 x²−3x subject to x≥0. The unconstrained derivative is f'(x)=x−3, so the stationary point is x=3. It is feasible and f''(x)=1>0, hence it is the unique global minimiser. Now perturb the linear coefficient: f_a(x)=1/2 x²−a x with x≥0. The minimiser is x*(a)=max(a,0). For a>0, dx*/da=1; for a<0, x*=0 and the derivative is zero. At a=0 the solution map has a kink. The active constraint changes at the boundary, so sensitivity is piecewise rather than described by one derivative everywhere.
+
+For a general differentiable convex problem, the gradient condition ∇f(x*)=0 is sufficient for an unconstrained minimum. With constraints, the Lagrange or KKT conditions add the geometry of the feasible set. A multiplier can be interpreted as a local rate of change in the optimal value with respect to a constraint bound, under regularity and differentiability conditions.
+
+In the worked derivation, identify the mathematical principle behind each transformation. Check units or dimensions when the model has physical quantities, and check limiting cases when it is purely mathematical. State whether the result is exact, asymptotic, estimated or empirical. A formula that is correct under one set of assumptions must not be reused after changing the domain, boundary conditions or regularity without a new argument.
 
 **Guided practice:**
-Run a sensitivity analysis and report changes in optimal value, solution and feasibility. Work in a supervised seminar or approved computational/laboratory environment. A second learner should challenge controls, provenance and interpretation. Retain the raw record and document every deviation. Wet-lab activity requires supervisor approval and institutional safety procedures.
+
+Solve a quadratic programme with two variables and one equality constraint by substitution and by the Lagrangian method. Confirm that both methods give the same point. Perturb the right-hand side of the constraint and record the change in the optimum and objective. Identify the active constraint and interpret its multiplier.
+
+Compare your reasoning with a peer's independent solution. Identify one step where an assumption is needed and one step where an alternative method could be used. If the result disagrees with a reference calculation, preserve the discrepancy and locate its source rather than adjusting the output without explanation.
 
 **Independent work:**
-Prepare a 700–1,000 word research note or analytical artefact on optimisation and sensitivity analysis. Include question, method, controls, evidence, analysis, uncertainty, limitations, safety/ethics and next step. Cite at least two sources and record the exact chapter, dataset, method or standard used.
 
-**Check:**
-Why is a single optimal solution not enough for a robust recommendation?
+Formulate an optimisation problem from a mathematical or applied setting. State variables, units, objective, feasible set, constraints and assumptions. Establish convexity or explain why it is absent. Derive the relevant optimality conditions and solve a small instance analytically. Then perform a sensitivity study over at least three parameter values and explain whether the optimal decision is robust.
 
-**Self-check answer:**
-It may depend strongly on uncertain parameters or constraints; sensitivity and alternative scenarios reveal fragility. A complete answer should show the evidence or calculation, state the conditions under which it holds and identify a limitation or competing explanation.
+Submit the derivation and a reproducible record of the investigation. State what has been established, what remains conjectural, and which conclusions depend on modelling or numerical assumptions. Include a limitations paragraph and a source record that identifies the exact section or documentation used.
+
+**Check:** When are KKT conditions sufficient to establish a global minimum?
+
+**Self-check answer:** For a convex optimisation problem with a convex objective, convex inequality constraints and affine equality constraints, a feasible point satisfying KKT conditions is globally optimal, subject to the relevant regularity assumptions. In a general nonconvex problem, KKT conditions are usually only necessary under a constraint qualification.
 
 **Study references:**
-- https://ocw.mit.edu/ — authoritative chemical reference portal; select and cite the exact entry or dataset used.
-- https://dlmf.nist.gov/ — complementary resource for checking terminology, properties or literature context; verify item-level access and reuse terms.
-- Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
+- MIT OpenCourseWare 15.093J Optimization Methods: https://ocw.mit.edu/courses/15-093j-optimization-methods-fall-2009/ (consult the relevant lecture or section; verify version and item-level reuse terms).
+- MIT OpenCourseWare 18.06 Linear Algebra: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/ (consult the relevant lecture or section; verify version and item-level reuse terms).
 
-**Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+**Evidence to retain:** A dated mathematical notebook, derivation or model specification, code or calculation record where applicable, independent verification, and a concise limitations statement.
 
 ## Day 10: PDE analysis and weak-solution validation
 
 **Learning outcomes:**
-By the end of this session, learners should be able to explain pde analysis and weak-solution validation, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
+- Classify a second-order linear PDE in two variables using its principal coefficients.
+- Derive a weak formulation by multiplying by a test function and integrating by parts.
+- Distinguish classical and weak solutions and state appropriate boundary conditions.
+- Design basic analytical and numerical checks for a PDE solution.
 
 **Core study:**
-Choose classical, weak, variational or numerical formulations based on regularity and boundary conditions. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+A partial differential equation relates an unknown function of several variables to its partial derivatives. For a second-order linear equation A u_xx+2B u_xy+C u_yy plus lower-order terms, the sign of B²−AC classifies the principal part: negative elliptic, zero parabolic and positive hyperbolic, when the coefficients are evaluated at the point and the equation is nondegenerate. The classification guides the expected behaviour and the type of boundary or initial data that can be prescribed. It does not by itself prove existence or uniqueness.
+
+A classical solution has the derivatives required by the equation in the ordinary sense. Weak formulations allow less regular solutions by transferring derivatives from the unknown function to a test function through integration by parts. This is essential in variational methods and finite-element analysis. Boundary conditions must be treated carefully: essential (Dirichlet) conditions are imposed on the admissible function space, while natural (Neumann or flux) conditions often appear in the boundary term.
+
+Verification requires more than a numerical plot. Check the governing equation or weak residual, boundary conditions, conservation or energy identities where relevant, mesh refinement, solver tolerance and comparison with a known solution. A weak solution satisfies an integral identity for all admissible test functions; it need not possess classical second derivatives everywhere.
+
+A mathematical research notebook should distinguish assumptions, derived statements, numerical observations and interpretation. State the domain and all parameter restrictions before applying a theorem. Keep exact results separate from finite-precision calculations. When a computation is used to support a claim, document the input, algorithm, precision and independent check so that the result can be reproduced and challenged.
 
 **Worked example:**
-Compare a finite-element approximation with an analytic benchmark and inspect energy or residual estimates. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
+
+Consider −u''(x)=f(x) on 0<x<1 with u(0)=u(1)=0. Multiply by a smooth test function v that vanishes at the endpoints and integrate: ∫_0^1(−u'')v dx=∫_0^1 f v dx. Integration by parts gives ∫_0^1 u'v' dx=[−u'v]_0^1+∫_0^1u'v' dx. Since v(0)=v(1)=0, the boundary term vanishes. The weak problem is: find u in H_0^1(0,1) such that ∫u'v'=∫fv for every v in H_0^1(0,1).
+
+For f=1, u(x)=x(1−x)/2 is a classical solution because u''=−1 and u(0)=u(1)=0. Substituting into the weak identity and integrating by parts confirms the same result. This provides an analytical benchmark for a finite-element approximation.
+
+In the worked derivation, identify the mathematical principle behind each transformation. Check units or dimensions when the model has physical quantities, and check limiting cases when it is purely mathematical. State whether the result is exact, asymptotic, estimated or empirical. A formula that is correct under one set of assumptions must not be reused after changing the domain, boundary conditions or regularity without a new argument.
 
 **Guided practice:**
-Prepare a verification study with mesh convergence, boundary residuals and conservation checks. Work in a supervised seminar or approved computational/laboratory environment. A second learner should challenge controls, provenance and interpretation. Retain the raw record and document every deviation. Wet-lab activity requires supervisor approval and institutional safety procedures.
+
+Classify Laplace's equation, the heat equation and the one-dimensional wave equation. Then derive the weak form of −u''=f with homogeneous Dirichlet conditions. Identify the trial space, test space and boundary term. Explain how the derivation changes if a nonzero Neumann flux is prescribed.
+
+Compare your reasoning with a peer's independent solution. Identify one step where an assumption is needed and one step where an alternative method could be used. If the result disagrees with a reference calculation, preserve the discrepancy and locate its source rather than adjusting the output without explanation.
 
 **Independent work:**
-Prepare a 700–1,000 word research note or analytical artefact on pde analysis and weak-solution validation. Include question, method, controls, evidence, analysis, uncertainty, limitations, safety/ethics and next step. Cite at least two sources and record the exact chapter, dataset, method or standard used.
 
-**Check:**
-Why must a weak solution be distinguished from a pointwise classical solution?
+Choose a PDE model and state its domain, coefficients, initial or boundary data and regularity assumptions. Classify the principal part where applicable. Derive a weak formulation and identify the function spaces and boundary terms. Solve a simple benchmark analytically or by a trusted reference method. If using a numerical solver, report mesh refinement, residuals, boundary-condition checks and a comparison against the benchmark.
 
-**Self-check answer:**
-Weak solutions satisfy an integrated/test-function formulation and may not possess classical derivatives. A complete answer should show the evidence or calculation, state the conditions under which it holds and identify a limitation or competing explanation.
+Submit the derivation and a reproducible record of the investigation. State what has been established, what remains conjectural, and which conclusions depend on modelling or numerical assumptions. Include a limitations paragraph and a source record that identifies the exact section or documentation used.
+
+**Check:** Why can a weak solution exist even when the unknown function does not have classical second derivatives everywhere?
+
+**Self-check answer:** The weak formulation transfers derivatives onto smooth test functions through integration by parts. It requires weaker regularity of the unknown function, often membership in a Sobolev space, rather than pointwise existence of all classical derivatives.
 
 **Study references:**
-- https://dlmf.nist.gov/ — authoritative chemical reference portal; select and cite the exact entry or dataset used.
-- https://www.siam.org/ — complementary resource for checking terminology, properties or literature context; verify item-level access and reuse terms.
-- Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
+- MIT OpenCourseWare 18.303 Linear Partial Differential Equations: https://ocw.mit.edu/courses/18-303-linear-partial-differential-equations-fall-2006/ (consult the relevant lecture or section; verify version and item-level reuse terms).
+- FEniCS Project documentation, variational problems: https://fenicsproject.org/documentation/ (consult the relevant lecture or section; verify version and item-level reuse terms).
 
-**Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+**Evidence to retain:** A dated mathematical notebook, derivation or model specification, code or calculation record where applicable, independent verification, and a concise limitations statement.
 
 ## Day 11: Geometry/topology methods and invariant interpretation
 
