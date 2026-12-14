@@ -168,7 +168,7 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Self-check answer:** Modernist practices developed in different political, cultural and material conditions; a single timeline can obscure regional agency and uneven power.
 
-**Study references:** Tate art terms; Smarthistory. Verify exact entry, edition, source context and item-level reuse licence.
+**Study references:** Tate art terms: https://www.tate.org.uk/art/art-terms; Smarthistory: https://smarthistory.org/. Verify exact entry, edition, source context and item-level reuse licence.
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
 
@@ -408,7 +408,7 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Self-check answer:** It links explicit normative premises to contextual evidence, acknowledges alternative interpretations and affected voices, explains methods and limits, and makes accountability visible.
 
-**Study references:** SEP; UNESCO General History of Africa; Oral History Association; Programming Historian; ICOM. Verify exact entry, edition, source context and item-level reuse licence.
+**Study references:** Stanford Encyclopedia of Philosophy: https://plato.stanford.edu/; UNESCO General History of Africa: https://www.unesco.org/en/general-history-africa; Oral History Association: https://oralhistory.org/; Programming Historian: https://programminghistorian.org/; ICOM: https://icom.museum/. Verify exact entry, edition, source context and item-level reuse licence.
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
 
