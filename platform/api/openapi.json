@@ -5528,7 +5528,7 @@
         "tags": [
           "Admissions"
         ],
-        "summary": "Submit a free faculty application",
+        "summary": "Submit a free faculty application with recorded consent",
         "security": [
           {
             "bearerAuth": []
@@ -5542,7 +5542,9 @@
                 "type": "object",
                 "required": [
                   "discipline",
-                  "personalStatement"
+                  "personalStatement",
+                  "eligibilityAcknowledged",
+                  "privacyAcknowledged"
                 ],
                 "properties": {
                   "discipline": {
@@ -5567,6 +5569,22 @@
                   "priorLearning": {
                     "type": "string",
                     "maxLength": 2000
+                  },
+                  "accessibilityRequest": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "eligibilityAcknowledged": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  },
+                  "privacyAcknowledged": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
                   }
                 }
               }
@@ -5583,7 +5601,8 @@
           "409": {
             "description": "An active application already exists"
           }
-        }
+        },
+        "description": "Learners must acknowledge the eligibility and privacy notices. Prior learning and accessibility requests are optional. Nova is an independent non-accredited learning platform."
       }
     },
     "/api/admissions/me": {
@@ -6124,6 +6143,188 @@
           },
           "403": {
             "description": "Instructor role required"
+          }
+        }
+      }
+    },
+    "/api/admissions/applications/{applicationId}/appeal": {
+      "post": {
+        "summary": "Submit one appeal against a declined application",
+        "description": "The applicant may appeal within 30 calendar days of the decision. An appeal must explain a process error or relevant new information and does not guarantee acceptance.",
+        "tags": [
+          "Admissions"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "grounds"
+                ],
+                "properties": {
+                  "grounds": {
+                    "type": "string",
+                    "minLength": 100,
+                    "maxLength": 4000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Appeal submitted"
+          },
+          "403": {
+            "description": "Learner role required"
+          },
+          "404": {
+            "description": "Application not found"
+          },
+          "409": {
+            "description": "Application is not eligible for appeal or already appealed"
+          },
+          "410": {
+            "description": "Appeal period expired"
+          }
+        }
+      }
+    },
+    "/api/admin/admission-appeals": {
+      "get": {
+        "summary": "List admission appeals",
+        "description": "Administrator-only appeal queue with applicant, application and original reviewer context.",
+        "tags": [
+          "Administration"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PENDING",
+                "UPHELD",
+                "OVERTURNED"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Admission appeal queue"
+          },
+          "403": {
+            "description": "Administrator role required"
+          }
+        }
+      }
+    },
+    "/api/admin/admission-appeals/{appealId}": {
+      "patch": {
+        "summary": "Decide an admission appeal",
+        "description": "An administrator may uphold the original decision or overturn it and reopen the application for a fresh review. Overturning does not automatically accept the applicant.",
+        "tags": [
+          "Administration"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "appealId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "status",
+                  "decisionNote"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "UPHELD",
+                      "OVERTURNED"
+                    ]
+                  },
+                  "decisionNote": {
+                    "type": "string",
+                    "minLength": 50,
+                    "maxLength": 2000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Appeal decision recorded"
+          },
+          "403": {
+            "description": "Administrator role required"
+          },
+          "404": {
+            "description": "Appeal not found"
+          },
+          "409": {
+            "description": "Appeal already decided"
           }
         }
       }
