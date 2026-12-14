@@ -18,7 +18,9 @@ test("Nova opens as a multi-faculty university catalogue and learners can enrol"
     };
   }));
   await page.route("**/api/courses", route => route.fulfill({ json: { courses } }));
+  const catalogueResponse = page.waitForResponse(response => response.url().endsWith("/api/courses") && response.ok());
   await page.goto("/");
+  await catalogueResponse;
   await expect(page.getByRole("heading", { name: "Faculties and programmes" })).toBeVisible();
   await expect(page.locator(".faculty-section")).toHaveCount(9);
   await expect(page.locator(".course-card")).toHaveCount(63);
