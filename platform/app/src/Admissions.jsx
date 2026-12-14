@@ -60,7 +60,7 @@ export default function Admissions({apiBase,admin=false}){
   {!applications.length&&!busy&&<p className="muted">No applications match this filter.</p>}
  </section>;
  return <div className="admissions-page">
-  <PageIntro eyebrow="NOVA UNIVERSITY · ADMISSIONS" title="Apply to a faculty" text="Submit a free application to a seven-year learning pathway. An administrator reviews the application. Acceptance activates your Year 1 course enrolment; later progression remains governed by study and assessment requirements."/>
+  <header className="page-intro"><div className="eyebrow">NOVA UNIVERSITY · ADMISSIONS</div><h1>Apply to a faculty</h1><p>Submit a free application to a seven-year learning pathway. An administrator reviews the application. Acceptance activates your Year 1 course enrolment; later progression remains governed by study and assessment requirements.</p></header>
   <section className="panel"><div className="eyebrow">NO APPLICATION FEE</div><h2>Programme application</h2><p className="muted">Nova does not request payment for this application. Do not include passwords, bank details or sensitive personal information in your statement.</p>
    {error&&<p className="api-error" role="alert">{error}</p>}{message&&<p className="feedback" role="status">{message}</p>}
    <form onSubmit={submit}>
