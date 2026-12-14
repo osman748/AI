@@ -248,7 +248,7 @@ Every derivation must state the coordinate system, units, material model, bounda
 
 **Self-check answer:** Only wavefunctions satisfying the boundary conditions are allowed; these conditions restrict the permitted wavelengths and energies.
 
-**Study references:** MIT OCW 8.04 Quantum Physics I; OpenStax University Physics Volume 3. Record the exact chapter or lecture, edition/version and access date; free-to-read access does not automatically grant redistribution rights.
+**Study references:** MIT OCW 8.04 Quantum Physics I: https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/; OpenStax University Physics Volume 3: https://openstax.org/details/books/university-physics-volume-3. Record the exact chapter or lecture, edition/version and access date; free-to-read access does not automatically grant redistribution rights.
 
 **Evidence:** Submit a derivation or calculation with units, one diagram or model, and a short statement of assumptions and limitations.
 
@@ -308,7 +308,7 @@ Every derivation must state the coordinate system, units, material model, bounda
 
 **Self-check answer:** No. Different models can fit limited data; independent predictions, uncertainty analysis and physical justification are required.
 
-**Study references:** MIT OCW 8.04 Quantum Physics I; NIST ASD; OpenStax University Physics Volume 3. Record the exact chapter or lecture, edition/version and access date; free-to-read access does not automatically grant redistribution rights.
+**Study references:** MIT OCW 8.04 Quantum Physics I: https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/; NIST Atomic Spectra Database: https://physics.nist.gov/asd; OpenStax University Physics Volume 3: https://openstax.org/details/books/university-physics-volume-3. Record the exact chapter or lecture, edition/version and access date; free-to-read access does not automatically grant redistribution rights.
 
 **Evidence:** Submit a derivation or calculation with units, one diagram or model, and a short statement of assumptions and limitations.
 
