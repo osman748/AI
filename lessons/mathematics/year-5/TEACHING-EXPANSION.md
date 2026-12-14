@@ -128,7 +128,7 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Self-check answer:** The integral depends on the residues of singularities inside the contour; omitted or boundary singularities invalidate the sum.
 
-**Study references:** MIT OCW 18.04; NIST DLMF. Verify exact lecture coverage, edition and reuse licence.
+**Study references:** MIT OCW 18.04: https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/; NIST DLMF: https://dlmf.nist.gov/. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 
@@ -188,7 +188,7 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Self-check answer:** Windowing convolves the true spectrum with the window spectrum, spreading energy and changing leakage patterns.
 
-**Study references:** MIT OCW 18.03SC; NIST DLMF. Verify exact lecture coverage, edition and reuse licence.
+**Study references:** MIT OCW 18.03SC: https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/; NIST DLMF: https://dlmf.nist.gov/. Verify exact lecture coverage, edition and reuse licence.
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 
