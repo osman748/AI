@@ -62,5 +62,24 @@ for (const entry of yearOneEntries) {
 }
 console.log("Year 1 assignment audit: " + yearOneEntries.length + "/9 discipline-specific briefs; minimum length " + (yearOneEntries.length ? Math.min(...yearOneEntries.map(x => x.instructions.length)) : 0) + " characters.");
 
+const csSlugs = ["year-2-programming-data-structures","year-3-operating-systems-networks","year-4-computation-language-engineering","year-5-application-cloud-engineering","year-6-advanced-systems-ai-security","year-7-specialisation-research"];
+const csAssignmentEntries = csSlugs.map(slug => {
+  const courseStart = seedSource.indexOf(`slug:"${slug}"`);
+  if (courseStart < 0) throw new Error("Missing CS assignment course " + slug);
+  const assignmentStart = seedSource.indexOf("assignment:{", courseStart);
+  if (assignmentStart < 0) throw new Error("Missing CS assignment " + slug);
+  const block = seedSource.slice(assignmentStart);
+  const title = readQuotedJson(block, block.indexOf("title:") + 6);
+  const instructions = readQuotedJson(block, block.indexOf("instructions:") + 13);
+  return { slug, title, instructions };
+});
+if (csAssignmentEntries.length !== 6 || new Set(csAssignmentEntries.map(x => x.title)).size !== 6) { console.error("Expected 6 unique CS Years 2–7 assignments; found " + csAssignmentEntries.length); failed = true; }
+for (const entry of csAssignmentEntries) {
+  const missing = required.filter(marker => !entry.instructions.includes(marker));
+  if (entry.instructions.length < 1500 || missing.length) { console.error("CS assignment " + entry.slug + " failed: " + (entry.instructions.length < 1500 ? "under 1,500 characters; " : "") + missing.join(", ")); failed = true; }
+}
+console.log("CS assignment audit: " + csAssignmentEntries.length + "/6 Years 2–7 briefs; minimum length " + (csAssignmentEntries.length ? Math.min(...csAssignmentEntries.map(x => x.instructions.length)) : 0) + " characters.");
+
+
 
 if (failed) process.exitCode = 1;
