@@ -666,7 +666,7 @@ Traceable calibration, raw data, processing steps, uncertainty, instrument metad
 **Evidence to retain:**
 A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
 
-## Integrated dissertation capstone
+## Integrated capstone
 
 **Purpose:** Complete an original research investigation or validated analytical/process study with a defensible chemical contribution. The final claim must match the evidence and the conditions under which it was obtained.
 
