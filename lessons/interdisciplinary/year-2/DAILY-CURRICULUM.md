@@ -524,6 +524,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Convert a vague requirement into a measurable threshold, test method and acceptance condition. Trace one requirement through function, subsystem and interface, then identify a verification risk. Submit a requirements-to-test matrix and a short design review note.
 
+**Extended worked application:** Translate a stakeholder brief into measurable engineering requirements and a system context diagram. Separate functional, performance, interface, safety, maintainability and regulatory requirements, then rank them by consequence and verifiability. **Design check:** Avoid ambiguous words such as “fast” or “robust” without a measurable acceptance criterion.
+
+**Evidence:** Submit the requirements table, context diagram, acceptance criteria and traceability plan.
+
+**Further practice:** Rewrite one requirement as a measurable acceptance test and explain how it will be verified at system level.
 ## Engineering · Day 02: Engineering materials and selection
 **Learning outcomes:** compare materials using properties, environment and lifecycle constraints.
 **Core study:** Material selection balances stiffness, strength, toughness, corrosion resistance, manufacturability, cost and environmental impacts.
@@ -537,6 +542,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare two candidate materials under the actual loading and environment rather than using generic property rankings. Include availability, repairability and end-of-life. Submit a material-selection record that explains trade-offs and names the evidence needed before procurement.
 
+**Extended worked application:** Compare two candidate materials for a bracket using strength-to-mass ratio, stiffness, corrosion, temperature, cost and manufacturing route. Apply hard constraints before weighted scoring and test whether the ranking changes when one criterion is prioritised. **Design check:** Verify grade, temper and test condition rather than relying on a generic material name.
+
+**Evidence:** Submit the material-selection matrix, source data and sensitivity test.
+
+**Further practice:** Compare a second material condition and explain how manufacturing process changes the available property data.
 ## Engineering · Day 03: Solid mechanics and failure
 **Learning outcomes:** calculate stress/strain and identify failure modes.
 **Core study:** Normal stress approximates force per area; strain measures relative deformation. Design requires safety factors and attention to fatigue, buckling and fracture.
@@ -550,6 +560,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare a simple axial member with a bending member and identify where stress is non-uniform. Explain why a stress concentration or fatigue cycle may invalidate a simple static calculation. Submit a free-body diagram and a list of assumptions requiring verification.
 
+**Extended worked application:** Calculate nominal stress in a loaded member and compare it with a stated allowable. Then introduce a notch or eccentric load and explain how local stress concentration changes the failure assessment. **Design check:** Distinguish yielding, fatigue, buckling and fracture; a single factor of safety does not replace failure-mode analysis.
+
+**Evidence:** Submit the stress calculation, failure-mode comparison and assumption register.
+
+**Further practice:** Identify the failure mode that dominates the consequence and explain what additional analysis or test is needed.
 ## Engineering · Day 04: Thermofluids and energy systems
 **Learning outcomes:** apply conservation of mass and energy to simple flow/thermal systems.
 **Core study:** Control-volume analysis tracks mass and energy crossing system boundaries. Real devices include losses and non-ideal behaviour.
@@ -563,6 +578,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare an ideal energy balance with a real system that loses heat or pressure. State whether the flow is steady, incompressible and one-dimensional before using simplified equations. Submit a control-volume diagram and a sensitivity check for one assumed parameter.
 
+**Extended worked application:** Write a control-volume energy balance for a pump, heat exchanger or duct and estimate the effect of pressure loss or heat transfer. Compare ideal and measured or supplied performance and identify where a simplified model breaks down. **Design check:** State fluid properties, boundary conditions and sign convention.
+
+**Evidence:** Submit the energy balance, property assumptions and loss estimate.
+
+**Further practice:** Vary one operating parameter and explain how the energy balance and equipment sizing change.
 ## Engineering · Day 05: Circuits, sensors and signal conditioning
 **Learning outcomes:** design a safe measurement chain from sensor to recorded value.
 **Core study:** Sensors convert physical quantities into signals. Calibration, range, resolution, noise and loading affect measurement quality.
@@ -576,6 +596,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare sensor resolution, accuracy, range and response time for a defined application. Identify where noise, grounding or poor calibration could dominate the measured signal. Submit a sensor-selection note and a calibration plan with reference points.
 
+**Extended worked application:** Condition a low-voltage sensor signal with a simple divider or amplifier and calculate the output range. Compare resolution, noise, offset and saturation, then explain how grounding and shielding influence measurement quality. **Safety boundary:** Use simulation or isolated training equipment; real electrical systems require approved isolation and qualified supervision.
+
+**Evidence:** Submit the signal-conditioning calculation, output-range plot and electrical safety note.
+
+**Further practice:** Add a sensor fault or supply variation and explain how the signal-conditioning design responds.
 ## Engineering · Day 06: Control systems
 **Learning outcomes:** explain feedback, stability and controller trade-offs.
 **Core study:** A feedback controller compares measured output with a setpoint. Proportional, integral and derivative actions have different effects on error and response.
@@ -589,6 +614,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare proportional-only and PI control on the same simulated plant. Explain the trade-off between response speed, overshoot and steady-state error, and state why controller tuning must be validated on the actual system. Submit plots and a tuning rationale.
 
+**Extended worked application:** Model a first-order control plant and compare open-loop and closed-loop step response. Explain the effects of gain, time constant and feedback on steady-state error and stability, then test actuator saturation. **Design check:** A faster response is not automatically safer; include sensor delay, noise and operating limits.
+
+**Evidence:** Submit the block diagram, step-response plot and stability/actuator-limit discussion.
+
+**Further practice:** Introduce a delay or disturbance and compare robustness with the original controller.
 ## Engineering · Day 07: CAD, drawings and tolerances
 **Learning outcomes:** communicate design intent through dimensioned drawings and tolerance schemes.
 **Core study:** Drawings define geometry, datums, fits, surface finish and inspection requirements. Tolerances must reflect function and process capability.
@@ -602,6 +632,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Calculate a simple tolerance stack and explain how worst-case and statistical approaches differ. Identify a datum scheme and inspect whether the drawing communicates manufacturing intent. Submit a dimensioned drawing and a fit/function review.
 
+**Extended worked application:** Create an orthographic drawing with datums and functional dimensions for a simple component. Calculate a tolerance stack for an assembly and explain how inspection method and datum choice affect acceptance. **Design check:** Distinguish nominal dimensions from tolerances and identify the applicable drawing convention.
+
+**Evidence:** Submit the drawing, datum scheme and tolerance-stack calculation.
+
+**Further practice:** Identify one dimension that should be inspected functionally rather than only by direct measurement.
 ## Engineering · Day 08: Manufacturing and process planning
 **Learning outcomes:** select a manufacturing process based on geometry, material, volume and quality.
 **Core study:** Casting, machining, forming, joining and additive processes have different design limits, costs and quality controls.
@@ -615,6 +650,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Identify a critical-to-quality feature and choose an inspection method suitable for its tolerance. Compare prototype and production routes, including tooling and repeatability. Submit a process plan with inspection frequency and defect response.
 
+**Extended worked application:** Compare machining, forming and additive manufacture for a component using geometry, volume, material, surface finish, tolerance, tooling and waste. Develop a process sequence and identify inspection points. **Design check:** Include setup, rework and post-processing rather than comparing only machine time.
+
+**Evidence:** Submit the process-selection matrix, route sequence and inspection plan.
+
+**Further practice:** Compare process capability with the drawing tolerance and explain the cost of rework or scrap.
 ## Engineering · Day 09: Reliability, safety and risk
 **Learning outcomes:** identify hazards and prioritise risk reduction.
 **Core study:** Risk analysis considers severity and likelihood but should not rely only on a numerical score. The hierarchy of controls prioritises elimination and engineering controls over warnings and PPE.
@@ -628,6 +668,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Distinguish hazard, hazardous situation and harm, then trace a mitigation to a verification activity. Reassess residual risk after controls rather than assuming the risk is eliminated. Submit an updated risk register and a safety-case claim with supporting evidence.
 
+**Extended worked application:** Build a simple FMEA for a subsystem and score severity, occurrence and detectability using stated scales. Link each high-priority failure mode to a prevention, detection or mitigation control. **Safety boundary:** A classroom FMEA is not a substitute for a formal site-specific risk assessment or statutory review.
+
+**Evidence:** Submit the FMEA, risk-priority rationale and linked controls.
+
+**Further practice:** Identify one common-cause failure that the simple FMEA might miss.
 ## Engineering · Day 10: Software, data and digital engineering
 **Learning outcomes:** explain how simulation, version control and data provenance support engineering.
 **Core study:** Models and simulations are only as reliable as assumptions, input data, validation and implementation. Versioned design records improve traceability.
@@ -641,6 +686,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Record code or model version, dependency versions, input data and solver settings. Compare simulation output with an analytical estimate or independent check and identify the source of any difference. Submit a reproducibility manifest and verification note.
 
+**Extended worked application:** Map data from a sensor to a digital model and identify sampling, validation, versioning and access-control needs. Compare a simple simulation with measured data and document the assumptions. **Design check:** A digital twin is only as trustworthy as its data provenance and model validation.
+
+**Evidence:** Submit the data-flow diagram, validation plan and model/data limitations.
+
+**Further practice:** Identify a data-quality failure that would make the digital model unsafe to use for a decision.
 ## Engineering · Day 11: Sustainability and lifecycle thinking
 **Learning outcomes:** compare design alternatives across lifecycle stages.
 **Core study:** Lifecycle assessment considers extraction, production, transport, use and end-of-life. Functional units and system boundaries determine what comparisons mean.
@@ -654,6 +704,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare alternatives using the same functional unit and system boundary. Test how transport distance, service life or repair rate changes the preferred design. Submit a lifecycle sensitivity chart and state which data are measured versus assumed.
 
+**Extended worked application:** Compare two design options across energy, material use, maintenance, repairability, end-of-life and lifecycle cost. Define a functional unit and system boundary, then identify a trade-off hidden by a single efficiency metric. **Design check:** Disclose data gaps and avoid unsupported sustainability claims.
+
+**Evidence:** Submit the lifecycle comparison, functional unit and boundary statement.
+
+**Further practice:** Recalculate the lifecycle ranking under a different electricity mix or maintenance interval.
 ## Engineering · Day 12: Integrated design review
 **Learning outcomes:** present a traceable concept with evidence, risks and test strategy.
 **Core study:** Design reviews evaluate requirements coverage, interfaces, calculations, manufacturability, safety, maintainability and lifecycle consequences.
@@ -668,6 +723,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Conduct a design gate review: requirements met, interfaces controlled, hazards reduced, tests passed and unresolved issues assigned. Distinguish a design presentation from evidence of design validation. Submit a decision log and action register.
 
+**Extended worked application:** Integrate requirements, architecture, material choice, calculations, manufacturing plan, verification and risk into a design review. Use a traceability matrix to show which evidence supports each requirement. **Release gate:** Identify unresolved hazards, standards and specialist approvals before any real fabrication.
+
+**Evidence:** Submit the traceability matrix, design review and unresolved-risk register.
+
+**Further practice:** Identify the test that would most reduce uncertainty before design release.
 ## Chemistry · Day 01: Chemical thermodynamics
 **Learning outcomes:** distinguish enthalpy, entropy and Gibbs energy.
 **Core study:** Thermodynamics describes energy and spontaneity. A negative Gibbs energy change indicates thermodynamic favourability under stated conditions, not necessarily a fast reaction.
@@ -1917,7 +1977,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Compare transient and steady-state response and relate pole locations to stability for a simple linear system. Test how proportional gain changes speed and overshoot, and explain why integral action can remove steady-state error while increasing instability risk. **Evidence:** submit a simulated step response and a justified controller choice. **Further study:** [Scilab/Xcos](https://www.scilab.org/) and [GNU Octave](https://octave.org/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Use a transfer function to estimate step response, overshoot and settling time for a second-order system. Compare two damping ratios and explain the stability margin under a parameter change. **Design check:** State the model order and validate the response against a limiting case.
 
+**Evidence:** Submit the transfer-function calculation, response metrics and stability margin.
+
+**Further practice:** Compare the model prediction with a time-domain simulation and state the numerical tolerance.
 ## Engineering · Day 14: Manufacturing process selection: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of manufacturing process selection; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1937,7 +2001,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Select a process using a decision matrix that includes material, geometry, quantity, tolerance, surface finish, lead time and local capability. Identify one process that appears attractive but fails a stated constraint. **Evidence:** submit a process-selection memo and a simple quality-control plan. **Further study:** [MIT Mechanical Engineering Course 2](https://catalog.mit.edu/degree-charts/mechanical-engineering-course-2/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Select a manufacturing process for two production volumes and compare unit cost, setup, tooling, quality and lead time. Explain why the preferred route can change with demand uncertainty. **Design check:** Include supply availability and worker safety in the selection matrix.
 
+**Evidence:** Submit the process-volume comparison and cost/lead-time assumptions.
+
+**Further practice:** Test a low-volume and high-volume demand case and explain the break-even point between processes.
 ## Engineering · Day 15: Reliability, maintainability and failure analysis: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of reliability, maintainability and failure analysis; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1957,7 +2025,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Distinguish reliability from availability and maintainability. Use a simple series-system model to calculate combined reliability, then identify how redundancy changes system behaviour and introduces common-cause failure concerns. **Evidence:** submit a reliability block diagram, calculation and maintenance recommendation. **Further study:** [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Calculate a simple reliability measure from component failure data and compare series and parallel system reliability. Discuss maintainability, spare parts and inspection intervals. **Design check:** State whether failure rates are constant and whether the data are independent.
 
+**Evidence:** Submit the reliability calculation and maintenance/inspection strategy.
+
+**Further practice:** Explain how a maintenance interval changes availability and whole-life cost.
 ## Engineering · Day 16: Engineering economics and lifecycle costing: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of engineering economics and lifecycle costing; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1977,7 +2049,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Compare alternatives using initial cost, operating energy, maintenance, replacement and disposal over a stated analysis period. Discount future costs only after declaring the rate, price basis and uncertainty. **Evidence:** submit a lifecycle-cost spreadsheet and a sensitivity analysis for energy price and service life. **Further study:** [World Bank Open Data](https://data.worldbank.org/) for contextual energy and development indicators.
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Compare two engineering options using discounted lifecycle cost, including capital, energy, maintenance, downtime and disposal. Test a sensitivity to discount rate and service life. **Decision check:** Explain which costs are estimates and how uncertainty affects the preferred option.
 
+**Evidence:** Submit the discounted lifecycle-cost model and sensitivity table.
+
+**Further practice:** Identify which lifecycle cost is most uncertain and how a supplier quote or field record could improve it.
 ## Engineering · Day 17: Power conversion and electrical safety: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of power conversion and electrical safety; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1997,7 +2073,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Trace energy through a simple rectifier or DC conversion model and calculate efficiency from input/output power. Identify shock, short-circuit, thermal and stored-energy hazards; practical work must remain low-voltage and supervised where physical circuits are used. **Evidence:** submit a circuit simulation, efficiency calculation and hazard checklist. **Further study:** [KiCad](https://www.kicad.org/) and [LTspice](https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Analyse a low-voltage converter or motor drive using input/output power and efficiency. Identify switching, conduction and thermal losses and explain the protective functions needed. **Safety boundary:** Keep exercises in simulation or isolated low-voltage training setups; mains work requires qualified supervision.
 
+**Evidence:** Submit the power balance, loss budget and protection-function explanation.
+
+**Further practice:** Identify a thermal or electrical protection limit and explain how it would be monitored.
 ## Engineering · Day 18: Instrumentation calibration and uncertainty: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of instrumentation calibration and uncertainty; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2017,7 +2097,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Distinguish calibration, adjustment, resolution, repeatability and traceability. Use reference points to fit a calibration line, inspect residuals and estimate uncertainty over the instrument range. **Evidence:** submit raw readings, calibration plot, residual check and a statement of valid operating range. **Further study:** [NIST](https://www.nist.gov/) and [GNU Octave](https://octave.org/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Create a calibration curve for a sensor using reference points, fit an appropriate model and inspect residuals. Propagate uncertainty into the derived engineering quantity and explain when recalibration is needed. **Design check:** Resolution, accuracy, repeatability and traceability are different measurement properties.
 
+**Evidence:** Submit the calibration curve, residual analysis and uncertainty budget.
+
+**Further practice:** Recalibrate using a withheld reference point and report whether the fitted model remains valid.
 ## Engineering · Day 19: Systems integration and verification: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of systems integration and verification; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2037,7 +2121,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Define interfaces between subsystems and test them at component, integration and system level. Distinguish verification (built to specification) from validation (meets stakeholder need), and plan for failure injection where safe. **Evidence:** submit an interface-control table, test cases and traceability from requirements to results. **Further study:** [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Decompose a system into interfaces and verify one interface contract using a test matrix. Compare component-level tests with system-level acceptance and identify failure modes that appear only after integration. **Design check:** Maintain configuration control and trace each result to a requirement.
 
+**Evidence:** Submit the interface test matrix and system acceptance evidence.
+
+**Further practice:** Add one integration failure scenario and explain which interface test would detect it.
 ## Engineering · Day 20: Sustainable design and risk assessment: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of sustainable design and risk assessment; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2057,7 +2145,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Combine lifecycle thinking with hazard analysis and engineering trade-offs. State which impacts are quantified, which are qualitative and which remain unknown; do not hide safety or environmental risk inside a single weighted score. **Evidence:** submit a design recommendation, residual-risk register and monitoring plan. **Further study:** [UNEP Life Cycle Initiative](https://www.lifecycleinitiative.org/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Compare design options using lifecycle assessment, risk and resilience. Identify the most material environmental impact and a safety-critical failure mode, then propose controls and monitoring. **Release gate:** Do not claim a design is safe or sustainable without evidence, standards review and qualified sign-off.
 
+**Evidence:** Submit the lifecycle/risk matrix, proposed controls and release conditions.
+
+**Further practice:** State the evidence needed for a qualified engineer to approve the proposed physical implementation.
 ## Chemistry · Day 13: Organic functional groups and mechanisms: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of organic functional groups and mechanisms; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
