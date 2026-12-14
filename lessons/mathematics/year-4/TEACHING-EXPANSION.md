@@ -322,6 +322,15 @@ The set P₂(R) of real polynomials of degree at most two is a vector space over
 
 **Evidence:** Submit a proof or derivation, a worked calculation and a short note identifying one assumption or numerical limitation.
 
+
+**Second worked example — rank-nullity and solution sets:**
+
+Let T:R⁴→R³ be represented by a matrix whose row-reduced form has two pivot columns. Then rank(T)=2. Rank-nullity gives dim ker(T)=4−2=2. The solutions of Ax=0 form a two-dimensional subspace, while the image is a two-dimensional subspace of R³. For a nonhomogeneous system Ax=b, solutions exist only when b lies in the image; if one solution exists, all solutions are that solution plus the kernel.
+
+**Injective and surjective:** If dim V=dim W<∞, rank-nullity shows that an injective linear map has nullity zero and therefore full rank, so it is surjective. The equal-dimension assumption matters. A map R²→R³ can be injective without being surjective, while a map R³→R² can be surjective without being injective.
+
+**Common misconception:** The matrix rank depends on neither row nor column basis choices for the underlying linear map, but the matrix entries do depend on chosen bases. State whether you are discussing the transformation or one representation.
+
 ## Day 12: Eigenvalues, invariant subspaces and diagonalisation
 
 **Learning outcomes:** Calculate eigenvalues and eigenspaces; assess diagonalizability; use invariant subspaces to simplify linear maps.
@@ -341,6 +350,15 @@ The set P₂(R) of real polynomials of degree at most two is a vector space over
 **Study references:** MIT OCW 18.06SC, eigenvalues: https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/; MIT OCW 18.335J: https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/. MIT OpenCourseWare materials are free to read; verify the item-level licence and exact assigned lecture before redistribution.
 
 **Evidence:** Submit a proof or derivation, a worked calculation and a short note identifying one assumption or numerical limitation.
+
+
+**Second worked example — diagonalisation with distinct eigenvalues:**
+
+Let A=[[2,1],[0,3]]. Its characteristic polynomial is (2−λ)(3−λ), so the eigenvalues are 2 and 3. For λ=2, solving (A−2I)v=0 gives y=0, so an eigenvector is (1,0). For λ=3, the equation gives −x+y=0, so an eigenvector is (1,1). These vectors are linearly independent, so P with these columns is invertible and A=PDP⁻¹, where D=diag(2,3). Powers are then A^n=PD^nP⁻¹, which is simpler to compute.
+
+**Repeated eigenvalues:** If λ is repeated, compare algebraic multiplicity (multiplicity as a root of the characteristic polynomial) with geometric multiplicity (dimension of the eigenspace). A matrix is diagonalizable exactly when it has a basis of eigenvectors; in the split case, this requires the geometric multiplicities to sum to the dimension. A repeated root alone proves neither diagonalizability nor failure.
+
+**Common misconception:** Distinct eigenvalues guarantee linear independence of their eigenvectors, but eigenvectors associated with a repeated eigenvalue need not provide enough independent directions.
 
 ## Day 13: Canonical forms and Jordan structure
 
@@ -362,6 +380,15 @@ The set P₂(R) of real polynomials of degree at most two is a vector space over
 
 **Evidence:** Submit a proof or derivation, a worked calculation and a short note identifying one assumption or numerical limitation.
 
+
+**Second worked example — powers of a Jordan block:**
+
+Let J=[[λ,1],[0,λ]]=λI+N, where N²=0. Since λI and N commute, the binomial theorem gives J^k=(λI+N)^k=λ^kI+kλ^(k−1)N for k≥1. Thus J^k=[[λ^k,kλ^(k−1)],[0,λ^k]]. The extra factor k explains why repeated eigenvalues in a non-diagonalizable matrix can produce polynomial factors in the behaviour of iterates. When λ=0, treat small powers directly rather than dividing by λ in a formula derived for λ≠0.
+
+**Similarity and stability:** Similar matrices represent the same linear operator in different bases. Their characteristic polynomials and eigenvalues agree, but the numerical conditioning of a computed eigenbasis can vary. Jordan form is a theoretical classification tool; computing it from noisy floating-point data is often unstable because small perturbations can split repeated eigenvalues.
+
+**Common misconception:** A matrix with a repeated eigenvalue is not automatically defective. Check eigenspace dimensions and the existence of a full eigenbasis before invoking Jordan blocks.
+
 ## Day 14: Inner-product spaces, orthogonality and spectral theory
 
 **Learning outcomes:** Use inner products and orthogonal projections; explain the spectral theorem for real symmetric matrices; connect quadratic forms to geometry.
@@ -382,6 +409,15 @@ The set P₂(R) of real polynomials of degree at most two is a vector space over
 
 **Evidence:** Submit a proof or derivation, a worked calculation and a short note identifying one assumption or numerical limitation.
 
+
+**Second worked example — Gram–Schmidt and projection:**
+
+Take v₁=(1,1) and v₂=(1,0) in R² with the standard dot product. Set u₁=v₁/||v₁||=(1,1)/√2. Remove from v₂ its projection onto u₁: w₂=v₂−(v₂·u₁)u₁=(1,0)−(1/2,1/2)=(1/2,−1/2). Normalising gives u₂=(1,−1)/√2. The vectors u₁,u₂ are orthonormal. Check u₁·u₂=0 and both norms equal one.
+
+**Spectral theorem application:** A real symmetric matrix has an orthonormal eigenbasis, so it can be written QΛQᵀ with Q orthogonal and Λ diagonal. A quadratic form xᵀAx becomes a sum of weighted squares after the orthogonal change of coordinates. The signs of eigenvalues determine whether the quadratic form is positive definite, negative definite or indefinite.
+
+**Common misconception:** Orthogonality depends on the chosen inner product. Two vectors may be orthogonal under one weighted inner product and not under the standard dot product.
+
 ## Day 15: Floating-point arithmetic, conditioning and stability
 
 **Learning outcomes:** Explain finite-precision representation; distinguish conditioning from algorithmic stability; estimate round-off and truncation error.
@@ -401,6 +437,15 @@ The set P₂(R) of real polynomials of degree at most two is a vector space over
 **Study references:** MIT OCW 18.335J Introduction to Numerical Methods: https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/pages/syllabus/; Week 1: https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/pages/week-1/. MIT OpenCourseWare materials are free to read; verify the item-level licence and exact assigned lecture before redistribution.
 
 **Evidence:** Submit a proof or derivation, a worked calculation and a short note identifying one assumption or numerical limitation.
+
+
+**Second worked example — cancellation in a quadratic formula:**
+
+For x²−10⁸x+1=0, the smaller positive root from the standard formula is [10⁸−√(10¹⁶−4)]/2. The two terms in the numerator are extremely close, so finite-precision subtraction can destroy significant digits. Rationalising the expression gives 2/[10⁸+√(10¹⁶−4)], which avoids subtracting nearly equal large numbers. The exact roots are unchanged; only the numerical evaluation strategy differs.
+
+**Conditioning versus stability:** The condition number describes sensitivity of the mathematical problem to perturbations in input data. Algorithmic stability describes whether the computed result is close to the exact solution of a nearby problem. A stable algorithm cannot make an intrinsically ill-conditioned problem insensitive, and a well-conditioned problem can still be computed poorly by an unstable algorithm. Report both problem conditioning and algorithm choice where numerical conclusions matter.
+
+**Common misconception:** More decimal places in the output do not imply more correct digits. Significant digits depend on input accuracy, conditioning, rounding and the algorithm used.
 
 ## Day 16: Root-finding: bisection, Newton and convergence
 
