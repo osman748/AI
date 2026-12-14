@@ -654,6 +654,8 @@ For a mass-spring oscillator, measure the period for several attached masses. Th
 
 **Study references:** MIT OpenCourseWare 8.09 Classical Mechanics III: https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/; 8.03SC Vibrations and Waves: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/; 8.044 Statistical Physics I: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; 8.02 Physics II: https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/. Free-to-read institutional materials; verify item-level licence and assigned lecture.
 
+
+**Evidence:** Submit the investigation question, model derivation, measurement or supplied dataset, uncertainty analysis, reproducible calculations and oral defence. Label simulated and measured evidence separately.
 ## Assessment rubric
 
 | Criterion | Weight | Full-credit evidence |
