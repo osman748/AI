@@ -42,7 +42,7 @@
 ## Day 4: Names, spelling, numbers and contact details
 
 **Learning outcomes:** Ask someone to spell a name; recognise numbers 0–20; exchange simple numerical information.  
-**Core study:** Learn number forms and their pronunciation as complete sound patterns. French numbers above 16 use combinations that may differ from English patterns; 17 is *dix-sept*, 18 *dix-huit*, 19 *dix-neuf*, 20 *vingt*. To ask for spelling, say *Comment ça s'écrit ?* or *Vous pouvez épeler, s'il vous plaît ?* Treat personal contact information as private; use fictional data in classroom tasks.  
+**Core study:** Learn and practise the full beginner sequence: 0 *zéro*, 1 *un*, 2 *deux*, 3 *trois*, 4 *quatre*, 5 *cinq*, 6 *six*, 7 *sept*, 8 *huit*, 9 *neuf*, 10 *dix*, 11 *onze*, 12 *douze*, 13 *treize*, 14 *quatorze*, 15 *quinze*, 16 *seize*, 17 *dix-sept*, 18 *dix-huit*, 19 *dix-neuf*, 20 *vingt*. French numbers above 16 use combinations that may differ from English patterns. To ask for spelling, say *Comment ça s'écrit ?* or *Vous pouvez épeler, s'il vous plaît ?* Treat personal contact information as private; use fictional data in classroom tasks.  
 **Worked application:** *Mon prénom s'écrit A-M-I-N-A.* Read a fictional telephone number in grouped digits, confirming the preferred local convention.  
 **Guided practice:** Dictation of numbers; partner spelling exchange; fill a fictional registration card.  
 **Independent practice:** Create a fictional profile card and read it aloud.  
@@ -119,7 +119,7 @@
 ## Day 11: Time, dates and appointments
 
 **Learning outcomes:** State a simple time and date; ask when an event occurs; arrange an appointment.  
-**Core study:** Learn days of the week, months and common time expressions. French commonly uses the 24-hour clock in formal schedules. *Quelle heure est-il ?* asks the time; *À quelle heure ?* asks at what time. Use *à* with a time: *à neuf heures*. Dates commonly use day + month; months and weekdays are lower-case.  
+**Core study:** Learn the weekdays (*lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche*) and months (*janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre*), then practise common time expressions. French commonly uses the 24-hour clock in formal schedules. *Quelle heure est-il ?* asks the time; *À quelle heure ?* asks at what time. Use *à* with a time: *à neuf heures*. Dates commonly use day + month; months and weekdays are lower-case.  
 **Worked application:** *Le cours est mardi à neuf heures.*  
 **Guided practice:** Read a fictional timetable, ask for a meeting time and confirm the date.  
 **Independent practice:** Write a short appointment message with date, time and polite confirmation.  
