@@ -42,6 +42,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
 
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
+
 ## Day 02: Financial statements and integrated reporting
 
 **Learning outcomes:** Prepare and interpret an income statement, statement of financial position and cash-flow statement; explain how the statements connect.
@@ -71,6 +73,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Further analysis:** Reconcile operating cash flow with net profit using working-capital movements and non-cash adjustments.
 
 **Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
 
 ## Day 03: Financial ratio analysis, working capital and performance
 
@@ -102,6 +106,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
 
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
+
 ## Day 04: Cost behaviour, contribution and managerial decisions
 
 **Learning outcomes:** Distinguish fixed, variable and mixed costs; calculate contribution and break-even; use relevant costs without confusing accounting profit and cash.
@@ -131,6 +137,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Further analysis:** Compare the decision with a long-run option and explain how fixed-cost commitments change the result.
 
 **Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
 
 ## Day 05: Budgets, variance analysis and management control
 
@@ -162,6 +170,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
 
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
+
 ## Day 06: Microeconomics, demand, supply and elasticity
 
 **Learning outcomes:** Model market equilibrium; distinguish shifts from movements; calculate price elasticity and explain incidence and market adjustment.
@@ -191,6 +201,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Further analysis:** Identify a credible substitute and explain how its availability changes price sensitivity over time.
 
 **Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
 
 ## Day 07: Production, market structures and competition
 
@@ -222,6 +234,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
 
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
+
 ## Day 08: Macroeconomic environment and business cycles
 
 **Learning outcomes:** Interpret inflation, interest rates, exchange rates, unemployment and output; explain how macroeconomic shocks affect firms.
@@ -251,6 +265,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Further analysis:** Compare the macro indicator with a second independent source and explain any revision or measurement difference.
 
 **Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
 
 ## Day 09: Management theory, organisational design and culture
 
@@ -282,6 +298,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
 
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
+
 ## Day 10: Leadership, teams, motivation and decision-making
 
 **Learning outcomes:** Compare leadership approaches; explain team dynamics and motivation; evaluate decision processes and organisational power.
@@ -311,6 +329,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Further analysis:** Propose a way to collect employee feedback without coercion or unnecessary personal data.
 
 **Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
 
 ## Day 11: Human resource management and organisational behaviour
 
@@ -342,6 +362,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
 
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
+
 ## Day 12: Operations management, process design and quality
 
 **Learning outcomes:** Map processes; distinguish capacity, throughput and utilisation; compare quality-management approaches and continuous improvement.
@@ -371,6 +393,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Further analysis:** Compare the process result with a customer outcome and explain whether the improvement is meaningful.
 
 **Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
 
 ## Day 13: Supply chains, procurement and inventory
 
@@ -402,6 +426,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
 
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
+
 ## Day 14: Marketing strategy, segmentation and customer value
 
 **Learning outcomes:** Define customer value; segment markets; select target customers; develop positioning supported by evidence.
@@ -431,6 +457,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Further analysis:** Compare the segment with an adjacent customer group and explain why the value proposition may not transfer.
 
 **Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
 
 ## Day 15: Marketing research, digital channels and customer analytics
 
@@ -462,6 +490,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
 
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
+
 ## Day 16: Corporate finance, time value and funding decisions
 
 **Learning outcomes:** Calculate present and future value; compare debt and equity; interpret risk-return trade-offs and working-capital needs.
@@ -491,6 +521,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Further analysis:** Compare the result under a different inflation assumption and explain the impact on real purchasing power.
 
 **Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
 
 ## Day 17: Investment appraisal, capital budgeting and risk
 
@@ -522,6 +554,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
 
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
+
 ## Day 18: Entrepreneurship, business models and venture validation
 
 **Learning outcomes:** Distinguish an idea from a validated opportunity; map business models; test customer, channel, cost and revenue assumptions.
@@ -552,6 +586,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
 
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
+
 ## Day 19: Governance, business ethics, law and sustainability
 
 **Learning outcomes:** Explain board oversight, internal controls and stakeholder accountability; identify ethical conflicts; assess sustainability and impact claims.
@@ -581,6 +617,8 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Further analysis:** Identify the control that would prevent recurrence and the evidence needed to verify it works.
 
 **Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
 
 ## Day 20: Integrated business case, strategy and management defence
 
@@ -638,3 +676,5 @@ OpenStax Principles of Accounting, Principles of Finance, Principles of Manageme
 **Further analysis:** State a clear decision threshold and explain what new evidence would justify revisiting the recommendation.
 
 **Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
