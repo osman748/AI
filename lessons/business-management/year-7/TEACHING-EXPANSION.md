@@ -666,7 +666,7 @@ Evidence-led diagnosis, realistic economics, coherent execution, accountable gov
 **Evidence to retain:**
 A dated research note, source log, method record, independent task, formative response and a brief reflection on uncertainty. Preserve raw inputs and document exclusions; do not upload restricted, identifiable or copyrighted materials without permission.
 
-## Integrated dissertation/capstone
+## Integrated capstone
 
 **Purpose:** Complete an original research or professional investigation that demonstrates advanced disciplinary judgement. The final recommendation or interpretation must be proportionate to the evidence and context.
 
