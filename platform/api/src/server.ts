@@ -309,6 +309,45 @@ app.post("/api/auth/reset-password", asyncRoute(async (req, res) => {
   return res.json({ message: "Password updated. Sign in with your new password." });
 }));
 
+app.get("/api/me/profile", authenticate, asyncRoute(async (req, res) => {
+  const profile = await prisma.learnerProfile.findUnique({ where: { userId: req.user!.id } });
+  return res.json({
+    profile,
+    onboardingRequired: req.user!.role === "LEARNER" && !profile?.completedAt && !profile?.skippedAt
+  });
+}));
+
+app.put("/api/me/profile", authenticate, allowRoles("LEARNER"), asyncRoute(async (req, res) => {
+  const parsed = z.object({
+    intendedFaculty: z.enum(["Computer Science", "Engineering", "Mathematics", "Physics", "Chemistry", "Biology", "Arts & Humanities", "Social Sciences", "Business & Management", "Undecided"]),
+    learningGoal: z.enum(["DEGREE_SUPPORT", "CAREER_DEVELOPMENT", "RESEARCH", "PERSONAL_ENRICHMENT", "SKILLS_UPGRADE", "OTHER"]),
+    experienceLevel: z.enum(["BEGINNER", "INTERMEDIATE", "ADVANCED"]),
+    weeklyStudyHours: z.number().int().min(1).max(40),
+    preferredLearningStyle: z.enum(["READING", "HANDS_ON", "VIDEO", "MIXED"]),
+    timezone: z.string().trim().min(3).max(80).optional()
+  }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Complete each required onboarding choice with a valid value." });
+  const profile = await prisma.learnerProfile.upsert({
+    where: { userId: req.user!.id },
+    create: { userId: req.user!.id, ...parsed.data, completedAt: new Date(), skippedAt: null },
+    update: { ...parsed.data, completedAt: new Date(), skippedAt: null }
+  });
+  await audit(req, "LEARNER_ONBOARDING_COMPLETED", "LearnerProfile", profile.id, { intendedFaculty: profile.intendedFaculty, learningGoal: profile.learningGoal });
+  return res.json({ profile, onboardingRequired: false });
+}));
+
+app.post("/api/me/onboarding/skip", authenticate, allowRoles("LEARNER"), asyncRoute(async (req, res) => {
+  const existing = await prisma.learnerProfile.findUnique({ where: { userId: req.user!.id } });
+  if (existing?.completedAt) return res.json({ profile: existing, onboardingRequired: false });
+  const profile = await prisma.learnerProfile.upsert({
+    where: { userId: req.user!.id },
+    create: { userId: req.user!.id, skippedAt: new Date() },
+    update: { skippedAt: new Date() }
+  });
+  await audit(req, "LEARNER_ONBOARDING_SKIPPED", "LearnerProfile", profile.id);
+  return res.json({ profile, onboardingRequired: false });
+}));
+
 app.get("/api/auth/me", authenticate, asyncRoute(async (req, res) => {
   const user = await prisma.user.findUnique({ where: { id: req.user!.id } });
   if (!user) return res.status(404).json({ error: "Account not found." });
