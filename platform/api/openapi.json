@@ -3378,7 +3378,7 @@
         "tags": [
           "Support"
         ],
-        "summary": "Post support",
+        "summary": "Create a private support ticket",
         "parameters": [],
         "responses": {
           "200": {
@@ -3393,12 +3393,22 @@
             }
           },
           "201": {
-            "description": "Resource created where the endpoint creates a new resource.",
+            "description": "Ticket created and stored in the learner support centre",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "additionalProperties": true
+                  "properties": {
+                    "ticket": {
+                      "type": "object"
+                    },
+                    "emailQueued": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -3447,11 +3457,44 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "additionalProperties": true
+                "required": [
+                  "category",
+                  "subject",
+                  "message"
+                ],
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "ACCOUNT",
+                      "COURSE",
+                      "ASSIGNMENT",
+                      "UPLOAD",
+                      "ACCESSIBILITY",
+                      "ACADEMIC_ADVICE",
+                      "TUTORING",
+                      "TECHNICAL",
+                      "COMPLAINT",
+                      "SAFEGUARDING",
+                      "OTHER"
+                    ]
+                  },
+                  "subject": {
+                    "type": "string",
+                    "minLength": 4,
+                    "maxLength": 160
+                  },
+                  "message": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 5000
+                  }
+                }
               }
             }
           }
-        }
+        },
+        "description": "Creates a persistent support ticket and first message. Optional email notification is sent only when a Nova support destination is configured; ticket history remains in-platform regardless."
       }
     },
     "/api/research-notes": {
