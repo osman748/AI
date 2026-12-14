@@ -1812,38 +1812,77 @@ app.patch("/api/admin/enrollments/:enrollmentId/status", authenticate, allowRole
 }));
 
 
+const ADMISSIONS_PRIVACY_NOTICE_VERSION = "2026-12-14-v1";
+const ADMISSION_APPEAL_WINDOW_DAYS = 30;
+
+async function sendAdmissionNotification(to: string, learnerName: string, subject: string, heading: string, message: string) {
+  if (!emailConfigured()) return false;
+  try {
+    const html = '<div style="font-family:Arial,sans-serif"><h2>' + escapeEmailHtml(heading) + '</h2><p>Hello ' + escapeEmailHtml(learnerName) + ',</p><p>' + escapeEmailHtml(message) + '</p><p>Sign in to Nova to review your application status and any next steps. Do not reply with passwords or payment details.</p></div>';
+    const textBody = "Hello " + learnerName + ",\n\n" + message + "\n\nSign in to Nova to review your application status and any next steps.";
+    await sendNovaEmail(to, subject, html, textBody);
+    return true;
+  } catch (error) {
+    console.error("Nova admissions notification failed; the decision remains available in the learner account.", error);
+    return false;
+  }
+}
+
 const admissionDisciplines = ["Computer Science", "Mathematics", "Physics", "Engineering", "Chemistry", "Biology", "Arts & Humanities", "Social Sciences", "Business & Management"] as const;
 
 app.post("/api/admissions/applications", authenticate, allowRoles("LEARNER"), asyncRoute(async (req, res) => {
   const parsed = z.object({
     discipline: z.enum(admissionDisciplines),
     personalStatement: z.string().trim().min(100).max(5000),
-    priorLearning: z.string().trim().max(2000).optional()
+    priorLearning: z.string().trim().max(2000).optional(),
+    accessibilityRequest: z.string().trim().max(1000).optional(),
+    eligibilityAcknowledged: z.literal(true),
+    privacyAcknowledged: z.literal(true)
   }).safeParse(req.body);
-  if (!parsed.success) return res.status(400).json({ error: "Choose a faculty and provide a personal statement of at least 100 characters. Prior learning is optional." });
+  if (!parsed.success) return res.status(400).json({ error: "Choose a faculty, provide a personal statement of at least 100 characters, and acknowledge the eligibility and privacy notices. Prior learning and accessibility requests are optional." });
   const existing = await prisma.admissionApplication.findFirst({
     where: { applicantId: req.user!.id, discipline: parsed.data.discipline, status: { in: ["SUBMITTED", "REVIEWING", "ACCEPTED"] } },
     select: { id: true, status: true }
   });
   if (existing) return res.status(409).json({ error: "You already have an active application for this faculty.", application: existing });
   const application = await prisma.admissionApplication.create({
-    data: { applicantId: req.user!.id, discipline: parsed.data.discipline, personalStatement: parsed.data.personalStatement, priorLearning: parsed.data.priorLearning || null }
+    data: {
+      applicantId: req.user!.id,
+      discipline: parsed.data.discipline,
+      personalStatement: parsed.data.personalStatement,
+      priorLearning: parsed.data.priorLearning || null,
+      accessibilityRequest: parsed.data.accessibilityRequest || null,
+      eligibilityAcknowledgedAt: new Date(),
+      privacyAcknowledgedAt: new Date(),
+      privacyNoticeVersion: ADMISSIONS_PRIVACY_NOTICE_VERSION
+    }
   });
-  await audit(req, "ADMISSION_APPLICATION_SUBMITTED", "AdmissionApplication", application.id, { discipline: application.discipline });
-  return res.status(201).json({ application });
+  await audit(req, "ADMISSION_APPLICATION_SUBMITTED", "AdmissionApplication", application.id, { discipline: application.discipline, privacyNoticeVersion: ADMISSIONS_PRIVACY_NOTICE_VERSION });
+  const applicant = await prisma.user.findUnique({ where: { id: req.user!.id }, select: { name: true, email: true, emailVerifiedAt: true } });
+  const notificationSent = Boolean(applicant?.emailVerifiedAt && await sendAdmissionNotification(
+    applicant.email,
+    applicant.name,
+    "Nova application received — " + application.discipline,
+    "Your Nova application has been received",
+    "We have received your free application to " + application.discipline + ". An administrator will review it. You can follow the status and any decision in your Nova account."
+  ));
+  if (notificationSent) await prisma.admissionApplication.update({ where: { id: application.id }, data: { submissionNotificationSentAt: new Date() } });
+  return res.status(201).json({ application, notificationSent, privacyNoticeVersion: ADMISSIONS_PRIVACY_NOTICE_VERSION });
 }));
 
 app.get("/api/admissions/me", authenticate, allowRoles("LEARNER"), asyncRoute(async (req, res) => {
   const applications = await prisma.admissionApplication.findMany({
     where: { applicantId: req.user!.id },
     select: {
-      id: true, discipline: true, personalStatement: true, priorLearning: true, status: true,
-      reviewedAt: true, submittedAt: true, updatedAt: true,
-      reviewer: { select: { name: true } }
+      id: true, discipline: true, personalStatement: true, priorLearning: true, accessibilityRequest: true,
+      status: true, reviewedAt: true, submittedAt: true, updatedAt: true,
+      privacyNoticeVersion: true, eligibilityAcknowledgedAt: true, privacyAcknowledgedAt: true,
+      reviewer: { select: { name: true } },
+      appeal: { select: { id: true, grounds: true, status: true, decisionNote: true, submittedAt: true, reviewedAt: true } }
     },
     orderBy: { submittedAt: "desc" }
   });
-  return res.json({ applications });
+  return res.json({ applications, appealWindowDays: ADMISSION_APPEAL_WINDOW_DAYS, privacyNoticeVersion: ADMISSIONS_PRIVACY_NOTICE_VERSION });
 }));
 
 app.patch("/api/admissions/applications/:applicationId/withdraw", authenticate, allowRoles("LEARNER"), asyncRoute(async (req, res) => {
@@ -1912,7 +1951,7 @@ app.patch("/api/admin/admissions/:applicationId", authenticate, allowRoles("ADMI
         reviewedById: req.user!.id,
         reviewedAt: parsed.data.status === "REVIEWING" ? null : new Date()
       },
-      include: { applicant: { select: { id: true, name: true, email: true } }, reviewer: { select: { id: true, name: true } } }
+      include: { applicant: { select: { id: true, name: true, email: true, emailVerifiedAt: true } }, reviewer: { select: { id: true, name: true } } }
     });
     if (parsed.data.status === "ACCEPTED" && firstYearCourse) {
       await tx.enrollment.upsert({
@@ -1926,8 +1965,94 @@ app.patch("/api/admin/admissions/:applicationId", authenticate, allowRoles("ADMI
   await audit(req, "ADMISSION_APPLICATION_STATUS_CHANGED", "AdmissionApplication", application.id, {
     discipline: application.discipline, previousStatus: existing.status, newStatus: application.status, applicantId: existing.applicantId
   });
-  return res.json({ application, enrolledCourseId: parsed.data.status === "ACCEPTED" ? firstYearCourse?.id : null });
+  const decisionMessage = parsed.data.status === "ACCEPTED"
+    ? "Your application to " + application.discipline + " has been accepted. Your published Year 1 course enrolment is now active."
+    : parsed.data.status === "DECLINED"
+      ? "Your application to " + application.discipline + " was not accepted at this time. You may submit one appeal within 30 calendar days of this decision, explaining a process error or providing relevant new information."
+      : "";
+  const notificationSent = Boolean(decisionMessage && application.applicant.emailVerifiedAt && await sendAdmissionNotification(
+    application.applicant.email,
+    application.applicant.name,
+    "Nova admissions decision — " + application.discipline,
+    parsed.data.status === "ACCEPTED" ? "Your Nova application has been accepted" : "An update to your Nova application",
+    decisionMessage
+  ));
+  if (notificationSent) await prisma.admissionApplication.update({ where: { id: application.id }, data: { decisionNotificationSentAt: new Date() } });
+  return res.json({ application, enrolledCourseId: parsed.data.status === "ACCEPTED" ? firstYearCourse?.id : null, notificationSent });
 }));
+
+app.post("/api/admissions/applications/:applicationId/appeal", authenticate, allowRoles("LEARNER"), asyncRoute(async (req, res) => {
+  const parsed = z.object({ grounds: z.string().trim().min(100).max(4000) }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Explain the grounds for your appeal in 100–4,000 characters." });
+  const application = await prisma.admissionApplication.findUnique({ where: { id: req.params.applicationId }, include: { appeal: true } });
+  if (!application) return res.status(404).json({ error: "Application not found." });
+  if (application.applicantId !== req.user!.id) return res.status(404).json({ error: "Application not found." });
+  if (application.status !== "DECLINED") return res.status(409).json({ error: "Only declined applications may be appealed." });
+  const decisionDate = application.reviewedAt ?? application.updatedAt;
+  const deadline = new Date(decisionDate.getTime() + ADMISSION_APPEAL_WINDOW_DAYS * 24 * 60 * 60 * 1000);
+  if (new Date() > deadline) return res.status(410).json({ error: "The 30-calendar-day appeal period has expired." });
+  if (application.appeal) return res.status(409).json({ error: "Only one appeal may be submitted for an application." });
+  const appeal = await prisma.admissionAppeal.create({
+    data: { applicationId: application.id, applicantId: req.user!.id, grounds: parsed.data.grounds }
+  });
+  await audit(req, "ADMISSION_APPEAL_SUBMITTED", "AdmissionAppeal", appeal.id, { applicationId: application.id, discipline: application.discipline });
+  return res.status(201).json({ appeal, deadline, message: "Your appeal has been recorded for a separate administrator review. Submission does not guarantee acceptance." });
+}));
+
+app.get("/api/admin/admission-appeals", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({
+    status: z.enum(["PENDING", "UPHELD", "OVERTURNED"]).optional(),
+    limit: z.coerce.number().int().min(1).max(100).default(50),
+    cursor: z.string().optional()
+  }).safeParse(req.query);
+  if (!parsed.success) return res.status(400).json({ error: "Invalid appeal queue parameters." });
+  const appeals = await prisma.admissionAppeal.findMany({
+    where: parsed.data.status ? { status: parsed.data.status } : {},
+    take: parsed.data.limit,
+    ...(parsed.data.cursor ? { skip: 1, cursor: { id: parsed.data.cursor } } : {}),
+    include: {
+      applicant: { select: { id: true, name: true, email: true } },
+      application: { select: { id: true, discipline: true, status: true, personalStatement: true, reviewedAt: true, reviewer: { select: { name: true } } } },
+      reviewer: { select: { id: true, name: true } }
+    },
+    orderBy: [{ submittedAt: "asc" }, { id: "asc" }]
+  });
+  return res.json({ appeals, nextCursor: appeals.length === parsed.data.limit ? appeals[appeals.length - 1]?.id : null });
+}));
+
+app.patch("/api/admin/admission-appeals/:appealId", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({
+    status: z.enum(["UPHELD", "OVERTURNED"]),
+    decisionNote: z.string().trim().min(50).max(2000)
+  }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Choose an appeal outcome and provide a decision note of at least 50 characters." });
+  const existing = await prisma.admissionAppeal.findUnique({
+    where: { id: req.params.appealId },
+    include: { applicant: { select: { id: true, name: true, email: true, emailVerifiedAt: true } }, application: true }
+  });
+  if (!existing) return res.status(404).json({ error: "Admission appeal not found." });
+  if (existing.status !== "PENDING") return res.status(409).json({ error: "This appeal has already been decided." });
+  const result = await prisma.$transaction(async tx => {
+    const appeal = await tx.admissionAppeal.update({
+      where: { id: existing.id },
+      data: { status: parsed.data.status, decisionNote: parsed.data.decisionNote, reviewedById: req.user!.id, reviewedAt: new Date() }
+    });
+    const application = parsed.data.status === "OVERTURNED"
+      ? await tx.admissionApplication.update({ where: { id: existing.applicationId }, data: { status: "SUBMITTED", reviewedById: null, reviewedAt: null } })
+      : existing.application;
+    return { appeal, application };
+  });
+  await audit(req, "ADMISSION_APPEAL_DECIDED", "AdmissionAppeal", result.appeal.id, { applicationId: existing.applicationId, outcome: result.appeal.status });
+  if (existing.applicant.emailVerifiedAt) {
+    const message = parsed.data.status === "OVERTURNED"
+      ? "Your appeal was upheld. The application has been reopened for a fresh admissions review; this is not an automatic acceptance."
+      : "Your appeal was reviewed and the original admissions decision has been upheld.";
+    const sent = await sendAdmissionNotification(existing.applicant.email, existing.applicant.name, "Nova admissions appeal decision", "Your admissions appeal has been reviewed", message);
+    if (sent) await prisma.admissionApplication.update({ where: { id: existing.applicationId }, data: { decisionNotificationSentAt: new Date() } });
+  }
+  return res.json({ appeal: result.appeal, application: result.application, reopened: parsed.data.status === "OVERTURNED" });
+}));
+
 
 app.get("/api/admin/audit-events", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
   const parsed = z.object({ limit: z.coerce.number().int().min(1).max(100).default(50), cursor: z.string().optional() }).safeParse(req.query);
