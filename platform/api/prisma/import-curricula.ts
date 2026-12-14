@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const prisma = new PrismaClient();
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "../../..");
-const courses: Array<{ year: number; slug: string; files: string[]; mode: "day"; discipline?: string; prefix?: string; title?: string; description?: string; createIfMissing?: boolean; assignmentInstructions?: string }> = [
+const courses: Array<{ year: number; slug: string; files: string[]; mode: "day"; discipline?: string; prefix?: string; title?: string; description?: string; createIfMissing?: boolean; assignmentInstructions?: string; prerequisiteSlugs?: string[] }> = [
   { year: 1, slug: "year-1-programming-foundations", files: ["lessons/year-1/README.md"], mode: "day" },
   { year: 2, slug: "year-2-programming-data-structures", files: ["lessons/year-2/README.md"], mode: "day" },
   { year: 3, slug: "year-3-operating-systems-networks", files: ["lessons/year-3/README.md"], mode: "day" },
@@ -42,7 +42,7 @@ const courses: Array<{ year: number; slug: string; files: string[]; mode: "day";
   { year: 1, slug: "language-french-a1", files: ["lessons/languages/french-a1/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "French — Beginner A1-aligned Foundation", description: "A 20-session beginner French programme covering pronunciation, interaction, grammar, listening, reading, writing and intercultural awareness. Internal learning pathway; not an external CEFR certificate.", createIfMissing: true, assignmentInstructions: "Submit a beginner French portfolio containing a reviewed pronunciation recording, a short spoken introduction, a listening-comprehension grid, a reading response and a 60–80 word written message. Include a reflection identifying strengths and next steps. Use only approved audio and do not submit sensitive personal information. Rubric: listening 20, speaking 20, reading 20, writing 20, language in context 10, portfolio/reflection 10." },
   { year: 1, slug: "language-arabic-msa", files: ["lessons/languages/arabic-msa/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "Arabic — Modern Standard Arabic Foundation", description: "A 20-session MSA foundation programme covering Arabic script, reading, pronunciation, core grammar, listening, interaction and writing. Dialect proficiency is a separate pathway.", createIfMissing: true, assignmentInstructions: "Submit an MSA foundation portfolio containing a letter-form recognition sheet, a short reading recording, a listening grid, a structured dialogue and a 5–7 sentence written profile. Demonstrate right-to-left script handling and explain one difference between MSA and a named spoken dialect. Use fictional or non-sensitive personal details. Rubric: script/reading 25, listening 20, interaction 15, writing 20, language in context 10, portfolio 10." },
   { year: 1, slug: "language-mandarin-beginner", files: ["lessons/languages/mandarin-beginner/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "Mandarin Chinese — Beginner Foundation", description: "A 20-session Standard Mandarin beginner programme covering Pinyin, tones, basic communication, character recognition, reading and writing. Not an HSK-aligned or certified course.", createIfMissing: true, assignmentInstructions: "Submit a beginner Mandarin portfolio containing a tone-practice recording, a short spoken dialogue, a listening grid, a Pinyin-supported reading response, a character notebook and a short written introduction. Show tone awareness and distinguish Pinyin from character literacy. Rubric: listening/tone 25, speaking 25, reading/characters 20, writing 20, vocabulary/grammar 10." },
-  { year: 6, slug: "cs-digital-forensics-foundation", files: ["lessons/computer-science/digital-forensics/DAILY-CURRICULUM.md"], mode: "day", discipline: "Computer Science", title: "Digital Forensics and Incident Investigation", description: "A 20-session Computer Science specialisation in lawful evidence handling, endpoint, file-system, network, memory, mobile and cloud investigation, incident response, hypothesis testing and forensic reporting. Practical publication requires practitioner and legal/privacy approval.", createIfMissing: true, assignmentInstructions: "Using only the instructor-provided synthetic case dataset, submit an authorisation/scope record, evidence register, chain-of-custody log, hash manifest, tool/version manifest, reproducible examination notes, timeline with time-zone caveats, competing-hypothesis matrix, balanced forensic report and oral defence. Do not examine personal devices/accounts or third-party systems. Rubric: authority and evidence handling 15, technical examination 25, source correlation 15, reproducibility 15, balanced analysis and limitations 15, reporting and defence 15." }
+  { year: 6, slug: "cs-digital-forensics-foundation", files: ["lessons/computer-science/digital-forensics/DAILY-CURRICULUM.md"], mode: "day", discipline: "Computer Science", title: "Digital Forensics and Incident Investigation", description: "A 20-session Computer Science specialisation in lawful evidence handling, endpoint, file-system, network, memory, mobile and cloud investigation, incident response, hypothesis testing and forensic reporting. Practical publication requires practitioner and legal/privacy approval.", createIfMissing: true, prerequisiteSlugs: ["year-2-programming-data-structures", "year-3-operating-systems-networks"], assignmentInstructions: "Using only the instructor-provided synthetic case dataset, submit an authorisation/scope record, evidence register, chain-of-custody log, hash manifest, tool/version manifest, reproducible examination notes, timeline with time-zone caveats, competing-hypothesis matrix, balanced forensic report and oral defence. Do not examine personal devices/accounts or third-party systems. Rubric: authority and evidence handling 15, technical examination 25, source correlation 15, reproducibility 15, balanced analysis and limitations 15, reporting and defence 15." }
 ];
 const facultyYearSevenExpansions: Record<string, string> = {
   Mathematics: "lessons/mathematics/year-7/TEACHING-EXPANSION.md",
@@ -268,6 +268,25 @@ async function main() {
       });
     }
     if (!course) throw new Error(`Missing seeded course: ${spec.slug}`);
+    for (const prerequisiteSlug of spec.prerequisiteSlugs || []) {
+      const prerequisite = await prisma.course.findUnique({ where: { slug: prerequisiteSlug } });
+      if (!prerequisite) throw new Error(`Missing prerequisite course ${prerequisiteSlug} for ${spec.slug}`);
+      await prisma.coursePrerequisite.upsert({
+        where: { courseId_prerequisiteCourseId: { courseId: course.id, prerequisiteCourseId: prerequisite.id } },
+        update: {
+          rationale: "Digital forensic analysis requires prior programming, operating-system and network foundations so learners can interpret system artefacts without treating tool output as self-explanatory.",
+          remediation: "Complete the linked programming and operating-systems/network foundations, then attempt a supervised synthetic-evidence readiness exercise.",
+          enforcedAtEnrollment: false
+        },
+        create: {
+          courseId: course.id,
+          prerequisiteCourseId: prerequisite.id,
+          rationale: "Digital forensic analysis requires prior programming, operating-system and network foundations so learners can interpret system artefacts without treating tool output as self-explanatory.",
+          remediation: "Complete the linked programming and operating-systems/network foundations, then attempt a supervised synthetic-evidence readiness exercise.",
+          enforcedAtEnrollment: false
+        }
+      });
+    }
     let sections = [];
     for (const relative of spec.files) {
       const markdown = await readFile(path.join(repoRoot, relative), "utf8");
