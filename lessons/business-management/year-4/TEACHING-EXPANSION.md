@@ -32,6 +32,16 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
 
+**Extended worked application — financial reporting judgement:** Compare two treatments for a transaction under a stated accounting framework and explain how recognition, measurement and disclosure affect the statements. Trace the effect through profit, assets, liabilities and cash flow, then identify the judgement and evidence required. **Validation:** State the reporting period and framework; accounting estimates should be supported by assumptions and disclosures, not chosen to produce a preferred result.
+
+**Evidence and critique:** Submit the accounting treatment comparison and statement impact table. Identify the key judgement and source framework.
+
+**Decision check:** Compare the accounting policy with the underlying transaction and identify the evidence that supports the estimate. Explain how a different judgement affects comparability and disclosure, not only the reported profit.
+
+**Further analysis:** Compare the treatment with a second plausible accounting policy and explain which disclosure would help users assess uncertainty and comparability.
+
+**Reporting discipline:** Keep formulas, source dates, scenario assumptions and limitations with the submitted calculation so another reviewer can reproduce the decision.
+
 ## Day 02: Managerial accounting, activity-based costing and performance
 
 **Learning outcomes:** Compare traditional and activity-based costing; allocate overheads; evaluate performance measures and incentives.
@@ -51,6 +61,16 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 **Study references:** OpenStax Principles of Accounting, managerial accounting: https://openstax.org/details/books/principles-managerial-accounting. Verify current editions, local legal requirements, dataset definitions and item-level reuse licences.
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
+
+**Extended worked application — activity-based costing:** Allocate overhead to two products using activity pools and cost drivers, then compare the result with a single-volume allocation. Explain how batch setup, inspection and product complexity can change reported product margins. **Validation:** Check whether the selected drivers cause the activities and whether the cost of collecting the data is proportionate.
+
+**Evidence and critique:** Submit the activity-pool calculation and margin comparison. Explain driver selection and data limitations.
+
+**Decision check:** Test whether the cost driver is causally related to the overhead pool. Explain how cross-subsidisation can distort pricing, product mix and management incentives.
+
+**Further analysis:** Test a different driver for one activity pool and explain whether the product ranking changes materially.
+
+**Reporting discipline:** Keep formulas, source dates, scenario assumptions and limitations with the submitted calculation so another reviewer can reproduce the decision.
 
 ## Day 03: Working capital, cash conversion and treasury management
 
@@ -72,6 +92,16 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
 
+**Extended worked application — cash conversion:** Calculate inventory days, receivable days, payable days and the cash-conversion cycle from a small dataset. Compare a policy that reduces inventory with one that extends supplier payment terms, then identify service, liquidity and supplier-risk trade-offs. **Validation:** State whether balances are averages or period-end values and explain seasonality and industry differences.
+
+**Evidence and critique:** Submit the cash-conversion calculation and policy comparison. Explain liquidity and supplier implications.
+
+**Decision check:** Explain how a shorter cash-conversion cycle can create supplier pressure or stockout risk. Identify which terms are negotiable and which reflect the firm's bargaining position.
+
+**Further analysis:** Compare a cash improvement with a service-level or supplier-risk measure so the recommendation does not optimise liquidity at the expense of continuity.
+
+**Reporting discipline:** Keep formulas, source dates, scenario assumptions and limitations with the submitted calculation so another reviewer can reproduce the decision.
+
 ## Day 04: Corporate finance, capital structure and cost of capital
 
 **Learning outcomes:** Explain debt-equity trade-offs; estimate weighted average cost of capital conceptually; assess financing constraints.
@@ -91,6 +121,16 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 **Study references:** OpenStax Principles of Finance; CFA Institute investment foundations: https://www.cfainstitute.org/en/programs/investment-foundations. Verify current editions, local legal requirements, dataset definitions and item-level reuse licences.
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
+
+**Extended worked application — capital structure:** Compare two financing structures using cost of debt, cost of equity and a simplified weighted average cost of capital. Explain how leverage changes financial risk and the required return, then test the result under a downside earnings scenario. **Validation:** State market-value weights and tax assumptions; WACC is not a universal hurdle rate for every project or risk class.
+
+**Evidence and critique:** Submit the WACC comparison and downside sensitivity. State weights, tax assumptions and project-risk limits.
+
+**Decision check:** Explain why the cost of capital should reflect project risk and financing conditions. A lower average cost of capital does not make every higher-leverage structure preferable.
+
+**Further analysis:** Recalculate the financing case under a higher debt cost and explain the effect on covenant headroom and financial flexibility.
+
+**Reporting discipline:** Keep formulas, source dates, scenario assumptions and limitations with the submitted calculation so another reviewer can reproduce the decision.
 
 ## Day 05: Capital budgeting, NPV, IRR and scenario risk
 
@@ -112,6 +152,16 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
 
+**Extended worked application — investment appraisal:** Calculate NPV and IRR for a project with an initial outlay and uneven cash flows. Compare the ranking when projects differ in scale or timing, then include a sensitivity analysis for demand and discount rate. **Validation:** Explain why NPV is generally additive and why IRR can mislead with non-conventional cash flows or mutually exclusive projects.
+
+**Evidence and critique:** Submit NPV/IRR calculations and sensitivity table. Explain any ranking conflict and which metric supports the decision.
+
+**Decision check:** Explain how reinvestment, project scale and mutually exclusive choices affect NPV/IRR rankings. State why the discount rate must match cash-flow currency and risk.
+
+**Further analysis:** Identify the project assumption that contributes most to NPV and propose a measurement that would reduce that uncertainty.
+
+**Reporting discipline:** Keep formulas, source dates, scenario assumptions and limitations with the submitted calculation so another reviewer can reproduce the decision.
+
 ## Day 06: Financial risk, derivatives and hedging fundamentals
 
 **Learning outcomes:** Identify market, credit, liquidity and operational risks; explain forwards, futures and options conceptually; distinguish hedge from speculation.
@@ -131,6 +181,16 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 **Study references:** CFA Institute investment foundations; BIS derivatives statistics: https://www.bis.org/statistics/derstats.htm. Verify current editions, local legal requirements, dataset definitions and item-level reuse licences.
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
+
+**Extended worked application — hedging:** Compare a natural hedge, forward contract and option for a firm exposed to foreign-currency or input-price risk. Use a small scenario table to show outcomes under favourable and adverse price movements, including premium or opportunity cost. **Validation:** A hedge reduces a defined exposure but may create basis, counterparty, liquidity or governance risk; it is not a speculative profit guarantee.
+
+**Evidence and critique:** Submit the hedge scenario table and exposure map. Identify residual and counterparty risks.
+
+**Decision check:** Define the exposure being hedged and the quantity/timing mismatch that creates basis risk. Explain how governance prevents a hedge from becoming an unauthorised speculative position.
+
+**Further analysis:** Compare the hedge with an unhedged exposure and explain the cost of protection under a favourable market movement.
+
+**Reporting discipline:** Keep formulas, source dates, scenario assumptions and limitations with the submitted calculation so another reviewer can reproduce the decision.
 
 ## Day 07: Strategy formulation, industry structure and competitive advantage
 
@@ -152,6 +212,16 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
 
+**Extended worked application — industry analysis:** Compare two firms using industry structure, entry barriers, substitutes, buyer power, supplier power and rivalry. Identify how digital platforms or regulation alter the competitive forces and test whether the claimed advantage is defensible. **Validation:** Industry structure is not a substitute for firm-specific capabilities, execution and changing market conditions.
+
+**Evidence and critique:** Submit the industry comparison and a defensibility test for the proposed advantage.
+
+**Decision check:** Distinguish an industry-level force from a firm-specific capability. Explain what competitor response or market change could erode the claimed advantage.
+
+**Further analysis:** Identify a substitute or entrant that could weaken the position and explain how the firm would detect that change early.
+
+**Reporting discipline:** Keep formulas, source dates, scenario assumptions and limitations with the submitted calculation so another reviewer can reproduce the decision.
+
 ## Day 08: Corporate governance, board oversight and internal control
 
 **Learning outcomes:** Explain board roles, agency problems, audit and risk oversight; design proportionate internal controls.
@@ -171,6 +241,16 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 **Study references:** OECD G20/OECD Principles of Corporate Governance: https://www.oecd.org/corporate/principles-corporate-governance/; IFRS. Verify current editions, local legal requirements, dataset definitions and item-level reuse licences.
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
+
+**Extended worked application — governance and control:** Map board oversight, management responsibility, internal audit, risk ownership and external assurance for a hypothetical control failure. Identify the information the board needs and how conflicts of interest should be disclosed. **Validation:** A governance code on paper does not prove effective oversight; consider independence, competence, information quality and enforcement.
+
+**Evidence and critique:** Submit the governance map and control-failure response. Identify board information and conflict safeguards.
+
+**Decision check:** Identify the information asymmetry between management and the board. Explain how independent challenge, audit trails and escalation reduce the risk of control failure.
+
+**Further analysis:** Propose one board-level indicator that would reveal whether the control remediation is working over time.
+
+**Reporting discipline:** Keep formulas, source dates, scenario assumptions and limitations with the submitted calculation so another reviewer can reproduce the decision.
 
 ## Day 09: Marketing strategy, customer lifetime value and brand positioning
 
@@ -192,6 +272,16 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
 
+**Extended worked application — customer lifetime value:** Estimate a simplified customer lifetime value using contribution margin, retention and acquisition cost. Test how a change in churn or discount rate changes the result and compare short-term campaign conversion with long-term customer value. **Validation:** State cohort, time horizon and margin assumptions; do not treat a forecast as a guaranteed customer relationship.
+
+**Evidence and critique:** Submit the CLV model and churn sensitivity. State cohort, margin and acquisition assumptions.
+
+**Decision check:** State whether the CLV estimate is based on historical cohorts or forecasts. Explain how discounting, retention and margin assumptions change the result.
+
+**Further analysis:** Compare retention assumptions across two cohorts and explain why one average may not represent the customer mix.
+
+**Reporting discipline:** Keep formulas, source dates, scenario assumptions and limitations with the submitted calculation so another reviewer can reproduce the decision.
+
 ## Day 10: Human capital strategy, labour relations and organisational change
 
 **Learning outcomes:** Align workforce planning with strategy; analyse labour relations, skills and organisational change; assess fairness.
@@ -211,6 +301,16 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 **Study references:** ILO labour standards: https://www.ilo.org/international-labour-standards; OpenStax Principles of Management. Verify current editions, local legal requirements, dataset definitions and item-level reuse licences.
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
+
+**Extended worked application — human capital strategy:** Compare turnover, absence, training and productivity indicators across two teams while considering job design, pay equity and employee voice. Propose a change and define how its effect would be evaluated without reducing people to a single productivity score. **Validation:** Protect employee privacy and distinguish association from causal impact.
+
+**Evidence and critique:** Submit the people-indicator comparison and evaluation plan. Include privacy and equity considerations.
+
+**Decision check:** Explain how employee voice, fairness and job quality affect retention and performance. Use aggregated indicators and avoid individual-level surveillance.
+
+**Further analysis:** Identify a qualitative measure of job quality that complements the numerical indicators without exposing employees.
+
+**Reporting discipline:** Keep formulas, source dates, scenario assumptions and limitations with the submitted calculation so another reviewer can reproduce the decision.
 
 ## Day 11: Operations strategy, capacity and lean systems
 
@@ -232,6 +332,16 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
 
+**Extended worked application — capacity and lean systems:** Calculate utilisation and throughput for a simple process with a bottleneck. Compare an additional shift, process redesign and inventory buffer, then explain the effects on quality, worker conditions and resilience. **Validation:** High utilisation can increase queues and reduce flexibility; efficiency is not the same as system effectiveness.
+
+**Evidence and critique:** Submit the process map, bottleneck calculation and quality/resilience comparison.
+
+**Decision check:** Identify the bottleneck and the constraint that limits throughput. Explain why increasing utilisation at every stage can worsen lead time and quality.
+
+**Further analysis:** Compare the bottleneck solution with a capacity buffer and explain the impact on resilience and lead time.
+
+**Reporting discipline:** Keep formulas, source dates, scenario assumptions and limitations with the submitted calculation so another reviewer can reproduce the decision.
+
 ## Day 12: Supply-chain strategy, resilience and responsible sourcing
 
 **Learning outcomes:** Assess total landed cost, supplier concentration, resilience and human-rights due diligence.
@@ -251,6 +361,16 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 **Study references:** OECD Due Diligence Guidance: https://www.oecd.org/investment/due-diligence-guidance-for-responsible-business-conduct.htm; ILO. Verify current editions, local legal requirements, dataset definitions and item-level reuse licences.
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
+
+**Extended worked application — supply-chain resilience:** Map critical suppliers, geographic concentration, lead times and substitution options. Compare a lowest-cost sourcing plan with a resilience-weighted plan and identify labour, environmental and human-rights risks. **Validation:** A supplier code is not evidence of compliance; state how due diligence, audit and remediation would be verified.
+
+**Evidence and critique:** Submit the supplier-risk map and due-diligence plan. Identify verification and remediation evidence.
+
+**Decision check:** Distinguish supplier risk identification from risk mitigation. State who verifies labour and environmental standards and what happens when non-compliance is found.
+
+**Further analysis:** Identify an independent evidence source for supplier claims and explain how remediation would be monitored.
+
+**Reporting discipline:** Keep formulas, source dates, scenario assumptions and limitations with the submitted calculation so another reviewer can reproduce the decision.
 
 ## Day 13: Digital business models, platforms and information systems
 
@@ -272,6 +392,16 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
 
+**Extended worked application — platform economics:** Compare a linear business with a two-sided platform. Explain cross-side network effects, pricing on each side, governance, data access and the risk of market power. **Validation:** Network effects are context-dependent and do not guarantee winner-take-all outcomes; consider multi-homing, switching costs and regulation.
+
+**Evidence and critique:** Submit the platform model and governance analysis. Explain the assumptions behind network effects.
+
+**Decision check:** Identify which side of the platform is subsidised and why. Explain how data control, switching costs and self-preferencing can create competition concerns.
+
+**Further analysis:** Test whether customers can multi-home or switch platforms and explain how that changes the network-effect argument.
+
+**Reporting discipline:** Keep formulas, source dates, scenario assumptions and limitations with the submitted calculation so another reviewer can reproduce the decision.
+
 ## Day 14: Innovation management, product development and intellectual property
 
 **Learning outcomes:** Compare incremental and radical innovation; use stage-gate and agile approaches; identify IP and adoption constraints.
@@ -291,6 +421,16 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 **Study references:** WIPO IP for business: https://www.wipo.int/sme/en/; OECD innovation policy: https://www.oecd.org/innovation/. Verify current editions, local legal requirements, dataset definitions and item-level reuse licences.
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
+
+**Extended worked application — innovation portfolio:** Compare incremental and radical innovation using customer evidence, technical feasibility, IP constraints and time-to-market. Build a stage-gate decision with explicit stop criteria and explain why patents, trade secrets and open innovation involve different disclosure choices. **Validation:** A patent does not prove commercial value or freedom to operate; legal review is required for real IP decisions.
+
+**Evidence and critique:** Submit the innovation portfolio and stage-gate criteria. Identify IP and freedom-to-operate questions.
+
+**Decision check:** Identify the invention, ownership and disclosure status before discussing IP protection. Explain why patentability, freedom to operate and commercial viability are separate questions.
+
+**Further analysis:** Identify the disclosure or licensing decision that must be reviewed before publication or commercial launch.
+
+**Reporting discipline:** Keep formulas, source dates, scenario assumptions and limitations with the submitted calculation so another reviewer can reproduce the decision.
 
 ## Day 15: Entrepreneurial finance, venture validation and scaling
 
@@ -312,6 +452,16 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
 
+**Extended worked application — venture finance:** Build a simplified runway and funding scenario using monthly burn, revenue assumptions and working capital. Compare bootstrapping, debt and equity on control, repayment, dilution and risk. **Validation:** Forecasts are conditional scenarios, not promises; state assumptions and avoid presenting the classroom model as investment advice.
+
+**Evidence and critique:** Submit the runway model and funding comparison. Label forecasts and risks as assumptions.
+
+**Decision check:** Explain how runway changes under a slower-revenue or higher-cost case. Identify repayment, dilution and control consequences without assuming any funding source is available.
+
+**Further analysis:** Compare runway and control under two funding paths and identify which assumptions require external validation.
+
+**Reporting discipline:** Keep formulas, source dates, scenario assumptions and limitations with the submitted calculation so another reviewer can reproduce the decision.
+
 ## Day 16: International trade, exchange rates and global business
 
 **Learning outcomes:** Explain comparative advantage, trade policy and exchange-rate exposure; distinguish nominal trade values from real volumes.
@@ -331,6 +481,16 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 **Study references:** WTO trade topics: https://www.wto.org/; World Bank WITS: https://wits.worldbank.org/. Verify current editions, local legal requirements, dataset definitions and item-level reuse licences.
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
+
+**Extended worked application — international trade:** Use an exchange-rate scenario to show how currency movement affects import costs, export revenue and margins. Compare comparative advantage with adjustment costs and distributional effects across workers, consumers and firms. **Validation:** Distinguish nominal exchange-rate changes from real competitiveness and identify tariff, logistics and regulatory constraints.
+
+**Evidence and critique:** Submit the exchange-rate scenario and stakeholder impact analysis. Distinguish nominal and real effects.
+
+**Decision check:** Identify who bears the currency risk and whether the firm can pass cost changes through to customers. State the exposure horizon and any natural hedge.
+
+**Further analysis:** Compare the exposure under a second currency scenario and identify the operational response beyond financial hedging.
+
+**Reporting discipline:** Keep formulas, source dates, scenario assumptions and limitations with the submitted calculation so another reviewer can reproduce the decision.
 
 ## Day 17: Tax, regulatory strategy and compliance governance
 
@@ -352,6 +512,16 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
 
+**Extended worked application — tax and compliance:** Map a hypothetical transaction through tax classification, documentation, filing and control responsibilities using a clearly stated jurisdiction. Identify how a change in business structure could alter obligations. **Validation:** Tax rules change and depend on facts; verify current Ghanaian law with qualified sources before applying any real filing or structuring decision.
+
+**Evidence and critique:** Submit the compliance map and jurisdiction statement. Identify what requires current professional verification.
+
+**Decision check:** Identify the exact legal entity, transaction and tax period. Do not use a general classroom model as a filing position or substitute for current professional advice.
+
+**Further analysis:** Identify the official authority or current professional source that must be checked before any real compliance action.
+
+**Reporting discipline:** Keep formulas, source dates, scenario assumptions and limitations with the submitted calculation so another reviewer can reproduce the decision.
+
 ## Day 18: Sustainability, stakeholder strategy and impact measurement
 
 **Learning outcomes:** Evaluate ESG and sustainability claims; define materiality, boundaries and impact metrics; distinguish disclosure from performance.
@@ -372,6 +542,16 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
 
+**Extended worked application — sustainability measurement:** Define a functional unit and boundary for a product or service, then compare environmental and social indicators across the value chain. Explain how a materiality assessment distinguishes stakeholder concern from measured impact. **Validation:** Disclose scope, data quality, estimation and trade-offs; a single favourable metric cannot substantiate a broad sustainability claim.
+
+**Evidence and critique:** Submit the functional-unit comparison and impact boundary. Explain data gaps and trade-offs.
+
+**Decision check:** Explain how the chosen boundary affects the reported footprint and what impacts are excluded. Avoid double counting and unsupported claims of net benefit.
+
+**Further analysis:** Recalculate the comparison under a different boundary and explain how the conclusion changes.
+
+**Reporting discipline:** Keep formulas, source dates, scenario assumptions and limitations with the submitted calculation so another reviewer can reproduce the decision.
+
 ## Day 19: Business ethics, organisational culture and stakeholder accountability
 
 **Learning outcomes:** Analyse ethical conflicts in corporate decisions; explain how culture and incentives shape conduct; design speak-up and accountability mechanisms.
@@ -391,6 +571,16 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 **Study references:** OECD responsible business conduct: https://www.oecd.org/corporate/mne/; UN Global Compact principles: https://unglobalcompact.org/what-is-gc/mission/principles; ILO labour standards: https://www.ilo.org/international-labour-standards.
 
 **Evidence:** Submit an ethics risk map, control design and accountability dashboard with indicators and limitations.
+
+**Extended worked application — ethical culture:** Analyse a scenario involving sales incentives, conflicts of interest or misleading performance reporting. Identify stakeholder harms, organisational pressures, reporting channels and controls that would reduce recurrence. **Validation:** A code of conduct is not sufficient without leadership example, safe reporting, investigation and accountability.
+
+**Evidence and critique:** Submit the ethical analysis and control plan. Identify safe reporting and accountability mechanisms.
+
+**Decision check:** Identify the incentive or power imbalance that makes misconduct more likely. Explain how protection from retaliation and independent investigation support ethical culture.
+
+**Further analysis:** Identify a safe reporting route and an independent control owner who can investigate without conflict.
+
+**Reporting discipline:** Keep formulas, source dates, scenario assumptions and limitations with the submitted calculation so another reviewer can reproduce the decision.
 
 ## Day 20: Integrated corporate strategy and governance capstone
 
@@ -438,3 +628,13 @@ Prepare a board-level strategy dossier for a defined organisation and market. In
 ## References and access notes
 
 OpenStax Principles of Accounting, Finance and Management provide free-to-read foundations. IFRS, OECD, ILO, WIPO, WTO, World Bank, GRA and Ghanaian regulator resources support specialised topics. Industry and professional resources may be jurisdiction-specific; verify current status and item-level licences. Free access does not imply unrestricted redistribution.
+
+**Extended worked application — integrated strategy:** Link market analysis, financial capacity, operations, people, governance and sustainability into a coherent strategic choice. Compare options under a base and downside scenario and identify the assumptions that could reverse the recommendation. **Release gate:** Separate classroom analysis from legal, tax, investment and professional advice; disclose uncertainty and require qualified review for real decisions.
+
+**Evidence and critique:** Submit the strategy matrix, downside scenario and uncertainty statement. Separate analysis from professional advice.
+
+**Decision check:** Explain which assumption most threatens the strategy and what evidence would cause the organisation to change course.
+
+**Further analysis:** Compare the strategic choice with a credible alternative and state the evidence threshold for revisiting the decision.
+
+**Reporting discipline:** Keep formulas, source dates, scenario assumptions and limitations with the submitted calculation so another reviewer can reproduce the decision.

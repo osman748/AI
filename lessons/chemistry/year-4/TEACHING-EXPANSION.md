@@ -32,6 +32,14 @@ Use supplied data, paper calculations and validated simulations by default. No l
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
+**Extended worked application — calorimetric enthalpy:** Construct an energy balance for a reaction in a coffee-cup calorimeter, distinguishing the heat absorbed by solution, calorimeter and surroundings. Convert the measured temperature change into a molar enthalpy using the stated heat capacity and limiting reagent. Compare the result with a Hess-law estimate and explain why incomplete reaction, heat loss and uncertain solution mass shift the measured value. **Validation:** State the sign convention, standard state and temperature; a temperature rise of the solution corresponds to heat released by the reaction only under the stated insulation and calibration assumptions.
+
+**Evidence and critique:** Submit the calorimetric energy balance, Hess-law comparison and uncertainty estimate. Identify the largest heat-loss or calibration assumption and explain its effect on the sign and magnitude of ΔH.
+
+**Interpretation and limitation:** Compare the calorimeter result with a literature value only after matching standard state, concentration, temperature and reaction extent. Report the difference rather than forcing agreement, and explain whether heat exchange with the vessel or incomplete reaction could account for it.
+
+**Further inquiry:** Vary the initial temperature and reaction extent, then state which assumptions must be rechecked before comparing enthalpy values. Keep the calculation reproducible and retain the original measured data.
+
 ## Day 02: Entropy, Gibbs energy and spontaneity
 
 ### Gibbs-energy calculation and interpretation
@@ -57,6 +65,14 @@ For a process at constant temperature and pressure, ΔG=ΔH−TΔS determines th
 
 
 
+**Extended worked application — Gibbs energy and temperature:** For a reaction with supplied ΔH° and ΔS° values, calculate ΔG° at two temperatures and estimate the temperature at which the sign changes if ΔH° and ΔS° can reasonably be treated as constant. Explain why this estimate is only a first approximation when heat capacities or phase changes matter. **Validation:** Distinguish standard-state ΔG° from actual ΔG=ΔG°+RT ln Q, and do not equate thermodynamic favourability with a fast reaction or a practical process.
+
+**Evidence and critique:** Submit the temperature-dependent ΔG calculation and a short statement distinguishing spontaneity, equilibrium and rate. Include the assumptions behind any estimated crossover temperature.
+
+**Interpretation and limitation:** A negative ΔG° describes the standard-state direction, not every mixture. Use Q to determine the actual direction and remember that a thermodynamically favourable reaction may be kinetically slow or blocked by an activation barrier.
+
+**Further inquiry:** Compare two actual mixture compositions at the same temperature. Explain why Q, rather than ΔG° alone, determines the immediate direction of change.
+
 ## Day 03: Phase equilibria and chemical potential
 
 ### Thermodynamic derivation and phase-diagram workshop
@@ -81,6 +97,14 @@ Chemical potential μᵢ is the partial molar Gibbs energy and determines the di
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
 
+**Extended worked application — phase equilibrium:** Sketch a pressure–temperature phase diagram and identify the stable phase at three stated conditions. Use the Clapeyron relation qualitatively to explain why a phase boundary slope depends on enthalpy and volume changes; discuss the unusual density relationship of water near melting. **Validation:** Identify whether the system is pure or multicomponent and whether equilibrium has been reached. A phase diagram is not a kinetic map and does not predict nucleation delay or metastable persistence.
+
+**Evidence and critique:** Submit the phase diagram with marked conditions and a short explanation of phase-boundary behaviour. State which conclusions are equilibrium predictions and which require kinetic evidence.
+
+**Interpretation and limitation:** A phase boundary is defined for equilibrium conditions. Supercooling, superheating, nucleation barriers and hysteresis can produce observations that temporarily differ from the equilibrium diagram.
+
+**Further inquiry:** Identify one metastable observation and explain what nucleation or transport process could delay the transition predicted by the phase diagram.
+
 ## Day 04: Chemical equilibrium, reaction quotient and K
 
 **Learning outcomes:** Write equilibrium expressions; calculate reaction quotients; interpret equilibrium constants and extent of reaction.
@@ -100,6 +124,14 @@ Chemical potential μᵢ is the partial molar Gibbs energy and determines the di
 **Study references:** OpenStax Chemistry 2e, chemical equilibrium: https://openstax.org/details/books/chemistry-2e. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
+
+**Extended worked application — reaction quotient:** For a balanced gas reaction, write Q using dimensionless activities and compare it with K at a specified composition. Predict the direction of net reaction without changing K, then calculate an equilibrium composition with a clearly stated approximation. **Validation:** Check stoichiometric exponents, units and the standard-state convention. For non-ideal gases or concentrated solutions, fugacity or activity coefficients may be needed; concentration values cannot automatically replace activities.
+
+**Evidence and critique:** Submit the balanced reaction, activity-based Q expression and equilibrium-direction calculation. Explain whether the ideal-solution approximation is appropriate.
+
+**Interpretation and limitation:** Equilibrium expressions follow the balanced equation exactly. If the reaction is rewritten or multiplied, K changes accordingly; preserve a clear link between stoichiometry, activities and the numerical constant.
+
+**Further inquiry:** Recalculate the equilibrium expression after multiplying the reaction equation by two. Explain how the numerical value of K transforms and why the physical equilibrium state is unchanged.
 
 ## Day 05: Le Chatelier analysis and non-ideal equilibria
 
@@ -121,6 +153,14 @@ Chemical potential μᵢ is the partial molar Gibbs energy and determines the di
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
+**Extended worked application — non-ideal equilibrium:** Compare two initial mixtures with different concentrations and use Q/K to predict the direction of adjustment. Then discuss how ionic strength changes activity coefficients and why a concentration-based equilibrium constant may appear to vary when the true thermodynamic constant at fixed temperature does not. **Validation:** State the model range and electrolyte assumptions. Le Chatelier's principle gives a qualitative response; quantitative predictions require a consistent activity model and mass/charge balance.
+
+**Evidence and critique:** Submit both mixture comparisons and an activity-model note. Explain why concentration changes do not necessarily imply that the thermodynamic K changed.
+
+**Interpretation and limitation:** Activity coefficients depend on the solution model and composition. State whether an ideal, Debye–Hückel or other justified approximation is being used and avoid extrapolating beyond its concentration range.
+
+**Further inquiry:** Compare ideal and non-ideal activity estimates for a stated ionic-strength range. Explain where the chosen approximation ceases to be defensible.
+
 ## Day 06: Reaction rates, rate laws and experimental design
 
 **Learning outcomes:** Define reaction rate; derive rate expressions from concentration-time data; distinguish stoichiometric coefficients from empirical orders.
@@ -140,6 +180,14 @@ Chemical potential μᵢ is the partial molar Gibbs energy and determines the di
 **Study references:** OpenStax Chemistry 2e, chemical kinetics: https://openstax.org/details/books/chemistry-2e. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
+
+**Extended worked application — initial-rate method:** Use a small synthetic dataset with initial concentrations varied one at a time to infer reaction orders and estimate a rate constant. Plot a suitable transformation only after checking whether it is justified by the kinetic model. Discuss how mixing time, temperature control and sampling delay bias the measured initial rate. **Validation:** Separate correlation from mechanism; a rate law is empirical evidence and does not by itself prove an elementary reaction step.
+
+**Evidence and critique:** Submit the rate table, order determination and fitted rate constant with units. Identify one source of systematic error and how you would control it.
+
+**Interpretation and limitation:** Initial-rate estimates are sensitive to dead time and temperature drift. State the first sampling interval and explain whether the instrument can resolve the earliest part of the reaction.
+
+**Further inquiry:** Propose a sampling schedule that captures the earliest measurable rate without exceeding instrument response limits. Identify how mixing delay could bias the fitted order.
 
 ## Day 07: Integrated rate laws and reaction half-life
 
@@ -163,6 +211,14 @@ For a first-order reaction, −d[A]/dt=k[A], integration gives ln([A]t/[A]₀)=�
 **Study references:** OpenStax Chemistry 2e, kinetics: https://openstax.org/details/books/chemistry-2e. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
+
+**Extended worked application — integrated kinetics:** For zero-, first- and second-order models, compare the integrated concentration–time relationships and half-life behaviour. Fit a first-order decay dataset using both a logarithmic plot and nonlinear regression, then inspect residuals rather than relying only on the largest R². **Validation:** Check units of the rate constant for each order, identify the concentration range and explain why pseudo-first-order conditions require one reactant to remain effectively constant.
+
+**Evidence and critique:** Submit the three integrated-rate plots, model comparison and residual inspection. Explain which model best describes the stated data and where it should not be extrapolated.
+
+**Interpretation and limitation:** A straight transformed plot can overweight low-concentration observations. Compare residuals on the original measurement scale and state the model's valid concentration and time range.
+
+**Further inquiry:** Compare the model's predicted concentration at an intermediate time with the observed value. Explain whether a systematic residual pattern suggests model inadequacy.
 
 ## Day 08: Temperature dependence, activation energy and catalysis
 
@@ -188,6 +244,14 @@ The Arrhenius relation k=A exp(−Ea/RT) gives ln k=ln A−Ea/(RT). A plot of ln
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
 
+
+**Extended worked application — Arrhenius analysis:** Use rate constants measured at several temperatures to plot ln k against 1/T, estimate activation energy from the slope and compare a catalysed and uncatalysed pathway. Explain how a narrow temperature range and uncertainty in temperature measurement affect the estimate. **Validation:** The Arrhenius relation is an empirical model over a stated range; a catalyst changes the pathway and rate, not the equilibrium constant of the overall reaction.
+
+**Evidence and critique:** Submit the Arrhenius plot, activation-energy estimate and uncertainty note. Explain why the catalyst changes kinetics but not the equilibrium constant.
+
+**Interpretation and limitation:** An Arrhenius slope is meaningful only over the measured temperature interval. If the mechanism changes or the catalyst deactivates, a single activation energy may not describe the whole dataset.
+
+**Further inquiry:** Identify whether a change in catalyst state, substrate speciation or temperature range could change the apparent activation energy. State the evidence required to support that claim.
 
 ## Day 09: Reaction mechanisms, intermediates and rate-determining steps
 
@@ -215,6 +279,14 @@ A proposed mechanism must reproduce the observed rate law, conserve atoms and ch
 
 
 
+**Extended worked application — mechanism discrimination:** Propose two candidate mechanisms that produce the same overall stoichiometric equation but different rate laws. Use the observed kinetic orders and one independent experimental clue to assess which mechanism is more consistent. Identify the predicted intermediate and explain how a rapid spectroscopic measurement could test its presence. **Validation:** A rate-determining-step shortcut is valid only under appropriate pre-equilibrium or steady-state assumptions; do not infer a unique mechanism from one rate law.
+
+**Evidence and critique:** Submit the candidate mechanisms, predicted rate laws and evidence comparison. State which observations would falsify your preferred mechanism.
+
+**Interpretation and limitation:** Multiple mechanisms can produce similar apparent rate laws. Identify the additional spectroscopic, isotopic or intermediate-trapping evidence needed before claiming a unique pathway.
+
+**Further inquiry:** Design one discriminating experiment that would distinguish the candidate mechanisms. Explain what result would count against the mechanism you currently prefer.
+
 ## Day 10: Photochemical and electrochemical kinetics
 
 ### Coupled light and electron-transfer processes
@@ -239,6 +311,14 @@ Photochemical rates depend on absorbed photon flux, quantum yield, concentration
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
 
+**Extended worked application — excited-state and electrochemical rates:** Compare a photochemical rate dependence on light intensity with an electrode reaction controlled by overpotential and mass transport. Sketch a simple energy-level or potential diagram and identify the rate-limiting process under two operating conditions. **Validation:** Distinguish photon absorption, excited-state relaxation, charge transfer and diffusion; use low-intensity or simulated examples unless a supervised, shielded laboratory protocol is approved.
+
+**Evidence and critique:** Submit the energy/potential diagram and rate-limiting-step comparison. Include the light or electrochemical operating assumptions and relevant laboratory safety boundary.
+
+**Interpretation and limitation:** Photochemical quantum yield and electrochemical current efficiency are different quantities. Define the measured response and include transport, recombination and competing pathways in the interpretation.
+
+**Further inquiry:** Identify the control measurement needed to separate light-driven chemistry from heating or dark reaction. For electrochemical work, separate kinetic limitation from mass-transport limitation.
+
 ## Day 11: Acid-base theories and equilibrium constants
 
 **Learning outcomes:** Compare Brønsted–Lowry and Lewis definitions; calculate pH and relate Ka, Kb and conjugate pairs.
@@ -258,6 +338,14 @@ Photochemical rates depend on absorbed photon flux, quantum yield, concentration
 **Study references:** OpenStax Chemistry 2e, acid-base equilibria: https://openstax.org/details/books/chemistry-2e. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
+
+**Extended worked application — acid–base speciation:** For a weak acid, calculate the approximate pH at a stated concentration and compare the approximation with the quadratic solution. Repeat for a weak base using Kb and explain the conjugate relationship. **Validation:** State temperature, solvent and activity assumptions; check whether the approximation that x is small relative to the initial concentration is actually satisfied.
+
+**Evidence and critique:** Submit the acid/base equilibrium calculation and approximation check. Include the conditions under which your pH model is valid.
+
+**Interpretation and limitation:** pH is defined through hydrogen-ion activity, not simply concentration. In dilute introductory calculations the distinction may be small, but ionic strength and temperature can matter in quantitative work.
+
+**Further inquiry:** Repeat the pH calculation at a second concentration and check the approximation. Explain whether activity corrections are likely to matter for the stated system.
 
 ## Day 12: Buffers, titration curves and analytical choice
 
@@ -279,6 +367,14 @@ Photochemical rates depend on absorbed photon flux, quantum yield, concentration
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
+**Extended worked application — buffer capacity:** Calculate the pH of a buffer using the Henderson–Hasselbalch relation, then estimate the effect of adding a small amount of strong acid or base by updating mole amounts before applying the equation. Compare the result with an unbuffered solution. **Validation:** The equation is most useful when both conjugate components are present in meaningful amounts and the solution is not near an extreme dilution or capacity limit; do not apply it blindly at equivalence.
+
+**Evidence and critique:** Submit the buffer calculation before and after perturbation. Explain buffer capacity and why the approximation fails near or beyond its useful range.
+
+**Interpretation and limitation:** Buffer capacity is finite and depends on total buffer concentration as well as the acid/base ratio. State the amount of strong acid or base relative to the buffer inventory.
+
+**Further inquiry:** Compare buffer solutions with equal pH but different total concentrations. Explain why their resistance to added acid or base is not the same.
+
 ## Day 13: Solubility equilibria, common-ion effect and complexation
 
 **Learning outcomes:** Write Ksp expressions; estimate solubility; explain common-ion and complex-ion effects.
@@ -298,6 +394,14 @@ Photochemical rates depend on absorbed photon flux, quantum yield, concentration
 **Study references:** OpenStax Chemistry 2e, solubility equilibria: https://openstax.org/details/books/chemistry-2e; NIST Chemistry WebBook: https://webbook.nist.gov/chemistry/. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
+
+**Extended worked application — solubility and complexation:** For a sparingly soluble salt, write the Ksp expression and calculate the ion concentration in pure water and in a solution containing a common ion. Then show qualitatively how complex formation can increase total dissolved metal while reducing free-ion activity. **Validation:** Keep free-ion concentration distinct from total analytical concentration and state ionic strength and ligand assumptions.
+
+**Evidence and critique:** Submit the Ksp calculation and speciation table. Distinguish free-ion activity from total dissolved concentration and document the assumptions.
+
+**Interpretation and limitation:** Precipitation predictions require the ion product and appropriate activities. Complex formation, pH and competing solids can alter free-ion concentration and the identity of the equilibrium solid.
+
+**Further inquiry:** Evaluate how pH or ligand concentration shifts the dominant dissolved species. State the consequence for analytical detection or separation.
 
 ## Day 14: Redox chemistry and electrochemical cells
 
@@ -319,6 +423,14 @@ Photochemical rates depend on absorbed photon flux, quantum yield, concentration
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
+**Extended worked application — galvanic cell:** Write balanced oxidation and reduction half-reactions, identify the anode and cathode, balance electrons and calculate the standard cell potential from reduction potentials. Use the sign to assess spontaneity under standard conditions. **Validation:** Do not multiply electrode potentials by stoichiometric coefficients. State the cell convention, temperature and activities, and explain why measured voltage may differ because of junction potentials and overpotential.
+
+**Evidence and critique:** Submit balanced half-reactions, cell notation and standard-potential calculation. Explain the sign convention and likely causes of a measured deviation.
+
+**Interpretation and limitation:** Standard potentials are tabulated as reduction potentials under specified standard conditions. The cell voltage depends on the complete balanced reaction and actual activities.
+
+**Further inquiry:** Reverse the cell reaction and explain how the sign of E°cell changes. Keep oxidation and reduction labels tied to the actual cell direction.
+
 ## Day 15: Nernst equation, concentration cells and electrochemical measurement
 
 **Learning outcomes:** Apply the Nernst equation; explain concentration-cell voltage; relate electrode potential to measurement.
@@ -338,6 +450,14 @@ Photochemical rates depend on absorbed photon flux, quantum yield, concentration
 **Study references:** OpenStax Chemistry 2e, electrochemistry: https://openstax.org/details/books/chemistry-2e; NIST Chemistry WebBook: https://webbook.nist.gov/chemistry/. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
+
+**Extended worked application — Nernst response:** Calculate the potential of a concentration cell at two concentration ratios using the Nernst equation and identify the logarithm base and reaction quotient. Compare the predicted voltage with a simple measured-data table and discuss electrode drift and liquid-junction effects. **Validation:** Use the balanced cell reaction to obtain n and Q; standard potentials and measured potentials refer to different conditions.
+
+**Evidence and critique:** Submit the Nernst calculations and a comparison with the supplied observations. Include the temperature, n and activity assumptions.
+
+**Interpretation and limitation:** The Nernst equation assumes a defined electrochemical reaction and temperature. Junction potentials, electrode fouling and non-ideal activities can dominate small measured voltages.
+
+**Further inquiry:** Compare two concentration ratios and estimate the voltage change. Explain whether the predicted difference is larger than the likely measurement uncertainty.
 
 ## Day 16: Electrolysis, corrosion and electrochemical engineering
 
@@ -359,6 +479,14 @@ Photochemical rates depend on absorbed photon flux, quantum yield, concentration
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
+**Extended worked application — electrolysis and corrosion:** Apply Faraday's law to estimate deposited mass from current and time for a stated metal ion, then compare with a current-efficiency correction. Relate the same charge-transfer principles to corrosion current and material loss. **Safety boundary:** Treat electrolysis and corrosion calculations as desk-based work unless an approved low-risk supervised practical is provided; do not handle concentrated electrolytes, hazardous gases or mains-connected supplies without authorisation.
+
+**Evidence and critique:** Submit the Faraday-law calculation, efficiency correction and corrosion comparison. Include a written safety boundary and waste-handling considerations.
+
+**Interpretation and limitation:** Faraday's law estimates ideal charge-to-product conversion. Side reactions, passivation, gas evolution and current distribution reduce efficiency and must be considered in any real process.
+
+**Further inquiry:** Identify the expected electrode products and possible side reactions. Explain how current efficiency and gas evolution alter the process balance.
+
 ## Day 17: Spectroscopic evidence and reaction monitoring
 
 **Learning outcomes:** Interpret absorbance and Beer–Lambert law; distinguish calibration from identification; connect spectra to molecular structure.
@@ -378,6 +506,14 @@ Photochemical rates depend on absorbed photon flux, quantum yield, concentration
 **Study references:** OpenStax Chemistry 2e, spectroscopy: https://openstax.org/details/books/chemistry-2e; NIST Chemistry WebBook. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
+
+**Extended worked application — spectral monitoring:** Use a Beer–Lambert calibration series to estimate concentration from absorbance and discuss the range over which linearity is justified. For a reaction time course, convert absorbance to concentration and compare the resulting rate trend with a kinetic model. **Validation:** Check blank correction, path length, wavelength selection, baseline drift and possible overlapping species; spectral change alone does not prove a unique reaction pathway.
+
+**Evidence and critique:** Submit the calibration curve, residual plot and kinetic interpretation. Explain how baseline, blank and spectral overlap affect concentration estimates.
+
+**Interpretation and limitation:** Beer–Lambert linearity can fail at high concentration or with chemical association and scattering. Check dilution, matrix effects and the stability of the absorbing species.
+
+**Further inquiry:** Test whether a blank or matrix-matched calibration changes the inferred concentration. Explain how spectral overlap could bias the reaction-rate interpretation.
 
 ## Day 18: Analytical validation, uncertainty and chemical data integrity
 
@@ -399,6 +535,14 @@ Photochemical rates depend on absorbed photon flux, quantum yield, concentration
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
+**Extended worked application — analytical validation:** Design a validation table for an analytical method with selectivity, linearity, range, accuracy, precision, detection limit, quantification limit and robustness. Use replicate measurements to distinguish repeatability from intermediate precision and propagate uncertainty into a reported concentration. **Validation:** State the intended use and acceptance criteria before evaluating the data; never remove an inconvenient result without a documented investigation and justified rule.
+
+**Evidence and critique:** Submit the method-validation matrix and uncertainty budget. Identify the intended analytical use and explain which acceptance criteria remain unmet.
+
+**Interpretation and limitation:** Validation criteria depend on whether the method is for screening, release testing or trace-level quantification. A detection limit is not a guarantee of accurate quantification.
+
+**Further inquiry:** Choose one validation criterion and justify an acceptance range based on the intended use. Explain the consequence of false acceptance for the end user.
+
 ## Day 19: Green chemistry, reaction engineering and process intensification
 
 **Learning outcomes:** Apply green-chemistry principles; distinguish batch and continuous processing; explain selectivity, space-time yield and process intensification trade-offs.
@@ -418,6 +562,14 @@ Photochemical rates depend on absorbed photon flux, quantum yield, concentration
 **Study references:** ACS Green Chemistry Institute: https://www.acs.org/green-chemistry-sustainability.html; EPA Green Chemistry: https://www.epa.gov/greenchemistry; OpenStax Chemistry 2e: https://openstax.org/details/books/chemistry-2e.
 
 **Evidence:** Submit a process flow diagram, material balance and comparison table with system boundaries and data gaps.
+
+**Extended worked application — green process comparison:** Compare two synthesis routes using atom economy, reaction mass efficiency, solvent hazard, energy demand, yield, waste treatment and process safety. Use a simple mass balance to show why a high-yield route may still generate more waste. **Validation:** Define the system boundary and functional unit; a single green metric cannot establish overall sustainability, and scale-up requires hazard review and process-specific data.
+
+**Evidence and critique:** Submit the mass balance, green-chemistry comparison and system boundary. Explain which metric most strongly affects the route decision and why.
+
+**Interpretation and limitation:** Green-chemistry comparisons depend on functional unit and system boundary. Include solvent recovery, energy source, purification and waste treatment before declaring a route preferable.
+
+**Further inquiry:** Recalculate the route ranking with a different electricity mix or solvent-recovery assumption. Explain which conclusions are robust and which depend on the boundary.
 
 ## Day 20: Integrated chemical process and equilibrium investigation
 
@@ -465,3 +617,11 @@ Investigate a bounded chemical system involving equilibrium and rate, acid-base 
 ## References and access notes
 
 OpenStax Chemistry 2e is the core free-to-read textbook. NIST Chemistry WebBook and constants databases support property lookups. NPTEL provides advanced kinetics and thermodynamics courses. Eurachem guidance supports analytical method validation. These resources do not replace local safety procedures, qualified instruction or current regulatory requirements.
+
+**Extended worked application — integrated process investigation:** Combine equilibrium, kinetics, heat transfer and analytical monitoring in a proposed process flowsheet. Identify the variables that determine conversion, selectivity, energy use and product purity, then construct a control strategy and sampling plan. **Release gate:** Submit a risk register and data provenance statement; do not claim an optimised process without validated measurements, reproducible calculations and qualified safety review.
+
+**Evidence and critique:** Submit the process diagram, key balances, control variables and risk register. Separate calculated performance from assumptions that require validated process data.
+
+**Interpretation and limitation:** An integrated flowsheet is only as credible as its property data, kinetic model and control assumptions. Mark unknown parameters and specify the experiments or external review needed to resolve them.
+
+**Further inquiry:** Identify the single most valuable next experiment for reducing process uncertainty. Explain how its result would alter the control strategy or release decision.

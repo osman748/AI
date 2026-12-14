@@ -36,6 +36,12 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Evidence:** A dimensionally checked model statement and unit register.
 
+**Extended worked application — dimensional consistency and scale:** Build a quantity table for a cantilever beam model, separating length, force, mass, time and stress units. Use dimensional analysis to check the governing relationship and explain why a geometrically similar model does not automatically reproduce the full-scale response unless material properties and relevant dimensionless groups are matched. Calculate one unit conversion independently and use it to audit the final result. **Validation:** State the coordinate system, significant figures and the limits of the continuum model; a dimensionally correct equation can still be physically inappropriate.
+
+**Evidence and critique:** Submit the dimensional table, derivation and unit audit. Include one independent check and explain why dimensional consistency is necessary but insufficient to validate a physical model.
+
+**Model-limit check:** A correct unit system does not validate a constitutive law or boundary condition. Record the source of every property and identify the scale at which the model is expected to apply.
+
 ## Day 02: Linear systems, matrices and engineering constraints
 
 **Learning outcomes:** express coupled engineering equations in matrix form; solve a small linear system; interpret singularity and conditioning.
@@ -55,6 +61,12 @@ Every design calculation must identify requirements, units, assumptions, load ca
 **Study references:** MIT OpenCourseWare 2.086 Numerical Computation for Mechanical Engineers: https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2012/; MIT OpenCourseWare 18.06 Linear Algebra: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/. Free-to-read materials; check item-level reuse terms.
 
 **Evidence:** Matrix formulation, solution method, residual and conditioning discussion.
+
+**Extended worked application — matrix conditioning:** Represent a small two-support structure or electrical network as A x=b, identify the unknowns and boundary constraints, and solve using elimination. Perturb one input by a small percentage and compare the change in the solution to assess sensitivity. Explain how a nearly dependent set of equations can produce a numerically unstable result even when the solver reports convergence. **Validation:** Check the residual norm and verify the solution in the original physical equations; distinguish numerical conditioning from physical instability.
+
+**Evidence and critique:** Submit the matrix model, solved unknowns, residual and sensitivity comparison. Explain which constraint or measurement most affects the solution and how you would improve conditioning.
+
+**Model-limit check:** A small residual does not prove that the matrix model represents the physical system. Revisit the sign convention, support constraints and whether the equations are independent.
 
 ## Day 03: Numerical modelling, interpolation and error
 
@@ -76,6 +88,12 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Evidence:** Reproducible calculation or notebook with error and interpolation limits.
 
+**Extended worked application — numerical convergence:** Approximate a smooth load-response curve using two interpolation resolutions, then compare interpolation error at points not used to fit the model. For a simple numerical integration or differential-equation model, halve the step size and examine whether the result approaches a stable value. Record the method, tolerance and residual. **Validation:** A smooth plot is not evidence of accuracy. Compare with an analytic limiting case or independent estimate and explain how measurement noise, extrapolation and discretisation affect confidence.
+
+**Evidence and critique:** Submit the refinement table and error estimate. Explain whether the numerical result is converging, what independent reference supports it and which uncertainty remains dominant.
+
+**Model-limit check:** Numerical refinement can converge to the wrong model if the governing assumptions are wrong. State the domain, boundary conditions and validation reference before interpreting the computed value.
+
 ## Day 04: Engineering statics and free-body diagrams
 
 **Learning outcomes:** isolate a body; draw a complete free-body diagram; apply force and moment equilibrium in two dimensions.
@@ -95,6 +113,12 @@ Every design calculation must identify requirements, units, assumptions, load ca
 **Study references:** MIT OpenCourseWare 2.001 Mechanics & Materials I: https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/; MIT OpenCourseWare 2.007 Design and Manufacturing I: https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/. Free-to-read materials; verify item-level licence.
 
 **Evidence:** Fully labelled free-body diagram and equilibrium solution.
+
+**Extended worked application — support reactions:** Draw a complete free-body diagram for a simply supported beam with a point load and a distributed load. Replace the distributed load with its equivalent resultant at the correct centroid, then solve force and moment equilibrium. Check the reactions by summing moments about the other support. **Validation:** Label every force and dimension, distinguish pin, roller and fixed supports, and state whether friction is included. An omitted reaction or incorrect load location can make later stress calculations meaningless.
+
+**Evidence and critique:** Submit the free-body diagram, reaction calculation and equilibrium check. Annotate the load path and identify any support idealisation that may not represent the actual connection.
+
+**Model-limit check:** An ideal support may transmit fewer reactions than a real bolted or welded connection. State which degrees of freedom are restrained and justify the chosen idealisation.
 
 ## Day 05: Trusses, frames and internal force paths
 
@@ -120,6 +144,12 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 # Unit 2 — Statics and mechanics of materials
 
+**Extended worked application — truss force paths:** Solve a small determinate truss first by joints and then by a section cut, comparing the member forces obtained by both methods. Identify zero-force members only after checking the joint geometry and loading conditions. Trace tension and compression through the structure and explain how an ideal pin-jointed model differs from a real connection with eccentricity and stiffness. **Validation:** Check global equilibrium and sign convention; do not infer member safety from axial force alone without checking slenderness, connection capacity and applicable design standards.
+
+**Evidence and critique:** Submit both truss solution methods, member-force table and a labelled tension/compression diagram. Explain any discrepancy and identify the real connection checks that the ideal truss model omits.
+
+**Model-limit check:** A pin-jointed truss neglects joint stiffness and eccentricity. Identify when bending in members or connection deformation makes the axial-only assumption unreliable.
+
 ## Day 06: Stress, strain and linear elasticity
 
 **Learning outcomes:** calculate average normal stress and engineering strain; interpret a stress-strain curve; state the limits of Hooke's law.
@@ -139,6 +169,12 @@ Every design calculation must identify requirements, units, assumptions, load ca
 **Study references:** MIT OpenCourseWare 2.001 Mechanics & Materials I: https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/; MIT OCW lecture notes on stress and deformation: https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes. Free-to-read; verify item-level licence.
 
 **Evidence:** Stress-strain interpretation and an elongation calculation with assumptions.
+
+**Extended worked application — elastic response:** Use a tensile-test curve to identify the linear region, estimate Young's modulus from a stated fitting interval and calculate engineering strain at a selected load. Compare engineering and true stress concepts after necking begins. Explain how gauge length, specimen geometry, temperature and machine compliance affect the reported result. **Validation:** State the material condition and test standard; the linear-elastic model is not valid beyond its justified range and a measured modulus should include uncertainty.
+
+**Evidence and critique:** Submit the stress–strain plot, modulus estimate and test-condition statement. Explain the selected fitting interval and how uncertainty in gauge length or machine compliance affects the reported modulus.
+
+**Model-limit check:** The linear elastic slope is not necessarily constant across temperature, strain rate or material condition. Keep the selected data range and test method with the reported property.
 
 ## Day 07: Axial loading, torsion and combined stress
 
@@ -160,6 +196,12 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Evidence:** Axial and torsional calculations with geometry and assumptions stated.
 
+**Extended worked application — combined loading:** For a circular shaft carrying torque and bending moment, calculate nominal bending and torsional stresses at the outer surface, then combine them using a stated ductile-material failure criterion. Compare the result with a simple axial-load case and explain why stress concentration, keyways and surface finish alter local stress. **Validation:** Identify the assumed material behaviour and load combination; a von Mises estimate is not a fracture criterion for every material or loading regime.
+
+**Evidence and critique:** Submit the combined-stress calculation and failure-criterion comparison. Identify where local stress concentration may invalidate the nominal stress estimate and what geometry or test data are missing.
+
+**Model-limit check:** Nominal combined stress does not capture a notch, crack or local plastic zone. Identify the location and failure mode before applying a scalar safety factor.
+
 ## Day 08: Shear force, bending moment and beam stress
 
 **Learning outcomes:** construct shear-force and bending-moment diagrams; calculate flexural stress for a prismatic beam; identify neutral axis and section modulus.
@@ -180,6 +222,12 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Evidence:** Shear/moment diagrams and a section-property comparison.
 
+**Extended worked application — beam diagrams:** For a beam with a point load and uniform load, derive the shear-force and bending-moment functions piecewise. Locate the maximum bending moment and use the section modulus to estimate extreme-fibre stress. Compare the diagram's slope relationships with the applied loading. **Validation:** Keep sign conventions consistent and check boundary values at supports and load discontinuities; a correct maximum stress still depends on the validity of beam theory and the cross-section assumptions.
+
+**Evidence and critique:** Submit the shear-force and bending-moment diagrams, maximum-moment location and stress estimate. Check the diagram against equilibrium and state where elementary beam theory is an approximation.
+
+**Model-limit check:** Beam theory assumes a suitable slenderness and load path. Short deep members, local load introduction and discontinuities may require a different analysis model.
+
 ## Day 09: Deflection, buckling and failure modes
 
 **Learning outcomes:** distinguish strength from stiffness; estimate elastic beam deflection for a standard case; explain Euler buckling and its limitations.
@@ -199,6 +247,12 @@ Every design calculation must identify requirements, units, assumptions, load ca
 **Study references:** MIT OpenCourseWare 2.001 Mechanics & Materials I: https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/; MIT OpenCourseWare 2.007 Design and Manufacturing I: https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/. Free-to-read; verify item-level licence.
 
 **Evidence:** A buckling calculation explicitly labelled as an ideal estimate, not a certified design.
+
+**Extended worked application — deflection and stability:** Calculate the elastic deflection of a simply supported beam under a stated load and compare it with a serviceability limit. For a slender compression member, estimate Euler critical load under two different end-condition assumptions and explain the effect of effective length. **Validation:** State the slenderness range, initial imperfection and material limits; Euler buckling is an ideal elastic model and may not govern a short or inelastic column.
+
+**Evidence and critique:** Submit the deflection calculation, buckling comparison and end-condition sketch. Explain why the ideal critical load may differ from a real member's measured capacity.
+
+**Model-limit check:** Euler buckling assumes an ideal straight elastic member and ideal end conditions. Initial crookedness, residual stress and yielding can govern real capacity.
 
 ## Day 10: Failure theories, fatigue and fracture awareness
 
@@ -224,6 +278,12 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 # Unit 3 — Engineering materials and selection
 
+**Extended worked application — failure assessment:** Compare a ductile yielding check with a brittle fracture assessment for two hypothetical components under the same nominal stress. Identify the role of stress concentration, crack size, toughness, temperature and loading rate. Explain how a factor of safety is selected from uncertainty and consequence rather than chosen as a decorative multiplier. **Validation:** Distinguish design allowables from measured strength and state the inspection or damage-tolerance evidence needed for a safety-critical component.
+
+**Evidence and critique:** Submit a failure-mode comparison and a short risk note. Identify the evidence required to select a design allowable and justify the inspection or monitoring strategy for the stated consequence.
+
+**Model-limit check:** A failure theory must match the material and loading regime. Do not use a ductile yielding criterion as a substitute for fracture toughness or fatigue assessment.
+
 ## Day 11: Material classes, structure and properties
 
 **Learning outcomes:** compare metals, polymers, ceramics and composites; connect microstructure with properties; distinguish stiffness, strength, toughness and hardness.
@@ -243,6 +303,12 @@ Every design calculation must identify requirements, units, assumptions, load ca
 **Study references:** MIT OpenCourseWare 2.001 Mechanics & Materials I: https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/; MatWeb materials database: https://www.matweb.com/. MatWeb access may require registration and has terms governing data reuse; verify individual datasheets.
 
 **Evidence:** A sourced property matrix with units, condition and uncertainty.
+
+**Extended worked application — microstructure and properties:** Compare two heat-treated steel microstructures or two polymer morphologies and predict how grain size, phase fraction, crystallinity or molecular architecture influences strength, ductility and toughness. Link each prediction to a plausible deformation or failure mechanism. **Validation:** Use a structure–processing–property chain and distinguish a measured property from a general trend; avoid claiming one material is universally superior across different service conditions.
+
+**Evidence and critique:** Submit a structure–processing–property comparison with references. Explain which microstructural feature supports each claim and identify the service condition that could reverse the material ranking.
+
+**Model-limit check:** A micrograph is a sample of a material, not a complete description of its production history. Link observations to composition, processing, sampling and test evidence.
 
 ## Day 12: Material selection, Ashby-style indices and constraints
 
@@ -264,6 +330,12 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Evidence:** A transparent selection report with constraints, objective, index and sensitivity test.
 
+**Extended worked application — constrained material selection:** Build a selection table for a lightweight bracket with stiffness, strength, temperature, corrosion, manufacturing and cost constraints. Use an Ashby-style property index only after deriving it from the governing design equation. Apply hard constraints first, then rank feasible materials with transparent weights and test how the ranking changes when one requirement is prioritised. **Validation:** Cite the property source, temper/grade and test condition; do not mix datasheet values from incompatible material conditions.
+
+**Evidence and critique:** Submit the selection matrix, derived property index and sensitivity analysis. Include source dates and exact material conditions; explain why excluded candidates failed a hard constraint.
+
+**Model-limit check:** Property charts are screening tools, not procurement specifications. Verify grade, temper, directionality, test standard, supplier traceability and service environment.
+
 ## Day 13: Processing, heat treatment and phase diagrams
 
 **Learning outcomes:** interpret a basic binary phase diagram; explain how processing changes microstructure; connect heat treatment with mechanical properties.
@@ -284,6 +356,12 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Evidence:** Annotated phase diagram and processing/property comparison.
 
+**Extended worked application — processing and phase change:** Read a simplified phase diagram to identify phase fields and transformation temperatures for a stated composition. Sketch a heat-treatment path and explain how cooling rate changes the expected microstructure. Compare a controlled laboratory schedule with a production process where section thickness and thermal gradients matter. **Validation:** Phase diagrams describe equilibrium or near-equilibrium conditions; kinetics, atmosphere, quench severity and composition variation determine the actual result.
+
+**Evidence and critique:** Submit the phase-diagram interpretation and heat-treatment path. Distinguish equilibrium prediction from kinetic outcome and list the process variables that require control.
+
+**Model-limit check:** An equilibrium phase diagram does not predict transformation time or microstructure under every cooling schedule. Include kinetics and section thickness in the process discussion.
+
 ## Day 14: Corrosion, degradation and lifecycle thinking
 
 **Learning outcomes:** distinguish common corrosion mechanisms; identify environmental and galvanic risks; compare lifecycle impacts without reducing sustainability to one metric.
@@ -303,6 +381,12 @@ Every design calculation must identify requirements, units, assumptions, load ca
 **Study references:** NIST materials and measurement resources: https://www.nist.gov/; MatWeb material datasheets: https://www.matweb.com/. Data access and reuse conditions vary; confirm grade and environmental test conditions.
 
 **Evidence:** A degradation-risk register and lifecycle comparison.
+
+**Extended worked application — corrosion cell:** Draw an anodic and cathodic region for a simple galvanic couple and explain the electron and ion paths. Compare the expected risk when dissimilar metals are electrically connected in a wet environment, then propose isolation, coating or material-pairing controls. **Validation:** Consider electrolyte, area ratio, temperature, crevices and coating damage; a corrosion-rate estimate requires defined exposure conditions and measured or validated data.
+
+**Evidence and critique:** Submit the galvanic-corrosion sketch and mitigation comparison. Explain which environmental variables dominate the risk and how coating damage or area ratio changes the recommendation.
+
+**Model-limit check:** Corrosion is site-specific. A laboratory ranking may not transfer to a field environment with different chemistry, temperature, flow, deposits or maintenance.
 
 ## Day 15: Materials data, testing and uncertainty
 
@@ -328,6 +412,12 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 # Unit 4 — Technical drawing, CAD and design verification
 
+**Extended worked application — tensile data and uncertainty:** From a hypothetical tensile-test dataset, calculate mean strength, sample standard deviation and a confidence interval, then identify outliers only through a documented rule. Explain the difference between repeatability, reproducibility and material variability. **Validation:** Include specimen preparation, calibration, test rate, environmental condition and sample size. A single specimen cannot establish a population property or a reliable design allowable.
+
+**Evidence and critique:** Submit the statistical summary and uncertainty statement. Distinguish material scatter from measurement error and state whether the sample supports the conclusion being drawn.
+
+**Model-limit check:** Statistical confidence cannot repair biased sampling or an uncalibrated test machine. State the sampling frame and measurement-system evidence.
+
 ## Day 16: Engineering drawings, projections and datums
 
 **Learning outcomes:** interpret orthographic views; select a datum reference frame; distinguish dimensions from tolerances; communicate design intent.
@@ -347,6 +437,12 @@ Every design calculation must identify requirements, units, assumptions, load ca
 **Study references:** MIT OpenCourseWare 2.007 Design and Manufacturing I: https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/; FreeCAD PartDesign documentation: https://wiki.freecad.org/PartDesign_Workbench. Free-to-read materials; verify current version and reuse notices.
 
 **Evidence:** Orthographic drawing with datums, dimensions and revision.
+
+**Extended worked application — drawing interpretation:** Produce orthographic views of a simple component and choose a datum reference frame that supports manufacture and inspection. Add dimensions and geometric controls only where they communicate functional requirements. Explain how an ambiguous datum or redundant dimension can cause different interpretations in production. **Validation:** State projection method, units, material/finish notes and the governing drawing standard; a CAD image without tolerances is not a complete manufacturing definition.
+
+**Evidence and critique:** Submit the orthographic drawing, datum scheme and dimension rationale. Identify the inspection method for each critical feature and cite the drawing convention used.
+
+**Model-limit check:** A drawing can be geometrically complete but functionally ambiguous. Tie datums and geometric controls to assembly and inspection requirements.
 
 ## Day 17: Parametric CAD and feature-based modelling
 
@@ -368,6 +464,12 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Evidence:** Native CAD file, feature-tree screenshots and a short design-intent explanation.
 
+**Extended worked application — parametric design intent:** Build a constrained sketch for a bracket or plate, then vary a key dimension and observe whether dependent features update correctly. Identify fully constrained, under-constrained and over-constrained states. Explain why a robust feature tree should reflect design intent rather than merely preserve one finished shape. **Validation:** Record CAD version, units and reference geometry; check for failed features and unintended changes before treating the model as a controlled design artefact.
+
+**Evidence and critique:** Submit the parametric model, feature-tree rationale and a controlled dimension-change demonstration. Explain how the model preserves intent and how version control prevents ambiguous revisions.
+
+**Model-limit check:** A parametric model can fail when constraints encode geometry rather than design intent. Test plausible edits and preserve a reviewed revision history.
+
 ## Day 18: Assemblies, tolerances and design for manufacture
 
 **Learning outcomes:** interpret clearance and interference fits; explain tolerance stack-up; select a manufacturing process based on geometry, material, volume and capability.
@@ -388,6 +490,12 @@ Every design calculation must identify requirements, units, assumptions, load ca
 
 **Evidence:** Tolerance analysis and a process-selection memo.
 
+**Extended worked application — tolerance and assembly:** Select a clearance or interference fit for a simple shaft–hub pair and calculate the worst-case clearance from the stated limit dimensions. Compare it with a statistical stack only when the distributions and process independence justify that method. **Validation:** Identify the functional datum, surface finish, thermal expansion and assembly method. A nominal fit designation does not replace inspection or a tolerance analysis of the complete assembly.
+
+**Evidence and critique:** Submit the fit calculation, tolerance stack and assembly note. State the assumed distributions and identify the inspection or process-control evidence required to achieve the fit reliably.
+
+**Model-limit check:** Statistical tolerance stacking assumes distributions and independence that may not hold in production. Compare with worst-case requirements where failure consequence demands it.
+
 ## Day 19: Finite-element analysis and verification discipline
 
 **Learning outcomes:** explain the finite-element method at a conceptual level; define loads, constraints and mesh; perform a mesh-sensitivity check; distinguish verification from validation.
@@ -407,6 +515,12 @@ Every design calculation must identify requirements, units, assumptions, load ca
 **Study references:** MIT OpenCourseWare 2.001 Mechanics & Materials I: https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/; MIT OpenCourseWare 2.086 Numerical Computation for Mechanical Engineers: https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2012/. Free-to-read course materials; verify item-level licence.
 
 **Evidence:** A model-verification report with analytic comparison and mesh-sensitivity evidence.
+
+**Extended worked application — finite-element verification:** Model a simple beam or plate with a known analytical solution, then refine the mesh and compare displacement and stress away from singularities. Test whether the reaction forces balance the applied loads and examine sensitivity to boundary conditions. **Validation:** Separate verification of the numerical implementation from validation against physical evidence; document element type, mesh quality, solver settings and the reason for excluding singular peak stresses.
+
+**Evidence and critique:** Submit the mesh-refinement record, reaction balance and analytical comparison. Identify singularities and explain which results are suitable for design interpretation.
+
+**Model-limit check:** Mesh convergence is not physical validation. Compare with analytical solutions, measured evidence or a second independent model and disclose boundary-condition sensitivity.
 
 ## Day 20: Integrated engineering design review capstone
 
@@ -476,3 +590,9 @@ Design a non-safety-critical, low-load mounting bracket for a specified instrume
 - [ ] Accessibility review checks equations, diagrams, CAD alternatives and screen-reader descriptions.
 - [ ] Resource links, exact assigned sections, data access conditions and licences are verified.
 - [ ] No design is labelled certified, safe for deployment or professionally approved without competent formal review.
+
+**Extended worked application — design review:** Convert the capstone brief into measurable requirements, then link each requirement to a calculation, drawing, material choice, simulation or inspection plan. Identify the three most consequential assumptions and perform a sensitivity check on each. Present a trade-off between performance, manufacturability, cost, repairability and environmental impact. **Release gate:** Mark unresolved safety, standards and specialist-review issues explicitly; an academic design review is not approval to fabricate or deploy a real structure.
+
+**Evidence and critique:** Submit the requirements traceability matrix, risk register and design-review summary. Separate verified results from assumptions, unresolved questions and work requiring qualified review.
+
+**Model-limit check:** A weighted decision matrix can hide a safety-critical failure behind a high aggregate score. Treat regulatory and safety requirements as hard constraints, not optional weighted preferences.

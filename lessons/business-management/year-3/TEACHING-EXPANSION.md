@@ -32,6 +32,18 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Evidence:** Submit a calculation or decision memo, cite data assumptions and identify one risk or limitation.
 
+**Extended worked application — accounting cycle:** Trace a small business transaction from source document to journal, ledger, trial balance and financial statement. Show the dual effect of each transaction and explain how accruals, prepayments and depreciation change period profit without necessarily changing cash immediately. **Validation:** Keep the accounting equation balanced and distinguish a cash receipt from revenue recognition.
+
+**Evidence and critique:** Submit the journal entries, ledger summary and trial balance. Explain how accruals and non-cash expenses affect profit and cash.
+
+**Control check:** Explain which source document supports each journal entry and how the transaction affects the accounting equation. Keep the audit trail from source to statement.
+
+**Further analysis:** Identify one transaction that could be misclassified and explain how the correction would flow through the statements.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
+
 ## Day 02: Financial statements and integrated reporting
 
 **Learning outcomes:** Prepare and interpret an income statement, statement of financial position and cash-flow statement; explain how the statements connect.
@@ -51,6 +63,18 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Study references:** OpenStax Principles of Accounting: https://openstax.org/details/books/principles-financial-accounting; IFRS educational materials: https://www.ifrs.org/. Verify current editions, local regulatory requirements and item-level reuse licences.
 
 **Evidence:** Submit a calculation or decision memo, cite data assumptions and identify one risk or limitation.
+
+**Extended worked application — financial statements:** Use a simplified income statement, balance sheet and cash-flow statement to trace how a credit sale affects revenue, receivables and cash. Compare accrual profit with operating cash flow and explain why the statements must be read together. **Validation:** State the reporting period and accounting basis; a profitable firm may still face liquidity stress.
+
+**Evidence and critique:** Submit the three statements and a reconciliation note. Explain why profit and cash flow differ in the example.
+
+**Control check:** Identify the timing difference and working-capital item that explains the gap between profit and cash. State the accrual assumptions.
+
+**Further analysis:** Reconcile operating cash flow with net profit using working-capital movements and non-cash adjustments.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
 
 ## Day 03: Financial ratio analysis, working capital and performance
 
@@ -72,6 +96,18 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Evidence:** Submit a calculation or decision memo, cite data assumptions and identify one risk or limitation.
 
+**Extended worked application — ratio analysis:** Calculate gross margin, operating margin, current ratio, inventory days and receivable days from a small dataset. Compare two periods and explain whether the change reflects operating performance, working-capital policy or a one-off event. **Validation:** Ratios need context, consistent definitions and sector benchmarks; a single ratio does not diagnose performance.
+
+**Evidence and critique:** Submit the ratio table and period comparison. State the definition and limitation of each ratio.
+
+**Control check:** Compare the ratio with a relevant peer or prior period and explain why the benchmark is appropriate. Do not infer performance from one metric alone.
+
+**Further analysis:** Compare the ratio with a second benchmark and explain how accounting policy differences affect comparability.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
+
 ## Day 04: Cost behaviour, contribution and managerial decisions
 
 **Learning outcomes:** Distinguish fixed, variable and mixed costs; calculate contribution and break-even; use relevant costs without confusing accounting profit and cash.
@@ -91,6 +127,18 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Study references:** OpenStax Principles of Accounting: https://openstax.org/details/books/principles-managerial-accounting. Verify current editions, local regulatory requirements and item-level reuse licences.
 
 **Evidence:** Submit a calculation or decision memo, cite data assumptions and identify one risk or limitation.
+
+**Extended worked application — contribution decisions:** Calculate contribution per unit and break-even volume for a product with fixed and variable costs. Compare a special order with spare capacity and identify when relevant costs differ from full accounting costs. **Validation:** State the relevant operating range and assumptions about price, capacity and variable cost; do not use the simple model for a complex long-run pricing decision.
+
+**Evidence and critique:** Submit contribution and break-even calculations with the special-order decision. State capacity and relevant-cost assumptions.
+
+**Control check:** Identify which costs are avoidable and which are sunk or committed. Explain whether the decision changes when capacity is constrained.
+
+**Further analysis:** Compare the decision with a long-run option and explain how fixed-cost commitments change the result.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
 
 ## Day 05: Budgets, variance analysis and management control
 
@@ -112,6 +160,18 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Evidence:** Submit a calculation or decision memo, cite data assumptions and identify one risk or limitation.
 
+**Extended worked application — budget variance:** Compare actual and budgeted revenue and costs, separating price, volume and efficiency effects. Explain how flexible budgets adjust for actual activity and why a favourable variance can still indicate poor quality or underinvestment. **Validation:** Distinguish controllable from uncontrollable factors and avoid rewarding managers for shifting costs across periods.
+
+**Evidence and critique:** Submit the variance bridge and flexible-budget comparison. Explain which factors management can reasonably control.
+
+**Control check:** Separate volume, price, mix and efficiency effects. Explain why a favourable variance may conceal lower service quality or deferred maintenance.
+
+**Further analysis:** Propose one non-financial indicator that would prevent a manager from optimising the variance at the expense of quality.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
+
 ## Day 06: Microeconomics, demand, supply and elasticity
 
 **Learning outcomes:** Model market equilibrium; distinguish shifts from movements; calculate price elasticity and explain incidence and market adjustment.
@@ -131,6 +191,18 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Study references:** OpenStax Principles of Economics 3e: https://openstax.org/details/books/principles-economics-3e. Verify current editions, local regulatory requirements and item-level reuse licences.
 
 **Evidence:** Submit a calculation or decision memo, cite data assumptions and identify one risk or limitation.
+
+**Extended worked application — elasticity:** Calculate price elasticity of demand from two points and explain the difference between point and arc elasticity. Compare how a price change affects revenue under elastic and inelastic demand, then identify substitutes and time horizon as context. **Validation:** A correlation between price and quantity does not identify elasticity without a demand model or credible variation.
+
+**Evidence and critique:** Submit the elasticity calculation and revenue comparison. State the demand-model assumptions.
+
+**Control check:** Identify the source of price and quantity variation and explain why observed changes may reflect income, seasonality or substitute availability.
+
+**Further analysis:** Identify a credible substitute and explain how its availability changes price sensitivity over time.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
 
 ## Day 07: Production, market structures and competition
 
@@ -152,6 +224,18 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Evidence:** Submit a calculation or decision memo, cite data assumptions and identify one risk or limitation.
 
+**Extended worked application — production and competition:** Compare a firm under perfect competition, monopolistic competition, oligopoly and monopoly using entry barriers, product differentiation and strategic interdependence. Explain how a change in cost or demand can affect pricing and output. **Validation:** Market-structure labels are analytical simplifications; define the relevant product and geographic market.
+
+**Evidence and critique:** Submit the market-structure comparison and define the market boundary.
+
+**Control check:** State the product and geographic market definition. Explain how entry barriers and strategic interdependence affect the model.
+
+**Further analysis:** Explain how a change in regulation or technology could alter the market boundary and competitive forces.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
+
 ## Day 08: Macroeconomic environment and business cycles
 
 **Learning outcomes:** Interpret inflation, interest rates, exchange rates, unemployment and output; explain how macroeconomic shocks affect firms.
@@ -171,6 +255,18 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Study references:** World Bank Data: https://data.worldbank.org/; IMF data: https://www.imf.org/en/Data. Verify current editions, local regulatory requirements and item-level reuse licences.
 
 **Evidence:** Submit a calculation or decision memo, cite data assumptions and identify one risk or limitation.
+
+**Extended worked application — macro environment:** Interpret inflation, interest-rate, exchange-rate and unemployment indicators for a business decision. Compare a nominal revenue increase with real purchasing-power change and identify how monetary or fiscal policy may affect demand and financing costs. **Validation:** State data dates, units and the distinction between correlation and a policy effect.
+
+**Evidence and critique:** Submit the indicator summary and nominal/real comparison. Include dates and units.
+
+**Control check:** Compare the indicator with its previous period and identify the relevant policy or market context. Avoid attributing a change to one macro factor without evidence.
+
+**Further analysis:** Compare the macro indicator with a second independent source and explain any revision or measurement difference.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
 
 ## Day 09: Management theory, organisational design and culture
 
@@ -192,6 +288,18 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Evidence:** Submit a calculation or decision memo, cite data assumptions and identify one risk or limitation.
 
+**Extended worked application — organisational design:** Compare functional, divisional and matrix structures for a growing organisation. Map decision rights, reporting lines and coordination costs, then explain how culture and informal networks can change the formal chart. **Validation:** There is no universally best structure; fit depends on strategy, size, uncertainty and capabilities.
+
+**Evidence and critique:** Submit the organisation chart and coordination analysis. Explain why the structure fits the scenario.
+
+**Control check:** Identify the coordination problem the structure is intended to solve and the new decision bottleneck it could create.
+
+**Further analysis:** Identify a communication or incentive mechanism that could reduce the coordination cost in the proposed structure.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
+
 ## Day 10: Leadership, teams, motivation and decision-making
 
 **Learning outcomes:** Compare leadership approaches; explain team dynamics and motivation; evaluate decision processes and organisational power.
@@ -211,6 +319,18 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Study references:** OpenStax Principles of Management: https://openstax.org/details/books/principles-management. Verify current editions, local regulatory requirements and item-level reuse licences.
 
 **Evidence:** Submit a calculation or decision memo, cite data assumptions and identify one risk or limitation.
+
+**Extended worked application — leadership and motivation:** Compare two leadership approaches in a team scenario and analyse how autonomy, feedback, fairness and goal clarity affect motivation. Identify a measure of team performance that does not reduce quality to output volume alone. **Validation:** Avoid treating one motivation theory as universal across cultures, roles and employment conditions.
+
+**Evidence and critique:** Submit the leadership comparison and team-performance measure. Explain context and limitations.
+
+**Control check:** Explain how role clarity, workload and employee voice affect the proposed leadership response. Avoid generalising from one team.
+
+**Further analysis:** Propose a way to collect employee feedback without coercion or unnecessary personal data.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
 
 ## Day 11: Human resource management and organisational behaviour
 
@@ -232,6 +352,18 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Evidence:** Submit a calculation or decision memo, cite data assumptions and identify one risk or limitation.
 
+**Extended worked application — human resources:** Design a recruitment and performance process with transparent criteria, structured interviews, feedback and development. Compare turnover and absence indicators while protecting employee confidentiality. **Validation:** Check for adverse impact, accessibility and legal compliance; an apparently neutral process can reproduce unequal outcomes.
+
+**Evidence and critique:** Submit the HR process map and equity/privacy review. Identify criteria and safeguards.
+
+**Control check:** Use job-related criteria and consistent scoring. Identify how the process protects applicants' privacy and provides reasonable accessibility.
+
+**Further analysis:** Identify one accessibility or adverse-impact risk and explain how the process would be reviewed.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
+
 ## Day 12: Operations management, process design and quality
 
 **Learning outcomes:** Map processes; distinguish capacity, throughput and utilisation; compare quality-management approaches and continuous improvement.
@@ -251,6 +383,18 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Study references:** OpenStax Principles of Management, operations management: https://openstax.org/books/principles-management/pages/10-introduction; ASQ quality resources: https://asq.org/. Verify current editions, local regulatory requirements and item-level reuse licences.
 
 **Evidence:** Submit a calculation or decision memo, cite data assumptions and identify one risk or limitation.
+
+**Extended worked application — operations and quality:** Map a process, calculate cycle time and identify a bottleneck. Compare inspection, prevention and continuous-improvement approaches, then explain how a process change could affect defect rates and customer experience. **Validation:** A lower unit cost does not establish better quality; define the customer requirement and measurement method.
+
+**Evidence and critique:** Submit the process map, bottleneck calculation and quality measure.
+
+**Control check:** Distinguish a bottleneck measure from an overall quality measure. Explain how the proposed change affects the entire process rather than one stage.
+
+**Further analysis:** Compare the process result with a customer outcome and explain whether the improvement is meaningful.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
 
 ## Day 13: Supply chains, procurement and inventory
 
@@ -272,6 +416,18 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Evidence:** Submit a calculation or decision memo, cite data assumptions and identify one risk or limitation.
 
+**Extended worked application — supply chains:** Calculate reorder point from demand during lead time and a stated safety stock. Compare just-in-time inventory with a buffer strategy under uncertain lead times and supplier disruption. **Validation:** State demand variability, lead-time assumptions and service level; inventory reduction can transfer risk to suppliers or customers.
+
+**Evidence and critique:** Submit the reorder calculation and resilience comparison. State service-level and lead-time assumptions.
+
+**Control check:** Explain who bears the cost of extra inventory and who bears the cost of a stockout. Include supplier resilience in the decision.
+
+**Further analysis:** Test a longer lead-time scenario and explain how the reorder point and buffer policy should change.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
+
 ## Day 14: Marketing strategy, segmentation and customer value
 
 **Learning outcomes:** Define customer value; segment markets; select target customers; develop positioning supported by evidence.
@@ -291,6 +447,18 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Study references:** OpenStax Principles of Management, marketing: https://openstax.org/books/principles-management/pages/11-introduction; OpenStax business texts: https://openstax.org/subjects/business. Verify current editions, local regulatory requirements and item-level reuse licences.
 
 **Evidence:** Submit a calculation or decision memo, cite data assumptions and identify one risk or limitation.
+
+**Extended worked application — segmentation and value:** Segment a market using needs, behaviour and context, then build a value proposition for one defined group. Compare customer acquisition cost with contribution and retention assumptions. **Validation:** Do not stereotype customers or infer sensitive traits; segmentation should be evidence-based and proportionate.
+
+**Evidence and critique:** Submit the segment definition and value proposition. Explain the evidence behind the chosen customer group.
+
+**Control check:** Explain how the segment was identified and whether the data are sufficient. Avoid sensitive profiling and unsupported stereotypes.
+
+**Further analysis:** Compare the segment with an adjacent customer group and explain why the value proposition may not transfer.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
 
 ## Day 15: Marketing research, digital channels and customer analytics
 
@@ -312,6 +480,18 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Evidence:** Submit a calculation or decision memo, cite data assumptions and identify one risk or limitation.
 
+**Extended worked application — marketing research:** Design a survey or public-data analysis to test a customer hypothesis. Identify sampling frame, question wording, response bias and the difference between stated preference and observed behaviour. **Validation:** Digital engagement metrics are not equivalent to purchase, retention or customer satisfaction.
+
+**Evidence and critique:** Submit the research instrument or public-data plan. Identify sampling and measurement limitations.
+
+**Control check:** Explain whether the question measures stated preference or actual behaviour. State the risk of non-response and leading wording.
+
+**Further analysis:** Identify a behavioural measure that could validate the stated preference without collecting unnecessary personal data.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
+
 ## Day 16: Corporate finance, time value and funding decisions
 
 **Learning outcomes:** Calculate present and future value; compare debt and equity; interpret risk-return trade-offs and working-capital needs.
@@ -331,6 +511,18 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Study references:** OpenStax Principles of Finance: https://openstax.org/details/books/principles-finance. Verify current editions, local regulatory requirements and item-level reuse licences.
 
 **Evidence:** Submit a calculation or decision memo, cite data assumptions and identify one risk or limitation.
+
+**Extended worked application — time value of money:** Calculate present and future value for a cash flow at a stated rate and period. Compare simple and compound interest and explain how inflation changes real purchasing power. **Validation:** Match rate and period, state compounding frequency and distinguish nominal from real values.
+
+**Evidence and critique:** Submit present/future value calculations and a real/nominal comparison.
+
+**Control check:** Match the discount period to the cash-flow timing and distinguish nominal and real rates. Check the compounding convention.
+
+**Further analysis:** Compare the result under a different inflation assumption and explain the impact on real purchasing power.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
 
 ## Day 17: Investment appraisal, capital budgeting and risk
 
@@ -352,6 +544,18 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Evidence:** Submit a calculation or decision memo, cite data assumptions and identify one risk or limitation.
 
+**Extended worked application — investment appraisal:** Calculate payback and NPV for a small project and explain why payback ignores cash flows after the cutoff. Compare a base and downside case and identify which assumptions drive the decision. **Validation:** Use a discount rate appropriate to project risk and currency; an appraisal is only as credible as its cash-flow estimates.
+
+**Evidence and critique:** Submit payback and NPV calculations with sensitivity analysis. State the discount-rate basis.
+
+**Control check:** Identify the cash flows excluded by payback and explain why NPV better captures value over the full project horizon.
+
+**Further analysis:** Identify a scenario where IRR gives a misleading ranking and explain how NPV resolves it.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
+
 ## Day 18: Entrepreneurship, business models and venture validation
 
 **Learning outcomes:** Distinguish an idea from a validated opportunity; map business models; test customer, channel, cost and revenue assumptions.
@@ -372,6 +576,18 @@ Business decisions require explicit assumptions, source data, currency, time per
 
 **Evidence:** Submit a calculation or decision memo, cite data assumptions and identify one risk or limitation.
 
+**Extended worked application — venture validation:** Define a customer problem, riskiest assumption and low-cost test. Compare a business-model canvas with evidence from a prototype or public market data, then state what result would cause the idea to change or stop. **Validation:** Positive feedback is not proof of willingness to pay or operational feasibility.
+
+**Evidence and critique:** Submit the riskiest-assumption test and decision rule. Label hypothetical data and untested assumptions.
+
+**Control check:** Define the result that would falsify the value proposition. Do not change the success criterion after observing the test.
+
+**Further analysis:** Identify one customer test that could reveal a willingness-to-pay gap before scaling the venture.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
+
 ## Day 19: Governance, business ethics, law and sustainability
 
 **Learning outcomes:** Explain board oversight, internal controls and stakeholder accountability; identify ethical conflicts; assess sustainability and impact claims.
@@ -391,6 +607,18 @@ Business decisions require explicit assumptions, source data, currency, time per
 **Study references:** OECD responsible business conduct: https://www.oecd.org/corporate/mne/; IFRS sustainability standards: https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/. Verify current editions, local regulatory requirements and item-level reuse licences.
 
 **Evidence:** Submit a calculation or decision memo, cite data assumptions and identify one risk or limitation.
+
+**Extended worked application — governance and ethics:** Analyse a scenario involving conflicts of interest, misleading claims or environmental harm. Map stakeholder duties, legal obligations, controls and reporting routes. **Validation:** Distinguish legal compliance from ethical responsibility and identify how incentives can undermine a formal code.
+
+**Evidence and critique:** Submit the stakeholder/control map and ethical analysis. Identify legal verification needs.
+
+**Control check:** Identify the decision owner, disclosure route and evidence needed to investigate the concern fairly.
+
+**Further analysis:** Identify the control that would prevent recurrence and the evidence needed to verify it works.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.
 
 ## Day 20: Integrated business case, strategy and management defence
 
@@ -438,3 +666,15 @@ Prepare a coherent business case for a defined customer problem and operating co
 ## References and access notes
 
 OpenStax Principles of Accounting, Principles of Finance, Principles of Management and Principles of Economics provide the core free-to-read textbook spine. IFRS Foundation and OECD materials support reporting and responsible-business topics. Local Ghanaian statutes and regulator guidance must supplement generic international resources. Free-to-read access does not automatically permit unrestricted redistribution.
+
+**Extended worked application — integrated case:** Build a concise business case linking market evidence, unit economics, operations, people, governance and sustainability. Compare options under base and downside assumptions and defend the selected strategy with a transparent evidence trail. **Release gate:** Label estimates and assumptions; this is an academic analysis, not legal, tax, investment or professional consulting advice.
+
+**Evidence and critique:** Submit the integrated case, alternative and downside scenario. Separate evidence from assumptions and recommendations.
+
+**Control check:** Identify the assumption that most threatens the business case and the next measurement needed to reduce uncertainty.
+
+**Further analysis:** State a clear decision threshold and explain what new evidence would justify revisiting the recommendation.
+
+**Reproducibility note:** Preserve the source date, formula, assumptions and decision logic so another reviewer can independently reproduce the analysis.
+
+**Decision traceability:** Retain the source, calculation, uncertainty and stated decision rule in the working record.

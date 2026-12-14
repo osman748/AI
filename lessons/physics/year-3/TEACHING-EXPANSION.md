@@ -45,6 +45,8 @@ A 5 kg block slides down a frictionless plane at 30° to the horizontal. Choose 
 
 **Further practice:** Add kinetic friction with μ_k=0.20. Determine the direction of friction, calculate the net acceleration and explain why the result depends on the chosen positive direction.
 
+**Model check:** State the inertial frame, coordinate axes and sign convention. A correct equation applied to the wrong frame or force model produces a misleading result.
+
 ## Day 02: Work, energy and conservative forces
 
 **Learning outcomes:** calculate work from a constant force; use the work-energy theorem; distinguish conservative and non-conservative forces; define potential energy relative to a reference.
@@ -73,6 +75,8 @@ A particle moves along the x-axis from x=0 to x=2 m under the force F(x)=3x N. T
 **Potential-energy test:** In one dimension, a conservative force can be written F(x)=−dU/dx. For a spring, F=−kx and U=(1/2)kx², up to an arbitrary additive constant. A force with nonzero curl in a simply connected region is not conservative; path dependence must be checked rather than assumed.
 
 **Common misconception:** Work is a signed scalar, not simply force multiplied by distance. The dot product means a perpendicular force does zero work, and a force opposing displacement does negative work.
+
+**Model check:** Distinguish conservative forces from dissipative work and identify the system boundary. Energy conservation applies to the chosen system, not automatically to every subsystem.
 
 ## Day 03: Momentum, impulse and collisions
 
@@ -103,6 +107,8 @@ A 2 kg ball approaches a wall at 3 m s⁻¹ and rebounds at 1 m s⁻¹ in the op
 
 **Common misconception:** Momentum conservation applies to an isolated system, not automatically to each object separately. Draw a before-and-after momentum table and state the external-impulse approximation.
 
+**Model check:** Define the collision interval and external impulse assumptions. Momentum conservation does not imply conservation of kinetic energy.
+
 ## Day 04: Rotation, torque and angular momentum
 
 **Learning outcomes:** calculate torque about a stated origin; relate angular acceleration to net torque; use angular momentum conservation; compare translational and rotational variables.
@@ -131,6 +137,8 @@ A uniform solid disk of mass 2 kg and radius 0.50 m is acted on by a 3 N m net t
 **Angular momentum check:** For a system with zero net external torque, total angular momentum is conserved. A person pulling their arms inward while rotating changes moment of inertia and angular speed while preserving angular momentum, assuming external torque is negligible. Rotational kinetic energy can change because internal work is done.
 
 **Common misconception:** Torque depends on the chosen origin. State the axis and use the perpendicular lever arm; a force through the axis produces no torque about that axis.
+
+**Model check:** Keep angular and linear quantities distinct and state the axis. Torque and angular momentum depend on the chosen reference point and coordinate convention.
 
 ## Day 05: Lagrangian mechanics and constrained motion
 
@@ -165,6 +173,8 @@ For a point mass m on a massless rod of length ℓ, use θ as the generalised co
 
 # Unit 2 — Oscillations and wave physics
 
+**Model check:** State the generalized coordinates and constraints before deriving the Lagrangian. The chosen potential and kinetic energies must match the physical system.
+
 ## Day 06: Simple harmonic motion
 
 **Learning outcomes:** solve the ideal mass-spring equation; relate amplitude, angular frequency, phase and period; interpret energy exchange in an oscillator.
@@ -197,6 +207,8 @@ A 0.50 kg mass is attached to a spring of stiffness 8 N m⁻¹ and oscillates wi
 
 **Phase-space interpretation:** In the ideal oscillator, the state is the pair (x,v), and constant-energy trajectories are ellipses in phase space. At the turning points x=±A, velocity is zero; at equilibrium x=0, speed is maximal. Damping causes the trajectory to spiral inward because mechanical energy is dissipated. This phase-space view links the differential equation, the energy model and the measured time series.
 
+**Model check:** Check the small-angle or linear restoring-force assumption and identify the equilibrium point. A sinusoidal solution may not describe large-amplitude motion.
+
 ## Day 07: Damped and driven oscillations; resonance
 
 **Learning outcomes:** distinguish underdamped, critically damped and overdamped responses; interpret a driven oscillator; explain resonance and quality factor qualitatively.
@@ -225,6 +237,8 @@ For m=0.50 kg and k=8 N m⁻¹, the critical damping coefficient is b_c=2√(mk)
 **Driven response:** A sinusoidal forcing term produces a steady-state response after transients decay. The response amplitude depends on drive frequency and damping; resonance is a peak, not an infinite output. Energy supplied by the driver balances energy dissipated by damping in steady state. Quality factor is useful for describing the sharpness of a resonance, but its exact definition depends on the model and measurement convention.
 
 **Common misconception:** The undamped natural frequency, damped natural frequency and frequency of maximum driven response are not always identical. State which frequency is being discussed.
+
+**Model check:** Include damping and forcing frequency in the response. The undamped natural frequency is not automatically the observed resonance peak.
 
 ## Day 08: Travelling waves and the wave equation
 
@@ -255,6 +269,8 @@ For a small transverse displacement y(x,t) of a taut uniform string, the vertica
 
 **Common misconception:** The wave speed is a property of the medium and its state in the ideal model, not the speed at which an individual string element travels. The element oscillates transversely while the disturbance propagates along the string.
 
+**Model check:** State wave speed, medium and boundary conditions. The wave equation's solution depends on the physical domain and initial state.
+
 ## Day 09: Superposition, standing waves and normal modes
 
 **Learning outcomes:** apply linear superposition; derive the condition for standing waves on a string fixed at both ends; identify harmonics and nodes.
@@ -283,6 +299,8 @@ A string of length L=1.5 m is fixed at both ends and has wave speed v=90 m s⁻�
 **Superposition reasoning:** A standing wave is the sum of two waves of equal frequency and amplitude travelling in opposite directions. Nodes remain at zero displacement while antinodes oscillate with maximum amplitude. A mode is a spatial pattern with a corresponding allowed frequency; real strings may deviate because of bending stiffness, nonuniform tension and imperfect end constraints.
 
 **Common misconception:** Harmonic number, number of loops and number of internal nodes are related but not interchangeable. Draw the mode and count endpoints separately from internal nodes.
+
+**Model check:** Identify boundary conditions and mode shape before assigning a normal frequency. Superposition requires the relevant linearity assumptions.
 
 ## Day 10: Interference, beats, sound and Fourier ideas
 
@@ -317,6 +335,8 @@ Two tones at 440 Hz and 444 Hz have beat frequency f_b=|444−440|=4 Hz. The amp
 
 # Unit 3 — Thermal physics and statistical ideas
 
+**Model check:** Distinguish frequency components from amplitude envelopes and identify the sampling interval. Fourier output depends on windowing and record length.
+
 ## Day 11: Temperature, heat and the first law
 
 **Learning outcomes:** distinguish temperature, heat and internal energy; apply the first law with a declared sign convention; calculate heat transfer in a simple calorimetry problem.
@@ -345,6 +365,8 @@ Use the convention ΔU=Q−W, where Q is heat added to the system and W is work 
 **State-function check:** Internal energy is a state function; heat and work are path-dependent transfers. Two processes between the same equilibrium states have the same ΔU but can involve different Q and W. This is why the first law is a balance statement, not a claim that heat is stored inside an object.
 
 **Common misconception:** “Work done on the gas” and “work done by the gas” have opposite signs under the stated convention. A correct numerical magnitude with the wrong sign describes a different energy transfer.
+
+**Model check:** Define the thermodynamic system and sign convention for heat and work. Temperature change alone does not specify the energy transfer.
 
 ## Day 12: Thermodynamic processes and ideal gases
 
@@ -375,6 +397,8 @@ For n moles of ideal gas at constant temperature T, p=nRT/V. The work done by th
 
 **Common misconception:** Isothermal does not mean no heat transfer, and adiabatic does not mean constant temperature. Name the controlled variable and the heat-transfer condition separately.
 
+**Model check:** State the equation-of-state assumptions and process path. Ideal-gas approximations become less reliable near condensation or at high pressure.
+
 ## Day 13: Entropy and the second law
 
 **Learning outcomes:** define entropy change for a reversible heat transfer; state the second law; distinguish system entropy change from total entropy production.
@@ -404,6 +428,8 @@ Suppose 100 J of heat transfers from a hot reservoir at 400 K to a cold reservoi
 
 **Common misconception:** The entropy of a subsystem can decrease. The second law constrains the total entropy change of an isolated system, not every component considered separately.
 
+**Model check:** Distinguish entropy transfer from entropy generation. The second law constrains real processes but does not imply that every subsystem's entropy must increase.
+
 ## Day 14: Kinetic theory and statistical distributions
 
 **Learning outcomes:** connect microscopic molecular motion with macroscopic pressure and temperature; interpret a Maxwell–Boltzmann speed distribution qualitatively; explain the role of statistical ensembles.
@@ -432,6 +458,8 @@ For an ideal gas, the root-mean-square molecular speed is v_rms=√(3RT/M), wher
 **Pressure connection:** Molecular impacts transfer momentum to container walls. In kinetic theory, pressure is related to the average translational kinetic energy density. Temperature in the ideal-gas model is proportional to mean translational kinetic energy per molecule; it is not proportional to the square of the mean speed.
 
 **Common misconception:** The average of speeds is not the same as the root mean square of speeds. State which statistical measure is being calculated and use consistent molar or molecular units.
+
+**Model check:** Identify the distribution assumptions and degrees of freedom. A statistical model should be tied to the microscopic state count or measured evidence.
 
 ## Day 15: Phase changes, heat engines and thermodynamic cycles
 
@@ -466,6 +494,8 @@ A reversible Carnot engine operating between 600 K and 300 K has maximum efficie
 
 # Unit 4 — Electricity, magnetism and circuits
 
+**Model check:** Compare ideal and real cycle assumptions and identify irreversibilities. Efficiency calculations require consistent state properties and system boundaries.
+
 ## Day 16: Electric fields, potential and Gauss's law
 
 **Learning outcomes:** distinguish electric field from electric potential; calculate the field of a point charge; use Gauss's law when symmetry permits.
@@ -494,6 +524,8 @@ For a point charge Q at the centre of a spherical Gaussian surface of radius r, 
 **Potential and energy:** For a point charge, electric potential relative to infinity is V=Q/(4πε₀r). A test charge q has potential energy U=qV. Distinguish field strength, potential and potential energy: they have different units and describe different physical quantities.
 
 **Common misconception:** A Gaussian surface is a mathematical surface, not necessarily a physical boundary. Enclosed charge determines net flux, but charges outside can still contribute to the local field.
+
+**Model check:** State whether the field is electrostatic and identify the symmetry required for Gauss's law to simplify the integral.
 
 ## Day 17: Capacitance, dielectrics and energy storage
 
@@ -524,6 +556,8 @@ Two capacitors of 2 μF and 3 μF are connected in series. Their equivalent capa
 
 **Common misconception:** Capacitors in series share charge magnitude, not voltage. Capacitors in parallel share voltage, not generally charge.
 
+**Model check:** Include dielectric response and geometry in capacitance. Energy density and stored energy depend on the field and material assumptions.
+
 ## Day 18: Current, resistance and Kirchhoff's laws
 
 **Learning outcomes:** distinguish current, potential difference and resistance; apply Ohm's law to an ohmic component; use Kirchhoff's current and voltage laws.
@@ -553,6 +587,8 @@ A 12 V ideal source drives 4 Ω and 8 Ω resistors in series. The equivalent res
 
 **Common misconception:** A negative current is not a failed solution. It indicates a direction opposite to the assumed arrow. Do not change signs mid-equation to force a positive result.
 
+**Model check:** Use conventional current consistently and check Kirchhoff's laws at each node and loop. Ideal components are approximations to physical devices.
+
 ## Day 19: Magnetic forces, induction and Maxwell's synthesis
 
 **Learning outcomes:** determine the direction of magnetic force on a moving charge; calculate force magnitude for simple geometry; apply Faraday's law qualitatively and quantitatively; explain Lenz's law.
@@ -581,6 +617,8 @@ A 200-turn coil has area 0.010 m². A uniform magnetic field perpendicular to th
 **Flux reasoning:** Magnetic flux is Φ_B=∫B·dA. Changing field strength, changing area or changing orientation can all change flux and induce emf. If the coil is part of a closed circuit, the induced current also depends on total circuit resistance and inductance.
 
 **Common misconception:** Lenz's law opposes the change in magnetic flux. Saying it “opposes the magnetic field” is too vague and can give the wrong direction.
+
+**Model check:** Distinguish magnetic force, flux and induced emf. Faraday's law depends on changing flux and the chosen loop orientation.
 
 ## Day 20: Integrated physics investigation and oral defence
 
@@ -616,6 +654,8 @@ For a mass-spring oscillator, measure the period for several attached masses. Th
 
 **Study references:** MIT OpenCourseWare 8.09 Classical Mechanics III: https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/; 8.03SC Vibrations and Waves: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/; 8.044 Statistical Physics I: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; 8.02 Physics II: https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/. Free-to-read institutional materials; verify item-level licence and assigned lecture.
 
+
+**Evidence:** Submit the investigation question, model derivation, measurement or supplied dataset, uncertainty analysis, reproducible calculations and oral defence. Label simulated and measured evidence separately.
 ## Assessment rubric
 
 | Criterion | Weight | Full-credit evidence |
@@ -649,3 +689,5 @@ For a mass-spring oscillator, measure the period for several attached masses. Th
 - [ ] Resource links, exact assigned sections, access conditions and licences are verified.
 - [ ] Answer keys are withheld until learner attempts and feedback is provided after submission.
 - [ ] No accreditation or professional-practice claim is made without formal authority.
+
+**Model check:** Present measurement uncertainty, model assumptions and a reproducible analysis. Do not claim an experimental result from a simulated or supplied dataset.

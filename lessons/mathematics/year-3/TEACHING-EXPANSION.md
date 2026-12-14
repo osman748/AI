@@ -52,6 +52,8 @@ Let B=[0,3]. The same argument shows that 3 is an upper bound and that no number
 
 **Further independent proof:** Prove that if A is nonempty and bounded above, then its supremum is unique. If s and t are both least upper bounds, use s≤t and t≤s to conclude s=t. State where the leastness property is used.
 
+**Proof check:** State the quantifiers and domain before using completeness. A boundedness statement and an existence conclusion are different claims; identify exactly where the least-upper-bound property is applied.
+
 ## Day 02: The Archimedean property and density
 
 **Learning outcomes:**
@@ -87,6 +89,8 @@ First use density to choose rationals q and r with a<q<r<b. This can be done by 
 **Approximation interpretation:** The Archimedean property also guarantees rational mesh sizes smaller than any prescribed tolerance. If ε>0, choose n>1/ε; then 1/n<ε. This is the basic reason decimal and rational approximations can be made arbitrarily fine. It does not mean that a finite decimal expansion equals every real number; it means the approximation error can be controlled.
 
 **Common misconception:** Density and completeness answer different questions. Density says there are points between distinct points. Completeness says bounded nonempty sets have least upper bounds in the space. Q is dense but incomplete; R is complete.
+
+**Proof check:** Keep the order of quantifiers explicit when proving density or the Archimedean property. Construct the required integer or rational rather than relying on a diagram.
 
 ## Day 03: Epsilon language and the definition of a limit
 
@@ -124,6 +128,8 @@ Prove that lim as x approaches 1 of x² equals 1. Start with |x²−1|=|x−1||x
 
 **Common misconception:** Writing “x is close to a, so f(x) is close to L” repeats the claim rather than proving it. A direct proof must identify a numerical relationship between |f(x)−L| and |x−a|, then choose δ from that relationship.
 
+**Proof check:** Choose δ as a function of ε and show that every x in the stated punctured neighbourhood satisfies the required bound. A numerical plot is not a proof of a limit.
+
 ## Day 04: Limit laws and proof by estimates
 
 **Learning outcomes:**
@@ -159,6 +165,8 @@ Show that lim as x approaches 1 of x/(x+1)=1/2. The target difference is |x/(x+1
 **Why the denominator condition matters:** If g(x) tends to a nonzero value L, then sufficiently near a the denominator remains bounded away from zero. If g(x) tends to zero, the quotient may diverge, oscillate or converge depending on the numerator; the quotient law cannot be applied automatically. For example, x/x tends to 1 for x≠0, while 1/x has no finite limit at zero.
 
 **Common misconception:** A quotient rule for limits is conditional. Always state that the denominator limit is nonzero and identify the neighbourhood in which division is legitimate.
+
+**Proof check:** State the neighbourhood in which each estimate holds and justify every inequality. Limit laws require their hypotheses, including nonzero denominators where relevant.
 
 ## Day 05: Continuity, sequential limits and discontinuities
 
@@ -207,6 +215,8 @@ The function f(x)=|x| is continuous at zero because |f(x)−f(0)|=|x|, so choosi
 # Unit 2 — Metric spaces and continuity
 
 
+**Proof check:** Use the sequential criterion only after stating the domain and sequence conditions. Distinguish removable, jump and essential discontinuities with explicit examples.
+
 ## Day 06: Metrics, open balls and examples
 
 **Learning outcomes:**
@@ -240,6 +250,8 @@ On $\mathbb R^2$, let $d_1((x_1,x_2),(y_1,y_2))=|x_1-y_1|+|x_2-y_2|$. Nonnegativ
 For x=(x₁,x₂) and y=(y₁,y₂), let d₂ be Euclidean distance, d₁ taxicab distance and d∞ maximum-coordinate distance. Since max(|a|,|b|)≤√(a²+b²)≤|a|+|b| and |a|+|b|≤2max(|a|,|b|), we obtain d∞≤d₂≤d₁≤2d∞. Thus the three metrics induce the same notion of convergence and the same open sets on R², although their unit balls have different shapes. In finite-dimensional Euclidean space, equivalent norms produce the same topology. This does not mean that the numerical distances are equal.
 
 **Common misconception:** A metric must satisfy the triangle inequality. Squared Euclidean distance generally fails it: for points 0, 1 and 2 on the real line, d(0,2)=4 while d(0,1)+d(1,2)=2. A formula that looks like a distance is not a metric until all four axioms are verified.
+
+**Proof check:** Verify the metric axioms and explain how a change of metric changes open balls and convergence. Similar-looking distance formulas need not induce the same topology.
 
 ## Day 07: Open and closed sets; interior, closure and boundary
 
@@ -277,6 +289,8 @@ In R with the usual metric, the interior of Q is empty because every open interv
 
 **Common misconception:** “Closed” does not mean “contains its boundary” in every informal drawing; it means the set contains all its limit points in the stated ambient space.
 
+**Proof check:** Distinguish a set from its interior, closure and boundary. Provide a counterexample when a claimed inclusion or equality fails.
+
 ## Day 08: Convergence and Cauchy sequences in metric spaces
 
 **Learning outcomes:**
@@ -313,6 +327,8 @@ Let q_n be the decimal truncation of √2 to n decimal places. Each q_n is ratio
 
 **Common misconception:** A sequence can approach a point that is not in its domain. In (0,1), the sequence 1/n is Cauchy but its limit 0 is outside the interval.
 
+**Proof check:** Show the Cauchy estimate for arbitrary m,n beyond N. Convergence and completeness are separate properties of a space.
+
 ## Day 09: Compactness and sequential compactness
 
 **Learning outcomes:**
@@ -348,6 +364,8 @@ The interval [0,1] is compact by Heine–Borel. Every sequence in [0,1] therefor
 The open interval (0,1) is not compact. The cover U_n=(1/n,1) for n≥2 has no finite subcover: a finite selection has a largest index N, and every selected interval is contained in (1/N,1), leaving points near zero uncovered. This open-cover argument is stronger than merely observing that the interval is not closed; it exhibits the failure in the defining property.
 
 **Common misconception:** Boundedness alone does not imply compactness, and compactness is not simply a synonym for “finite”. In Rⁿ, the closed-and-bounded characterisation is a special theorem; do not transfer it to arbitrary metric or topological spaces without checking the relevant result.
+
+**Proof check:** Identify the open-cover or sequential definition being used and justify the equivalence in the stated metric setting. Compactness is not merely closedness or boundedness in every space.
 
 ## Day 10: Uniform continuity and function spaces
 
@@ -396,6 +414,8 @@ For f(x)=x² on R, choose x_n=n and y_n=n+1/n. Then |x_n−y_n|=1/n→0, but |f(
 # Unit 3 — Sequences, series and convergence
 
 
+**Proof check:** Choose δ independently of the point in the domain when proving uniform continuity. A pointwise continuity argument does not establish a uniform bound.
+
 ## Day 11: Monotone convergence and subsequences
 
 **Learning outcomes:**
@@ -431,6 +451,8 @@ Let a₁=1 and a_(n+1)=√(2+a_n). First show 1≤a_n≤2 by induction. If 1≤a
 **Subsequence distinction:** The sequence (−1)^n is bounded but does not converge. Its even subsequence converges to 1 and its odd subsequence converges to −1. Bolzano–Weierstrass guarantees at least one convergent subsequence for every bounded real sequence; it does not guarantee convergence of the full sequence.
 
 **Common misconception:** Monotonicity alone is insufficient. An increasing sequence may diverge to +∞. The boundedness hypothesis is what ensures a finite real limit.
+
+**Proof check:** Identify the monotonicity and boundedness assumptions before invoking convergence. A subsequence limit does not automatically determine every sequence term.
 
 ## Day 12: Series, comparison and absolute convergence
 
@@ -468,6 +490,8 @@ Consider Σ n/(n³+1). For n≥1, n³+1≥n³, so 0≤n/(n³+1)≤1/n². Since �
 
 **Common misconception:** The condition a_n→0 is necessary but not sufficient for Σa_n to converge. The harmonic series is the standard counterexample. The ratio test is also inconclusive when its limiting ratio equals one.
 
+**Proof check:** State the comparison series and verify its terms are non-negative where required. Conditional and absolute convergence have different rearrangement properties.
+
 ## Day 13: Power series and radius of convergence
 
 **Learning outcomes:**
@@ -503,6 +527,8 @@ For Σ (x−2)^n/3^n, the ratio test gives radius R=3. The series converges abso
 **Why termwise operations are controlled:** Inside the open interval of convergence, a power series converges uniformly on every compact subinterval strictly inside the radius. This local uniform convergence supports termwise differentiation and integration under the relevant theorems. Endpoint behaviour can differ and must be analysed separately. Differentiating or integrating a formal series outside its convergence region is not justified by symbolic manipulation alone.
 
 **Common misconception:** A power series may converge at one endpoint and diverge at the other. Always test each endpoint in the original series, not merely the ratio-test expression.
+
+**Proof check:** Determine the radius from the correct limiting ratio or root test and examine endpoints separately. Convergence inside the radius says nothing by itself about boundary points.
 
 ## Day 14: Uniform convergence and interchange of limits
 
@@ -541,6 +567,8 @@ By contrast, f_n(x)=x^n on [0,1] converges pointwise to a function that is zero 
 **Interchanging operations:** Uniform convergence can justify passage of a limit through an integral on a compact interval under standard hypotheses. Differentiation is more delicate: uniform convergence of f_n alone is not enough to conclude that derivatives converge to the derivative of the limit. A common theorem also requires convergence of derivatives at a point and suitable uniform convergence of the derivative sequence.
 
 **Common misconception:** Do not interchange limits, integrals or derivatives merely because the expressions look similar. State the theorem and verify its exact hypotheses.
+
+**Proof check:** State the domain on which convergence is uniform and justify any interchange of limit, integral or derivative. Pointwise convergence is insufficient.
 
 ## Day 15: Integrated sequence and series investigation
 
@@ -591,6 +619,8 @@ Compare this with a conditionally convergent series whose terms do not decrease 
 # Unit 4 — Differentiation, integration and synthesis
 
 
+**Proof check:** Preserve the assumptions and error estimates for each sequence/series test. Explain why the chosen test applies and where it does not decide convergence.
+
 ## Day 16: Differentiability and the derivative as a limit
 
 **Learning outcomes:**
@@ -626,6 +656,8 @@ For f(x)=x³, the difference quotient at a is [(a+h)³−a³]/h. Expand the nume
 **Linear approximation:** If f is differentiable at a, then f(a+h)=f(a)+f'(a)h+o(h) as h→0. The remainder divided by h tends to zero. This is a local statement: it does not guarantee that the linear approximation remains accurate for large h. A numerical use should state the interval and estimate the remainder when a bound is needed.
 
 **Common misconception:** A derivative existing at most points does not guarantee differentiability at every point. At a corner such as |x| at zero, the left and right difference quotients disagree. Differentiability implies continuity, but continuity alone is not sufficient.
+
+**Proof check:** Return to the ε–δ definition when differentiability is not established by a standard theorem. A numerical slope is evidence for a conjecture, not a derivative proof.
 
 ## Day 17: Mean value theorem and Taylor approximation
 
@@ -663,6 +695,8 @@ Approximate e^0.1 by the degree-two Maclaurin polynomial P₂(x)=1+x+x²/2. At x
 
 **Common misconception:** A Taylor polynomial is not automatically accurate because its degree is high. The error depends on the derivatives and the distance from the expansion point. State a remainder form and a bound whenever accuracy is claimed.
 
+**Proof check:** State the interval and differentiability assumptions before applying the mean value theorem or Taylor's theorem. Include the remainder term and its bound.
+
 ## Day 18: Riemann integration and the fundamental theorem
 
 **Learning outcomes:**
@@ -699,6 +733,8 @@ Define f(x)=0 for 0≤x<1/2 and f(x)=1 for 1/2≤x≤1. The function is bounded 
 
 **Common misconception:** A discontinuous function is not automatically non-integrable. Bounded functions with sufficiently small sets of discontinuities can be Riemann integrable. A single jump is a standard example.
 
+**Proof check:** Distinguish integrability from continuity and state the hypotheses of the fundamental theorem. Verify the antiderivative and interval endpoints.
+
 ## Day 19: Improper integrals, numerical methods and error
 
 **Learning outcomes:**
@@ -734,6 +770,8 @@ Evaluate ∫₀¹ x^(−1/2)dx as an improper integral. By definition, it is lim
 **Numerical error:** A quadrature result should state the rule, nodes or mesh, tolerance and error estimate. Refining the mesh and observing stable digits is useful evidence but not a proof unless supported by a convergence theorem or an a posteriori estimator. Near an endpoint singularity, a uniform mesh may converge slowly; a change of variables or an adaptive method may be more suitable. Report the transformation and its effect on the integrand.
 
 **Common misconception:** An improper integral is not evaluated by substituting the singular endpoint directly into an antiderivative. The limit defining the integral must exist and be finite.
+
+**Proof check:** Identify the improper endpoint or infinite interval and justify the limiting process. Numerical quadrature error is separate from convergence of the improper integral.
 
 ## Day 20: Capstone: prove, model, test and defend
 
@@ -773,6 +811,8 @@ For f(x)=x²−2x on [−1,2], the derivative is 2x−2, so the only interior cr
 
 **Assessment:** The proof, not merely the numerical answer, is the principal evidence.
 
+
+**Evidence:** Submit the proof portfolio, model assumptions, numerical experiment, counterexample search and oral defence outline. Distinguish theorems proved from conjectures suggested by computation.
 ## Course assessment rubric
 
 | Criterion | Weight | Full-credit evidence |
@@ -805,3 +845,5 @@ For f(x)=x²−2x on [−1,2], the derivative is 2x−2, so the only interior cr
 - [ ] Resource links, edition details and licences are checked on the date of release.
 - [ ] Assessment answers are stored separately from learner-facing prompts and revealed only after an attempt.
 - [ ] The course is not labelled accredited or degree-equivalent without formal authority.
+
+**Proof check:** Present the theorem, proof, counterexample or numerical experiment with its assumptions visible. A successful computation does not replace a proof of a general statement.
