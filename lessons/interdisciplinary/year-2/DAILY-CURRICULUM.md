@@ -529,6 +529,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the requirements table, context diagram, acceptance criteria and traceability plan.
 
 **Further practice:** Rewrite one requirement as a measurable acceptance test and explain how it will be verified at system level.
+
+**Engineering review:** Verify that each requirement has a defined owner, test method and acceptance threshold. Requirements that cannot be verified should be rewritten before design work proceeds.
 ## Engineering · Day 02: Engineering materials and selection
 **Learning outcomes:** compare materials using properties, environment and lifecycle constraints.
 **Core study:** Material selection balances stiffness, strength, toughness, corrosion resistance, manufacturability, cost and environmental impacts.
@@ -547,6 +549,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the material-selection matrix, source data and sensitivity test.
 
 **Further practice:** Compare a second material condition and explain how manufacturing process changes the available property data.
+
+**Engineering review:** Confirm the material data match the grade, condition, temperature and manufacturing route. Generic datasheet values are not interchangeable with certified design allowables.
 ## Engineering · Day 03: Solid mechanics and failure
 **Learning outcomes:** calculate stress/strain and identify failure modes.
 **Core study:** Normal stress approximates force per area; strain measures relative deformation. Design requires safety factors and attention to fatigue, buckling and fracture.
@@ -565,6 +569,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the stress calculation, failure-mode comparison and assumption register.
 
 **Further practice:** Identify the failure mode that dominates the consequence and explain what additional analysis or test is needed.
+
+**Engineering review:** State the loading regime and failure consequence. A classroom stress estimate is not a certified structural design or substitute for the relevant code.
 ## Engineering · Day 04: Thermofluids and energy systems
 **Learning outcomes:** apply conservation of mass and energy to simple flow/thermal systems.
 **Core study:** Control-volume analysis tracks mass and energy crossing system boundaries. Real devices include losses and non-ideal behaviour.
@@ -583,6 +589,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the energy balance, property assumptions and loss estimate.
 
 **Further practice:** Vary one operating parameter and explain how the energy balance and equipment sizing change.
+
+**Engineering review:** Identify which energy terms are neglected and justify each simplification with the operating range. Record the source of fluid-property data.
 ## Engineering · Day 05: Circuits, sensors and signal conditioning
 **Learning outcomes:** design a safe measurement chain from sensor to recorded value.
 **Core study:** Sensors convert physical quantities into signals. Calibration, range, resolution, noise and loading affect measurement quality.
@@ -601,6 +609,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the signal-conditioning calculation, output-range plot and electrical safety note.
 
 **Further practice:** Add a sensor fault or supply variation and explain how the signal-conditioning design responds.
+
+**Engineering review:** Check electrical isolation, current limit, grounding and enclosure before any physical test. Never treat a simulated circuit as evidence of safe mains operation.
 ## Engineering · Day 06: Control systems
 **Learning outcomes:** explain feedback, stability and controller trade-offs.
 **Core study:** A feedback controller compares measured output with a setpoint. Proportional, integral and derivative actions have different effects on error and response.
@@ -619,6 +629,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the block diagram, step-response plot and stability/actuator-limit discussion.
 
 **Further practice:** Introduce a delay or disturbance and compare robustness with the original controller.
+
+**Engineering review:** Confirm controller performance under disturbance, sensor fault and actuator saturation. State the stability criterion and operating envelope.
 ## Engineering · Day 07: CAD, drawings and tolerances
 **Learning outcomes:** communicate design intent through dimensioned drawings and tolerance schemes.
 **Core study:** Drawings define geometry, datums, fits, surface finish and inspection requirements. Tolerances must reflect function and process capability.
@@ -637,6 +649,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the drawing, datum scheme and tolerance-stack calculation.
 
 **Further practice:** Identify one dimension that should be inspected functionally rather than only by direct measurement.
+
+**Engineering review:** Tie every critical tolerance to function and inspection capability. A drawing is incomplete if its datums or acceptance method are ambiguous.
 ## Engineering · Day 08: Manufacturing and process planning
 **Learning outcomes:** select a manufacturing process based on geometry, material, volume and quality.
 **Core study:** Casting, machining, forming, joining and additive processes have different design limits, costs and quality controls.
@@ -655,6 +669,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the process-selection matrix, route sequence and inspection plan.
 
 **Further practice:** Compare process capability with the drawing tolerance and explain the cost of rework or scrap.
+
+**Engineering review:** Verify process capability and machine-specific hazards before production. A process plan must include operator training and quality control.
 ## Engineering · Day 09: Reliability, safety and risk
 **Learning outcomes:** identify hazards and prioritise risk reduction.
 **Core study:** Risk analysis considers severity and likelihood but should not rely only on a numerical score. The hierarchy of controls prioritises elimination and engineering controls over warnings and PPE.
@@ -673,6 +689,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the FMEA, risk-priority rationale and linked controls.
 
 **Further practice:** Identify one common-cause failure that the simple FMEA might miss.
+
+**Engineering review:** Treat risk scores as prioritisation aids, not absolute predictions. Record evidence, responsible owners and review dates for each control.
 ## Engineering · Day 10: Software, data and digital engineering
 **Learning outcomes:** explain how simulation, version control and data provenance support engineering.
 **Core study:** Models and simulations are only as reliable as assumptions, input data, validation and implementation. Versioned design records improve traceability.
@@ -691,6 +709,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the data-flow diagram, validation plan and model/data limitations.
 
 **Further practice:** Identify a data-quality failure that would make the digital model unsafe to use for a decision.
+
+**Engineering review:** Validate the digital model against independent measurements and preserve versioned inputs. A dashboard is not a substitute for a controlled engineering record.
 ## Engineering · Day 11: Sustainability and lifecycle thinking
 **Learning outcomes:** compare design alternatives across lifecycle stages.
 **Core study:** Lifecycle assessment considers extraction, production, transport, use and end-of-life. Functional units and system boundaries determine what comparisons mean.
@@ -709,6 +729,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the lifecycle comparison, functional unit and boundary statement.
 
 **Further practice:** Recalculate the lifecycle ranking under a different electricity mix or maintenance interval.
+
+**Engineering review:** State the lifecycle boundary and data quality. Avoid comparing options using incompatible functional units or undisclosed assumptions.
 ## Engineering · Day 12: Integrated design review
 **Learning outcomes:** present a traceable concept with evidence, risks and test strategy.
 **Core study:** Design reviews evaluate requirements coverage, interfaces, calculations, manufacturability, safety, maintainability and lifecycle consequences.
@@ -728,6 +750,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the traceability matrix, design review and unresolved-risk register.
 
 **Further practice:** Identify the test that would most reduce uncertainty before design release.
+
+**Engineering review:** Separate verified requirements from assumptions and unresolved hazards. Physical release requires applicable standards and qualified sign-off.
 ## Chemistry · Day 01: Chemical thermodynamics
 **Learning outcomes:** distinguish enthalpy, entropy and Gibbs energy.
 **Core study:** Thermodynamics describes energy and spontaneity. A negative Gibbs energy change indicates thermodynamic favourability under stated conditions, not necessarily a fast reaction.
@@ -1982,6 +2006,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the transfer-function calculation, response metrics and stability margin.
 
 **Further practice:** Compare the model prediction with a time-domain simulation and state the numerical tolerance.
+
+**Engineering review:** Check model stability and robustness across parameter uncertainty, not just one nominal response. Report the chosen performance criteria.
 ## Engineering · Day 14: Manufacturing process selection: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of manufacturing process selection; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2006,6 +2032,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the process-volume comparison and cost/lead-time assumptions.
 
 **Further practice:** Test a low-volume and high-volume demand case and explain the break-even point between processes.
+
+**Engineering review:** Include setup, tooling, inspection, rework, waste and worker exposure in the process comparison.
 ## Engineering · Day 15: Reliability, maintainability and failure analysis: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of reliability, maintainability and failure analysis; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2030,6 +2058,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the reliability calculation and maintenance/inspection strategy.
 
 **Further practice:** Explain how a maintenance interval changes availability and whole-life cost.
+
+**Engineering review:** Explain the failure-data source and whether the assumed hazard rate is constant. Maintenance decisions require consequence and spare-part context.
 ## Engineering · Day 16: Engineering economics and lifecycle costing: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of engineering economics and lifecycle costing; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2054,6 +2084,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the discounted lifecycle-cost model and sensitivity table.
 
 **Further practice:** Identify which lifecycle cost is most uncertain and how a supplier quote or field record could improve it.
+
+**Engineering review:** Discount rate, service life and downtime assumptions can reverse the ranking. Show a scenario range rather than a single point estimate.
 ## Engineering · Day 17: Power conversion and electrical safety: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of power conversion and electrical safety; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2078,6 +2110,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the power balance, loss budget and protection-function explanation.
 
 **Further practice:** Identify a thermal or electrical protection limit and explain how it would be monitored.
+
+**Engineering review:** Include overcurrent, overtemperature and isolation requirements in the safety case. Real equipment must be reviewed against the relevant electrical standards.
 ## Engineering · Day 18: Instrumentation calibration and uncertainty: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of instrumentation calibration and uncertainty; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2102,6 +2136,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the calibration curve, residual analysis and uncertainty budget.
 
 **Further practice:** Recalibrate using a withheld reference point and report whether the fitted model remains valid.
+
+**Engineering review:** Calibration validity is limited to the range and conditions tested. Preserve traceability and define a recalibration trigger.
 ## Engineering · Day 19: Systems integration and verification: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of systems integration and verification; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2126,6 +2162,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the interface test matrix and system acceptance evidence.
 
 **Further practice:** Add one integration failure scenario and explain which interface test would detect it.
+
+**Engineering review:** Verify system behaviour at interfaces and under realistic operating conditions. Component-level success does not guarantee system-level acceptance.
 ## Engineering · Day 20: Sustainable design and risk assessment: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of sustainable design and risk assessment; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2150,6 +2188,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Evidence:** Submit the lifecycle/risk matrix, proposed controls and release conditions.
 
 **Further practice:** State the evidence needed for a qualified engineer to approve the proposed physical implementation.
+
+**Engineering review:** A sustainability or safety claim must be traceable to evidence, system boundary and responsible review. State what remains unverified.
 ## Chemistry · Day 13: Organic functional groups and mechanisms: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of organic functional groups and mechanisms; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
