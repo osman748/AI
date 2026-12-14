@@ -11,7 +11,7 @@ The WordPress site is the public information/resource site. The React applicatio
 
 ## Current Computer Science programme
 
-The repository contains a seven-year CS curriculum corpus with **270 instructional sections**: 250 existing sections imported into seven programme records, plus a new 20-day shared Year 7 research/capstone core. Year 7 learners complete the common core and choose one 10-day specialist studio; the five alternative studios are not all required. The initial additional faculty pathways include 20-day Mathematics and Physics foundations, followed by a 23-day Engineering Foundations pathway and a 22-day Chemistry Foundations pathway and a 22-day Biology Foundations pathway and a 21-day Arts and Humanities Foundations pathway and a 20-day Social Sciences Foundations pathway and a 20-day Business and Management Foundations pathway:
+The repository contains a seven-year CS curriculum corpus with **270 instructional sections**: 200 across Years 1–6, a 20-day shared Year 7 research/capstone core, and five alternative 10-day specialist studios. The intended published structure is twelve course records: six for Years 1–6, one Year 7 common core and five distinct elective studios. Learners complete the common core and select one specialist studio; the five alternatives are not a single 50-lesson sequence. The initial additional faculty pathways include 20-day Mathematics and Physics foundations, followed by a 23-day Engineering Foundations pathway and a 22-day Chemistry Foundations pathway and a 22-day Biology Foundations pathway and a 21-day Arts and Humanities Foundations pathway and a 20-day Social Sciences Foundations pathway and a 20-day Business and Management Foundations pathway:
 
 | Year | Sections | Main emphasis |
 |---|---:|---|
@@ -56,7 +56,7 @@ These checks validate software behavior. They do not replace academic review, so
 
 ## Remaining work
 
-1. **Academic quality:** independent review of all 250 sections, worked examples, assessments, answer rationales and references against the teaching-quality standard.
+1. **Academic quality:** independent review of all 270 sections, worked examples, assessments, answer rationales and references against the teaching-quality standard.
 2. **Research and licensing:** verify exact chapters/sections, current access conditions and redistribution licences for every recommended resource.
 3. **Teaching tools:** deepen assessment coverage, accessibility and worked explanations in the existing Python, logic, mathematics, algorithms, operating-systems, compiler, machine-learning, SQL, networking, distributed-systems, virtual-memory, bioinformatics, embedded-systems, graphics and security labs; add further discipline-specific tools after academic review.
 4. **Learner acceptance:** complete a real authenticated learner upload/download test through the deployed Private Files interface.
