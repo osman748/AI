@@ -352,7 +352,27 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 
-## Day 18: Integrated control and power-systems engineering investigation
+## Day 18: Functional safety, reliability and engineering assurance
+
+**Learning outcomes:** Distinguish safety integrity from ordinary control performance; explain hazard analysis, fail-safe states and lifecycle assurance.
+
+**Core study:** Functional safety reduces risk from hazardous failures through defined safety functions, lifecycle processes and independent verification. Hazard identification, risk estimation, safety requirements, architecture, proof testing and change management must be documented. Reliability is not identical to safety: a highly available system can still fail dangerously. Safety integrity claims require standards-based analysis and qualified assessment; a classroom exercise cannot certify a safety function.
+
+**Worked example:** A conveyor emergency-stop function is analysed by identifying hazards, required safe state, stopping-time assumptions, sensing and actuation faults, reset behaviour and independent test evidence.
+
+**Guided practice:** Create a hazard log and bow-tie diagram for a conceptual motor-drive system.
+
+**Independent work:** Draft a safety-requirements traceability table with hazards, causes, protective functions, verification method and residual risk.
+
+**Check:** Does a low component failure rate alone prove that a safety function is adequate?
+
+**Self-check answer:** No. Architecture, diagnostic coverage, common-cause failures, proof testing, systematic faults and lifecycle controls also matter.
+
+**Study references:** IEC functional safety overview: https://www.iec.ch/functional-safety; HSE functional safety guidance: https://www.hse.gov.uk/eci/functional.htm; NIST SP 800-82: https://csrc.nist.gov/pubs/sp/800/82/r3/final.
+
+**Evidence:** Submit a hazard log, safety-function concept and a statement of what requires independent professional assessment.
+
+## Day 19: Integrated control and power-systems engineering investigation
 
 **Learning outcomes:** Integrate feedback control, automation, electrical machines and grid constraints; defend a safe, verifiable design.
 
