@@ -268,7 +268,7 @@ Every derivation must state the coordinate system, units, material model, bounda
 
 **Self-check answer:** No. Tunnelling is a solution of the quantum dynamics with conserved total energy for a time-independent potential; the wavefunction has non-zero transmission probability.
 
-**Study references:** MIT OCW 8.04 Quantum Physics I; OpenStax University Physics Volume 3. Record the exact chapter or lecture, edition/version and access date; free-to-read access does not automatically grant redistribution rights.
+**Study references:** MIT OCW 8.04 Quantum Physics I: https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/; OpenStax University Physics Volume 3: https://openstax.org/details/books/university-physics-volume-3. Record the exact chapter or lecture, edition/version and access date; free-to-read access does not automatically grant redistribution rights.
 
 **Evidence:** Submit a derivation or calculation with units, one diagram or model, and a short statement of assumptions and limitations.
 
