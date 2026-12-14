@@ -372,6 +372,41 @@ app.get("/api/courses/:courseId", asyncRoute(async (req, res) => {
   return res.json({ course });
 }));
 
+app.get("/api/courses/:courseId/readiness", authenticate, asyncRoute(async (req, res) => {
+  const course = await prisma.course.findFirst({
+    where: { OR: [{ id: req.params.courseId }, { slug: req.params.courseId }], published: true },
+    select: { id: true, slug: true, title: true, discipline: true, year: true }
+  });
+  if (!course) return res.status(404).json({ error: "Course not found." });
+  const requirements = await prisma.coursePrerequisite.findMany({
+    where: { courseId: course.id, prerequisite: { published: true } },
+    include: { prerequisite: { select: { id: true, slug: true, title: true, discipline: true, year: true, lessons: { where: { published: true }, select: { id: true } } } } },
+    orderBy: [{ enforcedAtEnrollment: "desc" }, { prerequisite: { year: "asc" } }]
+  });
+  const readiness = await Promise.all(requirements.map(async requirement => {
+    const enrollment = req.user!.role === "LEARNER"
+      ? await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: req.user!.id, courseId: requirement.prerequisite.id } }, select: { status: true } })
+      : null;
+    const lessonIds = requirement.prerequisite.lessons.map(lesson => lesson.id);
+    const masteryCount = req.user!.role === "LEARNER" && lessonIds.length
+      ? await prisma.lessonMastery.count({ where: { userId: req.user!.id, lessonId: { in: lessonIds } } })
+      : 0;
+    const completed = enrollment?.status === "COMPLETED" || (lessonIds.length > 0 && masteryCount === lessonIds.length);
+    const blocking = requirement.enforcedAtEnrollment && !completed;
+    return {
+      course: { id: requirement.prerequisite.id, slug: requirement.prerequisite.slug, title: requirement.prerequisite.title, discipline: requirement.prerequisite.discipline, year: requirement.prerequisite.year },
+      rationale: requirement.rationale,
+      remediation: requirement.remediation,
+      enforcedAtEnrollment: requirement.enforcedAtEnrollment,
+      blocking,
+      status: completed ? "COMPLETED" : enrollment && enrollment.status !== "WITHDRAWN" ? "IN_PROGRESS" : "NOT_STARTED",
+      masteredLessons: masteryCount,
+      totalLessons: lessonIds.length
+    };
+  }));
+  return res.json({ course, readiness, enrolmentBlocked: readiness.some(item => item.blocking), progressionPolicy: "Formative readiness guidance is non-blocking unless a published, explicitly enforced prerequisite is identified. No learner is denied access because of device ownership or ability to pay." });
+}));
+
 app.get("/api/admin/courses/:courseId/instructors", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
   const course = await prisma.course.findUnique({ where: { id: req.params.courseId }, select: { id: true } });
   if (!course) return res.status(404).json({ error: "Course not found." });
