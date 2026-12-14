@@ -6062,6 +6062,28 @@
           }
         }
       }
+    },
+    "/api/instructor/support/tickets": {
+      "get": {
+        "summary": "List support tickets assigned to the instructor",
+        "description": "Instructor-only queue scoped to tickets explicitly assigned to the authenticated instructor. Internal notes remain administrator-only.",
+        "tags": [
+          "Support"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Assigned support tickets"
+          },
+          "403": {
+            "description": "Instructor role required"
+          }
+        }
+      }
     }
   }
 }
