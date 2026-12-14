@@ -122,6 +122,18 @@ async function audit(req: AuthRequest, action: string, entity: string, entityId?
   await prisma.auditEvent.create({ data: { actorId: req.user?.id, action, entity, entityId, metadata, ipAddress: req.ip ?? null } });
 }
 
+async function canManageCourse(user: AuthRequest["user"], courseId: string) {
+  if (!user) return false;
+  if (user.role === "ADMIN") return true;
+  if (user.role !== "INSTRUCTOR") return false;
+  return Boolean(await prisma.courseInstructor.findUnique({ where: { courseId_instructorId: { courseId, instructorId: user.id } }, select: { id: true } }));
+}
+async function requireCourseManagement(req: AuthRequest, res: express.Response, courseId: string) {
+  if (await canManageCourse(req.user, courseId)) return true;
+  res.status(403).json({ error: "You are not assigned to teach this programme." });
+  return false;
+}
+
 const novaEmailFrom = () => {
   const configured = process.env.EMAIL_FROM?.trim();
   if (!configured) return "";
@@ -321,8 +333,36 @@ app.get("/api/courses/:courseId", asyncRoute(async (req, res) => {
   return res.json({ course });
 }));
 
-app.get("/api/instructor/courses", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (_req, res) => {
-  const courses = await prisma.course.findMany({ orderBy: { year: "asc" }, include: { lessons: { orderBy: { position: "asc" }, select: { id: true, title: true, position: true } }, _count: { select: { lessons: true, enrollments: true, assignments: true, quizzes: true } } } });
+app.get("/api/admin/courses/:courseId/instructors", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
+  const course = await prisma.course.findUnique({ where: { id: req.params.courseId }, select: { id: true } });
+  if (!course) return res.status(404).json({ error: "Course not found." });
+  const assignments = await prisma.courseInstructor.findMany({ where: { courseId: course.id }, include: { instructor: { select: { id: true, name: true, email: true } } }, orderBy: { assignedAt: "asc" } });
+  return res.json({ assignments });
+}));
+
+app.post("/api/admin/courses/:courseId/instructors", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({ instructorId: z.string().min(1) }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Provide an instructor account ID." });
+  const course = await prisma.course.findUnique({ where: { id: req.params.courseId }, select: { id: true, title: true } });
+  if (!course) return res.status(404).json({ error: "Course not found." });
+  const instructor = await prisma.user.findUnique({ where: { id: parsed.data.instructorId }, select: { id: true, name: true, email: true, role: true } });
+  if (!instructor || instructor.role !== "INSTRUCTOR") return res.status(400).json({ error: "Only an account with the INSTRUCTOR role can be assigned to teach a course." });
+  const assignment = await prisma.courseInstructor.upsert({ where: { courseId_instructorId: { courseId: course.id, instructorId: instructor.id } }, create: { courseId: course.id, instructorId: instructor.id }, update: {} });
+  await audit(req, "COURSE_INSTRUCTOR_ASSIGNED", "Course", course.id, { instructorId: instructor.id, instructorEmail: instructor.email });
+  return res.status(201).json({ assignment, instructor, course });
+}));
+
+app.delete("/api/admin/courses/:courseId/instructors/:instructorId", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
+  const assignment = await prisma.courseInstructor.findUnique({ where: { courseId_instructorId: { courseId: req.params.courseId, instructorId: req.params.instructorId } }, include: { instructor: { select: { email: true } } } });
+  if (!assignment) return res.status(404).json({ error: "Course instructor assignment not found." });
+  await prisma.courseInstructor.delete({ where: { id: assignment.id } });
+  await audit(req, "COURSE_INSTRUCTOR_UNASSIGNED", "Course", assignment.courseId, { instructorId: assignment.instructorId, instructorEmail: assignment.instructor.email });
+  return res.json({ ok: true });
+}));
+
+app.get("/api/instructor/courses", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
+  const where = req.user!.role === "ADMIN" ? {} : { instructorAssignments: { some: { instructorId: req.user!.id } } };
+  const courses = await prisma.course.findMany({ where, orderBy: { year: "asc" }, include: { lessons: { orderBy: { position: "asc" }, select: { id: true, title: true, position: true } }, instructorAssignments: { include: { instructor: { select: { id: true, name: true, email: true } } } }, _count: { select: { lessons: true, enrollments: true, assignments: true, quizzes: true } } } });
   return res.json({ courses });
 }));
 
@@ -342,6 +382,7 @@ const resourceFields = {
 app.get("/api/instructor/courses/:courseId/resources", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
   const course = await prisma.course.findUnique({ where: { id: req.params.courseId }, select: { id: true } });
   if (!course) return res.status(404).json({ error: "Course not found." });
+  if (!(await requireCourseManagement(req, res, course.id))) return;
   const resources = await prisma.courseResource.findMany({ where: { courseId: course.id }, orderBy: { createdAt: "desc" } });
   return res.json({ resources });
 }));
@@ -351,6 +392,7 @@ app.post("/api/instructor/courses/:courseId/resources", authenticate, allowRoles
   if (!parsed.success) return res.status(400).json({ error: "Invalid course resource.", details: parsed.error.flatten() });
   const course = await prisma.course.findUnique({ where: { id: req.params.courseId }, select: { id: true } });
   if (!course) return res.status(404).json({ error: "Course not found." });
+  if (!(await requireCourseManagement(req, res, course.id))) return;
   const resource = await prisma.courseResource.create({ data: { ...parsed.data, courseId: course.id, createdById: req.user!.id } });
   await audit(req, "COURSE_RESOURCE_CREATED", "CourseResource", resource.id, { courseId: course.id, published: resource.published });
   return res.status(201).json({ resource });
@@ -369,14 +411,16 @@ app.patch("/api/instructor/resources/:resourceId", authenticate, allowRoles("INS
   if (!parsed.success) return res.status(400).json({ error: "Provide valid resource fields to update.", details: parsed.error.flatten() });
   const existing = await prisma.courseResource.findUnique({ where: { id: req.params.resourceId }, select: { id: true, courseId: true } });
   if (!existing) return res.status(404).json({ error: "Course resource not found." });
+  if (!(await requireCourseManagement(req, res, existing.courseId))) return;
   const resource = await prisma.courseResource.update({ where: { id: existing.id }, data: parsed.data });
   await audit(req, "COURSE_RESOURCE_UPDATED", "CourseResource", resource.id, parsed.data as Prisma.InputJsonValue);
   return res.json({ resource });
 }));
 
 app.delete("/api/instructor/resources/:resourceId", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
-  const existing = await prisma.courseResource.findUnique({ where: { id: req.params.resourceId }, select: { id: true } });
+  const existing = await prisma.courseResource.findUnique({ where: { id: req.params.resourceId }, select: { id: true, courseId: true } });
   if (!existing) return res.status(404).json({ error: "Course resource not found." });
+  if (!(await requireCourseManagement(req, res, existing.courseId))) return;
   await prisma.courseResource.delete({ where: { id: existing.id } });
   await audit(req, "COURSE_RESOURCE_DELETED", "CourseResource", existing.id);
   return res.json({ ok: true });
@@ -388,6 +432,7 @@ app.post("/api/instructor/courses", authenticate, allowRoles("INSTRUCTOR", "ADMI
   if (!parsed.success) return res.status(400).json({ error: "Invalid course details.", details: parsed.error.flatten() });
   const course = await prisma.$transaction(async tx => {
     const created = await tx.course.create({ data: parsed.data });
+    if (req.user!.role === "INSTRUCTOR") await tx.courseInstructor.create({ data: { courseId: created.id, instructorId: req.user!.id } });
     const slug = "course-" + created.slug;
     await tx.forumCategory.upsert({
       where: { slug },
@@ -403,6 +448,7 @@ app.post("/api/instructor/courses", authenticate, allowRoles("INSTRUCTOR", "ADMI
 app.patch("/api/instructor/courses/:courseId", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
   const parsed = z.object({ title: z.string().trim().min(3).max(180).optional(), description: z.string().trim().min(10).max(3000).optional(), discipline: z.string().trim().min(3).max(80).optional(), published: z.boolean().optional() }).refine(v => Object.keys(v).length > 0).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Provide at least one valid course field." });
+  if (!(await requireCourseManagement(req, res, req.params.courseId))) return;
   const course = await prisma.$transaction(async tx => {
     const updated = await tx.course.update({ where: { id: req.params.courseId }, data: parsed.data });
     const slug = "course-" + updated.slug;
@@ -422,6 +468,7 @@ app.post("/api/instructor/courses/:courseId/lessons", authenticate, allowRoles("
   if (!parsed.success) return res.status(400).json({ error: "Invalid lesson details.", details: parsed.error.flatten() });
   const course = await prisma.course.findUnique({ where: { id: req.params.courseId } });
   if (!course) return res.status(404).json({ error: "Course not found." });
+  if (!(await requireCourseManagement(req, res, course.id))) return;
   const latest = await prisma.lesson.aggregate({ where: { courseId: course.id }, _max: { position: true } });
   const lesson = await prisma.lesson.create({ data: { ...parsed.data, position: parsed.data.position ?? ((latest._max.position ?? 0) + 1), courseId: req.params.courseId } });
   const revokedCertificates = lesson.published ? await prisma.certificate.updateMany({ where: { courseId: course.id, revokedAt: null }, data: { revokedAt: new Date() } }) : { count: 0 };
@@ -434,6 +481,7 @@ app.post("/api/instructor/courses/:courseId/assignments", authenticate, allowRol
   if (!parsed.success) return res.status(400).json({ error: "Invalid assignment details.", details: parsed.error.flatten() });
   const course = await prisma.course.findUnique({ where: { id: req.params.courseId }, select: { id: true } });
   if (!course) return res.status(404).json({ error: "Course not found." });
+  if (!(await requireCourseManagement(req, res, course.id))) return;
   const assignment = await prisma.assignment.create({ data: { ...parsed.data, dueAt: parsed.data.dueAt ? new Date(parsed.data.dueAt) : null, courseId: course.id } });
   await audit(req, "ASSIGNMENT_CREATED", "Assignment", assignment.id);
   return res.status(201).json({ assignment });
@@ -478,6 +526,7 @@ app.post("/api/lessons/:lessonId/evidence", authenticate, asyncRoute(async (req,
 
 app.get("/api/instructor/evidence", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (_req, res) => {
   const evidence = await prisma.lessonEvidence.findMany({
+    where: req.user!.role === "ADMIN" ? {} : { lesson: { course: { instructorAssignments: { some: { instructorId: req.user!.id } } } } },
     include: {
       user: { select: { id: true, name: true, email: true } },
       lesson: { select: { id: true, title: true, position: true, course: { select: { title: true, year: true } } } },
@@ -498,6 +547,8 @@ app.patch("/api/instructor/evidence/:evidenceId/review", authenticate, allowRole
   const existing = await prisma.lessonEvidence.findUnique({ where: { id: req.params.evidenceId } });
   if (!existing) return res.status(404).json({ error: "Lesson evidence not found." });
   if (existing.userId === req.user!.id) return res.status(403).json({ error: "You cannot review your own lesson evidence." });
+  const evidenceLesson = await prisma.lesson.findUnique({ where: { id: existing.lessonId }, select: { courseId: true } });
+  if (!evidenceLesson || !(await requireCourseManagement(req, res, evidenceLesson.courseId))) return;
   const evidence = await prisma.lessonEvidence.update({
     where: { id: existing.id },
     data: { status: parsed.data.status, feedback: parsed.data.feedback, score: parsed.data.score ?? null, reviewedById: req.user!.id, reviewedAt: new Date() }
@@ -622,6 +673,7 @@ app.post("/api/instructor/courses/:courseId/quizzes", authenticate, allowRoles("
   if (!parsed.success) return res.status(400).json({ error: "Invalid quiz details.", details: parsed.error.flatten() });
   const course = await prisma.course.findUnique({ where: { id: req.params.courseId }, select: { id: true } });
   if (!course) return res.status(404).json({ error: "Course not found." });
+  if (!(await requireCourseManagement(req, res, course.id))) return;
   if (parsed.data.lessonId) {
     const lesson = await prisma.lesson.findFirst({ where: { id: parsed.data.lessonId, courseId: course.id }, select: { id: true } });
     if (!lesson) return res.status(400).json({ error: "The selected lesson does not belong to this programme." });
@@ -681,6 +733,9 @@ app.get("/api/me/quiz-attempts", authenticate, asyncRoute(async (req, res) => {
 }));
 
 app.get("/api/instructor/quizzes/:quizId/attempts", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
+  const quiz = await prisma.quiz.findUnique({ where: { id: req.params.quizId }, select: { courseId: true } });
+  if (!quiz) return res.status(404).json({ error: "Quiz not found." });
+  if (!(await requireCourseManagement(req, res, quiz.courseId))) return;
   const attempts = await prisma.quizAttempt.findMany({ where: { quizId: req.params.quizId }, include: { user: { select: { id: true, name: true, email: true } }, answers: { include: { question: { select: { prompt: true, correctAnswer: true, position: true } } } } }, orderBy: { submittedAt: "desc" } });
   return res.json({ attempts });
 }));
@@ -716,8 +771,8 @@ app.get("/api/me/submissions", authenticate, asyncRoute(async (req, res) => {
   return res.json({ submissions });
 }));
 
-app.get("/api/instructor/submissions", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (_req, res) => {
-  const submissions = await prisma.submission.findMany({ include: { learner: { select: { id: true, name: true, email: true } }, assignment: { select: { id: true, title: true, maxPoints: true, course: { select: { title: true } } } } }, orderBy: { submittedAt: "asc" } });
+app.get("/api/instructor/submissions", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
+  const submissions = await prisma.submission.findMany({ where: req.user!.role === "ADMIN" ? {} : { assignment: { course: { instructorAssignments: { some: { instructorId: req.user!.id } } } } }, include: { learner: { select: { id: true, name: true, email: true } }, assignment: { select: { id: true, title: true, maxPoints: true, course: { select: { title: true } } } } }, orderBy: { submittedAt: "asc" } });
   const attachmentIds = [...new Set(submissions.flatMap(item => item.attachmentIds))];
   const assets = attachmentIds.length ? await prisma.fileAsset.findMany({ where: { id: { in: attachmentIds } }, select: { id: true, fileName: true, contentType: true, sizeBytes: true } }) : [];
   const assetById = new Map(assets.map(asset => [asset.id, asset]));
@@ -729,6 +784,7 @@ app.post("/api/instructor/submissions/:submissionId/grade", authenticate, allowR
   if (!parsed.success) return res.status(400).json({ error: "Provide a valid score and feedback." });
   const existing = await prisma.submission.findUnique({ where: { id: req.params.submissionId }, include: { assignment: true } });
   if (!existing) return res.status(404).json({ error: "Submission not found." });
+  if (!(await requireCourseManagement(req, res, existing.assignment.courseId))) return;
   if (parsed.data.score > existing.assignment.maxPoints) return res.status(400).json({ error: "Score exceeds the assignment maximum." });
   const submission = await prisma.submission.update({ where: { id: existing.id }, data: { score: parsed.data.score, feedback: parsed.data.feedback, status: "GRADED", gradedById: req.user!.id, gradedAt: new Date() } });
   await audit(req, "SUBMISSION_GRADED", "Submission", submission.id, { score: parsed.data.score });
