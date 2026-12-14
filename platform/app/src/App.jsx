@@ -509,11 +509,22 @@ function AdminConsole({apiBase}){
   setBusy(true);setMessage('');
   try{
    const headers={Authorization:'Bearer '+token};
-   const [u,e]=await Promise.all([fetch(apiBase+'/api/admin/users?limit=100&q='+encodeURIComponent(query),{headers}),fetch(apiBase+'/api/admin/audit-events?limit=50',{headers})]);
-   const uj=await u.json();const ej=await e.json();
-   if(!u.ok)throw Error(uj.error||'Could not load users.');
-   if(!e.ok)throw Error(ej.error||'Could not load audit events.');
-   setUsers(uj.users||[]);setEvents(ej.events||[]);
+   const allUsers=[];
+   let cursor=null;
+   do{
+    const params=new URLSearchParams({limit:'100'});
+    if(query.trim())params.set('q',query.trim());
+    if(cursor)params.set('cursor',cursor);
+    const response=await fetch(apiBase+'/api/admin/users?'+params.toString(),{headers});
+    const payload=await response.json();
+    if(!response.ok)throw Error(payload.error||'Could not load users.');
+    allUsers.push(...(payload.users||[]));
+    cursor=payload.nextCursor||null;
+   }while(cursor);
+   const auditResponse=await fetch(apiBase+'/api/admin/audit-events?limit=50',{headers});
+   const auditPayload=await auditResponse.json();
+   if(!auditResponse.ok)throw Error(auditPayload.error||'Could not load audit events.');
+   setUsers(allUsers);setEvents(auditPayload.events||[]);
   }catch(error){setMessage(error.message||'Administrator data could not be loaded.');}
   finally{setBusy(false);}
  };
