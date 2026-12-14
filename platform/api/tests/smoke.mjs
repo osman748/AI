@@ -10,6 +10,7 @@ const base = `http://127.0.0.1:${port}`;
 const suffix = Date.now().toString(36);
 const learnerEmail = `nova-learner-${suffix}@example.test`;
 const instructorEmail = `nova-instructor-${suffix}@example.test`;
+const moderatorEmail = `nova-moderator-${suffix}@example.test`;
 const password = "NovaIntegrationPass123!";
 const storedObjects = new Map();
 const deliveredMail = [];
@@ -112,6 +113,7 @@ async function runMaintenanceScript(script) {
 
 let learnerId;
 let instructorId;
+let moderatorId;
 let outsiderId;
 let completedUserId;
 let courseId;
@@ -153,11 +155,16 @@ try {
   const instructor = await request("/api/auth/register", { method: "POST", body: { name: "Nova Test Instructor", email: instructorEmail, password } });
   instructorId = instructor.user.id;
   const outsider = await request("/api/auth/register", { method: "POST", body: { name: "Nova Test Outsider", email: `nova-outsider-${suffix}@example.test`, password } });
+  const moderator = await request("/api/auth/register", { method: "POST", body: { name: "Nova Independent Moderator", email: moderatorEmail, password } });
+  moderatorId = moderator.user.id;
   outsiderId = outsider.user.id;
   await prisma.user.update({ where: { id: instructorId }, data: { role: "INSTRUCTOR" } });
+  await prisma.user.update({ where: { id: moderatorId }, data: { role: "INSTRUCTOR" } });
 
   const instructorLogin = await request("/api/auth/login", { method: "POST", body: { email: instructorEmail, password } });
   const instructorToken = instructorLogin.token;
+  const moderatorLogin = await request("/api/auth/login", { method: "POST", body: { email: moderatorEmail, password } });
+  const moderatorToken = moderatorLogin.token;
   const adminToken = outsider.token;
   const learnerToken = learner.token;
   const supportMailResult = await request("/api/support", { method: "POST", token: learnerToken, body: {
@@ -179,6 +186,7 @@ try {
   const forbiddenLesson = await fetch(base + `/api/instructor/courses/${courseId}/lessons`, { method: "POST", headers: { authorization: "Bearer " + instructorToken, "content-type": "application/json" }, body: JSON.stringify({ title: "Unauthorized lesson", summary: "This attempt must be rejected because the instructor has been unassigned." }) });
   assert(forbiddenLesson.status === 403, "An unassigned instructor must not create lessons in a course.");
   await request(`/api/admin/courses/${courseId}/instructors`, { method: "POST", token: adminToken, body: { instructorId } });
+  await request(`/api/admin/courses/${courseId}/instructors`, { method: "POST", token: adminToken, body: { instructorId: moderatorId } });
   const invalidAssignment = await fetch(base + `/api/admin/courses/${courseId}/instructors`, { method: "POST", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ instructorId: learner.user.id }) });
   assert(invalidAssignment.status === 400, "Administrators must not be able to assign learner accounts as instructors.");
   const reassignedProgrammes = await request("/api/instructor/courses", { token: instructorToken });
