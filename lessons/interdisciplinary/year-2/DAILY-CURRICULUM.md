@@ -789,6 +789,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Use a reaction energy diagram to distinguish thermodynamic favourability from activation barrier. Explain how temperature affects the Gibbs-energy term and why a catalyst changes rate without changing the equilibrium position. Submit a concise comparison of thermodynamics and kinetics.
 
+**Extended worked application:** Calculate reaction enthalpy from formation data and compare it with a calorimetric estimate. Then combine enthalpy and entropy to discuss Gibbs energy at two temperatures. **Model check:** State standard conditions and sign convention; a favourable ΔG does not establish a fast reaction.
+
+**Evidence:** Submit the thermochemical calculation, temperature comparison and assumptions.
+
+**Further practice:** Compare the thermodynamic result with an equilibrium measurement and explain any difference caused by non-standard conditions.
 ## Chemistry · Day 02: Molecular structure and spectroscopy
 **Learning outcomes:** connect molecular energy levels to absorption spectra.
 **Core study:** Spectroscopy measures interaction of matter with electromagnetic radiation. Different regions reveal electronic, vibrational or rotational transitions.
@@ -802,6 +807,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare a spectrum with a reference and identify at least one overlapping or ambiguous feature. Explain how concentration, path length and instrument baseline affect interpretation. Submit a peak table with evidence strength and alternative assignments.
 
+**Extended worked application:** Use IR, NMR or UV-visible features from a supplied spectrum to distinguish two candidate structures. Explain how functional groups, symmetry and chemical environment influence the signal. **Model check:** A single peak is rarely unique; use multiple independent spectral features and reference data.
+
+**Evidence:** Submit annotated spectra, candidate structures and a justified identification.
+
+**Further practice:** Identify a spectral feature that would falsify the preferred structure and explain which reference would resolve it.
 ## Chemistry · Day 03: Reaction mechanisms and kinetics
 **Learning outcomes:** infer rate laws from data and distinguish mechanisms from net equations.
 **Core study:** Mechanisms are sequences of elementary steps. The experimentally determined rate law is not generally obtained by reading coefficients from the overall balanced equation.
@@ -815,6 +825,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare two mechanisms that produce the same overall equation and identify which rate or intermediate observation could distinguish them. State the conditions under which a steady-state or pre-equilibrium approximation is used. Submit a mechanism critique.
 
+**Extended worked application:** Determine a rate law from initial-rate data and compare integrated plots for different reaction orders. Use a temperature series to estimate activation energy and discuss the effect of a catalyst. **Model check:** A rate law is experimental evidence, not a unique mechanism.
+
+**Evidence:** Submit the rate-law fit, activation-energy estimate and mechanism limitation.
+
+**Further practice:** Compare the fitted rate law with a candidate mechanism and state what additional evidence is needed.
 ## Chemistry · Day 04: Advanced equilibrium and acid-base systems
 **Learning outcomes:** analyse coupled equilibria and buffer capacity qualitatively.
 **Core study:** Equilibrium constants depend on temperature; activities provide a more rigorous treatment than concentrations in non-ideal systems.
@@ -828,6 +843,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare buffer capacity with pH and explain why a buffer is most effective near its pKa. Interpret a titration curve and identify the region where an indicator would give a reliable endpoint. Submit a curve annotation and a short uncertainty note.
 
+**Extended worked application:** Calculate Q and compare with K for a weak-acid buffer or gas equilibrium. Predict the direction of change and calculate pH after a small addition of strong acid or base. **Model check:** State activity and concentration assumptions and verify buffer capacity.
+
+**Evidence:** Submit the equilibrium calculation, buffer response and activity assumptions.
+
+**Further practice:** Repeat the pH calculation at a different buffer concentration and explain how capacity changes.
 ## Chemistry · Day 05: Electrochemistry and energy storage
 **Learning outcomes:** connect cell potential, free energy and electrochemical operation.
 **Core study:** Cell voltage reflects redox driving force under defined conditions. Concentration, temperature and electrode state affect real-cell performance.
@@ -841,6 +861,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Connect cell potential, electron transfer and free-energy change, then distinguish voltage from capacity and power. Explain why battery chemistry selection must also consider safety, cycle life and supply chain. Submit a comparison matrix for two storage technologies.
 
+**Extended worked application:** Calculate standard cell potential from balanced half-reactions and use the Nernst equation to estimate a non-standard voltage. Compare the energy stored in an idealised cell with a real battery loss budget. **Safety boundary:** Use supplied data or low-voltage simulation; practical cells require approved materials and supervision.
+
+**Evidence:** Submit balanced half-reactions, Nernst calculation and practical safety boundary.
+
+**Further practice:** Compare open-circuit voltage with loaded voltage and identify the main source of internal loss.
 ## Chemistry · Day 06: Organic reaction pathways
 **Learning outcomes:** recognise functional-group transformations and reason about selectivity.
 **Core study:** Organic mechanisms track electron movement, intermediates and reaction conditions. Regioselectivity and stereoselectivity influence products.
@@ -854,6 +879,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Draw curved arrows from electron-rich to electron-poor sites and check formal charges after each step. Compare kinetic and thermodynamic product formation under stated conditions. Submit a mechanism with stereochemical outcome and an explanation of selectivity.
 
+**Extended worked application:** Propose a reaction sequence for a target functional-group transformation and identify chemoselectivity, regioselectivity and likely competing pathways. Compare a protecting-group route with a more direct route. **Model check:** Do not infer a mechanism from product identity alone.
+
+**Evidence:** Submit the reaction sequence, selectivity comparison and competing-pathway note.
+
+**Further practice:** Identify one competing reaction and explain how the chosen conditions affect selectivity.
 ## Chemistry · Day 07: Stereochemistry and biomolecular chemistry
 **Learning outcomes:** interpret stereoisomers and explain why three-dimensional structure matters.
 **Core study:** Enantiomers and diastereomers differ in their spatial relationships; biological systems can respond differently to stereoisomers.
@@ -867,6 +897,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Rotate a molecular representation and verify whether two drawings are identical, enantiomeric or diastereomeric. Relate stereochemistry to receptor recognition while separating a plausible binding model from experimental proof. Submit labelled structures and a short structure–function critique.
 
+**Extended worked application:** Compare enantiomers and diastereomers using stereochemical descriptors and a chiral environment. Explain how molecular recognition can produce different biological interactions even when formula and connectivity are the same. **Model check:** State the stereochemical assignment method and avoid assuming biological effect from chirality alone.
+
+**Evidence:** Submit stereochemical assignments and a molecular-recognition discussion.
+
+**Further practice:** Explain how solvent, temperature or receptor structure could change the observed stereochemical interaction.
 ## Chemistry · Day 08: Analytical method validation
 **Learning outcomes:** evaluate calibration, selectivity, precision, accuracy and detection limits.
 **Core study:** Analytical methods require validation appropriate to intended use. Calibration range, blanks, controls, matrix effects and uncertainty matter.
@@ -880,6 +915,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Explain why a high correlation coefficient alone does not validate a calibration model. Inspect residuals, replicate precision, blank response and recovery; identify the concentration range where the method is defensible. Submit a method-validation summary.
 
+**Extended worked application:** Validate an analytical method using calibration, precision, accuracy, selectivity, detection limit and robustness. Compare a matrix-matched calibration with an external standard. **Model check:** Validation criteria depend on intended use and sample matrix.
+
+**Evidence:** Submit the validation matrix, calibration plot and intended-use statement.
+
+**Further practice:** Identify which validation criterion is most important for the intended decision and justify its acceptance range.
 ## Chemistry · Day 09: Environmental and green chemistry
 **Learning outcomes:** assess chemical processes through hazard, waste and lifecycle lenses.
 **Core study:** Green chemistry prioritises prevention, safer solvents, energy efficiency and renewable feedstocks where feasible. Hazard and exposure are related but distinct.
@@ -893,6 +933,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare hazard, exposure and risk for a solvent or reagent and identify substitution opportunities. Explain why atom economy, toxicity and lifecycle impacts answer different questions. Submit a process improvement proposal with a transparent metric and limitation.
 
+**Extended worked application:** Compare two synthesis routes using atom economy, reaction mass efficiency, solvent hazard and energy demand. Define the system boundary and identify where waste treatment changes the ranking. **Model check:** A single green metric cannot establish overall sustainability.
+
+**Evidence:** Submit the route comparison, system boundary and waste analysis.
+
+**Further practice:** Recalculate the route under a different energy source or solvent-recovery assumption.
 ## Chemistry · Day 10: Materials and polymer chemistry
 **Learning outcomes:** connect structure, processing and properties in materials.
 **Core study:** Polymer properties depend on chain architecture, molecular weight, crystallinity, crosslinking and additives.
@@ -906,6 +951,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Relate polymer chain mobility and intermolecular forces to glass transition, melting and mechanical behaviour. Compare recycling challenges for thermoplastics and thermosets. Submit a material choice for a stated use and explain the end-of-life pathway.
 
+**Extended worked application:** Compare polymer materials by molecular weight, crystallinity, glass-transition temperature and mechanical response. Explain how processing and additives change properties. **Model check:** Datasheet values depend on grade, temperature, orientation and test method.
+
+**Evidence:** Submit the polymer property comparison and processing-condition note.
+
+**Further practice:** Compare two processing conditions and explain how morphology changes the measured property.
 ## Chemistry · Day 11: Computational chemistry and data literacy
 **Learning outcomes:** interpret model outputs and understand limits of computational prediction.
 **Core study:** Molecular models depend on approximations, parameterisation and validation. Visualisation is not experimental proof.
@@ -919,6 +969,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare a predicted molecular property with an experimental database value and record differences in structure, conditions and method. Explain why a computational model is not a direct measurement. Submit an input/output record and an uncertainty statement.
 
+**Extended worked application:** Use a simple molecular modelling workflow to compare conformers or estimate a relative energy difference. Explain the effect of geometry optimisation, basis set or force-field choice. **Model check:** A computational result is model-dependent and requires calibration or comparison with experimental evidence.
+
+**Evidence:** Submit the computational workflow, parameter record and experimental comparison.
+
+**Further practice:** Repeat the calculation with a different model setting and explain whether the ranking is robust.
 ## Chemistry · Day 12: Integrated analytical investigation
 **Learning outcomes:** design a safe, reproducible chemical investigation and communicate uncertainty.
 **Core study:** Chemical investigations require risk assessment, appropriate controls, traceable calculations, waste planning and transparent reporting.
@@ -933,6 +988,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Plan blank, standard, sample and replicate measurements before interpreting an unknown. Define acceptance criteria for calibration and explain how contamination or sample degradation could bias the result. Submit a method plan and a data-quality checklist.
 
+**Extended worked application:** Design an analytical investigation from question to sample preparation, calibration, measurement, uncertainty and conclusion. Compare an expected result with a supplied dataset and identify possible matrix effects. **Safety boundary:** Use simulated or approved low-risk data unless an institutionally authorised laboratory protocol is in place.
+
+**Evidence:** Submit the analytical protocol, uncertainty budget and matrix-effect discussion.
+
+**Further practice:** Identify a control that would detect contamination, drift or sample-preparation bias.
 ## Biology · Day 01: Molecular genetics and genome organisation
 **Learning outcomes:** explain genome structure, gene regulation and variation.
 **Core study:** Genomes include coding and non-coding regions, regulatory elements and structural variation. Gene expression depends on cellular context.
@@ -2249,7 +2309,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Predict plausible reaction pathways from functional groups and conditions, then compare regioselectivity and stereoselectivity. Explain why a proposed mechanism is a hypothesis requiring evidence, not merely a plausible arrow-pushing diagram. **Evidence:** submit two competing mechanisms and identify a diagnostic experiment or spectral feature. **Further study:** [Chemistry LibreTexts](https://chem.libretexts.org/Bookshelves/Organic_Chemistry).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Identify a functional group from structure and predict a plausible reaction class. Write a balanced transformation and explain the role of reagent, solvent and reaction conditions. **Model check:** Functional-group reactivity depends on molecular context and competing sites.
 
+**Evidence:** Submit the structure, balanced reaction and reaction-condition rationale.
+
+**Further practice:** Compare the proposed route with an alternative that reduces steps or avoids a protecting group.
 ## Chemistry · Day 14: Spectroscopic identification of compounds: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of spectroscopic identification of compounds; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2269,7 +2333,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Combine IR, UV-Vis and available NMR evidence rather than assigning a structure from one peak. Record diagnostic signals, alternative assignments and missing information. **Evidence:** submit a spectrum table and a justified candidate structure with confidence limits. **Further study:** [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Combine IR and NMR evidence to discriminate between two isomers. Explain which signals are diagnostic and which are ambiguous, then propose one additional experiment that would resolve the ambiguity. **Model check:** Include solvent, field strength and reference conventions.
 
+**Evidence:** Submit the combined spectral assignment and proposed confirmatory test.
+
+**Further practice:** Explain what additional NMR or mass-spectrometric evidence would distinguish the candidate isomers.
 ## Chemistry · Day 15: Electrochemical cells and applications: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of electrochemical cells and applications; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2289,7 +2357,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Use standard reduction potentials to calculate cell voltage and relate it to reaction spontaneity. Discuss how concentration, temperature, electrode materials and internal resistance change practical performance. **Evidence:** submit a cell diagram, Nernst-equation calculation and a battery-performance comparison. **Further study:** [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Calculate cell voltage for a concentration cell and relate the result to ion activity. Compare an ideal electrochemical response with a case including internal resistance and polarisation. **Model check:** Distinguish equilibrium potential from loaded terminal voltage.
 
+**Evidence:** Submit the cell-potential calculation and loaded-voltage comparison.
+
+**Further practice:** Estimate how internal resistance changes terminal voltage as current increases.
 ## Chemistry · Day 16: Chemical kinetics and rate laws: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of chemical kinetics and rate laws; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2309,7 +2381,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Use concentration–time or initial-rate data to distinguish zero-, first- and second-order behaviour. Explain how temperature and catalysts affect activation energy without changing the equilibrium constant for a given thermodynamic state. **Evidence:** submit a rate plot, fitted order and a mechanism limitation. **Further study:** [ChemCollective](https://chemcollective.org/) and [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Compare zero-, first- and second-order integrated rate models using a time-course dataset. Estimate the rate constant and inspect residuals before choosing a model. **Model check:** State the concentration range and sampling assumptions.
 
+**Evidence:** Submit the model comparison, rate constant and residual plot.
+
+**Further practice:** Test whether the selected kinetic model predicts an independent time point accurately.
 ## Chemistry · Day 17: Acid-base buffers and titration curves: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of acid-base buffers and titration curves; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2329,7 +2405,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Identify equivalence and half-equivalence points and connect the curve shape to acid/base strength. State when an indicator is suitable and when instrumental pH measurement is needed. **Evidence:** annotate a titration curve, estimate pKa and explain uncertainty near the endpoint. **Further study:** [ChemCollective Virtual Labs](https://chemcollective.org/) and [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Construct a titration curve for a weak acid and strong base, estimate the equivalence point and choose an indicator based on transition range. Compare the buffer region with the equivalence region. **Model check:** The indicator choice depends on the steepness and location of the pH change.
 
+**Evidence:** Submit the titration curve, equivalence estimate and indicator justification.
+
+**Further practice:** Compare the predicted indicator endpoint with the equivalence point and explain the titration error.
 ## Chemistry · Day 18: Analytical calibration and validation: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of analytical calibration and validation; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2349,7 +2429,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Compare external calibration, standard addition and internal-standard approaches. Check linearity, residuals, blank response and replicate precision before reporting a concentration. **Evidence:** submit a calibration model, residual plot, uncertainty estimate and a statement of method suitability. **Further study:** [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Build a multi-point calibration curve and compare linear and weighted regression. Propagate calibration uncertainty into an unknown concentration and explain how blank correction affects low-level measurements. **Model check:** Do not extrapolate outside the validated range.
 
+**Evidence:** Submit the calibration model, uncertainty propagation and range statement.
+
+**Further practice:** Test a withheld calibration standard and report the prediction error.
 ## Chemistry · Day 19: Green chemistry metrics and solvent selection: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of green chemistry metrics and solvent selection; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2369,7 +2453,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Compare reaction mass efficiency, atom economy, E-factor and solvent hazard using a stated process boundary. Explain why a lower waste mass does not automatically mean a lower overall environmental impact. **Evidence:** submit a transparent metric calculation and a solvent-selection justification. **Further study:** [Royal Society of Chemistry](https://edu.rsc.org/) and [UNEP](https://www.unep.org/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Compare solvents using toxicity, volatility, renewability, recovery and process performance. Calculate a simple mass-intensity metric and discuss why solvent recovery and waste treatment matter. **Model check:** State the functional unit and avoid labelling a solvent green on one property alone.
 
+**Evidence:** Submit the solvent decision matrix and mass-intensity calculation.
+
+**Further practice:** Compare solvent recovery with replacement and include energy and waste consequences.
 ## Chemistry · Day 20: Laboratory safety and reproducible reporting: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of laboratory safety and reproducible reporting; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2389,7 +2477,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Prepare a risk assessment that identifies chemical hazards, exposure routes, controls, waste handling and emergency response. Record reagent grade, quantities, instrument settings and deviations so another qualified learner could reproduce the method. **Evidence:** submit a lab notebook extract, safety checklist and reproducibility review. **Further study:** [PubChem](https://pubchem.ncbi.nlm.nih.gov/) and [NIST](https://www.nist.gov/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Create a laboratory risk and data-integrity plan for a hypothetical analytical exercise. Identify hazards, controls, waste route, calibration, raw-data retention and deviations. **Release gate:** Do not conduct chemical work without an approved risk assessment, suitable facilities and qualified supervision.
 
+**Evidence:** Submit the risk assessment, data-integrity plan and release conditions.
+
+**Further practice:** Identify one control that reduces risk and one record that supports reproducibility.
 ## Biology · Day 13: Human and comparative physiology: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of human and comparative physiology; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
