@@ -529,6 +529,31 @@ app.post("/api/instructor/courses/:courseId/assignments", authenticate, allowRol
 app.post("/api/courses/:courseId/enroll", authenticate, asyncRoute(async (req, res) => {
   const course = await prisma.course.findFirst({ where: { OR: [{ id: req.params.courseId }, { slug: req.params.courseId }], published: true } });
   if (!course) return res.status(404).json({ error: "Course not found." });
+  if (req.user!.role === "LEARNER" && course.slug.startsWith("year-7-track-")) {
+    const commonCore = await prisma.course.findUnique({
+      where: { slug: "year-7-common-research-capstone" },
+      select: { id: true, lessons: { where: { published: true }, select: { id: true } } }
+    });
+    if (!commonCore || commonCore.lessons.length !== 20) {
+      return res.status(503).json({ error: "The Year 7 common-core curriculum is not fully available. Specialist enrolment is temporarily unavailable." });
+    }
+    const masteredCoreLessons = await prisma.lessonMastery.count({
+      where: { userId: req.user!.id, lessonId: { in: commonCore.lessons.map(lesson => lesson.id) } }
+    });
+    if (masteredCoreLessons !== commonCore.lessons.length) {
+      return res.status(403).json({ error: "Complete all 20 Year 7 common-core lessons and pass their mastery checks before enrolling in a specialist studio." });
+    }
+    const specialistCourses = await prisma.course.findMany({ where: { slug: { startsWith: "year-7-track-" } }, select: { id: true, slug: true } });
+    const otherStudio = await prisma.enrollment.findFirst({
+      where: {
+        userId: req.user!.id,
+        status: { in: ["ACTIVE", "COMPLETED"] },
+        courseId: { in: specialistCourses.filter(item => item.id !== course.id).map(item => item.id) }
+      },
+      include: { course: { select: { title: true } } }
+    });
+    if (otherStudio) return res.status(409).json({ error: `You are already enrolled in ${otherStudio.course.title}. Choose one Year 7 specialist studio only.` });
+  }
   const enrollment = await prisma.enrollment.upsert({ where: { userId_courseId: { userId: req.user!.id, courseId: course.id } }, create: { userId: req.user!.id, courseId: course.id }, update: { status: "ACTIVE" } });
   await audit(req, "ENROLL", "Course", course.id);
   return res.status(200).json({ enrollment });
