@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const prisma = new PrismaClient();
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "../../..");
-const courses: Array<{ year: number; slug: string; files: string[]; mode: "day"; discipline?: string; prefix?: string }> = [
+const courses: Array<{ year: number; slug: string; files: string[]; mode: "day"; discipline?: string; prefix?: string; title?: string; description?: string; createIfMissing?: boolean; assignmentInstructions?: string }> = [
   { year: 1, slug: "year-1-programming-foundations", files: ["lessons/year-1/README.md"], mode: "day" },
   { year: 2, slug: "year-2-programming-data-structures", files: ["lessons/year-2/README.md"], mode: "day" },
   { year: 3, slug: "year-3-operating-systems-networks", files: ["lessons/year-3/README.md"], mode: "day" },
@@ -38,7 +38,11 @@ const courses: Array<{ year: number; slug: string; files: string[]; mode: "day";
   { year: 2, slug: "biology-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Biology" },
   { year: 2, slug: "arts-humanities-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Arts & Humanities" },
   { year: 2, slug: "social-sciences-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Social Sciences" },
-  { year: 2, slug: "business-management-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Business & Management" }
+  { year: 2, slug: "business-management-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Business & Management" },
+  { year: 1, slug: "language-french-a1", files: ["lessons/languages/french-a1/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "French — Beginner A1-aligned Foundation", description: "A 20-session beginner French programme covering pronunciation, interaction, grammar, listening, reading, writing and intercultural awareness. Internal learning pathway; not an external CEFR certificate.", createIfMissing: true, assignmentInstructions: "Submit a beginner French portfolio containing a reviewed pronunciation recording, a short spoken introduction, a listening-comprehension grid, a reading response and a 60–80 word written message. Include a reflection identifying strengths and next steps. Use only approved audio and do not submit sensitive personal information. Rubric: listening 20, speaking 20, reading 20, writing 20, language in context 10, portfolio/reflection 10." },
+  { year: 1, slug: "language-arabic-msa", files: ["lessons/languages/arabic-msa/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "Arabic — Modern Standard Arabic Foundation", description: "A 20-session MSA foundation programme covering Arabic script, reading, pronunciation, core grammar, listening, interaction and writing. Dialect proficiency is a separate pathway.", createIfMissing: true, assignmentInstructions: "Submit an MSA foundation portfolio containing a letter-form recognition sheet, a short reading recording, a listening grid, a structured dialogue and a 5–7 sentence written profile. Demonstrate right-to-left script handling and explain one difference between MSA and a named spoken dialect. Use fictional or non-sensitive personal details. Rubric: script/reading 25, listening 20, interaction 15, writing 20, language in context 10, portfolio 10." },
+  { year: 1, slug: "language-mandarin-beginner", files: ["lessons/languages/mandarin-beginner/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "Mandarin Chinese — Beginner Foundation", description: "A 20-session Standard Mandarin beginner programme covering Pinyin, tones, basic communication, character recognition, reading and writing. Not an HSK-aligned or certified course.", createIfMissing: true, assignmentInstructions: "Submit a beginner Mandarin portfolio containing a tone-practice recording, a short spoken dialogue, a listening grid, a Pinyin-supported reading response, a character notebook and a short written introduction. Show tone awareness and distinguish Pinyin from character literacy. Rubric: listening/tone 25, speaking 25, reading/characters 20, writing 20, vocabulary/grammar 10." },
+  { year: 6, slug: "cs-digital-forensics-foundation", files: ["lessons/computer-science/digital-forensics/DAILY-CURRICULUM.md"], mode: "day", discipline: "Computer Science", title: "Digital Forensics and Incident Investigation", description: "A 20-session Computer Science specialisation in lawful evidence handling, endpoint, file-system, network, memory, mobile and cloud investigation, incident response, hypothesis testing and forensic reporting. Practical publication requires practitioner and legal/privacy approval.", createIfMissing: true, assignmentInstructions: "Using only the instructor-provided synthetic case dataset, submit an authorisation/scope record, evidence register, chain-of-custody log, hash manifest, tool/version manifest, reproducible examination notes, timeline with time-zone caveats, competing-hypothesis matrix, balanced forensic report and oral defence. Do not examine personal devices/accounts or third-party systems. Rubric: authority and evidence handling 15, technical examination 25, source correlation 15, reproducibility 15, balanced analysis and limitations 15, reporting and defence 15." }
 ];
 const facultyYearSevenExpansions: Record<string, string> = {
   Mathematics: "lessons/mathematics/year-7/TEACHING-EXPANSION.md",
@@ -250,13 +254,25 @@ function buildAssessmentQuestions(section: { title: string; body: string }, allS
 async function main() {
   let total = 0;
   for (const spec of courses) {
-    const course = await prisma.course.findUnique({ where: { slug: spec.slug } });
+    let course = await prisma.course.findUnique({ where: { slug: spec.slug } });
+    if (!course && spec.createIfMissing) {
+      course = await prisma.course.create({
+        data: {
+          slug: spec.slug,
+          year: spec.year,
+          discipline: spec.discipline || "Computer Science",
+          title: spec.title || spec.slug,
+          description: spec.description || "Supplemental Nova learning pathway.",
+          published: true
+        }
+      });
+    }
     if (!course) throw new Error(`Missing seeded course: ${spec.slug}`);
     let sections = [];
     for (const relative of spec.files) {
       const markdown = await readFile(path.join(repoRoot, relative), "utf8");
       const prefix = spec.prefix || (spec.year === 7 ? `${path.basename(relative, ".md").toUpperCase()} · ` : "");
-      const disciplineMarkdown = spec.discipline
+      const disciplineMarkdown = spec.discipline && !spec.createIfMissing
         ? markdown.split(/^## /m).filter(section => section.startsWith(`${spec.discipline} · Day `)).map(section => `## ${section}`).join("\n")
         : markdown;
       sections.push(...extractSections(disciplineMarkdown, spec.mode, prefix));
@@ -316,6 +332,52 @@ async function main() {
             create: { quizId: lessonQuiz.id, prompt: question.prompt, options: question.options, correctAnswer: question.answer, explanation: question.explanation, points: 2, position }
           });
         }
+      }
+    }
+    if (spec.createIfMissing) {
+      const courseQuizTitle = `${course.title} — Course Mastery Check`;
+      let courseQuiz = await prisma.quiz.findFirst({ where: { courseId: course.id, lessonId: null, title: courseQuizTitle } });
+      if (!courseQuiz) {
+        courseQuiz = await prisma.quiz.create({
+          data: { courseId: course.id, title: courseQuizTitle, description: "Course-wide formative assessment for the supplemental pathway.", published: true, passingScore: 80 }
+        });
+      } else {
+        courseQuiz = await prisma.quiz.update({ where: { id: courseQuiz.id }, data: { published: true, passingScore: 80 } });
+      }
+      const questions = spec.discipline === "Computer Science" ? [
+        { prompt: "Which practice is essential before examining digital evidence?", answer: "Establish lawful authority and a defined, proportionate scope.", explanation: "Technical access does not itself establish permission; authority and scope must be documented.", wrong: ["Copy every available account without review.", "Begin analysis before recording the evidence source.", "Assume an IP address identifies a person."] },
+        { prompt: "What does a matching cryptographic hash support?", answer: "That the compared byte sequences match under the selected hash process.", explanation: "A hash comparison supports integrity checking but does not prove authorship, lawful acquisition or truth.", wrong: ["That a named person created the file.", "That the evidence was lawfully acquired.", "That the file contents are factually correct."] },
+        { prompt: "How should a forensic report handle uncertainty?", answer: "State observations, competing explanations, limitations and unresolved questions.", explanation: "A defensible report must not claim more than the evidence and method support.", wrong: ["Remove contradictory observations.", "State attribution as certain from a single log entry.", "Hide the tool version and acquisition method."] }
+      ] : [
+        { prompt: "Which practice best demonstrates integrated beginner language competence?", answer: "Use listening, speaking, reading and writing to complete a meaningful communication task.", explanation: "Language proficiency develops across connected skills; vocabulary recall alone is insufficient.", wrong: ["Memorise isolated word lists without using them.", "Translate every sentence word-for-word from English.", "Practise only written grammar rules."] },
+        { prompt: "Why should pronunciation and listening materials be reviewed by a proficient speaker?", answer: "To verify language accuracy, natural usage, pronunciation and cultural context.", explanation: "Automated or unreviewed audio can reproduce errors and should not be treated as an authoritative model.", wrong: ["Because recordings remove the need for reading.", "Because every region uses exactly the same accent.", "Because a machine voice guarantees natural speech."] },
+        { prompt: "What is the purpose of a learner portfolio?", answer: "To collect evidence of progress across skills and guide targeted feedback.", explanation: "A portfolio makes development visible and supports specific next-step planning.", wrong: ["To replace all instruction and assessment.", "To certify an external proficiency level automatically.", "To store unrelated personal information."] }
+      ];
+      for (let i = 0; i < questions.length; i++) {
+        const q = questions[i];
+        const options = [q.answer, ...q.wrong];
+        await prisma.quizQuestion.upsert({
+          where: { quizId_position: { quizId: courseQuiz.id, position: i + 1 } },
+          update: { prompt: q.prompt, options, correctAnswer: q.answer, explanation: q.explanation, points: 2 },
+          create: { quizId: courseQuiz.id, prompt: q.prompt, options, correctAnswer: q.answer, explanation: q.explanation, points: 2, position: i + 1 }
+        });
+      }
+      const existingAssignment = await prisma.assignment.findFirst({ where: { courseId: course.id } });
+      if (!existingAssignment) {
+        await prisma.assignment.create({
+          data: {
+            courseId: course.id,
+            title: `${course.title} — Applied Learning Portfolio`,
+            instructions: spec.assignmentInstructions || "Submit a portfolio demonstrating the course learning outcomes, with methods, evidence, reflection and limitations.",
+            maxPoints: 100,
+            published: true
+          }
+        });
+      } else {
+        await prisma.assignment.update({
+          where: { id: existingAssignment.id },
+          data: { instructions: spec.assignmentInstructions || existingAssignment.instructions, published: true }
+        });
       }
     }
     total += sections.length;
