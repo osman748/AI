@@ -37,7 +37,9 @@ The analysis must answer a real decision and distinguish what is within the orga
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Capstone problem and strategic mandate**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 02: Strategic diagnosis and evidence quality
+For **Capstone problem and strategic mandate**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 02: Strategic diagnosis and evidence quality
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain strategic diagnosis and evidence quality, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -68,7 +70,9 @@ Assumptions can be wrong and should be tested rather than treated as observed co
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Strategic diagnosis and evidence quality**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 03: Customer research and market validation
+For **Strategic diagnosis and evidence quality**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 03: Customer research and market validation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain customer research and market validation, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -99,7 +103,9 @@ Reach, conversion, willingness to pay, competition and capacity constrain actual
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Customer research and market validation**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 04: Financial modelling and investment appraisal
+For **Customer research and market validation**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 04: Financial modelling and investment appraisal
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain financial modelling and investment appraisal, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -130,7 +136,9 @@ It reveals exposure to uncertain assumptions and supports contingency planning. 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Financial modelling and investment appraisal**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 05: Operating model and process design
+For **Financial modelling and investment appraisal**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 05: Operating model and process design
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain operating model and process design, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -161,7 +169,9 @@ Exceptions, monitoring and maintenance create new tasks and dependencies. A comp
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Operating model and process design**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 06: Organisation, leadership and culture
+For **Operating model and process design**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 06: Organisation, leadership and culture
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain organisation, leadership and culture, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -192,7 +202,9 @@ Behaviour is shaped by authority, rewards and routines, not only individual trai
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Organisation, leadership and culture**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 07: Human capital and talent strategy
+For **Organisation, leadership and culture**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 07: Human capital and talent strategy
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain human capital and talent strategy, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -223,7 +235,9 @@ Sustainable performance depends on fair conditions, trust and capacity, not only
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Human capital and talent strategy**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 08: Digital strategy and enterprise architecture
+For **Human capital and talent strategy**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 08: Digital strategy and enterprise architecture
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain digital strategy and enterprise architecture, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -254,7 +268,9 @@ Technology choices must support actual operating needs and avoid duplicative or 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Digital strategy and enterprise architecture**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 09: Governance, ethics and enterprise risk
+For **Digital strategy and enterprise architecture**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 09: Governance, ethics and enterprise risk
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain governance, ethics and enterprise risk, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -285,7 +301,9 @@ Unowned risks are rarely monitored or mitigated consistently. A complete respons
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Governance, ethics and enterprise risk**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 10: Sustainability and stakeholder value
+For **Governance, ethics and enterprise risk**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 10: Sustainability and stakeholder value
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain sustainability and stakeholder value, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -316,7 +334,9 @@ Broad claims can mislead if scope, baselines and supply-chain impacts are omitte
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Sustainability and stakeholder value**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 11: International market selection and entry
+For **Sustainability and stakeholder value**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 11: International market selection and entry
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain international market selection and entry, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -347,7 +367,9 @@ Demand, regulation, competition, infrastructure, currency and execution determin
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **International market selection and entry**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 12: International trade and supply-chain resilience
+For **International market selection and entry**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 12: International trade and supply-chain resilience
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain international trade and supply-chain resilience, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -378,7 +400,9 @@ Concentration, delays, quality failures and disruption can outweigh unit-price s
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **International trade and supply-chain resilience**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 13: Business analytics and decision science
+For **International trade and supply-chain resilience**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 13: Business analytics and decision science
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain business analytics and decision science, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -409,7 +433,9 @@ Prediction identifies risk; intervention effects require causal evidence and ope
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Business analytics and decision science**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 14: Innovation portfolio and strategic options
+For **Business analytics and decision science**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 14: Innovation portfolio and strategic options
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain innovation portfolio and strategic options, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -440,7 +466,9 @@ Evidence gates reduce sunk-cost escalation and help redirect investment. A compl
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Innovation portfolio and strategic options**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 15: Change implementation and stakeholder adoption
+For **Innovation portfolio and strategic options**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 15: Change implementation and stakeholder adoption
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain change implementation and stakeholder adoption, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -471,7 +499,9 @@ It can reveal legitimate design flaws, capacity gaps or unaddressed stakeholder 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Change implementation and stakeholder adoption**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 16: Performance governance and value realisation
+For **Change implementation and stakeholder adoption**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 16: Performance governance and value realisation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain performance governance and value realisation, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -502,7 +532,9 @@ Benefits may fail to materialise or shift costs elsewhere; post-implementation e
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Performance governance and value realisation**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 17: Executive communication and board reporting
+For **Performance governance and value realisation**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 17: Executive communication and board reporting
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain executive communication and board reporting, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -533,7 +565,9 @@ It shows trade-offs and helps decision-makers assess whether the recommendation 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Executive communication and board reporting**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 18: Dissertation and consultancy report quality
+For **Executive communication and board reporting**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 18: Dissertation and consultancy report quality
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain dissertation and consultancy report quality, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -564,7 +598,9 @@ Otherwise the report risks selecting evidence to justify a preferred solution. A
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Dissertation and consultancy report quality**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 19: Stakeholder defence and negotiation
+For **Dissertation and consultancy report quality**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 19: Stakeholder defence and negotiation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain stakeholder defence and negotiation, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -595,7 +631,9 @@ It preserves ethical and legal boundaries while allowing flexibility on implemen
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Stakeholder defence and negotiation**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 20: Final capstone handover and leadership reflection
+For **Stakeholder defence and negotiation**, retain the decision charter, stakeholder map, source register, model assumptions, reproducible calculations, financial/operational scenarios, sensitivity analysis, governance and risk register, implementation milestones, reviewer feedback and a clear record of what is forecast rather than observed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 20: Final capstone handover and leadership reflection
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain final capstone handover and leadership reflection, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
