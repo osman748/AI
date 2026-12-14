@@ -26,3 +26,20 @@
 
 ## Publication status
 Source scope transcribed. This is an advanced curriculum requiring careful hardware/cloud budget planning, isolated security labs, realistic dataset access and validated benchmark methodology. Do not promise the stated performance targets without reproducible test conditions.
+
+## Additional faculty specialisation pathways
+
+The eight non-CS Year 6 courses now have dedicated 20-day specialist teaching programmes. Each programme includes learning outcomes, advanced conceptual study, worked analysis, guided and independent research tasks, formative checks with keyed answers, day-level references, evidence requirements and an integrated capstone.
+
+| Faculty | Specialist teaching programme | Review record |
+|---|---|---|
+| Mathematics | [20-day expansion](../../lessons/mathematics/year-6/TEACHING-EXPANSION.md) | [Two-pass review](../../lessons/mathematics/year-6/REVIEW-LOG.md) |
+| Physics | [20-day expansion](../../lessons/physics/year-6/TEACHING-EXPANSION.md) | [Two-pass review](../../lessons/physics/year-6/REVIEW-LOG.md) |
+| Engineering | [20-day expansion](../../lessons/engineering/year-6/TEACHING-EXPANSION.md) | [Two-pass review](../../lessons/engineering/year-6/REVIEW-LOG.md) |
+| Chemistry | [20-day expansion](../../lessons/chemistry/year-6/TEACHING-EXPANSION.md) | [Two-pass review](../../lessons/chemistry/year-6/REVIEW-LOG.md) |
+| Biology | [20-day expansion](../../lessons/biology/year-6/TEACHING-EXPANSION.md) | [Two-pass review](../../lessons/biology/year-6/REVIEW-LOG.md) |
+| Arts & Humanities | [20-day expansion](../../lessons/arts-humanities/year-6/TEACHING-EXPANSION.md) | [Two-pass review](../../lessons/arts-humanities/year-6/REVIEW-LOG.md) |
+| Social Sciences | [20-day expansion](../../lessons/social-sciences/year-6/TEACHING-EXPANSION.md) | [Two-pass review](../../lessons/social-sciences/year-6/REVIEW-LOG.md) |
+| Business & Management | [20-day expansion](../../lessons/business-management/year-6/TEACHING-EXPANSION.md) | [Two-pass review](../../lessons/business-management/year-6/REVIEW-LOG.md) |
+
+**Release boundary:** These materials require qualified lecturer verification of technical claims, derivations, exact source editions, assessment, accessibility, workload, local legal requirements and practical safety before formal adoption. AI-assisted review is not external peer review or accreditation.
