@@ -712,7 +712,7 @@ test("new learner completes first-time onboarding and reaches the classroom", as
     }
     await route.fulfill({ json: { profile: null, onboardingRequired: true } });
   });
-  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [] } }));
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{ id: "y1", slug: "year-1-programming-foundations", year: 1, discipline: "Computer Science", title: "Programming Foundations", description: "Foundational computing.", lessons: [{ id: "lesson-1", title: "Python foundations", summary: "Start programming.", body: "## Python\\n\\nWrite a first program." }] }] } }));
 
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Your learning starting point" })).toBeVisible();
