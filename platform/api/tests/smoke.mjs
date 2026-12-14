@@ -333,6 +333,9 @@ try {
   const resourceAfterDelete = await request(`/api/courses/${courseId}`);
   assert(!resourceAfterDelete.course?.resources?.some(item => item.id === draftResource.resource.id), "Deleted instructor resources must disappear from public course details.");
   const catalogue = await request("/api/courses");
+  const prerequisiteEdges = await prisma.coursePrerequisite.findMany({ include: { course: { select: { discipline: true } } } });
+  assert(prerequisiteEdges.length === 64, "The published nine-faculty progression map must seed 64 verified course-level prerequisite edges; found " + prerequisiteEdges.length + ".");
+  assert(prerequisiteEdges.filter(item => item.course.discipline !== "Computer Science").length === 48, "All eight non-CS faculties must have six year-to-year progression links each.");
   const year2Readiness = await request("/api/courses/year-2-programming-data-structures/readiness", { token: learnerToken });
   assert(year2Readiness.readiness?.some(item => item.course.slug === "year-1-programming-foundations" && item.blocking === false), "Year 2 must expose its Year 1 preparation as non-blocking learner guidance.");
   assert(year2Readiness.enrolmentBlocked === false, "Ordinary year-to-year readiness recommendations must never block enrolment.");
