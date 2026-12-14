@@ -423,6 +423,8 @@ try {
   await request(`/api/instructor/submissions/${moderationSubmission.submission.id}/grade`, { method: "POST", token: instructorToken, body: { score: 8, feedback: "A sound response that needs one further explanation." } });
   const moderationQueueWithEvidence = await request("/api/instructor/moderation", { token: moderatorToken });
   assert(moderationQueueWithEvidence.submissions?.some(item => item.id === moderationSubmission.submission.id && item.attachments?.some(file => file.id === fileRecord.asset.id)), "The second marker must receive private attachment metadata with the assessment.");
+  const unassignedModerationQueue = await request("/api/instructor/moderation", { token: unassignedInstructorLogin.token });
+  assert(!unassignedModerationQueue.submissions?.some(item => item.id === moderationSubmission.submission.id), "Instructors must not discover moderation work from courses to which they are not assigned.");
   const returnedSubmission = await request(`/api/instructor/submissions/${moderationSubmission.submission.id}/moderation`, { method: "PATCH", token: moderatorToken, body: { decision: "RETURN", feedback: "Please explain the test coverage and justify the conclusion against the published rubric." } });
   assert(returnedSubmission.submission?.moderationStatus === "RETURNED", "The independent marker must be able to return work to the original grader.");
   const hiddenReturnedGrade = await request("/api/me/submissions", { token: learnerToken });
