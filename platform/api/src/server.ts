@@ -837,6 +837,52 @@ app.post("/api/instructor/submissions/:submissionId/grade", authenticate, allowR
   return res.json({ submission });
 }));
 
+app.get("/api/instructor/moderation", authenticate, allowRoles("INSTRUCTOR"), asyncRoute(async (req, res) => {
+  const submissions = await prisma.submission.findMany({
+    where: {
+      status: "GRADED",
+      moderationStatus: "PENDING",
+      gradedById: { not: req.user!.id },
+      assignment: { requiresModeration: true, course: { instructorAssignments: { some: { instructorId: req.user!.id } } } }
+    },
+    include: {
+      learner: { select: { id: true, name: true, email: true } },
+      grader: { select: { id: true, name: true, email: true } },
+      assignment: { select: { id: true, title: true, maxPoints: true, course: { select: { id: true, title: true, discipline: true, year: true } } } }
+    },
+    orderBy: { gradedAt: "asc" }
+  });
+  return res.json({ submissions });
+}));
+
+app.patch("/api/instructor/submissions/:submissionId/moderation", authenticate, allowRoles("INSTRUCTOR"), asyncRoute(async (req, res) => {
+  const parsed = z.object({
+    decision: z.enum(["APPROVE", "RETURN"]),
+    feedback: z.string().trim().min(20).max(10000)
+  }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Choose approve or return and provide at least 20 characters of independent moderation feedback." });
+  const existing = await prisma.submission.findUnique({
+    where: { id: req.params.submissionId },
+    include: { assignment: true, grader: { select: { id: true, name: true } } }
+  });
+  if (!existing) return res.status(404).json({ error: "Submission not found." });
+  if (!(await requireCourseManagement(req, res, existing.assignment.courseId))) return;
+  if (!existing.assignment.requiresModeration || existing.status !== "GRADED" || existing.moderationStatus !== "PENDING") {
+    return res.status(409).json({ error: "This submission is not awaiting independent moderation." });
+  }
+  if (existing.gradedById === req.user!.id) return res.status(403).json({ error: "Independent moderation must be completed by a different instructor from the original grader." });
+  const moderationStatus = parsed.data.decision === "APPROVE" ? "APPROVED" : "RETURNED";
+  const submission = await prisma.submission.update({
+    where: { id: existing.id },
+    data: { moderationStatus, moderatedById: req.user!.id, moderationFeedback: parsed.data.feedback, moderatedAt: new Date() },
+    include: { learner: { select: { id: true, name: true, email: true } }, grader: { select: { id: true, name: true } } }
+  });
+  await audit(req, parsed.data.decision === "APPROVE" ? "SUBMISSION_MODERATION_APPROVED" : "SUBMISSION_MODERATION_RETURNED", "Submission", submission.id, {
+    graderId: existing.gradedById, moderationStatus, score: existing.score
+  });
+  return res.json({ submission });
+}));
+
 app.get("/api/me/certificates", authenticate, asyncRoute(async (req, res) => {
   const certificates = await prisma.certificate.findMany({
     where: { userId: req.user!.id },
