@@ -597,6 +597,15 @@ For f(x)=x², the difference quotient is $((a+h)^2-a^2)/h=2a+h$, which tends to 
 
 **Evidence:** Two first-principles derivative proofs and one nondifferentiability argument.
 
+
+**Second worked example — derivative from first principles:**
+
+For f(x)=x³, the difference quotient at a is [(a+h)³−a³]/h. Expand the numerator: 3a²h+3ah²+h³. Divide by h to obtain 3a²+3ah+h². Taking h→0 gives f'(a)=3a². The derivation uses algebra and the limit definition; it does not assume the power rule that it is establishing for this example.
+
+**Linear approximation:** If f is differentiable at a, then f(a+h)=f(a)+f'(a)h+o(h) as h→0. The remainder divided by h tends to zero. This is a local statement: it does not guarantee that the linear approximation remains accurate for large h. A numerical use should state the interval and estimate the remainder when a bound is needed.
+
+**Common misconception:** A derivative existing at most points does not guarantee differentiability at every point. At a corner such as |x| at zero, the left and right difference quotients disagree. Differentiability implies continuity, but continuity alone is not sufficient.
+
 ## Day 17: Mean value theorem and Taylor approximation
 
 **Learning outcomes:**
@@ -623,6 +632,15 @@ For f(x)=x² on [1,3], the average rate of change is (9−1)/(3−1)=4. Since f'
 **Study references:** MIT OpenCourseWare, 18.01SC Single Variable Calculus (free-to-read revision materials; verify item-level licence): https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/; 18.100B Real Analysis: https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/.
 
 **Evidence:** A theorem-hypothesis checklist and one error-bounded approximation.
+
+
+**Second worked example — Taylor remainder bound:**
+
+Approximate e^0.1 by the degree-two Maclaurin polynomial P₂(x)=1+x+x²/2. At x=0.1, P₂=1.105. Taylor's theorem gives R₃=e^ξ x³/6 for some ξ between 0 and 0.1. Since e^ξ≤e^0.1<1.106, |R₃|≤1.106(0.1)³/6<0.000185. The polynomial value is therefore within this explicit bound of e^0.1. The bound is part of the approximation; reporting only 1.105 would not establish its accuracy.
+
+**Hypothesis check:** The mean value theorem requires continuity on [a,b] and differentiability on (a,b). Rolle's theorem adds f(a)=f(b). Taylor's theorem requires the relevant derivatives to exist on an interval and a remainder theorem appropriate to the stated smoothness. If a function has a corner or discontinuity inside the interval, the standard theorem may not apply.
+
+**Common misconception:** A Taylor polynomial is not automatically accurate because its degree is high. The error depends on the derivatives and the distance from the expansion point. State a remainder form and a bound whenever accuracy is claimed.
 
 ## Day 18: Riemann integration and the fundamental theorem
 
@@ -651,6 +669,15 @@ For f(x)=x on [0,1], use an equal partition into n subintervals. The lower sum i
 
 **Evidence:** A Darboux-sum calculation and a written explanation of the theorem's hypotheses.
 
+
+**Second worked example — a bounded jump discontinuity:**
+
+Define f(x)=0 for 0≤x<1/2 and f(x)=1 for 1/2≤x≤1. The function is bounded and has one discontinuity. Partition [0,1] into intervals of width 1/n, choosing a partition point close to 1/2. All subintervals except the one containing the jump have equal upper and lower contributions. The difference between the total upper and lower sums is at most the width of the exceptional interval, which tends to zero as n increases. Therefore f is Riemann integrable, and its integral is 1/2.
+
+**Fundamental theorem connection:** If f is continuous on [a,b] and F'=f, then ∫_a^b f(x)dx=F(b)−F(a). The continuity assumption guarantees the integral exists and supports the derivative-integral relationship. For more general integrable functions, versions of the theorem require more careful hypotheses; do not apply the simplest form without checking them.
+
+**Common misconception:** A discontinuous function is not automatically non-integrable. Bounded functions with sufficiently small sets of discontinuities can be Riemann integrable. A single jump is a standard example.
+
 ## Day 19: Improper integrals, numerical methods and error
 
 **Learning outcomes:**
@@ -677,6 +704,15 @@ For p>1, $\int_1^\infty x^{-p}\,dx=\lim_{R\to\infty}[x^{1-p}/(1-p)]_1^R=1/(p-1)$
 **Study references:** MIT OpenCourseWare, 18.01SC Single Variable Calculus (free-to-read revision materials; verify item-level licence): https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/; 18.100B Real Analysis: https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/.
 
 **Evidence:** A limit-based convergence proof and a reproducible numerical notebook or hand calculation.
+
+
+**Second worked example — convergence near a singular endpoint:**
+
+Evaluate ∫₀¹ x^(−1/2)dx as an improper integral. By definition, it is lim as ε↓0 of ∫_ε^1 x^(−1/2)dx. The antiderivative is 2√x, so the expression is 2(1−√ε), which tends to 2. The integral converges even though the integrand is unbounded at zero. Compare ∫₀¹1/x dx=lim as ε↓0[ln x]_ε^1=lim as ε↓0(−ln ε), which diverges. The behaviour near the singularity determines convergence.
+
+**Numerical error:** A quadrature result should state the rule, nodes or mesh, tolerance and error estimate. Refining the mesh and observing stable digits is useful evidence but not a proof unless supported by a convergence theorem or an a posteriori estimator. Near an endpoint singularity, a uniform mesh may converge slowly; a change of variables or an adaptive method may be more suitable. Report the transformation and its effect on the integrand.
+
+**Common misconception:** An improper integral is not evaluated by substituting the singular endpoint directly into an antiderivative. The limit defining the integral must exist and be finite.
 
 ## Day 20: Capstone: prove, model, test and defend
 
