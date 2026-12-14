@@ -329,7 +329,16 @@ app.get("/api/instructor/courses", authenticate, allowRoles("INSTRUCTOR", "ADMIN
 app.post("/api/instructor/courses", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
   const parsed = z.object({ slug: z.string().trim().min(3).max(100).regex(/^[a-z0-9-]+$/), year: z.number().int().min(1).max(7), discipline: z.string().trim().min(3).max(80).default("Computer Science"), title: z.string().trim().min(3).max(180), description: z.string().trim().min(10).max(3000), published: z.boolean().default(false) }).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Invalid course details.", details: parsed.error.flatten() });
-  const course = await prisma.course.create({ data: parsed.data });
+  const course = await prisma.$transaction(async tx => {
+    const created = await tx.course.create({ data: parsed.data });
+    const slug = "course-" + created.slug;
+    await tx.forumCategory.upsert({
+      where: { slug },
+      create: { slug, name: created.title + " — Course discussion", kind: "COURSE", courseId: created.id, description: "Questions, explanations and peer learning for " + created.title + " (" + created.discipline + ")." },
+      update: { name: created.title + " — Course discussion", description: "Questions, explanations and peer learning for " + created.title + " (" + created.discipline + ")." }
+    });
+    return created;
+  });
   await audit(req, "COURSE_CREATED", "Course", course.id);
   return res.status(201).json({ course });
 }));
@@ -337,7 +346,16 @@ app.post("/api/instructor/courses", authenticate, allowRoles("INSTRUCTOR", "ADMI
 app.patch("/api/instructor/courses/:courseId", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
   const parsed = z.object({ title: z.string().trim().min(3).max(180).optional(), description: z.string().trim().min(10).max(3000).optional(), discipline: z.string().trim().min(3).max(80).optional(), published: z.boolean().optional() }).refine(v => Object.keys(v).length > 0).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Provide at least one valid course field." });
-  const course = await prisma.course.update({ where: { id: req.params.courseId }, data: parsed.data });
+  const course = await prisma.$transaction(async tx => {
+    const updated = await tx.course.update({ where: { id: req.params.courseId }, data: parsed.data });
+    const slug = "course-" + updated.slug;
+    await tx.forumCategory.upsert({
+      where: { slug },
+      create: { slug, name: updated.title + " — Course discussion", kind: "COURSE", courseId: updated.id, description: "Questions, explanations and peer learning for " + updated.title + " (" + updated.discipline + ")." },
+      update: { name: updated.title + " — Course discussion", description: "Questions, explanations and peer learning for " + updated.title + " (" + updated.discipline + ")." }
+    });
+    return updated;
+  });
   await audit(req, "COURSE_UPDATED", "Course", course.id, parsed.data as Prisma.InputJsonValue);
   return res.json({ course });
 }));
@@ -848,47 +866,31 @@ const forumFacultySpaces = [
   { slug: "social-sciences", name: "Social Sciences", kind: "FACULTY", description: "Sociology, psychology, economics, politics, public policy and research methods." }
 ];
 let forumCategoriesPromise: Promise<void> | null = null;
-let forumCategoryCourseCount = -1;
-let forumFacultySpacesReady = false;
-const forumCategorySlugs = new Set<string>();
+let forumCategoriesInitialized = false;
+async function upsertCourseForumCategory(course: { id: string; slug: string; title: string; discipline: string }) {
+  const slug = "course-" + course.slug;
+  await prisma.forumCategory.upsert({
+    where: { slug },
+    create: { slug, name: course.title + " — Course discussion", kind: "COURSE", courseId: course.id, description: "Questions, explanations and peer learning for " + course.title + " (" + course.discipline + ")." },
+    update: { name: course.title + " — Course discussion", description: "Questions, explanations and peer learning for " + course.title + " (" + course.discipline + ")." }
+  });
+}
 async function ensureForumCategories() {
-  const currentCourseCount = await prisma.course.count();
-  if (forumCategoriesPromise) {
-    if (forumCategoryCourseCount === currentCourseCount) return forumCategoriesPromise;
-    await forumCategoriesPromise;
-    return ensureForumCategories();
-  }
-  if (forumCategoryCourseCount === currentCourseCount) return;
-  forumCategoryCourseCount = currentCourseCount;
+  if (forumCategoriesInitialized) return;
+  if (forumCategoriesPromise) return forumCategoriesPromise;
   const initialization = (async () => {
-    if (!forumFacultySpacesReady) {
-      for (const category of forumFacultySpaces) {
-        await prisma.forumCategory.upsert({ where: { slug: category.slug }, create: category, update: { name: category.name, description: category.description, kind: category.kind } });
-      }
-      forumFacultySpacesReady = true;
+    for (const category of forumFacultySpaces) {
+      await prisma.forumCategory.upsert({ where: { slug: category.slug }, create: category, update: { name: category.name, description: category.description, kind: category.kind } });
     }
     const courses = await prisma.course.findMany({ select: { id: true, slug: true, title: true, discipline: true } });
-    for (const course of courses) {
-      const slug = "course-" + course.slug;
-      if (forumCategorySlugs.has(slug)) continue;
-      await prisma.forumCategory.upsert({
-        where: { slug },
-        create: { slug, name: course.title + " — Course discussion", kind: "COURSE", courseId: course.id, description: "Questions, explanations and peer learning for " + course.title + " (" + course.discipline + ")." },
-        update: { name: course.title + " — Course discussion", description: "Questions, explanations and peer learning for " + course.title + " (" + course.discipline + ")." }
-      });
-      forumCategorySlugs.add(slug);
-    }
-    forumCategoryCourseCount = courses.length;
+    for (const course of courses) await upsertCourseForumCategory(course);
+    forumCategoriesInitialized = true;
   })();
   forumCategoriesPromise = initialization;
   try {
     await initialization;
   } catch (error) {
-    if (forumCategoriesPromise === initialization) {
-      forumCategoriesPromise = null;
-      forumCategoryCourseCount = -1;
-      forumFacultySpacesReady = false;
-    }
+    if (forumCategoriesPromise === initialization) forumCategoriesPromise = null;
     throw error;
   } finally {
     if (forumCategoriesPromise === initialization) forumCategoriesPromise = null;
