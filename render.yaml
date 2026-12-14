@@ -23,7 +23,13 @@ services:
         sleep 10
         attempt=$((attempt + 1))
       done
-      npm run db:seed
+      course_count="$(node --input-type=module -e 'import { PrismaClient } from "@prisma/client"; const prisma = new PrismaClient(); try { process.stdout.write(String(await prisma.course.count({ where: { published: true } }))); } finally { await prisma.$disconnect(); }')"
+      if [ "$course_count" -eq 0 ]; then
+        echo "No published courses found; running the initial Nova seed."
+        npm run db:seed
+      else
+        echo "Found $course_count published courses; skipping the one-time initial seed."
+      fi
       node dist/src/server.js &
       server_pid=$!
       trap 'kill "$server_pid" 2>/dev/null || true' EXIT
