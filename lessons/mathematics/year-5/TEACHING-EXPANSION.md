@@ -372,7 +372,27 @@ State domains, function spaces, regularity, contour orientation, transform conve
 
 **Evidence:** Submit a proof, derivation or computational result with assumptions, notation and limitations.
 
-## Day 19: Integrated complex analysis and PDE modelling investigation
+## Day 19: Inverse problems, regularisation and mathematical modelling
+
+**Learning outcomes:** Distinguish forward and inverse problems; explain ill-posedness; compare regularisation approaches and assess identifiability.
+
+**Core study:** A forward problem predicts observations from a model and parameters; an inverse problem infers hidden parameters, sources or structure from observations. Inverse problems may be ill-posed: solutions may not exist, may not be unique or may be unstable to small data changes. Regularisation adds structure or prior information, such as Tikhonov penalties, sparsity or smoothness. Parameter choice and model discrepancy must be disclosed; regularisation does not create information absent from the data.
+
+**Worked example:** Estimate a smooth function from noisy linear measurements by minimising ||Ax−b||²+λ||Lx||². The parameter λ balances fit and regularity; too large oversmooths, too small amplifies noise.
+
+**Guided practice:** Compare unregularised and regularised solutions for a small ill-conditioned matrix and inspect singular values.
+
+**Independent work:** Prepare an inverse-problem note specifying data, unknowns, identifiability, regulariser, parameter-selection method and sensitivity.
+
+**Check:** Does regularisation guarantee that an inferred solution is the true physical state?
+
+**Self-check answer:** No. It stabilises an underdetermined or noisy inference using assumptions or prior structure; results remain conditional on data quality and modelling choices.
+
+**Study references:** NIST Digital Library of Mathematical Functions: https://dlmf.nist.gov/; SIAM inverse problems resources: https://www.siam.org/; FEniCS documentation: https://fenicsproject.org/.
+
+**Evidence:** Submit a small numerical comparison, a sensitivity plot and a statement of what the data cannot identify.
+
+## Day 20: Integrated complex analysis and PDE modelling investigation
 
 **Learning outcomes:** Integrate complex analysis, transforms and PDE methods; produce a mathematically justified and reproducible solution.
 
