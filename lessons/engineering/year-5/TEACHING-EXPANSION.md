@@ -132,6 +132,8 @@ Develop a second example that changes one important assumption in the original p
 
 **Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/. Verify current editions, standards and item-level reuse licences.
 
+- Additional study reference: https://ocw.mit.edu/search/?q=frequency%20response%20control — MIT OpenCourseWare — frequency-response and feedback-control materials. Check the exact item and access terms before assigning it.
+
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 **Extended lecture and derivation:**
 Relate frequency-response magnitude/phase to closed-loop stability margins and Nyquist encirclement. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
@@ -165,6 +167,8 @@ Develop a second example that changes one important assumption in the original p
 **Self-check answer:** The integrator accumulates error while the actuator cannot respond, causing excessive stored control action after saturation ends.
 
 **Study references:** NPTEL Control Systems; MATLAB/Simulink PID documentation: https://www.mathworks.com/help/control/. Verify current editions, standards and item-level reuse licences.
+
+- Additional study reference: https://nptel.ac.in/courses?search=PID%20control — NPTEL — PID control and controller-tuning course materials. Check the exact item and access terms before assigning it.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 **Extended lecture and derivation:**
@@ -233,6 +237,8 @@ Develop a second example that changes one important assumption in the original p
 **Self-check answer:** For Re(s)<0 and T>0, |e^(sT)|=e^(Re(s)T)<1.
 
 **Study references:** MIT OCW 2.14; NPTEL digital control courses: https://nptel.ac.in/. Verify current editions, standards and item-level reuse licences.
+
+- Additional study reference: https://nptel.ac.in/courses?search=digital%20control — NPTEL — digital control and sampled-data systems. Check the exact item and access terms before assigning it.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 **Extended lecture and derivation:**
@@ -404,6 +410,8 @@ Develop a second example that changes one important assumption in the original p
 
 **Study references:** NPTEL Electrical Machines: https://nptel.ac.in/courses/108/105/108105017. Verify current editions, standards and item-level reuse licences.
 
+- Additional study reference: https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electrical_Machines — Engineering LibreTexts — electrical-machine teaching chapters; verify chapter authorship and edition. Check the exact item and access terms before assigning it.
+
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 **Extended lecture and derivation:**
 Relate torque production, slip, back EMF and equivalent circuits to DC and induction-machine operating points. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
@@ -437,6 +445,8 @@ Develop a second example that changes one important assumption in the original p
 **Self-check answer:** Mismatch causes large transient currents and torque, risking equipment damage and grid disturbance.
 
 **Study references:** NPTEL Electrical Machines; IEEE PES resources: https://www.ieee-pes.org/. Verify current editions, standards and item-level reuse licences.
+
+- Additional study reference: https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electrical_Machines — Engineering LibreTexts — synchronous-machine concepts and worked examples. Check the exact item and access terms before assigning it.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 **Extended lecture and derivation:**
@@ -472,6 +482,8 @@ Develop a second example that changes one important assumption in the original p
 
 **Study references:** NPTEL Power Electronics: https://nptel.ac.in/courses/108/105/108105066; IEEE PES. Verify current editions, standards and item-level reuse licences.
 
+- Additional study reference: https://ocw.mit.edu/search/?q=power%20electronics — MIT OpenCourseWare — power-electronics and motor-drive resources. Check the exact item and access terms before assigning it.
+
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 **Extended lecture and derivation:**
 Analyse rectifiers, DC-DC converters and inverters using switching states, average models and modulation. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
@@ -506,6 +518,8 @@ Develop a second example that changes one important assumption in the original p
 
 **Study references:** NPTEL Power System Analysis: https://nptel.ac.in/courses/108/105/108105104; IEEE PES. Verify current editions, standards and item-level reuse licences.
 
+- Additional study reference: https://ocw.mit.edu/search/?q=power%20systems — MIT OpenCourseWare — power-system modelling and analysis materials. Check the exact item and access terms before assigning it.
+
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 **Extended lecture and derivation:**
 Use per-unit normalisation to simplify multi-voltage network calculations and explain load-flow power balance. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
@@ -539,6 +553,8 @@ Develop a second example that changes one important assumption in the original p
 **Self-check answer:** Protection must also detect low-level faults, coordinate selectivity, account for transient behaviour and ensure backup without unsafe nuisance trips.
 
 **Study references:** NPTEL Power System Analysis; IEC standards overview: https://www.iec.ch/. Verify current editions, standards and item-level reuse licences.
+
+- Additional study reference: https://nptel.ac.in/courses?search=power%20system%20protection — NPTEL — power-system protection and fault-analysis resources. Check the exact item and access terms before assigning it.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 **Extended lecture and derivation:**
