@@ -147,7 +147,7 @@ try {
 
   const instructorLogin = await request("/api/auth/login", { method: "POST", body: { email: instructorEmail, password } });
   const instructorToken = instructorLogin.token;
-  const adminToken = instructorToken;
+  const adminToken = outsider.token;
   const learnerToken = learner.token;
   const supportMailResult = await request("/api/support", { method: "POST", token: learnerToken, body: {
     category: "OTHER", subject: "Mail bridge support integration", message: "Confirm that Nova support messages use the configured Google mail bridge."
@@ -161,18 +161,16 @@ try {
   courseId = created.course.id;
   const instructorProgrammes = await request("/api/instructor/courses", { token: instructorToken });
   assert(instructorProgrammes.courses.some(item => item.id === courseId && item.instructorAssignments.some(assignment => assignment.instructor.id === instructorId)), "An instructor who creates a course must be assigned to it automatically and see the assignment.");
-  await prisma.user.update({ where: { id: instructorId }, data: { role: "ADMIN" } });
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "ADMIN" } });
   const assignmentsBefore = await request(`/api/admin/courses/${courseId}/instructors`, { token: adminToken });
   assert(assignmentsBefore.assignments.some(item => item.instructor.id === instructorId), "Administrators must be able to inspect course instructor assignments.");
   await request(`/api/admin/courses/${courseId}/instructors/${instructorId}`, { method: "DELETE", token: adminToken });
-  await prisma.user.update({ where: { id: instructorId }, data: { role: "INSTRUCTOR" } });
   const forbiddenLesson = await fetch(base + `/api/instructor/courses/${courseId}/lessons`, { method: "POST", headers: { authorization: "Bearer " + instructorToken, "content-type": "application/json" }, body: JSON.stringify({ title: "Unauthorized lesson", summary: "This attempt must be rejected because the instructor has been unassigned." }) });
   assert(forbiddenLesson.status === 403, "An unassigned instructor must not create lessons in a course.");
-  await prisma.user.update({ where: { id: instructorId }, data: { role: "ADMIN" } });
   await request(`/api/admin/courses/${courseId}/instructors`, { method: "POST", token: adminToken, body: { instructorId } });
   const invalidAssignment = await fetch(base + `/api/admin/courses/${courseId}/instructors`, { method: "POST", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ instructorId: learner.user.id }) });
   assert(invalidAssignment.status === 400, "Administrators must not be able to assign learner accounts as instructors.");
-  await prisma.user.update({ where: { id: instructorId }, data: { role: "INSTRUCTOR" } });
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
   const reassignedProgrammes = await request("/api/instructor/courses", { token: instructorToken });
   assert(reassignedProgrammes.courses.some(item => item.id === courseId), "An instructor must regain programme visibility after the administrator restores the assignment.");
   const draftResource = await request(`/api/instructor/courses/${courseId}/resources`, { method: "POST", token: instructorToken, body: {
