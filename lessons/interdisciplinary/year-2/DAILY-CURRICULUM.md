@@ -1078,6 +1078,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Trace a variant from DNA sequence to possible RNA/protein consequence, then identify regulatory and environmental factors that prevent a deterministic one-gene/one-trait conclusion. Submit a labelled pathway and a statement separating known evidence from hypothesis.
 
+**Extended worked application:** Interpret a gene-expression table across two cell states and explain how promoter activity, chromatin accessibility and transcript stability could contribute to the difference. Distinguish gene presence, transcript abundance and protein function. **Validation:** State the reference genome/transcript and assay conditions.
+
+**Evidence:** Submit the expression comparison, regulatory hypothesis and assay limitation note.
+
+**Further practice:** Identify an experiment that distinguishes transcriptional regulation from transcript degradation.
 ## Biology · Day 02: Cell signalling and regulation
 **Learning outcomes:** describe receptor signalling and feedback.
 **Core study:** Cells detect signals through receptors and transduction pathways. Amplification, feedback and cross-talk shape responses.
@@ -1091,6 +1096,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare a receptor mutation with a downstream signalling defect and predict how each could alter pathway response. Identify a control that would distinguish receptor abundance from pathway activity. Submit a pathway diagram and a testable prediction.
 
+**Extended worked application:** Draw a receptor-to-nucleus signalling pathway and predict the effect of inhibiting one kinase or removing a negative-feedback regulator. Compare early and late response measurements. **Validation:** Consider pathway crosstalk, cell type and dose; a pathway diagram is a simplified model.
+
+**Evidence:** Submit the pathway diagram, perturbation prediction and time-course interpretation.
+
+**Further practice:** Predict the effect of a second perturbation and explain how feedback or redundancy changes the result.
 ## Biology · Day 03: Evolutionary mechanisms and phylogenomics
 **Learning outcomes:** distinguish selection, drift, gene flow and mutation and interpret trees.
 **Core study:** Evolution changes heritable variation in populations. Phylogenetic trees represent hypotheses of shared ancestry, not ladders of progress.
@@ -1104,6 +1114,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare selection and drift in populations of different sizes and explain how sampling changes inferred allele frequencies. Identify why a phylogenetic tree is sensitive to gene choice and model assumptions. Submit a short inference with uncertainty.
 
+**Extended worked application:** Compare two phylogenetic trees built from different markers and identify where topology changes. Explain how sampling, model choice, convergence and horizontal gene transfer affect the inferred relationship. **Validation:** A tree is a hypothesis about ancestry, not a ladder of progress.
+
+**Evidence:** Submit both trees, marker comparison and sampling/model limitation.
+
+**Further practice:** Identify a marker or taxon that could resolve the topology disagreement.
 ## Biology · Day 04: Microbial ecology and host interactions
 **Learning outcomes:** explain microbial communities and host-microbe interactions.
 **Core study:** Microbes participate in nutrient cycles and host ecosystems. Interactions range from mutualism to pathogenicity; context shapes outcomes.
@@ -1117,6 +1132,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare microbiome composition with microbial function and explain why relative abundance data can be compositional. Identify confounders such as diet, environment and medication in a host–microbe association. Submit a cautious interpretation of a supplied dataset.
 
+**Extended worked application:** Interpret a microbial community table and compare relative abundance with a growth or activity measure. Explain how nutrient availability and host environment may shift community structure. **Safety boundary:** Use published or synthetic datasets; do not culture unknown organisms.
+
+**Evidence:** Submit the community analysis and measurement-proxy note.
+
+**Further practice:** Compare the community profile with a negative control and discuss contamination risk.
 ## Biology · Day 05: Immunity, infection and public health
 **Learning outcomes:** compare immune mechanisms and interpret population-level prevention.
 **Core study:** Innate and adaptive immunity interact. Public-health interventions require evidence, equity analysis and careful risk communication.
@@ -1130,6 +1150,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Trace antigen presentation, lymphocyte activation and immune memory at a conceptual level. Compare individual protection with population-level transmission effects and state the limitations of a simple herd-immunity calculation. Submit a labelled immune sequence.
 
+**Extended worked application:** Map an innate-to-adaptive immune response from pathogen recognition to antigen presentation and memory. Compare protective response with immunopathology and explain how vaccine evidence is measured. **Validation:** Antibody titre is not a complete measure of protection.
+
+**Evidence:** Submit the immune-response map and evidence interpretation.
+
+**Further practice:** Explain which immune endpoint is most relevant to the question and what it cannot establish.
 ## Biology · Day 06: Human physiology and homeostasis
 **Learning outcomes:** model physiological regulation across organ systems.
 **Core study:** Homeostasis maintains variables within viable ranges through sensors, control centres and effectors. Physiological systems interact rather than operate independently.
@@ -1143,6 +1168,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Use a feedback diagram to predict how a system responds to a perturbation and distinguish compensation from restoration. Compare short-term regulation with long-term adaptation. Submit a case analysis of one homeostatic variable and a feedback diagram.
 
+**Extended worked application:** Use a negative-feedback model to explain blood glucose or thermoregulation. Identify sensor, integrator, effector and controlled variable, then predict the response to a disturbance. **Validation:** State physiological context and timescale; a simplified loop omits interacting controls.
+
+**Evidence:** Submit the feedback diagram and disturbance-response explanation.
+
+**Further practice:** Compare the feedback response at two time scales and identify a delayed effect.
 ## Biology · Day 07: Plant physiology and agriculture
 **Learning outcomes:** connect plant transport, photosynthesis and environmental response.
 **Core study:** Plant function depends on water potential, stomatal regulation, light, carbon availability and nutrient status.
@@ -1156,6 +1186,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare photosynthetic rate, stomatal conductance and water-use efficiency under changing light or water availability. Identify why one measurement cannot represent whole-plant productivity. Submit a simple experiment design and a data interpretation.
 
+**Extended worked application:** Compare plant water potential, stomatal conductance and photosynthetic response under well-watered and drought conditions. Explain the trade-off between CO₂ uptake and water loss. **Validation:** Species and environment affect the response.
+
+**Evidence:** Submit the water-potential comparison and stomatal trade-off analysis.
+
+**Further practice:** Identify a measurement that distinguishes stomatal limitation from nutrient or temperature stress.
 ## Biology · Day 08: Ecology, conservation and climate
 **Learning outcomes:** evaluate ecosystem change and conservation evidence.
 **Core study:** Ecosystem responses involve species interactions, habitat connectivity, disturbance and climate. Conservation decisions include social and governance dimensions.
@@ -1169,6 +1204,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare species richness, abundance and evenness and explain why survey effort must be standardised. Identify a local habitat pressure and propose an indicator that can be measured repeatedly. Submit a conservation monitoring plan.
 
+**Extended worked application:** Interpret a population time series and habitat map to assess a conservation question. Distinguish population size, effective population size, habitat connectivity and ecosystem function. **Validation:** One diversity index cannot establish population viability.
+
+**Evidence:** Submit the population/habitat analysis and conservation evidence note.
+
+**Further practice:** Propose a second population metric and explain what it adds beyond the observed count.
 ## Biology · Day 09: Biotechnology and genome analysis
 **Learning outcomes:** explain PCR, sequencing and responsible interpretation of genomic data.
 **Core study:** Molecular tools amplify or read nucleic acids but require controls, quality assessment and careful interpretation. Genetic information has privacy and equity implications.
@@ -1182,6 +1222,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare PCR amplification with sequencing and gene-expression assays by the question each can answer. Identify positive, negative and no-template controls and explain how contamination can create false evidence. Submit a method decision table.
 
+**Extended worked application:** Compare a PCR-based assay with a sequencing-based workflow for a defined genetic question. Explain primer specificity, controls, reference sequence and the difference between detecting a variant and interpreting its effect. **Safety boundary:** Use supplied or public sequence data unless a qualified, approved laboratory protocol exists.
+
+**Evidence:** Submit the assay comparison, controls and reference-sequence record.
+
+**Further practice:** Identify a control that detects contamination or assay inhibition.
 ## Biology · Day 10: Bioinformatics and reproducible analysis
 **Learning outcomes:** use reference databases conceptually and document computational workflows.
 **Core study:** Bioinformatics combines biological questions with data structures, algorithms and statistical inference. Database version, metadata and preprocessing affect reproducibility.
@@ -1195,6 +1240,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Record the exact database, accession, reference build and search parameters so another learner can reproduce the result. Compare alignment quality with biological plausibility and flag missing or low-quality sequence regions. Submit a reproducibility checklist.
 
+**Extended worked application:** Build a reproducible bioinformatics workflow from raw sequence data through quality control, alignment, quantification and interpretation. Identify software versions, reference genome, parameters and batch effects. **Validation:** A pipeline is reproducible only when data provenance and analysis choices are preserved.
+
+**Evidence:** Submit the workflow, version record and reproducibility checklist.
+
+**Further practice:** Re-run the analysis with a second parameter choice and explain whether the conclusion is robust.
 ## Biology · Day 11: Research ethics, biosafety and evidence
 **Learning outcomes:** identify ethical approval, consent, biosafety and data-integrity obligations.
 **Core study:** Research involving people, animals, pathogens or genetic modification requires appropriate oversight and facilities. Student work should use simulations, public data or approved low-risk activities.
@@ -1208,6 +1258,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Work through a risk scenario by identifying agent/material, exposure route, likelihood, consequence and control. Distinguish ethical approval from biosafety approval and state when institutional supervision is mandatory. Submit a risk decision with escalation conditions.
 
+**Extended worked application:** Review a hypothetical biological study for consent, privacy, biosafety, sample provenance and data sharing. Identify hazards and governance requirements before choosing methods. **Release gate:** Live biological work requires institutional biosafety approval, ethics review and qualified supervision.
+
+**Evidence:** Submit the governance review, risk assessment and approval requirements.
+
+**Further practice:** Identify who must approve the study and what incident or data-sharing controls are required.
 ## Biology · Day 12: Integrative life-sciences investigation
 **Learning outcomes:** combine biological theory, data analysis, ethics and reproducibility.
 **Core study:** Strong biological conclusions match the design and data; they state uncertainty, limitations and alternative explanations.
@@ -1222,6 +1277,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Build an investigation from question to variables, sampling, control, analysis and communication. Include a plan for unexpected or null results and explain how they will be reported. Submit a protocol synopsis and an evidence-quality reflection.
 
+**Extended worked application:** Design an integrative study linking a molecular mechanism to an organismal or ecological outcome. Specify controls, biological replicates, analysis plan and alternative explanations. **Validation:** Separate hypotheses from observed evidence and disclose limits.
+
+**Evidence:** Submit the research design, controls and alternative hypotheses.
+
+**Further practice:** State what additional evidence would be required before the hypothesis could be treated as a supported conclusion.
 ## Arts & Humanities · Day 01: Advanced interpretation and theory
 **Learning outcomes:** compare interpretive frameworks and justify a method.
 **Core study:** Interpretive frameworks foreground different questions; no framework removes the need for textual, historical and material evidence.
@@ -2621,7 +2681,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Compare how two organisms regulate the same physiological variable under different environmental constraints. Relate structure to function while avoiding claims that one species is a direct model for another without evidence. **Evidence:** submit a comparative table and a feedback-system diagram. **Further study:** [OpenStax Anatomy and Physiology](https://openstax.org/details/books/anatomy-and-physiology-2e).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Compare oxygen transport, cardiovascular response and tissue demand under two physiological conditions. Use partial-pressure gradients and haemoglobin saturation to explain the predicted change. **Validation:** Include ventilation, perfusion and extraction, not diffusion alone.
 
+**Evidence:** Submit the oxygen-transport model and physiological assumptions.
+
+**Further practice:** Compare oxygen delivery when cardiac output changes but lung diffusion remains constant.
 ## Biology · Day 14: Immune response and vaccination evidence: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of immune response and vaccination evidence; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2641,7 +2705,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Distinguish individual immune response from population-level vaccine effectiveness and explain confounding, selection and time effects in observational data. Use official surveillance evidence and communicate uncertainty without giving personal medical advice. **Evidence:** submit a graph interpretation and an evidence-quality appraisal. **Further study:** [WHO Immunization](https://www.who.int/health-topics/vaccines-and-immunization) and [Our World in Data](https://ourworldindata.org/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Compare primary and booster immune-response curves and explain memory-cell contribution, waning and population coverage. Distinguish immunogenicity, efficacy and effectiveness. **Validation:** State the endpoint, population and follow-up period.
 
+**Evidence:** Submit the response curves and endpoint/population comparison.
+
+**Further practice:** Explain how variant, age or prior exposure could alter the response curve.
 ## Biology · Day 15: Plant transport and stress physiology: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of plant transport and stress physiology; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2661,7 +2729,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Relate xylem transport, phloem translocation and stomatal regulation to water stress. Compare short-term physiological response with longer-term acclimation and genetic adaptation. **Evidence:** design a controlled drought-response dataset exercise and identify at least two confounders. **Further study:** [FAO](https://www.fao.org/) and [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Interpret a plant water-transport dataset and relate root uptake, xylem tension and stomatal response to environmental stress. Explain how soil salinity or heat may alter the pattern. **Validation:** Use species-specific evidence and state the environmental conditions.
 
+**Evidence:** Submit the plant transport analysis and environmental context.
+
+**Further practice:** Compare two species or cultivars and explain why the response cannot be generalised.
 ## Biology · Day 16: Population ecology and conservation: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of population ecology and conservation; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2681,7 +2753,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Compare exponential and logistic growth and identify the assumptions behind carrying capacity. Interpret a species-occurrence dataset while considering sampling bias, spatial scale and missing observations. **Evidence:** submit a population model, sensitivity test and conservation recommendation. **Further study:** [GBIF](https://www.gbif.org/) and [IUCN Red List](https://www.iucnredlist.org/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Calculate a simple population growth rate and compare it with habitat fragmentation or resource availability. Explain how migration, recruitment and mortality influence the trend. **Validation:** Distinguish census count from effective population size.
 
+**Evidence:** Submit the growth calculation and population-size distinction.
+
+**Further practice:** Identify the demographic variable most likely to change the forecast and explain why.
 ## Biology · Day 17: Microbial growth and antimicrobial resistance: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of microbial growth and antimicrobial resistance; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2701,7 +2777,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Interpret microbial growth curves and distinguish resistance, tolerance and persistence. Explain selection pressure and the limits of inferring resistance mechanisms from a single phenotype. Classroom work uses published datasets or simulations only; no pathogen culture or antibiotic susceptibility testing outside an approved supervised laboratory. **Evidence:** analyse a supplied growth/resistance dataset. **Further study:** [WHO AMR](https://www.who.int/health-topics/antimicrobial-resistance) and [NCBI](https://www.ncbi.nlm.nih.gov/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Interpret a synthetic antimicrobial susceptibility table and explain selection pressure at a population level. Compare stewardship and infection-prevention strategies. **Safety boundary:** Do not culture or select resistant organisms; use public or synthetic data only.
 
+**Evidence:** Submit the susceptibility interpretation and safety boundary.
+
+**Further practice:** Explain why a resistance marker does not by itself prove clinical resistance or treatment outcome.
 ## Biology · Day 18: Biotechnology and genetic tools: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of biotechnology and genetic tools; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2721,7 +2801,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Compare the purpose and limitations of PCR, sequencing, cloning and genome editing, with emphasis on controls, reproducibility and ethical boundaries. Identify what a technique can measure and what it cannot establish. **Evidence:** produce a decision tree for selecting a method for a defined research question. **Further study:** [NCBI](https://www.ncbi.nlm.nih.gov/) and [Ensembl](https://www.ensembl.org/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Compare a gene-editing concept with a conventional breeding or screening approach. Explain target specificity, off-target uncertainty, delivery constraints and ethical governance. **Safety boundary:** No wet-lab editing protocol is provided or authorised.
 
+**Evidence:** Submit the approach comparison, uncertainty register and ethics note.
+
+**Further practice:** Identify a potential off-target or delivery issue and explain how governance addresses it.
 ## Biology · Day 19: Bioinformatics sequence interpretation: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of bioinformatics sequence interpretation; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2741,7 +2825,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Interpret alignment coverage, identity, gaps and database annotations. Explain why a high-scoring sequence match does not automatically prove a protein's biological role. **Evidence:** submit an annotated alignment with accession identifiers, database date and a cautious functional inference. **Further study:** [BLAST at NCBI](https://blast.ncbi.nlm.nih.gov/Blast.cgi) and [UniProt](https://www.uniprot.org/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Interpret a sequence alignment and identify conserved positions, variants and possible alignment artefacts. Explain how reference choice and sequence quality affect annotation. **Validation:** A variant annotation is not proof of pathogenicity or functional effect.
 
+**Evidence:** Submit the alignment, variant annotation and evidence limits.
+
+**Further practice:** Compare a second reference sequence and explain how alignment quality affects variant interpretation.
 ## Biology · Day 20: Experimental design and biological statistics: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of experimental design and biological statistics; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2761,7 +2849,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Define experimental unit, biological replicate and technical replicate; choose a design that avoids pseudoreplication. State inclusion/exclusion rules and analysis before interpreting outcomes. **Evidence:** submit a protocol, sample-size rationale, data dictionary and analysis plan. **Further study:** [JASP](https://jasp-stats.org/) and [OpenIntro Statistics](https://www.openintro.org/book/os/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Design a biological experiment with a defined hypothesis, controls, randomisation, sample size and analysis plan. Explain biological versus technical replicates and how uncertainty affects interpretation. **Release gate:** Real participant, animal or biological-material work requires the relevant ethics and biosafety approvals.
 
+**Evidence:** Submit the experiment protocol, statistical plan and approvals checklist.
+
+**Further practice:** Identify one source of bias and explain how randomisation or blocking reduces it.
 ## Arts & Humanities · Day 13: Comparative rhetoric and persuasive argument: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of comparative rhetoric and persuasive argument; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
