@@ -222,6 +222,8 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Evidence:** Balanced equation and dimensional-analysis solution.
 
+
+
 ## Day 12: Limiting reagents, yield and reaction efficiency
 
 **Learning outcomes:** identify a limiting reagent; calculate theoretical and percentage yield; distinguish conversion, selectivity and yield.
@@ -239,6 +241,9 @@ For every chemical system, identify species, phases, conditions, units, balanced
 **Study references:** OpenStax Chemistry 2e, Reaction Stoichiometry: https://openstax.org/books/chemistry-2e/pages/4-4-reaction-stoichiometry; MIT OpenCourseWare 5.111SC: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/. Free-to-read; verify item-level licence.
 
 **Evidence:** Limiting-reagent table and yield calculation.
+
+### Quantitative workshop: reaction extent and uncertainty
+Use a balanced equation as a mole-ratio model, not as a mass-ratio shortcut. For a reaction aA + bB → products, calculate n(A)/a and n(B)/b; the smaller value identifies the limiting reagent and the maximum reaction extent. Convert the theoretical product amount to mass only after applying the product coefficient. **Worked example:** 2H₂ + O₂ → 2H₂O. With 3.0 mol H₂ and 2.0 mol O₂, the normalised amounts are 1.5 and 2.0 mol reaction extent, so H₂ limits and at most 3.0 mol H₂O forms. If 2.55 mol is isolated, percentage yield = 2.55/3.00 × 100 = 85%. Distinguish yield loss from conversion and selectivity. **Practical:** model a reaction using a safe microscale or simulated dataset; tabulate initial amounts, limiting reagent, theoretical yield, actual yield and uncertainty. **Check:** explain why excess reagent does not increase theoretical yield once the other reactant is exhausted.
 
 ## Day 13: Solutions, concentration and quantitative analysis
 
@@ -258,6 +263,8 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Evidence:** Dilution and titration calculation with units and uncertainty.
 
+
+
 ## Day 14: Thermochemistry and chemical equilibrium
 
 **Learning outcomes:** calculate reaction enthalpy using formation enthalpies; define equilibrium constant; use reaction quotient to predict direction of net change.
@@ -275,6 +282,9 @@ For every chemical system, identify species, phases, conditions, units, balanced
 **Study references:** MIT OpenCourseWare 5.60 Thermodynamics & Kinetics: https://ocw.mit.edu/courses/chemistry/5-60-thermodynamics-kinetics-spring-2008/; NIST Chemistry WebBook: https://webbook.nist.gov/chemistry/. Free-to-read resources; check data citations and use terms.
 
 **Evidence:** Reaction-enthalpy calculation and Q-versus-K interpretation.
+
+### Worked thermochemistry and equilibrium reasoning
+Apply Hess's law by reversing equations (change the sign of ΔH) and scaling equations (scale ΔH by the same factor). For a reaction assembled from formation reactions, use ΔrH° = ΣνΔfH°(products) − ΣνΔfH°(reactants). State the reference temperature and phase labels; formation enthalpies are not interchangeable across phases. For equilibrium, write K using activities in principle and explain when concentration or pressure approximations are acceptable. The reaction quotient Q has the same form as K, but uses the current composition: Q<K implies net forward progress, Q>K net reverse progress. **Workshop:** calculate ΔrH° from a supplied formation-enthalpy table, then compare Q with K for a numerical mixture. Identify which conclusion concerns direction and which concerns heat. **Misconception audit:** a catalyst changes the rate of reaching equilibrium, not K or the equilibrium composition at fixed temperature.
 
 ## Day 15: Acids, bases, buffers and redox foundations
 
@@ -334,6 +344,8 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Evidence:** Gas-law calculation and model-validity note.
 
+
+
 ## Day 18: Liquids, vapour pressure and intermolecular effects
 
 **Learning outcomes:** explain vapour pressure and boiling; compare viscosity and surface tension qualitatively; relate liquid properties to intermolecular interactions.
@@ -351,6 +363,9 @@ For every chemical system, identify species, phases, conditions, units, balanced
 **Study references:** NIST Chemistry WebBook: https://webbook.nist.gov/chemistry/; OpenStax Chemistry 2e: https://openstax.org/details/books/chemistry-2e. Free-to-read data/text; cite species, conditions and dataset source.
 
 **Evidence:** Vapour-pressure plot and molecular-interaction explanation.
+
+### Molecular interpretation and phase-change calculations
+Vapour pressure is the equilibrium pressure of vapour above its liquid at a specified temperature; it is not the same as atmospheric pressure or boiling point. Boiling occurs when vapour pressure matches external pressure. Use the Clausius–Clapeyron relation in its integrated approximation, ln(P₂/P₁)=−ΔHvap/R(1/T₂−1/T₁), only over a range where ΔHvap is reasonably constant. **Worked practice:** convert both temperatures to kelvin, retain pressure units consistently in the ratio, and check the sign: increasing temperature should increase vapour pressure. Compare substances by considering dispersion, dipole–dipole and hydrogen-bonding interactions while avoiding the claim that one interaction alone predicts every property. **Lab/data task:** plot ln P against 1/T from a verified or simulated dataset, estimate ΔHvap from the slope, propagate uncertainty and discuss deviations near critical conditions.
 
 ## Day 19: Solids, crystal structures and phase diagrams
 
