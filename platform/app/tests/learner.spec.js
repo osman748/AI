@@ -727,3 +727,40 @@ test("new learner completes first-time onboarding and reaches the classroom", as
   await expect(page.getByRole("heading", { name: "Programming Foundations" })).toBeVisible();
   expect(savedProfile).toMatchObject({ intendedFaculty: "Computer Science", learningGoal: "CAREER_DEVELOPMENT", experienceLevel: "BEGINNER", weeklyStudyHours: 7, preferredLearningStyle: "HANDS_ON", timezone: "Africa/Accra" });
 });
+
+
+test("assigned instructor can independently approve another lecturer's graded submission", async ({ page }) => {
+  let pending = true;
+  const course = { id: "moderation-course-1", slug: "moderation-course", year: 2, discipline: "Engineering", title: "Engineering Design Studio", description: "Design.", lessons: [] };
+  const submission = {
+    id: "moderation-submission-1", content: "A documented practical solution with test results.", score: 8, moderationStatus: "PENDING",
+    learner: { id: "learner-1", name: "Ama Student", email: "ama@example.test" },
+    grader: { id: "grader-1", name: "Dr. Original Marker", email: "grader@example.test" },
+    assignment: { id: "assignment-1", title: "Design report", maxPoints: 10, course: { id: course.id, title: course.title, discipline: course.discipline, year: course.year } },
+    attachments: []
+  };
+  await page.addInitScript(() => {
+    localStorage.setItem("nova_token", "test-moderator-token");
+    localStorage.setItem("nova_user", JSON.stringify({ id: "moderator-1", name: "Dr. Second Marker", email: "moderator@example.test", role: "INSTRUCTOR" }));
+  });
+  await page.route("**/api/auth/me", route => route.fulfill({ json: { user: { id: "moderator-1", name: "Dr. Second Marker", email: "moderator@example.test", role: "INSTRUCTOR" } } }));
+  await page.route("**/api/instructor/courses", route => route.fulfill({ json: { courses: [course] } }));
+  await page.route("**/api/instructor/moderation", route => route.fulfill({ json: { submissions: pending ? [submission] : [] } }));
+  await page.route("**/api/instructor/submissions/moderation-submission-1/moderation", async route => {
+    const body = route.request().postDataJSON();
+    expect(body.decision).toBe("APPROVE");
+    expect(body.feedback.length).toBeGreaterThanOrEqual(20);
+    pending = false;
+    await route.fulfill({ json: { submission: { ...submission, moderationStatus: "APPROVED", moderatedById: "moderator-1", moderationFeedback: body.feedback } } });
+  });
+  await page.route("**/api/instructor/evidence", route => route.fulfill({ json: { evidence: [] } }));
+  await page.route("**/api/instructor/submissions", route => route.fulfill({ json: { submissions: [] } }));
+
+  await page.goto("/");
+  await page.getByRole("button", { name: /Course management/ }).click();
+  await expect(page.getByText("Independent lecturer moderation")).toBeVisible();
+  await expect(page.getByText("Dr. Original Marker")).toBeVisible();
+  await page.getByLabel("Independent moderation rationale").fill("The published rubric has been applied consistently and the score is supported by the submitted evidence.");
+  await page.getByRole("button", { name: "Approve grade" }).click();
+  await expect(page.getByText("Independent moderation approved. The grade is now released to the learner.")).toBeVisible();
+});

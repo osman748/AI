@@ -516,13 +516,13 @@ app.post("/api/instructor/courses/:courseId/lessons", authenticate, allowRoles("
 }));
 
 app.post("/api/instructor/courses/:courseId/assignments", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
-  const parsed = z.object({ title: z.string().trim().min(3).max(180), instructions: z.string().trim().min(10).max(20000), maxPoints: z.number().int().min(1).max(10000).default(100), dueAt: z.string().datetime().optional(), published: z.boolean().default(false) }).safeParse(req.body);
+  const parsed = z.object({ title: z.string().trim().min(3).max(180), instructions: z.string().trim().min(10).max(20000), maxPoints: z.number().int().min(1).max(10000).default(100), dueAt: z.string().datetime().optional(), published: z.boolean().default(false), requiresModeration: z.boolean().default(false) }).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Invalid assignment details.", details: parsed.error.flatten() });
   const course = await prisma.course.findUnique({ where: { id: req.params.courseId }, select: { id: true } });
   if (!course) return res.status(404).json({ error: "Course not found." });
   if (!(await requireCourseManagement(req, res, course.id))) return;
   const assignment = await prisma.assignment.create({ data: { ...parsed.data, dueAt: parsed.data.dueAt ? new Date(parsed.data.dueAt) : null, courseId: course.id } });
-  await audit(req, "ASSIGNMENT_CREATED", "Assignment", assignment.id);
+  await audit(req, "ASSIGNMENT_CREATED", "Assignment", assignment.id, { requiresModeration: assignment.requiresModeration, maxPoints: assignment.maxPoints });
   return res.status(201).json({ assignment });
 }));
 
@@ -623,7 +623,7 @@ app.get("/api/me/dashboard", authenticate, asyncRoute(async (req, res) => {
       orderBy: { enrolledAt: "desc" }
     }),
     prisma.lessonProgress.findMany({ where: { userId, completed: true }, include: { lesson: { select: { id: true, title: true, courseId: true, course: { select: { title: true, year: true } } } } }, orderBy: { updatedAt: "desc" } }),
-    prisma.submission.findMany({ where: { learnerId: userId }, include: { assignment: { select: { title: true, maxPoints: true, course: { select: { title: true, year: true } } } } }, orderBy: { submittedAt: "desc" }, take: 20 }),
+    prisma.submission.findMany({ where: { learnerId: userId }, include: { assignment: { select: { title: true, maxPoints: true, requiresModeration: true, course: { select: { title: true, year: true } } } } }, orderBy: { submittedAt: "desc" }, take: 20 }),
     prisma.quizAttempt.findMany({ where: { userId }, include: { quiz: { select: { title: true, course: { select: { title: true, year: true } } } }, answers: { include: { question: { select: { prompt: true, explanation: true, correctAnswer: true, position: true } } } } }, orderBy: { submittedAt: "desc" }, take: 20 }),
     prisma.lessonEvidence.findMany({ where: { userId }, include: { lesson: { select: { id: true, title: true, course: { select: { id: true, title: true, year: true } } } }, reviewer: { select: { name: true } } }, orderBy: { submittedAt: "desc" }, take: 50 }),
     prisma.lessonEvidence.findMany({ where: { userId, status: "ACCEPTED" }, select: { lessonId: true }, distinct: ["lessonId"] })
@@ -641,7 +641,8 @@ app.get("/api/me/dashboard", authenticate, asyncRoute(async (req, res) => {
     assessments: e.course._count.assignments + e.course._count.quizzes
   }));
   const mastered = await prisma.lessonMastery.findMany({ where: { userId }, include: { lesson: { select: { id: true, title: true, courseId: true, course: { select: { title: true, year: true, slug: true } } } } }, orderBy: { demonstratedAt: "desc" } });
-  return res.json({ courseProgress, progress, submissions, quizAttempts, evidence, mastered });
+  return res.json({ courseProgress, progress, submissions: submissions.map(item => ({ ...item, gradePending: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED", score: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.score, feedback: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.feedback,
+    moderationFeedback: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.moderationFeedback })), quizAttempts, evidence, mastered });
 }));
 
 app.post("/api/courses/:courseId/lessons/:position/complete", authenticate, asyncRoute(async (req, res) => {
@@ -804,14 +805,20 @@ app.post("/api/assignments/:assignmentId/submissions", authenticate, asyncRoute(
 app.get("/api/me/submissions", authenticate, asyncRoute(async (req, res) => {
   const submissions = await prisma.submission.findMany({
     where: { learnerId: req.user!.id },
-    include: { assignment: { select: { title: true, maxPoints: true, course: { select: { title: true, year: true } } } } },
+    include: { assignment: { select: { title: true, maxPoints: true, requiresModeration: true, course: { select: { title: true, year: true } } } } },
     orderBy: { submittedAt: "desc" }
   });
-  return res.json({ submissions });
+  return res.json({ submissions: submissions.map(item => ({
+    ...item,
+    gradePending: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED",
+    score: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.score,
+    feedback: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.feedback,
+    moderationFeedback: item.assignment.requiresModeration && item.moderationStatus !== "APPROVED" ? null : item.moderationFeedback
+  })) });
 }));
 
 app.get("/api/instructor/submissions", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
-  const submissions = await prisma.submission.findMany({ where: req.user!.role === "ADMIN" ? {} : { assignment: { course: { instructorAssignments: { some: { instructorId: req.user!.id } } } } }, include: { learner: { select: { id: true, name: true, email: true } }, assignment: { select: { id: true, title: true, maxPoints: true, course: { select: { title: true } } } } }, orderBy: { submittedAt: "asc" } });
+  const submissions = await prisma.submission.findMany({ where: req.user!.role === "ADMIN" ? {} : { assignment: { course: { instructorAssignments: { some: { instructorId: req.user!.id } } } } }, include: { learner: { select: { id: true, name: true, email: true } }, grader: { select: { id: true, name: true, email: true } }, moderator: { select: { id: true, name: true, email: true } }, assignment: { select: { id: true, title: true, maxPoints: true, requiresModeration: true, course: { select: { title: true, discipline: true, year: true } } } } }, orderBy: { submittedAt: "asc" } });
   const attachmentIds = [...new Set(submissions.flatMap(item => item.attachmentIds))];
   const assets = attachmentIds.length ? await prisma.fileAsset.findMany({ where: { id: { in: attachmentIds } }, select: { id: true, fileName: true, contentType: true, sizeBytes: true } }) : [];
   const assetById = new Map(assets.map(asset => [asset.id, asset]));
@@ -824,9 +831,74 @@ app.post("/api/instructor/submissions/:submissionId/grade", authenticate, allowR
   const existing = await prisma.submission.findUnique({ where: { id: req.params.submissionId }, include: { assignment: true } });
   if (!existing) return res.status(404).json({ error: "Submission not found." });
   if (!(await requireCourseManagement(req, res, existing.assignment.courseId))) return;
+  if (existing.moderationStatus === "PENDING") return res.status(409).json({ error: "This grade is awaiting independent moderation and cannot be changed until the second marker responds." });
+  if (existing.moderationStatus === "RETURNED" && existing.gradedById !== req.user!.id) return res.status(403).json({ error: "Only the original grader may revise a returned assessment." });
+  if (existing.moderationStatus === "APPROVED" && req.user!.role !== "ADMIN") return res.status(409).json({ error: "This grade has completed independent moderation. An administrator must reopen it through an audited academic review." });
   if (parsed.data.score > existing.assignment.maxPoints) return res.status(400).json({ error: "Score exceeds the assignment maximum." });
-  const submission = await prisma.submission.update({ where: { id: existing.id }, data: { score: parsed.data.score, feedback: parsed.data.feedback, status: "GRADED", gradedById: req.user!.id, gradedAt: new Date() } });
+  const submission = await prisma.submission.update({ where: { id: existing.id }, data: {
+    score: parsed.data.score, feedback: parsed.data.feedback, status: "GRADED", gradedById: req.user!.id, gradedAt: new Date(),
+    moderationStatus: existing.assignment.requiresModeration ? "PENDING" : "NOT_REQUIRED",
+    moderatedById: null, moderationFeedback: null, moderatedAt: null
+  } });
   await audit(req, "SUBMISSION_GRADED", "Submission", submission.id, { score: parsed.data.score });
+  if (existing.moderationStatus === "APPROVED" && req.user!.role === "ADMIN") {
+    const revoked = await prisma.certificate.updateMany({
+      where: { userId: existing.learnerId, courseId: existing.assignment.courseId, revokedAt: null },
+      data: { revokedAt: new Date() }
+    });
+    if (revoked.count) await audit(req, "CERTIFICATE_REVOKED_FOR_REASSESSMENT", "Course", existing.assignment.courseId, {
+      learnerId: existing.learnerId, submissionId: existing.id, reason: "An independently moderated assessment was reopened for reassessment."
+    });
+  }
+  return res.json({ submission });
+}));
+
+app.get("/api/instructor/moderation", authenticate, allowRoles("INSTRUCTOR"), asyncRoute(async (req, res) => {
+  const submissions = await prisma.submission.findMany({
+    where: {
+      status: "GRADED",
+      moderationStatus: "PENDING",
+      gradedById: { not: req.user!.id },
+      assignment: { requiresModeration: true, course: { instructorAssignments: { some: { instructorId: req.user!.id } } } }
+    },
+    include: {
+      learner: { select: { id: true, name: true, email: true } },
+      grader: { select: { id: true, name: true, email: true } },
+      assignment: { select: { id: true, title: true, instructions: true, maxPoints: true, course: { select: { id: true, title: true, discipline: true, year: true } } } }
+    },
+    orderBy: { gradedAt: "asc" }
+  });
+  const attachmentIds = [...new Set(submissions.flatMap(item => item.attachmentIds))];
+  const assets = attachmentIds.length ? await prisma.fileAsset.findMany({ where: { id: { in: attachmentIds } }, select: { id: true, fileName: true, contentType: true, sizeBytes: true } }) : [];
+  const assetById = new Map(assets.map(asset => [asset.id, asset]));
+  return res.json({ submissions: submissions.map(item => ({ ...item, attachments: item.attachmentIds.map(id => assetById.get(id)).filter(Boolean) })) });
+}));
+
+app.patch("/api/instructor/submissions/:submissionId/moderation", authenticate, allowRoles("INSTRUCTOR"), asyncRoute(async (req, res) => {
+  const parsed = z.object({
+    decision: z.enum(["APPROVE", "RETURN"]),
+    feedback: z.string().trim().min(20).max(10000)
+  }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Choose approve or return and provide at least 20 characters of independent moderation feedback." });
+  const existing = await prisma.submission.findUnique({
+    where: { id: req.params.submissionId },
+    include: { assignment: true, grader: { select: { id: true, name: true } } }
+  });
+  if (!existing) return res.status(404).json({ error: "Submission not found." });
+  if (!(await requireCourseManagement(req, res, existing.assignment.courseId))) return;
+  if (!existing.assignment.requiresModeration || existing.status !== "GRADED" || existing.moderationStatus !== "PENDING") {
+    return res.status(409).json({ error: "This submission is not awaiting independent moderation." });
+  }
+  if (existing.gradedById === req.user!.id) return res.status(403).json({ error: "Independent moderation must be completed by a different instructor from the original grader." });
+  const moderationStatus = parsed.data.decision === "APPROVE" ? "APPROVED" : "RETURNED";
+  const submission = await prisma.submission.update({
+    where: { id: existing.id },
+    data: { moderationStatus, moderatedById: req.user!.id, moderationFeedback: parsed.data.feedback, moderatedAt: new Date() },
+    include: { learner: { select: { id: true, name: true, email: true } }, grader: { select: { id: true, name: true } } }
+  });
+  await audit(req, parsed.data.decision === "APPROVE" ? "SUBMISSION_MODERATION_APPROVED" : "SUBMISSION_MODERATION_RETURNED", "Submission", submission.id, {
+    graderId: existing.gradedById, moderationStatus, score: existing.score
+  });
   return res.json({ submission });
 }));
 
@@ -848,6 +920,29 @@ app.post("/api/courses/:courseId/certificate", authenticate, asyncRoute(async (r
   if (!course.lessons.length) return res.status(409).json({ error: "This programme has no published lessons to certify." });
   const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: req.user!.id, courseId: course.id } } });
   if (!enrollment && req.user!.role === "LEARNER") return res.status(403).json({ error: "Course enrolment required." });
+  const moderatedAssignments = await prisma.assignment.findMany({
+    where: { courseId: course.id, published: true, requiresModeration: true },
+    select: { id: true, title: true }
+  });
+  if (moderatedAssignments.length) {
+    const moderatedAssignmentIds = moderatedAssignments.map(item => item.id);
+    const learnerAttempts = await prisma.submission.findMany({
+      where: { learnerId: req.user!.id, assignmentId: { in: moderatedAssignmentIds } },
+      select: { assignmentId: true, status: true, moderationStatus: true, submittedAt: true },
+      orderBy: { submittedAt: "desc" }
+    });
+    const latestAttemptByAssignment = new Map<string, typeof learnerAttempts[number]>();
+    for (const attempt of learnerAttempts) if (!latestAttemptByAssignment.has(attempt.assignmentId)) latestAttemptByAssignment.set(attempt.assignmentId, attempt);
+    const pendingModerationAssignments = moderatedAssignments.filter(item => {
+      const latest = latestAttemptByAssignment.get(item.id);
+      return !latest || latest.status !== "GRADED" || latest.moderationStatus !== "APPROVED";
+    }).map(item => item.title);
+    if (pendingModerationAssignments.length) return res.status(409).json({
+      error: "Independent lecturer moderation is required for every moderated assignment before certificate issuance.",
+      pendingModerationAssignments
+    });
+  }
+
   const assessedLessons = course.lessons.filter(lesson => lesson.quiz?.published);
   const legacyLessons = course.lessons.filter(lesson => !lesson.quiz?.published);
   const legacyIds = legacyLessons.map(lesson => lesson.id);
@@ -964,7 +1059,7 @@ app.get("/api/files/:fileId/content", authenticate, asyncRoute(async (req, res) 
   if (!asset) return res.status(404).json({ error: "File not found." });
   let permitted = asset.ownerId === req.user!.id || req.user!.role === "ADMIN";
   if (!permitted && req.user!.role === "INSTRUCTOR") {
-    permitted = Boolean(await prisma.submission.findFirst({ where: { attachmentIds: { has: asset.id } }, select: { id: true } }));
+    permitted = Boolean(await prisma.submission.findFirst({ where: { attachmentIds: { has: asset.id }, assignment: { course: { instructorAssignments: { some: { instructorId: req.user!.id } } } } }, select: { id: true } }));
   }
   if (!permitted) return res.status(403).json({ error: "You cannot download this file." });
   try {

@@ -10,6 +10,7 @@ const base = `http://127.0.0.1:${port}`;
 const suffix = Date.now().toString(36);
 const learnerEmail = `nova-learner-${suffix}@example.test`;
 const instructorEmail = `nova-instructor-${suffix}@example.test`;
+const moderatorEmail = `nova-moderator-${suffix}@example.test`;
 const password = "NovaIntegrationPass123!";
 const storedObjects = new Map();
 const deliveredMail = [];
@@ -112,6 +113,7 @@ async function runMaintenanceScript(script) {
 
 let learnerId;
 let instructorId;
+let moderatorId;
 let outsiderId;
 let completedUserId;
 let courseId;
@@ -129,7 +131,7 @@ try {
   const openapi = await request("/api/openapi.json");
   assert(openapi.openapi === "3.1.0" && openapi.info?.title === "Nova Learning Platform API", "The public OpenAPI endpoint must serve the Nova API contract.");
   const documentedOperations = Object.values(openapi.paths || {}).reduce((count, path) => count + Object.keys(path).filter(method => ["get", "post", "put", "patch", "delete"].includes(method)).length, 0);
-  assert(documentedOperations === 81, "The OpenAPI contract must document all 81 public and protected REST operations; found " + documentedOperations + ".");
+  assert(documentedOperations === 83, "The OpenAPI contract must document all 83 public and protected REST operations; found " + documentedOperations + ".");
 
   const readiness = await request("/api/health/ready");
   assert(readiness.features?.privateStorageVerified === true, "The API must verify its S3-compatible object-storage connection during startup.");
@@ -153,11 +155,16 @@ try {
   const instructor = await request("/api/auth/register", { method: "POST", body: { name: "Nova Test Instructor", email: instructorEmail, password } });
   instructorId = instructor.user.id;
   const outsider = await request("/api/auth/register", { method: "POST", body: { name: "Nova Test Outsider", email: `nova-outsider-${suffix}@example.test`, password } });
+  const moderator = await request("/api/auth/register", { method: "POST", body: { name: "Nova Independent Moderator", email: moderatorEmail, password } });
+  moderatorId = moderator.user.id;
   outsiderId = outsider.user.id;
   await prisma.user.update({ where: { id: instructorId }, data: { role: "INSTRUCTOR" } });
+  await prisma.user.update({ where: { id: moderatorId }, data: { role: "INSTRUCTOR" } });
 
   const instructorLogin = await request("/api/auth/login", { method: "POST", body: { email: instructorEmail, password } });
   const instructorToken = instructorLogin.token;
+  const moderatorLogin = await request("/api/auth/login", { method: "POST", body: { email: moderatorEmail, password } });
+  const moderatorToken = moderatorLogin.token;
   const adminToken = outsider.token;
   const learnerToken = learner.token;
   const supportMailResult = await request("/api/support", { method: "POST", token: learnerToken, body: {
@@ -179,6 +186,7 @@ try {
   const forbiddenLesson = await fetch(base + `/api/instructor/courses/${courseId}/lessons`, { method: "POST", headers: { authorization: "Bearer " + instructorToken, "content-type": "application/json" }, body: JSON.stringify({ title: "Unauthorized lesson", summary: "This attempt must be rejected because the instructor has been unassigned." }) });
   assert(forbiddenLesson.status === 403, "An unassigned instructor must not create lessons in a course.");
   await request(`/api/admin/courses/${courseId}/instructors`, { method: "POST", token: adminToken, body: { instructorId } });
+  await request(`/api/admin/courses/${courseId}/instructors`, { method: "POST", token: adminToken, body: { instructorId: moderatorId } });
   const invalidAssignment = await fetch(base + `/api/admin/courses/${courseId}/instructors`, { method: "POST", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ instructorId: learner.user.id }) });
   assert(invalidAssignment.status === 400, "Administrators must not be able to assign learner accounts as instructors.");
   const reassignedProgrammes = await request("/api/instructor/courses", { token: instructorToken });
@@ -229,6 +237,8 @@ try {
   const completedWithdrawal = await fetch(base + `/api/admin/enrollments/${completedEnrollment.id}/status`, { method: "PATCH", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ status: "WITHDRAWN" }) });
   assert(completedWithdrawal.status === 409, "Administrators must not silently overwrite an academically completed enrolment.");
   await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
+
+
   const skippedProfile = await request("/api/me/profile", { token: outsider.token });
   assert(skippedProfile.onboardingRequired === true, "A second new learner must still require onboarding.");
   const skipResult = await request("/api/me/onboarding/skip", { method: "POST", token: outsider.token });
@@ -275,7 +285,10 @@ try {
     title: "Second integration lesson", summary: "A second published lesson for certificate evidence coverage.", body: "Second test lesson body.", published: true
   }});
   const assignment = await request(`/api/instructor/courses/${courseId}/assignments`, { method: "POST", token: instructorToken, body: {
-    title: "Integration assignment", instructions: "Write a short response to validate submission and grading.", maxPoints: 10, published: true
+    title: "Integration assignment", instructions: "Write a short response to validate submission and grading.", maxPoints: 10, published: true, requiresModeration: true
+  }});
+  const moderationAssignment = await request(`/api/instructor/courses/${courseId}/assignments`, { method: "POST", token: instructorToken, body: {
+    title: "Independent moderation assignment", instructions: "Submit a practical response that requires independent second-marker review.", maxPoints: 10, published: true, requiresModeration: true
   }});
   const attachmentAssignment = await request(`/api/instructor/courses/${courseId}/assignments`, { method: "POST", token: instructorToken, body: {
     title: "Document upload integration assignment", instructions: "Submit the supplied test document.", maxPoints: 10, published: true
@@ -364,6 +377,14 @@ try {
   assert(attempt.mastery?.lessonId === lesson.lesson.id && attempt.mastery.assessmentScore === 100, "A passing lesson quiz plus accepted practical evidence must award mastery.");
   const submission = await request(`/api/assignments/${assignment.assignment.id}/submissions`, { method: "POST", token: learnerToken, body: { content: "Integration test response." } });
   await request(`/api/instructor/submissions/${submission.submission.id}/grade`, { method: "POST", token: instructorToken, body: { score: 9, feedback: "Good test submission." } });
+  const selfModeration = await fetch(base + `/api/instructor/submissions/${submission.submission.id}/moderation`, { method: "PATCH", headers: { authorization: "Bearer " + instructorToken, "content-type": "application/json" }, body: JSON.stringify({ decision: "APPROVE", feedback: "The original grader cannot independently approve this score." }) });
+  assert(selfModeration.status === 403, "The original grader must not independently moderate their own assessment.");
+  const submissionModerationQueue = await request("/api/instructor/moderation", { token: moderatorToken });
+  assert(submissionModerationQueue.submissions?.some(item => item.id === submission.submission.id && item.grader.id === instructorId), "A different instructor assigned to the same programme must see the independent moderation queue.");
+  const approvedSubmission = await request(`/api/instructor/submissions/${submission.submission.id}/moderation`, { method: "PATCH", token: moderatorToken, body: { decision: "APPROVE", feedback: "The rubric has been applied consistently and the awarded score is justified." } });
+  assert(approvedSubmission.submission?.moderationStatus === "APPROVED" && approvedSubmission.submission.moderatedById === moderatorId, "Independent lecturer approval must be persisted with the second marker identity.");
+  const learnerApprovedGrade = await request("/api/me/submissions", { token: learnerToken });
+  assert(learnerApprovedGrade.submissions?.some(item => item.id === submission.submission.id && item.score === 9 && item.feedback === "Good test submission."), "A learner must receive the grade only after independent moderation approves it.");
   const dashboard = await request("/api/me/dashboard", { token: learnerToken });
   assert(dashboard.courseProgress?.some(item => item.courseId === courseId && item.totalLessons === 2 && item.acceptedEvidenceLessons === 2), "Learner dashboard did not include the enrolled programme.");
   assert(dashboard.quizAttempts?.length === 2 && dashboard.submissions?.length === 1, "Learner dashboard did not include assessment history.");
@@ -393,6 +414,30 @@ try {
   assert(fileSubmission.submission?.attachmentIds?.includes(fileRecord.asset.id), "A document-only assignment submission must persist its uploaded attachment.");
   const instructorDownload = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { headers: { Authorization: "Bearer " + instructorToken } });
   assert(instructorDownload.status === 200 && Buffer.from(await instructorDownload.arrayBuffer()).equals(expectedFileBytes), "The instructor must be able to download a learner document attached to a submitted assignment.");
+  const moderatorDownload = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { headers: { Authorization: "Bearer " + moderatorToken } });
+  assert(moderatorDownload.status === 200 && Buffer.from(await moderatorDownload.arrayBuffer()).equals(expectedFileBytes), "An independently assigned moderator must be able to inspect learner submission evidence.");
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "INSTRUCTOR" } });
+  const unassignedFileInstructorLogin = await request("/api/auth/login", { method: "POST", body: { email: `nova-outsider-${suffix}@example.test`, password } });
+  const unassignedInstructorDownload = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { headers: { Authorization: "Bearer " + unassignedInstructorLogin.token } });
+  assert(unassignedInstructorDownload.status === 403, "An instructor must not download submitted files from a course to which they are not assigned.");
+
+  const moderationSubmission = await request(`/api/assignments/${moderationAssignment.assignment.id}/submissions`, { method: "POST", token: learnerToken, body: { content: "The learner has provided a complete practical explanation for independent marking.", attachmentIds: [fileRecord.asset.id] } });
+  await request(`/api/instructor/submissions/${moderationSubmission.submission.id}/grade`, { method: "POST", token: instructorToken, body: { score: 8, feedback: "A sound response that needs one further explanation." } });
+  const moderationQueueWithEvidence = await request("/api/instructor/moderation", { token: moderatorToken });
+  assert(moderationQueueWithEvidence.submissions?.some(item => item.id === moderationSubmission.submission.id && item.attachments?.some(file => file.id === fileRecord.asset.id)), "The second marker must receive private attachment metadata with the assessment.");
+  const unassignedModerationQueue = await request("/api/instructor/moderation", { token: unassignedFileInstructorLogin.token });
+  assert(!unassignedModerationQueue.submissions?.some(item => item.id === moderationSubmission.submission.id), "Instructors must not discover moderation work from courses to which they are not assigned.");
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
+  const returnedSubmission = await request(`/api/instructor/submissions/${moderationSubmission.submission.id}/moderation`, { method: "PATCH", token: moderatorToken, body: { decision: "RETURN", feedback: "Please explain the test coverage and justify the conclusion against the published rubric." } });
+  assert(returnedSubmission.submission?.moderationStatus === "RETURNED", "The independent marker must be able to return work to the original grader.");
+  const hiddenReturnedGrade = await request("/api/me/submissions", { token: learnerToken });
+  assert(hiddenReturnedGrade.submissions?.some(item => item.id === moderationSubmission.submission.id && item.score === null && item.feedback === null && item.gradePending === true && item.moderationFeedback === null), "Learners must not see an unapproved grade or internal moderation rationale.");
+  const wrongRegrader = await fetch(base + `/api/instructor/submissions/${moderationSubmission.submission.id}/grade`, { method: "POST", headers: { authorization: "Bearer " + moderatorToken, "content-type": "application/json" }, body: JSON.stringify({ score: 9, feedback: "Only the original grader may revise this returned work." }) });
+  assert(wrongRegrader.status === 403, "A second marker must not regrade work returned to the original grader.");
+  await request(`/api/instructor/submissions/${moderationSubmission.submission.id}/grade`, { method: "POST", token: instructorToken, body: { score: 9, feedback: "Revised with a clearer explanation of test coverage." } });
+  const regradedQueue = await request("/api/instructor/moderation", { token: moderatorToken });
+  assert(regradedQueue.submissions?.some(item => item.id === moderationSubmission.submission.id), "A regraded returned submission must re-enter the independent moderation queue.");
+
   const attachedDelete = await fetch(base + "/api/files/" + fileRecord.asset.id, { method: "DELETE", headers: { Authorization: "Bearer " + learnerToken } });
   assert(attachedDelete.status === 409, "A document attached to submitted work must not be deletable.");
   const outsiderUploadBytes = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { method: "PUT", headers: { Authorization: "Bearer " + outsider.token, "content-type": "application/octet-stream" }, body: Buffer.alloc(1234, "x") });
@@ -414,10 +459,27 @@ try {
   assert(deliveredMail.length === 3 && deliveredMail[2].to === supportEmail && deliveredMail[2].subject.includes("Upload test"), "The support ticket must be delivered to the configured support inbox.");
   const progress = await request(`/api/courses/${courseId}/lessons/1/complete`, { method: "POST", token: learnerToken });
   assert(progress.progress?.completed === true, "Lesson completion did not persist.");
+  const moderationBlockedCertificate = await fetch(base + `/api/courses/${courseId}/certificate`, { method: "POST", headers: { Authorization: "Bearer " + learnerToken } });
+  const moderationBlockedBody = await moderationBlockedCertificate.json();
+  assert(moderationBlockedCertificate.status === 409 && moderationBlockedBody.pendingModerationAssignments?.includes("Independent moderation assignment"), "Certificate issuance must remain blocked until every required assignment receives independent approval.");
+  const approvedReturnedSubmission = await request(`/api/instructor/submissions/${moderationSubmission.submission.id}/moderation`, { method: "PATCH", token: moderatorToken, body: { decision: "APPROVE", feedback: "The revised response now addresses the rubric and the evidence supports the awarded score." } });
+  assert(approvedReturnedSubmission.submission?.moderationStatus === "APPROVED", "The independent moderator must be able to approve the revised assessment.");
   const certificate = await request(`/api/courses/${courseId}/certificate`, { method: "POST", token: learnerToken });
   assert(certificate.certificate?.certificateNumber?.startsWith("NOVA-"), "Course completion certificate was not issued.");
   const verified = await request(`/api/certificates/${certificate.certificate.certificateNumber}/verify`);
   assert(verified.valid === true && verified.certificate.learnerName === "Nova Test Learner", "Public certificate verification failed.");
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "ADMIN" } });
+  const adminRegrade = await request(`/api/instructor/submissions/${submission.submission.id}/grade`, { method: "POST", token: adminToken, body: { score: 8, feedback: "Administrator reopened the assessment for independent reassessment." } });
+  assert(adminRegrade.submission?.moderationStatus === "PENDING", "An administrator reopening an approved grade must return it to independent moderation.");
+  const revokedCertificate = await request(`/api/certificates/${certificate.certificate.certificateNumber}/verify`);
+  assert(revokedCertificate.valid === false && revokedCertificate.certificate.revokedAt, "A certificate must be revoked when an administrator reopens an approved assessment.");
+  const reapprovedGrade = await request(`/api/instructor/submissions/${submission.submission.id}/moderation`, { method: "PATCH", token: moderatorToken, body: { decision: "APPROVE", feedback: "The reassessed score is supported by the rubric and the learner's submitted evidence." } });
+  assert(reapprovedGrade.submission?.moderationStatus === "APPROVED", "The moderator must be able to approve an administrator-reopened assessment.");
+  const moderationReissuedCertificate = await request(`/api/courses/${courseId}/certificate`, { method: "POST", token: learnerToken });
+  assert(moderationReissuedCertificate.certificate?.certificateNumber === certificate.certificate.certificateNumber, "The certificate should become valid again after all reopened assessments are independently approved.");
+  const moderationReverifiedCertificate = await request(`/api/certificates/${certificate.certificate.certificateNumber}/verify`);
+  assert(moderationReverifiedCertificate.valid === true, "Certificate verification must reflect re-approval after reassessment.");
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
   const revokedEvidence = await request("/api/instructor/evidence/" + duplicateEvidence.evidence.id + "/review", { method: "PATCH", token: instructorToken, body: { status: "RETURNED", score: 0, feedback: "Revoke the final qualifying practical evidence for the certificate test." } });
   assert(revokedEvidence.mastery === null, "Returning the final approved practical evidence must revoke lesson mastery.");
   const invalidCertificate = await request("/api/certificates/" + certificate.certificate.certificateNumber + "/verify");
@@ -529,6 +591,7 @@ try {
   if (courseId) await prisma.course.deleteMany({ where: { id: courseId } }).catch(() => {});
   if (learnerId) await prisma.user.deleteMany({ where: { id: learnerId } }).catch(() => {});
   if (instructorId) await prisma.user.deleteMany({ where: { id: instructorId } }).catch(() => {});
+  if (moderatorId) await prisma.user.deleteMany({ where: { id: moderatorId } }).catch(() => {});
   if (outsiderId) await prisma.user.deleteMany({ where: { id: outsiderId } }).catch(() => {});
   if (completedUserId) await prisma.user.deleteMany({ where: { id: completedUserId } }).catch(() => {});
   server.kill("SIGTERM");
