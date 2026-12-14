@@ -128,7 +128,7 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 
 **Self-check answer:** If two fermions occupy the same one-particle state, exchange leaves the state unchanged while antisymmetry requires its negative, forcing the state to vanish.
 
-**Study references:** MIT OCW 8.05; OpenStax University Physics Volume 3. Verify edition, lecture coverage and item-level reuse licence.
+**Study references:** MIT OCW 8.05: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/; OpenStax University Physics Volume 3: https://openstax.org/details/books/university-physics-volume-3. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 
@@ -148,7 +148,7 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 
 **Self-check answer:** The anticommutation algebra and Pauli exclusion restrict a single fermionic mode to occupation zero or one.
 
-**Study references:** MIT OCW 8.05; NIST DLMF. Verify edition, lecture coverage and item-level reuse licence.
+**Study references:** MIT OCW 8.05: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/; NIST DLMF: https://dlmf.nist.gov/. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 
@@ -248,7 +248,7 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 
 **Self-check answer:** The density of states and infrared behaviour change with dimension, altering whether a macroscopic ground-state occupation occurs at finite temperature.
 
-**Study references:** MIT OCW 8.044; NIST DLMF. Verify edition, lecture coverage and item-level reuse licence.
+**Study references:** MIT OCW 8.044: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; NIST DLMF: https://dlmf.nist.gov/. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 
@@ -268,7 +268,7 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 
 **Self-check answer:** Near criticality, large-scale fluctuations dominate and many microscopic details become irrelevant under renormalisation-group ideas.
 
-**Study references:** MIT OCW 8.044; NIST DLMF. Verify edition, lecture coverage and item-level reuse licence.
+**Study references:** MIT OCW 8.044: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; NIST DLMF: https://dlmf.nist.gov/. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 
@@ -288,7 +288,7 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 
 **Self-check answer:** Successive observations share information; uncertainty estimates must account for autocorrelation and effective sample size.
 
-**Study references:** MIT OCW 8.044; NIST DLMF. Verify edition, lecture coverage and item-level reuse licence.
+**Study references:** MIT OCW 8.044: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; NIST DLMF: https://dlmf.nist.gov/. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 
@@ -328,7 +328,7 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 
 **Self-check answer:** It explains suppression of interference in reduced descriptions but does not by itself resolve all interpretive questions about definite outcomes.
 
-**Study references:** MIT OCW 8.05; IBM Quantum learning. Verify edition, lecture coverage and item-level reuse licence.
+**Study references:** MIT OCW 8.05: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/; IBM Quantum learning: https://learning.quantum.ibm.com/. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 
