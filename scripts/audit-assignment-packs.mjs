@@ -7,7 +7,7 @@ const instructions = source.split("\n").filter(line => line.trimStart().startsWi
 const required = ["Purpose and task","Required submission","Academic standards","Resources and access","Assessment rubric (100 points)","Accessibility and integrity"];
 
 const yearTwoSource = await readFile("platform/api/prisma/year-two-assignment-packs.ts", "utf8");
-const yearTwoEntries = [...yearTwoSource.matchAll(/^  "([^"]+)": \{ title: ("(?:[^"\\\\]|\\\\.)*"), instructions: ("(?:[^"\\\\]|\\\\.)*") \},$/gm)].map(match => ({ key: match[1], title: JSON.parse(match[2]), instructions: JSON.parse(match[3]) }));
+const yearTwoEntries = yearTwoSource.split("\n").filter(line => line.startsWith("  \"")).map(line => { const match = line.match(/^  "([^"]+)": \\{ title: (".*"), instructions: (".*") \\},$/); return match ? { key: match[1], title: JSON.parse(match[2]), instructions: JSON.parse(match[3]) } : null; }).filter(Boolean);
 
 let failed = false;
 if (keys.length !== 40 || new Set(keys).size !== 40) { console.error("Expected 40 unique faculty/year assignment keys; found " + keys.length); failed = true; }
