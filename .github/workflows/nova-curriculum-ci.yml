@@ -44,3 +44,41 @@ jobs:
           python3 -m py_compile lessons/computer-science/digital-forensics/labs/case01_analyze.py
           python3 lessons/computer-science/digital-forensics/labs/case01_analyze.py lessons/computer-science/digital-forensics/labs/CASE-01-SYNTHETIC-EVIDENCE.json --out /tmp/nova-case01-audit
           python3 -c 'import json,pathlib; p=pathlib.Path("/tmp/nova-case01-audit"); m=json.loads((p/"evidence_manifest.json").read_text()); assert m["event_count"] == 16, m; assert m["network_activity"] == "None. This parser performs offline file processing only."; assert (p/"normalised_timeline.csv").is_file(); print("Synthetic lab execution: PASS (16 events, manifest and timeline created).")'
+      - name: Test forensic parser reconciliation on incomplete and duplicate synthetic records
+        run: |
+          python3 - <<'PY'
+          import csv
+          import json
+          import pathlib
+          import subprocess
+          import tempfile
+
+          root = pathlib.Path("lessons/computer-science/digital-forensics/labs")
+          parser = root / "case01_analyze.py"
+          source = root / "CASE-01-SYNTHETIC-EVIDENCE.json"
+          original_bytes = source.read_bytes()
+          case = json.loads(original_bytes)
+          events = case["evidenceItems"][0]["events"]
+          events[0]["timestamp"] = None
+          events[2]["eventId"] = events[1]["eventId"]
+
+          with tempfile.TemporaryDirectory(prefix="nova-case01-regression-") as tmp:
+              tmp = pathlib.Path(tmp)
+              mutated = tmp / "mutated.json"
+              out = tmp / "output"
+              mutated.write_text(json.dumps(case), encoding="utf-8")
+              subprocess.run(["python3", str(parser), str(mutated), "--out", str(out)], check=True, capture_output=True, text=True)
+              manifest = json.loads((out / "evidence_manifest.json").read_text(encoding="utf-8"))
+              with (out / "normalised_timeline.csv").open(newline="", encoding="utf-8") as stream:
+                  rows = list(csv.DictReader(stream))
+              assert manifest["processing_status"] == "completed_with_warnings", manifest
+              assert manifest["source_event_count"] == 16, manifest
+              assert manifest["processed_event_count"] == 15, manifest
+              assert manifest["skipped_event_count"] == 1, manifest
+              assert manifest["duplicate_event_ids"] == ["EP-002"], manifest
+              assert sum(row["event_id"] == "EP-002" for row in rows) == 2, rows
+              assert any("missing or non-string timestamp" in item["reason"] for item in manifest["skipped_events"]), manifest
+              assert manifest["warning_count"] >= 2, manifest
+          assert source.read_bytes() == original_bytes, "The original synthetic evidence file was modified."
+          print("Parser reconciliation regression: PASS (missing timestamp disclosed, duplicate retained and flagged, original unchanged).")
+          PY
