@@ -98,6 +98,8 @@ model User {
   forumReplies   ForumReply[]
   forumReports   ForumReport[] @relation("ForumReporter")
   moderatedForumReports ForumReport[] @relation("ForumModerator")
+  forumAppeals ForumAppeal[] @relation("ForumAppealAppellant")
+  reviewedForumAppeals ForumAppeal[] @relation("ForumAppealReviewer")
   learnerProfile LearnerProfile?
   admissionApplications AdmissionApplication[] @relation("AdmissionApplicant")
   reviewedAdmissionApplications AdmissionApplication[] @relation("AdmissionReviewer")
