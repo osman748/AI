@@ -847,18 +847,28 @@ const forumFacultySpaces = [
   { slug: "physical-sciences", name: "Physical Sciences", kind: "FACULTY", description: "Physics, chemistry, materials, experiments and computational science." },
   { slug: "social-sciences", name: "Social Sciences", kind: "FACULTY", description: "Sociology, psychology, economics, politics, public policy and research methods." }
 ];
+let forumCategoriesPromise: Promise<void> | null = null;
 async function ensureForumCategories() {
-  for (const category of forumFacultySpaces) {
-    await prisma.forumCategory.upsert({ where: { slug: category.slug }, create: category, update: { name: category.name, description: category.description, kind: category.kind } });
-  }
-  const courses = await prisma.course.findMany({ select: { id: true, slug: true, title: true, discipline: true } });
-  for (const course of courses) {
-    const slug = "course-" + course.slug;
-    await prisma.forumCategory.upsert({
-      where: { slug },
-      create: { slug, name: course.title + " — Course discussion", kind: "COURSE", courseId: course.id, description: "Questions, explanations and peer learning for " + course.title + " (" + course.discipline + ")." },
-      update: { name: course.title + " — Course discussion", description: "Questions, explanations and peer learning for " + course.title + " (" + course.discipline + ")." }
-    });
+  if (forumCategoriesPromise) return forumCategoriesPromise;
+  forumCategoriesPromise = (async () => {
+    for (const category of forumFacultySpaces) {
+      await prisma.forumCategory.upsert({ where: { slug: category.slug }, create: category, update: { name: category.name, description: category.description, kind: category.kind } });
+    }
+    const courses = await prisma.course.findMany({ select: { id: true, slug: true, title: true, discipline: true } });
+    for (const course of courses) {
+      const slug = "course-" + course.slug;
+      await prisma.forumCategory.upsert({
+        where: { slug },
+        create: { slug, name: course.title + " — Course discussion", kind: "COURSE", courseId: course.id, description: "Questions, explanations and peer learning for " + course.title + " (" + course.discipline + ")." },
+        update: { name: course.title + " — Course discussion", description: "Questions, explanations and peer learning for " + course.title + " (" + course.discipline + ")." }
+      });
+    }
+  })();
+  try {
+    await forumCategoriesPromise;
+  } catch (error) {
+    forumCategoriesPromise = null;
+    throw error;
   }
 }
 const forumThreadSchema = z.object({ title: z.string().trim().min(5).max(160), body: z.string().trim().min(10).max(12000) });
@@ -1121,4 +1131,12 @@ app.use((err: unknown, _req: express.Request, res: express.Response, _next: expr
   return res.status(500).json({ error: "Unexpected server error." });
 });
 
-void verifyPrivateStorage().finally(() => app.listen(port, () => console.log(`Nova API listening on :${port}`)));
+void verifyPrivateStorage().finally(async () => {
+  try {
+    await ensureForumCategories();
+    console.log("Nova discussion spaces initialized.");
+  } catch (error) {
+    console.error("Nova discussion-space initialization failed; authenticated forum requests will retry it.", error);
+  }
+  app.listen(port, () => console.log(`Nova API listening on :${port}`));
+});
