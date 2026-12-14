@@ -415,7 +415,7 @@ try {
   const moderatorDownload = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { headers: { Authorization: "Bearer " + moderatorToken } });
   assert(moderatorDownload.status === 200 && Buffer.from(await moderatorDownload.arrayBuffer()).equals(expectedFileBytes), "An independently assigned moderator must be able to inspect learner submission evidence.");
   await prisma.user.update({ where: { id: outsiderId }, data: { role: "INSTRUCTOR" } });
-  const unassignedInstructorLogin = await request("/api/auth/login", { method: "POST", body: { email: `nova-outsider-${suffix}@example.test`, password } });
+  const unassignedFileInstructorLogin = await request("/api/auth/login", { method: "POST", body: { email: `nova-outsider-${suffix}@example.test`, password } });
   const unassignedInstructorDownload = await fetch(base + "/api/files/" + fileRecord.asset.id + "/content", { headers: { Authorization: "Bearer " + unassignedInstructorLogin.token } });
   assert(unassignedInstructorDownload.status === 403, "An instructor must not download submitted files from a course to which they are not assigned.");
   await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
@@ -423,7 +423,7 @@ try {
   await request(`/api/instructor/submissions/${moderationSubmission.submission.id}/grade`, { method: "POST", token: instructorToken, body: { score: 8, feedback: "A sound response that needs one further explanation." } });
   const moderationQueueWithEvidence = await request("/api/instructor/moderation", { token: moderatorToken });
   assert(moderationQueueWithEvidence.submissions?.some(item => item.id === moderationSubmission.submission.id && item.attachments?.some(file => file.id === fileRecord.asset.id)), "The second marker must receive private attachment metadata with the assessment.");
-  const unassignedModerationQueue = await request("/api/instructor/moderation", { token: unassignedInstructorLogin.token });
+  const unassignedModerationQueue = await request("/api/instructor/moderation", { token: unassignedFileInstructorLogin.token });
   assert(!unassignedModerationQueue.submissions?.some(item => item.id === moderationSubmission.submission.id), "Instructors must not discover moderation work from courses to which they are not assigned.");
   const returnedSubmission = await request(`/api/instructor/submissions/${moderationSubmission.submission.id}/moderation`, { method: "PATCH", token: moderatorToken, body: { decision: "RETURN", feedback: "Please explain the test coverage and justify the conclusion against the published rubric." } });
   assert(returnedSubmission.submission?.moderationStatus === "RETURNED", "The independent marker must be able to return work to the original grader.");
