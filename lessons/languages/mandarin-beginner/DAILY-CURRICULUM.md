@@ -19,8 +19,8 @@
 ## Day 2: Four tones and neutral tone
 
 **Learning outcomes:** Recognise the four lexical tones and neutral tone; explain why tone changes meaning.  
-**Core study:** Mandarin uses lexical tone. The four main tones are conventionally represented by mā (high level), má (rising), mǎ (falling-rising) and mà (falling); an unmarked syllable may be neutral-toned depending on the word and context. Tone is part of the word, not an emotional decoration. Tone sandhi changes pronunciation in defined contexts; learn the underlying tone and the spoken surface form.  
-**Worked application:** Compare the same syllable with different tone marks and identify how meaning can change. Use teacher-reviewed examples rather than relying on a single English approximation.  
+**Core study:** Mandarin uses lexical tone. The four main tones are conventionally represented by mā (high level), má (rising), mǎ (falling-rising) and mà (falling); an unmarked syllable may be neutral-toned depending on the word and context. Tone is part of the word, not an emotional decoration. Tone sandhi changes pronunciation in defined contexts. A familiar example is 你好: the underlying tones are nǐ + hǎo, but the first third tone is pronounced with a rising contour before another third tone. 不 is commonly pronounced bú before a fourth-tone syllable (for example 不去 is bú qù); 一 also changes tone according to its following context. Learn both the underlying tone and the spoken surface form.  
+**Worked application:** Compare the same syllable with different tone marks and identify how meaning can change. Practise the third-tone sequence in 你好 and compare the written tone marks with the spoken sandhi form. Use teacher-reviewed examples rather than relying on a single English approximation.  
 **Guided practice:** Tone identification, tone-pair listening and short recording with feedback.  
 **Independent practice:** Practise a reviewed set for five minutes daily and note which contrasts remain unclear.  
 **Check:** Why is tone accuracy important in Mandarin?  
