@@ -584,6 +584,11 @@ Apply forward Euler to y'=−λy with λ>0. The update is y_(n+1)=(1−hλ)y_n. 
 **Evidence:** Submit a proof or derivation, a worked calculation and a short note identifying one assumption or numerical limitation.
 
 
+**Second worked example — exact algebra with a numerical verification:**
+
+Consider the symmetric matrix A=[[4,1],[1,3]] and b=(1,2)ᵀ. Solving Ax=b exactly gives x=(1/11,7/11)ᵀ. The leading principal minors are 4 and 11, so A is positive definite and admits a Cholesky factorisation. A numerical solver should reproduce the exact solution to the stated precision; verify this by computing the residual r=b−Ax and reporting ||r||₂. The algebraic argument establishes existence and uniqueness, while the residual and conditioning analysis assess the computed approximation. These are complementary forms of evidence, not interchangeable proofs.
+
+**Capstone synthesis:** State which part of the project is an abstract-algebraic or linear-algebraic theorem, which part is a numerical algorithm, and which part is an empirical check. Explain the assumptions that make the method valid, identify one failure mode, and provide a reproducible record of the calculation. A strong defence can explain not only why the answer is correct, but also how the conclusion would change if positive definiteness, rank or numerical precision were lost.
 ## Integrated capstone
 
 Choose a mathematical structure or numerical problem that can be studied both theoretically and computationally. State the definitions, assumptions and field; prove one general property or theorem for the chosen setting; implement a reproducible computational experiment; compare exact and approximate results; analyse conditioning, convergence or structural limitations; and present a five-minute defence. Code and numerical output are supporting evidence, not a substitute for the proof.
