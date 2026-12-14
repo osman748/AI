@@ -31,8 +31,9 @@ These remain instructional drafts pending qualified faculty verification. All ei
 - [Biology — Year 4, 20-day teaching expansion](../../lessons/biology/year-4/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/biology/year-4/REVIEW-LOG.md)
 - [Arts & Humanities — Year 4, 20-day teaching expansion](../../lessons/arts-humanities/year-4/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/arts-humanities/year-4/REVIEW-LOG.md)
 - [Social Sciences — Year 4, 20-day teaching expansion](../../lessons/social-sciences/year-4/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/social-sciences/year-4/REVIEW-LOG.md)
+- [Business & Management — Year 4, 20-day teaching expansion](../../lessons/business-management/year-4/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/business-management/year-4/REVIEW-LOG.md)
 
-The dedicated Year 4 Mathematics, Physics, Engineering, Chemistry, Biology, Arts & Humanities and Social Sciences sequences are the import sources for their corresponding Year 4 courses. Business & Management Year 4 remains on the interdisciplinary sequence pending its faculty-specific expansion.
+All eight Year 4 faculty sequences now have dedicated teaching expansions and importer mappings.
 
 ## Additional faculties — Years 3–7
 
