@@ -23,3 +23,21 @@
 The programme is structurally complete as a 20-day final-year research/capstone instructional draft. It is not an approved thesis handbook, accredited qualification or substitute for supervision. A qualified faculty supervisor must approve the research question, methods, sources, assessment and project risk before learners begin substantive field, laboratory, archival or organisational work.
 
 **Outstanding human checks:** independent subject-specialist review; project-by-project ethics/safety/legal approval; source-by-source access verification; assessment moderation; accessibility testing; and institutional approval. No professional qualification or accreditation claim is made.
+
+
+## 14 December 2026 — substantive mathematics re-review
+
+### Pass 1 — mathematical correctness and assumptions
+- Rechecked the 20-day sequence after replacing the previous generic research template with mathematics-specific teaching.
+- Independently traced the main worked calculations and claims, including the logistic-map fixed points and derivative stability conditions; the induction proof for the sum of odd integers; the compactness and extreme-value counterexamples; the rank/null-space identifiability example; forward-Euler error values; the centred-difference truncation order; the two-state Markov stationary distribution; convex optimisation sensitivity; and the weak formulation of the one-dimensional Poisson problem.
+- Checked the stated boundaries between conjecture, finite computational evidence, proof, numerical approximation and model interpretation.
+- Checked that theorem applications state the relevant hypotheses, including completeness, compactness, convexity, self-map and boundary conditions where applicable.
+- Corrected the cross-discipline contamination found in the previous version: no chemical research question, compound, reagent or chemical capstone language remains in the Mathematics teaching sequence or assessment rubric.
+
+### Pass 2 — progression, assessment and research integrity
+- Checked the progression from research question and literature mapping through conjecture, theorem audit, model identifiability, numerical methods, stochastic processes, optimisation, PDEs, topology, software verification, research ethics, dissertation writing, peer review and defence.
+- Checked that each of the 20 days includes measurable learning outcomes, substantive mathematical instruction, a worked derivation or example, guided practice, independent mathematical work, an answer-backed formative check, two day-level references and evidence to retain.
+- Checked the capstone rubric now assesses mathematical understanding, proof strategy, verification, provenance, error/sensitivity analysis, research ethics and oral defence.
+- Checked that computational examples are not presented as proofs and that numerical claims require reproducibility, error analysis and independent checks.
+
+**Remaining release gates:** This is an AI-assisted internal academic review, not external peer review or faculty approval. A qualified mathematician must independently verify every theorem, proof, exercise solution, novelty claim and advanced topic; a second reviewer should solve the independent assignments; and a specialist accessibility reviewer must check mathematical notation and screen-reader support. Human reviewers must also confirm exact assigned chapters, publication versions, access terms and item-level licences. The course remains an instructional draft, not an accredited qualification or degree-equivalence claim.
