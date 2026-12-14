@@ -5760,6 +5760,84 @@
           }
         }
       }
+    },
+    "/api/me/academic-record": {
+      "get": {
+        "summary": "Get the authenticated learner's academic record",
+        "description": "Returns the learner's own enrolment history, lesson progress, demonstrated mastery, quiz attempts, moderated assignment results and course certificates. This is a Nova learning record, not an accredited transcript or degree statement.",
+        "tags": [
+          "Learner"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "csv"
+              ],
+              "default": "json"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Learner academic record or CSV export"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Learner role required"
+          }
+        }
+      }
+    },
+    "/api/admin/learners/{learnerId}/academic-record": {
+      "get": {
+        "summary": "View a learner's academic record",
+        "description": "Administrator-only access to an individual learner's enrolment, progress, mastery, assessment and certificate history. Access is audit logged.",
+        "tags": [
+          "Administration"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "learnerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Learner academic record"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Administrator role required"
+          },
+          "404": {
+            "description": "Learner not found"
+          }
+        }
+      }
     }
   }
 }
