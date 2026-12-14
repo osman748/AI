@@ -724,6 +724,6 @@ test("new learner completes first-time onboarding and reaches the classroom", as
   await page.getByLabel("How you prefer to learn").selectOption("HANDS_ON");
   await page.getByLabel("Time zone (optional)").fill("Africa/Accra");
   await page.getByRole("button", { name: "Save my learning preferences" }).click();
-  await expect(page.getByText("Your learner profile is saved. Your Nova classroom is ready.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Programming Foundations" })).toBeVisible();
   expect(savedProfile).toMatchObject({ intendedFaculty: "Computer Science", learningGoal: "CAREER_DEVELOPMENT", experienceLevel: "BEGINNER", weeklyStudyHours: 7, preferredLearningStyle: "HANDS_ON", timezone: "Africa/Accra" });
 });
