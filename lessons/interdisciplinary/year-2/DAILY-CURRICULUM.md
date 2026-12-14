@@ -266,6 +266,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Change the coordinate origin and show that the physical prediction remains invariant even though the component equations change.
 
 **Model-limit note:** The coordinate choice should simplify the equations without changing the physical prediction. State whether air resistance, frame acceleration or other forces are neglected and explain how each could alter the trajectory.
+
+**Reproducibility check:** Record the coordinate convention, equations, units, input values and model assumptions so the calculation can be independently repeated.
 ## Physics · Day 02: Rotational dynamics
 **Learning outcomes:** calculate torque and relate angular acceleration to moment of inertia.
 **Core study:** Torque depends on force, lever arm and angle. Rotational dynamics parallels translation but uses angular variables and moment of inertia.
@@ -286,6 +288,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare angular momentum about two reference points and explain which choice makes the calculation simplest.
 
 **Model-limit note:** A rigid-body model assumes internal deformation is negligible. State whether the body can be treated as rigid and identify when bearing friction, shaft flexibility or changing geometry matters.
+
+**Reproducibility check:** Record the coordinate convention, equations, units, input values and model assumptions so the calculation can be independently repeated.
 ## Physics · Day 03: Oscillations and resonance
 **Learning outcomes:** model simple harmonic motion and identify resonance conditions.
 **Core study:** Restoring forces proportional to displacement produce simple harmonic motion. Damping removes energy; driving can amplify response near resonance.
@@ -306,6 +310,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Estimate damping from a logarithmic decrement and compare it with the supplied damping coefficient.
 
 **Model-limit note:** The linear oscillator is a local approximation near equilibrium. Large displacement, nonlinear stiffness and amplitude-dependent damping can change frequency and waveform.
+
+**Reproducibility check:** Record the coordinate convention, equations, units, input values and model assumptions so the calculation can be independently repeated.
 ## Physics · Day 04: Waves and Fourier ideas
 **Learning outcomes:** relate wave speed, frequency and wavelength and interpret superposition.
 **Core study:** A travelling wave transports energy. Superposition explains interference; Fourier analysis represents complex periodic signals as component frequencies.
@@ -326,6 +332,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare two window functions and explain how spectral leakage affects a weak frequency component.
 
 **Model-limit note:** Fourier analysis assumes a finite sampled record and a chosen window. State sampling rate, record length and aliasing controls before assigning physical meaning to spectral peaks.
+
+**Reproducibility check:** Record the coordinate convention, equations, units, input values and model assumptions so the calculation can be independently repeated.
 ## Physics · Day 05: Thermodynamic laws
 **Learning outcomes:** apply energy conservation and distinguish state variables from path-dependent quantities.
 **Core study:** The first law relates internal-energy change to heat and work under a stated sign convention. The second law constrains spontaneous processes and entropy.
@@ -346,6 +354,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare the same initial and final states along two paths and explain why work differs.
 
 **Model-limit note:** A thermodynamic path model depends on equilibrium assumptions and the chosen system boundary. Real gradients, friction and finite-rate processes generate entropy.
+
+**Reproducibility check:** Record the coordinate convention, equations, units, input values and model assumptions so the calculation can be independently repeated.
 ## Physics · Day 06: Electric fields and potential
 **Learning outcomes:** distinguish field and potential and apply superposition.
 **Core study:** Electric field describes force per unit charge; electric potential describes potential energy per unit charge. Field is vector-valued, potential scalar-valued.
@@ -366,6 +376,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Choose a different zero of potential and show that the electric field remains unchanged.
 
 **Model-limit note:** Electric potential is defined relative to a reference and field superposition assumes linear media. State whether dielectric polarisation or boundary effects are included.
+
+**Reproducibility check:** Record the coordinate convention, equations, units, input values and model assumptions so the calculation can be independently repeated.
 ## Physics · Day 07: Circuits and transient response
 **Learning outcomes:** analyse RC circuits and explain time constants.
 **Core study:** Kirchhoff's laws express charge conservation and energy conservation in lumped circuits. Capacitor voltage changes exponentially in a first-order RC response.
@@ -386,6 +398,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare a charging and discharging transient and explain the continuity of capacitor voltage.
 
 **Model-limit note:** Ideal circuit elements omit parasitic resistance, inductance and leakage. State the operating range and why the lumped-element approximation is reasonable.
+
+**Reproducibility check:** Record the coordinate convention, equations, units, input values and model assumptions so the calculation can be independently repeated.
 ## Physics · Day 08: Magnetism and induction
 **Learning outcomes:** explain magnetic forces and Faraday's law.
 **Core study:** Magnetic force acts on moving charges and currents. Changing magnetic flux induces electromotive force; Lenz's law sets the direction opposing the flux change.
@@ -406,6 +420,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Reverse the loop orientation and explain how the sign convention for induced emf changes.
 
 **Model-limit note:** Magnetostatic and quasi-static approximations have limits when fields vary rapidly or radiation matters. State the current distribution and geometry assumptions.
+
+**Reproducibility check:** Record the coordinate convention, equations, units, input values and model assumptions so the calculation can be independently repeated.
 ## Physics · Day 09: Geometrical and physical optics
 **Learning outcomes:** apply ray diagrams and explain interference/diffraction limits.
 **Core study:** Ray optics approximates propagation when features are large relative to wavelength. Wave optics explains interference and diffraction.
@@ -426,6 +442,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify the condition under which the thin-lens approximation fails and what model would be more appropriate.
 
 **Model-limit note:** Ray optics neglects diffraction and interference; wave optics may be needed when apertures or feature sizes approach the wavelength.
+
+**Reproducibility check:** Record the coordinate convention, equations, units, input values and model assumptions so the calculation can be independently repeated.
 ## Physics · Day 10: Modern physics foundations
 **Learning outcomes:** interpret photon energy, matter waves and quantisation.
 **Core study:** Quantum theory predicts discrete outcomes and wave-like behaviour. Classical intuition is limited at atomic scales.
@@ -446,6 +464,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare the photoelectric threshold with a classical prediction and identify the observation that discriminates between them.
 
 **Model-limit note:** The simple quantum model omits electron interactions and detailed structure. Treat it as a conceptual or one-electron approximation, not a complete atomic prediction.
+
+**Reproducibility check:** Record the coordinate convention, equations, units, input values and model assumptions so the calculation can be independently repeated.
 ## Physics · Day 11: Experimental design and uncertainty
 **Learning outcomes:** plan a controlled measurement and report uncertainty transparently.
 **Core study:** Random and systematic effects require different treatment. Calibration, repeated measurements, uncertainty propagation and clear plots support reproducibility.
@@ -466,6 +486,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Repeat the uncertainty calculation with a calibration offset and explain why more repeats do not remove that systematic term.
 
 **Model-limit note:** Uncertainty calculations depend on a valid measurement model and traceable calibration. State whether the reported uncertainty is standard, expanded or a confidence interval.
+
+**Reproducibility check:** Record the coordinate convention, equations, units, input values and model assumptions so the calculation can be independently repeated.
 ## Physics · Day 12: Physics investigation and synthesis
 **Learning outcomes:** connect a model, measurement, uncertainty and physical interpretation.
 **Core study:** A defensible report states the model, assumptions, apparatus, raw observations, analysis method, uncertainty, deviations and limits.
@@ -487,6 +509,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify one uncontrolled variable that could explain the residual pattern and propose a measurement to test it.
 
 **Model-limit note:** A physical experiment must control relevant variables and document apparatus limitations. Simulated or supplied observations must not be described as measurements made by the learner.
+
+**Reproducibility check:** Record the coordinate convention, equations, units, input values and model assumptions so the calculation can be independently repeated.
 ## Engineering · Day 01: Requirements and systems architecture
 **Learning outcomes:** translate stakeholder needs into verifiable engineering requirements.
 **Core study:** A requirement should be necessary, unambiguous, feasible and testable. Architecture decomposes a system into functions, interfaces and constraints.
@@ -1676,6 +1700,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare a Gaussian surface with a numerical field calculation where symmetry is absent.
 
 **Model-limit note:** Gauss's law is always valid, but solving for the field by symmetry is not. Explain which symmetry makes the field constant or zero on parts of the Gaussian surface.
+
+**Reproducibility check:** Record the coordinate convention, equations, units, input values and model assumptions so the calculation can be independently repeated.
 ## Physics · Day 14: Magnetic forces and induction: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of magnetic forces and induction; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1702,6 +1728,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Reverse the charge sign and field direction separately and predict the force direction in each case.
 
 **Model-limit note:** The Lorentz-force calculation assumes a specified field and particle velocity. Relativistic effects and field variation may matter outside the stated regime.
+
+**Reproducibility check:** Record the coordinate convention, equations, units, input values and model assumptions so the calculation can be independently repeated.
 ## Physics · Day 15: Geometrical and wave optics: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of geometrical and wave optics; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1728,6 +1756,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare fringe spacing for two wavelengths and explain the role of coherence length.
 
 **Model-limit note:** Interference predictions depend on coherence, geometry and detector resolution. State the small-angle or far-field assumptions before using a simplified fringe formula.
+
+**Reproducibility check:** Record the coordinate convention, equations, units, input values and model assumptions so the calculation can be independently repeated.
 ## Physics · Day 16: Quantum models and atomic spectra: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of quantum models and atomic spectra; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1754,6 +1784,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify one spectral feature that the simplified atom cannot explain and state what additional model is needed.
 
 **Model-limit note:** Spectral assignments require calibrated wavelength data and a stated atomic model. Avoid treating a single matching line as unique identification.
+
+**Reproducibility check:** Record the coordinate convention, equations, units, input values and model assumptions so the calculation can be independently repeated.
 ## Physics · Day 17: Thermodynamic cycles and entropy: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of thermodynamic cycles and entropy; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1780,6 +1812,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Add one component inefficiency and explain how the cycle efficiency and entropy balance change.
 
 **Model-limit note:** The Carnot limit assumes reversible processes between fixed reservoirs. Real engines have finite temperature differences, friction and auxiliary energy demands.
+
+**Reproducibility check:** Record the coordinate convention, equations, units, input values and model assumptions so the calculation can be independently repeated.
 ## Physics · Day 18: Measurement uncertainty and error propagation: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of measurement uncertainty and error propagation; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1806,6 +1840,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Repeat propagation with correlated inputs and explain the covariance contribution.
 
 **Model-limit note:** First-order uncertainty propagation assumes small uncertainties and local linearity. Nonlinear models or non-Gaussian inputs may require a different method.
+
+**Reproducibility check:** Record the coordinate convention, equations, units, input values and model assumptions so the calculation can be independently repeated.
 ## Physics · Day 19: Computational modelling of physical systems: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of computational modelling of physical systems; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1832,6 +1868,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Halve the time step and compare both trajectory and conserved quantities.
 
 **Model-limit note:** Numerical stability depends on the method, step size and system dynamics. A converged numerical output can still represent an incomplete physical model.
+
+**Reproducibility check:** Record the coordinate convention, equations, units, input values and model assumptions so the calculation can be independently repeated.
 ## Physics · Day 20: Experimental design and technical reporting: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of experimental design and technical reporting; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1858,6 +1896,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Write a short reproducibility checklist so another learner can reproduce the graph and uncertainty calculation.
 
 **Model-limit note:** A technical report must distinguish observation, calculation and interpretation. Preserve raw data, calibration records and any excluded measurements with reasons.
+
+**Reproducibility check:** Record the coordinate convention, equations, units, input values and model assumptions so the calculation can be independently repeated.
 ## Engineering · Day 13: Control-system response and stability: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of control-system response and stability; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
