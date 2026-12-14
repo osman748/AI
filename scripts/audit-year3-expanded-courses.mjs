@@ -2,6 +2,13 @@ import { readFile } from "node:fs/promises";
 
 const courses = [
   {
+    discipline: "Year 5 Engineering",
+    importerKey: "Engineering",
+    file: "lessons/engineering/year-5/TEACHING-EXPANSION.md",
+    importerPath: "lessons/engineering/year-5/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
     discipline: "Year 5 Physics",
     importerKey: "Physics",
     file: "lessons/physics/year-5/TEACHING-EXPANSION.md",
