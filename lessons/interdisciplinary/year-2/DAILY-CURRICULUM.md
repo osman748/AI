@@ -1085,6 +1085,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify an experiment that distinguishes transcriptional regulation from transcript degradation.
 
 **Biology review:** Gene-expression measurements depend on tissue, cell composition, assay and reference annotation. Do not infer protein abundance or functional effect from transcript count alone.
+
+**Evidence record:** Preserve sample metadata, controls, reference versions, analysis parameters and uncertainty so another reviewer can reproduce the biological interpretation.
 ## Biology · Day 02: Cell signalling and regulation
 **Learning outcomes:** describe receptor signalling and feedback.
 **Core study:** Cells detect signals through receptors and transduction pathways. Amplification, feedback and cross-talk shape responses.
@@ -1105,6 +1107,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Predict the effect of a second perturbation and explain how feedback or redundancy changes the result.
 
 **Biology review:** A signalling pathway is context-dependent and includes feedback and crosstalk. State the cell type, dose and timing before interpreting a perturbation.
+
+**Evidence record:** Preserve sample metadata, controls, reference versions, analysis parameters and uncertainty so another reviewer can reproduce the biological interpretation.
 ## Biology · Day 03: Evolutionary mechanisms and phylogenomics
 **Learning outcomes:** distinguish selection, drift, gene flow and mutation and interpret trees.
 **Core study:** Evolution changes heritable variation in populations. Phylogenetic trees represent hypotheses of shared ancestry, not ladders of progress.
@@ -1125,6 +1129,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify a marker or taxon that could resolve the topology disagreement.
 
 **Biology review:** Phylogenetic results depend on marker selection, sampling and evolutionary model. Distinguish tree topology from a claim about direct ancestry.
+
+**Evidence record:** Preserve sample metadata, controls, reference versions, analysis parameters and uncertainty so another reviewer can reproduce the biological interpretation.
 ## Biology · Day 04: Microbial ecology and host interactions
 **Learning outcomes:** explain microbial communities and host-microbe interactions.
 **Core study:** Microbes participate in nutrient cycles and host ecosystems. Interactions range from mutualism to pathogenicity; context shapes outcomes.
@@ -1145,6 +1151,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare the community profile with a negative control and discuss contamination risk.
 
 **Biology review:** Relative-abundance data are compositional and sensitive to sequencing depth and contamination. State the data-generation method and its limitations.
+
+**Evidence record:** Preserve sample metadata, controls, reference versions, analysis parameters and uncertainty so another reviewer can reproduce the biological interpretation.
 ## Biology · Day 05: Immunity, infection and public health
 **Learning outcomes:** compare immune mechanisms and interpret population-level prevention.
 **Core study:** Innate and adaptive immunity interact. Public-health interventions require evidence, equity analysis and careful risk communication.
@@ -1165,6 +1173,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Explain which immune endpoint is most relevant to the question and what it cannot establish.
 
 **Biology review:** Immune responses vary by host, antigen and time. Distinguish immune activation, protection and pathology.
+
+**Evidence record:** Preserve sample metadata, controls, reference versions, analysis parameters and uncertainty so another reviewer can reproduce the biological interpretation.
 ## Biology · Day 06: Human physiology and homeostasis
 **Learning outcomes:** model physiological regulation across organ systems.
 **Core study:** Homeostasis maintains variables within viable ranges through sensors, control centres and effectors. Physiological systems interact rather than operate independently.
@@ -1185,6 +1195,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare the feedback response at two time scales and identify a delayed effect.
 
 **Biology review:** Physiological models simplify interacting systems. State species, age, condition and timescale before generalising a feedback response.
+
+**Evidence record:** Preserve sample metadata, controls, reference versions, analysis parameters and uncertainty so another reviewer can reproduce the biological interpretation.
 ## Biology · Day 07: Plant physiology and agriculture
 **Learning outcomes:** connect plant transport, photosynthesis and environmental response.
 **Core study:** Plant function depends on water potential, stomatal regulation, light, carbon availability and nutrient status.
@@ -1205,6 +1217,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify a measurement that distinguishes stomatal limitation from nutrient or temperature stress.
 
 **Biology review:** Plant responses depend on genotype, soil, climate and management. Avoid extrapolating one species' response to every crop or ecosystem.
+
+**Evidence record:** Preserve sample metadata, controls, reference versions, analysis parameters and uncertainty so another reviewer can reproduce the biological interpretation.
 ## Biology · Day 08: Ecology, conservation and climate
 **Learning outcomes:** evaluate ecosystem change and conservation evidence.
 **Core study:** Ecosystem responses involve species interactions, habitat connectivity, disturbance and climate. Conservation decisions include social and governance dimensions.
@@ -1225,6 +1239,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Propose a second population metric and explain what it adds beyond the observed count.
 
 **Biology review:** Conservation decisions require demographic, genetic and habitat evidence. A single diversity or abundance measure is insufficient.
+
+**Evidence record:** Preserve sample metadata, controls, reference versions, analysis parameters and uncertainty so another reviewer can reproduce the biological interpretation.
 ## Biology · Day 09: Biotechnology and genome analysis
 **Learning outcomes:** explain PCR, sequencing and responsible interpretation of genomic data.
 **Core study:** Molecular tools amplify or read nucleic acids but require controls, quality assessment and careful interpretation. Genetic information has privacy and equity implications.
@@ -1245,6 +1261,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify a control that detects contamination or assay inhibition.
 
 **Biology review:** Diagnostic and genetic assays require controls, validated reference sequences and clear interpretation limits. Detection does not establish causation.
+
+**Evidence record:** Preserve sample metadata, controls, reference versions, analysis parameters and uncertainty so another reviewer can reproduce the biological interpretation.
 ## Biology · Day 10: Bioinformatics and reproducible analysis
 **Learning outcomes:** use reference databases conceptually and document computational workflows.
 **Core study:** Bioinformatics combines biological questions with data structures, algorithms and statistical inference. Database version, metadata and preprocessing affect reproducibility.
@@ -1265,6 +1283,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Re-run the analysis with a second parameter choice and explain whether the conclusion is robust.
 
 **Biology review:** Preserve raw data, software versions, parameters and reference files. Batch effects and annotation changes can alter downstream results.
+
+**Evidence record:** Preserve sample metadata, controls, reference versions, analysis parameters and uncertainty so another reviewer can reproduce the biological interpretation.
 ## Biology · Day 11: Research ethics, biosafety and evidence
 **Learning outcomes:** identify ethical approval, consent, biosafety and data-integrity obligations.
 **Core study:** Research involving people, animals, pathogens or genetic modification requires appropriate oversight and facilities. Student work should use simulations, public data or approved low-risk activities.
@@ -1285,6 +1305,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify who must approve the study and what incident or data-sharing controls are required.
 
 **Biology review:** Biosafety and ethics are procedure-specific. A generic teaching note does not replace institutional review or facility approval.
+
+**Evidence record:** Preserve sample metadata, controls, reference versions, analysis parameters and uncertainty so another reviewer can reproduce the biological interpretation.
 ## Biology · Day 12: Integrative life-sciences investigation
 **Learning outcomes:** combine biological theory, data analysis, ethics and reproducibility.
 **Core study:** Strong biological conclusions match the design and data; they state uncertainty, limitations and alternative explanations.
@@ -1306,6 +1328,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** State what additional evidence would be required before the hypothesis could be treated as a supported conclusion.
 
 **Biology review:** The study design must match the causal or descriptive question. Separate observed association from a mechanism or intervention effect.
+
+**Evidence record:** Preserve sample metadata, controls, reference versions, analysis parameters and uncertainty so another reviewer can reproduce the biological interpretation.
 ## Arts & Humanities · Day 01: Advanced interpretation and theory
 **Learning outcomes:** compare interpretive frameworks and justify a method.
 **Core study:** Interpretive frameworks foreground different questions; no framework removes the need for textual, historical and material evidence.
@@ -2712,6 +2736,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare oxygen delivery when cardiac output changes but lung diffusion remains constant.
 
 **Biology review:** Oxygen delivery depends on circulation and tissue extraction as well as pulmonary exchange. State the physiological boundary being analysed.
+
+**Evidence record:** Preserve sample metadata, controls, reference versions, analysis parameters and uncertainty so another reviewer can reproduce the biological interpretation.
 ## Biology · Day 14: Immune response and vaccination evidence: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of immune response and vaccination evidence; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2738,6 +2764,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Explain how variant, age or prior exposure could alter the response curve.
 
 **Biology review:** Vaccine effectiveness depends on population, variant, outcome and time. Antibody measurements are only one part of the evidence.
+
+**Evidence record:** Preserve sample metadata, controls, reference versions, analysis parameters and uncertainty so another reviewer can reproduce the biological interpretation.
 ## Biology · Day 15: Plant transport and stress physiology: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of plant transport and stress physiology; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2764,6 +2792,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare two species or cultivars and explain why the response cannot be generalised.
 
 **Biology review:** Plant transport depends on water potential, hydraulic resistance and environmental stress. Include the conditions under which measurements were made.
+
+**Evidence record:** Preserve sample metadata, controls, reference versions, analysis parameters and uncertainty so another reviewer can reproduce the biological interpretation.
 ## Biology · Day 16: Population ecology and conservation: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of population ecology and conservation; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2790,6 +2820,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify the demographic variable most likely to change the forecast and explain why.
 
 **Biology review:** Population estimates depend on sampling and detection probability. Distinguish observed abundance from the underlying population size.
+
+**Evidence record:** Preserve sample metadata, controls, reference versions, analysis parameters and uncertainty so another reviewer can reproduce the biological interpretation.
 ## Biology · Day 17: Microbial growth and antimicrobial resistance: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of microbial growth and antimicrobial resistance; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2816,6 +2848,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Explain why a resistance marker does not by itself prove clinical resistance or treatment outcome.
 
 **Biology review:** Antimicrobial resistance interpretation depends on organism, method and current breakpoint. Do not translate a synthetic exercise into clinical treatment advice.
+
+**Evidence record:** Preserve sample metadata, controls, reference versions, analysis parameters and uncertainty so another reviewer can reproduce the biological interpretation.
 ## Biology · Day 18: Biotechnology and genetic tools: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of biotechnology and genetic tools; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2842,6 +2876,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify a potential off-target or delivery issue and explain how governance addresses it.
 
 **Biology review:** Gene-editing concepts involve off-target, delivery and governance risks. Do not treat a proposed design as permission for laboratory execution.
+
+**Evidence record:** Preserve sample metadata, controls, reference versions, analysis parameters and uncertainty so another reviewer can reproduce the biological interpretation.
 ## Biology · Day 19: Bioinformatics sequence interpretation: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of bioinformatics sequence interpretation; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2868,6 +2904,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare a second reference sequence and explain how alignment quality affects variant interpretation.
 
 **Biology review:** Sequence annotation depends on quality, reference and database release. A variant's predicted consequence is not proof of phenotype.
+
+**Evidence record:** Preserve sample metadata, controls, reference versions, analysis parameters and uncertainty so another reviewer can reproduce the biological interpretation.
 ## Biology · Day 20: Experimental design and biological statistics: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of experimental design and biological statistics; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2894,6 +2932,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify one source of bias and explain how randomisation or blocking reduces it.
 
 **Biology review:** Biological replicates represent independent biological units; technical repeats do not replace them. State the sampling unit and analysis assumptions.
+
+**Evidence record:** Preserve sample metadata, controls, reference versions, analysis parameters and uncertainty so another reviewer can reproduce the biological interpretation.
 ## Arts & Humanities · Day 13: Comparative rhetoric and persuasive argument: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of comparative rhetoric and persuasive argument; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
