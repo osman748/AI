@@ -228,7 +228,7 @@ Use public or synthetic datasets, diagrams and simulations by default. Do not cu
 
 **Self-check answer:** T-cell receptors recognise antigenic peptides in the context of MHC molecules; appropriate co-stimulatory signals are also required.
 
-**Study references:** OpenStax Microbiology, adaptive immunity; NCBI Bookshelf. Verify exact chapter/module, dataset provenance, access terms and item-level reuse licence.
+**Study references:** OpenStax Microbiology, adaptive immunity: https://openstax.org/details/books/microbiology; NCBI Bookshelf: https://www.ncbi.nlm.nih.gov/books/. Verify exact chapter/module, dataset provenance, access terms and item-level reuse licence.
 
 **Evidence:** Submit a diagram, calculation or data interpretation with assumptions, provenance and one biological or methodological limitation.
 
