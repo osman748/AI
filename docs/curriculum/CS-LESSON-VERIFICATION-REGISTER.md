@@ -280,26 +280,26 @@ For each row:
 7. Record the qualified human reviewer's name/credentials, date, scope, rubric score, corrections and unresolved issues.
 8. Only then change the release state to approved.
 
-| Year 7 Common Core | 1 | From topic to problem statement | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
-| Year 7 Common Core | 2 | Research questions, hypotheses and success criteria | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
-| Year 7 Common Core | 3 | Literature search and source credibility | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
-| Year 7 Common Core | 4 | Critical reading and evidence extraction | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
-| Year 7 Common Core | 5 | Research ethics, privacy, security and licensing | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
-| Year 7 Common Core | 6 | Reproducible project design and version control | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
-| Year 7 Common Core | 7 | Requirements, constraints and threat model | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
-| Year 7 Common Core | 8 | Architecture and design alternatives | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
-| Year 7 Common Core | 9 | Data, measurement and evaluation plan | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
-| Year 7 Common Core | 10 | Prototype milestone and test strategy | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
-| Year 7 Common Core | 11 | Correctness, edge cases and formal reasoning | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
-| Year 7 Common Core | 12 | Performance, reliability and resource evaluation | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
-| Year 7 Common Core | 13 | Security, privacy and abuse-resistance review | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
-| Year 7 Common Core | 14 | Accessibility, usability and inclusive design | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
-| Year 7 Common Core | 15 | Results, uncertainty and limitations | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
-| Year 7 Common Core | 16 | Technical writing and citation practice | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
-| Year 7 Common Core | 17 | Project integration and release readiness | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
-| Year 7 Common Core | 18 | Draft defense and adversarial questioning | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
-| Year 7 Common Core | 19 | Final audit, reproducibility and submission | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
-| Year 7 Common Core | 20 | Final technical defense and reflective evaluation | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 1 | From topic to problem statement | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Auto-generated; manual review pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 2 | Research questions, hypotheses and success criteria | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Auto-generated; manual review pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 3 | Literature search and source credibility | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Auto-generated; manual review pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 4 | Critical reading and evidence extraction | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Auto-generated; manual review pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 5 | Research ethics, privacy, security and licensing | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Auto-generated; manual review pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 6 | Reproducible project design and version control | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Auto-generated; manual review pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 7 | Requirements, constraints and threat model | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Auto-generated; manual review pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 8 | Architecture and design alternatives | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Auto-generated; manual review pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 9 | Data, measurement and evaluation plan | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Auto-generated; manual review pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 10 | Prototype milestone and test strategy | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Auto-generated; manual review pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 11 | Correctness, edge cases and formal reasoning | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Auto-generated; manual review pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 12 | Performance, reliability and resource evaluation | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Auto-generated; manual review pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 13 | Security, privacy and abuse-resistance review | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Auto-generated; manual review pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 14 | Accessibility, usability and inclusive design | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Auto-generated; manual review pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 15 | Results, uncertainty and limitations | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Auto-generated; manual review pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 16 | Technical writing and citation practice | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Auto-generated; manual review pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 17 | Project integration and release readiness | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Auto-generated; manual review pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 18 | Draft defense and adversarial questioning | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Auto-generated; manual review pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 19 | Final audit, reproducibility and submission | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Auto-generated; manual review pending | Verified pointer; see audit | Pending | Not approved |
+| Year 7 Common Core | 20 | Final technical defense and reflective evaluation | `lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md` | Pending | Auto-generated; manual review pending | Verified pointer; see audit | Pending | Not approved |
 
 
 ## Year 7 common-core resource audit — 14 December 2026
