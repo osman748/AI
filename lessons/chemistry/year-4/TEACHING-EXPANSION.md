@@ -108,7 +108,7 @@ Use supplied data, paper calculations and validated simulations by default. No l
 
 **Self-check answer:** No. It lowers activation barriers for forward and reverse pathways and helps equilibrium be reached sooner without changing K.
 
-**Study references:** OpenStax Chemistry 2e, equilibrium; NIST WebBook. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
+**Study references:** OpenStax Chemistry 2e, equilibrium: https://openstax.org/details/books/chemistry-2e; NIST Chemistry WebBook: https://webbook.nist.gov/chemistry/. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
@@ -148,7 +148,7 @@ Use supplied data, paper calculations and validated simulations by default. No l
 
 **Self-check answer:** First-order rate is proportional to concentration, giving an exponential decay and constant fractional loss time; higher-order rates depend differently on concentration.
 
-**Study references:** OpenStax Chemistry 2e, kinetics. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
+**Study references:** OpenStax Chemistry 2e, kinetics: https://openstax.org/details/books/chemistry-2e. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
@@ -188,7 +188,7 @@ Use supplied data, paper calculations and validated simulations by default. No l
 
 **Self-check answer:** No. Different mechanisms can produce similar rate laws; additional evidence such as isotope effects, intermediates or product distributions is needed.
 
-**Study references:** OpenStax Chemistry 2e, kinetics; NPTEL Chemical Kinetics. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
+**Study references:** OpenStax Chemistry 2e, kinetics: https://openstax.org/details/books/chemistry-2e; NPTEL Chemical Kinetics: https://nptel.ac.in/courses/104/105/104105128. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
@@ -248,7 +248,7 @@ Use supplied data, paper calculations and validated simulations by default. No l
 
 **Self-check answer:** The added reagent first consumes one buffer component stoichiometrically; the new mole ratio must be used for the equilibrium approximation.
 
-**Study references:** OpenStax Chemistry 2e, acid-base equilibria; NIST Chemistry WebBook. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
+**Study references:** OpenStax Chemistry 2e, acid-base equilibria: https://openstax.org/details/books/chemistry-2e; NIST Chemistry WebBook: https://webbook.nist.gov/chemistry/. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
@@ -268,7 +268,7 @@ Use supplied data, paper calculations and validated simulations by default. No l
 
 **Self-check answer:** No. It indicates supersaturation relative to the stated model and a thermodynamic drive toward precipitation; nucleation and kinetics may delay visible change.
 
-**Study references:** OpenStax Chemistry 2e, solubility equilibria; NIST WebBook. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
+**Study references:** OpenStax Chemistry 2e, solubility equilibria: https://openstax.org/details/books/chemistry-2e; NIST Chemistry WebBook: https://webbook.nist.gov/chemistry/. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
@@ -288,7 +288,7 @@ Use supplied data, paper calculations and validated simulations by default. No l
 
 **Self-check answer:** Oxidation at the anode releases electrons and reduction at the cathode consumes them; the spontaneous cell potential drives external electron flow.
 
-**Study references:** OpenStax Chemistry 2e, electrochemistry; NIST electrochemical data resources. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
+**Study references:** OpenStax Chemistry 2e, electrochemistry: https://openstax.org/details/books/chemistry-2e; NIST Chemistry WebBook: https://webbook.nist.gov/chemistry/. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
@@ -308,7 +308,7 @@ Use supplied data, paper calculations and validated simulations by default. No l
 
 **Self-check answer:** Potential depends on temperature and reference convention; junction potentials and calibration also affect the measured value.
 
-**Study references:** OpenStax Chemistry 2e, electrochemistry; NIST Chemistry WebBook. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
+**Study references:** OpenStax Chemistry 2e, electrochemistry: https://openstax.org/details/books/chemistry-2e; NIST Chemistry WebBook: https://webbook.nist.gov/chemistry/. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
