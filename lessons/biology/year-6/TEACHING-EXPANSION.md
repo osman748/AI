@@ -22,7 +22,7 @@ Compare gene-tree and species-tree hypotheses for a small family and identify du
 **Guided practice:**
 Build a reproducible phylogenomics workflow from a public model-organism dataset. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on comparative genomics and phylogenomics. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -55,7 +55,7 @@ Read a Manhattan plot and distinguish association strength from causal-variant i
 **Guided practice:**
 Design a replication and fine-mapping plan using public summary statistics. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on genome-wide association and population structure. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -88,7 +88,7 @@ Interpret paired gene-expression and chromatin-accessibility signals for a candi
 **Guided practice:**
 Follow a public single-cell multiome tutorial and record batch, filtering and integration assumptions. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on single-cell multi-omics integration. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -121,7 +121,7 @@ Interpret a spatial-expression map and identify whether a spot represents one ce
 **Guided practice:**
 Analyse a public teaching dataset and compare spatial patterns with histology and marker evidence. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on spatial transcriptomics and tissue context. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -154,7 +154,7 @@ Compare relative abundance with absolute abundance and explain why compositional
 **Guided practice:**
 Design a microbiome workflow with extraction blanks, mock communities and negative controls. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on metagenomics and microbiome ecology. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -187,7 +187,7 @@ Interpret N50 alongside completeness and contamination; explain why N50 alone is
 **Guided practice:**
 Assemble a small public microbial dataset in a reproducible workflow and retain tool versions and parameters. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on microbial genome assembly and annotation. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -220,7 +220,7 @@ Evaluate two guide candidates using on-target context, off-target risk and exper
 **Guided practice:**
 Design an in-silico editing plan for a non-pathogenic model sequence; do not perform edits without approved facilities. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on crispr design and genome editing outcomes. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -253,7 +253,7 @@ Model a two-input regulatory gate and identify basal leak, cooperativity and thr
 **Guided practice:**
 Simulate a simple genetic circuit and test parameter sensitivity and noise. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on synthetic gene circuits and regulatory logic. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -286,7 +286,7 @@ Set up a small steady-state flux balance problem and explain the role of exchang
 **Guided practice:**
 Run a teaching FBA model and compare alternative objectives and nutrient constraints. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on metabolic engineering and flux balance analysis. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -319,7 +319,7 @@ Compare a co-expression edge with a curated physical interaction and identify th
 **Guided practice:**
 Build a small network from documented sources and annotate confidence and provenance. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on systems biology and network inference. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -352,7 +352,7 @@ Evaluate a candidate peptide against uniqueness, spectrum quality and database-s
 **Guided practice:**
 Create a proteogenomic evidence table that distinguishes strong, tentative and unsupported claims. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on proteogenomics and isoform discovery. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -385,7 +385,7 @@ Interpret a modification-enrichment result and identify sequence/structure biase
 **Guided practice:**
 Design an orthogonal validation plan for a candidate RNA modification site. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on epitranscriptomics and rna modifications. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -418,7 +418,7 @@ Compare pseudotime ordering with direct lineage tracing and identify what each c
 **Guided practice:**
 Analyse a developmental single-cell dataset and test sensitivity to trajectory parameters. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on developmental systems and lineage inference. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -451,7 +451,7 @@ Interpret a genotype-environment association and identify population structure a
 **Guided practice:**
 Design a sampling plan that avoids geographic confounding and preserves environmental metadata. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on ecological genomics and adaptation. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -484,7 +484,7 @@ Compare two molecular-clock calibrations and explain how priors affect estimated
 **Guided practice:**
 Use a public phylogenetic tutorial and report tree support and dating uncertainty. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on evolutionary dynamics and molecular clocks. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -517,7 +517,7 @@ Create a sample-to-result provenance graph with stable accessions and immutable 
 **Guided practice:**
 Package a small analysis in a workflow manager and rerun from a clean environment. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on biological data engineering and workflow orchestration. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -550,7 +550,7 @@ Design a perturbation/rescue matrix with positive, negative and orthogonal contr
 **Guided practice:**
 Draft an experimental validation plan with measurable outcomes and alternative explanations. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on functional genomics validation and perturbation. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -583,7 +583,7 @@ Calculate a simplified oxygen-transfer balance and identify scale-dependent limi
 **Guided practice:**
 Model a fed-batch process and compare productivity with yield and product quality. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on biotechnology scale-up and bioprocess control. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -616,7 +616,7 @@ Assess a hypothetical synthetic-biology proposal for exposure, misuse, environme
 **Guided practice:**
 Prepare a biosafety/biosecurity review checklist and identify institutional approval points. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on biosafety, biosecurity and responsible innovation. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
@@ -649,7 +649,7 @@ Review a synthetic multi-omics dossier and rank causal, associative and speculat
 **Guided practice:**
 Submit a reproducible workflow, data dictionary, validation plan, ethics statement and research defence. Work in a seminar or supervised studio. One learner presents the method, another challenges the evidence and assumptions, and the group records a revised conclusion. Maintain a dated source and decision log. If the task involves participants, organisational records or sensitive data, use only an approved protocol and minimise collection to what is necessary.
 
-**Independent work and research task:**
+**Independent work:**
 Prepare a 700–1,000 word analytical note or equivalent artefact on integrated systems-genomics research project. Include question, framework, evidence, method, findings, alternative explanations, limitations and next step. Cite at least two sources and identify the exact chapter, dataset, policy, archive item or software version consulted.
 
 **Check:**
