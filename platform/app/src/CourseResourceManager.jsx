@@ -1,6 +1,6 @@
 import React, {useEffect,useState} from 'react';
 
-export default function CourseResourceManager({apiBase}){
+export default function CourseResourceManager({apiBase,onChange}){
  const token=localStorage.getItem('nova_token')||'';
  const [courses,setCourses]=useState([]);
  const [courseId,setCourseId]=useState('');
@@ -35,6 +35,7 @@ export default function CourseResourceManager({apiBase}){
    if(!response.ok)throw Error(data.error||'Could not save course resource.');
    setForm({title:'',description:'',url:'',kind:'Textbook / courseware',access:'Open access',note:'',published:false});
    await loadResources(courseId);
+   onChange?.();
    setMessage(data.resource.published?'Resource published to the course.':'Resource saved as a draft.');
   }catch(error){setMessage(error.message||'Resource save failed.');}
   finally{setBusy(false);}
@@ -45,7 +46,7 @@ export default function CourseResourceManager({apiBase}){
    const response=await fetch(apiBase+'/api/instructor/resources/'+encodeURIComponent(resource.id),{method:'PATCH',headers:jsonHeaders,body:JSON.stringify(changes)});
    const data=await response.json();
    if(!response.ok)throw Error(data.error||'Could not update resource.');
-   await loadResources(courseId);setMessage('Course resource updated.');
+   await loadResources(courseId);onChange?.();setMessage('Course resource updated.');
   }catch(error){setMessage(error.message||'Resource update failed.');}
   finally{setBusy(false);}
  };
@@ -55,7 +56,7 @@ export default function CourseResourceManager({apiBase}){
    const response=await fetch(apiBase+'/api/instructor/resources/'+encodeURIComponent(resource.id),{method:'DELETE',headers:authHeaders});
    const data=await response.json();
    if(!response.ok)throw Error(data.error||'Could not delete resource.');
-   await loadResources(courseId);setMessage('Course resource deleted.');
+   await loadResources(courseId);onChange?.();setMessage('Course resource deleted.');
   }catch(error){setMessage(error.message||'Resource deletion failed.');}
   finally{setBusy(false);}
  };
