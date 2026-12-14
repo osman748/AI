@@ -48,7 +48,7 @@ Every calculation must state units, coordinate system, assumptions, load or oper
 
 **Self-check answer:** Internal deformation, heat, sound and other forms receive energy; total energy is conserved but kinetic energy of the bodies need not be.
 
-**Study references:** MIT OCW 2.003SC Engineering Dynamics; OpenStax University Physics Volume 1. Verify the assigned chapter or module, edition, local standards and reuse licence.
+**Study references:** MIT OCW 2.003SC Engineering Dynamics: https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/; OpenStax University Physics Volume 1: https://openstax.org/details/books/university-physics-volume-1. Verify the assigned chapter or module, edition, local standards and reuse licence.
 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
@@ -208,7 +208,7 @@ Every calculation must state units, coordinate system, assumptions, load or oper
 
 **Self-check answer:** It omits viscous friction and local losses unless they are added; real flows dissipate mechanical energy.
 
-**Study references:** NPTEL Fluid Mechanics; OpenStax University Physics Volume 1. Verify the assigned chapter or module, edition, local standards and reuse licence.
+**Study references:** NPTEL Fluid Mechanics: https://nptel.ac.in/courses/112/105/112105171; OpenStax University Physics Volume 1: https://openstax.org/details/books/university-physics-volume-1. Verify the assigned chapter or module, edition, local standards and reuse licence.
 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
@@ -408,7 +408,7 @@ Every calculation must state units, coordinate system, assumptions, load or oper
 
 **Self-check answer:** Traceable requirements, valid models, explicit assumptions, verified interfaces, risk controls, measurable acceptance tests and qualified review make it defensible.
 
-**Study references:** NIST Engineering Statistics Handbook; MIT OCW engineering dynamics and circuits; NPTEL thermodynamics and fluid mechanics. Verify the assigned chapter or module, edition, local standards and reuse licence.
+**Study references:** NIST Engineering Statistics Handbook: https://www.itl.nist.gov/div898/handbook/; MIT OCW engineering dynamics: https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/ and circuits: https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/; NPTEL thermodynamics: https://nptel.ac.in/courses/112/105/112105266 and fluid mechanics: https://nptel.ac.in/courses/112/105/112105171. Verify the assigned chapter or module, edition, local standards and reuse licence.
 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
