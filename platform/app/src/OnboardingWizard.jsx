@@ -49,6 +49,7 @@ export default function OnboardingWizard({ apiBase, account, onComplete }) {
   return <section className="panel onboarding-panel">
     <div className="eyebrow">WELCOME TO NOVA · FIRST-TIME LEARNER SETUP</div>
     <h1>Your learning starting point</h1>
+    {account?.name && <p className="muted">Welcome, {account.name}. This short setup is optional and takes about a minute.</p>}
     <p className="muted">Tell Nova what you want to study and how you prefer to learn. These preferences help organise your starting recommendations; they do not restrict access to any faculty or programme.</p>
     <div className="onboarding-grid">
       <label>Faculty or discipline of interest
