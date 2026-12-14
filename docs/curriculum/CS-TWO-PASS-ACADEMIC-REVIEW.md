@@ -210,7 +210,7 @@ This is a two-pass AI-assisted academic review of the repository corpus with det
 
 The importer now has a dedicated Year 7 common-core course specification, recognises the em-dash day-heading format, bounds Day 20 before course-wide assessment material, and parses inline knowledge checks. The seed data now defines the common-core course and its capstone assessment. The production database is not claimed to contain these lessons until the branch is merged, deployed and the published-curriculum audit confirms the result.
 
-The five Year 7 specialist studios are also being separated into five elective course records rather than one 50-lesson bundle. Learner enrolment is being gated on mastery of all 20 common-core lessons and limited to one active specialist studio. The corresponding smoke tests are included in the working branch.
+The five Year 7 specialist studios are now defined as five separate elective course records rather than one 50-lesson bundle. Learner enrolment is gated on mastery of all 20 common-core lessons and limited to one active specialist studio. The corresponding smoke tests are included in the working branch; runtime confirmation remains pending.
 
 ### Remaining release evidence
 
