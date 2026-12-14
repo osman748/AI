@@ -131,7 +131,7 @@ try {
   const openapi = await request("/api/openapi.json");
   assert(openapi.openapi === "3.1.0" && openapi.info?.title === "Nova Learning Platform API", "The public OpenAPI endpoint must serve the Nova API contract.");
   const documentedOperations = Object.values(openapi.paths || {}).reduce((count, path) => count + Object.keys(path).filter(method => ["get", "post", "put", "patch", "delete"].includes(method)).length, 0);
-  assert(documentedOperations === 99, "The OpenAPI contract must document all 99 public and protected REST operations; found " + documentedOperations + ".");
+  assert(documentedOperations === 103, "The OpenAPI contract must document all 103 public and protected REST operations; found " + documentedOperations + ".");
 
   const readiness = await request("/api/health/ready");
   assert(readiness.features?.privateStorageVerified === true, "The API must verify its S3-compatible object-storage connection during startup.");
@@ -355,16 +355,32 @@ try {
   assert(moderationQueue.reports?.some(item => item.id), 'Administrators must be able to review reported discussion content.');
   await request('/api/forums/replies/' + forumReply.reply.id + '/moderation', { method: 'PATCH', token: forumAdminToken, body: { action: 'hide' } });
   const forumAfterHide = await request('/api/forums/university-commons/threads/' + forumThread.thread.id, { token: learnerToken });
-  assert(!forumAfterHide.thread.replies.some(item => item.id === forumReply.reply.id), 'Hidden replies must not appear in learner discussion views.');
+  assert(forumAfterHide.thread.replies.some(item => item.id === forumReply.reply.id && item.status === "HIDDEN"), 'Authors must be able to see their own hidden replies so they can appeal moderation.');
+  const replyAppeal = await request('/api/forums/appeals', { method: 'POST', token: learnerToken, body: { targetType: 'REPLY', targetId: forumReply.reply.id, grounds: 'I am appealing the removal of this reply because it was a constructive response to the original academic discussion. The text did not contain harassment, personal information or prohibited material, and I believe the moderation action may have misunderstood the context. Please review the full thread and the relevant code of conduct.' } });
+  assert(replyAppeal.appeal?.status === 'PENDING', 'Authors must be able to appeal hidden replies.');
+  const pendingForumAppeals = await request('/api/forums/moderation/appeals?status=PENDING', { token: forumAdminToken });
+  assert(pendingForumAppeals.appeals?.some(item => item.id === replyAppeal.appeal.id), 'Administrators must be able to review pending forum appeals.');
+  await request('/api/forums/moderation/appeals/' + replyAppeal.appeal.id, { method: 'PATCH', token: forumAdminToken, body: { status: 'UPHELD', decisionNote: 'The moderation action is upheld because the reply breached the published community conduct rule after contextual review. The decision and grounds have been recorded for the author.' } });
+  const replyAppeals = await request('/api/forums/my-appeals', { token: learnerToken });
+  assert(replyAppeals.appeals?.some(item => item.id === replyAppeal.appeal.id && item.status === 'UPHELD' && item.decisionNote), 'Learners must be able to see their own appeal outcomes and reasoned decisions.');
   await request('/api/forums/threads/' + forumThread.thread.id + '/moderation', { method: 'PATCH', token: forumAdminToken, body: { action: 'lock' } });
   const lockedReply = await fetch(base + '/api/forums/university-commons/threads/' + forumThread.thread.id + '/replies', { method: 'POST', headers: { authorization: 'Bearer ' + learnerToken, 'content-type': 'application/json' }, body: JSON.stringify({ body: 'This reply must be blocked because the thread is locked.' }) });
   assert(lockedReply.status === 423, 'Locked discussions must reject new replies.');
   await request('/api/forums/threads/' + forumThread.thread.id + '/moderation', { method: 'PATCH', token: forumAdminToken, body: { action: 'hide' } });
   const hiddenThread = await fetch(base + '/api/forums/university-commons/threads/' + forumThread.thread.id, { headers: { authorization: 'Bearer ' + learnerToken } });
-  assert(hiddenThread.status === 404, 'Hidden discussions must not appear to learners.');
-  await request('/api/forums/threads/' + forumThread.thread.id + '/moderation', { method: 'PATCH', token: forumAdminToken, body: { action: 'restore' } });
+  assert(hiddenThread.status === 200 && (await hiddenThread.json()).thread.status === 'HIDDEN', 'Authors must retain access to their own hidden discussions to exercise appeal rights.');
+  const outsiderHiddenThread = await fetch(base + '/api/forums/university-commons/threads/' + forumThread.thread.id, { headers: { authorization: 'Bearer ' + outsider.token } });
+  assert(outsiderHiddenThread.status === 404, 'Other learners must not see hidden discussion content.');
+  const threadAppeal = await request('/api/forums/appeals', { method: 'POST', token: learnerToken, body: { targetType: 'THREAD', targetId: forumThread.thread.id, grounds: 'I am appealing the decision to hide my discussion thread. It was created to discuss course integration and included no personal attacks, unsafe instructions or private information. I believe the moderator may have interpreted the title without the full educational context. Please review the post and explain the specific rule that was breached.' } });
+  assert(threadAppeal.appeal?.status === 'PENDING', 'Authors must be able to appeal hidden discussion threads.');
+  const learnerForumAppealsAccess = await fetch(base + '/api/forums/moderation/appeals', { headers: { authorization: 'Bearer ' + learnerToken } });
+  assert(learnerForumAppealsAccess.status === 403, 'Learners must not access the administrator forum appeal queue.');
+  const threadAppealDecision = await request('/api/forums/moderation/appeals/' + threadAppeal.appeal.id, { method: 'PATCH', token: forumAdminToken, body: { status: 'OVERTURNED', decisionNote: 'The appeal is upheld because the discussion topic is educational and the review found no clear code-of-conduct breach. The thread has been restored and the decision has been recorded.' } });
+  assert(threadAppealDecision.restored === true, 'Overturning a forum appeal must restore the moderated content.');
   const restoredThread = await request('/api/forums/university-commons/threads/' + forumThread.thread.id, { token: learnerToken });
-  assert(restoredThread.thread.status === 'PUBLISHED', 'Administrators must be able to restore a hidden discussion.');
+  assert(restoredThread.thread.status === 'PUBLISHED', 'An overturned appeal must restore the discussion.');
+  const duplicateForumAppeal = await fetch(base + '/api/forums/appeals', { method: 'POST', headers: { authorization: 'Bearer ' + learnerToken, 'content-type': 'application/json' }, body: JSON.stringify({ targetType: 'THREAD', targetId: forumThread.thread.id, grounds: 'This second appeal should not be accepted because only one appeal may be submitted for the same content item.' }) });
+  assert(duplicateForumAppeal.status === 409, 'A forum content item must not receive a second appeal.');
   await prisma.user.update({ where: { id: instructorId }, data: { role: 'INSTRUCTOR' } });
   const lesson = await request(`/api/instructor/courses/${courseId}/lessons`, { method: "POST", token: instructorToken, body: {
     title: "Integration lesson", summary: "A valid lesson summary for testing.", body: "Test lesson body.", published: true, requiresPracticalEvidence: true, masteryThreshold: 90
