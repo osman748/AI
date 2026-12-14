@@ -81,6 +81,23 @@ try {
   failed = true;
   console.error("Synthetic forensic case: FAIL — " + (error?.message || error));
 }
+const importerPath = "platform/api/prisma/import-curricula.ts";
+try {
+  const importer = await readFile(path.join(process.cwd(), importerPath), "utf8");
+  const specs = ["language-french-a1", "language-arabic-msa", "language-mandarin-beginner", "cs-digital-forensics-foundation"];
+  for (const slug of specs) {
+    const index = importer.indexOf(`slug: "${slug}"`);
+    if (index < 0) throw new Error(`missing importer specification for ${slug}`);
+    const spec = importer.slice(index, index + 1100);
+    if (!/createIfMissing: true/.test(spec)) throw new Error(`${slug} is not provisioned as a new supplemental pathway`);
+  }
+  if (!/published: false/.test(importer)) throw new Error("supplemental courses, mastery checks and assignments must remain unpublished pending sign-off");
+  if (!/published: !spec\.createIfMissing/.test(importer)) throw new Error("supplemental lesson and lesson-quiz publication gate is missing");
+  console.log("Supplemental publication gate: PASS (four new pathways and their learning assets remain unpublished).");
+} catch (error) {
+  failed = true;
+  console.error("Supplemental publication gate: FAIL — " + (error?.message || error));
+}
 const parserPath = "lessons/computer-science/digital-forensics/labs/case01_analyze.py";
 const workbookPath = "lessons/computer-science/digital-forensics/labs/CASE-01-STUDENT-WORKBOOK.md";
 try {
