@@ -148,8 +148,8 @@ try {
   const instructorLogin = await request("/api/auth/login", { method: "POST", body: { email: instructorEmail, password } });
   const instructorToken = instructorLogin.token;
   await prisma.user.update({ where: { id: outsiderId }, data: { role: "ADMIN" } });
-  const adminLogin = await request("/api/auth/login", { method: "POST", body: { email: `nova-outsider-${suffix}@example.test`, password } });
-  const adminToken = adminLogin.token;
+  const assignmentAdminLogin = await request("/api/auth/login", { method: "POST", body: { email: `nova-outsider-${suffix}@example.test`, password } });
+  const adminToken = assignmentAdminLogin.token;
   const learnerToken = learner.token;
   const supportMailResult = await request("/api/support", { method: "POST", token: learnerToken, body: {
     category: "OTHER", subject: "Mail bridge support integration", message: "Confirm that Nova support messages use the configured Google mail bridge."
