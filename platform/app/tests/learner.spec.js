@@ -764,3 +764,22 @@ test("assigned instructor can independently approve another lecturer's graded su
   await page.getByRole("button", { name: "Approve grade" }).click();
   await expect(page.getByText("Independent moderation approved. The grade is now released to the learner.")).toBeVisible();
 });
+
+
+test("discussion agreement and student conduct policy are readable inside Nova without GitHub", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [] } }));
+  await page.route("**/api/forums", route => route.fulfill({ json: { categories: [] } }));
+  await page.goto("/");
+  await page.locator(".sidebar nav").getByRole("button", { name: "Community forums" }).click();
+
+  const charter = page.locator(".community-charter");
+  await expect(charter.getByText("Nova Discussion Usage Agreement & Student Conduct Policy")).toBeVisible();
+  await expect(charter.getByText(/Policy version: 2026-12-14/)).toBeVisible();
+  await expect(charter.getByRole("heading", { name: "2. Student and participant code of conduct" })).toBeVisible();
+  await expect(charter.getByText(/Do not harass, bully, threaten/)).toBeVisible();
+  await expect(charter.getByRole("heading", { name: "4. Reporting a concern" })).toBeVisible();
+  await expect(charter.getByRole("heading", { name: "6. Appeals and review" })).toBeVisible();
+  await expect(charter.getByRole("heading", { name: "9. Current community controls and service boundaries" })).toBeVisible();
+  await expect(page.locator('a[href*="github.com"]')).toHaveCount(0);
+  await expect(page.getByText("Sign in to accept the policy and participate.")).toBeVisible();
+});
