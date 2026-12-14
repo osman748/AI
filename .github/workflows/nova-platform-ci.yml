@@ -136,4 +136,30 @@ jobs:
             }
             if (!ok) throw new Error(`Deployment smoke test failed for ${target.name}: ${last}`);
           }
+
+          const apiBase = process.env.NOVA_API_URL;
+          const openapiResponse = await fetch(`${apiBase}/api/openapi.json?ci=${Date.now()}`, { headers: { "cache-control": "no-cache" }, signal: AbortSignal.timeout(20000) });
+          if (!openapiResponse.ok) throw new Error(`OpenAPI contract returned HTTP ${openapiResponse.status}`);
+          const openapi = await openapiResponse.json();
+          const courseResourceCollection = openapi.paths?.["/api/instructor/courses/{courseId}/resources"];
+          const courseResourceItem = openapi.paths?.["/api/instructor/resources/{resourceId}"];
+          if (!courseResourceCollection?.get || !courseResourceCollection?.post || !courseResourceItem?.patch || !courseResourceItem?.delete) {
+            throw new Error("Persistent instructor course-resource operations are missing from the deployed OpenAPI contract.");
+          }
+          console.log("PASS: persistent instructor course-resource API contract (GET, POST, PATCH, DELETE)");
+
+          const catalogueResponse = await fetch(`${apiBase}/api/courses`, { headers: { "cache-control": "no-cache" }, signal: AbortSignal.timeout(20000) });
+          if (!catalogueResponse.ok) throw new Error(`Course catalogue returned HTTP ${catalogueResponse.status}`);
+          const catalogue = await catalogueResponse.json();
+          const firstCourse = catalogue.courses?.[0];
+          if (!firstCourse?.id) throw new Error("No published course is available for the resource-detail smoke test.");
+          const detailResponse = await fetch(`${apiBase}/api/courses/${encodeURIComponent(firstCourse.id)}?ci=${Date.now()}`, { headers: { "cache-control": "no-cache" }, signal: AbortSignal.timeout(20000) });
+          if (!detailResponse.ok) throw new Error(`Published course detail returned HTTP ${detailResponse.status}`);
+          const detail = await detailResponse.json();
+          if (!Array.isArray(detail.course?.resources)) throw new Error("Published course details do not expose the instructor-managed resource collection.");
+          console.log("PASS: published course details expose a resource collection");
+
+          const protectedResources = await fetch(`${apiBase}/api/instructor/courses/${encodeURIComponent(firstCourse.id)}/resources`, { headers: { "cache-control": "no-cache" }, signal: AbortSignal.timeout(20000) });
+          if (protectedResources.status !== 401) throw new Error(`Instructor resource management must reject unauthenticated requests; received HTTP ${protectedResources.status}`);
+          console.log("PASS: instructor resource management rejects unauthenticated requests (HTTP 401)");
           NODE
