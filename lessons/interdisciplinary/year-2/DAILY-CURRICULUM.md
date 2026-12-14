@@ -259,6 +259,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare two models of the same motion, such as constant acceleration and drag-influenced motion, and state which assumptions change the prediction. Check limiting cases and units before interpreting results. Submit a model-selection paragraph supported by a calculation.
 
+**Extended worked application:** Resolve a two-dimensional motion problem by separating vector components and checking units at every step. Compare the analytic trajectory with a numerical trace and explain how the chosen coordinate frame simplifies the equations. **Model check:** State the inertial frame, initial conditions and forces included; a plotted path cannot validate a model whose assumptions are unstated.
+
+**Evidence:** Submit the vector derivation, trajectory comparison and assumption register.
+
+**Further practice:** Change the coordinate origin and show that the physical prediction remains invariant even though the component equations change.
 ## Physics · Day 02: Rotational dynamics
 **Learning outcomes:** calculate torque and relate angular acceleration to moment of inertia.
 **Core study:** Torque depends on force, lever arm and angle. Rotational dynamics parallels translation but uses angular variables and moment of inertia.
@@ -272,6 +277,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Apply conservation of angular momentum to a system whose moment of inertia changes, and distinguish external torque from internal redistribution. Use a diagram to state the system boundary. Submit an energy-versus-angular-momentum comparison and explain when rotational kinetic energy changes.
 
+**Extended worked application:** Analyse a rigid body under a torque couple and a changing moment of inertia. Use angular momentum and rotational energy to explain how angular speed changes, then compare the result with a point-mass approximation. **Model check:** State the rotation axis and whether external torque is negligible; angular momentum conservation applies to the selected system.
+
+**Evidence:** Submit the torque diagram, angular-momentum balance and rotational-energy comparison.
+
+**Further practice:** Compare angular momentum about two reference points and explain which choice makes the calculation simplest.
 ## Physics · Day 03: Oscillations and resonance
 **Learning outcomes:** model simple harmonic motion and identify resonance conditions.
 **Core study:** Restoring forces proportional to displacement produce simple harmonic motion. Damping removes energy; driving can amplify response near resonance.
@@ -285,6 +295,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare amplitude and phase across driving frequencies and identify the resonance region for a damped oscillator. Explain why the maximum response shifts with damping and why the ideal undamped model is not a realistic prediction. Submit a frequency-response plot and interpretation.
 
+**Extended worked application:** Determine the natural frequency and damping ratio of a mass–spring system from supplied parameters, then predict the response to a step input. Compare underdamped and overdamped cases and explain the physical meaning of the decay envelope. **Model check:** State the linear restoring-force and small-displacement assumptions.
+
+**Evidence:** Submit the natural-frequency calculation and response plot for two damping cases.
+
+**Further practice:** Estimate damping from a logarithmic decrement and compare it with the supplied damping coefficient.
 ## Physics · Day 04: Waves and Fourier ideas
 **Learning outcomes:** relate wave speed, frequency and wavelength and interpret superposition.
 **Core study:** A travelling wave transports energy. Superposition explains interference; Fourier analysis represents complex periodic signals as component frequencies.
@@ -298,6 +313,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare a pure sinusoid with a composite waveform and identify the frequencies present in its spectrum. Explain how boundary conditions select allowed standing-wave modes. Submit a waveform, spectrum and a statement of what the model omits.
 
+**Extended worked application:** Combine two waves with different amplitudes and phase and calculate the resulting interference pattern. Use a short Fourier spectrum to identify dominant frequencies and explain how finite record length and windowing affect spectral resolution. **Model check:** Distinguish a frequency component from a time-localised transient.
+
+**Evidence:** Submit the interference calculation, Fourier plot and windowing note.
+
+**Further practice:** Compare two window functions and explain how spectral leakage affects a weak frequency component.
 ## Physics · Day 05: Thermodynamic laws
 **Learning outcomes:** apply energy conservation and distinguish state variables from path-dependent quantities.
 **Core study:** The first law relates internal-energy change to heat and work under a stated sign convention. The second law constrains spontaneous processes and entropy.
@@ -311,6 +331,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Draw a system boundary for an engine or refrigerator and label heat and work transfers. Compare an ideal reversible cycle with an irreversible process and explain where entropy is generated. Submit an energy balance and a second-law explanation.
 
+**Extended worked application:** Compare an isothermal, adiabatic and cyclic process using a pressure–volume diagram and a first-law energy balance. Calculate work for one path and explain why heat and work depend on path while state functions do not. **Model check:** State the system boundary and sign convention.
+
+**Evidence:** Submit the process diagrams, work calculation and first-law balance.
+
+**Further practice:** Compare the same initial and final states along two paths and explain why work differs.
 ## Physics · Day 06: Electric fields and potential
 **Learning outcomes:** distinguish field and potential and apply superposition.
 **Core study:** Electric field describes force per unit charge; electric potential describes potential energy per unit charge. Field is vector-valued, potential scalar-valued.
@@ -324,6 +349,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Use symmetry and superposition to predict the field at a selected point, then compare the result with a potential-based argument. Explain why field is a vector and potential is a scalar. Submit a diagram with a sign convention and limiting-case check.
 
+**Extended worked application:** Calculate electric field and potential for a simple point-charge arrangement, then compare field direction with the gradient of potential. Use superposition and a symmetry argument to simplify the result. **Model check:** Distinguish vector field from scalar potential and state the reference for potential.
+
+**Evidence:** Submit the field/potential diagrams and a superposition check.
+
+**Further practice:** Choose a different zero of potential and show that the electric field remains unchanged.
 ## Physics · Day 07: Circuits and transient response
 **Learning outcomes:** analyse RC circuits and explain time constants.
 **Core study:** Kirchhoff's laws express charge conservation and energy conservation in lumped circuits. Capacitor voltage changes exponentially in a first-order RC response.
@@ -337,6 +367,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare charging and discharging curves and estimate the RC time constant from both the component values and graph. Explain the initial and final conditions and how measurement loading could alter the response. Submit a fit and residual note.
 
+**Extended worked application:** Solve a series RC transient after a switch changes state. Derive the time constant, calculate the voltage at selected times and compare the analytic curve with a numerical step response. **Safety boundary:** Use low-voltage simulation or approved training equipment only; real electrical testing requires isolation and qualified supervision.
+
+**Evidence:** Submit the RC derivation, transient table and electrical safety note.
+
+**Further practice:** Compare a charging and discharging transient and explain the continuity of capacitor voltage.
 ## Physics · Day 08: Magnetism and induction
 **Learning outcomes:** explain magnetic forces and Faraday's law.
 **Core study:** Magnetic force acts on moving charges and currents. Changing magnetic flux induces electromotive force; Lenz's law sets the direction opposing the flux change.
@@ -350,6 +385,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Change one factor at a time—coil turns, magnet speed or orientation—and predict the induced emf before inspecting a simulation. Relate the direction to Lenz's law and energy conservation. Submit a prediction table and an explanation of any mismatch.
 
+**Extended worked application:** Use the Biot–Savart or Ampère framework to predict a magnetic field for a symmetric current geometry, then apply Faraday's law to a changing flux. Explain how loop orientation determines the sign of induced emf. **Model check:** State the symmetry and quasi-static assumptions.
+
+**Evidence:** Submit the field derivation, flux change and induced-emf sign convention.
+
+**Further practice:** Reverse the loop orientation and explain how the sign convention for induced emf changes.
 ## Physics · Day 09: Geometrical and physical optics
 **Learning outcomes:** apply ray diagrams and explain interference/diffraction limits.
 **Core study:** Ray optics approximates propagation when features are large relative to wavelength. Wave optics explains interference and diffraction.
@@ -363,6 +403,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare image size and position from a ray diagram with the resolution limit introduced by diffraction. State the approximation under which the thin-lens model is valid. Submit a lens calculation and a short discussion of why apertures matter.
 
+**Extended worked application:** Trace image formation through a two-lens system and calculate magnification and image position. Compare ray diagrams with a wave-optics explanation of diffraction or interference when aperture size becomes important. **Model check:** State the paraxial approximation and distinguish real from virtual images.
+
+**Evidence:** Submit the ray diagram, magnification calculation and wave-optics comparison.
+
+**Further practice:** Identify the condition under which the thin-lens approximation fails and what model would be more appropriate.
 ## Physics · Day 10: Modern physics foundations
 **Learning outcomes:** interpret photon energy, matter waves and quantisation.
 **Core study:** Quantum theory predicts discrete outcomes and wave-like behaviour. Classical intuition is limited at atomic scales.
@@ -376,6 +421,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Compare classical and quantum predictions for a photoelectric observation and identify which measured variable discriminates between them. State the role of frequency, intensity and work function. Submit a claim-evidence-reasoning response using the supplied data.
 
+**Extended worked application:** Calculate photon energy for a stated wavelength and compare it with a simple atomic transition or photoelectric threshold. Explain how quantisation differs from a classical continuous-energy model. **Model check:** Keep electron-volts and joules consistent and state the idealised model.
+
+**Evidence:** Submit the photon-energy calculation and model comparison with units.
+
+**Further practice:** Compare the photoelectric threshold with a classical prediction and identify the observation that discriminates between them.
 ## Physics · Day 11: Experimental design and uncertainty
 **Learning outcomes:** plan a controlled measurement and report uncertainty transparently.
 **Core study:** Random and systematic effects require different treatment. Calibration, repeated measurements, uncertainty propagation and clear plots support reproducibility.
@@ -389,6 +439,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Design repeated measurements that can reveal random variation while identifying a possible systematic bias. Explain why increasing repeats does not remove a calibration error. Submit a measurement plan with uncertainty sources ranked by likely impact.
 
+**Extended worked application:** Design a measurement plan for a physical quantity with repeated readings, calibration and a stated resolution. Calculate mean, spread and uncertainty, then identify systematic and random contributions. **Model check:** More repeated readings reduce some random uncertainty but do not remove calibration bias.
+
+**Evidence:** Submit the measurement plan, uncertainty budget and calibration note.
+
+**Further practice:** Repeat the uncertainty calculation with a calibration offset and explain why more repeats do not remove that systematic term.
 ## Physics · Day 12: Physics investigation and synthesis
 **Learning outcomes:** connect a model, measurement, uncertainty and physical interpretation.
 **Core study:** A defensible report states the model, assumptions, apparatus, raw observations, analysis method, uncertainty, deviations and limits.
@@ -403,6 +458,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 
 **Deepening activity and assessment:** Separate observation, calculation and interpretation in the report. Include a graph with axis units, uncertainty and an appropriate fit; explain whether the evidence supports the original hypothesis. Submit a reproducible report and a one-paragraph limitations statement.
 
+**Extended worked application:** Develop a physics investigation from a testable question to a model, apparatus plan, controlled variables, data analysis and conclusion. Compare a theoretical prediction with supplied or simulated observations and explain any residual pattern. **Safety boundary:** Real experiments require equipment-specific risk assessment and supervision.
+
+**Evidence:** Submit the investigation protocol, data table and residual interpretation.
+
+**Further practice:** Identify one uncontrolled variable that could explain the residual pattern and propose a measurement to test it.
 ## Engineering · Day 01: Requirements and systems architecture
 **Learning outcomes:** translate stakeholder needs into verifiable engineering requirements.
 **Core study:** A requirement should be necessary, unambiguous, feasible and testable. Architecture decomposes a system into functions, interfaces and constraints.
@@ -1585,7 +1645,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Use superposition to combine fields from multiple charges and distinguish the vector sum of fields from the scalar sum of potentials. Test a symmetric arrangement before attempting a general configuration. **Evidence:** submit a field map and an explanation of symmetry assumptions. **Further study:** [PhET Charges and Fields](https://phet.colorado.edu/en/simulations/charges-and-fields) and [OpenStax University Physics Volume 2](https://openstax.org/details/books/university-physics-volume-2).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Use Gauss's law for a spherical or cylindrical charge distribution and explain why symmetry allows a simple field expression. Compare the field inside and outside the distribution and check continuity at the boundary. **Model check:** The Gaussian surface is a mathematical tool; the physical charge distribution and symmetry must be justified.
 
+**Evidence:** Submit the Gaussian surface, field expression and boundary check.
+
+**Further practice:** Compare a Gaussian surface with a numerical field calculation where symmetry is absent.
 ## Physics · Day 14: Magnetic forces and induction: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of magnetic forces and induction; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1605,7 +1669,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Apply magnetic force to a moving charge and current-carrying wire, then calculate induced emf from a changing flux. State orientation and sign conventions explicitly. **Evidence:** submit a diagram, numerical solution and a prediction for how changing coil turns affects the result. **Further study:** [PhET Faraday's Electromagnetic Lab](https://phet.colorado.edu/en/simulations/faradays-electromagnetic-lab).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Calculate the force on a moving charge in a magnetic field and predict the radius of circular motion for a perpendicular velocity. Then consider a non-perpendicular component and explain the resulting helical path. **Model check:** State the charge sign, field direction and non-relativistic assumption.
 
+**Evidence:** Submit the Lorentz-force calculation and trajectory sketch.
+
+**Further practice:** Reverse the charge sign and field direction separately and predict the force direction in each case.
 ## Physics · Day 15: Geometrical and wave optics: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of geometrical and wave optics; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1625,7 +1693,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Compare image formation in lenses with interference and diffraction patterns. Use a ray approximation for imaging, then identify where the wave model is necessary to explain resolution limits. **Evidence:** submit a lens calculation and a diffraction interpretation using stated wavelength and aperture. **Further study:** [PhET Bending Light](https://phet.colorado.edu/en/simulations/bending-light) and [OpenStax University Physics Volume 3](https://openstax.org/details/books/university-physics-volume-3).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Compare image resolution for a lens with a finite aperture and explain how wavelength and aperture affect diffraction. Use a simple two-slit pattern to connect fringe spacing with wavelength and geometry. **Model check:** State coherence and small-angle assumptions.
 
+**Evidence:** Submit the diffraction/interference calculation and approximation statement.
+
+**Further practice:** Compare fringe spacing for two wavelengths and explain the role of coherence length.
 ## Physics · Day 16: Quantum models and atomic spectra: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of quantum models and atomic spectra; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1645,7 +1717,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Relate discrete spectral lines to quantised energy differences and use ΔE=hf to calculate photon frequency or wavelength. Explain why an emission spectrum is a fingerprint of allowed transitions, while avoiding claims that one line alone uniquely identifies a sample. **Evidence:** analyse a simple spectrum and document uncertainty. **Further study:** [NIST Atomic Spectra Database](https://physics.nist.gov/asd) and [PhET Models of the Hydrogen Atom](https://phet.colorado.edu/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Interpret a simple atomic spectrum by calculating transition energy and comparing predicted wavelength with supplied data. Explain why a quantum state is described by a probability amplitude rather than a classical orbit. **Model check:** State the one-electron or simplified atom assumption.
 
+**Evidence:** Submit the transition calculation and simplified-model limitation.
+
+**Further practice:** Identify one spectral feature that the simplified atom cannot explain and state what additional model is needed.
 ## Physics · Day 17: Thermodynamic cycles and entropy: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of thermodynamic cycles and entropy; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1665,7 +1741,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Compare reversible and irreversible processes and interpret entropy change for a system and surroundings. Use a heat-engine cycle to calculate efficiency and explain why no real engine reaches the ideal limit. **Evidence:** submit a PV-cycle sketch, energy balance and an efficiency comparison. **Further study:** [OpenStax University Physics Volume 2](https://openstax.org/details/books/university-physics-volume-2) and [MIT OCW](https://ocw.mit.edu/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Compare ideal and non-ideal heat-engine cycles using efficiency and entropy generation. Explain why a reversible Carnot limit is an upper bound rather than a practical operating target. **Model check:** Identify the hot and cold reservoirs and the irreversibilities omitted.
 
+**Evidence:** Submit the cycle comparison and entropy-generation explanation.
+
+**Further practice:** Add one component inefficiency and explain how the cycle efficiency and entropy balance change.
 ## Physics · Day 18: Measurement uncertainty and error propagation: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of measurement uncertainty and error propagation; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1685,7 +1765,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Propagate independent uncertainties through products, quotients and powers using relative uncertainty, and explain when correlated errors require a different treatment. Distinguish significant figures from uncertainty itself. **Evidence:** submit an uncertainty calculation and a short interpretation of whether two measured values agree within uncertainty. **Further study:** [NIST measurement resources](https://www.nist.gov/pml).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Propagate independent measurement uncertainties through a derived quantity using partial derivatives, then compare with a simple Monte Carlo simulation. Explain when correlated inputs require covariance terms. **Model check:** State the distribution assumptions and distinguish uncertainty from instrument resolution.
 
+**Evidence:** Submit the uncertainty propagation and simulation comparison.
+
+**Further practice:** Repeat propagation with correlated inputs and explain the covariance contribution.
 ## Physics · Day 19: Computational modelling of physical systems: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of computational modelling of physical systems; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1705,7 +1789,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Translate a physical law into a numerical update rule, check units and compare time-step sensitivity. Identify numerical instability and distinguish discretisation error from model error. **Evidence:** submit code or spreadsheet, parameter table, convergence comparison and a plot. **Further study:** [GNU Octave](https://octave.org/) and [Jupyter](https://jupyter.org/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Build a numerical model of a damped oscillator or projectile with explicit equations, initial conditions and step size. Compare two resolutions and validate against an analytic limiting case. **Model check:** Report numerical stability, convergence and parameter uncertainty separately.
 
+**Evidence:** Submit the numerical model, convergence table and analytic check.
+
+**Further practice:** Halve the time step and compare both trajectory and conserved quantities.
 ## Physics · Day 20: Experimental design and technical reporting: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of experimental design and technical reporting; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -1725,7 +1813,11 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Extended instruction and practical:** Write a method that another learner could reproduce, including apparatus or simulation settings, calibration, variables, safety, raw-data handling and uncertainty analysis. Present results without overstating causality or precision. **Evidence:** submit a concise lab report with abstract, method, results, discussion, limitations and references. **Further study:** [NIST](https://www.nist.gov/pml) and [Tracker](https://physlets.org/tracker/).
 **Access note:** These linked references are free to access or have a free/open learning route; redistribution rights, account limits and institutional requirements vary, so check the provider's current terms.
 
+**Extended worked application:** Prepare a technical report from a supplied dataset, including hypothesis, method, uncertainty, graph, residual analysis and conclusion. Identify one result that is supported and one that remains uncertain. **Integrity check:** Preserve raw data and document exclusions or deviations from the plan.
 
+**Evidence:** Submit the technical report, raw-data record and uncertainty statement.
+
+**Further practice:** Write a short reproducibility checklist so another learner can reproduce the graph and uncertainty calculation.
 ## Engineering · Day 13: Control-system response and stability: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of control-system response and stability; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
