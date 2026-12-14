@@ -37,7 +37,7 @@ function readQuotedJson(source, start) {
   for (; end < source.length; end++) {
     const ch = source[end];
     if (escaped) { escaped = false; continue; }
-    if (ch === "\\\\") { escaped = true; continue; }
+    if (ch.charCodeAt(0) === 92) { escaped = true; continue; }
     if (ch === '"') break;
   }
   if (end >= source.length) throw new Error("Unterminated JSON string");
