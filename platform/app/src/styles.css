@@ -173,3 +173,8 @@
 .moderation-item textarea{width:100%;min-height:86px}
 .moderation-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:10px}
 @media(max-width:760px){.moderation-meta{flex-direction:column}.moderation-actions button{width:100%}}
+
+
+.moderation-attachments{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.moderation-attachments b{font-size:10px;color:#49665b}
+.moderation-attachments .text-button{font-size:10px;text-decoration:underline}
