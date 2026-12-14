@@ -27,6 +27,7 @@ import ResourceLibrary from './ResourceLibrary.jsx';
 import CourseResources from './CourseResources.jsx';
 import CourseResourceManager from './CourseResourceManager.jsx';
 import Forum from './Forum.jsx';
+import CourseInstructorAssignments from './CourseInstructorAssignments.jsx';
 
 const initialCourses = [
  {id:'y1',year:'Year 1',title:'Programming Foundations',tag:'Foundations',desc:'Python, discrete mathematics, calculus, logic and computer architecture.',topics:['Python programming','Discrete mathematics','Calculus for computing','Boolean logic','Computer architecture'],lessons:[['Python environment and first program','Set up a Python environment, run a script and explain the edit-run-debug cycle.'],['Values, expressions and types','Work with numbers, strings, booleans and expressions.'],['Control flow and functions','Use conditions, loops, parameters and return values.'],['Data structures and testing','Explore lists, dictionaries, sets and introductory tests.'],['Logic and computer systems','Connect Boolean reasoning to digital logic and computer architecture.']]},
