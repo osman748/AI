@@ -56,6 +56,8 @@ for (const pathway of pathways) {
       ["limitations and alternative hypotheses", /alternative explanation/i],
       ["legal/privacy safeguards", /privacy/i]
     ]) if (!pattern.test(source)) issues.push(`missing ${label}`);
+    if (!/Assessment rubric — current synthetic structured-log practical/i.test(source)) issues.push("assessment rubric must describe the currently validated structured-log practical");
+    if (/^- Disk\/file-system practical:/m.test(source) || /^- Memory\/mobile\/cloud case exercises:/m.test(source)) issues.push("assessment rubric claims specialist labs that are not yet validated");
   }
   console.log(`${pathway.name}: ${lessons.length}/${pathway.expected} daily lessons; ${issues.length ? "FAIL" : "PASS"}`);
   for (const issue of issues) console.error(`  - ${issue}`);
