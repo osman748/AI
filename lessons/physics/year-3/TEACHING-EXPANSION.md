@@ -36,6 +36,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Evidence:** A labelled diagram, vector equations and unit-checked solution.
 
+
+**Second worked example — block on an incline:**
+
+A 5 kg block slides down a frictionless plane at 30° to the horizontal. Choose the axis parallel to the plane, positive downhill. The component of weight is mg sin30°=24.5 N, so Newton's second law gives a=mg sin30°/m=4.90 m s⁻². The normal reaction is N=mg cos30°≈42.4 N. The mass cancels in the ideal frictionless acceleration, but it would not cancel if a fixed friction coefficient were included.
+
+**Model check:** Draw the free-body diagram before writing components. Do not include an equal-and-opposite reaction force on the same diagram; it acts on the other body. State the inertial frame, sign convention and whether air resistance or contact friction is neglected. A correct equation with an unstated system boundary can still describe the wrong physical problem.
+
+**Further practice:** Add kinetic friction with μ_k=0.20. Determine the direction of friction, calculate the net acceleration and explain why the result depends on the chosen positive direction.
+
 ## Day 02: Work, energy and conservative forces
 
 **Learning outcomes:** calculate work from a constant force; use the work-energy theorem; distinguish conservative and non-conservative forces; define potential energy relative to a reference.
@@ -55,6 +64,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 **Study references:** MIT OpenCourseWare 8.09 Classical Mechanics III (advanced undergraduate; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/; 8.01SC Classical Mechanics (prerequisite revision): https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/.
 
 **Evidence:** Energy accounting with a stated reference level and assumptions.
+
+
+**Second worked example — work by a variable force:**
+
+A particle moves along the x-axis from x=0 to x=2 m under the force F(x)=3x N. The work is the integral W=∫₀²3x dx=[(3/2)x²]₀²=6 J. A constant-force shortcut would be incorrect because the force changes with position. The work-energy theorem then states that the particle's kinetic energy increases by 6 J, provided this is the net work by all forces.
+
+**Potential-energy test:** In one dimension, a conservative force can be written F(x)=−dU/dx. For a spring, F=−kx and U=(1/2)kx², up to an arbitrary additive constant. A force with nonzero curl in a simply connected region is not conservative; path dependence must be checked rather than assumed.
+
+**Common misconception:** Work is a signed scalar, not simply force multiplied by distance. The dot product means a perpendicular force does zero work, and a force opposing displacement does negative work.
 
 ## Day 03: Momentum, impulse and collisions
 
@@ -76,6 +94,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Evidence:** A collision analysis with a system boundary and momentum ledger.
 
+
+**Second worked example — impulse from a collision:**
+
+A 2 kg ball approaches a wall at 3 m s⁻¹ and rebounds at 1 m s⁻¹ in the opposite direction. Take the incoming direction as positive. The momentum change is Δp=m(v_f−v_i)=2(−1−3)=−8 N s. If contact lasts 0.020 s, the average net force is J/Δt=−400 N. The force is opposite the initial motion; the negative sign is physical information, not an error.
+
+**System choice:** For a collision between two carts, choose both carts as the system. Their internal collision forces cancel in the total momentum balance; external impulses such as friction must be negligible or included. Kinetic energy may be converted into deformation, sound and thermal energy even when total momentum is conserved.
+
+**Common misconception:** Momentum conservation applies to an isolated system, not automatically to each object separately. Draw a before-and-after momentum table and state the external-impulse approximation.
+
 ## Day 04: Rotation, torque and angular momentum
 
 **Learning outcomes:** calculate torque about a stated origin; relate angular acceleration to net torque; use angular momentum conservation; compare translational and rotational variables.
@@ -95,6 +122,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 **Study references:** MIT OpenCourseWare 8.09 Classical Mechanics III (advanced undergraduate; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/; 8.01SC Classical Mechanics (prerequisite revision): https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/.
 
 **Evidence:** Torque diagrams and a rotation calculation with units.
+
+
+**Second worked example — torque on a solid disk:**
+
+A uniform solid disk of mass 2 kg and radius 0.50 m is acted on by a 3 N m net torque about its central axis. Its moment of inertia is I=(1/2)MR²=0.25 kg m², so angular acceleration is α=τ/I=12 rad s⁻². If the torque remains constant, angular velocity changes linearly in time. A different mass distribution with the same M and R would generally have a different I.
+
+**Angular momentum check:** For a system with zero net external torque, total angular momentum is conserved. A person pulling their arms inward while rotating changes moment of inertia and angular speed while preserving angular momentum, assuming external torque is negligible. Rotational kinetic energy can change because internal work is done.
+
+**Common misconception:** Torque depends on the chosen origin. State the axis and use the perpendicular lever arm; a force through the axis produces no torque about that axis.
 
 ## Day 05: Lagrangian mechanics and constrained motion
 
@@ -118,6 +154,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 ---
 
+
+**Second worked example — pendulum from the Lagrangian:**
+
+For a point mass m on a massless rod of length ℓ, use θ as the generalised coordinate. The kinetic energy is T=(1/2)mℓ²θ̇² and the potential energy relative to the lowest point is V=mgℓ(1−cosθ). Thus L=T−V. Applying the Euler–Lagrange equation gives mℓ²θ̈+mgℓ sinθ=0, or θ̈+(g/ℓ)sinθ=0. For small angles in radians, sinθ≈θ and the equation becomes simple harmonic motion with ω=√(g/ℓ).
+
+**Constraint reasoning:** The rod constraint is built into the coordinate choice, so the tension does not need to be solved as an independent coordinate force to obtain the angular equation. The small-angle approximation is an additional modelling assumption, not part of the exact nonlinear equation.
+
+**Common misconception:** Lagrangian mechanics does not remove physical assumptions. It reorganises the equations; the coordinate system, constraints, energy terms and neglected dissipative forces must still be justified.
+
 # Unit 2 — Oscillations and wave physics
 
 ## Day 06: Simple harmonic motion
@@ -140,6 +185,18 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Evidence:** A plotted oscillator with labelled phase and energy curves.
 
+
+**Second worked example — energy and maximum speed:**
+
+A 0.50 kg mass is attached to a spring of stiffness 8 N m⁻¹ and oscillates with amplitude 0.10 m. The angular frequency is ω=√(k/m)=4 rad s⁻¹. Total mechanical energy is E=(1/2)kA²=0.040 J. At equilibrium, potential energy is zero relative to the chosen reference and speed is maximum: v_max=ωA=0.40 m s⁻¹. At maximum displacement, speed is zero and all ideal mechanical energy is spring potential energy.
+
+**Initial conditions:** The general solution x=A cos(ωt+φ) has two constants fixed by initial displacement and velocity. A measured displacement alone does not determine phase unless velocity or another independent condition is also known. Plot x, v and a to check that acceleration is opposite displacement.
+
+**Common misconception:** Amplitude does not set the frequency of an ideal linear oscillator. It can affect frequency in nonlinear systems, where the restoring force is not proportional to displacement.
+
+
+**Phase-space interpretation:** In the ideal oscillator, the state is the pair (x,v), and constant-energy trajectories are ellipses in phase space. At the turning points x=±A, velocity is zero; at equilibrium x=0, speed is maximal. Damping causes the trajectory to spiral inward because mechanical energy is dissipated. This phase-space view links the differential equation, the energy model and the measured time series.
+
 ## Day 07: Damped and driven oscillations; resonance
 
 **Learning outcomes:** distinguish underdamped, critically damped and overdamped responses; interpret a driven oscillator; explain resonance and quality factor qualitatively.
@@ -159,6 +216,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 **Study references:** MIT OpenCourseWare 8.03SC Physics III: Vibrations and Waves (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/.
 
 **Evidence:** Annotated frequency-response plot and a short interpretation of model limits.
+
+
+**Second worked example — damping ratio:**
+
+For m=0.50 kg and k=8 N m⁻¹, the critical damping coefficient is b_c=2√(mk)=4 N s m⁻¹. If b=0.40 N s m⁻¹, the damping ratio is ζ=b/b_c=0.10, so the free response is underdamped. The amplitude envelope decays exponentially in the ideal viscous-damping model. Increasing b toward b_c reduces oscillation; above critical damping the return is non-oscillatory.
+
+**Driven response:** A sinusoidal forcing term produces a steady-state response after transients decay. The response amplitude depends on drive frequency and damping; resonance is a peak, not an infinite output. Energy supplied by the driver balances energy dissipated by damping in steady state. Quality factor is useful for describing the sharpness of a resonance, but its exact definition depends on the model and measurement convention.
+
+**Common misconception:** The undamped natural frequency, damped natural frequency and frequency of maximum driven response are not always identical. State which frequency is being discussed.
 
 ## Day 08: Travelling waves and the wave equation
 
@@ -180,6 +246,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Evidence:** A labelled wave diagram and a parameter calculation.
 
+
+**Second worked example — derive wave speed on a string:**
+
+For a small transverse displacement y(x,t) of a taut uniform string, the vertical component of tension on a short element gives μ∂²y/∂t²=T∂²y/∂x², where μ is mass per unit length and T is tension. This is the one-dimensional wave equation with speed v=√(T/μ). If T=80 N and μ=0.005 kg m⁻¹, v=√16000≈126.5 m s⁻¹. Increasing tension raises wave speed; increasing linear density lowers it.
+
+**Phase interpretation:** A right-moving wave has the form f(x−vt), while a left-moving wave has f(x+vt). The sign in the phase is not decorative: it determines propagation direction. Phase velocity should be distinguished from group velocity when a dispersive medium contains a packet of frequencies.
+
+**Common misconception:** The wave speed is a property of the medium and its state in the ideal model, not the speed at which an individual string element travels. The element oscillates transversely while the disturbance propagates along the string.
+
 ## Day 09: Superposition, standing waves and normal modes
 
 **Learning outcomes:** apply linear superposition; derive the condition for standing waves on a string fixed at both ends; identify harmonics and nodes.
@@ -199,6 +274,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 **Study references:** MIT OpenCourseWare 8.03SC Physics III: Vibrations and Waves (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/.
 
 **Evidence:** Mode sketches, boundary-condition explanation and harmonic calculation.
+
+
+**Second worked example — fixed-end modes:**
+
+A string of length L=1.5 m is fixed at both ends and has wave speed v=90 m s⁻¹. The fundamental frequency is f₁=v/(2L)=30 Hz. The third harmonic has f₃=3f₁=90 Hz and contains three half-wavelengths along the string. Nodes occur at both endpoints and at the internal points required by the mode shape. The boundary conditions determine the allowed wavelengths.
+
+**Superposition reasoning:** A standing wave is the sum of two waves of equal frequency and amplitude travelling in opposite directions. Nodes remain at zero displacement while antinodes oscillate with maximum amplitude. A mode is a spatial pattern with a corresponding allowed frequency; real strings may deviate because of bending stiffness, nonuniform tension and imperfect end constraints.
+
+**Common misconception:** Harmonic number, number of loops and number of internal nodes are related but not interchangeable. Draw the mode and count endpoints separately from internal nodes.
 
 ## Day 10: Interference, beats, sound and Fourier ideas
 
@@ -222,6 +306,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 ---
 
+
+**Second worked example — beats and spectral resolution:**
+
+Two tones at 440 Hz and 444 Hz have beat frequency f_b=|444−440|=4 Hz. The amplitude envelope has a four-beat-per-second modulation. To distinguish two nearby spectral peaks reliably, the observation interval must be long enough: a rough Fourier frequency resolution is Δf≈1/T. A 0.25 s record gives about 4 Hz resolution, so a longer record is needed to separate these tones clearly. Window choice and noise also affect the spectrum.
+
+**Fourier interpretation:** A periodic signal can be decomposed into harmonics whose frequencies are integer multiples of a fundamental. A transient or non-periodic signal requires a broader spectral description; it should not be forced into a periodic model without justification. Sampling must exceed twice the highest frequency of interest under the band-limited sampling theorem, and an anti-alias filter is needed in practical acquisition.
+
+**Common misconception:** A plotted Fourier spectrum depends on sampling rate, record length, windowing and scaling. A peak is evidence of frequency content, not by itself proof of the physical source.
+
 # Unit 3 — Thermal physics and statistical ideas
 
 ## Day 11: Temperature, heat and the first law
@@ -244,6 +337,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Evidence:** A first-law calculation with sign convention and system boundary.
 
+
+**Second worked example — first-law sign convention:**
+
+Use the convention ΔU=Q−W, where Q is heat added to the system and W is work done by the system. If 200 J of heat leaves a gas, Q=−200 J. If the surroundings do 500 J of compression work on the gas, W=−500 J. Therefore ΔU=−200−(−500)=+300 J. The internal energy rises even though heat leaves, because the compression work input is larger. Write the sign convention before substituting numbers.
+
+**State-function check:** Internal energy is a state function; heat and work are path-dependent transfers. Two processes between the same equilibrium states have the same ΔU but can involve different Q and W. This is why the first law is a balance statement, not a claim that heat is stored inside an object.
+
+**Common misconception:** “Work done on the gas” and “work done by the gas” have opposite signs under the stated convention. A correct numerical magnitude with the wrong sign describes a different energy transfer.
+
 ## Day 12: Thermodynamic processes and ideal gases
 
 **Learning outcomes:** use the ideal-gas equation within its validity range; compare isothermal, isobaric, isochoric and adiabatic processes; interpret a p–V diagram.
@@ -263,6 +365,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 **Study references:** MIT OpenCourseWare 8.044 Statistical Physics I (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; OpenStax University Physics Volume 2 (free online textbook; check book-page licence): https://openstax.org/details/books/university-physics-volume-2.
 
 **Evidence:** A p–V diagram with process labels and a worked ideal-gas calculation.
+
+
+**Second worked example — isothermal expansion of an ideal gas:**
+
+For n moles of ideal gas at constant temperature T, p=nRT/V. The work done by the gas during a reversible expansion from V₁ to V₂ is W=∫p dV=nRT ln(V₂/V₁). For V₂>V₁, the work is positive. Since ideal-gas internal energy depends only on temperature, ΔU=0 in an isothermal process, so Q=W under the convention ΔU=Q−W.
+
+**Adiabatic comparison:** In a reversible adiabatic process for an ideal gas, Q=0 and pV^γ is constant, where γ=C_p/C_v. Temperature changes as the gas expands or compresses. The reversible assumption matters; irreversible adiabatic processes do not generally follow the same simple pV^γ relation.
+
+**Common misconception:** Isothermal does not mean no heat transfer, and adiabatic does not mean constant temperature. Name the controlled variable and the heat-transfer condition separately.
 
 ## Day 13: Entropy and the second law
 
@@ -284,6 +395,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Evidence:** An entropy ledger for a heat-transfer process and a Carnot-efficiency calculation.
 
+
+**Second worked example — entropy transfer between reservoirs:**
+
+Suppose 100 J of heat transfers from a hot reservoir at 400 K to a cold reservoir at 300 K. The hot reservoir entropy change is ΔS_h=−100/400=−0.250 J K⁻¹. The cold reservoir change is ΔS_c=+100/300≈+0.333 J K⁻¹. The total change is approximately +0.083 J K⁻¹, consistent with the second law for this irreversible transfer. The hot reservoir loses entropy, but the total entropy of the isolated pair increases.
+
+**Reversible limit:** For a reversible transfer between reservoirs at infinitesimally different temperatures, total entropy generation approaches zero. Real heat transfer across a finite temperature difference generates entropy. Entropy is a state function, while entropy generation tracks irreversibility in the process.
+
+**Common misconception:** The entropy of a subsystem can decrease. The second law constrains the total entropy change of an isolated system, not every component considered separately.
+
 ## Day 14: Kinetic theory and statistical distributions
 
 **Learning outcomes:** connect microscopic molecular motion with macroscopic pressure and temperature; interpret a Maxwell–Boltzmann speed distribution qualitatively; explain the role of statistical ensembles.
@@ -303,6 +423,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 **Study references:** MIT OpenCourseWare 8.044 Statistical Physics I (free-to-read; verify item-level licence): https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; OpenStax University Physics Volume 2 (free online textbook; check book-page licence): https://openstax.org/details/books/university-physics-volume-2.
 
 **Evidence:** A labelled distribution plot and a short explanation of ensemble assumptions.
+
+
+**Second worked example — molecular speed scale:**
+
+For an ideal gas, the root-mean-square molecular speed is v_rms=√(3RT/M), where M is molar mass in kg mol⁻¹. For nitrogen at 300 K with M≈0.0280 kg mol⁻¹, v_rms≈√(3×8.314×300/0.0280)≈517 m s⁻¹. This is a statistical speed scale, not the speed of every molecule. The Maxwell–Boltzmann distribution contains a range of speeds and has distinct most-probable, mean and root-mean-square values.
+
+**Pressure connection:** Molecular impacts transfer momentum to container walls. In kinetic theory, pressure is related to the average translational kinetic energy density. Temperature in the ideal-gas model is proportional to mean translational kinetic energy per molecule; it is not proportional to the square of the mean speed.
+
+**Common misconception:** The average of speeds is not the same as the root mean square of speeds. State which statistical measure is being calculated and use consistent molar or molecular units.
 
 ## Day 15: Phase changes, heat engines and thermodynamic cycles
 
@@ -326,6 +455,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 ---
 
+
+**Second worked example — heat-engine efficiency bound:**
+
+A reversible Carnot engine operating between 600 K and 300 K has maximum efficiency η_C=1−T_c/T_h=0.50. If a real engine absorbs 1,000 J and delivers 300 J of work, its efficiency is 0.30 and it rejects 700 J as heat, assuming no other energy output. Its efficiency is below the Carnot bound, as required. The rejected heat is not optional; it is part of the energy balance.
+
+**Refrigerator comparison:** A refrigerator moves heat from a cold reservoir to a hot one using work input. Its coefficient of performance is COP_R=Q_c/W, not an efficiency bounded by one in the same way. The reversible Carnot refrigerator has COP_R=T_c/(T_h−T_c). Always distinguish heat-engine efficiency from refrigerator or heat-pump performance.
+
+**Common misconception:** The second law places a limit on converting heat into work. Increasing the temperature difference can raise the theoretical bound, but it does not remove practical losses or make a real engine reversible.
+
 # Unit 4 — Electricity, magnetism and circuits
 
 ## Day 16: Electric fields, potential and Gauss's law
@@ -348,6 +486,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Evidence:** A field-line sketch, a potential comparison and a symmetry-based derivation.
 
+
+**Second worked example — Gauss's law with spherical symmetry:**
+
+For a point charge Q at the centre of a spherical Gaussian surface of radius r, symmetry makes the electric field radial and constant in magnitude over the surface. Gauss's law gives E(4πr²)=Q/ε₀, hence E=Q/(4πε₀r²). The result matches Coulomb's law. The symmetry is essential: Gauss's law is always true, but it is only directly useful for finding E when the field can be taken outside the surface integral.
+
+**Potential and energy:** For a point charge, electric potential relative to infinity is V=Q/(4πε₀r). A test charge q has potential energy U=qV. Distinguish field strength, potential and potential energy: they have different units and describe different physical quantities.
+
+**Common misconception:** A Gaussian surface is a mathematical surface, not necessarily a physical boundary. Enclosed charge determines net flux, but charges outside can still contribute to the local field.
+
 ## Day 17: Capacitance, dielectrics and energy storage
 
 **Learning outcomes:** calculate capacitance for an ideal parallel-plate capacitor; relate charge, voltage and stored energy; explain the role of a dielectric.
@@ -367,6 +514,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 **Study references:** MIT OpenCourseWare 8.02 Physics II: Electricity and Magnetism (foundational revision; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/; OpenStax University Physics Volume 2: https://openstax.org/details/books/university-physics-volume-2.
 
 **Evidence:** A capacitor network solution and a low-voltage safety note.
+
+
+**Second worked example — series capacitors:**
+
+Two capacitors of 2 μF and 3 μF are connected in series. Their equivalent capacitance is C_eq=(1/2+1/3)⁻¹ μF=1.2 μF. At 12 V, the series charge magnitude is Q=C_eqV=14.4 μC on each capacitor. The voltage drops are V₁=Q/C₁=7.2 V and V₂=Q/C₂=4.8 V, which sum to the supply voltage. The smaller capacitance receives the larger voltage drop.
+
+**Energy storage:** The stored energy is U=(1/2)CV²=(1/2)QV=86.4 μJ for the equivalent series combination. In practical circuits, equivalent-capacitance calculations assume ideal components and negligible leakage, parasitic inductance and dielectric loss.
+
+**Common misconception:** Capacitors in series share charge magnitude, not voltage. Capacitors in parallel share voltage, not generally charge.
 
 ## Day 18: Current, resistance and Kirchhoff's laws
 
@@ -388,6 +544,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 
 **Evidence:** A labelled circuit diagram, equations and component-power check. Use only a current-limited low-voltage teaching supply or a simulator.
 
+
+**Second worked example — Kirchhoff's laws in a series circuit:**
+
+A 12 V ideal source drives 4 Ω and 8 Ω resistors in series. The equivalent resistance is 12 Ω, so current is I=V/R=1 A. The voltage drops are 4 V and 8 V, and Kirchhoff's voltage law gives 12−4−8=0 around the loop. Power checks are P₁=I²R₁=4 W and P₂=8 W, totalling 12 W, equal to source power VI=12 W.
+
+**Sign convention and nodes:** Choose a loop direction and a current reference before writing equations. A negative solved current means the actual current is opposite the chosen reference. At a node, algebraic current sum is zero; this is charge conservation. The loop law follows from energy conservation under the lumped-circuit approximation.
+
+**Common misconception:** A negative current is not a failed solution. It indicates a direction opposite to the assumed arrow. Do not change signs mid-equation to force a positive result.
+
 ## Day 19: Magnetic forces, induction and Maxwell's synthesis
 
 **Learning outcomes:** determine the direction of magnetic force on a moving charge; calculate force magnitude for simple geometry; apply Faraday's law qualitatively and quantitatively; explain Lenz's law.
@@ -407,6 +572,15 @@ For each model, identify the system boundary, assumptions, governing law, units 
 **Study references:** MIT OpenCourseWare 8.02 Physics II: Electricity and Magnetism (foundational revision; free-to-read, verify item-level licence): https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/; OpenStax University Physics Volume 2: https://openstax.org/details/books/university-physics-volume-2.
 
 **Evidence:** A vector-direction sketch and an induction calculation with flux convention.
+
+
+**Second worked example — Faraday induction:**
+
+A 200-turn coil has area 0.010 m². A uniform magnetic field perpendicular to the coil changes by 0.50 T in 0.10 s. The magnitude of the induced emf is |ε|=N A |ΔB|/Δt=200×0.010×0.50/0.10=10 V. The direction is determined by Lenz's law: the induced current produces a magnetic field that opposes the change in flux, not necessarily the original field itself.
+
+**Flux reasoning:** Magnetic flux is Φ_B=∫B·dA. Changing field strength, changing area or changing orientation can all change flux and induce emf. If the coil is part of a closed circuit, the induced current also depends on total circuit resistance and inductance.
+
+**Common misconception:** Lenz's law opposes the change in magnetic flux. Saying it “opposes the magnetic field” is too vague and can give the wrong direction.
 
 ## Day 20: Integrated physics investigation and oral defence
 
