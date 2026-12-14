@@ -70,3 +70,8 @@ Corrections and safeguards:
 - Strengthened the links between definitions, theorem hypotheses, counterexamples and proof strategy so learners must justify each step rather than only state a result.
 
 **Remaining release gates:** This is an AI-assisted internal review, not external peer review or faculty approval. A qualified real-analysis lecturer must independently verify the proofs and exercise keys, assign exact reading sections, check the appropriateness of the workload and review notation accessibility. The sequence remains an instructional draft, not an accredited qualification.
+
+
+## 14 December 2026 — import-boundary verification
+
+A production database inspection after the first re-import found that the added Day 5, Day 10 and Day 15 teaching blocks were positioned after Markdown `# Unit` headings. The importer correctly treats those headings as course boundaries, so those three additions were not included in the corresponding database lesson bodies. The source blocks have now been moved before their unit boundaries. A local execution of the exact importer section-extraction logic confirms 20 sections and at least 2,300 characters in every imported day body. The next Render API deployment must be followed by a read-only production database check of all 20 lesson positions; until that check passes, the content-import release is not considered complete.
