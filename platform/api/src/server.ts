@@ -316,7 +316,7 @@ app.get("/api/courses", asyncRoute(async (_req, res) => {
 }));
 
 app.get("/api/courses/:courseId", asyncRoute(async (req, res) => {
-  const course = await prisma.course.findFirst({ where: { OR: [{ id: req.params.courseId }, { slug: req.params.courseId }], published: true }, include: { lessons: { where: { published: true }, orderBy: { position: "asc" }, select: { id: true, title: true, summary: true, body: true, position: true } }, assignments: { where: { published: true }, select: { id: true, title: true, instructions: true, maxPoints: true, dueAt: true } } } });
+  const course = await prisma.course.findFirst({ where: { OR: [{ id: req.params.courseId }, { slug: req.params.courseId }], published: true }, include: { lessons: { where: { published: true }, orderBy: { position: "asc" }, select: { id: true, title: true, summary: true, body: true, position: true } }, assignments: { where: { published: true }, select: { id: true, title: true, instructions: true, maxPoints: true, dueAt: true } }, resources: { where: { published: true }, orderBy: { createdAt: "desc" }, select: { id: true, title: true, description: true, url: true, kind: true, access: true, note: true, createdAt: true } } } });
   if (!course) return res.status(404).json({ error: "Course not found." });
   return res.json({ course });
 }));
@@ -325,6 +325,63 @@ app.get("/api/instructor/courses", authenticate, allowRoles("INSTRUCTOR", "ADMIN
   const courses = await prisma.course.findMany({ orderBy: { year: "asc" }, include: { lessons: { orderBy: { position: "asc" }, select: { id: true, title: true, position: true } }, _count: { select: { lessons: true, enrollments: true, assignments: true, quizzes: true } } } });
   return res.json({ courses });
 }));
+
+const httpsResourceUrl = z.string().url().refine(value => {
+  try { return new URL(value).protocol === "https:"; } catch { return false; }
+}, "Resource URLs must use HTTPS.");
+const resourceFields = {
+  title: z.string().trim().min(3).max(180),
+  description: z.string().trim().min(10).max(3000),
+  url: httpsResourceUrl,
+  kind: z.string().trim().min(2).max(80).default("Study resource"),
+  access: z.string().trim().min(2).max(80).default("Open access"),
+  note: z.string().trim().max(2000).default(""),
+  published: z.boolean().default(false)
+};
+
+app.get("/api/instructor/courses/:courseId/resources", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
+  const course = await prisma.course.findUnique({ where: { id: req.params.courseId }, select: { id: true } });
+  if (!course) return res.status(404).json({ error: "Course not found." });
+  const resources = await prisma.courseResource.findMany({ where: { courseId: course.id }, orderBy: { createdAt: "desc" } });
+  return res.json({ resources });
+}));
+
+app.post("/api/instructor/courses/:courseId/resources", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object(resourceFields).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Invalid course resource.", details: parsed.error.flatten() });
+  const course = await prisma.course.findUnique({ where: { id: req.params.courseId }, select: { id: true } });
+  if (!course) return res.status(404).json({ error: "Course not found." });
+  const resource = await prisma.courseResource.create({ data: { ...parsed.data, courseId: course.id, createdById: req.user!.id } });
+  await audit(req, "COURSE_RESOURCE_CREATED", "CourseResource", resource.id, { courseId: course.id, published: resource.published });
+  return res.status(201).json({ resource });
+}));
+
+app.patch("/api/instructor/resources/:resourceId", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({
+    title: resourceFields.title.optional(),
+    description: resourceFields.description.optional(),
+    url: httpsResourceUrl.optional(),
+    kind: resourceFields.kind.optional(),
+    access: resourceFields.access.optional(),
+    note: resourceFields.note.optional(),
+    published: z.boolean().optional()
+  }).refine(value => Object.keys(value).length > 0).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Provide valid resource fields to update.", details: parsed.error.flatten() });
+  const existing = await prisma.courseResource.findUnique({ where: { id: req.params.resourceId }, select: { id: true, courseId: true } });
+  if (!existing) return res.status(404).json({ error: "Course resource not found." });
+  const resource = await prisma.courseResource.update({ where: { id: existing.id }, data: parsed.data });
+  await audit(req, "COURSE_RESOURCE_UPDATED", "CourseResource", resource.id, parsed.data as Prisma.InputJsonValue);
+  return res.json({ resource });
+}));
+
+app.delete("/api/instructor/resources/:resourceId", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
+  const existing = await prisma.courseResource.findUnique({ where: { id: req.params.resourceId }, select: { id: true } });
+  if (!existing) return res.status(404).json({ error: "Course resource not found." });
+  await prisma.courseResource.delete({ where: { id: existing.id } });
+  await audit(req, "COURSE_RESOURCE_DELETED", "CourseResource", existing.id);
+  return res.json({ ok: true });
+}));
+
 
 app.post("/api/instructor/courses", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
   const parsed = z.object({ slug: z.string().trim().min(3).max(100).regex(/^[a-z0-9-]+$/), year: z.number().int().min(1).max(7), discipline: z.string().trim().min(3).max(80).default("Computer Science"), title: z.string().trim().min(3).max(180), description: z.string().trim().min(10).max(3000), published: z.boolean().default(false) }).safeParse(req.body);
