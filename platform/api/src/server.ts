@@ -1348,7 +1348,7 @@ app.delete("/api/files/:fileId", authenticate, asyncRoute(async (req, res) => {
 
 
 const forumLimiter = rateLimit({ windowMs: 60 * 1000, limit: 12, standardHeaders: true, legacyHeaders: false });
-const currentForumPolicyVersion = "2026-12-13";
+const currentForumPolicyVersion = "2026-12-14";
 async function hasAcceptedForumPolicy(userId: string) {
   const user = await prisma.user.findUnique({ where: { id: userId }, select: { forumPolicyVersion: true, forumPolicyAcceptedAt: true } });
   return user?.forumPolicyVersion === currentForumPolicyVersion && Boolean(user.forumPolicyAcceptedAt);
