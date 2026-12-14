@@ -18,6 +18,7 @@ const courses: Array<{ year: number; slug: string; files: string[]; mode: "day";
   { year: 5, slug: "year-5-application-cloud-engineering", files: ["lessons/year-5/README.md"], mode: "day" },
   { year: 6, slug: "year-6-advanced-systems-ai-security", files: ["lessons/year-6/DAILY-CURRICULUM.md"], mode: "day" },
   { year: 7, slug: "year-7-specialisation-research", files: ["lessons/year-7/track-a.md","lessons/year-7/track-b.md","lessons/year-7/track-c1.md","lessons/year-7/track-c2.md","lessons/year-7/track-c3.md"], mode: "day" },
+  { year: 7, slug: "year-7-common-research-capstone", files: ["lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md"], mode: "day", prefix: "Common core · " },
   { year: 1, slug: "mathematics-foundations", files: ["lessons/mathematics/FOUNDATIONS.md"], mode: "day" },
   { year: 1, slug: "physics-foundations", files: ["lessons/physics/FOUNDATIONS.md"], mode: "day" },
   { year: 1, slug: "engineering-foundations", files: ["lessons/engineering/FOUNDATIONS.md"], mode: "day" },
@@ -44,7 +45,7 @@ function extractSections(markdown, mode, prefix = "") {
   const sections = [];
   let current = null;
   const isHeading = mode === "day"
-    ? /^#{2,3}\s+.*\bDay\s+\d+\s*:/i
+    ? /^#{2,3}\s+.*\bDay\s+\d+\s*(?::|[—–-])/i
     : /^##\s+(?:(?:Module|Quarter|Track|Specialisation|Specialization|Capstone|Research)\b|\d+\.)/i;
   for (const line of lines) {
     if (isHeading.test(line)) {
@@ -172,9 +173,12 @@ async function main() {
     for (const relative of spec.files) {
       const markdown = await readFile(path.join(repoRoot, relative), "utf8");
       const prefix = spec.prefix || (spec.year === 7 ? `${path.basename(relative, ".md").toUpperCase()} · ` : "");
-      const disciplineMarkdown = spec.discipline
-        ? markdown.split(/^## /m).filter(section => section.startsWith(`${spec.discipline} · Day `)).map(section => `## ${section}`).join("\n")
+      const boundedMarkdown = relative === "lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md"
+        ? markdown.split(/^## Assessment and progression\\s*$/m)[0]
         : markdown;
+      const disciplineMarkdown = spec.discipline
+        ? boundedMarkdown.split(/^## /m).filter(section => section.startsWith(`${spec.discipline} · Day `)).map(section => `## ${section}`).join("\n")
+        : boundedMarkdown;
       sections.push(...extractSections(disciplineMarkdown, spec.mode, prefix));
     }
     if (!sections.length) {
