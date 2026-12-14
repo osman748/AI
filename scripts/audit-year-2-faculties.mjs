@@ -8,9 +8,13 @@ for (const discipline of disciplines) {
   const days = sections.map(section => section.split("\n",1)[0]);
   const missing = [];
   if (days.length !== 20) missing.push("expected 20 day-by-day lessons, found " + days.length);
+  if (new Set(days).size !== 20) missing.push("day headings are duplicated");
+  const requiredMarkers = ["**Learning outcomes:**","**Core study:**","**Worked application:**","**Practice:**","**Check:**","**Study references:**","**Extended instruction and practical:**","**Evidence:**","**Access note:**"];
   for (const section of sections) {
-    for (const marker of ["**Learning outcomes:**","**Core study:**","**Worked application:**","**Practice:**","**Check:**"]) {
-      if (!section.includes(marker)) { missing.push(section.split("\n",1)[0] + " lacks " + marker); break; }
+    const heading = section.split("\n",1)[0];
+    if (section.length < 1500) missing.push(heading + " is under 1,500 characters");
+    for (const marker of requiredMarkers) {
+      if (!section.includes(marker)) missing.push(heading + " lacks " + marker);
     }
   }
   const result = discipline + ": " + (missing.length ? "FAIL — " + missing.join("; ") : "PASS — 20 structured daily lessons");
