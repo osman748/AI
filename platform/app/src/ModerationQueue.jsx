@@ -74,6 +74,7 @@ export default function ModerationQueue({ apiBase }) {
       <p><b>Marking brief:</b> {submission.assignment.instructions}</p>
       <p><b>Learner:</b> {submission.learner.name} · {submission.learner.email}</p>
       <p><b>Original grader:</b> {submission.grader?.name || "Unavailable"}</p>
+      {submission.feedback && <p><b>Original feedback:</b> {submission.feedback}</p>}
       <div className="moderation-submission">{submission.content || "The learner submitted supporting attachments."}</div>
       {submission.attachments?.length > 0 && <div className="moderation-attachments"><b>Submitted evidence</b>{submission.attachments.map(file => <button key={file.id} className="text-button" onClick={() => downloadAttachment(file)}>{file.fileName} · Download</button>)}</div>}
       <label>Independent moderation rationale
