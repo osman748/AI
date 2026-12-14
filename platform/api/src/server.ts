@@ -1455,8 +1455,11 @@ app.get("/api/forums/:slug/threads", authenticate, forumLimiter, asyncRoute(asyn
   const visibility: Prisma.ForumThreadWhereInput = req.user!.role === "ADMIN"
     ? { status: { in: ["PUBLISHED", "HIDDEN"] } }
     : { OR: [{ status: "PUBLISHED" }, { status: "HIDDEN", authorId: req.user!.id }] };
+  const searchWhere: Prisma.ForumThreadWhereInput = q
+    ? { OR: [{ title: { contains: q, mode: "insensitive" } }, { body: { contains: q, mode: "insensitive" } }] }
+    : {};
   const threads = await prisma.forumThread.findMany({
-    where: { categoryId: category.id, AND: [visibility, ...(q ? [{ OR: [{ title: { contains: q, mode: "insensitive" } }, { body: { contains: q, mode: "insensitive" } }] }] : [])] },
+    where: { categoryId: category.id, AND: [visibility, searchWhere] },
     orderBy: [{ pinned: "desc" }, { createdAt: "desc" }],
     skip: (parsed.data.page - 1) * 30,
     take: 30,
