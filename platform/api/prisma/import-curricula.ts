@@ -17,7 +17,12 @@ const courses: Array<{ year: number; slug: string; files: string[]; mode: "day";
   { year: 4, slug: "year-4-computation-language-engineering", files: ["lessons/year-4/README.md"], mode: "day" },
   { year: 5, slug: "year-5-application-cloud-engineering", files: ["lessons/year-5/README.md"], mode: "day" },
   { year: 6, slug: "year-6-advanced-systems-ai-security", files: ["lessons/year-6/DAILY-CURRICULUM.md"], mode: "day" },
-  { year: 7, slug: "year-7-specialisation-research", files: ["lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md","lessons/year-7/track-a.md","lessons/year-7/track-b.md","lessons/year-7/track-c1.md","lessons/year-7/track-c2.md","lessons/year-7/track-c3.md"], mode: "day" },
+  { year: 7, slug: "year-7-common-research-capstone", files: ["lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md"], mode: "day", prefix: "Common core · " },
+  { year: 7, slug: "year-7-track-a-enterprise-databases", files: ["lessons/year-7/track-a.md"], mode: "day" },
+  { year: 7, slug: "year-7-track-b-bioinformatics", files: ["lessons/year-7/track-b.md"], mode: "day" },
+  { year: 7, slug: "year-7-track-c1-cybersecurity", files: ["lessons/year-7/track-c1.md"], mode: "day" },
+  { year: 7, slug: "year-7-track-c2-embedded-systems", files: ["lessons/year-7/track-c2.md"], mode: "day" },
+  { year: 7, slug: "year-7-track-c3-graphics-gpu", files: ["lessons/year-7/track-c3.md"], mode: "day" },
   { year: 1, slug: "mathematics-foundations", files: ["lessons/mathematics/FOUNDATIONS.md"], mode: "day" },
   { year: 1, slug: "physics-foundations", files: ["lessons/physics/FOUNDATIONS.md"], mode: "day" },
   { year: 1, slug: "engineering-foundations", files: ["lessons/engineering/FOUNDATIONS.md"], mode: "day" },
@@ -115,7 +120,7 @@ function extractSections(markdown, mode, prefix = "") {
   const isHeading = mode === "day"
     ? /^#{2,3}\s+.*\bDay\s+\d+\s*(?::|[—–-])/i
     : /^##\s+(?:(?:Module|Quarter|Track|Specialisation|Specialization|Capstone|Research)\b|\d+\.)/i;
-  const isCourseBoundary = /^#{1,2}\s+(?:Unit\s+\d+|Integrated capstone|Assessment rubric|Course assessment rubric|References and access notes|Faculty release checklist)\b/i;
+  const isCourseBoundary = /^#{1,2}\s+(?:Unit\s+\d+|Integrated capstone|Assessment and progression|Assessment rubric|Course assessment rubric|References and access notes|Faculty release checklist)\b/i;
   for (const line of lines) {
     if (isHeading.test(line)) {
       if (current && current.body.trim()) sections.push(current);
@@ -153,6 +158,12 @@ function extractCoreSummary(body: string): string {
 }
 
 function parseKnowledgeCheck(body: string): AssessmentQuestion[] {
+  const inline = body.match(/\*\*Knowledge check:\*\*\s*([^\n]*?)\s*\*\*Answer:\*\*\s*([^\n]+)/i);
+  if (inline) {
+    const prompt = cleanAssessmentText(inline[1], 500);
+    const answer = cleanAssessmentText(inline[2], 500);
+    if (prompt.length >= 15 && answer.length >= 8) return [{ prompt, answer, explanation: `The lesson provides this answer: ${answer}`, options: [] }];
+  }
   const block = body.match(/(?:^|\n)#{2,4}\s*(?:\d+\.\s*)?Knowledge check\s*\n([\s\S]*?)(?=\n#{2,4}\s|\n\*\*Mastery evidence|\n\*\*Homework|\n\*\*Suggested open resources|$)/i)?.[1];
   if (!block) return [];
   const chunks = block.split(/(?=^\s*\d+\.\s+)/m).filter(chunk => /^\s*\d+\.\s+/.test(chunk));
