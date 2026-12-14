@@ -37,7 +37,9 @@ Treatment effects may vary by subgroup, exposure or time; report heterogeneity w
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the codebook and operational definitions for **Panel causal inference and heterogeneous effects**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 02: Modern difference-in-differences and event studies
+Retain the codebook and operational definitions for **Panel causal inference and heterogeneous effects**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 02: Modern difference-in-differences and event studies
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain modern difference-in-differences and event studies, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -68,7 +70,9 @@ No. Tests may have low power and cannot establish the unobserved counterfactual 
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the codebook and operational definitions for **Modern difference-in-differences and event studies**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 03: Causal forests and treatment-effect machine learning
+Retain the codebook and operational definitions for **Modern difference-in-differences and event studies**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 03: Causal forests and treatment-effect machine learning
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain causal forests and treatment-effect machine learning, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -99,7 +103,9 @@ Prediction accuracy measures outcome forecasting, not identification of a treatm
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the codebook and operational definitions for **Causal forests and treatment-effect machine learning**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 04: Synthetic controls and matrix completion
+Retain the codebook and operational definitions for **Causal forests and treatment-effect machine learning**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 04: Synthetic controls and matrix completion
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain synthetic controls and matrix completion, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -130,7 +136,9 @@ Ineligible or contaminated donors can bias the constructed counterfactual and un
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the codebook and operational definitions for **Synthetic controls and matrix completion**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 05: Spatial econometrics and geographic spillovers
+Retain the codebook and operational definitions for **Synthetic controls and matrix completion**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 05: Spatial econometrics and geographic spillovers
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain spatial econometrics and geographic spillovers, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -161,7 +169,9 @@ Aggregation changes units, boundaries and relationships; this is the modifiable 
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the codebook and operational definitions for **Spatial econometrics and geographic spillovers**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 06: Social network analysis and diffusion
+Retain the codebook and operational definitions for **Spatial econometrics and geographic spillovers**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 06: Social network analysis and diffusion
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain social network analysis and diffusion, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -192,7 +202,9 @@ Centrality is a structural measure; causal influence requires temporal and confo
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the codebook and operational definitions for **Social network analysis and diffusion**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 07: Computational text and discourse analysis
+Retain the codebook and operational definitions for **Social network analysis and diffusion**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 07: Computational text and discourse analysis
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain computational text and discourse analysis, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -223,7 +235,9 @@ Lexical, contextual and sampling differences create domain shift and systematic 
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the codebook and operational definitions for **Computational text and discourse analysis**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 08: Agent-based modelling and emergence
+Retain the codebook and operational definitions for **Computational text and discourse analysis**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 08: Agent-based modelling and emergence
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain agent-based modelling and emergence, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -254,7 +268,9 @@ Different micro-level rules can generate similar macro patterns; empirical discr
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the codebook and operational definitions for **Agent-based modelling and emergence**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 09: Survey experiments and behavioural measurement
+Retain the codebook and operational definitions for **Agent-based modelling and emergence**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 09: Survey experiments and behavioural measurement
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain survey experiments and behavioural measurement, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -285,7 +301,9 @@ Post-treatment exclusion can bias estimates and change the estimand. A complete 
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the codebook and operational definitions for **Survey experiments and behavioural measurement**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 10: Mixed-methods integration and explanatory design
+Retain the codebook and operational definitions for **Survey experiments and behavioural measurement**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 10: Mixed-methods integration and explanatory design
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain mixed-methods integration and explanatory design, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -316,7 +334,9 @@ It shows how strands relate, converge or conflict and supports integrated infere
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the codebook and operational definitions for **Mixed-methods integration and explanatory design**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 11: Participatory action research and co-production
+Retain the codebook and operational definitions for **Mixed-methods integration and explanatory design**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 11: Participatory action research and co-production
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain participatory action research and co-production, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -347,7 +367,9 @@ Co-production shares meaningful decision authority and responsibility, not merel
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the codebook and operational definitions for **Participatory action research and co-production**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 12: Qualitative coding and interpretive reliability
+Retain the codebook and operational definitions for **Participatory action research and co-production**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 12: Qualitative coding and interpretive reliability
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain qualitative coding and interpretive reliability, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -378,7 +400,9 @@ Agreement measures consistency under a scheme; it does not establish that the sc
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the codebook and operational definitions for **Qualitative coding and interpretive reliability**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 13: Causal mediation and mechanisms
+Retain the codebook and operational definitions for **Qualitative coding and interpretive reliability**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 13: Causal mediation and mechanisms
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain causal mediation and mechanisms, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -409,7 +433,9 @@ It requires assumptions about mediator-outcome confounding and often about post-
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the codebook and operational definitions for **Causal mediation and mechanisms**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 14: Missing data, measurement error and sensitivity
+Retain the codebook and operational definitions for **Causal mediation and mechanisms**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 14: Missing data, measurement error and sensitivity
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain missing data, measurement error and sensitivity, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -440,7 +466,9 @@ No. MNAR requires sensitivity parameters or external information; imputation doe
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the codebook and operational definitions for **Missing data, measurement error and sensitivity**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 15: Policy implementation and realist evaluation
+Retain the codebook and operational definitions for **Missing data, measurement error and sensitivity**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 15: Policy implementation and realist evaluation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain policy implementation and realist evaluation, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -471,7 +499,9 @@ Context changes resources, incentives, institutional capacity and participant re
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the codebook and operational definitions for **Policy implementation and realist evaluation**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 16: Political economy and institutional change
+Retain the codebook and operational definitions for **Policy implementation and realist evaluation**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 16: Political economy and institutional change
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain political economy and institutional change, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -502,7 +532,9 @@ Institutions shape behaviour but also emerge and change through conflict, incent
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the codebook and operational definitions for **Political economy and institutional change**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 17: Conflict-sensitive data and digital trace ethics
+Retain the codebook and operational definitions for **Political economy and institutional change**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 17: Conflict-sensitive data and digital trace ethics
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain conflict-sensitive data and digital trace ethics, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -533,7 +565,9 @@ Public accessibility does not remove privacy, contextual integrity, platform ter
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the codebook and operational definitions for **Conflict-sensitive data and digital trace ethics**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 18: Causal transportability and external validity
+Retain the codebook and operational definitions for **Conflict-sensitive data and digital trace ethics**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 18: Causal transportability and external validity
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain causal transportability and external validity, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -564,7 +598,9 @@ Effect modifiers, implementation, institutions and population composition may di
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the codebook and operational definitions for **Causal transportability and external validity**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 19: Research synthesis and evidence grading
+Retain the codebook and operational definitions for **Causal transportability and external validity**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 19: Research synthesis and evidence grading
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain research synthesis and evidence grading, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
@@ -595,7 +631,9 @@ Pooled estimates can conceal variation in identification, population, measuremen
 - Additional primary material: lecturer-selected peer-reviewed research, legal/standards documents, official statistics, community-authored material or documented cases must be cited by stable identifier and publication details.
 
 **Evidence to retain:**
-Retain the codebook and operational definitions for **Research synthesis and evidence grading**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 20: Integrated computational and participatory policy study
+Retain the codebook and operational definitions for **Research synthesis and evidence grading**, sampling and inclusion decisions, analysis code, missing-data and robustness checks, anonymised outputs, source log and ethics/consent record. Preserve the distinction between observed association and identified causal effect. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 20: Integrated computational and participatory policy study
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain integrated computational and participatory policy study, select a defensible method, apply it to a bounded case and communicate results with evidence, uncertainty and ethical limits.
