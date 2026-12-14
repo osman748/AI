@@ -359,6 +359,34 @@ for (const course of courses) {
   console.log(`${course.discipline}: ${sections.length}/20 daily lessons; ${sections.filter(section => section.includes("**Self-check answer:**") && section.includes("**Study references:**")).length}/20 answer-and-reference complete.`);
 }
 
+
+const disciplineIsolationChecks = [
+  {
+    discipline: "Year 7 Mathematics",
+    file: "lessons/mathematics/year-7/TEACHING-EXPANSION.md",
+    forbidden: ["bounded chemical question", "target compound, material, process or measurement", "Research-grade chemical work", "chemical contribution", "Chemical understanding and originality", "authoritative chemical reference portal"]
+  },
+  {
+    discipline: "Year 7 Physics",
+    file: "lessons/physics/year-7/TEACHING-EXPANSION.md",
+    forbidden: ["bounded chemical question", "target compound, material, process or measurement", "Research-grade chemical work", "chemical contribution", "Chemical understanding and originality", "authoritative chemical reference portal"]
+  },
+  {
+    discipline: "Year 7 Engineering",
+    file: "lessons/engineering/year-7/TEACHING-EXPANSION.md",
+    forbidden: ["bounded chemical question", "target compound, material, process or measurement", "Research-grade chemical work", "chemical contribution", "Chemical understanding and originality", "authoritative chemical reference portal"]
+  }
+];
+
+for (const check of disciplineIsolationChecks) {
+  const source = await readFile(check.file, "utf8");
+  for (const phrase of check.forbidden) {
+    if (source.toLowerCase().includes(phrase.toLowerCase())) {
+      failures.push(`${check.discipline}: cross-discipline boilerplate detected: "${phrase}"`);
+    }
+  }
+}
+
 if (failures.length) {
   for (const failure of failures) console.error("FAIL: " + failure);
   process.exitCode = 1;
