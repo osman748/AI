@@ -29,4 +29,38 @@ for (const entry of yearTwoEntries) {
 }
 console.log("Year 2 assignment audit: " + yearTwoEntries.length + "/8 discipline-specific briefs; minimum length " + (yearTwoEntries.length ? Math.min(...yearTwoEntries.map(x => x.instructions.length)) : 0) + " characters.");
 
+const seedSource = await readFile("platform/api/prisma/seed.ts", "utf8");
+const yearOneSlugs = ["year-1-programming-foundations","mathematics-foundations","physics-foundations","engineering-foundations","chemistry-foundations","biology-foundations","arts-humanities-foundations","social-sciences-foundations","business-management-foundations"];
+function readQuotedJson(source, start) {
+  if (source[start] !== '"') throw new Error("Expected JSON string at " + start);
+  let end = start + 1, escaped = false;
+  for (; end < source.length; end++) {
+    const ch = source[end];
+    if (escaped) { escaped = false; continue; }
+    if (ch === "\\\\") { escaped = true; continue; }
+    if (ch === '"') break;
+  }
+  if (end >= source.length) throw new Error("Unterminated JSON string");
+  return JSON.parse(source.slice(start, end + 1));
+}
+const yearOneEntries = yearOneSlugs.map(slug => {
+  const courseStart = seedSource.indexOf(`slug:"${slug}"`);
+  if (courseStart < 0) throw new Error("Missing Year 1 assessment course " + slug);
+  const assignmentStart = seedSource.indexOf("assignment:{", courseStart);
+  if (assignmentStart < 0) throw new Error("Missing Year 1 assignment " + slug);
+  const block = seedSource.slice(assignmentStart);
+  const titleStart = block.indexOf("title:") + 6;
+  const title = readQuotedJson(block, titleStart);
+  const instructionsStart = block.indexOf("instructions:") + 13;
+  const instructions = readQuotedJson(block, instructionsStart);
+  return { slug, title, instructions };
+});
+if (yearOneEntries.length !== 9 || new Set(yearOneEntries.map(x => x.title)).size !== 9) { console.error("Expected 9 unique Year 1 assignments; found " + yearOneEntries.length); failed = true; }
+for (const entry of yearOneEntries) {
+  const missing = required.filter(marker => !entry.instructions.includes(marker));
+  if (entry.instructions.length < 1500 || missing.length) { console.error("Year 1 assignment " + entry.slug + " failed: " + (entry.instructions.length < 1500 ? "under 1,500 characters; " : "") + missing.join(", ")); failed = true; }
+}
+console.log("Year 1 assignment audit: " + yearOneEntries.length + "/9 discipline-specific briefs; minimum length " + (yearOneEntries.length ? Math.min(...yearOneEntries.map(x => x.instructions.length)) : 0) + " characters.");
+
+
 if (failed) process.exitCode = 1;
