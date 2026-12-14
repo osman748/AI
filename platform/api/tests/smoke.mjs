@@ -442,7 +442,7 @@ try {
     questions: await prisma.quizQuestion.count(),
     assignments: await prisma.assignment.count()
   };
-  assert(JSON.stringify(beforeCounts) === JSON.stringify(afterCounts), "Repeated seed/import runs changed curriculum record counts; the maintenance scripts are not idempotent.");
+  assert(JSON.stringify(beforeCounts) === JSON.stringify(afterCounts), "Curriculum counts before=" + JSON.stringify(beforeCounts) + " after=" + JSON.stringify(afterCounts));
   console.log("PASS: two repeated seed/import cycles preserve learner enrolment, lesson progress and assignment submission records without duplicating curriculum records.");
   console.log("PASS: atomic single-use password reset and email verification tokens under concurrent requests; password reset revokes existing sessions.");
   console.log("PASS: registration, roles, course/lesson/quiz/assignment authoring, publishing, enrolment, quiz scoring/history, assignment grading, accepted-evidence-gated mastery, instructor review, learner dashboard and lesson progress.");
