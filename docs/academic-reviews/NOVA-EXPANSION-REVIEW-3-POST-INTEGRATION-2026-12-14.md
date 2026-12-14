@@ -63,7 +63,11 @@ This pass checks whether the corrected 80-session curriculum package is represen
 - Curriculum audit and synthetic-lab execution are part of CI.
 - Full platform CI must pass on the final pull-request head before merge. Production backup, instructor onboarding and independent reviews remain separate operational gates.
 
-## 6. Decision
+## 6. Post-review release-gate correction
+
+A subsequent importer review identified an idempotency edge case: a supplemental course or lesson already present in the database could retain a previously published state even though newly created records were unpublished. The importer now explicitly forces existing supplemental course records to `published: false`, reconciles existing lesson publication flags with the supplemental release gate, and retains unpublished lesson/course quizzes and assignments. The curriculum audit checks these safeguards. This correction prevents a rerun from accidentally exposing a pathway before external approval.
+
+## 7. Decision
 
 **Conditional internal pass for integrated draft implementation. Not approved for public student release or production import.**
 
