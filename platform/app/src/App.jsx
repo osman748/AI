@@ -28,6 +28,7 @@ import CourseResources from './CourseResources.jsx';
 import CourseResourceManager from './CourseResourceManager.jsx';
 import Forum from './Forum.jsx';
 import CourseInstructorAssignments from './CourseInstructorAssignments.jsx';
+import EnrollmentManagement from './EnrollmentManagement.jsx';
 
 const initialCourses = [
  {id:'y1',year:'Year 1',title:'Programming Foundations',tag:'Foundations',desc:'Python, discrete mathematics, calculus, logic and computer architecture.',topics:['Python programming','Discrete mathematics','Calculus for computing','Boolean logic','Computer architecture'],lessons:[['Python environment and first program','Set up a Python environment, run a script and explain the edit-run-debug cycle.'],['Values, expressions and types','Work with numbers, strings, booleans and expressions.'],['Control flow and functions','Use conditions, loops, parameters and return values.'],['Data structures and testing','Explore lists, dictionaries, sets and introductory tests.'],['Logic and computer systems','Connect Boolean reasoning to digital logic and computer architecture.']]},
@@ -520,6 +521,7 @@ function AdminConsole({apiBase}){
    {!users.length&&!busy&&<p className="muted">No accounts match this search.</p>}
   </section>
   <CourseInstructorAssignments apiBase={apiBase}/>
+  <EnrollmentManagement apiBase={apiBase}/>
   <section className="panel" style={{marginTop:18}}><div className="panel-title">Recent audit events <span>{events.length} shown</span></div>
    {events.map(event=><div className="admin-course" key={event.id}><div><b>{event.action} · {event.entity}</b><span>{event.actor?.name||'System'} · {new Date(event.createdAt).toLocaleString()}</span>{event.entity==='SupportRequest'&&event.metadata&&<div className="support-ticket-detail"><strong>{event.metadata.category} · {event.metadata.subject}</strong><p>{event.metadata.message}</p><small>Ticket {event.entityId||''} · {event.actor?.email||''}</small></div>}</div><small>{event.entityId||''}</small></div>)}
    {!events.length&&!busy&&<p className="muted">No audit events recorded yet.</p>}
