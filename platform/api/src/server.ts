@@ -1561,35 +1561,134 @@ app.patch("/api/forums/moderation/reports/:reportId", authenticate, allowRoles("
 
 app.post("/api/support", authenticate, supportLimiter, asyncRoute(async (req, res) => {
   const parsed = z.object({
-    category: z.enum(["ACCOUNT", "COURSE", "ASSIGNMENT", "UPLOAD", "ACCESSIBILITY", "OTHER"]),
+    category: z.enum(["ACCOUNT", "COURSE", "ASSIGNMENT", "UPLOAD", "ACCESSIBILITY", "ACADEMIC_ADVICE", "TUTORING", "TECHNICAL", "COMPLAINT", "SAFEGUARDING", "OTHER"]),
     subject: z.string().trim().min(4).max(160),
     message: z.string().trim().min(10).max(5000)
   }).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Choose a category and provide a subject and message (10–5,000 characters)." });
-  const ticketId = randomUUID();
-  await prisma.auditEvent.create({
+  const ticket = await prisma.supportTicket.create({
     data: {
-      actorId: req.user!.id, action: "SUPPORT_REQUESTED", entity: "SupportRequest", entityId: ticketId,
-      metadata: { category: parsed.data.category, subject: parsed.data.subject, message: parsed.data.message } as Prisma.InputJsonValue,
-      ipAddress: req.ip ?? null
-    }
+      userId: req.user!.id,
+      category: parsed.data.category,
+      subject: parsed.data.subject,
+      priority: parsed.data.category === "SAFEGUARDING" ? "HIGH" : "NORMAL",
+      messages: { create: { authorId: req.user!.id, body: parsed.data.message } }
+    },
+    include: { messages: true }
   });
+  await audit(req, "SUPPORT_TICKET_CREATED", "SupportTicket", ticket.id, { category: ticket.category, subject: ticket.subject, status: ticket.status });
   let emailQueued = false;
   if (emailConfigured() && process.env.NOVA_SUPPORT_EMAIL) {
     try {
       const subject = "[Nova support] " + parsed.data.subject;
-      const textBody = `Ticket: ${ticketId}\\nFrom: ${req.user!.name} <${req.user!.email}>\\nCategory: ${parsed.data.category}\\n\\n${parsed.data.message}`;
-      const html = '<div style="font-family:Arial,sans-serif"><h2>Nova support request</h2><p><strong>Ticket:</strong> ' + escapeEmailHtml(ticketId) + '</p><p><strong>From:</strong> ' + escapeEmailHtml(req.user!.name) + ' &lt;' + escapeEmailHtml(req.user!.email) + '&gt;</p><p><strong>Category:</strong> ' + escapeEmailHtml(parsed.data.category) + '</p><h3>' + escapeEmailHtml(parsed.data.subject) + '</h3><pre style="white-space:pre-wrap">' + escapeEmailHtml(parsed.data.message) + '</pre></div>';
+      const textBody = "Ticket: " + ticket.id + "\nFrom: " + req.user!.name + " <" + req.user!.email + ">\nCategory: " + parsed.data.category + "\n\n" + parsed.data.message;
+      const html = '<div style="font-family:Arial,sans-serif"><h2>Nova support request</h2><p><strong>Ticket:</strong> ' + escapeEmailHtml(ticket.id) + '</p><p><strong>From:</strong> ' + escapeEmailHtml(req.user!.name) + ' &lt;' + escapeEmailHtml(req.user!.email) + '&gt;</p><p><strong>Category:</strong> ' + escapeEmailHtml(parsed.data.category) + '</p><h3>' + escapeEmailHtml(parsed.data.subject) + '</h3><pre style="white-space:pre-wrap">' + escapeEmailHtml(parsed.data.message) + '</pre></div>';
       await sendNovaEmail(process.env.NOVA_SUPPORT_EMAIL, subject, html, textBody);
       emailQueued = true;
     } catch (error) {
-      console.error("Nova support email delivery failed; request remains in the administrator support queue.", error);
+      console.error("Nova support email delivery failed; ticket remains in the in-platform support queue.", error);
     }
   }
-  return res.status(202).json({
-    ticketId, emailQueued,
-    message: emailQueued ? "Your message was sent to Nova support." : "Your message was saved to Nova's support queue. Email forwarding is not configured yet."
+  return res.status(201).json({
+    ticket: { id: ticket.id, category: ticket.category, subject: ticket.subject, status: ticket.status, priority: ticket.priority, createdAt: ticket.createdAt },
+    emailQueued,
+    message: emailQueued ? "Your request is saved and a notification was sent to Nova support." : "Your request is saved in Nova's private support queue. Email forwarding is optional and is not configured."
   });
+}));
+
+app.get("/api/support/tickets", authenticate, asyncRoute(async (req, res) => {
+  const tickets = await prisma.supportTicket.findMany({
+    where: { userId: req.user!.id },
+    include: {
+      assignedTo: { select: { name: true } },
+      messages: {
+        where: { isInternal: false },
+        include: { author: { select: { name: true, role: true } } },
+        orderBy: { createdAt: "asc" }
+      }
+    },
+    orderBy: { updatedAt: "desc" }
+  });
+  return res.json({ tickets });
+}));
+
+app.post("/api/support/tickets/:ticketId/messages", authenticate, supportLimiter, asyncRoute(async (req, res) => {
+  const parsed = z.object({
+    message: z.string().trim().min(10).max(5000),
+    isInternal: z.boolean().optional().default(false)
+  }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Provide a message between 10 and 5,000 characters." });
+  const ticket = await prisma.supportTicket.findUnique({ where: { id: req.params.ticketId } });
+  if (!ticket) return res.status(404).json({ error: "Support ticket not found." });
+  const isAdmin = req.user!.role === "ADMIN";
+  if (!isAdmin && ticket.userId !== req.user!.id) return res.status(404).json({ error: "Support ticket not found." });
+  if (parsed.data.isInternal && !isAdmin) return res.status(403).json({ error: "Only administrators may add private support notes." });
+  const message = await prisma.supportTicketMessage.create({
+    data: { ticketId: ticket.id, authorId: req.user!.id, body: parsed.data.message, isInternal: isAdmin && parsed.data.isInternal },
+    include: { author: { select: { name: true, role: true } } }
+  });
+  const nextStatus = parsed.data.isInternal ? ticket.status : isAdmin ? "WAITING_FOR_LEARNER" : "OPEN";
+  await prisma.supportTicket.update({
+    where: { id: ticket.id },
+    data: { status: nextStatus, resolvedAt: nextStatus === "OPEN" || nextStatus === "WAITING_FOR_LEARNER" ? null : ticket.resolvedAt }
+  });
+  await audit(req, parsed.data.isInternal ? "SUPPORT_TICKET_INTERNAL_NOTE" : "SUPPORT_TICKET_MESSAGE", "SupportTicket", ticket.id, { status: nextStatus });
+  return res.status(201).json({ message });
+}));
+
+app.get("/api/admin/support/tickets", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({
+    status: z.enum(["OPEN", "IN_PROGRESS", "WAITING_FOR_LEARNER", "RESOLVED", "CLOSED"]).optional(),
+    category: z.enum(["ACCOUNT", "COURSE", "ASSIGNMENT", "UPLOAD", "ACCESSIBILITY", "ACADEMIC_ADVICE", "TUTORING", "TECHNICAL", "COMPLAINT", "SAFEGUARDING", "OTHER"]).optional(),
+    q: z.string().trim().max(120).optional()
+  }).safeParse(req.query);
+  if (!parsed.success) return res.status(400).json({ error: "Invalid support queue filter." });
+  const q = parsed.data.q?.trim();
+  const tickets = await prisma.supportTicket.findMany({
+    where: {
+      ...(parsed.data.status ? { status: parsed.data.status } : {}),
+      ...(parsed.data.category ? { category: parsed.data.category } : {}),
+      ...(q ? { OR: [
+        { subject: { contains: q, mode: "insensitive" } },
+        { user: { name: { contains: q, mode: "insensitive" } } },
+        { user: { email: { contains: q, mode: "insensitive" } } }
+      ] } : {})
+    },
+    include: {
+      user: { select: { id: true, name: true, email: true } },
+      assignedTo: { select: { id: true, name: true, role: true } },
+      messages: { include: { author: { select: { id: true, name: true, role: true } } }, orderBy: { createdAt: "asc" } }
+    },
+    orderBy: [{ priority: "desc" }, { updatedAt: "asc" }],
+    take: 100
+  });
+  return res.json({ tickets });
+}));
+
+app.patch("/api/admin/support/tickets/:ticketId", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({
+    status: z.enum(["OPEN", "IN_PROGRESS", "WAITING_FOR_LEARNER", "RESOLVED", "CLOSED"]).optional(),
+    priority: z.enum(["LOW", "NORMAL", "HIGH", "URGENT"]).optional(),
+    assignedToId: z.string().nullable().optional()
+  }).refine(value => Object.keys(value).length > 0, { message: "Provide a status, priority or assignee change." }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Provide a valid support status, priority or assignee update." });
+  const existing = await prisma.supportTicket.findUnique({ where: { id: req.params.ticketId } });
+  if (!existing) return res.status(404).json({ error: "Support ticket not found." });
+  if (parsed.data.assignedToId) {
+    const assignee = await prisma.user.findUnique({ where: { id: parsed.data.assignedToId }, select: { id: true, role: true } });
+    if (!assignee || !["ADMIN", "INSTRUCTOR"].includes(assignee.role)) return res.status(400).json({ error: "Assign support only to an administrator or instructor account." });
+  }
+  const status = parsed.data.status ?? existing.status;
+  const ticket = await prisma.supportTicket.update({
+    where: { id: existing.id },
+    data: {
+      ...parsed.data,
+      resolvedAt: status === "RESOLVED" || status === "CLOSED" ? existing.resolvedAt ?? new Date() : null
+    },
+    include: { user: { select: { id: true, name: true, email: true } }, assignedTo: { select: { id: true, name: true, role: true } } }
+  });
+  await audit(req, "SUPPORT_TICKET_UPDATED", "SupportTicket", ticket.id, { status: ticket.status, priority: ticket.priority, assignedToId: ticket.assignedToId });
+  return res.json({ ticket });
 }));
 
 app.get("/api/research-notes", authenticate, asyncRoute(async (req, res) => {
