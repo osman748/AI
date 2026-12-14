@@ -879,7 +879,10 @@ app.get("/api/instructor/moderation", authenticate, allowRoles("INSTRUCTOR"), as
     },
     orderBy: { gradedAt: "asc" }
   });
-  return res.json({ submissions });
+  const attachmentIds = [...new Set(submissions.flatMap(item => item.attachmentIds))];
+  const assets = attachmentIds.length ? await prisma.fileAsset.findMany({ where: { id: { in: attachmentIds } }, select: { id: true, fileName: true, contentType: true, sizeBytes: true } }) : [];
+  const assetById = new Map(assets.map(asset => [asset.id, asset]));
+  return res.json({ submissions: submissions.map(item => ({ ...item, attachments: item.attachmentIds.map(id => assetById.get(id)).filter(Boolean) })) });
 }));
 
 app.patch("/api/instructor/submissions/:submissionId/moderation", authenticate, allowRoles("INSTRUCTOR"), asyncRoute(async (req, res) => {
