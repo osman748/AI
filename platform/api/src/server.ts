@@ -1261,6 +1261,58 @@ app.patch("/api/admin/users/:userId/role", authenticate, allowRoles("ADMIN"), as
   return res.json({ user });
 }));
 
+app.get("/api/admin/enrollments", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({
+    q: z.string().trim().max(120).optional(),
+    courseId: z.string().min(1).optional(),
+    status: z.enum(["ACTIVE", "COMPLETED", "WITHDRAWN"]).optional(),
+    limit: z.coerce.number().int().min(1).max(100).default(50),
+    cursor: z.string().optional()
+  }).safeParse(req.query);
+  if (!parsed.success) return res.status(400).json({ error: "Invalid enrollment search parameters." });
+  const filters: Prisma.EnrollmentWhereInput[] = [];
+  if (parsed.data.courseId) filters.push({ courseId: parsed.data.courseId });
+  if (parsed.data.status) filters.push({ status: parsed.data.status });
+  if (parsed.data.q) filters.push({ OR: [
+    { user: { is: { name: { contains: parsed.data.q, mode: "insensitive" } } } },
+    { user: { is: { email: { contains: parsed.data.q, mode: "insensitive" } } } },
+    { course: { is: { title: { contains: parsed.data.q, mode: "insensitive" } } } },
+    { course: { is: { slug: { contains: parsed.data.q, mode: "insensitive" } } } }
+  ] });
+  const enrollments = await prisma.enrollment.findMany({
+    where: filters.length ? { AND: filters } : {},
+    take: parsed.data.limit,
+    ...(parsed.data.cursor ? { skip: 1, cursor: { id: parsed.data.cursor } } : {}),
+    include: {
+      user: { select: { id: true, name: true, email: true } },
+      course: { select: { id: true, slug: true, title: true, discipline: true, year: true } }
+    },
+    orderBy: [{ enrolledAt: "desc" }, { id: "desc" }]
+  });
+  return res.json({ enrollments, nextCursor: enrollments.length === parsed.data.limit ? enrollments[enrollments.length - 1]?.id : null });
+}));
+
+app.patch("/api/admin/enrollments/:enrollmentId/status", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({ status: z.enum(["ACTIVE", "WITHDRAWN"]) }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Administrators may activate or withdraw an enrolment; course completion is awarded through academic assessment." });
+  const existing = await prisma.enrollment.findUnique({
+    where: { id: req.params.enrollmentId },
+    include: { user: { select: { id: true, name: true, email: true } }, course: { select: { id: true, title: true } } }
+  });
+  if (!existing) return res.status(404).json({ error: "Enrollment not found." });
+  if (existing.status === parsed.data.status) return res.json({ enrollment: existing });
+  if (existing.status === "COMPLETED") return res.status(409).json({ error: "A completed enrolment cannot be changed through administrative withdrawal or reactivation. Review the academic record instead." });
+  const enrollment = await prisma.enrollment.update({
+    where: { id: existing.id },
+    data: { status: parsed.data.status, completedAt: null },
+    include: { user: { select: { id: true, name: true, email: true } }, course: { select: { id: true, title: true } } }
+  });
+  await audit(req, parsed.data.status === "WITHDRAWN" ? "ENROLLMENT_WITHDRAWN" : "ENROLLMENT_REACTIVATED", "Enrollment", enrollment.id, {
+    learnerId: existing.user.id, learnerEmail: existing.user.email, courseId: existing.course.id, previousStatus: existing.status, newStatus: enrollment.status
+  });
+  return res.json({ enrollment });
+}));
+
 app.get("/api/admin/audit-events", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
   const parsed = z.object({ limit: z.coerce.number().int().min(1).max(100).default(50), cursor: z.string().optional() }).safeParse(req.query);
   if (!parsed.success) return res.status(400).json({ error: "Invalid audit pagination parameters." });

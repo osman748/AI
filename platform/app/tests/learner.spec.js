@@ -649,3 +649,49 @@ test("catalogue loads programme metadata first and retrieves full lessons on dem
   await expect(page.getByRole("heading", { name: "Sets and statements" })).toBeVisible();
   await expect(page.getByText("Full mathematical lesson content was loaded lazily after the programme was opened.")).toBeVisible();
 });
+
+
+test("administrator can review and withdraw a learner enrolment without bypassing completion rules", async ({ page }) => {
+  let enrollmentStatus = "ACTIVE";
+  const course = { id: "course-admin-1", slug: "computer-science-year-1", year: 1, discipline: "Computer Science", title: "Computer Science Year 1 Programme", description: "Foundations.", lessons: [] };
+  const enrollment = () => ({
+    id: "enrollment-admin-1", status: enrollmentStatus, enrolledAt: "2026-12-01T10:00:00.000Z", completedAt: null,
+    user: { id: "learner-admin-1", name: "Ama Learner", email: "ama@example.test" },
+    course: { id: course.id, slug: course.slug, title: course.title, discipline: course.discipline, year: course.year }
+  });
+  await page.addInitScript(() => {
+    localStorage.setItem("nova_token", "test-admin-token");
+    localStorage.setItem("nova_user", JSON.stringify({ id: "admin-1", name: "Nova Administrator", email: "admin@example.test", role: "ADMIN" }));
+  });
+  await page.route("**/api/auth/me", route => route.fulfill({ json: { user: { id: "admin-1", name: "Nova Administrator", email: "admin@example.test", role: "ADMIN" } } }));
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [course] } }));
+  await page.route("**/api/instructor/courses", route => route.fulfill({ json: { courses: [course] } }));
+  await page.route("**/api/admin/users**", route => route.fulfill({ json: { users: [{ id: "instructor-1", name: "Dr. Instructor", email: "instructor@example.test", role: "INSTRUCTOR", createdAt: "2026-11-01T10:00:00.000Z" }], nextCursor: null } }));
+  await page.route("**/api/admin/audit-events**", route => route.fulfill({ json: { events: [] } }));
+  await page.route("**/api/admin/courses/course-admin-1/instructors", route => route.fulfill({ json: { assignments: [] } }));
+  await page.route("**/api/admin/enrollments**", async route => {
+    if (route.request().method() === "PATCH") {
+      const body = route.request().postDataJSON();
+      enrollmentStatus = body.status;
+      await route.fulfill({ json: { enrollment: enrollment() } });
+      return;
+    }
+    await route.fulfill({ json: { enrollments: [enrollment()], nextCursor: null } });
+  });
+
+  await page.goto("/");
+  await page.getByRole("button", { name: /Admin console/ }).click();
+  await expect(page.getByRole("heading", { name: "Admin console" })).toBeVisible();
+  await expect(page.getByText("Course instructor allocation")).toBeVisible();
+  await expect(page.getByText("Learner enrolment oversight")).toBeVisible();
+  await expect(page.getByText("Ama Learner")).toBeVisible();
+  await expect(page.getByText("ACTIVE", { exact: true })).toBeVisible();
+  page.on("dialog", dialog => dialog.accept());
+  await page.getByRole("button", { name: "Withdraw" }).click();
+  await expect(page.getByText("WITHDRAWN", { exact: true })).toBeVisible();
+  await expect(page.getByText("Learner withdrawn from the programme.")).toBeVisible();
+  await page.getByRole("button", { name: "Reactivate" }).click();
+  await expect(page.getByText("ACTIVE", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: /Course management/ }).click();
+  await expect(page.getByRole("heading", { name: "Course management" })).toBeVisible();
+});

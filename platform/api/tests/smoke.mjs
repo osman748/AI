@@ -113,6 +113,7 @@ async function runMaintenanceScript(script) {
 let learnerId;
 let instructorId;
 let outsiderId;
+let completedUserId;
 let courseId;
 try {
   let ready = false;
@@ -128,7 +129,7 @@ try {
   const openapi = await request("/api/openapi.json");
   assert(openapi.openapi === "3.1.0" && openapi.info?.title === "Nova Learning Platform API", "The public OpenAPI endpoint must serve the Nova API contract.");
   const documentedOperations = Object.values(openapi.paths || {}).reduce((count, path) => count + Object.keys(path).filter(method => ["get", "post", "put", "patch", "delete"].includes(method)).length, 0);
-  assert(documentedOperations === 76, "The OpenAPI contract must document all 69 public and protected REST operations; found " + documentedOperations + ".");
+  assert(documentedOperations === 78, "The OpenAPI contract must document all 78 public and protected REST operations; found " + documentedOperations + ".");
 
   const readiness = await request("/api/health/ready");
   assert(readiness.features?.privateStorageVerified === true, "The API must verify its S3-compatible object-storage connection during startup.");
@@ -171,7 +172,6 @@ try {
   await request(`/api/admin/courses/${courseId}/instructors`, { method: "POST", token: adminToken, body: { instructorId } });
   const invalidAssignment = await fetch(base + `/api/admin/courses/${courseId}/instructors`, { method: "POST", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ instructorId: learner.user.id }) });
   assert(invalidAssignment.status === 400, "Administrators must not be able to assign learner accounts as instructors.");
-  await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
   const reassignedProgrammes = await request("/api/instructor/courses", { token: instructorToken });
   assert(reassignedProgrammes.courses.some(item => item.id === courseId), "An instructor must regain programme visibility after the administrator restores the assignment.");
   const draftResource = await request(`/api/instructor/courses/${courseId}/resources`, { method: "POST", token: instructorToken, body: {
@@ -199,8 +199,27 @@ try {
   assert(!unassignedForumSpaces.categories?.some(item => item.slug === courseForumSlug), "Unassigned instructors must not discover another instructor's course discussion space.");
   const unassignedForumAccess = await fetch(base + "/api/forums/" + courseForumSlug + "/threads", { headers: { authorization: "Bearer " + unassignedInstructorToken } });
   assert(unassignedForumAccess.status === 403, "Unassigned instructors must not read another instructor's course discussions.");
-  await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "ADMIN" } });
   assert(!forumSpaces.categories?.some(item => item.slug === courseForumSlug), 'Learners must not see course discussion spaces before enrolment.');
+  const adminEnrollment = await prisma.enrollment.create({ data: { userId: learnerId, courseId } });
+  const adminEnrollmentList = await request(`/api/admin/enrollments?courseId=${courseId}&status=ACTIVE&q=${encodeURIComponent(learnerEmail)}`, { token: adminToken });
+  assert(adminEnrollmentList.enrollments?.some(item => item.id === adminEnrollment.id && item.user.email === learnerEmail && item.course.id === courseId), "Administrators must be able to search enrolments by learner and programme.");
+  const learnerEnrollmentAccess = await fetch(base + "/api/admin/enrollments", { headers: { authorization: "Bearer " + learnerToken } });
+  assert(learnerEnrollmentAccess.status === 403, "Learners must not access university-wide enrolment administration.");
+  await request(`/api/admin/enrollments/${adminEnrollment.id}/status`, { method: "PATCH", token: adminToken, body: { status: "WITHDRAWN" } });
+  const withdrawnEnrollment = await request(`/api/admin/enrollments?courseId=${courseId}&status=WITHDRAWN`, { token: adminToken });
+  assert(withdrawnEnrollment.enrollments?.some(item => item.id === adminEnrollment.id), "Administrators must be able to withdraw an enrolment and inspect its updated status.");
+  await request(`/api/admin/enrollments/${adminEnrollment.id}/status`, { method: "PATCH", token: adminToken, body: { status: "ACTIVE" } });
+  const reactivatedEnrollment = await prisma.enrollment.findUnique({ where: { id: adminEnrollment.id } });
+  assert(reactivatedEnrollment?.status === "ACTIVE", "Administrators must be able to reactivate a withdrawn enrolment.");
+  const invalidCompletionOverride = await fetch(base + `/api/admin/enrollments/${adminEnrollment.id}/status`, { method: "PATCH", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ status: "COMPLETED" }) });
+  assert(invalidCompletionOverride.status === 400, "Administrators must not bypass academic completion and mastery requirements by manually marking a course complete.");
+  const completedUser = await prisma.user.create({ data: { name: "Nova Completed Test Learner", email: `nova-completed-${suffix}@example.test`, passwordHash: "integration-test-only-hash" } });
+  completedUserId = completedUser.id;
+  const completedEnrollment = await prisma.enrollment.create({ data: { userId: completedUser.id, courseId, status: "COMPLETED", completedAt: new Date() } });
+  const completedWithdrawal = await fetch(base + `/api/admin/enrollments/${completedEnrollment.id}/status`, { method: "PATCH", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ status: "WITHDRAWN" }) });
+  assert(completedWithdrawal.status === 409, "Administrators must not silently overwrite an academically completed enrolment.");
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
   const policyBefore = await request('/api/forums/policy', { token: learnerToken });
   assert(policyBefore.accepted === false && policyBefore.policyVersion, "New members must see the current community policy as not yet accepted.");
   const blockedThread = await fetch(base + "/api/forums/university-commons/threads", { method: "POST", headers: { authorization: "Bearer " + learnerToken, "content-type": "application/json" }, body: JSON.stringify({ title: "Blocked until policy acceptance", body: "This post must be rejected until the learner accepts the community rules." }) });
@@ -496,6 +515,7 @@ try {
   if (learnerId) await prisma.user.deleteMany({ where: { id: learnerId } }).catch(() => {});
   if (instructorId) await prisma.user.deleteMany({ where: { id: instructorId } }).catch(() => {});
   if (outsiderId) await prisma.user.deleteMany({ where: { id: outsiderId } }).catch(() => {});
+  if (completedUserId) await prisma.user.deleteMany({ where: { id: completedUserId } }).catch(() => {});
   server.kill("SIGTERM");
   storageServer.close();
   storedObjects.clear();
