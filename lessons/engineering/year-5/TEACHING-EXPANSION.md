@@ -372,7 +372,27 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 
 **Evidence:** Submit a hazard log, safety-function concept and a statement of what requires independent professional assessment.
 
-## Day 19: Integrated control and power-systems engineering investigation
+## Day 19: Power quality, harmonics and electromagnetic compatibility
+
+**Learning outcomes:** Interpret power-quality disturbances; explain harmonics, voltage sag and flicker; identify mitigation options and measurement requirements.
+
+**Core study:** Power quality describes voltage and current characteristics that affect equipment operation. Nonlinear loads draw harmonic currents; voltage distortion depends on network impedance and interacting sources. Voltage sags, swells, transients, unbalance and flicker have different causes and remedies. Electromagnetic compatibility requires equipment to function in its environment without causing unacceptable interference. Measurement requires appropriate bandwidth, aggregation and standards-based definitions.
+
+**Worked example:** A nonlinear rectifier draws a fundamental current plus harmonic components. Total harmonic distortion is the root-sum-square of harmonic magnitudes divided by the fundamental, expressed as a percentage; state whether current or voltage THD is reported.
+
+**Guided practice:** Calculate THD from a supplied harmonic spectrum and identify which harmonics dominate.
+
+**Independent work:** Prepare a power-quality survey plan for a small facility, specifying measurement points, instrument class, time window and likely mitigation options.
+
+**Check:** Does reducing one harmonic always improve overall power quality?
+
+**Self-check answer:** Not necessarily. Filters can interact with network impedance and create resonance; assess the full spectrum, system configuration and operating conditions.
+
+**Study references:** IEEE Power & Energy Society: https://www.ieee-pes.org/; IEC electromagnetic compatibility: https://www.iec.ch/electromagnetic-compatibility; NREL grid resources: https://www.nrel.gov/grid/.
+
+**Evidence:** Submit a THD calculation, measurement plan and mitigation trade-off note.
+
+## Day 20: Integrated control and power-systems engineering investigation
 
 **Learning outcomes:** Integrate feedback control, automation, electrical machines and grid constraints; defend a safe, verifiable design.
 
