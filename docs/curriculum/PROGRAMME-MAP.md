@@ -28,8 +28,9 @@ These remain instructional drafts pending qualified faculty verification. All ei
 - [Physics — Year 4, 20-day teaching expansion](../../lessons/physics/year-4/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/physics/year-4/REVIEW-LOG.md)
 - [Engineering — Year 4, 20-day teaching expansion](../../lessons/engineering/year-4/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/engineering/year-4/REVIEW-LOG.md)
 - [Chemistry — Year 4, 20-day teaching expansion](../../lessons/chemistry/year-4/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/chemistry/year-4/REVIEW-LOG.md)
+- [Biology — Year 4, 20-day teaching expansion](../../lessons/biology/year-4/TEACHING-EXPANSION.md) · [two-pass internal review log](../../lessons/biology/year-4/REVIEW-LOG.md)
 
-The dedicated Year 4 Mathematics, Physics, Engineering and Chemistry sequences are the import sources for their corresponding Year 4 courses. Other faculty Year 4 courses retain their interdisciplinary daily curricula pending faculty-specific expansions.
+The dedicated Year 4 Mathematics, Physics, Engineering, Chemistry and Biology sequences are the import sources for their corresponding Year 4 courses. Other faculty Year 4 courses retain their interdisciplinary daily curricula pending faculty-specific expansions.
 
 ## Additional faculties — Years 3–7
 
