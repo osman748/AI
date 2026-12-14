@@ -64,6 +64,8 @@ Develop a second example that changes one important assumption in the original p
 
 **Study references:** MIT OCW 8.05: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/; Griffiths and Schroeter, Introduction to Quantum Mechanics (library access). Verify edition, lecture coverage and item-level reuse licence.
 
+- Additional study reference: https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/ — MIT OpenCourseWare 8.06 — advanced quantum mechanics and approximation methods. Check the exact item and access terms before assigning it.
+
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 **Extended lecture and derivation:**
 Apply non-degenerate and degenerate perturbation theory, identifying the small parameter and the conditions under which the expansion is controlled. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
@@ -97,6 +99,8 @@ Develop a second example that changes one important assumption in the original p
 **Self-check answer:** No. A small energy error may coexist with a substantial state error, especially when the spectrum has small gaps; additional diagnostics are needed.
 
 **Study references:** MIT OCW 8.05; NIST DLMF: https://dlmf.nist.gov/. Verify edition, lecture coverage and item-level reuse licence.
+
+- Additional study reference: https://openstax.org/details/books/university-physics-volume-3 — OpenStax University Physics Volume 3 — quantum foundations and approximation context. Check the exact item and access terms before assigning it.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 **Extended lecture and derivation:**
@@ -165,6 +169,8 @@ Develop a second example that changes one important assumption in the original p
 **Self-check answer:** The tensor-product Hilbert space has dimension 2×2=4, decomposing into one singlet and three triplet states.
 
 **Study references:** MIT OCW 8.05: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/. Verify edition, lecture coverage and item-level reuse licence.
+
+- Additional study reference: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/ — MIT OpenCourseWare 8.05 — angular momentum and quantum states. Check the exact item and access terms before assigning it.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 **Extended lecture and derivation:**
@@ -268,6 +274,8 @@ Develop a second example that changes one important assumption in the original p
 
 **Study references:** MIT OCW 8.044 Statistical Physics I: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; Pathria and Beale, Statistical Mechanics (library access). Verify edition, lecture coverage and item-level reuse licence.
 
+- Additional study reference: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/ — MIT OpenCourseWare 8.044 — statistical physics and ensemble foundations. Check the exact item and access terms before assigning it.
+
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 **Extended lecture and derivation:**
 Derive canonical, microcanonical and grand-canonical ensembles from their constraints and connect partition functions to thermodynamic potentials. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
@@ -369,6 +377,8 @@ Develop a second example that changes one important assumption in the original p
 **Self-check answer:** States deep below the Fermi level are occupied and blocked by Pauli exclusion; thermal excitation mainly affects states within order kBT of the Fermi energy.
 
 **Study references:** MIT OCW 8.044: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; Ashcroft and Mermin, Solid State Physics (library access). Verify edition, lecture coverage and item-level reuse licence.
+
+- Additional study reference: https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/ — MIT OpenCourseWare 8.333 — statistical mechanics of particles. Check the exact item and access terms before assigning it.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 **Extended lecture and derivation:**
@@ -506,6 +516,8 @@ Develop a second example that changes one important assumption in the original p
 
 **Study references:** MIT OCW 8.05; IBM Quantum learning: https://learning.quantum.ibm.com/. Verify edition, lecture coverage and item-level reuse licence.
 
+- Additional study reference: https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information — IBM Quantum Learning — quantum information and entanglement foundations. Check the exact item and access terms before assigning it.
+
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 **Extended lecture and derivation:**
 Use reduced density matrices and entanglement measures to distinguish separable from entangled states. Interpret Bell inequalities operationally. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
@@ -573,6 +585,8 @@ Develop a second example that changes one important assumption in the original p
 **Self-check answer:** Its number statistics are Poissonian, a defining property of coherent states.
 
 **Study references:** MIT OCW 8.05; RP Photonics Encyclopedia: https://www.rp-photonics.com/. Verify edition, lecture coverage and item-level reuse licence.
+
+- Additional study reference: https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/ — MIT OpenCourseWare 8.03SC — wave and oscillation methods. Check the exact item and access terms before assigning it.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 **Extended lecture and derivation:**
