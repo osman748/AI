@@ -37,7 +37,9 @@ It depends on approximations, basis set, geometry, solvent and thermal correctio
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain balanced equations and conditions for **Quantum chemistry models and electronic structure**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 02: Geometry optimisation and potential-energy surfaces
+Retain balanced equations and conditions for **Quantum chemistry models and electronic structure**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 02: Geometry optimisation and potential-energy surfaces
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain geometry optimisation and potential-energy surfaces, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -68,7 +70,9 @@ A transition state requires one appropriate imaginary frequency along the reacti
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain balanced equations and conditions for **Geometry optimisation and potential-energy surfaces**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 03: Molecular dynamics and statistical sampling
+Retain balanced equations and conditions for **Geometry optimisation and potential-energy surfaces**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 03: Molecular dynamics and statistical sampling
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain molecular dynamics and statistical sampling, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -99,7 +103,9 @@ Rare transitions and slow modes may not be sampled; multiple seeds, enhanced sam
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain balanced equations and conditions for **Molecular dynamics and statistical sampling**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 04: Free-energy methods and molecular binding
+Retain balanced equations and conditions for **Molecular dynamics and statistical sampling**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 04: Free-energy methods and molecular binding
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain free-energy methods and molecular binding, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -130,7 +136,9 @@ Solvation, entropy, conformational reorganisation and standard-state effects can
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain balanced equations and conditions for **Free-energy methods and molecular binding**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 05: Spectroscopic simulation and vibrational assignment
+Retain balanced equations and conditions for **Free-energy methods and molecular binding**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 05: Spectroscopic simulation and vibrational assignment
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain spectroscopic simulation and vibrational assignment, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -161,7 +169,9 @@ Harmonic approximations neglect anharmonicity and computed methods/basis sets ha
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain balanced equations and conditions for **Spectroscopic simulation and vibrational assignment**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 06: NMR prediction and molecular structure validation
+Retain balanced equations and conditions for **Spectroscopic simulation and vibrational assignment**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 06: NMR prediction and molecular structure validation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain nmr prediction and molecular structure validation, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -192,7 +202,9 @@ Observed shifts reflect populations and exchange regimes; a single static geomet
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain balanced equations and conditions for **NMR prediction and molecular structure validation**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 07: Photochemistry and excited-state dynamics
+Retain balanced equations and conditions for **NMR prediction and molecular structure validation**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 07: Photochemistry and excited-state dynamics
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain photochemistry and excited-state dynamics, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -223,7 +235,9 @@ Non-radiative decay, intersystem crossing, solvent and structural relaxation als
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain balanced equations and conditions for **Photochemistry and excited-state dynamics**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 08: Heterogeneous catalysis and surface science
+Retain balanced equations and conditions for **Photochemistry and excited-state dynamics**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 08: Heterogeneous catalysis and surface science
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain heterogeneous catalysis and surface science, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -254,7 +268,9 @@ External or internal diffusion can control observed rates and distort apparent a
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain balanced equations and conditions for **Heterogeneous catalysis and surface science**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 09: Homogeneous catalysis and organometallic cycles
+Retain balanced equations and conditions for **Heterogeneous catalysis and surface science**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 09: Homogeneous catalysis and organometallic cycles
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain homogeneous catalysis and organometallic cycles, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -285,7 +301,9 @@ Resting-state abundance reflects equilibrium populations; the slow transition st
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain balanced equations and conditions for **Homogeneous catalysis and organometallic cycles**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 10: Electrocatalysis and interfacial kinetics
+Retain balanced equations and conditions for **Homogeneous catalysis and organometallic cycles**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 10: Electrocatalysis and interfacial kinetics
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain electrocatalysis and interfacial kinetics, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -316,7 +334,9 @@ It creates an ohmic drop that distorts the apparent electrode potential and infe
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain balanced equations and conditions for **Electrocatalysis and interfacial kinetics**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 11: Enzyme kinetics and catalytic mechanisms
+Retain balanced equations and conditions for **Electrocatalysis and interfacial kinetics**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 11: Enzyme kinetics and catalytic mechanisms
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain enzyme kinetics and catalytic mechanisms, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -347,7 +367,9 @@ Transformations alter error structure and weighting; direct nonlinear fitting be
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain balanced equations and conditions for **Enzyme kinetics and catalytic mechanisms**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 12: Protein structure, folding and stability
+Retain balanced equations and conditions for **Enzyme kinetics and catalytic mechanisms**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 12: Protein structure, folding and stability
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain protein structure, folding and stability, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -378,7 +400,9 @@ Structure prediction estimates a likely conformation; stability depends on free-
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain balanced equations and conditions for **Protein structure, folding and stability**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 13: Molecular recognition and binding thermodynamics
+Retain balanced equations and conditions for **Protein structure, folding and stability**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 13: Molecular recognition and binding thermodynamics
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain molecular recognition and binding thermodynamics, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -409,7 +433,9 @@ Binding does not establish functional modulation, selectivity in cells, exposure
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain balanced equations and conditions for **Molecular recognition and binding thermodynamics**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 14: Biomolecular interactions and biophysical methods
+Retain balanced equations and conditions for **Molecular recognition and binding thermodynamics**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 14: Biomolecular interactions and biophysical methods
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain biomolecular interactions and biophysical methods, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -440,7 +466,9 @@ Different methods have different assumptions and artefacts; agreement strengthen
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain balanced equations and conditions for **Biomolecular interactions and biophysical methods**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 15: Chemical biology and molecular probes
+Retain balanced equations and conditions for **Biomolecular interactions and biophysical methods**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 15: Chemical biology and molecular probes
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain chemical biology and molecular probes, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -471,7 +499,9 @@ Signal may arise from non-specific binding, aggregation, autofluorescence or env
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain balanced equations and conditions for **Chemical biology and molecular probes**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 16: Metabolomics and analytical workflows
+Retain balanced equations and conditions for **Chemical biology and molecular probes**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 16: Metabolomics and analytical workflows
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain metabolomics and analytical workflows, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -502,7 +532,9 @@ Isomers and adducts can share masses; retention, fragmentation and authentic sta
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain balanced equations and conditions for **Metabolomics and analytical workflows**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 17: Reaction engineering and catalytic process scale-up
+Retain balanced equations and conditions for **Metabolomics and analytical workflows**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 17: Reaction engineering and catalytic process scale-up
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain reaction engineering and catalytic process scale-up, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -533,7 +565,9 @@ Heat and mass transfer, mixing, residence-time distribution and safety can scale
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain balanced equations and conditions for **Reaction engineering and catalytic process scale-up**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 18: Green process design and lifecycle metrics
+Retain balanced equations and conditions for **Reaction engineering and catalytic process scale-up**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 18: Green process design and lifecycle metrics
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain green process design and lifecycle metrics, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -564,7 +598,9 @@ Solvent dominates mass use in many processes; recovery efficiency and energy dem
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain balanced equations and conditions for **Green process design and lifecycle metrics**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 19: Chemical data science and model validation
+Retain balanced equations and conditions for **Green process design and lifecycle metrics**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 19: Chemical data science and model validation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain chemical data science and model validation, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -595,7 +631,9 @@ Near-duplicate scaffolds can leak structural information across splits and infla
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-Retain balanced equations and conditions for **Chemical data science and model validation**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 20: Integrated molecular science research project
+Retain balanced equations and conditions for **Chemical data science and model validation**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
+
+## Day 20: Integrated molecular science research project
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain integrated molecular science research project, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
