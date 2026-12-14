@@ -30,6 +30,8 @@ jobs:
         run: node scripts/audit-curriculum.mjs
       - name: Audit additional faculty pathways
         run: node scripts/audit-disciplinary-curricula.mjs
+      - name: Audit Year 1 foundations depth and resources across eight faculties
+        run: node scripts/audit-year-1-foundations.mjs
       - name: Audit Year 2 daily curriculum coverage across eight faculties
         run: node scripts/audit-year-2-faculties.mjs
       - name: Audit Year 2 instructional depth, evidence and resources
