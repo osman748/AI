@@ -79,4 +79,31 @@ try {
   failed = true;
   console.error("Synthetic forensic case: FAIL — " + (error?.message || error));
 }
+const parserPath = "lessons/computer-science/digital-forensics/labs/case01_analyze.py";
+const workbookPath = "lessons/computer-science/digital-forensics/labs/CASE-01-STUDENT-WORKBOOK.md";
+try {
+  const parser = await readFile(path.join(process.cwd(), parserPath), "utf8");
+  const workbook = await readFile(path.join(process.cwd(), workbookPath), "utf8");
+  const requiredParser = [
+    ["synthetic-only guard", /TRAINING_ONLY_SYNTHETIC/],
+    ["source timestamp preservation", /original_timestamp/],
+    ["separate normalised timestamp", /normalised_utc/],
+    ["endpoint-only clock correction", /source == ENDPOINT_SOURCE/],
+    ["SHA-256 manifest", /sha256/],
+    ["offline-only behaviour", /network_activity.*None/s]
+  ];
+  const missing = requiredParser.filter(([, pattern]) => !pattern.test(parser)).map(([label]) => label);
+  for (const [label, pattern] of [
+    ["scope and authority", /scope and authority assumptions/i],
+    ["hashing and preservation", /SHA-256/i],
+    ["competing hypotheses", /competing hypotheses/i],
+    ["no live endpoints", /Do not connect to any address or domain/i],
+    ["reset procedure", /Reset is simple and reproducible/i]
+  ]) if (!pattern.test(workbook)) missing.push("workbook: " + label);
+  if (missing.length) throw new Error(missing.join(", "));
+  console.log("Synthetic forensic lab pack: PASS (offline parser, timestamp preservation, hash manifest, student scope and reset instructions).");
+} catch (error) {
+  failed = true;
+  console.error("Synthetic forensic lab pack: FAIL — " + (error?.message || error));
+}
 if (failed) process.exitCode = 1;
