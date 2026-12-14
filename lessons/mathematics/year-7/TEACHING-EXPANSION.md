@@ -9,167 +9,248 @@
 ## Day 01: Research question, scope and mathematical contribution
 
 **Learning outcomes:**
-By the end of this session, learners should be able to explain research question, scope and mathematical contribution, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
+- Translate a broad mathematical interest into a precise, answerable research question.
+- Distinguish a theorem, counterexample, model, algorithmic result and computational exploration as different contribution types.
+- Specify domain, assumptions, variables, success criteria and limits of a proposed investigation.
+- Write a bounded research plan whose claims can be independently checked.
 
 **Core study:**
-Turn a broad mathematical interest into a precise question, conjecture, theorem, model or computational investigation with a feasible contribution. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+Mathematical research begins with a question whose objects and quantifiers are clear. “Study stochastic systems” is a topic, not a research question. A research question identifies a mathematical object, the property to investigate, the hypotheses under which the question is posed and the kind of answer that would count as progress. Examples include proving stability for a specified family of recurrences, constructing a counterexample to a proposed implication, deriving an error bound for an approximation scheme, or comparing two estimators under stated assumptions.
+
+A contribution need not be a new theorem. It may be a sharper bound, a counterexample that identifies a missing hypothesis, a proof that unifies known cases, a verified implementation of a published algorithm, a reproducible computational experiment that motivates a conjecture, or a mathematical model whose limitations are explicitly assessed. The claim of novelty must be proportionate to the literature search. Reproducing a known result is valuable training but must not be presented as original discovery.
+
+Scope controls feasibility. Specify the mathematical setting, allowed parameters, domain, boundary or initial conditions, regularity assumptions and intended output. Separate the main question from supporting lemmas and exploratory questions. Identify what can be proved analytically, what may require computation and what evidence would falsify the working conjecture. A research plan should include a fallback question in case the main statement is false or too broad.
+
+A mathematical research notebook should keep definitions, assumptions, claims and evidence separate. Label a statement as a theorem only after it has been proved under stated hypotheses. Label a computational observation as experimental evidence, not as a universal result. When a result depends on a convention—such as a norm, inner product, sign convention or definition of stability—state that convention before using it. A reader should be able to reconstruct the argument without guessing what the symbols mean.
 
 **Worked example:**
-Narrow a proposed topic from 'stochastic systems' to a specific stability or estimation question with defined assumptions and a measurable result. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
+
+Consider the logistic recurrence x_(n+1)=r x_n(1−x_n), with 0≤x_n≤1 and r>0. A broad topic is “chaos in population models.” A bounded first investigation is: for 0<r<3, determine the fixed points and establish the local stability of each admissible fixed point.
+
+A fixed point satisfies x=r x(1−x), so x=0 or, when r>1, x*=1−1/r. Let F(x)=r x(1−x). The derivative is F'(x)=r(1−2x). At x=0, F'(0)=r, so the fixed point is locally attracting for 0<r<1 and repelling for r>1. At x*=1−1/r, F'(x*)=2−r, so it is locally attracting when |2−r|<1, namely 1<r<3. The result is a local stability statement, not a complete classification of every orbit or a proof about all possible bifurcations. This distinction is the research scope.
+
+The question can now be stated precisely: “For the logistic map on [0,1], prove the local stability classifications of its fixed points for the parameter ranges 0<r<1 and 1<r<3, and analyse the boundary cases r=1 and r=3 separately.” The boundary cases cannot be silently included because the derivative test is inconclusive at a multiplier of modulus one.
+
+Check each algebraic transformation and identify the exact mathematical principle being used. A good worked example should expose why the method applies, not merely display a final answer. If an argument uses an inverse, division, limit interchange or existence theorem, state the condition that permits that operation. If the condition fails, the derivation must be revised rather than hidden in notation.
 
 **Guided practice:**
-Write a one-page problem statement with scope, novelty claim, expected method and fallback plan. Work in a supervised seminar or approved computational/laboratory environment. A second learner should challenge controls, provenance and interpretation. Retain the raw record and document every deviation. Wet-lab activity requires supervisor approval and institutional safety procedures.
+
+Rewrite “investigate prime numbers” as a precise conjecture or theorem question. State the domain, quantifiers and possible proof or counterexample. In a second exercise, turn “improve numerical methods” into a measurable comparison between two algorithms on a defined problem class. Ask a peer to identify any undefined term or hidden assumption.
+
+During discussion, ask another learner to challenge one assumption and one inference. Record the objection, decide whether it is valid, and revise the statement or proof accordingly. This is a normal part of mathematical research, not a sign that the investigation has failed.
 
 **Independent work:**
-Prepare a 700–1,000 word research note or analytical artefact on research question, scope and mathematical contribution. Include question, method, controls, evidence, analysis, uncertainty, limitations, safety/ethics and next step. Cite at least two sources and record the exact chapter, dataset, method or standard used.
 
-**Check:**
-What distinguishes a research question from a topic label?
+Prepare a two-page proposal for one mathematical question in analysis, algebra, probability, optimisation, geometry or numerical analysis. Include: (1) exact question and quantifiers; (2) definitions and assumptions; (3) why the problem matters mathematically; (4) a short literature map; (5) a candidate proof or computational strategy; (6) a possible counterexample or failure condition; (7) expected contribution; and (8) a realistic fallback. Mark clearly which statements are known, conjectured or newly derived.
 
-**Self-check answer:**
-A research question identifies a gap or uncertainty and states what evidence, proof or analysis could resolve it. A complete answer should show the evidence or calculation, state the conditions under which it holds and identify a limitation or competing explanation.
+Submit the mathematical reasoning, not only a conclusion. Include definitions, the exact claim, intermediate steps, a check of boundary cases and a short paragraph explaining what the result does not establish. If software is used, record the code, software version, input range, precision and reproducible output separately from the proof.
+
+**Check:** Why is “study stochastic systems” not yet an adequate mathematical research question?
+
+**Self-check answer:** It names a topic but does not identify the mathematical object, domain, hypotheses, property or quantifiers to be investigated. A research question must be bounded enough that a proof, counterexample, model result or reproducible computation could answer it.
 
 **Study references:**
-- https://dlmf.nist.gov/ — authoritative chemical reference portal; select and cite the exact entry or dataset used.
-- https://www.siam.org/ — complementary resource for checking terminology, properties or literature context; verify item-level access and reuse terms.
-- Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
+- MIT OpenCourseWare 18.821 Project Laboratory in Mathematics: https://ocw.mit.edu/courses/18-821-project-laboratory-in-mathematics-spring-2008/ (consult the exact assigned section; verify publication status, version and item-level reuse terms).
+- Society for Industrial and Applied Mathematics, publications and research areas: https://www.siam.org/publications/siam-journals/ (consult the exact assigned section; verify publication status, version and item-level reuse terms).
 
-**Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+**Evidence to retain:** A dated research note, proof or model specification, independent verification, source log and revision record.
 
 ## Day 02: Literature mapping and proof dependency
 
 **Learning outcomes:**
-By the end of this session, learners should be able to explain literature mapping and proof dependency, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
+- Search mathematical literature using precise definitions, theorem names and subject classifications.
+- Distinguish primary research papers, expository sources, textbooks, preprints and computational documentation.
+- Trace a theorem's dependency chain through definitions, lemmas and cited results.
+- Record assumptions, proof methods, limitations and unresolved questions without overstating novelty.
 
 **Core study:**
-Build a literature map that traces definitions, foundational results, current methods and unresolved limitations. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+A mathematical literature review is a structured map of results and their logical dependencies, not a list of papers. Begin with the objects and terminology in the research question. Search using several equivalent terms, theorem names, author names and Mathematics Subject Classification codes where available. Use a textbook or survey to learn the vocabulary, then follow its references to original papers. Search bibliographies forward and backward: backward citation identifies foundational work; forward citation can reveal later refinements, corrections and alternative proofs.
+
+Source type matters. A peer-reviewed article has undergone editorial review but may still contain errors or depend on conventions that differ from yours. A preprint is accessible early but may not have been peer reviewed. A textbook may provide a stable exposition while omitting recent developments. A software manual documents implementation behaviour, not necessarily a theorem. Record the exact version, publication status, theorem number, page or section, and the assumptions used.
+
+A proof dependency graph makes hidden reliance visible. Nodes represent definitions, lemmas, propositions and the main theorem; directed edges show which result depends on which earlier result. Check whether a cited theorem assumes compactness, completeness, measurability, finite dimension, independence or a boundary condition that your problem does not satisfy. A proof that imports a theorem without its hypotheses is not valid.
+
+A mathematical research notebook should keep definitions, assumptions, claims and evidence separate. Label a statement as a theorem only after it has been proved under stated hypotheses. Label a computational observation as experimental evidence, not as a universal result. When a result depends on a convention—such as a norm, inner product, sign convention or definition of stability—state that convention before using it. A reader should be able to reconstruct the argument without guessing what the symbols mean.
 
 **Worked example:**
-Trace a theorem's dependency chain through definitions, lemmas and cited results; identify which assumptions are essential. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
+
+Suppose a project proposes to prove that every Cauchy sequence in a metric space converges. A literature map immediately reveals a missing hypothesis: this is true in a complete metric space, not in every metric space. The dependency chain is: definition of Cauchy sequence → completeness of the space → existence of a limit in the space. The counterexample Q with its usual metric shows why completeness cannot be omitted: a rational sequence converging in R to sqrt(2) is Cauchy in Q but has no limit in Q.
+
+A useful source record therefore states the exact theorem: “Every Cauchy sequence in a complete metric space converges to a point of that space.” It also records the definition of completeness and the counterexample showing why it is needed. A citation to a chapter on metric spaces is not enough if the relevant theorem's hypotheses have not been checked.
+
+Check each algebraic transformation and identify the exact mathematical principle being used. A good worked example should expose why the method applies, not merely display a final answer. If an argument uses an inverse, division, limit interchange or existence theorem, state the condition that permits that operation. If the condition fails, the derivation must be revised rather than hidden in notation.
 
 **Guided practice:**
-Create an annotated bibliography with contribution, method, assumptions and limitations for each source. Work in a supervised seminar or approved computational/laboratory environment. A second learner should challenge controls, provenance and interpretation. Retain the raw record and document every deviation. Wet-lab activity requires supervisor approval and institutional safety procedures.
+
+Choose one theorem from the proposed research area. Find one textbook exposition and one primary or survey source. Draw a dependency graph containing at least three prerequisite definitions or results. For each source, record the theorem's exact assumptions, notation, proof method and any caveat. Compare the sources and explain any difference in conventions.
+
+During discussion, ask another learner to challenge one assumption and one inference. Record the objection, decide whether it is valid, and revise the statement or proof accordingly. This is a normal part of mathematical research, not a sign that the investigation has failed.
 
 **Independent work:**
-Prepare a 700–1,000 word research note or analytical artefact on literature mapping and proof dependency. Include question, method, controls, evidence, analysis, uncertainty, limitations, safety/ethics and next step. Cite at least two sources and record the exact chapter, dataset, method or standard used.
 
-**Check:**
-Why should a literature review compare methods rather than list papers?
+Submit an annotated bibliography of at least six mathematical sources, including one foundational text, two research or survey papers, one current preprint where relevant, and one authoritative computational or data reference if computation is used. For each source, state its role, exact section or theorem, publication status, assumptions, contribution and limitation. Attach a dependency graph for the central theorem and identify one result that cannot be applied without strengthening the project's hypotheses.
 
-**Self-check answer:**
-It must synthesise how results relate, where assumptions differ and what gap remains. A complete answer should show the evidence or calculation, state the conditions under which it holds and identify a limitation or competing explanation.
+Submit the mathematical reasoning, not only a conclusion. Include definitions, the exact claim, intermediate steps, a check of boundary cases and a short paragraph explaining what the result does not establish. If software is used, record the code, software version, input range, precision and reproducible output separately from the proof.
+
+**Check:** Why must a literature map record theorem hypotheses and dependencies rather than only titles and abstracts?
+
+**Self-check answer:** Because a theorem is usable only when its hypotheses match the proposed problem. The dependency map reveals hidden assumptions and whether a cited result actually supports the next proof step; titles and abstracts do not establish that logical fit.
 
 **Study references:**
-- https://www.siam.org/ — authoritative chemical reference portal; select and cite the exact entry or dataset used.
-- https://ocw.mit.edu/ — complementary resource for checking terminology, properties or literature context; verify item-level access and reuse terms.
-- Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
+- zbMATH Open mathematical literature database: https://zbmath.org/ (consult the exact assigned section; verify publication status, version and item-level reuse terms).
+- arXiv Mathematics archive (preprints; check publication status separately): https://arxiv.org/archive/math (consult the exact assigned section; verify publication status, version and item-level reuse terms).
 
-**Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+**Evidence to retain:** A dated research note, proof or model specification, independent verification, source log and revision record.
 
 ## Day 03: Conjecture formation and proof strategy
 
 **Learning outcomes:**
-By the end of this session, learners should be able to explain conjecture formation and proof strategy, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
+- Formulate a conjecture with explicit variables, domain and quantifiers.
+- Use examples and computation to test plausibility without confusing evidence with proof.
+- Select a proof strategy suited to the logical form of the statement.
+- Search systematically for counterexamples and revise false or overbroad claims.
 
 **Core study:**
-Develop a testable conjecture and select direct, contradiction, induction, compactness or probabilistic proof strategies. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+A conjecture is a mathematical statement proposed as true but not yet established. A useful conjecture is precise enough to be tested and proved or disproved. Before attempting a proof, write the statement with its quantifiers. “All sufficiently large n” is not the same as “all n”; “there exists a constant” is not the same as “for every constant.” Identify whether the statement is universal, existential, conditional or an equivalence.
+
+Exploration helps reveal structure. Compute small cases, inspect boundary values, test degenerate inputs and search for counterexamples. A script can expose a false statement quickly, but a finite search cannot prove a universal claim over an infinite domain unless a separate finite-reduction theorem has been proved. Numerical evidence may also be misleading because of rounding, limited precision or a restricted search domain.
+
+Choose a proof strategy from the statement's logical form. Direct proof is often effective for implications. Contradiction assumes the negation and derives an impossibility. Contraposition proves the logically equivalent inverse implication. Induction handles statements indexed by natural numbers. Construction proves an existence claim by explicitly producing an object. A counterexample disproves a universal claim. In research-level work, combine strategies: establish lemmas, isolate a difficult case and state precisely where each hypothesis is used.
+
+A mathematical research notebook should keep definitions, assumptions, claims and evidence separate. Label a statement as a theorem only after it has been proved under stated hypotheses. Label a computational observation as experimental evidence, not as a universal result. When a result depends on a convention—such as a norm, inner product, sign convention or definition of stability—state that convention before using it. A reader should be able to reconstruct the argument without guessing what the symbols mean.
 
 **Worked example:**
-Examine small cases of a conjecture, identify counterexamples and refine the statement before attempting proof. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
+
+Conjecture: 1+3+5+...+(2n−1)=n² for every positive integer n. The first few cases suggest the pattern: n=1 gives 1; n=2 gives 4; n=3 gives 9. These computations motivate, but do not prove, the claim.
+
+For induction, the base case n=1 is true. Assume the sum of the first n odd numbers is n². The next sum is n²+(2n+1)=(n+1)², so the statement holds for n+1. Therefore it holds for every positive integer n. The proof depends on the induction principle, not on the number of examples tested.
+
+Now consider the altered claim that the sum of the first n even numbers is n². Testing n=1 gives 2≠1, an immediate counterexample. A disciplined researcher uses computation to test a conjecture, then either proves it or records a counterexample and revises the statement.
+
+Check each algebraic transformation and identify the exact mathematical principle being used. A good worked example should expose why the method applies, not merely display a final answer. If an argument uses an inverse, division, limit interchange or existence theorem, state the condition that permits that operation. If the condition fails, the derivation must be revised rather than hidden in notation.
 
 **Guided practice:**
-Prepare a proof plan with definitions, lemmas, dependencies and a counterexample search strategy. Work in a supervised seminar or approved computational/laboratory environment. A second learner should challenge controls, provenance and interpretation. Retain the raw record and document every deviation. Wet-lab activity requires supervisor approval and institutional safety procedures.
+
+Take a proposed inequality involving a sequence. Test n=1, n=2, n=3, a large n and any boundary parameter value. Then write the exact quantified statement. Choose between induction, contradiction, direct proof and counterexample search, and explain why.
+
+During discussion, ask another learner to challenge one assumption and one inference. Record the objection, decide whether it is valid, and revise the statement or proof accordingly. This is a normal part of mathematical research, not a sign that the investigation has failed.
 
 **Independent work:**
-Prepare a 700–1,000 word research note or analytical artefact on conjecture formation and proof strategy. Include question, method, controls, evidence, analysis, uncertainty, limitations, safety/ethics and next step. Cite at least two sources and record the exact chapter, dataset, method or standard used.
 
-**Check:**
-Why are computational examples not a proof of a universal statement?
+Develop one conjecture in your chosen specialism. Provide a table of exploratory cases or a reproducible search script, identify the search range and precision, and list any counterexamples found. Then write a proof plan with definitions, lemmas and the proposed proof method. If the conjecture fails, formulate the strongest corrected version supported by your evidence and state what remains unproved.
 
-**Self-check answer:**
-Finite testing cannot establish all cases unless a separate theorem reduces the problem to a finite exhaustive set. A complete answer should show the evidence or calculation, state the conditions under which it holds and identify a limitation or competing explanation.
+Submit the mathematical reasoning, not only a conclusion. Include definitions, the exact claim, intermediate steps, a check of boundary cases and a short paragraph explaining what the result does not establish. If software is used, record the code, software version, input range, precision and reproducible output separately from the proof.
+
+**Check:** Can testing a million numerical cases prove a statement about every positive integer?
+
+**Self-check answer:** Not by itself. A finite computation checks only the tested cases. A universal theorem requires a proof or a separate theorem reducing the infinite problem to those finitely many cases. Computation can discover patterns and counterexamples but does not replace the logical argument.
 
 **Study references:**
-- https://ocw.mit.edu/ — authoritative chemical reference portal; select and cite the exact entry or dataset used.
-- https://dlmf.nist.gov/ — complementary resource for checking terminology, properties or literature context; verify item-level access and reuse terms.
-- Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
+- MIT OpenCourseWare 18.100B Real Analysis: https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/ (consult the exact assigned section; verify publication status, version and item-level reuse terms).
+- OpenStax Calculus Volume 1, mathematical reasoning and sequences: https://openstax.org/details/books/calculus-volume-1 (consult the exact assigned section; verify publication status, version and item-level reuse terms).
 
-**Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+**Evidence to retain:** A dated research note, proof or model specification, independent verification, source log and revision record.
 
 ## Day 04: Theorem hypotheses and boundary cases
 
 **Learning outcomes:**
-By the end of this session, learners should be able to explain theorem hypotheses and boundary cases, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
+- Parse a theorem into domain, hypotheses and conclusion.
+- Check regularity, compactness, completeness, measurability and boundary assumptions before application.
+- Construct counterexamples when a hypothesis is removed.
+- Distinguish a theorem's sufficient conditions from necessary conditions.
 
 **Core study:**
-Audit theorem assumptions, regularity, topology, measurability and boundary conditions before application. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+A theorem is a conditional statement: if its hypotheses hold, then its conclusion follows. Applying a theorem responsibly requires checking every hypothesis against the object in the current problem. Common hidden conditions include continuity on a compact set, differentiability on an open interval, integrability, nonzero denominators, completeness of a metric space, independence of random variables, positive definiteness of a matrix and compatibility of boundary conditions.
+
+A boundary case is a parameter or object at the edge of the theorem's assumptions. Strict inequalities such as λ>0 cannot be silently replaced by λ≥0. A derivative test that proves attraction when |F'(x*)|<1 says nothing decisive at |F'(x*)|=1. A matrix inverse formula requires a nonzero determinant. If a theorem assumes compactness, an open or unbounded domain is not a harmless substitution.
+
+The best way to understand a hypothesis is to remove it and look for a counterexample. This does not prove that every hypothesis is logically necessary in every theorem, but it tests whether the stated conclusion survives its removal. Distinguish “sufficient for the conclusion” from “necessary for the conclusion”; a theorem may offer convenient sufficient assumptions without giving a complete characterisation.
+
+A mathematical research notebook should keep definitions, assumptions, claims and evidence separate. Label a statement as a theorem only after it has been proved under stated hypotheses. Label a computational observation as experimental evidence, not as a universal result. When a result depends on a convention—such as a norm, inner product, sign convention or definition of stability—state that convention before using it. A reader should be able to reconstruct the argument without guessing what the symbols mean.
 
 **Worked example:**
-Compare a theorem with a weakened hypothesis and construct or locate a counterexample to show why the condition matters. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
+
+The extreme-value theorem states that a continuous real-valued function on a nonempty compact set attains a maximum and minimum. On [0,1], f(x)=x is continuous and attains both extrema: minimum 0 and maximum 1.
+
+Remove compactness by changing the domain to (0,1). The same continuous function has infimum 0 and supremum 1, but neither is attained. The conclusion fails because the domain is not compact. Remove continuity instead: on [0,1], define f(0)=1 and f(x)=x for x>0. This function is bounded and attains a maximum, but it does not attain its infimum 0. The theorem's assumptions are not decorative; they control the conclusion.
+
+When applying a theorem, write a hypothesis table: condition, evidence that it holds, consequence used, and what would fail if it did not hold. This makes proof gaps visible before they become embedded in a long argument.
+
+Check each algebraic transformation and identify the exact mathematical principle being used. A good worked example should expose why the method applies, not merely display a final answer. If an argument uses an inverse, division, limit interchange or existence theorem, state the condition that permits that operation. If the condition fails, the derivation must be revised rather than hidden in notation.
 
 **Guided practice:**
-Create a hypothesis table for a selected theorem and test each condition against the proposed application. Work in a supervised seminar or approved computational/laboratory environment. A second learner should challenge controls, provenance and interpretation. Retain the raw record and document every deviation. Wet-lab activity requires supervisor approval and institutional safety procedures.
+
+Select a theorem from analysis, algebra or probability. Rewrite it in “if…then…” form. Build a four-column table for each hypothesis, its role, evidence that the current problem satisfies it, and a counterexample or failure mode if omitted. Pay particular attention to equality cases and limiting parameter values.
+
+During discussion, ask another learner to challenge one assumption and one inference. Record the objection, decide whether it is valid, and revise the statement or proof accordingly. This is a normal part of mathematical research, not a sign that the investigation has failed.
 
 **Independent work:**
-Prepare a 700–1,000 word research note or analytical artefact on theorem hypotheses and boundary cases. Include question, method, controls, evidence, analysis, uncertainty, limitations, safety/ethics and next step. Cite at least two sources and record the exact chapter, dataset, method or standard used.
 
-**Check:**
-Why must every theorem application state the domain and hypotheses?
+Prepare a theorem audit for a result used in your proposed dissertation. State the theorem exactly, define all notation, verify each hypothesis, and provide at least one example outside the hypotheses. Where possible, identify whether the omitted condition is necessary, merely sufficient or replaceable by a weaker condition. Do not claim necessity from one counterexample alone.
 
-**Self-check answer:**
-The conclusion is guaranteed only under the stated assumptions; omitting them can make an invalid inference appear valid. A complete answer should show the evidence or calculation, state the conditions under which it holds and identify a limitation or competing explanation.
+Submit the mathematical reasoning, not only a conclusion. Include definitions, the exact claim, intermediate steps, a check of boundary cases and a short paragraph explaining what the result does not establish. If software is used, record the code, software version, input range, precision and reproducible output separately from the proof.
+
+**Check:** If a theorem assumes a function is continuous on a compact set, may it be applied unchanged to a continuous function on an open interval?
+
+**Self-check answer:** No. An open interval is not compact, so the theorem's hypothesis has not been verified. The function may fail to attain its supremum or infimum, as f(x)=x on (0,1) demonstrates.
 
 **Study references:**
-- https://dlmf.nist.gov/ — authoritative chemical reference portal; select and cite the exact entry or dataset used.
-- https://www.siam.org/ — complementary resource for checking terminology, properties or literature context; verify item-level access and reuse terms.
-- Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
+- MIT OpenCourseWare 18.100B Real Analysis: https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/ (consult the exact assigned section; verify publication status, version and item-level reuse terms).
+- NIST Digital Library of Mathematical Functions, mathematical definitions and theorem references: https://dlmf.nist.gov/ (consult the exact assigned section; verify publication status, version and item-level reuse terms).
 
-**Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+**Evidence to retain:** A dated research note, proof or model specification, independent verification, source log and revision record.
 
 ## Day 05: Model formulation and identifiability
 
 **Learning outcomes:**
-By the end of this session, learners should be able to explain model formulation and identifiability, select a suitable research method, apply it to a bounded chemical question and defend the result with traceable evidence and explicit uncertainty.
+- Translate an applied question into variables, parameters, equations and constraints.
+- Distinguish structural identifiability from numerical conditioning and practical estimability.
+- Use rank or injectivity to test whether parameters are uniquely determined.
+- Design additional observations that resolve a non-identifiable model.
 
 **Core study:**
-Translate an applied question into variables, constraints, governing equations and identifiable parameters. Define the target compound, material, process or measurement, and state the assumptions and operating conditions. Distinguish measured observations from calculated quantities and mechanistic interpretation. Identify controls, reference materials, uncertainty sources and alternative explanations before interpreting results. Record reagent or sample provenance, instrument settings, software versions and exact source editions.
 
-Research-grade chemical work must preserve a chain from research question to protocol, raw observation, processing, uncertainty and conclusion. Where a result depends on calibration, matrix, solvent, temperature, pH, purity or surface condition, report that dependency. Do not generalise beyond the tested substrate, concentration range, instrument, material or scale. If evidence is incomplete, identify the additional measurement needed rather than treating a plausible mechanism as established.
+A mathematical model is a deliberate abstraction, not a copy of reality. Begin by defining the system boundary, state variables, parameters, inputs, outputs and time or spatial domain. State the governing assumptions: linearity, stationarity, independence, smoothness, conservation, homogeneity or scale separation. Each assumption simplifies the model but limits the situations in which its conclusions can be trusted.
+
+Identifiability asks whether distinct parameter values can produce exactly the same ideal observations under the model. In a linear model y=Aθ, the parameter vector θ is uniquely determined by y only if the columns of A are linearly independent over the parameter space; equivalently, A has full column rank. If A has a nontrivial null space, then θ and θ+v produce the same y whenever Av=0. No improvement in measurement precision can resolve structural non-identifiability without new information or a changed experimental design.
+
+Conditioning is different. A full-rank matrix may be nearly rank deficient, so small observational errors can cause large parameter errors. Structural identifiability concerns uniqueness in exact arithmetic; conditioning concerns sensitivity; practical estimability also depends on noise, sample size and design. These must not be conflated.
+
+A mathematical research notebook should keep definitions, assumptions, claims and evidence separate. Label a statement as a theorem only after it has been proved under stated hypotheses. Label a computational observation as experimental evidence, not as a universal result. When a result depends on a convention—such as a norm, inner product, sign convention or definition of stability—state that convention before using it. A reader should be able to reconstruct the argument without guessing what the symbols mean.
 
 **Worked example:**
-Compare two models that fit the same observations and identify which additional measurement could distinguish them. Show intermediate calculations and justify the method. Include units, calibration or model assumptions and an independent consistency check. Distinguish analytical precision from accuracy and report uncertainty at the level justified by the data.
+
+Suppose two unknown parameters θ1 and θ2 are observed only through y=θ1+θ2. In matrix form A=[1 1] and θ=(θ1,θ2)ᵀ. The matrix has rank one, so there are infinitely many parameter pairs giving the same y. For example, y=5 is consistent with (θ1,θ2)=(2,3), (1,4) and (0,5). The null space contains multiples of (1,−1)ᵀ; moving in that direction leaves the observation unchanged.
+
+Add a second independent observation z=θ1−θ2. The system becomes [y,z]ᵀ=[[1,1],[1,−1]]θ. The determinant is −2, so the matrix is invertible and θ1=(y+z)/2, θ2=(y−z)/2. The new measurement resolves structural non-identifiability. If the second row were almost proportional to the first, the model would be identifiable but poorly conditioned, and noise could still make estimates unstable.
+
+Check each algebraic transformation and identify the exact mathematical principle being used. A good worked example should expose why the method applies, not merely display a final answer. If an argument uses an inverse, division, limit interchange or existence theorem, state the condition that permits that operation. If the condition fails, the derivation must be revised rather than hidden in notation.
 
 **Guided practice:**
-Write a model specification with parameter definitions, units, identifiability risks and validation targets. Work in a supervised seminar or approved computational/laboratory environment. A second learner should challenge controls, provenance and interpretation. Retain the raw record and document every deviation. Wet-lab activity requires supervisor approval and institutional safety procedures.
+
+For a model with three parameters and two linear observations, compute the rank and null space of its design matrix. Identify which combinations of parameters are estimable. Propose a third observation that increases rank. Then perturb the observation vector and compare parameter sensitivity for a well-conditioned and an ill-conditioned design.
+
+During discussion, ask another learner to challenge one assumption and one inference. Record the objection, decide whether it is valid, and revise the statement or proof accordingly. This is a normal part of mathematical research, not a sign that the investigation has failed.
 
 **Independent work:**
-Prepare a 700–1,000 word research note or analytical artefact on model formulation and identifiability. Include question, method, controls, evidence, analysis, uncertainty, limitations, safety/ethics and next step. Cite at least two sources and record the exact chapter, dataset, method or standard used.
 
-**Check:**
-What is parameter identifiability?
+Write a model specification for a bounded problem in applied mathematics. Include a diagram of variables and parameters, governing equations, constraints, units, assumptions and data-generating process. Test structural identifiability analytically using rank, injectivity or an equivalent argument. Then discuss conditioning, noise and practical estimation separately. Propose an additional measurement or experiment that would resolve the principal ambiguity.
 
-**Self-check answer:**
-Whether distinct parameter values can be distinguished from the available model outputs and observations. A complete answer should show the evidence or calculation, state the conditions under which it holds and identify a limitation or competing explanation.
+Submit the mathematical reasoning, not only a conclusion. Include definitions, the exact claim, intermediate steps, a check of boundary cases and a short paragraph explaining what the result does not establish. If software is used, record the code, software version, input range, precision and reproducible output separately from the proof.
+
+**Check:** What is the difference between structural non-identifiability and poor numerical conditioning?
+
+**Self-check answer:** Structural non-identifiability means different parameter values produce exactly the same ideal observations, usually because the model map is not injective. Poor conditioning means the parameter may be unique, but small changes in the data can cause large changes in the estimate.
 
 **Study references:**
-- https://www.siam.org/ — authoritative chemical reference portal; select and cite the exact entry or dataset used.
-- https://ocw.mit.edu/ — complementary resource for checking terminology, properties or literature context; verify item-level access and reuse terms.
-- Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
+- MIT OpenCourseWare 18.06 Linear Algebra: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/ (consult the exact assigned section; verify publication status, version and item-level reuse terms).
+- MIT OpenCourseWare 18.085 Computational Science and Engineering I: https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-fall-2008/ (consult the exact assigned section; verify publication status, version and item-level reuse terms).
 
-**Evidence to retain:**
-A dated protocol or computational record, raw and processed data, calibration or model settings, uncertainty analysis, source log, formative response and deviation record. Preserve raw files and do not upload restricted or copyrighted materials without permission.
+**Evidence to retain:** A dated research note, proof or model specification, independent verification, source log and revision record.
 
 ## Day 06: Numerical experiment design and reproducibility
 
