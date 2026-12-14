@@ -31,6 +31,20 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 **Study references:** MIT OCW 2.14 Analysis and Design of Feedback Control Systems: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108/106/108106098. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
+**Extended lecture and derivation:**
+Derive transfer functions from physical differential equations and state zero-initial-condition and LTI assumptions. Relate poles and zeros to modes, response and internal dynamics. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+For a mass-spring-damper system, derive Ms²+Cs+K as the denominator and interpret each coefficient dimensionally. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Model a motor or thermal plant from a first-principles balance, then compare the result with a measured step response. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Linear models omit saturation, friction, delay and parameter drift unless explicitly represented; document the operating region. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 02: Time response, damping and performance specifications
 
@@ -51,6 +65,20 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 **Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108/106/108106098. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
+**Extended lecture and derivation:**
+Relate damping ratio and natural frequency to overshoot, settling time and rise time for standard second-order systems. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Use the underdamped step-response formula to estimate overshoot and settling time, then compare with a simulated response. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Sweep damping ratio in a control simulation and record the trade-off between speed, overshoot and actuator demand. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Performance formulas assume a standard model; higher-order poles, zeros and delays can materially change the response. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 03: Stability, Routh–Hurwitz and root locus
 
@@ -71,6 +99,20 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 **Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108/106/108106098. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
+**Extended lecture and derivation:**
+Use characteristic equations and Routh arrays to test continuous-time stability, then interpret root-locus movement as gain varies. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Construct a Routh table for a cubic polynomial and identify coefficient conditions for stability and sign changes. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Compare Routh conclusions with computed roots across a gain sweep; include a marginal-stability case. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Check special zero rows and zero first-column elements carefully; numerical root estimates should not replace symbolic conditions. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 04: Frequency response, Bode plots and Nyquist stability
 
@@ -91,6 +133,20 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 **Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
+**Extended lecture and derivation:**
+Relate frequency-response magnitude/phase to closed-loop stability margins and Nyquist encirclement. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Sketch Bode asymptotes for a plant with an integrator and a real pole, then estimate crossover and phase margin. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Use a control package to compare Bode and Nyquist plots for the same model and perturb uncertain parameters. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Margins depend on loop definition, delays and modelling uncertainty; a nominally stable design may be fragile. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 05: PID control, tuning and anti-windup
 
@@ -111,6 +167,20 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 **Study references:** NPTEL Control Systems; MATLAB/Simulink PID documentation: https://www.mathworks.com/help/control/. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
+**Extended lecture and derivation:**
+Derive the parallel PID law and explain derivative filtering, integral windup and bumpless transfer. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+For a first-order plant, compare proportional-only and PI responses; identify steady-state error and overshoot trade-offs. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Tune a PID loop under actuator saturation and compare anti-windup strategies using a simulated load disturbance. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Tuning rules are starting points, not guarantees; test robustness, actuator limits, sensor noise and safe operating constraints. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 06: State-space models, controllability and observability
 
@@ -131,6 +201,20 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 **Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108/106/108106098. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
+**Extended lecture and derivation:**
+Convert a set of differential equations to state space and distinguish controllability from observability. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Construct A, B, C and D matrices for a two-state physical model and evaluate rank of controllability/observability matrices. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Use state-feedback and an observer in a simulation; compare estimated and actual state under sensor noise. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+State choice is not unique; numerical rank can be sensitive to scaling and conditioning. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 07: Digital control, sampling and discrete-time stability
 
@@ -151,6 +235,20 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 **Study references:** MIT OCW 2.14; NPTEL digital control courses: https://nptel.ac.in/. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
+**Extended lecture and derivation:**
+Derive a zero-order-hold discrete model and explain sampling, aliasing and z-plane stability. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Discretise a first-order plant for a stated sample interval and compare discrete poles with the continuous pole mapping. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Vary sample period and inspect tracking, quantisation and computational delay in a simulated controller. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Sampling faster is not always sufficient; anti-alias filtering, jitter, latency and actuator update timing matter. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 08: Nonlinear systems, linearisation and robustness
 
@@ -171,6 +269,20 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 **Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108/106/108106098. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
+**Extended lecture and derivation:**
+Linearise nonlinear dynamics around an equilibrium using a Jacobian and identify the local nature of the approximation. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+For a nonlinear pendulum, linearise sin(theta) near theta=0 and state the angular range where the approximation is useful. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Compare nonlinear and linear simulations for small and large initial conditions; identify where predictions diverge. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Local stability does not imply global stability; saturation, hysteresis and unmodelled modes can alter behaviour. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 09: Sensors, actuators and industrial automation architecture
 
@@ -191,6 +303,20 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 **Study references:** ISA automation resources: https://www.isa.org/; IEC functional safety overview: https://www.iec.ch/functional-safety. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
+**Extended lecture and derivation:**
+Relate sensor range, accuracy, resolution, bandwidth and calibration to actuator sizing and control-loop performance. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Propagate a sensor measurement uncertainty through a simple feedback calculation and estimate its effect on output accuracy. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Design a sensor-actuator selection table for an industrial process, including environment, maintenance and fail-safe state. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+A datasheet's nominal accuracy may exclude installation, temperature, ageing and calibration effects. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 10: Industrial networks, real-time systems and cybersecurity
 
@@ -211,6 +337,20 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 **Study references:** NIST SP 800-82 OT Security: https://csrc.nist.gov/pubs/sp/800/82/r3/final; CISA ICS: https://www.cisa.gov/topics/industrial-control-systems. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
+**Extended lecture and derivation:**
+Compare fieldbus, industrial Ethernet and time-sensitive networking at the level of determinism, topology and threat surface. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Estimate worst-case communication delay for a periodic control message and identify the consequences of jitter. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Create a segmented OT network diagram with asset inventory, trust boundaries, remote-access controls and recovery plan. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Safety-critical control networks need defence in depth; do not connect teaching PLCs or lab devices to production systems. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 11: Electrical machines: magnetic circuits and transformers
 
@@ -231,6 +371,20 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 **Study references:** OpenStax University Physics Volume 2: https://openstax.org/details/books/university-physics-volume-2; NPTEL Electrical Machines: https://nptel.ac.in/courses/108/105/108105017. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
+**Extended lecture and derivation:**
+Use magnetic-circuit reluctance and flux continuity to understand transformer action and equivalent-circuit parameters. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Derive the ideal transformer voltage/current ratios and identify how winding resistance, leakage reactance and core loss change the model. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Perform a safe low-voltage transformer calculation and compare ideal and equivalent-circuit predictions. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Real cores saturate and heat; practical laboratory work requires isolation, current limits and qualified supervision. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 12: DC and induction machines: torque, speed and equivalent circuits
 
@@ -251,6 +405,20 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 **Study references:** NPTEL Electrical Machines: https://nptel.ac.in/courses/108/105/108105017. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
+**Extended lecture and derivation:**
+Relate torque production, slip, back EMF and equivalent circuits to DC and induction-machine operating points. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+For an induction motor, calculate synchronous speed and slip from pole count and supply frequency; explain torque implications. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Compare torque-speed curves under load and identify starting-current and thermal constraints. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Use nameplate data and local supply frequency correctly; do not infer safe operating limits from ideal equations alone. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 13: Synchronous machines and grid-connected generation
 
@@ -271,6 +439,20 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 **Study references:** NPTEL Electrical Machines; IEEE PES resources: https://www.ieee-pes.org/. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
+**Extended lecture and derivation:**
+Explain synchronous speed, excitation, power angle and reactive-power control in synchronous machines. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Use the power-angle relation for a simplified cylindrical-rotor model and identify the assumptions behind it. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Analyse a generator operating point and discuss excitation, stability margin and grid synchronisation conditions. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Grid connection requires synchronism, protection coordination and utility approval; a classroom model is not a commissioning procedure. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 14: Power electronics and motor-drive control
 
@@ -291,6 +473,20 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 **Study references:** NPTEL Power Electronics: https://nptel.ac.in/courses/108/105/108105066; IEEE PES. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
+**Extended lecture and derivation:**
+Analyse rectifiers, DC-DC converters and inverters using switching states, average models and modulation. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Derive the ideal buck-converter output relation and identify continuous-conduction assumptions. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Simulate switching ripple and efficiency trade-offs; compare an averaged model with a switching model. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Semiconductor switching introduces losses, EMI and thermal stress; practical hardware work requires rated components and safe isolation. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 15: Power-system modelling, per-unit analysis and load flow
 
@@ -311,6 +507,20 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 **Study references:** NPTEL Power System Analysis: https://nptel.ac.in/courses/108/105/108105104; IEEE PES. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
+**Extended lecture and derivation:**
+Use per-unit normalisation to simplify multi-voltage network calculations and explain load-flow power balance. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Convert impedances to a common base and set up a simple bus-admittance matrix for a small network. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Solve a small load-flow case and test voltage magnitude, angle and power-balance residuals. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Keep base quantities consistent; incorrect base conversion can produce plausible but seriously wrong results. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 16: Protection, fault analysis and power-system reliability
 
@@ -331,6 +541,20 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 **Study references:** NPTEL Power System Analysis; IEC standards overview: https://www.iec.ch/. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
+**Extended lecture and derivation:**
+Relate short-circuit levels, relay coordination and protection zones to system reliability and selectivity. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Calculate a simplified three-phase fault current from Thevenin impedance and discuss how source contribution affects the result. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Draw a protection-zone diagram and test coordination logic using a simulated fault scenario, not live equipment. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Protection settings are site-specific and must be approved by qualified engineers; do not treat simplified fault studies as commissioning settings. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 17: Renewable integration, storage and grid-forming control
 
@@ -351,6 +575,20 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 **Study references:** IEA grid integration: https://www.iea.org/topics/electricity-grids; NREL storage resources: https://www.nrel.gov/grid/. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
+**Extended lecture and derivation:**
+Model inverter-based renewable generation, storage and grid-forming/grid-following control at a conceptual and system level. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Compare a grid-following current-controlled inverter with a grid-forming voltage-source approach under a disturbance. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Simulate a renewable-storage microgrid with variable generation and load; document state-of-charge and stability constraints. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Interconnection standards, protection and islanding rules vary by jurisdiction; verify current utility requirements. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 18: Functional safety, reliability and engineering assurance
 
@@ -371,6 +609,20 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 **Study references:** IEC functional safety overview: https://www.iec.ch/functional-safety; HSE functional safety guidance: https://www.hse.gov.uk/eci/functional.htm; NIST SP 800-82: https://csrc.nist.gov/pubs/sp/800/82/r3/final.
 
 **Evidence:** Submit a hazard log, safety-function concept and a statement of what requires independent professional assessment.
+**Extended lecture and derivation:**
+Use hazard analysis, safety integrity concepts and lifecycle assurance to link risk reduction to evidence. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Trace a hazardous machine function from hazard identification through safety requirements, validation and proof testing. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Create a preliminary hazard log and verification matrix for a non-operational teaching scenario; identify where expert review is mandatory. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Never assign safety integrity levels or claim compliance without a formal risk assessment, competent personnel and applicable standards. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 19: Power quality, harmonics and electromagnetic compatibility
 
@@ -391,6 +643,20 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 **Study references:** IEEE Power & Energy Society: https://www.ieee-pes.org/; IEC electromagnetic compatibility: https://www.iec.ch/electromagnetic-compatibility; NREL grid resources: https://www.nrel.gov/grid/.
 
 **Evidence:** Submit a THD calculation, measurement plan and mitigation trade-off note.
+**Extended lecture and derivation:**
+Explain harmonic sources, THD, power factor and EMC coupling paths; distinguish emission and immunity. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Calculate a simple harmonic spectrum's THD and explain how nonlinear loads affect RMS current and equipment heating. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Analyse a simulated waveform and compare filtering options; record source impedance and measurement bandwidth. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Power-quality limits and EMC standards are jurisdiction- and equipment-specific; check the current edition before design approval. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 20: Integrated control and power-systems engineering investigation
 
@@ -412,6 +678,21 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 
+
+**Extended lecture and derivation:**
+Integrate control, machines, power-system behaviour and assurance into a documented engineering design investigation. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Compare a model prediction with test or published reference data; quantify error and identify model parameters requiring calibration. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Submit a requirements trace, model, simulation, safety/risk register, verification evidence and engineering decision memo. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+A technically plausible design is not automatically safe, compliant or buildable; state unresolved design reviews and approval dependencies. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Integrated capstone
 
