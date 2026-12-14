@@ -586,7 +586,7 @@ test("authenticated students can send a support request from the Help button", a
 });
 
 
-test("Year 7 learners can choose the common core and one specialist pathway", async ({ page }) => {
+test("Year 7 learners can navigate the common core and specialist track views", async ({ page }) => {
   const common = Array.from({ length: 20 }, (_, i) => ({
     id: `common-${i + 1}`,
     title: `CS-COMMON-RESEARCH-CAPSTONE · Day ${i + 1} — Research core topic ${i + 1}`,
@@ -614,7 +614,7 @@ test("Year 7 learners can choose the common core and one specialist pathway", as
   const programme = page.locator(".course-card").filter({ hasText: "Specialisation and Research" });
   await expect(programme).toBeVisible();
   await programme.getByRole("button", { name: "View programme" }).click();
-  await expect(page.getByRole("heading", { name: "Choose one specialist pathway" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Explore the shared core and specialist tracks" })).toBeVisible();
   await expect(page.locator(".lesson-list").getByRole("button", { name: /Research core topic 1/ }).first()).toBeVisible();
   await expect(page.locator(".lesson-list")).toContainText("20 in view");
   await page.getByLabel("Year 7 specialisation pathway").selectOption("TRACK-B");
