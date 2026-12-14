@@ -376,7 +376,12 @@ async function main() {
       }
     }
     const courseAssignment = await prisma.assignment.findFirst({ where: { courseId: course.id, published: true } });
-    if (!courseAssignment) {
+    const yearTwoPack = course.year === 2 ? extendedAssignmentPacks[`${course.discipline}:${course.year}`] : undefined;
+    if (yearTwoPack && courseAssignment) {
+      await prisma.assignment.update({ where: { id: courseAssignment.id }, data: { title: yearTwoPack.title, instructions: yearTwoPack.instructions, maxPoints: 100, published: true } });
+    } else if (yearTwoPack) {
+      await prisma.assignment.create({ data: { courseId: course.id, title: yearTwoPack.title, instructions: yearTwoPack.instructions, maxPoints: 100, published: true } });
+    } else if (!courseAssignment) {
       await prisma.assignment.create({
         data: {
           courseId: course.id,
