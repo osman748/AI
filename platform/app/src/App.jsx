@@ -77,6 +77,7 @@ function App(){
  const [resetToken,setResetToken]=useState(()=>new URLSearchParams(window.location.search).get('resetToken')||'');
  const [catalogueConnection,setCatalogueConnection]=useState('loading');
  const [courseDetailLoading,setCourseDetailLoading]=useState(false);
+ const [courseDetailsLoaded,setCourseDetailsLoaded]=useState({});
  useEffect(()=>{
   let active=true,attempt=0,timer;
   const load=async()=>{
@@ -155,7 +156,8 @@ function App(){
  useEffect(()=>{
   if(page!=='course'||catalogueConnection!=='ready')return;
   const target=courses.find(item=>item.id===selected),slug=target?.slug||courseSlugs[selected];
-  if(!target||!slug||target.lessons?.length&&target.lessons.every(lesson=>Boolean(lesson[2])))return;
+  if(!target||!slug||courseDetailsLoaded[selected])return;
+  if(target.lessons?.length&&target.lessons.every(lesson=>Boolean(lesson[2]))){setCourseDetailsLoaded(current=>({...current,[selected]:true}));return;}
   let active=true;
   setCourseDetailLoading(true);
   fetch(apiBase+'/api/courses/'+encodeURIComponent(slug))
@@ -163,12 +165,13 @@ function App(){
    .then(detail=>{
     if(!active)return;
     const lessons=(detail.lessons||[]).map(lesson=>[lesson.title,lesson.summary,lesson.body||'',lesson.id]);
-    setCourses(current=>current.map(item=>item.id===selected?{...item,lessons,topics:item.topics?.length?item.topics:lessons.map(lesson=>lesson[0])}:item));
+    setCourseDetailsLoaded(current=>({...current,[selected]:true}));
+    if(lessons.length)setCourses(current=>current.map(item=>item.id===selected?{...item,lessons,topics:item.topics?.length?item.topics:lessons.map(lesson=>lesson[0])}:item));
    })
    .catch(()=>{if(active)setNotice('The full lesson content could not be loaded. Check your connection and reopen the programme.');})
    .finally(()=>{if(active)setCourseDetailLoading(false);});
   return()=>{active=false;};
- },[page,catalogueConnection,selected,courses]);
+ },[page,catalogueConnection,selected,courses,courseDetailsLoaded]);
  const toggleDone=async(id,i)=>{const wasDone=!!done[id+'-'+i];const token=localStorage.getItem('nova_token');if(token&&!enrolled.includes(id)){setNotice('Enrol in this programme before recording study completion.');return;}setDone(prev=>({...prev,[id+'-'+i]:!wasDone}));if(token){const slug=courseSlugs[id]||courses.find(c=>c.id===id)?.slug;try{const r=await fetch(apiBase+'/api/courses/'+slug+'/lessons/'+(i+1)+'/complete',{method:wasDone?'DELETE':'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error();}catch{setDone(prev=>({...prev,[id+'-'+i]:wasDone}));setNotice('Could not sync lesson completion. Confirm enrolment and check your connection.');}}else{setNotice('Demo progress is stored in this browser. Sign in to sync it to your Nova account.');}};
  const enrollCourse=async id=>{const token=localStorage.getItem('nova_token');if(token){const slug=courseSlugs[id]||courses.find(c=>c.id===id)?.slug;if(!slug){setNotice('Programme identifier is unavailable.');return;}try{const r=await fetch(apiBase+'/api/courses/'+slug+'/enroll',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error();}catch{setNotice('Could not save enrolment to your account. Please sign in and try again.');return;}}setEnrolled(p=>p.includes(id)?p:[...p,id]);};
  const nav=[['course','Classroom','▣'],['overview','Overview','⌂'],['catalogue','Programme pathways','▦'], ['my-learning','My learning','◷'],['resources','Resource library','▤'],['community','Community forums','☷'],['research','Research centre','⌕'],['assessments','Assessments','✓'],['account','Account','♙'],...(role==='instructor'?[['manage','Course management','⚙']]:[]),...(account?.role==='ADMIN'?[['admin','Admin console','◆']]:[])];
