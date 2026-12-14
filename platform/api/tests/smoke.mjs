@@ -375,6 +375,14 @@ try {
   assert(attempt.mastery?.lessonId === lesson.lesson.id && attempt.mastery.assessmentScore === 100, "A passing lesson quiz plus accepted practical evidence must award mastery.");
   const submission = await request(`/api/assignments/${assignment.assignment.id}/submissions`, { method: "POST", token: learnerToken, body: { content: "Integration test response." } });
   await request(`/api/instructor/submissions/${submission.submission.id}/grade`, { method: "POST", token: instructorToken, body: { score: 9, feedback: "Good test submission." } });
+  const selfModeration = await fetch(base + `/api/instructor/submissions/${submission.submission.id}/moderation`, { method: "PATCH", headers: { authorization: "Bearer " + instructorToken, "content-type": "application/json" }, body: JSON.stringify({ decision: "APPROVE", feedback: "The original grader cannot independently approve this score." }) });
+  assert(selfModeration.status === 403, "The original grader must not independently moderate their own assessment.");
+  const moderationQueue = await request("/api/instructor/moderation", { token: moderatorToken });
+  assert(moderationQueue.submissions?.some(item => item.id === submission.submission.id && item.grader.id === instructorId), "A different instructor assigned to the same programme must see the independent moderation queue.");
+  const approvedSubmission = await request(`/api/instructor/submissions/${submission.submission.id}/moderation`, { method: "PATCH", token: moderatorToken, body: { decision: "APPROVE", feedback: "The rubric has been applied consistently and the awarded score is justified." } });
+  assert(approvedSubmission.submission?.moderationStatus === "APPROVED" && approvedSubmission.submission.moderatedById === moderatorId, "Independent lecturer approval must be persisted with the second marker identity.");
+  const learnerApprovedGrade = await request("/api/me/submissions", { token: learnerToken });
+  assert(learnerApprovedGrade.submissions?.some(item => item.id === submission.submission.id && item.score === 9 && item.feedback === "Good test submission."), "A learner must receive the grade only after independent moderation approves it.");
   const dashboard = await request("/api/me/dashboard", { token: learnerToken });
   assert(dashboard.courseProgress?.some(item => item.courseId === courseId && item.totalLessons === 2 && item.acceptedEvidenceLessons === 2), "Learner dashboard did not include the enrolled programme.");
   assert(dashboard.quizAttempts?.length === 2 && dashboard.submissions?.length === 1, "Learner dashboard did not include assessment history.");
