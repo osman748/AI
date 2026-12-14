@@ -184,6 +184,9 @@ try {
   assert(reactivatedEnrollment?.status === "ACTIVE", "Administrators must be able to reactivate a withdrawn enrolment.");
   const invalidCompletionOverride = await fetch(base + `/api/admin/enrollments/${adminEnrollment.id}/status`, { method: "PATCH", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ status: "COMPLETED" }) });
   assert(invalidCompletionOverride.status === 400, "Administrators must not bypass academic completion and mastery requirements by manually marking a course complete.");
+  const completedEnrollment = await prisma.enrollment.create({ data: { userId: outsiderId, courseId, status: "COMPLETED", completedAt: new Date() } });
+  const completedWithdrawal = await fetch(base + `/api/admin/enrollments/${completedEnrollment.id}/status`, { method: "PATCH", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ status: "WITHDRAWN" }) });
+  assert(completedWithdrawal.status === 409, "Administrators must not silently overwrite an academically completed enrolment.");
   await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
   const reassignedProgrammes = await request("/api/instructor/courses", { token: instructorToken });
   assert(reassignedProgrammes.courses.some(item => item.id === courseId), "An instructor must regain programme visibility after the administrator restores the assignment.");
