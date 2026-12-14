@@ -100,6 +100,8 @@ model User {
   moderatedForumReports ForumReport[] @relation("ForumModerator")
   forumAppeals ForumAppeal[] @relation("ForumAppealAppellant")
   reviewedForumAppeals ForumAppeal[] @relation("ForumAppealReviewer")
+  forumModeratorAssignments ForumModerator[] @relation("ForumModeratorUser")
+  grantedForumModeratorAssignments ForumModerator[] @relation("ForumModeratorGrantor")
   learnerProfile LearnerProfile?
   admissionApplications AdmissionApplication[] @relation("AdmissionApplicant")
   reviewedAdmissionApplications AdmissionApplication[] @relation("AdmissionReviewer")
@@ -496,6 +498,7 @@ model ForumCategory {
   updatedAt   DateTime @updatedAt
   course      Course?  @relation(fields: [courseId], references: [id], onDelete: Cascade)
   threads     ForumThread[]
+  moderators ForumModerator[]
   @@index([kind, name])
 }
 
@@ -533,6 +536,23 @@ model ForumReply {
   appeals ForumAppeal[]
   @@index([threadId, status, createdAt])
   @@index([authorId, createdAt])
+}
+
+model ForumModerator {
+  id String @id @default(cuid())
+  userId String
+  categoryId String
+  grantedById String
+  reason String @db.Text
+  active Boolean @default(true)
+  createdAt DateTime @default(now())
+  revokedAt DateTime?
+  user User @relation("ForumModeratorUser", fields: [userId], references: [id], onDelete: Cascade)
+  category ForumCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  grantedBy User @relation("ForumModeratorGrantor", fields: [grantedById], references: [id], onDelete: Restrict)
+  @@unique([userId, categoryId])
+  @@index([categoryId, active])
+  @@index([userId, active])
 }
 
 model ForumAppeal {
