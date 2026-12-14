@@ -71,7 +71,7 @@ try {
   const domains = events.map(event => event.serviceLabel || event.url || "").filter(Boolean);
   if (syntheticCase.classification !== "TRAINING_ONLY_SYNTHETIC") throw new Error("case is not explicitly marked synthetic");
   if (syntheticCase.evidenceItems?.length !== 4 || events.length < 10) throw new Error("synthetic evidence set is incomplete");
-  if (addresses.some(address => !/^(192\\.0\\.2\\.|198\\.51\\.100\\.|203\\.0\\.113\\.)/.test(address))) throw new Error("dataset contains an address outside documentation-only ranges");
+  if (addresses.some(address => !/^(192\.0\.2\.|198\.51\.100\.|203\.0\.113\.)/.test(address))) throw new Error("dataset contains an address outside documentation-only ranges");
   if (domains.some(domain => !domain.includes("example.invalid"))) throw new Error("dataset contains a non-reserved training domain");
   if (!guide.includes("There is no single justified human attribution") || !guide.includes("two minutes")) throw new Error("instructor guide is missing its answer boundary or clock-offset instruction");
   console.log("Synthetic forensic case: PASS (fictional data, reserved domains/addresses and instructor answer boundary).");
