@@ -4000,7 +4000,8 @@
           "429": {
             "description": "Rate limit exceeded."
           }
-        }
+        },
+        "description": "Lists published threads and hidden threads authored by the current user; administrators may inspect hidden threads for moderation."
       },
       "post": {
         "operationId": "create_forum_thread",
@@ -4127,7 +4128,8 @@
           "429": {
             "description": "Rate limit exceeded."
           }
-        }
+        },
+        "description": "Returns published threads, plus hidden content to its author and administrators. Hidden replies are visible only to their author and administrators."
       }
     },
     "/api/forums/{slug}/threads/{threadId}/replies": {
@@ -6267,6 +6269,188 @@
       "patch": {
         "summary": "Decide an admission appeal",
         "description": "An administrator may uphold the original decision or overturn it and reopen the application for a fresh review. Overturning does not automatically accept the applicant.",
+        "tags": [
+          "Administration"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "appealId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "status",
+                  "decisionNote"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "UPHELD",
+                      "OVERTURNED"
+                    ]
+                  },
+                  "decisionNote": {
+                    "type": "string",
+                    "minLength": 50,
+                    "maxLength": 2000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Appeal decision recorded"
+          },
+          "403": {
+            "description": "Administrator role required"
+          },
+          "404": {
+            "description": "Appeal not found"
+          },
+          "409": {
+            "description": "Appeal already decided"
+          }
+        }
+      }
+    },
+    "/api/forums/appeals": {
+      "post": {
+        "summary": "Appeal a hidden forum post or reply",
+        "description": "Only the original author may appeal their own content while it is hidden. One appeal is permitted per content item.",
+        "tags": [
+          "Forums"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "targetType",
+                  "targetId",
+                  "grounds"
+                ],
+                "properties": {
+                  "targetType": {
+                    "type": "string",
+                    "enum": [
+                      "THREAD",
+                      "REPLY"
+                    ]
+                  },
+                  "targetId": {
+                    "type": "string"
+                  },
+                  "grounds": {
+                    "type": "string",
+                    "minLength": 100,
+                    "maxLength": 4000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Appeal submitted"
+          },
+          "404": {
+            "description": "Content not found"
+          },
+          "409": {
+            "description": "Content is not hidden or an appeal already exists"
+          }
+        }
+      }
+    },
+    "/api/forums/my-appeals": {
+      "get": {
+        "summary": "List the authenticated user's forum appeals",
+        "description": "Returns the user's own appeal grounds, outcome and moderator decision note.",
+        "tags": [
+          "Forums"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The user's appeals"
+          },
+          "401": {
+            "description": "Authentication required"
+          }
+        }
+      }
+    },
+    "/api/forums/moderation/appeals": {
+      "get": {
+        "summary": "List forum moderation appeals",
+        "description": "Administrator-only queue containing appellant, hidden content and appeal grounds.",
+        "tags": [
+          "Administration"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PENDING",
+                "UPHELD",
+                "OVERTURNED"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Appeal queue"
+          },
+          "403": {
+            "description": "Administrator role required"
+          }
+        }
+      }
+    },
+    "/api/forums/moderation/appeals/{appealId}": {
+      "patch": {
+        "summary": "Decide a forum moderation appeal",
+        "description": "Administrators may uphold the moderation action or overturn it and restore the hidden content. Decisions require a reasoned note and are audit logged.",
         "tags": [
           "Administration"
         ],
