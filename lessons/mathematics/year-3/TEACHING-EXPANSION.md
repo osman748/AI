@@ -189,9 +189,6 @@ Define $f(x)=\sin x/x$ for x nonzero and $f(0)=1$. The standard squeeze argument
 
 ---
 
-# Unit 2 — Metric spaces and continuity
-
-
 **Second worked example — continuity without differentiability:**
 
 The function f(x)=|x| is continuous at zero because |f(x)−f(0)|=|x|, so choosing δ=ε makes |f(x)−f(0)|<ε whenever |x|<δ. However, the difference quotient at zero is |h|/h, which equals 1 for h>0 and −1 for h<0. The one-sided limits differ, so f is not differentiable at zero. Continuity controls the size of the function-value change; differentiability requires a single linear rate of change.
@@ -200,6 +197,8 @@ The function f(x)=|x| is continuous at zero because |f(x)−f(0)|=|x|, so choosi
 
 **Common misconception:** A graph can suggest continuity or a discontinuity, but the definition is decisive. For a proposed limit, test sequences approaching from both sides. One sequence whose function values fail to approach the claimed limit is enough to disprove it; matching behaviour on a few sequences is not by itself a proof.
 
+
+# Unit 2 — Metric spaces and continuity
 ## Day 06: Metrics, open balls and examples
 
 **Learning outcomes:**
@@ -371,9 +370,6 @@ For f(x)=x² on [0,2], $|x²-y²|=|x-y||x+y|\leq4|x-y|$. Given epsilon, choose d
 
 ---
 
-# Unit 3 — Sequences, series and convergence
-
-
 **Second worked example — a uniform continuity estimate:**
 
 For x,y≥0, assume x≥y. Then |√x−√y|=(x−y)/(√x+√y). A direct denominator bound is awkward near zero, but squaring gives a useful inequality: |√x−√y|²≤|x−y|. Therefore |√x−√y|≤√|x−y|. Given ε>0, choose δ=ε²; whenever |x−y|<δ, the output difference is less than ε. The same δ works for every pair x,y≥0, so √x is uniformly continuous on [0,∞).
@@ -382,6 +378,8 @@ For f(x)=x² on R, choose x_n=n and y_n=n+1/n. Then |x_n−y_n|=1/n→0, but |f(
 
 **Common misconception:** Continuity at each individual point allows the chosen δ to depend on that point. Uniform continuity requires one δ for the entire domain. Compactness plus continuity is a sufficient route to uniform continuity, but an unbounded domain can still support uniformly continuous functions such as f(x)=3x+1.
 
+
+# Unit 3 — Sequences, series and convergence
 ## Day 11: Monotone convergence and subsequences
 
 **Learning outcomes:**
@@ -557,9 +555,6 @@ Investigate $\sum_{n=1}^\infty(-1)^{n+1}/\sqrt n$. The terms decrease to zero, s
 
 ---
 
-# Unit 4 — Differentiation, integration and synthesis
-
-
 **Second worked example — alternating-series error estimate:**
 
 Let S=Σ(−1)^(n+1)/n. The alternating-series test establishes convergence because 1/n decreases to zero. The remainder after N terms satisfies |S−S_N|≤1/(N+1). To guarantee an absolute error below 0.001, it is sufficient to choose N so that 1/(N+1)<0.001, for example N=1000. This is a rigorous error bound, not an estimate inferred from two numerical partial sums.
@@ -570,6 +565,8 @@ Compare this with a conditionally convergent series whose terms do not decrease 
 
 **Common misconception:** A small difference between two computed partial sums does not prove that the infinite tail is small. Use a theorem-based remainder estimate or a justified numerical error bound.
 
+
+# Unit 4 — Differentiation, integration and synthesis
 ## Day 16: Differentiability and the derivative as a limit
 
 **Learning outcomes:**
