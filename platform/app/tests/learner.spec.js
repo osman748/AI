@@ -783,3 +783,40 @@ test("discussion agreement and student conduct policy are readable inside Nova w
   await expect(page.locator('a[href*="github.com"]')).toHaveCount(0);
   await expect(page.getByText("Sign in to accept the policy and participate.")).toBeVisible();
 });
+
+
+test("Language Learning Centre is visible and clearly marks pilot programmes awaiting review", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [] } }));
+  await page.goto("/");
+  await page.locator(".sidebar nav").getByRole("button", { name: "Language centre" }).click();
+  await expect(page.getByRole("heading", { name: "Language Learning Centre" })).toBeVisible();
+  await expect(page.getByText("French", { exact: true })).toBeVisible();
+  await expect(page.getByText("Arabic", { exact: true })).toBeVisible();
+  await expect(page.getByText("Mandarin", { exact: true })).toBeVisible();
+  await expect(page.getByText(/enrolment remains disabled until the review/i)).toBeVisible();
+});
+
+test("Arabic lesson text is rendered with bidirectional language semantics and local speaking practice", async ({ page }) => {
+  const course = {
+    id: "language-arabic-msa",
+    slug: "language-arabic-msa",
+    year: 1,
+    discipline: "Language Learning Centre",
+    title: "Arabic — Modern Standard Arabic Foundation",
+    description: "A reviewed foundation pathway.",
+    lessons: [{
+      id: "arabic-lesson-1",
+      title: "Day 1: Arabic varieties and writing direction",
+      summary: "Recognise Arabic script.",
+      body: "## Script practice\n\nThe phrase أنا طالبٌ uses Arabic script and is read right-to-left."
+    }]
+  };
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [course] } }));
+  await page.goto("/");
+  await page.locator(".sidebar nav").getByRole("button", { name: "Language centre" }).click();
+  await page.locator(".course-card").getByRole("button", { name: "View programme" }).click();
+  await expect(page.locator('bdi[dir="rtl"][lang="ar"]')).toContainText("أنا طالبٌ");
+  await expect(page.getByRole("heading", { name: "Speaking practice" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Start recording" })).toBeVisible();
+  await expect(page.getByText(/does not .*send audio to Nova/i)).toBeVisible();
+});
