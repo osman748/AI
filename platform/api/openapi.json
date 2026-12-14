@@ -5151,6 +5151,197 @@
           }
         ]
       }
+    },
+    "/api/me/profile": {
+      "get": {
+        "operationId": "get_me_profile",
+        "tags": [
+          "Learner onboarding"
+        ],
+        "summary": "Get the authenticated learner profile and onboarding status",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "put_me_profile",
+        "tags": [
+          "Learner onboarding"
+        ],
+        "summary": "Save learner preferences and complete first-time onboarding",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "intendedFaculty",
+                  "learningGoal",
+                  "experienceLevel",
+                  "weeklyStudyHours",
+                  "preferredLearningStyle"
+                ],
+                "properties": {
+                  "intendedFaculty": {
+                    "type": "string",
+                    "enum": [
+                      "Computer Science",
+                      "Engineering",
+                      "Mathematics",
+                      "Physics",
+                      "Chemistry",
+                      "Biology",
+                      "Arts & Humanities",
+                      "Social Sciences",
+                      "Business & Management",
+                      "Undecided"
+                    ]
+                  },
+                  "learningGoal": {
+                    "type": "string",
+                    "enum": [
+                      "DEGREE_SUPPORT",
+                      "CAREER_DEVELOPMENT",
+                      "RESEARCH",
+                      "PERSONAL_ENRICHMENT",
+                      "SKILLS_UPGRADE",
+                      "OTHER"
+                    ]
+                  },
+                  "experienceLevel": {
+                    "type": "string",
+                    "enum": [
+                      "BEGINNER",
+                      "INTERMEDIATE",
+                      "ADVANCED"
+                    ]
+                  },
+                  "weeklyStudyHours": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 40
+                  },
+                  "preferredLearningStyle": {
+                    "type": "string",
+                    "enum": [
+                      "READING",
+                      "HANDS_ON",
+                      "VIDEO",
+                      "MIXED"
+                    ]
+                  },
+                  "timezone": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 80
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/me/onboarding/skip": {
+      "post": {
+        "operationId": "post_me_onboarding_skip",
+        "tags": [
+          "Learner onboarding"
+        ],
+        "summary": "Skip optional first-time learner onboarding",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or validation failure."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "The authenticated account lacks permission."
+          },
+          "500": {
+            "description": "Unexpected server error."
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
     }
   }
 }

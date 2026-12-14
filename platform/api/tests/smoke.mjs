@@ -129,7 +129,7 @@ try {
   const openapi = await request("/api/openapi.json");
   assert(openapi.openapi === "3.1.0" && openapi.info?.title === "Nova Learning Platform API", "The public OpenAPI endpoint must serve the Nova API contract.");
   const documentedOperations = Object.values(openapi.paths || {}).reduce((count, path) => count + Object.keys(path).filter(method => ["get", "post", "put", "patch", "delete"].includes(method)).length, 0);
-  assert(documentedOperations === 78, "The OpenAPI contract must document all 78 public and protected REST operations; found " + documentedOperations + ".");
+  assert(documentedOperations === 81, "The OpenAPI contract must document all 81 public and protected REST operations; found " + documentedOperations + ".");
 
   const readiness = await request("/api/health/ready");
   assert(readiness.features?.privateStorageVerified === true, "The API must verify its S3-compatible object-storage connection during startup.");
@@ -138,6 +138,15 @@ try {
 
   const learner = await request("/api/auth/register", { method: "POST", body: { name: "Nova Test Learner", email: learnerEmail, password } });
   learnerId = learner.user.id;
+  const newLearnerProfile = await request("/api/me/profile", { token: learner.token });
+  assert(newLearnerProfile.onboardingRequired === true && newLearnerProfile.profile === null, "New learner accounts must be prompted to complete or skip onboarding.");
+  const savedLearnerProfile = await request("/api/me/profile", { method: "PUT", token: learner.token, body: {
+    intendedFaculty: "Computer Science", learningGoal: "CAREER_DEVELOPMENT", experienceLevel: "BEGINNER",
+    weeklyStudyHours: 7, preferredLearningStyle: "HANDS_ON", timezone: "Africa/Accra"
+  }});
+  assert(savedLearnerProfile.onboardingRequired === false && savedLearnerProfile.profile.intendedFaculty === "Computer Science" && savedLearnerProfile.profile.weeklyStudyHours === 7, "Learner onboarding preferences must persist and complete onboarding.");
+  const confirmedLearnerProfile = await request("/api/me/profile", { token: learner.token });
+  assert(confirmedLearnerProfile.profile?.completedAt && confirmedLearnerProfile.onboardingRequired === false, "Completed learner onboarding must persist across authenticated requests.");
   const forgot = await request("/api/auth/forgot-password", { method: "POST", body: { email: learnerEmail } });
   assert(forgot.message && deliveredMail.length === 1, "Password recovery must dispatch through the configured mail bridge.");
   assert(deliveredMail[0].to === learnerEmail && deliveredMail[0].subject.includes("Reset your Nova password") && deliveredMail[0].html.includes("resetToken="), "The mail bridge must receive the correct recipient, subject and single-use reset link.");
@@ -220,6 +229,12 @@ try {
   const completedWithdrawal = await fetch(base + `/api/admin/enrollments/${completedEnrollment.id}/status`, { method: "PATCH", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ status: "WITHDRAWN" }) });
   assert(completedWithdrawal.status === 409, "Administrators must not silently overwrite an academically completed enrolment.");
   await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
+  const skippedProfile = await request("/api/me/profile", { token: outsider.token });
+  assert(skippedProfile.onboardingRequired === true, "A second new learner must still require onboarding.");
+  const skipResult = await request("/api/me/onboarding/skip", { method: "POST", token: outsider.token });
+  assert(skipResult.onboardingRequired === false && skipResult.profile.skippedAt, "Learners must be able to skip onboarding without losing access to the platform.");
+  const skippedProfileReloaded = await request("/api/me/profile", { token: outsider.token });
+  assert(skippedProfileReloaded.onboardingRequired === false && skippedProfileReloaded.profile.skippedAt, "A skipped onboarding choice must persist across sessions.");
   const policyBefore = await request('/api/forums/policy', { token: learnerToken });
   assert(policyBefore.accepted === false && policyBefore.policyVersion, "New members must see the current community policy as not yet accepted.");
   const blockedThread = await fetch(base + "/api/forums/university-commons/threads", { method: "POST", headers: { authorization: "Bearer " + learnerToken, "content-type": "application/json" }, body: JSON.stringify({ title: "Blocked until policy acceptance", body: "This post must be rejected until the learner accepts the community rules." }) });

@@ -150,3 +150,13 @@
 .status-pill.status-completed{background:#e8effb;color:#365a8c}
 .status-pill.status-withdrawn{background:#f7ece8;color:#8b4d3d}
 @media(max-width:760px){.enrollment-admin-actions{justify-content:flex-start;margin-top:10px}.admin-course{display:flex;flex-direction:column;gap:8px}}
+
+
+.onboarding-panel{max-width:900px;margin:28px auto;padding:28px}
+.onboarding-panel h1{font-size:30px;margin:8px 0 10px;color:#234b3d}
+.onboarding-panel>.muted{max-width:720px;line-height:1.7}
+.onboarding-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.onboarding-grid label{display:grid;gap:7px;font-size:12px;font-weight:700;color:#49665b}
+.onboarding-grid input,.onboarding-grid select{width:100%;min-width:0}
+.onboarding-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:760px){.onboarding-panel{padding:20px 16px;margin:14px auto}.onboarding-panel h1{font-size:25px}.onboarding-grid{grid-template-columns:1fr;gap:12px}}
