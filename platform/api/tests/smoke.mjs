@@ -131,7 +131,7 @@ try {
   const openapi = await request("/api/openapi.json");
   assert(openapi.openapi === "3.1.0" && openapi.info?.title === "Nova Learning Platform API", "The public OpenAPI endpoint must serve the Nova API contract.");
   const documentedOperations = Object.values(openapi.paths || {}).reduce((count, path) => count + Object.keys(path).filter(method => ["get", "post", "put", "patch", "delete"].includes(method)).length, 0);
-  assert(documentedOperations === 88, "The OpenAPI contract must document all 88 public and protected REST operations; found " + documentedOperations + ".");
+  assert(documentedOperations === 89, "The OpenAPI contract must document all 89 public and protected REST operations; found " + documentedOperations + ".");
 
   const readiness = await request("/api/health/ready");
   assert(readiness.features?.privateStorageVerified === true, "The API must verify its S3-compatible object-storage connection during startup.");
@@ -333,6 +333,14 @@ try {
   const resourceAfterDelete = await request(`/api/courses/${courseId}`);
   assert(!resourceAfterDelete.course?.resources?.some(item => item.id === draftResource.resource.id), "Deleted instructor resources must disappear from public course details.");
   const catalogue = await request("/api/courses");
+  const prerequisiteEdges = await prisma.coursePrerequisite.findMany({ include: { course: { select: { discipline: true } } } });
+  assert(prerequisiteEdges.length === 64, "The published nine-faculty progression map must seed 64 verified course-level prerequisite edges; found " + prerequisiteEdges.length + ".");
+  assert(prerequisiteEdges.filter(item => item.course.discipline !== "Computer Science").length === 48, "All eight non-CS faculties must have six year-to-year progression links each.");
+  const year2Readiness = await request("/api/courses/year-2-programming-data-structures/readiness", { token: learnerToken });
+  assert(year2Readiness.readiness?.some(item => item.course.slug === "year-1-programming-foundations" && item.blocking === false), "Year 2 must expose its Year 1 preparation as non-blocking learner guidance.");
+  assert(year2Readiness.enrolmentBlocked === false, "Ordinary year-to-year readiness recommendations must never block enrolment.");
+  const unauthenticatedReadiness = await fetch(base + "/api/courses/year-2-programming-data-structures/readiness");
+  assert(unauthenticatedReadiness.status === 401, "Learner-specific prerequisite mastery must require authentication.");
   const year7Core = catalogue.courses?.find(course => course.slug === "year-7-common-research-capstone");
   const year7Studios = catalogue.courses?.filter(course => course.slug.startsWith("year-7-track-")) || [];
   assert(year7Core?.lessons?.length === 20, "Year 7 common core must publish twenty daily lessons.");
@@ -340,9 +348,13 @@ try {
   const prematureStudioEnrollment = await fetch(base + "/api/courses/year-7-track-a-enterprise-databases/enroll", { method: "POST", headers: { authorization: "Bearer " + learnerToken } });
   assert(prematureStudioEnrollment.status === 403, "Learners must enrol in and complete the common core before specialist enrolment.");
   await request("/api/courses/year-7-common-research-capstone/enroll", { method: "POST", token: learnerToken });
+  const coreReadiness = await request("/api/courses/year-7-track-a-enterprise-databases/readiness", { token: learnerToken });
+  assert(coreReadiness.enrolmentBlocked === true && coreReadiness.readiness.some(item => item.course.slug === "year-7-common-research-capstone" && item.blocking), "A specialist studio must clearly report the enforced shared-core prerequisite before mastery is complete.");
   const unmasteredStudioEnrollment = await fetch(base + "/api/courses/year-7-track-a-enterprise-databases/enroll", { method: "POST", headers: { authorization: "Bearer " + learnerToken } });
   assert(unmasteredStudioEnrollment.status === 403, "Enrolling in the common core alone must not bypass its twenty mastery checks.");
   await prisma.lessonMastery.createMany({ data: year7Core.lessons.map(lesson => ({ userId: learnerId, lessonId: lesson.id, assessmentScore: 100, passingScore: 80 })), skipDuplicates: true });
+  const readyStudio = await request("/api/courses/year-7-track-a-enterprise-databases/readiness", { token: learnerToken });
+  assert(readyStudio.enrolmentBlocked === false && readyStudio.readiness.some(item => item.course.slug === "year-7-common-research-capstone" && item.status === "COMPLETED"), "Passing all shared-core mastery checks must clear the specialist readiness block.");
   await request("/api/courses/year-7-track-a-enterprise-databases/enroll", { method: "POST", token: learnerToken });
   const secondStudioEnrollment = await fetch(base + "/api/courses/year-7-track-b-bioinformatics/enroll", { method: "POST", headers: { authorization: "Bearer " + learnerToken } });
   assert(secondStudioEnrollment.status === 409, "A learner must select only one Year 7 specialist studio.");

@@ -158,6 +158,14 @@ A task is closed only when the register links to:
 - [Forum charter and moderation standard](../community/FORUM-CHARTER-AND-MODERATION.md)
 
 
+
+### Prerequisite readiness implementation — in progress
+- Added a normalized course prerequisite model, a migration that derives preceding-year links for each published faculty pathway, and explicit Year 7 CS studio links to Year 6 and the shared core.
+- The shared-core prerequisite is the only graph edge marked as enforced, matching the existing specialist-enrolment policy. All ordinary year progression remains non-blocking.
+- Added an authenticated readiness endpoint and learner classroom panel with prerequisite status, rationale, mastery counts and remediation guidance.
+- Production course inventory supports 48 non-CS year-to-year links, six CS common-pathway links and ten Year 7 studio links (64 edges total).
+- Release remains pending CI, deployed acceptance and lesson-level dependency/qualified educator review. This course-level graph must not be represented as a fully validated 270-lesson dependency graph.
+
 ## 10. Verified remediation progress — 14 December 2026
 
 ### Seven-year multidisciplinary curriculum expansion

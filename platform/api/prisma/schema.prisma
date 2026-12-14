@@ -104,6 +104,23 @@ model Course {
   enrollments Enrollment[]
   certificates Certificate[]
   forumCategory ForumCategory?
+  prerequisites CoursePrerequisite[] @relation("CoursePrerequisiteTarget")
+  requiredFor CoursePrerequisite[] @relation("CoursePrerequisiteSource")
+}
+
+model CoursePrerequisite {
+  id String @id @default(cuid())
+  courseId String
+  prerequisiteCourseId String
+  rationale String @db.Text
+  remediation String @db.Text
+  enforcedAtEnrollment Boolean @default(false)
+  createdAt DateTime @default(now())
+  course Course @relation("CoursePrerequisiteTarget", fields: [courseId], references: [id], onDelete: Cascade)
+  prerequisite Course @relation("CoursePrerequisiteSource", fields: [prerequisiteCourseId], references: [id], onDelete: Cascade)
+  @@unique([courseId, prerequisiteCourseId])
+  @@index([courseId])
+  @@index([prerequisiteCourseId])
 }
 
 model Lesson {
