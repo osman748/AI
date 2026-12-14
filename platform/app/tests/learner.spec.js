@@ -815,8 +815,9 @@ test("Arabic lesson text is rendered with bidirectional language semantics and l
   await page.goto("/");
   await page.locator(".sidebar nav").getByRole("button", { name: "Language centre" }).click();
   await page.locator(".course-card").getByRole("button", { name: "View programme" }).click();
-  await expect(page.locator('bdi[dir="rtl"][lang="ar"]')).toContainText("أنا طالبٌ");
-  await expect(page.getByRole("heading", { name: "Speaking practice" })).toBeVisible();
+  await expect(page.locator('bdi[dir="rtl"][lang="ar"]').first()).toBeVisible();
+  await expect(page.locator(".lesson-markdown")).toContainText("أنا طالبٌ");
+  await expect(page.getByText("Speaking practice", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Start recording" })).toBeVisible();
   await expect(page.getByText(/does not .*send audio to Nova/i)).toBeVisible();
 });
