@@ -15,8 +15,8 @@ function rubricWeightTotal(instructions) {
   const marker = "Assessment rubric (100 points)";
   const start = instructions.indexOf(marker);
   if (start < 0) return null;
-  const line = instructions.slice(start + marker.length).split("\\n").map(value => value.trim()).find(Boolean) || "";
-  const weights = [...line.matchAll(/\\b(\\d{1,2})\\b(?=\\s*(?:;|\\.|$))/g)].map(match => Number(match[1]));
+  const line = instructions.slice(start + marker.length).split("\n").map(value => value.trim()).find(Boolean) || "";
+  const weights = [...line.matchAll(/\b(\d{1,2})\b(?=\s*(?:;|\.|$))/g)].map(match => Number(match[1]));
   return weights.length ? weights.reduce((sum, value) => sum + value, 0) : null;
 }
 function checkRubric(instructions, label) {
