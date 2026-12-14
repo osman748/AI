@@ -13,6 +13,7 @@ export default function ForumPolicy(){
    <li><b>Faculty and teaching work:</b> private planning, assessment moderation and student-support matters must remain in authorised private channels, not public learner forums.</li>
    <li><b>Help and platform support:</b> use support channels for account, accessibility and technical issues. Never post passwords, API keys, payment credentials or private records.</li>
   </ul>
+  <p>Faculty areas include Arts & Humanities, Business & Management, Computer Science, Engineering, Life Sciences & Biology, Mathematics, Physics, Chemistry, Physical Sciences and Social Sciences. Some faculty spaces may be read without enrolment where appropriate. Posting in a restricted course space requires an authenticated account and relevant course access. This version does not provide a separate private faculty planning or assessment room; never place confidential staff or student matters in public forums.</p>
   <h3>2. Student and participant code of conduct</h3>
   <ol>
    <li>Treat students, faculty and staff with courtesy. Critique claims, evidence and methods—not a person's identity, background or worth.</li>
@@ -65,8 +66,11 @@ export default function ForumPolicy(){
    <li><b>Instructors:</b> teach and guide course discussions within their authorised course access and escalate concerns.</li>
    <li><b>Administrators:</b> manage platform roles and policy settings, review moderation reports and appeals, and maintain audit records.</li>
   </ul>
-  <p>Access must follow least-privilege principles. A course instructor must not automatically gain access to private student account data or unrelated faculty spaces. Some advanced community controls and delegated faculty-moderator permissions are not currently available; this agreement does not represent planned features as live.</p>
-  <h3>9. Platform-use responsibilities</h3>
+  <p>Access must follow least-privilege principles. A course instructor must not automatically gain access to private student account data or unrelated faculty spaces. Current moderation actions are handled by authorised Nova administrators; separate faculty-moderator and community-moderator roles are not currently available.</p>
+  <h3>9. Current community controls and service boundaries</h3>
+  <p>The current community service supports the authenticated discussion directory, thread search, discussion creation, replies, private reporting, administrator moderation and learner appeals. Policy acceptance is versioned and enforced before posting or replying.</p>
+  <p>The following features described in the broader community roadmap are not available in this version and must not be assumed to exist: editing or deleting one's own posts, reactions, bookmarks, follow/unfollow controls, unread indicators, user block/mute controls, attachment uploads, dedicated private faculty planning spaces, delegated faculty/community moderator roles, and a formal user-facing export or retention-management interface. Use the in-platform Support Centre for account or accessibility concerns; forum reports are not an emergency response service.</p>
+  <h3>10. Platform-use responsibilities</h3>
   <p>By participating, you agree to follow this agreement, the applicable course assessment instructions and Nova's published privacy and safety notices. Keep your account secure, provide accurate information, respect access restrictions and use university systems for legitimate learning and teaching. Nova may update this agreement; when a new version is issued, participants will be asked to review and accept it before posting again.</p>
   <p><b>Questions or concerns:</b> use Nova's in-platform Support Centre. Do not use GitHub as a required step for reading, understanding or accepting this agreement.</p>
  </section>;
