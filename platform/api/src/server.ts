@@ -876,7 +876,7 @@ app.get("/api/instructor/moderation", authenticate, allowRoles("INSTRUCTOR"), as
     include: {
       learner: { select: { id: true, name: true, email: true } },
       grader: { select: { id: true, name: true, email: true } },
-      assignment: { select: { id: true, title: true, maxPoints: true, course: { select: { id: true, title: true, discipline: true, year: true } } } }
+      assignment: { select: { id: true, title: true, instructions: true, maxPoints: true, course: { select: { id: true, title: true, discipline: true, year: true } } } }
     },
     orderBy: { gradedAt: "asc" }
   });
