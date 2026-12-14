@@ -5,6 +5,10 @@ const keys = [...source.matchAll(/^\s+\["([^"]+)", \{$/gm)].map(match => match[1
 const titles = source.split("\n").filter(line => line.trimStart().startsWith("title: ")).map(line => JSON.parse(line.trim().slice(7).replace(/,$/, "")));
 const instructions = source.split("\n").filter(line => line.trimStart().startsWith("instructions: ")).map(line => JSON.parse(line.trim().slice(14).replace(/,$/, "")));
 const required = ["Purpose and task","Required submission","Academic standards","Resources and access","Assessment rubric (100 points)","Accessibility and integrity"];
+
+const yearTwoSource = await readFile("platform/api/prisma/year-two-assignment-packs.ts", "utf8");
+const yearTwoEntries = [...yearTwoSource.matchAll(/^  "([^"]+)": \{ title: ("(?:[^"\\\\]|\\\\.)*"), instructions: ("(?:[^"\\\\]|\\\\.)*") \},$/gm)].map(match => ({ key: match[1], title: JSON.parse(match[2]), instructions: JSON.parse(match[3]) }));
+
 let failed = false;
 if (keys.length !== 40 || new Set(keys).size !== 40) { console.error("Expected 40 unique faculty/year assignment keys; found " + keys.length); failed = true; }
 if (titles.length !== 40 || new Set(titles).size !== 40) { console.error("Expected 40 unique assignment titles; found " + titles.length); failed = true; }
@@ -15,4 +19,14 @@ for (let i = 0; i < instructions.length; i++) {
   if (body.length < 1500 || missing.length) { console.error("Assignment brief " + keys[i] + " failed: " + (body.length < 1500 ? "under 1,500 characters; " : "") + missing.join(", ")); failed = true; }
 }
 console.log("Course-specific assignment audit: " + instructions.length + "/40 briefs; unique titles " + new Set(titles).size + "; minimum length " + (instructions.length ? Math.min(...instructions.map(x => x.length)) : 0) + " characters.");
+
+const yearTwoRequired = required;
+if (yearTwoEntries.length !== 8 || new Set(yearTwoEntries.map(x => x.key)).size !== 8) { console.error("Expected 8 unique Year 2 assignment packs; found " + yearTwoEntries.length); failed = true; }
+if (new Set(yearTwoEntries.map(x => x.title)).size !== 8) { console.error("Year 2 assignment titles are not unique."); failed = true; }
+for (const entry of yearTwoEntries) {
+  const missing = yearTwoRequired.filter(marker => !entry.instructions.includes(marker));
+  if (entry.instructions.length < 1500 || missing.length) { console.error("Year 2 assignment brief " + entry.key + " failed: " + (entry.instructions.length < 1500 ? "under 1,500 characters; " : "") + missing.join(", ")); failed = true; }
+}
+console.log("Year 2 assignment audit: " + yearTwoEntries.length + "/8 discipline-specific briefs; minimum length " + (yearTwoEntries.length ? Math.min(...yearTwoEntries.map(x => x.instructions.length)) : 0) + " characters.");
+
 if (failed) process.exitCode = 1;
