@@ -1447,6 +1447,120 @@ app.patch("/api/admin/enrollments/:enrollmentId/status", authenticate, allowRole
   return res.json({ enrollment });
 }));
 
+
+const admissionDisciplines = ["Computer Science", "Mathematics", "Physics", "Engineering", "Chemistry", "Biology", "Arts & Humanities", "Social Sciences", "Business & Management"] as const;
+
+app.post("/api/admissions/applications", authenticate, allowRoles("LEARNER"), asyncRoute(async (req, res) => {
+  const parsed = z.object({
+    discipline: z.enum(admissionDisciplines),
+    personalStatement: z.string().trim().min(100).max(5000),
+    priorLearning: z.string().trim().max(2000).optional()
+  }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Choose a faculty and provide a personal statement of at least 100 characters. Prior learning is optional." });
+  const existing = await prisma.admissionApplication.findFirst({
+    where: { applicantId: req.user!.id, discipline: parsed.data.discipline, status: { in: ["SUBMITTED", "REVIEWING", "ACCEPTED"] } },
+    select: { id: true, status: true }
+  });
+  if (existing) return res.status(409).json({ error: "You already have an active application for this faculty.", application: existing });
+  const application = await prisma.admissionApplication.create({
+    data: { applicantId: req.user!.id, discipline: parsed.data.discipline, personalStatement: parsed.data.personalStatement, priorLearning: parsed.data.priorLearning || null }
+  });
+  await audit(req, "ADMISSION_APPLICATION_SUBMITTED", "AdmissionApplication", application.id, { discipline: application.discipline });
+  return res.status(201).json({ application });
+}));
+
+app.get("/api/admissions/me", authenticate, allowRoles("LEARNER"), asyncRoute(async (req, res) => {
+  const applications = await prisma.admissionApplication.findMany({
+    where: { applicantId: req.user!.id },
+    include: { reviewer: { select: { name: true } } },
+    orderBy: { submittedAt: "desc" }
+  });
+  return res.json({ applications });
+}));
+
+app.patch("/api/admissions/applications/:applicationId/withdraw", authenticate, allowRoles("LEARNER"), asyncRoute(async (req, res) => {
+  const existing = await prisma.admissionApplication.findUnique({ where: { id: req.params.applicationId } });
+  if (!existing) return res.status(404).json({ error: "Application not found." });
+  if (existing.applicantId !== req.user!.id) return res.status(403).json({ error: "You cannot withdraw another learner's application." });
+  if (!["SUBMITTED", "REVIEWING"].includes(existing.status)) return res.status(409).json({ error: "Only submitted or under-review applications can be withdrawn." });
+  const application = await prisma.admissionApplication.update({ where: { id: existing.id }, data: { status: "WITHDRAWN" } });
+  await audit(req, "ADMISSION_APPLICATION_WITHDRAWN", "AdmissionApplication", application.id, { discipline: application.discipline });
+  return res.json({ application });
+}));
+
+app.get("/api/admin/admissions", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({
+    q: z.string().trim().max(120).optional(),
+    discipline: z.enum(admissionDisciplines).optional(),
+    status: z.enum(["SUBMITTED", "REVIEWING", "ACCEPTED", "DECLINED", "WITHDRAWN"]).optional(),
+    limit: z.coerce.number().int().min(1).max(100).default(50),
+    cursor: z.string().optional()
+  }).safeParse(req.query);
+  if (!parsed.success) return res.status(400).json({ error: "Invalid admissions search parameters." });
+  const filters: Prisma.AdmissionApplicationWhereInput[] = [];
+  if (parsed.data.discipline) filters.push({ discipline: parsed.data.discipline });
+  if (parsed.data.status) filters.push({ status: parsed.data.status });
+  if (parsed.data.q) filters.push({ OR: [
+    { applicant: { is: { name: { contains: parsed.data.q, mode: "insensitive" } } } },
+    { applicant: { is: { email: { contains: parsed.data.q, mode: "insensitive" } } } },
+    { discipline: { contains: parsed.data.q, mode: "insensitive" } }
+  ] });
+  const applications = await prisma.admissionApplication.findMany({
+    where: filters.length ? { AND: filters } : {},
+    take: parsed.data.limit,
+    ...(parsed.data.cursor ? { skip: 1, cursor: { id: parsed.data.cursor } } : {}),
+    include: {
+      applicant: { select: { id: true, name: true, email: true, createdAt: true } },
+      reviewer: { select: { id: true, name: true, email: true } }
+    },
+    orderBy: [{ submittedAt: "desc" }, { id: "desc" }]
+  });
+  return res.json({ applications, nextCursor: applications.length === parsed.data.limit ? applications[applications.length - 1]?.id : null });
+}));
+
+app.patch("/api/admin/admissions/:applicationId", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({
+    status: z.enum(["REVIEWING", "ACCEPTED", "DECLINED"]),
+    adminNotes: z.string().trim().max(4000).optional()
+  }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Choose a valid admissions decision and optional note." });
+  const existing = await prisma.admissionApplication.findUnique({ where: { id: req.params.applicationId } });
+  if (!existing) return res.status(404).json({ error: "Application not found." });
+  if (["DECLINED", "WITHDRAWN"].includes(existing.status)) return res.status(409).json({ error: "Closed applications cannot be reopened. The learner must submit a new application." });
+  if (existing.status === "ACCEPTED" && parsed.data.status !== "ACCEPTED") return res.status(409).json({ error: "An accepted application cannot be silently reversed. Use the separate academic withdrawal process." });
+  let firstYearCourse: { id: string } | null = null;
+  if (parsed.data.status === "ACCEPTED") {
+    firstYearCourse = await prisma.course.findFirst({ where: { discipline: existing.discipline, year: 1, published: true }, select: { id: true } });
+    if (!firstYearCourse) return res.status(409).json({ error: "The published Year 1 course for this faculty is not available; the application cannot be accepted yet." });
+    const priorEnrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: existing.applicantId, courseId: firstYearCourse.id } }, select: { status: true } });
+    if (priorEnrollment?.status === "COMPLETED") return res.status(409).json({ error: "The learner already has a completed Year 1 academic record for this faculty. Review that record instead of creating a new admission." });
+  }
+  const application = await prisma.$transaction(async tx => {
+    const updated = await tx.admissionApplication.update({
+      where: { id: existing.id },
+      data: {
+        status: parsed.data.status,
+        ...(parsed.data.adminNotes !== undefined ? { adminNotes: parsed.data.adminNotes } : {}),
+        reviewedById: req.user!.id,
+        reviewedAt: parsed.data.status === "REVIEWING" ? null : new Date()
+      },
+      include: { applicant: { select: { id: true, name: true, email: true } }, reviewer: { select: { id: true, name: true } } }
+    });
+    if (parsed.data.status === "ACCEPTED" && firstYearCourse) {
+      await tx.enrollment.upsert({
+        where: { userId_courseId: { userId: existing.applicantId, courseId: firstYearCourse.id } },
+        create: { userId: existing.applicantId, courseId: firstYearCourse.id, status: "ACTIVE" },
+        update: { status: "ACTIVE", completedAt: null }
+      });
+    }
+    return updated;
+  });
+  await audit(req, "ADMISSION_APPLICATION_STATUS_CHANGED", "AdmissionApplication", application.id, {
+    discipline: application.discipline, previousStatus: existing.status, newStatus: application.status, applicantId: existing.applicantId
+  });
+  return res.json({ application, enrolledCourseId: parsed.data.status === "ACCEPTED" ? firstYearCourse?.id : null });
+}));
+
 app.get("/api/admin/audit-events", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
   const parsed = z.object({ limit: z.coerce.number().int().min(1).max(100).default(50), cursor: z.string().optional() }).safeParse(req.query);
   if (!parsed.success) return res.status(400).json({ error: "Invalid audit pagination parameters." });
