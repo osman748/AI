@@ -2,6 +2,13 @@ import { readFile } from "node:fs/promises";
 
 const courses = [
   {
+    discipline: "Year 4 Business & Management",
+    importerKey: "Business & Management",
+    file: "lessons/business-management/year-4/TEACHING-EXPANSION.md",
+    importerPath: "lessons/business-management/year-4/TEACHING-EXPANSION.md",
+    required: ["Learning outcomes", "Core study", "Worked example", "Guided practice", "Independent work", "Check", "Self-check answer", "Study references"]
+  },
+  {
     discipline: "Year 4 Social Sciences",
     importerKey: "Social Sciences",
     file: "lessons/social-sciences/year-4/TEACHING-EXPANSION.md",
