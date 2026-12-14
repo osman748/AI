@@ -159,14 +159,19 @@ try {
   moderatorId = moderator.user.id;
   outsiderId = outsider.user.id;
   await prisma.user.update({ where: { id: instructorId }, data: { role: "INSTRUCTOR" } });
-  await prisma.user.update({ where: { id: moderatorId }, data: { role: "INSTRUCTOR" } });
-
+  const adminToken = outsider.token;
+  const learnerToken = learner.token;
+  await prisma.user.update({ where: { id: outsiderId }, data: { role: "ADMIN" } });
+  const promotedModerator = await request("/api/admin/users/" + moderatorId + "/role", { method: "PATCH", token: adminToken, body: { role: "INSTRUCTOR" } });
+  assert(promotedModerator.user.role === "INSTRUCTOR" && promotedModerator.user.emailVerifiedAt, "Administrators must be able to promote verified staff accounts to instructor.");
+  await prisma.user.update({ where: { id: learnerId }, data: { emailVerifiedAt: null } });
+  const unverifiedPromotion = await fetch(base + "/api/admin/users/" + learnerId + "/role", { method: "PATCH", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ role: "INSTRUCTOR" }) });
+  assert(unverifiedPromotion.status === 409, "Unverified accounts must not receive instructor privileges.");
+  await prisma.user.update({ where: { id: learnerId }, data: { emailVerifiedAt: new Date() } });
   const instructorLogin = await request("/api/auth/login", { method: "POST", body: { email: instructorEmail, password } });
   const instructorToken = instructorLogin.token;
   const moderatorLogin = await request("/api/auth/login", { method: "POST", body: { email: moderatorEmail, password } });
   const moderatorToken = moderatorLogin.token;
-  const adminToken = outsider.token;
-  const learnerToken = learner.token;
   const supportMailResult = await request("/api/support", { method: "POST", token: learnerToken, body: {
     category: "OTHER", subject: "Mail bridge support integration", message: "Confirm that Nova support messages use the configured Google mail bridge."
   }});
@@ -182,7 +187,6 @@ try {
   courseId = created.course.id;
   const instructorProgrammes = await request("/api/instructor/courses", { token: instructorToken });
   assert(instructorProgrammes.courses.some(item => item.id === courseId && item.instructorAssignments.some(assignment => assignment.instructor.id === instructorId)), "An instructor who creates a course must be assigned to it automatically and see the assignment.");
-  await prisma.user.update({ where: { id: outsiderId }, data: { role: "ADMIN" } });
   const adminSupportAccessDenied = await fetch(base + "/api/admin/support/tickets", { headers: { authorization: "Bearer " + learnerToken } });
   assert(adminSupportAccessDenied.status === 403, "Learners must not access the administrator support queue.");
   const instructorSupportAccessDenied = await fetch(base + "/api/admin/support/tickets", { headers: { authorization: "Bearer " + instructorToken } });
