@@ -51,3 +51,21 @@ Corrections and safeguards:
 **Required reviewers:** (1) a lecturer in classical mechanics/analytical dynamics; (2) a lecturer or reviewer in waves and thermal/statistical physics; (3) an electromagnetism reviewer; (4) an institutional laboratory-safety officer; and (5) an accessibility reviewer for equations, plots and diagrams.
 
 **Release gate:** no publication as faculty-approved teaching or practical laboratory instruction until scientific solutions, advanced scope, exact resource sections/licences, accessibility and local safety controls are signed off.
+
+
+## 14 December 2026 — depth and two-pass re-review
+
+### Pass 1 — physics correctness, assumptions and units
+- Rechecked the added Newton's-law incline example, work integral, impulse and average-force calculation, solid-disk rotational dynamics, and Lagrangian pendulum equation.
+- Rechecked SHM energy and phase-space interpretation, damping ratio, wave speed on a string, fixed-end harmonic modes, beat frequency and Fourier resolution.
+- Rechecked the first-law sign convention, isothermal work, reversible adiabatic relation, reservoir entropy balance, molecular rms speed and Carnot efficiency.
+- Rechecked the spherical Gauss-law result, series-capacitor charge and voltage division, Kirchhoff loop and power balance, and Faraday induction magnitude with Lenz-law direction.
+- Checked dimensions, signs, model assumptions and the limits of idealisations, including frictionless motion, point masses, small-angle pendula, linear viscous damping, ideal gases, reversible processes, ideal circuit elements and uniform fields.
+
+### Pass 2 — teaching progression and assessment
+- Added subject-specific second examples, conceptual explanations and misconception checks to Days 1–19; retained the integrated investigation and oral-defence capstone in Day 20.
+- Preserved the 20-day sequence and the existing learning outcomes, worked examples, guided/independent practice, knowledge checks, references and evidence-to-retain sections.
+- Executed the same day-section extraction logic as the production importer. It yields exactly 20 lessons, each with at least 2,300 characters after unit-boundary handling.
+- Kept quantitative claims tied to stated units, assumptions and a calculation learners can reproduce.
+
+**Remaining release gates:** This is an AI-assisted internal review, not external peer review or faculty approval. A qualified physics lecturer must independently verify the derivations, exercise keys, laboratory procedures, equipment requirements, uncertainty treatment and safety controls. No hazardous experiment should be attempted without approved facilities and supervision.
