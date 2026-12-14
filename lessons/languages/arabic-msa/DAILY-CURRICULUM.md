@@ -151,7 +151,7 @@
 ## Day 14: Numbers and classroom vocabulary
 
 **Learning outcomes:** Recognise selected numbers; use classroom nouns; read simple labels and quantities.  
-**Core study:** Arabic number agreement and counting rules become complex beyond the earliest numbers. This session introduces recognition and practical use with carefully selected nouns, without presenting a simplified rule as universal. Distinguish Eastern Arabic-Indic digits (٠١٢٣٤٥٦٧٨٩) from Western digits (0123456789); both may appear depending on region and context.  
+**Core study:** Arabic number agreement and counting rules become complex beyond the earliest numbers. Begin with recognition: صفر (0), واحد (1), اثنان (2), ثلاثة (3), أربعة (4), خمسة (5), ستة (6), سبعة (7), ثمانية (8), تسعة (9), عشرة (10). These citation forms do not cover every case, gender agreement or counted-noun construction; practise them first as number words and then study agreement with a qualified instructor. Distinguish Eastern Arabic-Indic digits (٠١٢٣٤٥٦٧٨٩) from Western digits (0123456789); both may appear depending on region and context.  
 **Worked application:** Read a classroom inventory with numbers and nouns; identify the numeral system used.  
 **Guided practice:** Match audio, written number and quantity; practise classroom requests.  
 **Independent practice:** Create a fictional inventory of ten items with numbers.  
