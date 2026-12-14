@@ -716,7 +716,7 @@ test("new learner completes first-time onboarding and reaches the classroom", as
 
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Your learning starting point" })).toBeVisible();
-  await expect(page.getByText("Ama Student")).toBeVisible();
+  await expect(page.getByText("Ama Student", { exact: true })).toBeVisible();
   await page.getByLabel("Faculty or discipline of interest").selectOption("Computer Science");
   await page.getByLabel("Your main learning goal").selectOption("CAREER_DEVELOPMENT");
   await page.getByLabel("Your current experience").selectOption("BEGINNER");
