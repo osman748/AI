@@ -30,6 +30,7 @@ import Forum from './Forum.jsx';
 import CourseInstructorAssignments from './CourseInstructorAssignments.jsx';
 import EnrollmentManagement from './EnrollmentManagement.jsx';
 import Admissions from './Admissions.jsx';
+import AdmissionAppeals from './AdmissionAppeals.jsx';
 import CourseReadiness from './CourseReadiness.jsx';
 import AcademicRecord from './AcademicRecord.jsx';
 import SupportCentre from './SupportCentre.jsx';
@@ -535,6 +536,7 @@ function AdminConsole({apiBase}){
   <CourseInstructorAssignments apiBase={apiBase}/>
   <EnrollmentManagement apiBase={apiBase}/>
   <Admissions apiBase={apiBase} admin/>
+  <AdmissionAppeals apiBase={apiBase}/>
   <AdminSupportQueue apiBase={apiBase}/>
   <section className="panel" style={{marginTop:18}}><div className="panel-title">Recent audit events <span>{events.length} shown</span></div>
    {events.map(event=><div className="admin-course" key={event.id}><div><b>{event.action} · {event.entity}</b><span>{event.actor?.name||'System'} · {new Date(event.createdAt).toLocaleString()}</span>{event.entity==='SupportRequest'&&event.metadata&&<div className="support-ticket-detail"><strong>{event.metadata.category} · {event.metadata.subject}</strong><p>{event.metadata.message}</p><small>Ticket {event.entityId||''} · {event.actor?.email||''}</small></div>}</div><small>{event.entityId||''}</small></div>)}

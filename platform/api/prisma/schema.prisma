@@ -20,6 +20,12 @@ enum EnrollmentStatus {
   WITHDRAWN
 }
 
+enum AdmissionAppealStatus {
+  PENDING
+  UPHELD
+  OVERTURNED
+}
+
 enum AdmissionStatus {
   SUBMITTED
   REVIEWING
@@ -84,6 +90,8 @@ model User {
   learnerProfile LearnerProfile?
   admissionApplications AdmissionApplication[] @relation("AdmissionApplicant")
   reviewedAdmissionApplications AdmissionApplication[] @relation("AdmissionReviewer")
+  submittedAdmissionAppeals AdmissionAppeal[] @relation("AdmissionAppealApplicant")
+  reviewedAdmissionAppeals AdmissionAppeal[] @relation("AdmissionAppealReviewer")
   supportTickets SupportTicket[] @relation("SupportTicketOwner")
   assignedSupportTickets SupportTicket[] @relation("SupportTicketAssignee")
   supportTicketMessages SupportTicketMessage[] @relation("SupportTicketMessageAuthor")
@@ -227,6 +235,23 @@ model ResearchNote {
   updatedAt     DateTime            @updatedAt
   user          User                @relation(fields: [userId], references: [id], onDelete: Cascade)
   @@index([userId, updatedAt])
+}
+
+model AdmissionAppeal {
+  id String @id @default(cuid())
+  applicationId String @unique
+  applicantId String
+  grounds String @db.Text
+  status AdmissionAppealStatus @default(PENDING)
+  decisionNote String? @db.Text
+  reviewedById String?
+  submittedAt DateTime @default(now())
+  reviewedAt DateTime?
+  application AdmissionApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  applicant User @relation("AdmissionAppealApplicant", fields: [applicantId], references: [id], onDelete: Cascade)
+  reviewer User? @relation("AdmissionAppealReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  @@index([applicantId, status])
+  @@index([status, submittedAt])
 }
 
 model SupportTicket {
@@ -573,6 +598,12 @@ model AdmissionApplication {
   discipline       String
   personalStatement String
   priorLearning    String?
+  accessibilityRequest String?
+  eligibilityAcknowledgedAt DateTime?
+  privacyAcknowledgedAt DateTime?
+  privacyNoticeVersion String?
+  submissionNotificationSentAt DateTime?
+  decisionNotificationSentAt DateTime?
   status           AdmissionStatus @default(SUBMITTED)
   adminNotes       String?
   reviewedById     String?
@@ -581,6 +612,7 @@ model AdmissionApplication {
   updatedAt        DateTime        @updatedAt
   applicant        User            @relation("AdmissionApplicant", fields: [applicantId], references: [id], onDelete: Cascade)
   reviewer         User?           @relation("AdmissionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  appeal AdmissionAppeal?
   @@index([applicantId, status])
   @@index([discipline, status, submittedAt])
 }

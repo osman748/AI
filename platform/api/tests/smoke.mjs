@@ -131,7 +131,7 @@ try {
   const openapi = await request("/api/openapi.json");
   assert(openapi.openapi === "3.1.0" && openapi.info?.title === "Nova Learning Platform API", "The public OpenAPI endpoint must serve the Nova API contract.");
   const documentedOperations = Object.values(openapi.paths || {}).reduce((count, path) => count + Object.keys(path).filter(method => ["get", "post", "put", "patch", "delete"].includes(method)).length, 0);
-  assert(documentedOperations === 96, "The OpenAPI contract must document all 96 public and protected REST operations; found " + documentedOperations + ".");
+  assert(documentedOperations === 99, "The OpenAPI contract must document all 99 public and protected REST operations; found " + documentedOperations + ".");
 
   const readiness = await request("/api/health/ready");
   assert(readiness.features?.privateStorageVerified === true, "The API must verify its S3-compatible object-storage connection during startup.");
@@ -270,14 +270,19 @@ try {
   assert(reactivatedEnrollment?.status === "ACTIVE", "Administrators must be able to reactivate a withdrawn enrolment.");
   const firstYearCs = await prisma.course.findFirst({ where: { discipline: "Computer Science", year: 1, published: true } });
   assert(firstYearCs?.id, "The published Computer Science Year 1 programme must exist for admissions acceptance tests.");
+  const missingAdmissionsConsent = await fetch(base + "/api/admissions/applications", { method: "POST", headers: { authorization: "Bearer " + learnerToken, "content-type": "application/json" }, body: JSON.stringify({ discipline: "Computer Science", personalStatement: "This application must be rejected because the learner has not acknowledged the eligibility and privacy notices." }) });
+  assert(missingAdmissionsConsent.status === 400, "Admissions applications must not be accepted without explicit eligibility and privacy acknowledgements.");
   const admission = await request("/api/admissions/applications", { method: "POST", token: learnerToken, body: {
     discipline: "Computer Science",
     personalStatement: "I want to study computer science because I am interested in understanding how software systems are designed, tested and used to solve practical problems. I am prepared to build foundations in mathematics, programming and responsible research.",
-    priorLearning: "Independent Python study and introductory programming exercises."
+    priorLearning: "Independent Python study and introductory programming exercises.",
+    accessibilityRequest: "Provide captions for recorded lectures.",
+    eligibilityAcknowledged: true,
+    privacyAcknowledged: true
   }});
-  assert(admission.application?.status === "SUBMITTED", "A learner must be able to submit a free faculty application.");
+  assert(admission.application?.status === "SUBMITTED" && admission.application.eligibilityAcknowledgedAt && admission.application.privacyAcknowledgedAt && admission.application.privacyNoticeVersion === "2026-12-14-v1" && admission.application.accessibilityRequest === "Provide captions for recorded lectures.", "A learner must submit a free application with recorded consent and optional accessibility requests.");
   const myApplications = await request("/api/admissions/me", { token: learnerToken });
-  assert(myApplications.applications?.some(item => item.id === admission.application.id && item.adminNotes === undefined), "Learners must see their own application status but must not receive private administrator notes.");
+  assert(myApplications.applications?.some(item => item.id === admission.application.id && item.adminNotes === undefined) && myApplications.appealWindowDays === 30, "Learners must see their own application status and the published appeal window without private administrator notes.");
   const adminApplications = await request("/api/admin/admissions?status=SUBMITTED&q=" + encodeURIComponent(learnerEmail), { token: adminToken });
   assert(adminApplications.applications?.some(item => item.id === admission.application.id), "Administrators must be able to search submitted applications.");
   const reviewingApplication = await request("/api/admin/admissions/" + admission.application.id, { method: "PATCH", token: adminToken, body: { status: "REVIEWING", adminNotes: "Application received for academic review." } });
@@ -286,14 +291,30 @@ try {
   assert(acceptedApplication.application?.status === "ACCEPTED" && acceptedApplication.enrolledCourseId === firstYearCs.id, "Acceptance must activate the applicant's Year 1 faculty enrolment.");
   const admissionEnrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: learnerId, courseId: firstYearCs.id } } });
   assert(admissionEnrollment?.status === "ACTIVE", "Accepted applicants must receive an active Year 1 enrolment.");
-  const duplicateAdmission = await fetch(base + "/api/admissions/applications", { method: "POST", headers: { authorization: "Bearer " + learnerToken, "content-type": "application/json" }, body: JSON.stringify({ discipline: "Computer Science", personalStatement: "This duplicate application must be rejected because an accepted application already exists for this faculty. The learner should use their existing academic record instead." }) });
+  const duplicateAdmission = await fetch(base + "/api/admissions/applications", { method: "POST", headers: { authorization: "Bearer " + learnerToken, "content-type": "application/json" }, body: JSON.stringify({ discipline: "Computer Science", personalStatement: "This duplicate application must be rejected because an accepted application already exists for this faculty. The learner should use their existing academic record instead.", eligibilityAcknowledged: true, privacyAcknowledged: true }) });
   assert(duplicateAdmission.status === 409, "Learners must not submit duplicate active applications to the same faculty.");
-  const physicsApplication = await request("/api/admissions/applications", { method: "POST", token: learnerToken, body: { discipline: "Physics", personalStatement: "I want to study physics to understand matter, energy and the mathematical models that describe natural phenomena. I am ready to develop my quantitative reasoning and learn to evaluate experimental evidence carefully." } });
-  await request("/api/admissions/applications/" + physicsApplication.application.id + "/withdraw", { method: "PATCH", token: learnerToken });
+  const physicsApplication = await request("/api/admissions/applications", { method: "POST", token: learnerToken, body: { discipline: "Physics", personalStatement: "I want to study physics to understand matter, energy and the mathematical models that describe natural phenomena. I am ready to develop my quantitative reasoning and learn to evaluate experimental evidence carefully.", eligibilityAcknowledged: true, privacyAcknowledged: true } });
+  await request("/api/admin/admissions/" + physicsApplication.application.id, { method: "PATCH", token: adminToken, body: { status: "DECLINED", adminNotes: "The initial review requires a clearer explanation of the applicant's proposed study plan." } });
+  const appealSubmission = await request("/api/admissions/applications/" + physicsApplication.application.id + "/appeal", { method: "POST", token: learnerToken, body: { grounds: "I am appealing because the decision did not account for the independent physics study and mathematics projects described in my application. I can provide additional evidence of my preparation and believe the initial review may have overlooked the documented work and the open-entry policy." } });
+  assert(appealSubmission.appeal?.status === "PENDING", "A learner must be able to appeal a declined application within the 30-day window.");
+  const adminAppeals = await request("/api/admin/admission-appeals?status=PENDING", { token: adminToken });
+  assert(adminAppeals.appeals?.some(item => item.id === appealSubmission.appeal.id), "Administrators must be able to review pending admission appeals.");
+  const appealDecision = await request("/api/admin/admission-appeals/" + appealSubmission.appeal.id, { method: "PATCH", token: adminToken, body: { status: "OVERTURNED", decisionNote: "The appeal identifies relevant preparation evidence that was not sufficiently considered during the original review. The application is reopened for a fresh and independent admissions assessment." } });
+  assert(appealDecision.reopened === true && appealDecision.application.status === "SUBMITTED", "Overturning an appeal must reopen the application without automatically accepting it.");
+  await request("/api/admin/admissions/" + physicsApplication.application.id, { method: "PATCH", token: adminToken, body: { status: "ACCEPTED", adminNotes: "Fresh review completed after the appeal; accepted for the published Year 1 pathway." } });
+  const appealedApplication = await request("/api/admissions/me", { token: learnerToken });
+  assert(appealedApplication.applications?.some(item => item.id === physicsApplication.application.id && item.status === "ACCEPTED" && item.appeal?.status === "OVERTURNED"), "Learners must see the final application and appeal outcomes.");
+  const duplicateAppeal = await fetch(base + "/api/admissions/applications/" + physicsApplication.application.id + "/appeal", { method: "POST", headers: { authorization: "Bearer " + learnerToken, "content-type": "application/json" }, body: JSON.stringify({ grounds: "A second appeal should not be allowed for the same application because the policy permits one appeal only and the previous appeal has already been decided." }) });
+  assert(duplicateAppeal.status === 409, "An application must not receive a second appeal.");
+  const biologyApplication = await request("/api/admissions/applications", { method: "POST", token: learnerToken, body: { discipline: "Biology", personalStatement: "I want to study biology to understand living systems, ecology, evolution and the experimental methods used to investigate life. I am prepared to work through the foundational science and practical exercises.", eligibilityAcknowledged: true, privacyAcknowledged: true } });
+  await request("/api/admissions/applications/" + biologyApplication.application.id + "/withdraw", { method: "PATCH", token: learnerToken });
   const withdrawnApplication = await request("/api/admissions/me", { token: learnerToken });
-  assert(withdrawnApplication.applications?.some(item => item.id === physicsApplication.application.id && item.status === "WITHDRAWN"), "Learners must be able to withdraw an application before a decision.");
+  assert(withdrawnApplication.applications?.some(item => item.id === biologyApplication.application.id && item.status === "WITHDRAWN"), "Learners must be able to withdraw a pending application.");
   const learnerAdmissionsAccess = await fetch(base + "/api/admin/admissions", { headers: { authorization: "Bearer " + learnerToken } });
   assert(learnerAdmissionsAccess.status === 403, "Learners must not access the administrator admissions queue.");
+  const learnerAppealsAccess = await fetch(base + "/api/admin/admission-appeals", { headers: { authorization: "Bearer " + learnerToken } });
+  assert(learnerAppealsAccess.status === 403, "Learners must not access the administrator appeals queue.");
+
   const instructorApplicationAccess = await fetch(base + "/api/admissions/applications", { method: "POST", headers: { authorization: "Bearer " + instructorToken, "content-type": "application/json" }, body: JSON.stringify({ discipline: "Physics", personalStatement: "This instructor application must be rejected because faculty applications are reserved for learner accounts." }) });
   assert(instructorApplicationAccess.status === 403, "Instructor accounts must not submit learner admissions applications.");
   const invalidCompletionOverride = await fetch(base + `/api/admin/enrollments/${adminEnrollment.id}/status`, { method: "PATCH", headers: { authorization: "Bearer " + adminToken, "content-type": "application/json" }, body: JSON.stringify({ status: "COMPLETED" }) });
@@ -546,9 +567,10 @@ try {
   assert(history.attempts?.[0]?.answers?.length === 2, "Quiz attempt review data is missing.");
   const grades = await request("/api/me/submissions", { token: learnerToken });
   assert(grades.submissions?.some(item => item.score === 9 && item.feedback === "Good test submission."), "Learner cannot retrieve grading feedback for an existing graded submission.");
+  const deliveredMailBeforeUploadSupport = deliveredMail.length;
   const support = await request("/api/support", { method: "POST", token: learnerToken, body: { category: "UPLOAD", subject: "Upload test", message: "The smoke test is checking Nova support request persistence." } });
   assert(support.ticket?.id && support.ticket.status === "OPEN" && support.emailQueued === true, "Support request should be stored and forwarded through the configured mail bridge.");
-  assert(deliveredMail.length === 3 && deliveredMail[2].to === supportEmail && deliveredMail[2].subject.includes("Upload test"), "The support ticket must be delivered to the configured support inbox.");
+  assert(deliveredMail.length === deliveredMailBeforeUploadSupport + 1 && deliveredMail[deliveredMail.length - 1].to === supportEmail && deliveredMail[deliveredMail.length - 1].subject.includes("Upload test"), "The support ticket must be delivered to the configured support inbox.");
   const progress = await request(`/api/courses/${courseId}/lessons/1/complete`, { method: "POST", token: learnerToken });
   assert(progress.progress?.completed === true, "Lesson completion did not persist.");
   const moderationBlockedCertificate = await fetch(base + `/api/courses/${courseId}/certificate`, { method: "POST", headers: { Authorization: "Bearer " + learnerToken } });
