@@ -108,7 +108,7 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Self-check answer:** No. Scale, timing, reinvestment assumptions and cash-flow pattern matter; NPV is generally the more direct value measure when assumptions are defensible.
 
-**Study references:** OpenStax Principles of Finance. Verify current editions, local legal requirements, dataset definitions and item-level reuse licences.
+**Study references:** OpenStax Principles of Finance: https://openstax.org/details/books/principles-finance. Verify current editions, local legal requirements, dataset definitions and item-level reuse licences.
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
 
@@ -408,7 +408,7 @@ Use GHS in local examples and identify currency, period and assumptions. Tax, co
 
 **Self-check answer:** It links evidence and assumptions to resources, responsible owners, milestones, controls, measurable outcomes and contingency plans.
 
-**Study references:** OpenStax Principles of Management, Finance and Accounting; OECD governance and due diligence; IFRS sustainability standards. Verify current editions, local legal requirements, dataset definitions and item-level reuse licences.
+**Study references:** OpenStax Principles of Management: https://openstax.org/details/books/principles-management; OpenStax Principles of Finance: https://openstax.org/details/books/principles-finance; OpenStax Principles of Accounting: https://openstax.org/details/books/principles-financial-accounting; OECD governance and due diligence: https://www.oecd.org/corporate/; IFRS sustainability standards: https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/. Verify current editions, local legal requirements, dataset definitions and item-level reuse licences.
 
 **Evidence:** Submit a calculation or decision memo with assumptions, source trail, uncertainty and one governance or stakeholder risk.
 
