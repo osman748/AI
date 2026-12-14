@@ -516,7 +516,7 @@ app.post("/api/instructor/courses/:courseId/lessons", authenticate, allowRoles("
 }));
 
 app.post("/api/instructor/courses/:courseId/assignments", authenticate, allowRoles("INSTRUCTOR", "ADMIN"), asyncRoute(async (req, res) => {
-  const parsed = z.object({ title: z.string().trim().min(3).max(180), instructions: z.string().trim().min(10).max(20000), maxPoints: z.number().int().min(1).max(10000).default(100), dueAt: z.string().datetime().optional(), published: z.boolean().default(false) }).safeParse(req.body);
+  const parsed = z.object({ title: z.string().trim().min(3).max(180), instructions: z.string().trim().min(10).max(20000), maxPoints: z.number().int().min(1).max(10000).default(100), dueAt: z.string().datetime().optional(), published: z.boolean().default(false), requiresModeration: z.boolean().default(false) }).safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Invalid assignment details.", details: parsed.error.flatten() });
   const course = await prisma.course.findUnique({ where: { id: req.params.courseId }, select: { id: true } });
   if (!course) return res.status(404).json({ error: "Course not found." });
@@ -824,8 +824,15 @@ app.post("/api/instructor/submissions/:submissionId/grade", authenticate, allowR
   const existing = await prisma.submission.findUnique({ where: { id: req.params.submissionId }, include: { assignment: true } });
   if (!existing) return res.status(404).json({ error: "Submission not found." });
   if (!(await requireCourseManagement(req, res, existing.assignment.courseId))) return;
+  if (existing.moderationStatus === "PENDING") return res.status(409).json({ error: "This grade is awaiting independent moderation and cannot be changed until the second marker responds." });
+  if (existing.moderationStatus === "RETURNED" && existing.gradedById !== req.user!.id) return res.status(403).json({ error: "Only the original grader may revise a returned assessment." });
+  if (existing.moderationStatus === "APPROVED" && req.user!.role !== "ADMIN") return res.status(409).json({ error: "This grade has completed independent moderation. An administrator must reopen it through an audited academic review." });
   if (parsed.data.score > existing.assignment.maxPoints) return res.status(400).json({ error: "Score exceeds the assignment maximum." });
-  const submission = await prisma.submission.update({ where: { id: existing.id }, data: { score: parsed.data.score, feedback: parsed.data.feedback, status: "GRADED", gradedById: req.user!.id, gradedAt: new Date() } });
+  const submission = await prisma.submission.update({ where: { id: existing.id }, data: {
+    score: parsed.data.score, feedback: parsed.data.feedback, status: "GRADED", gradedById: req.user!.id, gradedAt: new Date(),
+    moderationStatus: existing.assignment.requiresModeration ? "PENDING" : "NOT_REQUIRED",
+    moderatedById: null, moderationFeedback: null, moderatedAt: null
+  } });
   await audit(req, "SUBMISSION_GRADED", "Submission", submission.id, { score: parsed.data.score });
   return res.json({ submission });
 }));
