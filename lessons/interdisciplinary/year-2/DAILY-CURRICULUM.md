@@ -796,6 +796,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare the thermodynamic result with an equilibrium measurement and explain any difference caused by non-standard conditions.
 
 **Chemistry review:** State standard conditions, thermodynamic data source and sign convention. A computed spontaneity result is conditional on the stated state and does not establish kinetic feasibility.
+
+**Reproducibility record:** Retain the balanced equation, sample or input data, calibration details, units, assumptions and calculation steps for independent review.
 ## Chemistry · Day 02: Molecular structure and spectroscopy
 **Learning outcomes:** connect molecular energy levels to absorption spectra.
 **Core study:** Spectroscopy measures interaction of matter with electromagnetic radiation. Different regions reveal electronic, vibrational or rotational transitions.
@@ -816,6 +818,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify a spectral feature that would falsify the preferred structure and explain which reference would resolve it.
 
 **Chemistry review:** Spectral interpretation depends on instrument calibration, solvent and sample purity. Cite the reference data and explain why overlapping bands or peaks remain possible.
+
+**Reproducibility record:** Retain the balanced equation, sample or input data, calibration details, units, assumptions and calculation steps for independent review.
 ## Chemistry · Day 03: Reaction mechanisms and kinetics
 **Learning outcomes:** infer rate laws from data and distinguish mechanisms from net equations.
 **Core study:** Mechanisms are sequences of elementary steps. The experimentally determined rate law is not generally obtained by reading coefficients from the overall balanced equation.
@@ -836,6 +840,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare the fitted rate law with a candidate mechanism and state what additional evidence is needed.
 
 **Chemistry review:** Rate laws are empirical within a measured range. State temperature, mixing and concentration controls before proposing a molecular mechanism.
+
+**Reproducibility record:** Retain the balanced equation, sample or input data, calibration details, units, assumptions and calculation steps for independent review.
 ## Chemistry · Day 04: Advanced equilibrium and acid-base systems
 **Learning outcomes:** analyse coupled equilibria and buffer capacity qualitatively.
 **Core study:** Equilibrium constants depend on temperature; activities provide a more rigorous treatment than concentrations in non-ideal systems.
@@ -856,6 +862,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Repeat the pH calculation at a different buffer concentration and explain how capacity changes.
 
 **Chemistry review:** Equilibrium calculations should use activities when non-ideal behaviour matters. State the concentration range and the approximation used.
+
+**Reproducibility record:** Retain the balanced equation, sample or input data, calibration details, units, assumptions and calculation steps for independent review.
 ## Chemistry · Day 05: Electrochemistry and energy storage
 **Learning outcomes:** connect cell potential, free energy and electrochemical operation.
 **Core study:** Cell voltage reflects redox driving force under defined conditions. Concentration, temperature and electrode state affect real-cell performance.
@@ -876,6 +884,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare open-circuit voltage with loaded voltage and identify the main source of internal loss.
 
 **Chemistry review:** Electrochemical potential depends on temperature and ion activity. Distinguish equilibrium potential from practical voltage under load.
+
+**Reproducibility record:** Retain the balanced equation, sample or input data, calibration details, units, assumptions and calculation steps for independent review.
 ## Chemistry · Day 06: Organic reaction pathways
 **Learning outcomes:** recognise functional-group transformations and reason about selectivity.
 **Core study:** Organic mechanisms track electron movement, intermediates and reaction conditions. Regioselectivity and stereoselectivity influence products.
@@ -896,6 +906,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify one competing reaction and explain how the chosen conditions affect selectivity.
 
 **Chemistry review:** Reaction predictions depend on substrate, reagent, solvent and competing functional groups. Do not claim a unique mechanism from the product alone.
+
+**Reproducibility record:** Retain the balanced equation, sample or input data, calibration details, units, assumptions and calculation steps for independent review.
 ## Chemistry · Day 07: Stereochemistry and biomolecular chemistry
 **Learning outcomes:** interpret stereoisomers and explain why three-dimensional structure matters.
 **Core study:** Enantiomers and diastereomers differ in their spatial relationships; biological systems can respond differently to stereoisomers.
@@ -916,6 +928,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Explain how solvent, temperature or receptor structure could change the observed stereochemical interaction.
 
 **Chemistry review:** Stereochemical assignment requires a stated convention and evidence. A predicted receptor interaction is not proof of a clinical or biological effect.
+
+**Reproducibility record:** Retain the balanced equation, sample or input data, calibration details, units, assumptions and calculation steps for independent review.
 ## Chemistry · Day 08: Analytical method validation
 **Learning outcomes:** evaluate calibration, selectivity, precision, accuracy and detection limits.
 **Core study:** Analytical methods require validation appropriate to intended use. Calibration range, blanks, controls, matrix effects and uncertainty matter.
@@ -936,6 +950,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify which validation criterion is most important for the intended decision and justify its acceptance range.
 
 **Chemistry review:** Validation is specific to the sample matrix and decision purpose. State the acceptance criteria and the method's limitations.
+
+**Reproducibility record:** Retain the balanced equation, sample or input data, calibration details, units, assumptions and calculation steps for independent review.
 ## Chemistry · Day 09: Environmental and green chemistry
 **Learning outcomes:** assess chemical processes through hazard, waste and lifecycle lenses.
 **Core study:** Green chemistry prioritises prevention, safer solvents, energy efficiency and renewable feedstocks where feasible. Hazard and exposure are related but distinct.
@@ -956,6 +972,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Recalculate the route under a different energy source or solvent-recovery assumption.
 
 **Chemistry review:** Green-chemistry metrics require consistent system boundaries. Disclose energy source, recovery, waste treatment and any excluded process stage.
+
+**Reproducibility record:** Retain the balanced equation, sample or input data, calibration details, units, assumptions and calculation steps for independent review.
 ## Chemistry · Day 10: Materials and polymer chemistry
 **Learning outcomes:** connect structure, processing and properties in materials.
 **Core study:** Polymer properties depend on chain architecture, molecular weight, crystallinity, crosslinking and additives.
@@ -976,6 +994,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare two processing conditions and explain how morphology changes the measured property.
 
 **Chemistry review:** Polymer properties vary with molecular weight, additives, processing and test conditions. Cite the exact grade and measurement standard.
+
+**Reproducibility record:** Retain the balanced equation, sample or input data, calibration details, units, assumptions and calculation steps for independent review.
 ## Chemistry · Day 11: Computational chemistry and data literacy
 **Learning outcomes:** interpret model outputs and understand limits of computational prediction.
 **Core study:** Molecular models depend on approximations, parameterisation and validation. Visualisation is not experimental proof.
@@ -996,6 +1016,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Repeat the calculation with a different model setting and explain whether the ranking is robust.
 
 **Chemistry review:** Computational predictions depend on model, parameterisation and conformational sampling. Treat relative energies as estimates requiring comparison with data.
+
+**Reproducibility record:** Retain the balanced equation, sample or input data, calibration details, units, assumptions and calculation steps for independent review.
 ## Chemistry · Day 12: Integrated analytical investigation
 **Learning outcomes:** design a safe, reproducible chemical investigation and communicate uncertainty.
 **Core study:** Chemical investigations require risk assessment, appropriate controls, traceable calculations, waste planning and transparent reporting.
@@ -1017,6 +1039,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify a control that would detect contamination, drift or sample-preparation bias.
 
 **Chemistry review:** Analytical results depend on sampling, preparation and matrix effects as well as instrument response. Preserve blanks, controls and raw records.
+
+**Reproducibility record:** Retain the balanced equation, sample or input data, calibration details, units, assumptions and calculation steps for independent review.
 ## Biology · Day 01: Molecular genetics and genome organisation
 **Learning outcomes:** explain genome structure, gene regulation and variation.
 **Core study:** Genomes include coding and non-coding regions, regulatory elements and structural variation. Gene expression depends on cellular context.
@@ -2340,6 +2364,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare the proposed route with an alternative that reduces steps or avoids a protecting group.
 
 **Chemistry review:** Reaction conditions may change selectivity and product distribution. Identify competing sites and do not overstate the generality of one example.
+
+**Reproducibility record:** Retain the balanced equation, sample or input data, calibration details, units, assumptions and calculation steps for independent review.
 ## Chemistry · Day 14: Spectroscopic identification of compounds: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of spectroscopic identification of compounds; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2366,6 +2392,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Explain what additional NMR or mass-spectrometric evidence would distinguish the candidate isomers.
 
 **Chemistry review:** Spectral assignments should be supported by multiple features and appropriate reference standards. State the uncertainty in each assignment.
+
+**Reproducibility record:** Retain the balanced equation, sample or input data, calibration details, units, assumptions and calculation steps for independent review.
 ## Chemistry · Day 15: Electrochemical cells and applications: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of electrochemical cells and applications; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2392,6 +2420,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Estimate how internal resistance changes terminal voltage as current increases.
 
 **Chemistry review:** Nernst calculations assume equilibrium at the electrode interface. Polarisation and internal resistance can change the voltage under current.
+
+**Reproducibility record:** Retain the balanced equation, sample or input data, calibration details, units, assumptions and calculation steps for independent review.
 ## Chemistry · Day 16: Chemical kinetics and rate laws: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of chemical kinetics and rate laws; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2418,6 +2448,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Test whether the selected kinetic model predicts an independent time point accurately.
 
 **Chemistry review:** Model selection should consider residuals and independent prediction, not only a high fit statistic.
+
+**Reproducibility record:** Retain the balanced equation, sample or input data, calibration details, units, assumptions and calculation steps for independent review.
 ## Chemistry · Day 17: Acid-base buffers and titration curves: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of acid-base buffers and titration curves; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2444,6 +2476,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare the predicted indicator endpoint with the equivalence point and explain the titration error.
 
 **Chemistry review:** Titration curves depend on concentration, temperature and activity. The equivalence point and indicator endpoint are not identical by definition.
+
+**Reproducibility record:** Retain the balanced equation, sample or input data, calibration details, units, assumptions and calculation steps for independent review.
 ## Chemistry · Day 18: Analytical calibration and validation: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of analytical calibration and validation; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2470,6 +2504,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Test a withheld calibration standard and report the prediction error.
 
 **Chemistry review:** Calibration uncertainty, blank variability and sample matrix all affect the final concentration. Report the validated range and decision threshold.
+
+**Reproducibility record:** Retain the balanced equation, sample or input data, calibration details, units, assumptions and calculation steps for independent review.
 ## Chemistry · Day 19: Green chemistry metrics and solvent selection: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of green chemistry metrics and solvent selection; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2496,6 +2532,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Compare solvent recovery with replacement and include energy and waste consequences.
 
 **Chemistry review:** Solvent sustainability depends on toxicity, recovery energy, volatility and process context. Avoid broad claims based on a single score.
+
+**Reproducibility record:** Retain the balanced equation, sample or input data, calibration details, units, assumptions and calculation steps for independent review.
 ## Chemistry · Day 20: Laboratory safety and reproducible reporting: Applied problem-solving and evidence review
 
 **Learning outcomes:** explain the principles of laboratory safety and reproducible reporting; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
@@ -2522,6 +2560,8 @@ Year 2 assumes the Year 1 foundations in each discipline. Each study day include
 **Further practice:** Identify one control that reduces risk and one record that supports reproducibility.
 
 **Chemistry review:** Laboratory safety requires a substance- and apparatus-specific assessment. This educational material does not authorise unsupervised chemical handling.
+
+**Reproducibility record:** Retain the balanced equation, sample or input data, calibration details, units, assumptions and calculation steps for independent review.
 ## Biology · Day 13: Human and comparative physiology: Advanced concept and worked method
 
 **Learning outcomes:** explain the principles of human and comparative physiology; choose and apply a suitable method; interpret the result; identify uncertainty, limitations and relevant ethical or safety considerations.
