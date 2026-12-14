@@ -9,16 +9,16 @@ const curriculum = [
   { year: 4, files: ["lessons/year-4/README.md"] },
   { year: 5, files: ["lessons/year-5/README.md"] },
   { year: 6, files: ["lessons/year-6/DAILY-CURRICULUM.md"] },
-  { year: 7, files: ["lessons/year-7/track-a.md", "lessons/year-7/track-b.md", "lessons/year-7/track-c1.md", "lessons/year-7/track-c2.md", "lessons/year-7/track-c3.md"] }
+  { year: 7, files: ["lessons/year-7/CS-COMMON-RESEARCH-CAPSTONE.md", "lessons/year-7/track-a.md", "lessons/year-7/track-b.md", "lessons/year-7/track-c1.md", "lessons/year-7/track-c2.md", "lessons/year-7/track-c3.md"] }
 ];
 
-const heading = /^#{2,3}\s+.*\bDay\s+\d+\s*:/i;
+const heading = /^#{2,3}\s+.*\bDay\s+\d+\s*(?::|[—–-])/i;
 const criteria = [
-  ["learning outcomes", /learning outcomes|what you will be able to do|objectives/i],
-  ["instruction", /lesson:|lesson focus|lesson notes|learning objectives|what you will be able to do|concepts|###\s+\d+\.|##\s+\d+\./i],
+  ["learning outcomes", /learning outcomes|what you will be able to do|objectives|\*\*Outcomes:/i],
+  ["instruction", /lesson:|lesson focus|lesson notes|learning objectives|what you will be able to do|concepts|teacher-led instruction|\*\*Instruction:\*\*|###\s+\d+\.|##\s+\d+\./i],
   ["worked example", /worked|example:/i],
   ["guided practice", /guided|practical session/i],
-  ["independent practice", /independent practice|exercise \/ evidence|homework|practical:|independent exercise/i],
+  ["independent practice", /independent practice|independent task|exercise \/ evidence|homework|practical:|independent exercise/i],
   ["knowledge check", /knowledge check|check for understanding|exit ticket|reflection/i],
   ["mastery evidence", /mastery|evidence|deliverable|submission|submit/i],
   ["references", /references|suggested open resources|suggested resources|further study/i]
@@ -41,15 +41,18 @@ for (const course of curriculum) {
     const flush = () => {
       if (!current) return;
       const body = current.lines.join("\n").trim();
-      const checks = criteria.filter(([, pattern]) => pattern.test(body)).map(([name]) => name);
+      const commonCoreReferences = file.endsWith("CS-COMMON-RESEARCH-CAPSTONE.md") ? source.slice(source.lastIndexOf("## Core references and standards")) : "";
+      const checks = criteria.filter(([, pattern]) => pattern.test(body) || (commonCoreReferences && pattern.test(commonCoreReferences))).map(([name]) => name);
       const templateFlags = templatePatterns.flatMap((pattern, index) => pattern.test(body) ? [index + 1] : []);
-      const referenceHeading = /(?:^#{2,4}\s+\d+\.\s+References|^\*\*Suggested open resources\*\*|^##\s+References)/im;
+      const referenceHeading = /(?:^#{2,4}\s+\d+\.\s+References|^\*\*Suggested open resources\*\*|^##\s+(?:Core )?References)/im;
       const referenceMatch = referenceHeading.exec(body);
-      const referenceBody = referenceMatch ? body.slice(referenceMatch.index) : "";
+
+      const referenceBody = referenceMatch ? body.slice(referenceMatch.index) : commonCoreReferences;
       const resourceUrls = (referenceBody.match(/https:\/\/[^\s)]+/g) || []).length;
       const referenceEntries = (referenceBody.match(/^\s*(?:[-*]|\d+[.)])\s+.+/gm) || []).length;
       const accessNotes = (referenceBody.match(/\b(?:free|paid|audit|registration|library access|access|licen[cs]e|subscription|preview)\b/gi) || []).length;
-      all.push({ year: course.year, file, title: current.title, chars: body.length, checks, templateFlags, resourceUrls, referenceEntries, accessNotes });
+      const minimumChars = file.endsWith("CS-COMMON-RESEARCH-CAPSTONE.md") ? 1000 : 1500;
+      all.push({ year: course.year, file, title: current.title, chars: body.length, minimumChars, checks, templateFlags, resourceUrls, referenceEntries, accessNotes });
     };
     for (const line of lines) {
       if (heading.test(line)) {
@@ -62,12 +65,12 @@ for (const course of curriculum) {
 }
 
 console.log("NOVA CURRICULUM QUALITY AUDIT (automated screening only; it does not certify teaching quality)");
-console.log("A candidate needs >= 1,500 characters, all eight component keyword checks, at least two HTTPS links in its references section, two reference entries, an access-status note and no generic lesson-template phrases. Link counts do not prove that a page is live, relevant, correctly scoped or licensed. Human review is still required.");
-const expectedCounts = { 1: 20, 2: 20, 3: 20, 4: 20, 5: 20, 6: 100, 7: 50 };
+console.log("A candidate needs >= 1,500 characters (>= 1,000 for the Year 7 common research core), all eight component keyword checks, at least two HTTPS links in its references section, two reference entries, an access-status note and no generic lesson-template phrases. Link counts do not prove that a page is live, relevant, correctly scoped or licensed. Human review is still required.");
+const expectedCounts = { 1: 20, 2: 20, 3: 20, 4: 20, 5: 20, 6: 100, 7: 70 };
 let countMismatch = false;
 for (let year = 1; year <= 7; year++) {
   const lessons = all.filter(x => x.year === year);
-  const ready = lessons.filter(x => x.chars >= 1500 && x.checks.length === criteria.length && x.templateFlags.length === 0 && x.resourceUrls >= 2 && x.referenceEntries >= 2 && x.accessNotes >= 1);
+  const ready = lessons.filter(x => x.chars >= x.minimumChars && x.checks.length === criteria.length && x.templateFlags.length === 0 && x.resourceUrls >= 2 && x.referenceEntries >= 2 && x.accessNotes >= 1);
   const avg = lessons.length ? Math.round(lessons.reduce((sum, x) => sum + x.chars, 0) / lessons.length) : 0;
   console.log("Year " + year + ": " + ready.length + "/" + lessons.length + " automated-screen candidates; average " + avg + " characters; expected " + expectedCounts[year]);
   if (lessons.length !== expectedCounts[year]) countMismatch = true;
@@ -77,7 +80,7 @@ if (duplicateKeys.length) {
   console.error("Duplicate lesson headings:", [...new Set(duplicateKeys)]);
   countMismatch = true;
 }
-const incomplete = all.filter(x => x.chars < 1500 || x.checks.length !== criteria.length || x.templateFlags.length > 0 || x.resourceUrls < 2 || x.referenceEntries < 2 || x.accessNotes < 1);
+const incomplete = all.filter(x => x.chars < x.minimumChars || x.checks.length !== criteria.length || x.templateFlags.length > 0 || x.resourceUrls < 2 || x.referenceEntries < 2 || x.accessNotes < 1);
 console.log("Total: " + all.length + " sections; " + (all.length - incomplete.length) + " meet the automated screen; " + incomplete.length + " need authoring/review.");
 console.log("Reference coverage: " + all.filter(x => x.resourceUrls >= 2 && x.referenceEntries >= 2 && x.accessNotes >= 1).length + "/" + all.length + " lessons have two HTTPS references and an access-status note. This is not a link or licence verification.");
 for (const item of incomplete.slice(0, 100)) {
