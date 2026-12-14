@@ -1,12 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-export default function PronunciationPractice({ languageLabel = 'language' }) {
+export default function PronunciationPractice({ languageLabel = 'language', languageCode = 'fr-FR' }) {
   const recorderRef = useRef(null);
   const streamRef = useRef(null);
   const chunksRef = useRef([]);
   const [status, setStatus] = useState('idle');
   const [recordingUrl, setRecordingUrl] = useState('');
   const [error, setError] = useState('');
+  const [practiceText, setPracticeText] = useState('');
+  const [speechStatus, setSpeechStatus] = useState('');
 
   useEffect(() => () => {
     try {
@@ -14,7 +16,27 @@ export default function PronunciationPractice({ languageLabel = 'language' }) {
     } catch {}
     streamRef.current?.getTracks().forEach(track => track.stop());
     if (recordingUrl) URL.revokeObjectURL(recordingUrl);
+    if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel();
   }, [recordingUrl]);
+
+  const speakPracticeText = () => {
+    setSpeechStatus('');
+    if (!practiceText.trim()) {
+      setSpeechStatus('Enter or paste a short phrase from the lesson first.');
+      return;
+    }
+    if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+      setSpeechStatus('This browser does not provide speech playback. Continue with instructor audio or unrecorded speaking practice.');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(practiceText.trim());
+    utterance.lang = languageCode;
+    utterance.onstart = () => setSpeechStatus('Playing with a device-generated voice. Voice availability and pronunciation quality vary by device.');
+    utterance.onend = () => setSpeechStatus('Playback finished. Compare with an educator-approved model where available.');
+    utterance.onerror = () => setSpeechStatus('Speech playback is unavailable for this language on this device.');
+    window.speechSynthesis.speak(utterance);
+  };
 
   const startRecording = async () => {
     setError('');
@@ -69,6 +91,13 @@ export default function PronunciationPractice({ languageLabel = 'language' }) {
     <section className="panel pronunciation-practice" aria-labelledby="pronunciation-practice-title">
       <div className="panel-title" id="pronunciation-practice-title">Speaking practice <span>Optional · {languageLabel}</span></div>
       <p>Record a short practice response and replay it. This tool does not score pronunciation, send audio to Nova, or upload recordings. Your recording stays in this browser session only; discard it when finished.</p>
+      <div className="device-speech-practice">
+        <label htmlFor="nova-language-practice-text">Phrase to practise ({languageLabel})</label>
+        <textarea id="nova-language-practice-text" rows="2" value={practiceText} onChange={event => setPracticeText(event.target.value)} placeholder="Paste a short phrase from this lesson"/>
+        <div className="pronunciation-controls"><button className="secondary" onClick={speakPracticeText}>Play device-generated speech</button><button className="text-button" onClick={() => { window.speechSynthesis?.cancel(); setSpeechStatus('Playback stopped.'); }}>Stop playback</button></div>
+        {speechStatus && <p className="api-footnote" role="status">{speechStatus}</p>}
+        <p className="api-footnote">This is browser/device speech synthesis, not a verified native-speaker recording or pronunciation assessment. Voice support varies by device.</p>
+      </div>
       <div className="pronunciation-controls">
         {status !== 'recording' && <button className="secondary" onClick={startRecording} disabled={status === 'processing'}>Start recording</button>}
         {status === 'recording' && <button className="primary" onClick={stopRecording}>Stop recording</button>}
