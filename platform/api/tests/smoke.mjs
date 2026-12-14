@@ -208,6 +208,9 @@ try {
   const catalogue = await request("/api/courses");
   const listedCourse = catalogue.courses?.find(course => course.id === courseId);
   assert(listedCourse?.lessons?.some(item => item.title === "Integration lesson"), "Published programme and its lessons are missing from the public catalogue.");
+  assert(listedCourse.lessons.every(item => !Object.prototype.hasOwnProperty.call(item, "body")), "The public catalogue must not send full lesson bodies before a learner opens a programme.");
+  const detailedCourse = await request(`/api/courses/${courseId}`);
+  assert(detailedCourse.course?.lessons?.some(item => item.id === lesson.lesson.id && item.body === "Test lesson body."), "The course-detail endpoint must return the full published lesson body.");
   await request(`/api/courses/${courseId}/enroll`, { method: "POST", token: learnerToken });
   const enrolledForumSpaces = await request('/api/forums', { token: learnerToken });
   assert(enrolledForumSpaces.categories?.some(item => item.slug === courseForumSlug), 'Enrolled learners must see their course discussion space.');
