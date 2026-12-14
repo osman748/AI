@@ -32,6 +32,8 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **Instructor extension:** Ask learners to repeat the uncertainty calculation with a calibration offset and explain why taking more readings does not remove systematic bias. Require them to report the measurement range and traceability of the reference instrument.
 
 **Physics review:** State the measurement model, unit system and uncertainty convention. Distinguish instrument resolution, calibration bias and repeatability before interpreting the final number.
+
+**Reproducibility check:** Record the equations, units, input values, coordinate convention and uncertainty assumptions.
 ## Day 2: One-dimensional motion and graphs
 
 **Learning outcomes.** Interpret position, displacement, velocity and acceleration; read motion graphs; use constant-acceleration equations with consistent sign conventions.
@@ -59,6 +61,8 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **Instructor extension:** Ask learners to differentiate the position function and integrate the velocity graph, then compare both routes. Discuss sign conventions and why the area under a velocity curve is displacement rather than total distance.
 
 **Physics review:** Keep the sign convention visible on each graph and distinguish displacement from distance. State whether the motion is one-dimensional and how the time origin is chosen.
+
+**Reproducibility check:** Record the equations, units, input values, coordinate convention and uncertainty assumptions.
 ## Day 3: Vectors and two-dimensional motion
 
 **Learning outcomes.** Resolve vectors into components; add vectors; model projectile motion; distinguish horizontal and vertical motion.
@@ -86,6 +90,8 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **Instructor extension:** Change the launch angle while keeping speed fixed and compare range and maximum height. Ask learners to state which conclusions depend on equal launch and landing heights and negligible air resistance.
 
 **Physics review:** State the launch and landing heights and whether air resistance is neglected. The ideal projectile equations are not a universal model for every object or speed.
+
+**Reproducibility check:** Record the equations, units, input values, coordinate convention and uncertainty assumptions.
 ## Day 4: Newton's laws and free-body diagrams
 
 **Learning outcomes.** State Newton's three laws; draw free-body diagrams; apply ΣF = ma; distinguish action-reaction pairs from balanced forces.
@@ -113,6 +119,8 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **Instructor extension:** Compare the same object on two incline angles and identify the threshold for impending motion. Ask learners to justify the friction direction from the tendency of relative motion.
 
 **Physics review:** Include all real forces and justify the friction direction. A free-body diagram is the starting point for the model, not a decorative sketch.
+
+**Reproducibility check:** Record the equations, units, input values, coordinate convention and uncertainty assumptions.
 ## Day 5: Friction, circular motion and constraints
 
 **Learning outcomes.** Distinguish static and kinetic friction; calculate centripetal acceleration; analyse constrained motion; avoid treating centripetal force as an additional interaction.
@@ -140,6 +148,8 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **Instructor extension:** Compare the required centripetal force with the maximum static friction available. Ask learners to identify the speed at which the object can no longer follow the circular path.
 
 **Physics review:** State the constraint and available friction force. The circular-motion equation describes the net radial force, not an additional force.
+
+**Reproducibility check:** Record the equations, units, input values, coordinate convention and uncertainty assumptions.
 ## Day 6: Work, energy and power
 
 **Learning outcomes.** Calculate work by a constant force; use kinetic and potential energy; apply conservation of energy; interpret power and efficiency.
@@ -167,6 +177,8 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **Instructor extension:** Compare a constant force with a position-dependent force over the same displacement. Ask learners to explain why the area under the force–displacement graph gives work and how negative work changes mechanical energy.
 
 **Physics review:** Identify the system and any non-conservative work. Energy conservation must include transfers across the chosen boundary.
+
+**Reproducibility check:** Record the equations, units, input values, coordinate convention and uncertainty assumptions.
 ## Day 7: Momentum, impulse and collisions
 
 **Learning outcomes.** Define momentum and impulse; apply momentum conservation; distinguish elastic and inelastic collisions; analyse external impulse.
@@ -194,6 +206,8 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **Instructor extension:** Compare a collision in which objects stick together with one in which they rebound. Require a momentum diagram before and after impact and a clear statement of the external impulse assumption.
 
 **Physics review:** State the external impulse assumption and distinguish momentum conservation from kinetic-energy conservation.
+
+**Reproducibility check:** Record the equations, units, input values, coordinate convention and uncertainty assumptions.
 ## Day 8: Rotational motion and torque
 
 **Learning outcomes.** Relate angular and linear quantities; calculate torque; apply rotational dynamics; interpret moment of inertia.
@@ -221,6 +235,8 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **Instructor extension:** Ask learners to calculate torque about a second pivot and explain why equilibrium is independent of the chosen reference point when all forces are included.
 
 **Physics review:** Identify the axis and moment arm for every force. Rotational equilibrium depends on the complete torque balance.
+
+**Reproducibility check:** Record the equations, units, input values, coordinate convention and uncertainty assumptions.
 ## Day 9: Gravitation and orbital motion
 
 **Learning outcomes.** Apply Newton's law of gravitation; distinguish gravitational field from force; model circular orbits; explain why orbital motion is continuous free fall.
@@ -248,6 +264,8 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **Instructor extension:** Compare two orbital radii and explain how orbital period changes. Ask learners to distinguish gravitational force, field strength and potential energy.
 
 **Physics review:** State the orbit shape and central-mass approximation. The circular-orbit result should not be applied unchanged to every trajectory.
+
+**Reproducibility check:** Record the equations, units, input values, coordinate convention and uncertainty assumptions.
 ## Day 10: Fluids, pressure and buoyancy
 
 **Learning outcomes.** Calculate pressure; apply hydrostatic pressure; use Archimedes' principle; distinguish density from specific weight.
@@ -275,6 +293,8 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **Instructor extension:** Compare an object with average density below and above the fluid density. Ask learners to identify the displaced volume and explain why buoyancy equals the weight of displaced fluid.
 
 **Physics review:** State fluid density and depth reference. Hydrostatic pressure and buoyancy models assume the relevant fluid is at rest.
+
+**Reproducibility check:** Record the equations, units, input values, coordinate convention and uncertainty assumptions.
 ## Day 11: Oscillations, simple harmonic motion and waves
 
 **Learning outcomes.** Describe periodic motion; use amplitude, period and frequency; relate restoring force to simple harmonic motion; interpret wave speed.
@@ -302,6 +322,8 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **Instructor extension:** Compare a pendulum's period at small and larger amplitudes and discuss when the small-angle approximation begins to fail. Ask learners to track total mechanical energy.
 
 **Physics review:** State the small-angle and linear-restoring assumptions. Real damping and nonlinear motion can change the predicted period.
+
+**Reproducibility check:** Record the equations, units, input values, coordinate convention and uncertainty assumptions.
 ## Day 12: Sound, resonance and wave behaviour
 
 **Learning outcomes.** Relate sound frequency to pitch and amplitude to intensity; calculate wave behaviour; explain resonance, standing waves and Doppler shift qualitatively.
@@ -329,6 +351,8 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **Instructor extension:** Ask learners to predict how changing string tension or length shifts the allowed standing-wave frequencies. Include the distinction between a driven resonance and a free normal mode.
 
 **Physics review:** Identify the boundary conditions and medium properties. A standing-wave pattern depends on the physical constraints at both ends.
+
+**Reproducibility check:** Record the equations, units, input values, coordinate convention and uncertainty assumptions.
 ## Day 13: Temperature, heat and thermal expansion
 
 **Learning outcomes.** Distinguish temperature from heat transfer; convert temperature scales; calculate thermal expansion; interpret specific heat capacity.
@@ -356,6 +380,8 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **Instructor extension:** Compare two materials with different expansion coefficients and explain how a constrained joint can develop thermal stress. State why the free-expansion formula is not enough for a restrained structure.
 
 **Physics review:** State whether expansion is free or constrained. Thermal stress requires a model of the restraint and material response.
+
+**Reproducibility check:** Record the equations, units, input values, coordinate convention and uncertainty assumptions.
 ## Day 14: First law of thermodynamics and heat engines
 
 **Learning outcomes.** Apply energy conservation to thermal systems; distinguish heat and work; interpret internal energy; calculate ideal efficiency limits.
@@ -383,6 +409,8 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **Instructor extension:** Compare an idealised cycle with one including friction and finite temperature differences. Ask learners to identify entropy generation and why it reduces useful work.
 
 **Physics review:** Define the cycle boundary and reservoir temperatures. Real heat engines generate entropy and have additional losses.
+
+**Reproducibility check:** Record the equations, units, input values, coordinate convention and uncertainty assumptions.
 ## Day 15: Electrostatics and electric fields
 
 **Learning outcomes.** Apply Coulomb's law; distinguish electric force from electric field; use superposition; interpret electric potential energy and voltage.
@@ -410,6 +438,8 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **Instructor extension:** Ask learners to compare field superposition with potential superposition and explain why one is vector addition and the other scalar addition.
 
 **Physics review:** Keep charge signs and vector directions explicit. Field lines are a visual aid and do not represent particle trajectories.
+
+**Reproducibility check:** Record the equations, units, input values, coordinate convention and uncertainty assumptions.
 ## Day 16: Electric potential, current and DC circuits
 
 **Learning outcomes.** Relate voltage, current and resistance; apply Ohm's law; analyse series and parallel circuits; use Kirchhoff's rules.
@@ -437,6 +467,8 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **Instructor extension:** Introduce a battery internal resistance and calculate terminal voltage at two currents. Ask learners to distinguish emf from terminal potential difference.
 
 **Physics review:** State ideal-circuit assumptions and distinguish emf from terminal voltage. Internal resistance changes the measured output under load.
+
+**Reproducibility check:** Record the equations, units, input values, coordinate convention and uncertainty assumptions.
 ## Day 17: Magnetism and magnetic forces
 
 **Learning outcomes.** Interpret magnetic fields; calculate force on a moving charge or current-carrying wire; apply direction rules; explain the role of magnetic flux.
@@ -464,6 +496,8 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **Instructor extension:** Reverse the current and then reverse the magnetic field separately. Ask learners to predict the force direction in each case using a consistent coordinate system.
 
 **Physics review:** Define current direction and magnetic-field orientation. Use a right-handed coordinate system consistently.
+
+**Reproducibility check:** Record the equations, units, input values, coordinate convention and uncertainty assumptions.
 ## Day 18: Electromagnetic induction and alternating current
 
 **Learning outcomes.** Explain Faraday's law and Lenz's law; calculate induced emf; distinguish AC from DC; connect induction to generators and transformers.
@@ -491,6 +525,8 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **Instructor extension:** Compare the induced emf for a faster flux change and a larger coil. Ask learners to explain the sign using Lenz's law and the energy-conservation interpretation.
 
 **Physics review:** State the loop orientation and flux convention. Induced emf opposes the change in flux, not necessarily the field itself.
+
+**Reproducibility check:** Record the equations, units, input values, coordinate convention and uncertainty assumptions.
 ## Day 19: Geometrical optics and image formation
 
 **Learning outcomes.** Apply reflection and refraction laws; use the thin-lens equation; distinguish real and virtual images; interpret magnification.
@@ -518,6 +554,8 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **Instructor extension:** Change object distance across the focal point and ask learners to predict the transition from real to virtual image. Require a ray diagram before applying the lens equation.
 
 **Physics review:** State the lens sign convention and paraxial assumption. Lens equations do not include every aberration or finite-aperture effect.
+
+**Reproducibility check:** Record the equations, units, input values, coordinate convention and uncertainty assumptions.
 ## Day 20: Physics modelling capstone
 
 **Learning outcomes.** Define a physical system; select governing principles; derive and test a model; report uncertainty, assumptions and safety limits.
@@ -545,3 +583,5 @@ This first-year pathway builds a quantitative model of the physical world, from 
 **Instructor extension:** Ask learners to identify the single assumption with the largest effect on the prediction and propose a measurement that could test it. The capstone should separate simulated from measured data.
 
 **Physics review:** Separate measured values, simulated values and theoretical predictions. Report model limits and uncertainty rather than claiming false precision.
+
+**Reproducibility check:** Record the equations, units, input values, coordinate convention and uncertainty assumptions.
