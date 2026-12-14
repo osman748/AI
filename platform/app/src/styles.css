@@ -178,3 +178,7 @@
 .moderation-attachments{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
 .moderation-attachments b{font-size:10px;color:#49665b}
 .moderation-attachments .text-button{font-size:10px;text-decoration:underline}
+
+
+.moderation-state{border-left:3px solid #668c7a;background:#f1f7f3;padding:9px 12px;border-radius:4px;font-size:11px;color:#385e4b}
+.moderation-returned{border-left:3px solid #b27a43;background:#fbf4ec;padding:9px 12px;border-radius:4px;font-size:11px;color:#76512e}
