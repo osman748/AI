@@ -36,6 +36,8 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence and critique:** Submit the levels-of-analysis diagram and identify one cross-level inference that would be invalid.
 
+**Inference check:** State the level of analysis for every variable and conclusion. Cross-level mechanisms require evidence that links individual behaviour, organisational processes and structural conditions.
+
 ## Day 02: Classical social thought: Marx, Weber and Durkheim
 
 **Learning outcomes:** Compare classical accounts of capitalism, authority, social integration and modernity; contextualise concepts and their limits.
@@ -59,6 +61,8 @@ Social-science claims must identify the population, unit of analysis, time perio
 **Extended analytical application — classical theory:** Compare Marxian, Weberian and Durkheimian explanations of a labour or education issue. Identify each theorist's key concepts, explanatory mechanism and unit of analysis, then test which evidence would support or challenge each account. **Validation:** Treat the theories as distinct analytical traditions, not interchangeable labels or complete explanations of every society.
 
 **Evidence and critique:** Submit the theory comparison and a table of concepts, mechanisms and evidence. Explain one limitation of each account.
+
+**Theory check:** Attribute each concept accurately and distinguish the theorist's own argument from later interpretations. No single classical theory explains every social context.
 
 ## Day 03: Contemporary, feminist and postcolonial social theory
 
@@ -84,6 +88,8 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence and critique:** Submit the framework comparison and identify whose experience or institution is underrepresented.
 
+**Critical-method check:** Explain the historical context and scope of each framework. Do not use a broad identity label as a substitute for examining institutions, power and lived experience.
+
 ## Day 04: Culture, socialisation, identity and everyday life
 
 **Learning outcomes:** Explain norms, values, symbols and socialisation; analyse identity formation and cultural change; distinguish ethnocentrism from contextual analysis.
@@ -107,6 +113,8 @@ Social-science claims must identify the population, unit of analysis, time perio
 **Extended analytical application — socialisation and identity:** Map how family, school, peers, media and institutions shape identity across a life stage. Compare an individual's account with a broader survey or ethnographic finding and explain how identity can be negotiated rather than simply imposed. **Validation:** Do not infer a person's identity or beliefs from group membership alone.
 
 **Evidence and critique:** Submit the socialisation map and compare individual and population evidence. Avoid assuming group membership determines identity.
+
+**Interpretation check:** Identity is negotiated across contexts and may change over time. Avoid treating a single interview or survey response as a permanent description of a person.
 
 ## Day 05: Institutions, organisations and social change
 
@@ -132,6 +140,8 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence and critique:** Submit the formal/informal institution comparison and identify an accountability mechanism.
 
+**Institutional check:** Formal rules and informal practices may diverge. Use evidence from implementation, resource allocation and accountability rather than relying on policy text alone.
+
 ## Day 06: Stratification, class, gender and social inequality
 
 **Learning outcomes:** Distinguish absolute and relative inequality; analyse class, status and power; evaluate measures and explanations of stratification.
@@ -155,6 +165,8 @@ Social-science claims must identify the population, unit of analysis, time perio
 **Extended analytical application — inequality:** Build a table comparing income, education or service access across groups and explain how class, gender and other dimensions intersect. Identify the denominator, time period and category definitions, then explain what an average hides. **Validation:** Do not treat social categories as natural or exhaustive and avoid making individual-level claims from group statistics.
 
 **Evidence and critique:** Submit the inequality table with denominator and category notes. Explain one limitation of the measure.
+
+**Measurement check:** Group categories and inequality indicators are constructed and context-dependent. Explain missing groups, intersectional variation and the risk of ecological inference.
 
 ## Day 07: Population, migration, urbanisation and social change
 
@@ -180,6 +192,8 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence and critique:** Submit the demographic interpretation and migration-flow calculation. State the time period and population base.
 
+**Demographic check:** Distinguish stocks from flows and net from gross migration. A population pyramid is a snapshot, not a complete causal explanation of demographic change.
+
 ## Day 08: Economics, scarcity and resource allocation
 
 **Learning outcomes:** Explain opportunity cost, incentives and marginal reasoning; distinguish positive from normative claims; analyse resource allocation.
@@ -203,6 +217,8 @@ Social-science claims must identify the population, unit of analysis, time perio
 **Extended analytical application — scarcity and allocation:** Use a simple household or public-budget example to compare opportunity cost, marginal trade-offs and distributional effects. Explain how resource allocation changes when information, power or market access is unequal. **Validation:** Economic models depend on assumptions about preferences, constraints and institutions; state which assumptions are being simplified.
 
 **Evidence and critique:** Submit the opportunity-cost calculation and assumptions. Explain who bears the cost under the alternative allocation.
+
+**Model check:** Opportunity-cost and market models simplify institutions and power. State whose preferences and constraints are represented and whose are omitted.
 
 ## Day 09: Markets, labour and the social organisation of work
 
@@ -228,6 +244,8 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence and critique:** Submit the labour-market comparison and model critique. Distinguish observed gaps from causal explanations.
 
+**Labour-market check:** Wage and employment outcomes reflect selection, bargaining, institutions and unpaid work. Do not interpret a raw difference as a causal penalty or premium.
+
 ## Day 10: Politics, power, governance and citizenship
 
 **Learning outcomes:** Distinguish state, government and governance; analyse legitimacy, accountability and participation; compare formal and informal power.
@@ -251,6 +269,8 @@ Social-science claims must identify the population, unit of analysis, time perio
 **Extended analytical application — political power:** Map formal authority, informal influence, accountability and citizen participation in a policy process. Compare pluralist, elite and institutional explanations and identify what evidence would distinguish them. **Validation:** A constitutional role does not prove effective control; use documented decisions and resource flows.
 
 **Evidence and critique:** Submit the power map and evidence comparison. Identify what documented information would test each explanation.
+
+**Power check:** Distinguish formal authority, agenda control, resource control and informal influence. A public statement does not establish who made or enforced a decision.
 
 ## Day 11: Social movements, collective action and civil society
 
@@ -276,6 +296,8 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence and critique:** Submit the movement comparison and participation-measure note. Explain the limits of public visibility.
 
+**Collective-action check:** Participation, membership, support and online visibility are different constructs. State which one your data actually measure.
+
 ## Day 12: Public policy, development and programme evaluation
 
 **Learning outcomes:** Trace policy design and implementation; distinguish outputs, outcomes and impacts; assess causal claims in evaluation.
@@ -299,6 +321,8 @@ Social-science claims must identify the population, unit of analysis, time perio
 **Extended analytical application — development and policy:** Construct a theory of change for a local development intervention. Identify inputs, activities, outputs, outcomes, external conditions and unintended effects, then choose indicators that reflect the intended beneficiaries. **Validation:** A programme's stated goal is not evidence of impact; specify how outcomes would be measured.
 
 **Evidence and critique:** Submit the theory of change and indicator table. Distinguish outputs from outcomes and impacts.
+
+**Evaluation check:** Explain the assumptions linking outputs to outcomes and how external conditions may affect attribution. A plausible theory of change still needs evidence.
 
 ## Day 13: Research questions, concepts and theory-to-measurement
 
@@ -324,6 +348,8 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence and critique:** Submit the concept/indicator table and validity argument. Identify what the measure does not capture.
 
+**Operationalisation check:** Show how each indicator represents a dimension of the concept and where it may misclassify people or behaviours.
+
 ## Day 14: Sampling, surveys and quantitative measurement
 
 **Learning outcomes:** Compare probability and non-probability sampling; explain sampling error and non-response; design clear, ethical survey items.
@@ -347,6 +373,8 @@ Social-science claims must identify the population, unit of analysis, time perio
 **Extended analytical application — sampling:** Design a sample for a defined population and compare probability, stratified and purposive approaches. Calculate a simple sample proportion and explain how coverage, non-response and clustering affect uncertainty. **Validation:** State the sampling frame and unit of analysis; a large convenience sample does not become representative by size alone.
 
 **Evidence and critique:** Submit the sampling plan and sample estimate. Explain coverage, non-response and design limitations.
+
+**Sampling check:** State the population, frame, selection probability and non-response process. Convenience sampling cannot support population inference without additional assumptions.
 
 ## Day 15: Qualitative interviews, ethnography and interpretive analysis
 
@@ -372,6 +400,8 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence and critique:** Submit the interview guide and reflexivity note. Do not present fictional material as real fieldwork.
 
+**Ethics check:** Protect identities and avoid coercion. Participant quotations and contextual details can identify people even when names are removed.
+
 ## Day 16: Mixed methods, triangulation and comparative case studies
 
 **Learning outcomes:** Explain mixed-methods integration; distinguish triangulation from simple repetition; compare cases with explicit selection logic.
@@ -395,6 +425,8 @@ Social-science claims must identify the population, unit of analysis, time perio
 **Extended analytical application — mixed methods:** Combine a descriptive survey pattern with interview themes in a joint display. Identify convergence, divergence and a question that neither method answers alone. **Validation:** Explain how the methods are integrated and why the sample and timing support the combined interpretation.
 
 **Evidence and critique:** Submit the joint display and explain one convergence and one divergence between methods.
+
+**Integration check:** Explain how sample composition, timing and question wording affect the combined interpretation. Mixed methods do not automatically remove the limitations of either method.
 
 ## Day 17: Descriptive statistics, probability and uncertainty
 
@@ -420,6 +452,8 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence and critique:** Submit the descriptive summary and outlier comparison. Explain the chosen measure of centre and spread.
 
+**Statistics check:** Match summary measures to distribution shape and measurement scale. Outliers may be errors, rare cases or substantively important observations.
+
 ## Day 18: Inference, regression and causal reasoning
 
 **Learning outcomes:** Interpret confidence intervals and hypothesis tests; read regression coefficients; distinguish association from causal effect.
@@ -444,6 +478,8 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Evidence and critique:** Submit the causal diagram and regression interpretation. Identify assumptions that remain unverified.
 
+**Causal check:** A regression coefficient is conditional on the model and adjustment set. Identify unmeasured confounders and avoid conditioning on mediators or colliders without justification.
+
 ## Day 19: Research ethics, reproducibility and data governance
 
 **Learning outcomes:** Apply consent, confidentiality and harm minimisation; document analytic decisions; understand open data and privacy limits.
@@ -467,6 +503,8 @@ Social-science claims must identify the population, unit of analysis, time perio
 **Extended analytical application — ethics and governance:** Review a hypothetical public-data project for consent, privacy, re-identification, data provenance, reproducibility and community harm. Propose access controls and a retention plan. **Release gate:** Human-participant recruitment or identifiable data collection requires appropriate ethics review and consent.
 
 **Evidence and critique:** Submit the ethics review and data-management plan. Identify approval and consent requirements.
+
+**Data-governance check:** Public availability does not remove privacy risk. State lawful basis, retention, access and secondary-use controls.
 
 ## Day 20: Integrated social-science investigation and oral defence
 
@@ -518,3 +556,5 @@ OpenStax Introduction to Sociology 3e is the principal sociology spine. OpenStax
 **Extended analytical application — integrated inquiry:** Develop a research question on a social issue and link theory, concepts, sources, method and analysis. Present an alternative explanation and a clear statement of what the evidence cannot establish. **Validation:** Separate descriptive findings, causal claims and normative recommendations.
 
 **Evidence and critique:** Submit the research question, method, alternative explanation and limitation statement.
+
+**Research-integrity check:** Label the evidence type behind each statement and explain what additional data would be required for a stronger conclusion.
