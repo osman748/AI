@@ -198,7 +198,6 @@ try {
   assert(!unassignedForumSpaces.categories?.some(item => item.slug === courseForumSlug), "Unassigned instructors must not discover another instructor's course discussion space.");
   const unassignedForumAccess = await fetch(base + "/api/forums/" + courseForumSlug + "/threads", { headers: { authorization: "Bearer " + unassignedInstructorToken } });
   assert(unassignedForumAccess.status === 403, "Unassigned instructors must not read another instructor's course discussions.");
-  await prisma.user.update({ where: { id: outsiderId }, data: { role: "LEARNER" } });
   assert(!forumSpaces.categories?.some(item => item.slug === courseForumSlug), 'Learners must not see course discussion spaces before enrolment.');
   const adminEnrollment = await prisma.enrollment.create({ data: { userId: learnerId, courseId } });
   const adminEnrollmentList = await request(`/api/admin/enrollments?courseId=${courseId}&status=ACTIVE&q=${encodeURIComponent(learnerEmail)}`, { token: adminToken });
