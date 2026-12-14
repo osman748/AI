@@ -537,6 +537,10 @@ app.post("/api/courses/:courseId/enroll", authenticate, asyncRoute(async (req, r
     if (!commonCore || commonCore.lessons.length !== 20) {
       return res.status(503).json({ error: "The Year 7 common-core curriculum is not fully available. Specialist enrolment is temporarily unavailable." });
     }
+    const commonCoreEnrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: req.user!.id, courseId: commonCore.id } }, select: { status: true } });
+    if (!commonCoreEnrollment || commonCoreEnrollment.status === "WITHDRAWN") {
+      return res.status(403).json({ error: "Enrol in the Year 7 common core before selecting a specialist studio." });
+    }
     const masteredCoreLessons = await prisma.lessonMastery.count({
       where: { userId: req.user!.id, lessonId: { in: commonCore.lessons.map(lesson => lesson.id) } }
     });
