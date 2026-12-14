@@ -37,7 +37,9 @@ It advances an interpretation, method, edition, archive analysis or evidence-bas
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Research question and interpretive contribution**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 02: Historiography and scholarly debate
+For **Research question and interpretive contribution**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 02: Historiography and scholarly debate
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain historiography and scholarly debate, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -68,7 +70,9 @@ It shows what is already known, where interpretations differ and how the project
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Historiography and scholarly debate**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 03: Theory selection and methodological fit
+For **Historiography and scholarly debate**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 03: Theory selection and methodological fit
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain theory selection and methodological fit, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -99,7 +103,9 @@ No. Frameworks illuminate selected dimensions and should be bounded by evidence 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Theory selection and methodological fit**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 04: Primary-source criticism and provenance
+For **Theory selection and methodological fit**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 04: Primary-source criticism and provenance
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain primary-source criticism and provenance, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -130,7 +136,9 @@ A primary source can be strategic, partial, mistaken or mediated. A complete res
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Primary-source criticism and provenance**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 05: Archival research and access strategy
+For **Primary-source criticism and provenance**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 05: Archival research and access strategy
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain archival research and access strategy, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -161,7 +169,9 @@ It affects the scope of the claim and may reflect appraisal, preservation or acc
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Archival research and access strategy**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 06: Oral history and community consent
+For **Archival research and access strategy**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 06: Oral history and community consent
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain oral history and community consent, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -192,7 +202,9 @@ Participants may change their wishes as context, risk and understanding evolve. 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Oral history and community consent**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 07: Textual editing and variant collation
+For **Oral history and community consent**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 07: Textual editing and variant collation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain textual editing and variant collation, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -223,7 +235,9 @@ Readers need to distinguish witness evidence from editor decisions and assess al
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Textual editing and variant collation**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 08: Translation and multilingual source handling
+For **Textual editing and variant collation**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 08: Translation and multilingual source handling
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain translation and multilingual source handling, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -254,7 +268,9 @@ A forced equivalence can impose a meaning not warranted by the source. A complet
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Translation and multilingual source handling**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 09: Close reading and evidence discipline
+For **Translation and multilingual source handling**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 09: Close reading and evidence discipline
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain close reading and evidence discipline, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -285,7 +301,9 @@ The writer must explain how the selected wording or form supports the interpreti
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Close reading and evidence discipline**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 10: Comparative and transnational method
+For **Close reading and evidence discipline**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 10: Comparative and transnational method
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain comparative and transnational method, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -316,7 +334,9 @@ Selection affects what can be inferred and prevents arbitrary similarity claims.
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Comparative and transnational method**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 11: Digital humanities and corpus construction
+For **Comparative and transnational method**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 11: Digital humanities and corpus construction
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain digital humanities and corpus construction, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -347,7 +367,9 @@ What is included and omitted shapes the pattern and limits generalisation. A com
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Digital humanities and corpus construction**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 12: Visual/material culture and image ethics
+For **Digital humanities and corpus construction**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 12: Visual/material culture and image ethics
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain visual/material culture and image ethics, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -378,7 +400,9 @@ They support provenance, interpretation, lawful reuse and future verification. A
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Visual/material culture and image ethics**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 13: Ethical research and positionality
+For **Visual/material culture and image ethics**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 13: Ethical research and positionality
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain ethical research and positionality, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -409,7 +433,9 @@ Researcher position affects access, interpretation, authority and accountability
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Ethical research and positionality**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 14: Argument architecture and chapter design
+For **Ethical research and positionality**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 14: Argument architecture and chapter design
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain argument architecture and chapter design, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -440,7 +466,9 @@ A dissertation is an argument, not a collection of unrelated essays. A complete 
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Argument architecture and chapter design**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 15: Citation, copyright and scholarly apparatus
+For **Argument architecture and chapter design**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 15: Citation, copyright and scholarly apparatus
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain citation, copyright and scholarly apparatus, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -471,7 +499,9 @@ It credits intellectual labour and allows readers to verify claims. A complete r
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Citation, copyright and scholarly apparatus**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 16: Public humanities and accessible outputs
+For **Citation, copyright and scholarly apparatus**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 16: Public humanities and accessible outputs
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain public humanities and accessible outputs, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -502,7 +532,9 @@ Accessible presentation can retain complexity while improving navigation, langua
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Public humanities and accessible outputs**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 17: Peer review and interpretive challenge
+For **Public humanities and accessible outputs**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 17: Peer review and interpretive challenge
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain peer review and interpretive challenge, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -533,7 +565,9 @@ The claim must fit the evidence; narrowing it is scholarly integrity, not failur
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Peer review and interpretive challenge**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 18: Dissertation synthesis and source audit
+For **Peer review and interpretive challenge**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 18: Dissertation synthesis and source audit
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain dissertation synthesis and source audit, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -564,7 +598,9 @@ Disclose the limitation, seek alternative evidence and narrow the claim rather t
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Dissertation synthesis and source audit**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 19: Seminar presentation and oral defence
+For **Dissertation synthesis and source audit**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 19: Seminar presentation and oral defence
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain seminar presentation and oral defence, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
@@ -595,7 +631,9 @@ A strong argument demonstrates awareness of alternatives and explains why its re
 - Additional primary material: peer-reviewed studies, official statistics, laws, standards, archival records or company documents must be cited with stable identifiers and access conditions.
 
 **Evidence to retain:**
-For **Seminar presentation and oral defence**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 20: Final thesis handover and public contribution
+For **Seminar presentation and oral defence**, retain the corpus and item register, stable archive identifiers, provenance and rights/consent notes, edition/translation decisions, annotated source extracts, interpretive memo, alternative reading, peer feedback and a complete citation trail. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 20: Final thesis handover and public contribution
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain final thesis handover and public contribution, apply an appropriate research or professional method and justify conclusions using traceable evidence and explicit limitations.
