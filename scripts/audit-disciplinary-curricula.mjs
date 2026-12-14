@@ -47,10 +47,10 @@ for (const pathway of pathways) {
     const template = generic.some(pattern => pattern.test(body));
     let outcome = null;
     if (pathway.discipline === "Social Sciences") {
-      const outcomeMatch = /### Learning outcomes\\s+([\\s\\S]*?)(?=\\n### )/i.exec(body);
-      const masteryMatch = /### Mastery evidence\\s+([\\s\\S]*?)(?=\\n### |$)/i.exec(body);
+      const outcomeMatch = /### Learning outcomes\s+([\s\S]*?)(?=\n### )/i.exec(body);
+      const masteryMatch = /### Mastery evidence\s+([\s\S]*?)(?=\n### |$)/i.exec(body);
       if (!outcomeMatch || !outcomeMatch[1].trim()) missing.push("topic-specific learning outcome");
-      else outcome = outcomeMatch[1].trim().replace(/\\s+/g, " ").toLowerCase();
+      else outcome = outcomeMatch[1].trim().replace(/\s+/g, " ").toLowerCase();
       if (!masteryMatch || !masteryMatch[1].trim() || /^undefined$/i.test(masteryMatch[1].trim())) missing.push("concrete mastery evidence and rubric");
     }
     lessons.push({ title: current.title, chars: body.length, missing, template, outcome });
