@@ -512,12 +512,13 @@ function AdminConsole({apiBase}){
   }catch(error){setMessage(error.message||'Role update failed.');setBusy(false);}
  };
  return <div className="admin-console">
-  <div className="page-intro"><div className="eyebrow">RESTRICTED ADMINISTRATION</div><h1>Admin console</h1><p>Manage account roles and review recent platform audit events. Access is enforced by the API, not the demo role switch.</p></div>
+  <div className="page-intro"><div className="eyebrow">RESTRICTED ADMINISTRATION</div><h1>Admin console</h1><p>Manage account roles, allocate instructors to academic programmes and review recent platform audit events. Instructor access is restricted to assigned programmes by the API.</p></div>
   {message&&<div className="feedback" role="status">{message}</div>}
   <section className="panel"><div className="panel-title">User accounts <span>{users.length} shown</span></div><div className="search-row"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search by name or email"/><button className="secondary" onClick={load} disabled={busy}>Search / refresh</button></div>
    {users.map(user=><div className="admin-course" key={user.id}><div><b>{user.name}</b><span>{user.email} · Joined {new Date(user.createdAt).toLocaleDateString()}</span></div><select aria-label={'Role for '+user.email} value={user.role} onChange={e=>changeRole(user.id,e.target.value)} disabled={busy}><option value="LEARNER">Learner</option><option value="INSTRUCTOR">Instructor</option><option value="ADMIN">Administrator</option></select></div>)}
    {!users.length&&!busy&&<p className="muted">No accounts match this search.</p>}
   </section>
+  <CourseInstructorAssignments apiBase={apiBase}/>
   <section className="panel" style={{marginTop:18}}><div className="panel-title">Recent audit events <span>{events.length} shown</span></div>
    {events.map(event=><div className="admin-course" key={event.id}><div><b>{event.action} · {event.entity}</b><span>{event.actor?.name||'System'} · {new Date(event.createdAt).toLocaleString()}</span>{event.entity==='SupportRequest'&&event.metadata&&<div className="support-ticket-detail"><strong>{event.metadata.category} · {event.metadata.subject}</strong><p>{event.metadata.message}</p><small>Ticket {event.entityId||''} · {event.actor?.email||''}</small></div>}</div><small>{event.entityId||''}</small></div>)}
    {!events.length&&!busy&&<p className="muted">No audit events recorded yet.</p>}
