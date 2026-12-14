@@ -131,7 +131,7 @@ try {
   const openapi = await request("/api/openapi.json");
   assert(openapi.openapi === "3.1.0" && openapi.info?.title === "Nova Learning Platform API", "The public OpenAPI endpoint must serve the Nova API contract.");
   const documentedOperations = Object.values(openapi.paths || {}).reduce((count, path) => count + Object.keys(path).filter(method => ["get", "post", "put", "patch", "delete"].includes(method)).length, 0);
-  assert(documentedOperations === 89, "The OpenAPI contract must document all 89 public and protected REST operations; found " + documentedOperations + ".");
+  assert(documentedOperations === 91, "The OpenAPI contract must document all 91 public and protected REST operations; found " + documentedOperations + ".");
 
   const readiness = await request("/api/health/ready");
   assert(readiness.features?.privateStorageVerified === true, "The API must verify its S3-compatible object-storage connection during startup.");
@@ -180,6 +180,15 @@ try {
   const instructorProgrammes = await request("/api/instructor/courses", { token: instructorToken });
   assert(instructorProgrammes.courses.some(item => item.id === courseId && item.instructorAssignments.some(assignment => assignment.instructor.id === instructorId)), "An instructor who creates a course must be assigned to it automatically and see the assignment.");
   await prisma.user.update({ where: { id: outsiderId }, data: { role: "ADMIN" } });
+  const ownAcademicRecord = await request("/api/me/academic-record", { token: learnerToken });
+  assert(ownAcademicRecord.record?.learner?.id === learnerId && Array.isArray(ownAcademicRecord.record.courses) && ownAcademicRecord.record.disclaimer.includes("not an accredited"), "Learners must receive their own accurate, explicitly non-accredited learning record.");
+  const academicCsvResponse = await fetch(base + "/api/me/academic-record?format=csv", { headers: { authorization: "Bearer " + learnerToken } });
+  const academicCsv = await academicCsvResponse.text();
+  assert(academicCsvResponse.ok && academicCsvResponse.headers.get("content-type")?.includes("text/csv") && academicCsvResponse.headers.get("content-disposition")?.includes("nova-learning-record.csv") && academicCsv.startsWith("\uFEFF\"Learner\""), "Learners must be able to export their own academic record as a correctly labelled CSV.");
+  const learnerAdminRecordDenied = await fetch(base + "/api/admin/learners/" + learnerId + "/academic-record", { headers: { authorization: "Bearer " + learnerToken } });
+  assert(learnerAdminRecordDenied.status === 403, "Learners must not access the administrator academic-record endpoint.");
+  const administratorAcademicRecord = await request("/api/admin/learners/" + learnerId + "/academic-record", { token: adminToken });
+  assert(administratorAcademicRecord.record?.learner?.id === learnerId, "Administrators must be able to inspect an individual learner record through the audit-logged endpoint.");
   const assignmentsBefore = await request(`/api/admin/courses/${courseId}/instructors`, { token: adminToken });
   assert(assignmentsBefore.assignments.some(item => item.instructor.id === instructorId), "Administrators must be able to inspect course instructor assignments.");
   await request(`/api/admin/courses/${courseId}/instructors/${instructorId}`, { method: "DELETE", token: adminToken });
