@@ -37,7 +37,9 @@ A requirement needs an observable acceptance criterion so design and test result
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Problem definition and stakeholder requirements**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 02: Systems architecture and interface control
+For **Problem definition and stakeholder requirements**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 02: Systems architecture and interface control
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain systems architecture and interface control, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -68,7 +70,9 @@ Undocumented interfaces cause integration failures even when each subsystem meet
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Systems architecture and interface control**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 03: Concept selection and decision analysis
+For **Systems architecture and interface control**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 03: Concept selection and decision analysis
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain concept selection and decision analysis, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -99,7 +103,9 @@ Small changes in subjective weights can reverse rankings and expose a fragile de
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Concept selection and decision analysis**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 04: Risk analysis, FMEA and fault trees
+For **Concept selection and decision analysis**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 04: Risk analysis, FMEA and fault trees
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain risk analysis, fmea and fault trees, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -130,7 +136,9 @@ They are prioritisation aids; ordinal scales and multiplication can conceal diff
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Risk analysis, FMEA and fault trees**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 05: Standards, regulation and design compliance
+For **Risk analysis, FMEA and fault trees**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 05: Standards, regulation and design compliance
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain standards, regulation and design compliance, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -161,7 +169,9 @@ Requirements and test methods change between editions; compliance claims depend 
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Standards, regulation and design compliance**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 06: Detailed design and engineering calculations
+For **Standards, regulation and design compliance**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 06: Detailed design and engineering calculations
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain detailed design and engineering calculations, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -192,7 +202,9 @@ Margin must reflect uncertainty, failure consequence, standards and operating va
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Detailed design and engineering calculations**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 07: Prototype planning and design for manufacture
+For **Detailed design and engineering calculations**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 07: Prototype planning and design for manufacture
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain prototype planning and design for manufacture, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -223,7 +235,9 @@ Material variation, tolerances, process capability, supply chain and assembly co
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Prototype planning and design for manufacture**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 08: Simulation, verification and model credibility
+For **Prototype planning and design for manufacture**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 08: Simulation, verification and model credibility
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain simulation, verification and model credibility, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -254,7 +268,9 @@ Numerical artefacts and incorrect boundary conditions can produce plausible pict
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Simulation, verification and model credibility**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 09: Test engineering and acceptance criteria
+For **Simulation, verification and model credibility**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 09: Test engineering and acceptance criteria
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain test engineering and acceptance criteria, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -285,7 +301,9 @@ Predefined thresholds reduce biased interpretation and post-hoc movement of succ
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Test engineering and acceptance criteria**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 10: Reliability, maintainability and lifecycle cost
+For **Test engineering and acceptance criteria**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 10: Reliability, maintainability and lifecycle cost
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain reliability, maintainability and lifecycle cost, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -316,7 +334,9 @@ Additional components and interfaces create new failure paths and require common
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Reliability, maintainability and lifecycle cost**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 11: Cybersecurity and secure-by-design engineering
+For **Reliability, maintainability and lifecycle cost**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 11: Cybersecurity and secure-by-design engineering
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain cybersecurity and secure-by-design engineering, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -347,7 +367,9 @@ Security affects hardware roots of trust, interfaces, update paths and operation
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Cybersecurity and secure-by-design engineering**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 12: Sustainability and lifecycle assessment
+For **Cybersecurity and secure-by-design engineering**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 12: Sustainability and lifecycle assessment
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain sustainability and lifecycle assessment, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -378,7 +400,9 @@ Rebound, increased use or material burden can offset per-unit efficiency gains. 
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Sustainability and lifecycle assessment**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 13: Procurement, supplier quality and configuration
+For **Sustainability and lifecycle assessment**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 13: Procurement, supplier quality and configuration
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain procurement, supplier quality and configuration, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -409,7 +433,9 @@ Electrical, thermal, mechanical, firmware and certification characteristics may 
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Procurement, supplier quality and configuration**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 14: Project planning and earned-value control
+For **Procurement, supplier quality and configuration**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 14: Project planning and earned-value control
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain project planning and earned-value control, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -440,7 +466,9 @@ Scope, schedule, quality or technical risk may be deteriorating despite current 
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Project planning and earned-value control**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 15: Quality assurance and design reviews
+For **Project planning and earned-value control**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 15: Quality assurance and design reviews
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain quality assurance and design reviews, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -471,7 +499,9 @@ A superficial fix leaves the underlying mechanism in place and allows recurrence
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Quality assurance and design reviews**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 16: Commissioning, operations and maintenance
+For **Quality assurance and design reviews**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 16: Commissioning, operations and maintenance
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain commissioning, operations and maintenance, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -502,7 +532,9 @@ A system must be shown to enter safe states and recover correctly, not only oper
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Commissioning, operations and maintenance**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 17: Integrated capstone build and verification
+For **Commissioning, operations and maintenance**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 17: Integrated capstone build and verification
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain integrated capstone build and verification, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -533,7 +565,9 @@ Independent reviewers need to know the remaining risk and what evidence is still
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Integrated capstone build and verification**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 18: Technical report and professional documentation
+For **Integrated capstone build and verification**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 18: Technical report and professional documentation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain technical report and professional documentation, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -564,7 +598,9 @@ Configuration consistency prevents construction or maintenance using mismatched 
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Technical report and professional documentation**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 19: Stakeholder review and engineering presentation
+For **Technical report and professional documentation**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 19: Stakeholder review and engineering presentation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain stakeholder review and engineering presentation, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
@@ -595,7 +631,9 @@ Explain the hazard and evidence, refuse unsafe work, and propose a compliant alt
 - Additional primary material: peer-reviewed articles, validated methods, standards and safety documents must be cited by author/organisation, title, date, DOI or standard identifier.
 
 **Evidence to retain:**
-For **Stakeholder review and engineering presentation**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.## Day 20: Final professional defence and handover
+For **Stakeholder review and engineering presentation**, retain the stakeholder/requirement register, concept-selection rationale, design calculations, model and revision history, hazard/FMEA record, verification matrix, validation results, test deviations and final acceptance rationale. Preserve evidence that safety and lifecycle constraints were addressed. Preserve version information and lawful access; do not upload confidential, identifiable or copyrighted material without permission.
+
+## Day 20: Final professional defence and handover
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain final professional defence and handover, select a suitable research method, translate an engineering need into verifiable requirements, evaluate design options and defend a safe, testable solution using traceable evidence.
