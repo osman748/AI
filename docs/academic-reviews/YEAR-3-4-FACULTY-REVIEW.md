@@ -52,3 +52,5 @@ The lesson materials are Nova-authored educational resources. They do not confer
 ## Review outcome
 
 No structural, depth-threshold, evidence-marker, HTTPS-format or placeholder blocker was detected in the two internal review passes. The curriculum-quality workflow remains the final automated gate; production import should occur only after the pull request checks pass.
+
+**Measurement note:** Character counts are taken from the complete importer-visible daily lesson section, including its day heading. The CI audit reads the same source sections that the curriculum importer consumes.
