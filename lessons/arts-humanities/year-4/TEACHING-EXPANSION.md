@@ -38,6 +38,8 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Interpretive method check:** Explain which moral principle has priority in your argument and whether that priority is defensible. Identify one plausible objection from a different ethical framework and answer it without caricature.
 
+**Further inquiry:** Which additional fact about the affected parties would most change your ethical judgement, and how could it be established without assuming the conclusion?
+
 ## Day 02: Applied ethics, interpretation and moral pluralism
 
 **Learning outcomes:** Analyse ethical conflicts in research, culture and public communication; distinguish relativism, pluralism and criticism.
@@ -63,6 +65,8 @@ Distinguish normative argument from historical description, evidence from interp
 **Evidence and critique:** Submit the framework comparison with source attribution. Explain how you avoided flattening internal diversity within each tradition.
 
 **Interpretive method check:** Name the specific source or scholar that supports each account of the tradition. Distinguish a normative principle from a descriptive claim about what a community believes or practises.
+
+**Further inquiry:** Identify one internal disagreement within each tradition and explain how it changes the comparison without erasing the shared framework.
 
 ## Day 03: Political authority, legitimacy and the state
 
@@ -90,6 +94,8 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Interpretive method check:** Identify the constitutional, historical or institutional source for the legal claim. Then state the independent normative standard used to assess legitimacy.
 
+**Further inquiry:** Compare the legal argument with a legitimacy argument based on consent, justice or accountability. State where the two standards diverge.
+
 ## Day 04: Justice, equality and rights
 
 **Learning outcomes:** Compare distributive, procedural and recognitional justice; evaluate equality claims and rights conflicts.
@@ -115,6 +121,8 @@ Distinguish normative argument from historical description, evidence from interp
 **Evidence and critique:** Submit the distribution table and theory comparison. Identify which dimensions of justice are not captured by the chosen metric.
 
 **Interpretive method check:** State the unit of comparison, denominator and time period in the distribution table. Explain how a different measure of equality could produce a different policy judgement.
+
+**Further inquiry:** Reassess the policy using a second distributional indicator and explain which affected group becomes more visible in the analysis.
 
 ## Day 05: Democracy, citizenship, deliberation and public reason
 
@@ -142,6 +150,8 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Interpretive method check:** Evaluate not only who attended but who set the agenda, controlled the language and influenced the final decision. Participation counts alone do not establish deliberative quality.
 
+**Further inquiry:** Propose one design change that would improve access for a group currently under-represented in the consultation.
+
 ## Day 06: Aesthetics, art and the philosophy of experience
 
 **Learning outcomes:** Compare formalist, contextual, expressionist and institutional accounts of art; justify interpretations with observable features.
@@ -167,6 +177,8 @@ Distinguish normative argument from historical description, evidence from interp
 **Evidence and critique:** Submit the comparative analysis with observable formal evidence. Distinguish your judgement from the criteria used to support it.
 
 **Interpretive method check:** Explain how audience, material, place and historical reception shape the work's meaning. Do not assume the same evaluative criteria apply to every genre or cultural setting.
+
+**Further inquiry:** Identify one feature of the work that supports your interpretation and one feature that could support a competing reading.
 
 ## Day 07: Art history, visual culture and material analysis
 
@@ -194,6 +206,8 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Interpretive method check:** Cite the object's catalogue identifier and acquisition record. If provenance is incomplete, mark the gap rather than filling it with an attractive but unsupported narrative.
 
+**Further inquiry:** Identify a missing provenance document and explain how its discovery could change the object's interpretation or custody debate.
+
 ## Day 08: Modernism, modernity and contemporary cultural practice
 
 **Learning outcomes:** Explain selected modernist debates; analyse how technology, urbanisation and institutions reshape artistic forms.
@@ -219,6 +233,8 @@ Distinguish normative argument from historical description, evidence from interp
 **Evidence and critique:** Submit the two-work comparison and historical context note. Explain why a single universal account of modernism would be inadequate.
 
 **Interpretive method check:** Identify the specific historical location and institution associated with each movement. Avoid treating European period labels as a universal chronology for all cultural production.
+
+**Further inquiry:** Compare the movement with a contemporaneous cultural practice outside the usual survey narrative and explain the limits of the comparison.
 
 ## Day 09: Literary theory, genre and close reading
 
@@ -246,6 +262,8 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Interpretive method check:** Quote or precisely locate the textual feature supporting each theoretical claim. Explain how a different theoretical lens would change the question being asked.
 
+**Further inquiry:** Identify a passage that resists the selected theoretical lens and explain whether it weakens or refines the interpretation.
+
 ## Day 10: Narrative, memory and cultural representation
 
 **Learning outcomes:** Analyse narrative voice, memory and representation; evaluate who is authorised to tell a story.
@@ -271,6 +289,8 @@ Distinguish normative argument from historical description, evidence from interp
 **Evidence and critique:** Submit the narrative comparison and a table of focalisation, chronology and omission. Explain what the sources can and cannot establish.
 
 **Interpretive method check:** Distinguish a narrator's statement, an author's construction and a historian's corroborated claim. Explain why these layers should not be collapsed.
+
+**Further inquiry:** Explain how a different narrator or archive would change the remembered event and which claims would remain corroborated.
 
 ## Day 11: Colonialism, empire and the politics of knowledge
 
@@ -298,6 +318,8 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Interpretive method check:** Identify the archive's creator, intended audience and administrative purpose. Compare the record with testimony or scholarship that may challenge its categories.
 
+**Further inquiry:** Identify a second archive or oral source that could challenge the administrative record and explain its own provenance limits.
+
 ## Day 12: Postcolonial theory, hybridity and representation
 
 **Learning outcomes:** Compare key postcolonial concepts; analyse ambivalence, hybridity, mimicry and subaltern representation critically.
@@ -323,6 +345,8 @@ Distinguish normative argument from historical description, evidence from interp
 **Evidence and critique:** Submit the hybridity analysis and competing scholarly readings. Explain how power and agency are represented.
 
 **Interpretive method check:** Explain whose language or identity is being described and who controls the representation. Hybridity can involve creativity and unequal institutional power at the same time.
+
+**Further inquiry:** Identify one institutional condition that shapes which cultural mixtures are celebrated and which are marginalised.
 
 ## Day 13: Decolonial thought, epistemic justice and knowledge pluralism
 
@@ -350,6 +374,8 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Interpretive method check:** Name the institution or practice that excludes the knowledge claim and the evidence standard being applied. A fair critique should be accountable to evidence in every knowledge tradition.
 
+**Further inquiry:** Propose a fair process for evaluating community knowledge alongside formal expertise, including correction and accountability mechanisms.
+
 ## Day 14: Language, translation and intercultural interpretation
 
 **Learning outcomes:** Analyse translation choices, untranslatability and power; distinguish literal equivalence from pragmatic and cultural meaning.
@@ -375,6 +401,8 @@ Distinguish normative argument from historical description, evidence from interp
 **Evidence and critique:** Submit the translation comparison and decision log. Identify one ambiguity that cannot be fully preserved.
 
 **Interpretive method check:** Record the source-language edition, translator and publication context. Explain how idiom, register and historical vocabulary affect the choice of wording.
+
+**Further inquiry:** Identify a translation alternative and explain what nuance it gains or loses compared with the chosen version.
 
 ## Day 15: Archives, oral history and source criticism
 
@@ -402,6 +430,8 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Interpretive method check:** Specify whether recordings, transcripts or notes are retained, who can access them and whether participants can withdraw. Do not promise anonymity where contextual details make identification possible.
 
+**Further inquiry:** Explain how you would handle a participant's request to remove a recording after analysis has begun.
+
 ## Day 16: Memory, heritage, restitution and cultural rights
 
 **Learning outcomes:** Analyse heritage claims and restitution debates; distinguish legal title, ethical responsibility and community authority.
@@ -427,6 +457,8 @@ Distinguish normative argument from historical description, evidence from interp
 **Evidence and critique:** Submit the provenance timeline and stakeholder-position summary. Mark unresolved gaps and avoid unsupported claims of ownership.
 
 **Interpretive method check:** Separate legal title, ethical claim, cultural authority and practical custody. State which facts are established and which require further consultation or archival work.
+
+**Further inquiry:** Identify whose consent or consultation is needed before a public claim about the object's cultural meaning is made.
 
 ## Day 17: Digital humanities, text analysis and critical data practice
 
@@ -454,6 +486,8 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Interpretive method check:** Preserve the corpus, code or query, preprocessing choices and output. Explain why word frequency can misrepresent irony, polysemy, context and unequal digitisation.
 
+**Further inquiry:** Compare a computational result with a close reading of a passage where the key word changes meaning by context.
+
 ## Day 18: Humanities research design, citation and interpretive accountability
 
 **Learning outcomes:** Formulate a research question; select primary and secondary sources; build a defensible argument and transparent method.
@@ -480,6 +514,8 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Interpretive method check:** Use stable page, line, item or timestamp locators. Explain why each source is relevant and identify the missing voices or records that could alter the interpretation.
 
+**Further inquiry:** Identify one source you would seek if the project were extended and explain how it could change the research question.
+
 ## Day 19: Public humanities, museums and community co-curation
 
 **Learning outcomes:** Design public-facing humanities work; assess accessibility, participation, interpretation and accountability.
@@ -505,6 +541,8 @@ Distinguish normative argument from historical description, evidence from interp
 **Evidence and critique:** Submit the exhibit plan, access design and community-review process. Identify who can contest or amend the interpretation.
 
 **Interpretive method check:** Document who participated in review and how disagreement was handled. Make clear which parts of the representation remain provisional or contested.
+
+**Further inquiry:** Describe how the exhibit would be revised if community reviewers rejected a caption or requested a different framing.
 
 ## Day 20: Integrated ethics, political thought and decolonial humanities capstone
 
@@ -558,3 +596,5 @@ Stanford Encyclopedia of Philosophy provides scholarly overviews; OpenStax provi
 **Evidence and critique:** Submit the capstone argument, counter-reading and public communication plan. Distinguish evidence, interpretation and unresolved uncertainty.
 
 **Interpretive method check:** State the scope boundary and the strongest counter-reading. Explain why your evidence supports the claim without implying that one project settles a wider historical or philosophical debate.
+
+**Further inquiry:** Identify one claim you deliberately do not make because the source set cannot support it.
