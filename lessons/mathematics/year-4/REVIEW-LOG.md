@@ -64,3 +64,7 @@ Release conditions:
 - Preserved daily learning outcomes, worked examples, guided and independent practice, answer-backed checks, references and evidence requirements.
 
 **Remaining release gates:** This is an AI-assisted internal review, not external peer review or faculty approval. A qualified algebraist and numerical analyst should independently verify theorem statements, proof exercises, matrix calculations, convergence conditions, software/tool versions and assessment keys. The course remains an instructional draft, not an accredited qualification.
+
+
+## 14 December 2026 — production lesson-boundary correction
+A production database check showed that the Year 4 Day 20 lesson body ended at the `## Integrated capstone` boundary and was shorter than the 2,300-character target, even though the combined Markdown section appeared longer. Added a second worked example that links exact linear algebra to numerical verification, including positive definiteness, Cholesky factorisation and residual checking. Running the production importer's exact section-extraction logic now yields 20 lesson bodies, with Day 20 exceeding 2,300 characters. The next Render import must be checked against the production database before the Year 4 Mathematics depth update is considered live.
