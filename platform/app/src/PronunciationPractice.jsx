@@ -68,7 +68,7 @@ export default function PronunciationPractice({ languageLabel = 'language' }) {
   return (
     <section className="panel pronunciation-practice" aria-labelledby="pronunciation-practice-title">
       <div className="panel-title" id="pronunciation-practice-title">Speaking practice <span>Optional · {languageLabel}</span></div>
-      <p>Record a short practice response and replay it. This tool does not score pronunciation, send audio to Nova, or upload recordings. Your recording remains in this browser session; discard it when finished.</p>
+      <p>Record a short practice response and replay it. This tool does not score pronunciation, send audio to Nova, or upload recordings. Your recording stays in this browser session only; discard it when finished.</p>
       <div className="pronunciation-controls">
         {status !== 'recording' && <button className="secondary" onClick={startRecording} disabled={status === 'processing'}>Start recording</button>}
         {status === 'recording' && <button className="primary" onClick={stopRecording}>Stop recording</button>}
