@@ -43,6 +43,7 @@ Stakeholder map, value proposition and assumptions register.
 - [OECD Corporate Governance](https://www.oecd.org/corporate/principles-corporate-governance/) — governance principles; verify local legal applicability.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
+**Applied business exercise:** Build a stakeholder map for a small organisation and compare value created for customers, employees, suppliers and the wider community. Identify a conflict between two stakeholder interests and explain how transparent governance could address it.
 ## Day 2: Entrepreneurship and opportunity validation
 
 **Estimated study time:** 75–100 minutes  
@@ -76,6 +77,7 @@ Opportunity canvas, interview guide and experiment plan.
 - [OECD Corporate Governance](https://www.oecd.org/corporate/principles-corporate-governance/) — governance principles; verify local legal applicability.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
+**Applied business exercise:** Test a customer problem with a short interview guide and a simple demand estimate. Separate evidence of interest from evidence of willingness to pay and define a result that would cause the idea to change.
 ## Day 3: Accounting foundations and the accounting equation
 
 **Estimated study time:** 75–100 minutes  
@@ -109,6 +111,7 @@ Journal entries, ledger summary and balanced trial balance.
 - [OECD Corporate Governance](https://www.oecd.org/corporate/principles-corporate-governance/) — governance principles; verify local legal applicability.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
+**Applied business exercise:** Record three transactions and show their effect on assets, liabilities and equity. Explain why every transaction must preserve the accounting equation and why source documents support the audit trail.
 ## Day 4: Financial statements: income, position and cash flows
 
 **Estimated study time:** 75–100 minutes  
@@ -142,6 +145,7 @@ Statement linkage diagram and financial-statement interpretation.
 - [OECD Corporate Governance](https://www.oecd.org/corporate/principles-corporate-governance/) — governance principles; verify local legal applicability.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
+**Applied business exercise:** Reconcile a simplified income statement with a cash-flow summary. Identify a credit sale and a non-cash expense and explain why profit and cash are different measures.
 ## Day 5: Budgeting, cost behaviour and break-even analysis
 
 **Estimated study time:** 75–100 minutes  
@@ -175,6 +179,7 @@ Budget, break-even calculation and sensitivity note.
 - [OECD Corporate Governance](https://www.oecd.org/corporate/principles-corporate-governance/) — governance principles; verify local legal applicability.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
+**Applied business exercise:** Calculate contribution and break-even volume, then test a lower selling price and higher variable cost. Explain how capacity and quality constraints affect the decision.
 ## Day 6: Management functions and organisational design
 
 **Estimated study time:** 75–100 minutes  
@@ -208,6 +213,7 @@ Organisation chart, responsibility matrix and trade-off analysis.
 - [OECD Corporate Governance](https://www.oecd.org/corporate/principles-corporate-governance/) — governance principles; verify local legal applicability.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
+**Applied business exercise:** Compare functional and divisional organisation structures for a growing firm. Identify decision rights, coordination costs and the risk of unclear accountability.
 ## Day 7: Leadership, motivation and organisational behaviour
 
 **Estimated study time:** 75–100 minutes  
@@ -241,6 +247,7 @@ Case analysis and performance-measure design.
 - [OECD Corporate Governance](https://www.oecd.org/corporate/principles-corporate-governance/) — governance principles; verify local legal applicability.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
+**Applied business exercise:** Compare leadership responses to a team conflict and identify how feedback, fairness and role clarity affect motivation. Protect employee privacy in any proposed measurement.
 ## Day 8: Marketing strategy, segmentation and positioning
 
 **Estimated study time:** 75–100 minutes  
@@ -274,6 +281,7 @@ Segmentation table, positioning statement and marketing-mix plan.
 - [OECD Corporate Governance](https://www.oecd.org/corporate/principles-corporate-governance/) — governance principles; verify local legal applicability.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
+**Applied business exercise:** Define a target segment and value proposition using customer needs and evidence. Explain how positioning differs from a slogan and how competitors may respond.
 ## Day 9: Customer research, service design and retention
 
 **Estimated study time:** 75–100 minutes  
@@ -307,6 +315,7 @@ Journey map, service blueprint and improvement experiment.
 - [OECD Corporate Governance](https://www.oecd.org/corporate/principles-corporate-governance/) — governance principles; verify local legal applicability.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
+**Applied business exercise:** Map the customer journey and identify one friction point. Propose a service improvement and a measure of retention or satisfaction that does not rely only on clicks.
 ## Day 10: Pricing, revenue models and unit economics
 
 **Estimated study time:** 75–100 minutes  
@@ -340,6 +349,7 @@ Pricing rationale, unit-economics spreadsheet and sensitivity analysis.
 - [OECD Corporate Governance](https://www.oecd.org/corporate/principles-corporate-governance/) — governance principles; verify local legal applicability.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
+**Applied business exercise:** Calculate unit contribution and customer acquisition cost from a small dataset. Explain how churn and repeat purchase change the revenue model.
 ## Day 11: Operations management and process improvement
 
 **Estimated study time:** 75–100 minutes  
@@ -373,6 +383,7 @@ Process map, bottleneck analysis and improvement plan.
 - [OECD Corporate Governance](https://www.oecd.org/corporate/principles-corporate-governance/) — governance principles; verify local legal applicability.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
+**Applied business exercise:** Map a process from input to output and identify the bottleneck. Compare a process improvement with an extra capacity option using quality and lead-time measures.
 ## Day 12: Supply chain, procurement and inventory
 
 **Estimated study time:** 75–100 minutes  
@@ -406,6 +417,7 @@ Reorder-point calculation and supplier evaluation matrix.
 - [OECD Corporate Governance](https://www.oecd.org/corporate/principles-corporate-governance/) — governance principles; verify local legal applicability.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
+**Applied business exercise:** Calculate a reorder point and compare two supplier options using lead time, reliability and total cost. Explain how a disruption could affect service.
 ## Day 13: Human resources, inclusion and employment practice
 
 **Estimated study time:** 75–100 minutes  
@@ -439,6 +451,7 @@ Role profile, interview rubric and onboarding plan.
 - [OECD Corporate Governance](https://www.oecd.org/corporate/principles-corporate-governance/) — governance principles; verify local legal applicability.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
+**Applied business exercise:** Design a fair recruitment process with job-related criteria, structured interviews and accessibility safeguards. Identify how employment rules should be checked in the relevant jurisdiction.
 ## Day 14: Project management and delivery governance
 
 **Estimated study time:** 75–100 minutes  
@@ -472,6 +485,7 @@ Project plan, dependency map and change-control record.
 - [OECD Corporate Governance](https://www.oecd.org/corporate/principles-corporate-governance/) — governance principles; verify local legal applicability.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
+**Applied business exercise:** Create a simple project schedule with milestones, dependencies, owner and risk. Explain how a change request should be assessed for scope, time, cost and quality.
 ## Day 15: Business finance and investment decisions
 
 **Estimated study time:** 75–100 minutes  
@@ -505,6 +519,7 @@ NPV model, assumptions register and sensitivity analysis.
 - [OECD Corporate Governance](https://www.oecd.org/corporate/principles-corporate-governance/) — governance principles; verify local legal applicability.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
+**Applied business exercise:** Compare debt and equity financing in terms of repayment, control, dilution and risk. Treat the numbers as classroom scenarios rather than a recommendation to borrow or invest.
 ## Day 16: Business ethics, governance and legal context
 
 **Estimated study time:** 75–100 minutes  
@@ -538,6 +553,7 @@ Ethics decision record and governance responsibility map.
 - [OECD Corporate Governance](https://www.oecd.org/corporate/principles-corporate-governance/) — governance principles; verify local legal applicability.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
+**Applied business exercise:** Analyse a conflict-of-interest scenario and identify disclosure, escalation and recordkeeping controls. Distinguish ethical responsibility from minimum legal compliance.
 ## Day 17: Business analytics and evidence-based decisions
 
 **Estimated study time:** 75–100 minutes  
@@ -571,6 +587,7 @@ KPI tree, dashboard mock-up and evidence-based decision memo.
 - [OECD Corporate Governance](https://www.oecd.org/corporate/principles-corporate-governance/) — governance principles; verify local legal applicability.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
+**Applied business exercise:** Use a small dataset to calculate a business indicator and explain its limitations. Identify the source, time period and missing data before making a recommendation.
 ## Day 18: Digital business, platforms and cybersecurity basics
 
 **Estimated study time:** 75–100 minutes  
@@ -604,6 +621,7 @@ Platform model, data-flow diagram and digital risk register.
 - [OECD Corporate Governance](https://www.oecd.org/corporate/principles-corporate-governance/) — governance principles; verify local legal applicability.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
+**Applied business exercise:** Map a digital customer journey and identify account, payment and data-security risks. Explain why access control, backups and staff awareness matter.
 ## Day 19: Sustainability, responsible business and impact measurement
 
 **Estimated study time:** 75–100 minutes  
@@ -637,6 +655,7 @@ Value-chain map, impact matrix and transparent trade-off memo.
 - [OECD Corporate Governance](https://www.oecd.org/corporate/principles-corporate-governance/) — governance principles; verify local legal applicability.
 - [OpenStax Financial Accounting](https://openstax.org/details/books/principles-financial-accounting) — free accounting text; check edition and licence.
 
+**Applied business exercise:** Compare two sustainability measures using a clear functional unit and boundary. Identify a trade-off and avoid claims that cannot be supported by the data.
 ## Day 20: Integrated business plan and venture capstone
 
 **Estimated study time:** 75–100 minutes  
@@ -679,3 +698,5 @@ Business plan, financial model, risk register and validation roadmap. Rubric: cu
 **Rubric (100 points):** Customer/problem 15; market evidence 15; operating model 15; finance 15; governance/ethics 15; sustainability 10; testing and communication 15.
 
 **Academic integrity:** Distinguish forecasts from actual results. Cite data and sources. Verify local laws and licences; do not present classroom models as professional accounting, investment or legal advice.
+
+**Applied business exercise:** Present an integrated venture plan with customer evidence, unit economics, operations, governance and risk. State the strongest uncertainty and the next test needed before scaling.
