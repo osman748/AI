@@ -31,6 +31,20 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 **Study references:** MIT OCW 8.05 Quantum Physics II: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/; OpenStax University Physics Volume 3: https://openstax.org/details/books/university-physics-volume-3. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
+**Extended lecture and derivation:**
+Distinguish state vectors from density operators and derive expectation values, purity and reduced states. Explain how off-diagonal coherence affects measurements in bases other than the chosen representation. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+For a two-level state, compare a coherent superposition with a diagonal statistical mixture; calculate measurement probabilities in the computational and rotated bases. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Use a matrix notebook to verify positivity, unit trace and Hermiticity, then calculate a partial trace for a simple bipartite state. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+A density matrix encodes a state description, not a classical ignorance story in every context; distinguish preparation, decoherence and entanglement. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 02: Time-independent perturbation theory
 
@@ -51,6 +65,20 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 **Study references:** MIT OCW 8.05: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/; Griffiths and Schroeter, Introduction to Quantum Mechanics (library access). Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
+**Extended lecture and derivation:**
+Apply non-degenerate and degenerate perturbation theory, identifying the small parameter and the conditions under which the expansion is controlled. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+For a two-level Hamiltonian with a weak off-diagonal perturbation, diagonalise the matrix exactly and compare with first- and second-order approximations. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Plot energy corrections against perturbation strength and identify where the truncated series ceases to be reliable. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Near degeneracy, ordinary non-degenerate formulas can diverge or mislead; diagonalise the perturbation within the degenerate subspace. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 03: Variational methods and semiclassical approximation
 
@@ -71,6 +99,20 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 **Study references:** MIT OCW 8.05; NIST DLMF: https://dlmf.nist.gov/. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
+**Extended lecture and derivation:**
+Derive the variational upper-bound principle for ground-state energy and interpret trial-state parameters as a constrained optimisation problem. Distinguish a rigorous bound from a semiclassical approximation. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Use a Gaussian trial wavefunction for a one-dimensional oscillator and minimise the expectation of H with respect to its width. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Compare a variational estimate with the exact result and then perturb the potential to observe how trial-family choice affects accuracy. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+A variational result is only as informative as the trial family and normalisation; semiclassical methods have separate asymptotic assumptions. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 04: Scattering theory and cross-sections
 
@@ -91,6 +133,20 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 **Study references:** MIT OCW 8.05: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/; NIST DLMF: https://dlmf.nist.gov/. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
+**Extended lecture and derivation:**
+Relate scattering amplitudes to differential cross-sections and connect partial waves to angular momentum channels. Distinguish Born approximation from exact solutions. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+For a central potential, write the partial-wave expansion and explain how low-energy scattering is often dominated by a small number of angular momentum channels. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Analyse a published or synthetic angular distribution; check units, detector acceptance and the assumptions behind extracting a cross-section. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Do not compare cross-sections without specifying energy, target, normalisation and whether the quantity is total or differential. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 05: Angular momentum addition and spin coupling
 
@@ -111,6 +167,20 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 **Study references:** MIT OCW 8.05: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
+**Extended lecture and derivation:**
+Use angular momentum commutation relations and Clebsch–Gordan coefficients to construct coupled bases. Explain spin singlet/triplet states and measurement probabilities. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Couple two spin-1/2 particles and verify normalisation and orthogonality of singlet and triplet combinations. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Use a small matrix representation to diagonalise total angular momentum and compare coupled and uncoupled bases. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Track phase conventions and basis ordering; coefficients from different tables can differ by convention while physical predictions agree. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 06: Identical particles, symmetrisation and exchange
 
@@ -131,6 +201,20 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 **Study references:** MIT OCW 8.05: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/; OpenStax University Physics Volume 3: https://openstax.org/details/books/university-physics-volume-3. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
+**Extended lecture and derivation:**
+Explain exchange symmetry for identical particles and connect symmetric/antisymmetric states to bosons/fermions and the Pauli exclusion principle. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Construct two-particle states from orthogonal one-particle orbitals and compare symmetric and antisymmetric combinations. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Calculate a simple two-particle density or occupancy example and identify which observables are exchange-sensitive. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Identical particles are not labelled distinguishable objects; avoid interpreting particle indices as measurable identities. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 07: Many-body systems and second quantisation
 
@@ -151,6 +235,20 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 **Study references:** MIT OCW 8.05: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/; NIST DLMF: https://dlmf.nist.gov/. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
+**Extended lecture and derivation:**
+Translate between occupation-number notation and field operators; derive commutation/anticommutation relations and interpret number operators. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+For a two-mode system, apply creation and annihilation operators to occupation states and verify normalisation factors. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Build a truncated Fock-space matrix representation and check operator algebra numerically. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+A truncated Hilbert space can distort high-occupation behaviour; document cutoff and convergence checks. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 08: Statistical ensembles and thermodynamic potentials
 
@@ -171,6 +269,20 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 **Study references:** MIT OCW 8.044 Statistical Physics I: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; Pathria and Beale, Statistical Mechanics (library access). Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
+**Extended lecture and derivation:**
+Derive canonical, microcanonical and grand-canonical ensembles from their constraints and connect partition functions to thermodynamic potentials. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+For a two-level system, calculate Z, mean energy, entropy and heat capacity as functions of temperature. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Plot ensemble predictions for a finite system and discuss when ensemble equivalence is expected or fails. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Do not treat ensemble equivalence as exact for every finite or long-range interacting system. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 09: Partition functions, fluctuations and thermodynamic response
 
@@ -191,6 +303,20 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 **Study references:** MIT OCW 8.044: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; NIST DLMF: https://dlmf.nist.gov/. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
+**Extended lecture and derivation:**
+Differentiate log partition functions to obtain means and fluctuations; connect response coefficients to derivatives with respect to fields or intensive variables. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+For a simple paramagnet, derive magnetisation and susceptibility from the partition function and inspect low/high-temperature limits. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Use numerical differentiation to verify analytic response and quantify finite-step error. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Check whether derivatives are taken at fixed volume, pressure, particle number or chemical potential; thermodynamic constraints matter. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 10: Quantum statistics: Bose–Einstein and Fermi–Dirac distributions
 
@@ -211,6 +337,20 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 **Study references:** MIT OCW 8.044: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; OpenStax University Physics Volume 3: https://openstax.org/details/books/university-physics-volume-3. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
+**Extended lecture and derivation:**
+Derive Bose–Einstein and Fermi–Dirac occupation factors from quantum counting and chemical-potential constraints. Explain the classical dilute limit. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Compare mean occupations at the same energy and temperature for bosons, fermions and Maxwell–Boltzmann statistics. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Plot occupation curves across energy and temperature; identify where the classical approximation is accurate. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Respect allowed ranges and chemical-potential constraints; do not use a classical approximation in a degenerate regime. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 11: Fermi gases, degeneracy pressure and electronic systems
 
@@ -231,6 +371,20 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 **Study references:** MIT OCW 8.044: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; Ashcroft and Mermin, Solid State Physics (library access). Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
+**Extended lecture and derivation:**
+Relate Fermi energy, density of states and degeneracy pressure to occupied states at low temperature. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+For a three-dimensional free-electron gas, derive the scaling of Fermi energy with number density and explain the density-of-states factor. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Calculate an order-of-magnitude Fermi energy for a stated density and compare with thermal energy kBT. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+State dimensionality, dispersion relation and spin degeneracy; the density-of-states formula changes with system geometry. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 12: Bose gases, condensation and coherent matter
 
@@ -251,6 +405,20 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 **Study references:** MIT OCW 8.044: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; NIST DLMF: https://dlmf.nist.gov/. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
+**Extended lecture and derivation:**
+Explain the Bose occupation of low-energy modes and the thermodynamic signature of condensation in an idealised gas. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Estimate the critical temperature scaling for a uniform ideal Bose gas and identify which assumptions fail in interacting or finite systems. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Compare a theoretical occupation distribution with a qualitative experimental plot; identify finite-size and interaction effects. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+An ideal-gas transition is a model benchmark, not a complete description of every real condensate. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 13: Phase transitions, order parameters and critical behaviour
 
@@ -271,6 +439,20 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 **Study references:** MIT OCW 8.044: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; NIST DLMF: https://dlmf.nist.gov/. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
+**Extended lecture and derivation:**
+Use order parameters, symmetry breaking, susceptibility and correlation length to describe phase transitions. Distinguish first- and second-order transitions. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Analyse a Landau free-energy expansion and determine how coefficient signs change minima and transition character. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Plot free-energy curves as a control parameter varies and identify metastability and hysteresis where appropriate. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Mean-field exponents can differ from measured critical behaviour when fluctuations and dimensionality are important. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 14: Correlation functions, fluctuations and transport
 
@@ -291,6 +473,20 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 **Study references:** MIT OCW 8.044: https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/; NIST DLMF: https://dlmf.nist.gov/. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
+**Extended lecture and derivation:**
+Define correlation functions and connect their spatial/temporal decay to fluctuations and transport. Explain equilibrium and non-equilibrium distinctions. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+For a simple stochastic process, calculate an autocorrelation function and interpret its decay time. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Estimate correlations from a finite simulated time series and compare uncertainty under different record lengths. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Correlations do not by themselves prove causation; finite sampling, stationarity and ensemble assumptions must be checked. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 15: Entanglement, quantum information and Bell inequalities
 
@@ -311,6 +507,20 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 **Study references:** MIT OCW 8.05; IBM Quantum learning: https://learning.quantum.ibm.com/. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
+**Extended lecture and derivation:**
+Use reduced density matrices and entanglement measures to distinguish separable from entangled states. Interpret Bell inequalities operationally. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+For a Bell pair, calculate a reduced state and compare local measurement statistics with joint correlations. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Simulate a CHSH correlation table for ideal settings and then add noise to see the violation shrink. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Bell inequality violations rule out classes of local hidden-variable models under stated assumptions; they do not enable faster-than-light signalling. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 16: Decoherence, open quantum systems and master equations
 
@@ -331,6 +541,20 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 **Study references:** MIT OCW 8.05: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/; IBM Quantum learning: https://learning.quantum.ibm.com/. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
+**Extended lecture and derivation:**
+Derive a simple Lindblad master equation and distinguish unitary evolution from dissipative dynamics. Explain Markov and weak-coupling approximations. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Solve a two-level amplitude-damping model for excited-state population and coherence decay. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Numerically integrate a master equation and verify trace preservation and positivity within solver tolerance. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+A Lindblad form is a modelling framework; the physical bath assumptions and timescale separation must be justified. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 17: Quantum optics, coherent states and light-matter interaction
 
@@ -351,6 +575,20 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 **Study references:** MIT OCW 8.05; RP Photonics Encyclopedia: https://www.rp-photonics.com/. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
+**Extended lecture and derivation:**
+Relate coherent states to field quadratures and photon-number statistics; analyse dipole coupling and resonance conditions. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Calculate mean photon number and quadrature variance for a coherent state and compare with a number state. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Plot a simple driven two-level response versus detuning and identify the role of linewidth and saturation. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Keep rotating-wave and two-level approximations explicit; strong coupling or broadband regimes may invalidate them. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 18: Computational quantum and statistical physics
 
@@ -371,6 +609,20 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 **Study references:** NumPy documentation: https://numpy.org/doc/; SciPy: https://scipy.org/; MIT OCW 8.044. Verify edition, lecture coverage and item-level reuse licence.
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
+**Extended lecture and derivation:**
+Choose numerical bases, truncations and solvers for quantum/statistical models. Explain convergence, conservation, symmetries and reproducibility. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Compare exact diagonalisation for increasing basis size and track low-energy eigenvalue convergence. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Build a small computational experiment with pinned software versions, convergence plots and independent checks against a limiting case. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Numerical agreement is not proof of physical validity; verify the model, discretisation and data provenance. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 19: Quantum information, noise channels and error correction
 
@@ -391,6 +643,20 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 **Study references:** IBM Quantum learning: https://learning.quantum.ibm.com/; MIT OCW 8.05: https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/.
 
 **Evidence:** Submit a codeword/syndrome table and a short note identifying the noise assumptions and resource overhead.
+**Extended lecture and derivation:**
+Represent noise channels with Kraus operators or process matrices and relate error syndromes to code spaces. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Apply a bit-flip channel to a simple encoded state and show how a syndrome identifies an error without revealing logical information. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Simulate a repetition code under independent bit-flip noise and estimate logical failure as physical error varies. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+A simple repetition code protects only against a restricted error type; it is not a complete quantum error-correcting code. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Day 20: Integrated quantum systems and statistical-mechanics investigation
 
@@ -412,6 +678,21 @@ State Hilbert spaces, operator domains, basis conventions, Hamiltonians, ensembl
 
 **Evidence:** Submit a derivation or computational result with stated assumptions, units and limitations.
 
+
+**Extended lecture and derivation:**
+Integrate quantum-state modelling, statistical ensembles and numerical evidence into a bounded investigation with explicit assumptions. In a formal solution, identify the mathematical or physical object being modelled, define the domain and units, and show the transition from assumptions to governing relation. Check limiting cases and dimensions before interpreting the result. Where the method is approximate, identify the small parameter, regularity condition or operating regime that makes the approximation defensible. Distinguish a theorem or conservation law from a modelling choice, and explain what evidence would falsify the chosen model.
+
+**Extended worked analysis:**
+Compare a theoretical prediction with a simulated or published dataset; quantify residuals and identify alternative models. Show intermediate steps and explain why the selected method is appropriate. A second method, limiting case or independent calculation should be used as a check where feasible. Report numerical precision consistently with the input data and avoid presenting rounded values as exact.
+
+**Applied studio or computational laboratory:**
+Submit derivations, reproducible code, uncertainty analysis and a short defence of the physical interpretation. Retain the model file, equations, parameter table, code or hand calculations, plots and a short interpretation. State software and version, boundary/initial conditions, units, solver settings and any simplifications. Where physical equipment would be required, use a supervised low-voltage or simulation-only alternative unless the institution has approved facilities and a documented risk assessment.
+
+**Error analysis and professional judgement:**
+Do not overclaim beyond the model regime, measurement resolution or uncertainty of the source data. Separate model error, measurement error, numerical error and interpretation error. Record the assumptions that matter most to the result and perform at least one sensitivity or limiting-case check. A result that passes a software test is not automatically physically meaningful; compare it with a known benchmark, conservation condition, analytic special case or authoritative reference.
+
+**Further independent challenge:**
+Develop a second example that changes one important assumption in the original problem. Predict the direction of the change before calculating it, then explain whether the observed result agrees with the prediction. Submit a concise technical note containing the question, method, derivation, result, uncertainty, limitations and one unresolved question for seminar discussion.
 
 ## Integrated capstone
 
