@@ -207,3 +207,9 @@
 .admissions-record .checkbox-label{display:flex;align-items:flex-start;gap:9px;margin:10px 0;font-size:12px;line-height:1.5}
 .admissions-record .checkbox-label input{width:auto;flex:0 0 auto;margin-top:2px}
 .admission-appeals article label{display:grid;gap:6px;margin:10px 0;font-size:11px;font-weight:700}
+
+.appeal-banner{background:#fff8ed;border:1px solid #ead8bd;border-radius:8px;padding:12px 14px;margin:12px 0;display:grid;gap:8px}
+.appeal-banner strong{font-size:12px;color:#795a2d}
+.appeal-banner p,.appeal-banner small{font-size:11px;color:#6c6254;margin:0}
+.appeal-compose{background:#f7faf8;border:1px solid #dce8e1;border-radius:9px;padding:14px;margin:14px 0}
+.community-my-appeals .community-reply{border-top:1px solid #e5ece7;padding-top:12px}

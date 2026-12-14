@@ -1452,8 +1452,14 @@ app.get("/api/forums/:slug/threads", authenticate, forumLimiter, asyncRoute(asyn
   if (!category) return res.status(404).json({ error: "Discussion space not found." });
   if (!(await requireCourseForumAccess(req.user!.id, category))) return res.status(403).json({ error: "Enrol in this course to view its private discussion space." });
   const q = parsed.data.q;
+  const visibility: Prisma.ForumThreadWhereInput = req.user!.role === "ADMIN"
+    ? { status: { in: ["PUBLISHED", "HIDDEN"] } }
+    : { OR: [{ status: "PUBLISHED" }, { status: "HIDDEN", authorId: req.user!.id }] };
+  const searchWhere: Prisma.ForumThreadWhereInput = q
+    ? { OR: [{ title: { contains: q, mode: "insensitive" } }, { body: { contains: q, mode: "insensitive" } }] }
+    : {};
   const threads = await prisma.forumThread.findMany({
-    where: { categoryId: category.id, status: "PUBLISHED", ...(q ? { OR: [{ title: { contains: q, mode: "insensitive" } }, { body: { contains: q, mode: "insensitive" } }] } : {}) },
+    where: { categoryId: category.id, AND: [visibility, searchWhere] },
     orderBy: [{ pinned: "desc" }, { createdAt: "desc" }],
     skip: (parsed.data.page - 1) * 30,
     take: 30,
@@ -1467,8 +1473,18 @@ app.get("/api/forums/:slug/threads/:threadId", authenticate, asyncRoute(async (r
   if (!category) return res.status(404).json({ error: "Discussion space not found." });
   if (!(await requireCourseForumAccess(req.user!.id, category))) return res.status(403).json({ error: "Enrol in this course to view its private discussion space." });
   const thread = await prisma.forumThread.findFirst({
-    where: { id: String(req.params.threadId), categoryId: category.id, status: "PUBLISHED" },
-    include: { author: { select: { id: true, name: true } }, replies: { where: { status: "PUBLISHED" }, orderBy: { createdAt: "asc" }, include: { author: { select: { id: true, name: true } } } } }
+    where: {
+      id: String(req.params.threadId), categoryId: category.id,
+      ...(req.user!.role === "ADMIN" ? { status: { in: ["PUBLISHED", "HIDDEN"] } } : { OR: [{ status: "PUBLISHED" }, { status: "HIDDEN", authorId: req.user!.id }] })
+    },
+    include: {
+      author: { select: { id: true, name: true } },
+      replies: {
+        where: req.user!.role === "ADMIN" ? { status: { in: ["PUBLISHED", "HIDDEN"] } } : { OR: [{ status: "PUBLISHED" }, { status: "HIDDEN", authorId: req.user!.id }] },
+        orderBy: { createdAt: "asc" },
+        include: { author: { select: { id: true, name: true } } }
+      }
+    }
   });
   if (!thread) return res.status(404).json({ error: "Discussion not found." });
   return res.json({ thread });
@@ -1524,6 +1540,89 @@ app.post("/api/forums/reports", authenticate, forumLimiter, asyncRoute(async (re
   const report = await prisma.forumReport.create({ data: { reporterId: req.user!.id, targetType: parsed.data.targetType, reason: parsed.data.reason, threadId, replyId } });
   await audit(req, "FORUM_CONTENT_REPORTED", "ForumReport", report.id, { targetType: parsed.data.targetType });
   return res.status(201).json({ report: { id: report.id, status: report.status } });
+}));
+
+app.post("/api/forums/appeals", authenticate, forumLimiter, asyncRoute(async (req, res) => {
+  const parsed = z.object({
+    targetType: z.enum(["THREAD", "REPLY"]),
+    targetId: z.string().min(1).max(128),
+    grounds: z.string().trim().min(100).max(4000)
+  }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Select your hidden post or reply and explain the grounds for appeal in 100–4,000 characters." });
+  let threadId: string | null = null;
+  let replyId: string | null = null;
+  if (parsed.data.targetType === "THREAD") {
+    const target = await prisma.forumThread.findUnique({ where: { id: parsed.data.targetId }, select: { id: true, authorId: true, status: true } });
+    if (!target || target.authorId !== req.user!.id) return res.status(404).json({ error: "Moderated content not found." });
+    if (target.status !== "HIDDEN") return res.status(409).json({ error: "Only content currently hidden by a moderator may be appealed." });
+    threadId = target.id;
+  } else {
+    const target = await prisma.forumReply.findUnique({ where: { id: parsed.data.targetId }, select: { id: true, authorId: true, status: true } });
+    if (!target || target.authorId !== req.user!.id) return res.status(404).json({ error: "Moderated content not found." });
+    if (target.status !== "HIDDEN") return res.status(409).json({ error: "Only content currently hidden by a moderator may be appealed." });
+    replyId = target.id;
+  }
+  const existing = await prisma.forumAppeal.findFirst({ where: { appellantId: req.user!.id, targetType: parsed.data.targetType, ...(threadId ? { threadId } : { replyId }) } });
+  if (existing) return res.status(409).json({ error: "An appeal has already been submitted for this content." });
+  const appeal = await prisma.forumAppeal.create({
+    data: { appellantId: req.user!.id, targetType: parsed.data.targetType, threadId, replyId, grounds: parsed.data.grounds }
+  });
+  await audit(req, "FORUM_APPEAL_SUBMITTED", "ForumAppeal", appeal.id, { targetType: appeal.targetType });
+  return res.status(201).json({ appeal: { id: appeal.id, status: appeal.status, submittedAt: appeal.submittedAt } });
+}));
+
+app.get("/api/forums/my-appeals", authenticate, asyncRoute(async (req, res) => {
+  const appeals = await prisma.forumAppeal.findMany({
+    where: { appellantId: req.user!.id },
+    include: {
+      reviewer: { select: { name: true } },
+      thread: { select: { id: true, title: true, status: true } },
+      reply: { select: { id: true, body: true, status: true, thread: { select: { title: true } } } }
+    },
+    orderBy: { submittedAt: "desc" }
+  });
+  return res.json({ appeals });
+}));
+
+app.get("/api/forums/moderation/appeals", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({ status: z.enum(["PENDING", "UPHELD", "OVERTURNED"]).optional() }).safeParse(req.query);
+  if (!parsed.success) return res.status(400).json({ error: "Invalid forum appeal status filter." });
+  const appeals = await prisma.forumAppeal.findMany({
+    where: parsed.data.status ? { status: parsed.data.status } : {},
+    include: {
+      appellant: { select: { id: true, name: true, email: true } },
+      reviewer: { select: { id: true, name: true } },
+      thread: { select: { id: true, title: true, body: true, status: true, authorId: true } },
+      reply: { select: { id: true, body: true, status: true, authorId: true, thread: { select: { id: true, title: true } } } }
+    },
+    orderBy: { submittedAt: "asc" },
+    take: 100
+  });
+  return res.json({ appeals });
+}));
+
+app.patch("/api/forums/moderation/appeals/:appealId", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
+  const parsed = z.object({
+    status: z.enum(["UPHELD", "OVERTURNED"]),
+    decisionNote: z.string().trim().min(50).max(2000)
+  }).safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: "Choose an appeal outcome and provide a reasoned decision note of at least 50 characters." });
+  const existing = await prisma.forumAppeal.findUnique({ where: { id: String(req.params.appealId) } });
+  if (!existing) return res.status(404).json({ error: "Forum appeal not found." });
+  if (existing.status !== "PENDING") return res.status(409).json({ error: "This forum appeal has already been decided." });
+  const result = await prisma.$transaction(async tx => {
+    const appeal = await tx.forumAppeal.update({
+      where: { id: existing.id },
+      data: { status: parsed.data.status, decisionNote: parsed.data.decisionNote, reviewerId: req.user!.id, reviewedAt: new Date() }
+    });
+    if (parsed.data.status === "OVERTURNED") {
+      if (existing.threadId) await tx.forumThread.update({ where: { id: existing.threadId }, data: { status: "PUBLISHED" } });
+      if (existing.replyId) await tx.forumReply.update({ where: { id: existing.replyId }, data: { status: "PUBLISHED" } });
+    }
+    return appeal;
+  });
+  await audit(req, "FORUM_APPEAL_DECIDED", "ForumAppeal", result.id, { targetType: result.targetType, outcome: result.status });
+  return res.json({ appeal: result, restored: result.status === "OVERTURNED" });
 }));
 
 app.patch("/api/forums/threads/:threadId/moderation", authenticate, allowRoles("ADMIN"), asyncRoute(async (req, res) => {
