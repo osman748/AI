@@ -26,6 +26,13 @@ enum SubmissionStatus {
   RETURNED
 }
 
+enum SubmissionModerationStatus {
+  NOT_REQUIRED
+  PENDING
+  APPROVED
+  RETURNED
+}
+
 enum CitationAssessment {
   SUPPORTING
   CONTRASTING
@@ -52,6 +59,7 @@ model User {
   reviewedEvidence LessonEvidence[] @relation("EvidenceReviewer")
   submissions    Submission[] @relation("LearnerSubmissions")
   gradedWork     Submission[] @relation("GraderSubmissions")
+  moderatedSubmissions Submission[] @relation("SubmissionModerator")
   researchNotes  ResearchNote[]
   quizAttempts   QuizAttempt[]
   auditEvents    AuditEvent[] @relation("ActorEvents")
@@ -141,6 +149,7 @@ model Assignment {
   title       String
   instructions String
   maxPoints   Int          @default(100)
+  requiresModeration Boolean @default(false)
   dueAt       DateTime?
   published   Boolean      @default(false)
   submissions Submission[]
@@ -158,13 +167,19 @@ model Submission {
   score        Float?
   feedback     String?
   gradedById   String?
+  moderationStatus SubmissionModerationStatus @default(NOT_REQUIRED)
+  moderatedById String?
+  moderationFeedback String? @db.Text
+  moderatedAt DateTime?
   submittedAt  DateTime         @default(now())
   gradedAt     DateTime?
   assignment   Assignment       @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
   learner      User             @relation("LearnerSubmissions", fields: [learnerId], references: [id], onDelete: Cascade)
   grader       User?            @relation("GraderSubmissions", fields: [gradedById], references: [id])
+  moderator    User?            @relation("SubmissionModerator", fields: [moderatedById], references: [id], onDelete: SetNull)
   @@index([learnerId, submittedAt])
   @@index([assignmentId, status])
+  @@index([moderationStatus, gradedAt])
 }
 
 model ResearchNote {
