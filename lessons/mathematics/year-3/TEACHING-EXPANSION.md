@@ -198,14 +198,14 @@ The function f(x)=|x| is continuous at zero because |f(x)−f(0)|=|x|, so choosi
 **Common misconception:** A graph can suggest continuity or a discontinuity, but the definition is decisive. For a proposed limit, test sequences approaching from both sides. One sequence whose function values fail to approach the claimed limit is enough to disprove it; matching behaviour on a few sequences is not by itself a proof.
 
 
-# Unit 2 — Metric spaces and continuity
-
-
 **Extended proof workshop — continuity and sequential criteria:** Let f be continuous at a. If x_n tends to a, then f(x_n) tends to f(a): given ε>0, continuity supplies δ>0, and eventually |x_n−a|<δ, so |f(x_n)−f(a)|<ε. Conversely, if every sequence approaching a has images approaching L, but the ε–δ definition fails, there is an ε₀>0 and for each n a point x_n with 0<|x_n−a|<1/n and |f(x_n)−L|≥ε₀. This sequence contradicts the assumed sequential property. The proof explains why the sequential criterion is equivalent in metric spaces.
 
 **Applied analysis:** Define g(x)=x² for x≤0 and g(x)=2x for x>0. At zero, the left-hand limit is 0 and the right-hand limit is 0, while g(0)=0; hence g is continuous. Its one-sided derivatives are 0 and 2, so it is not differentiable at zero. Prepare a table showing the function value, one-sided limits and one-sided derivatives. Explain which evidence establishes continuity and which establishes failure of differentiability.
 
 **Independent proof task:** Prove that the composition of two functions continuous at the relevant points is continuous. State the domains and intermediate point carefully. Then construct a piecewise function whose one-sided limits agree but whose assigned point value differs, and classify the resulting discontinuity.
+
+# Unit 2 — Metric spaces and continuity
+
 
 ## Day 06: Metrics, open balls and examples
 
@@ -387,14 +387,14 @@ For f(x)=x² on R, choose x_n=n and y_n=n+1/n. Then |x_n−y_n|=1/n→0, but |f(
 **Common misconception:** Continuity at each individual point allows the chosen δ to depend on that point. Uniform continuity requires one δ for the entire domain. Compactness plus continuity is a sufficient route to uniform continuity, but an unbounded domain can still support uniformly continuous functions such as f(x)=3x+1.
 
 
-# Unit 3 — Sequences, series and convergence
-
-
 **Extended investigation — Cauchy sequences and completeness:** A sequence (x_n) is Cauchy when for every ε>0 there is N such that m,n≥N implies |x_m−x_n|<ε. Every convergent sequence is Cauchy by the triangle inequality. In a complete metric space the converse holds; this is a defining completeness property. In Q, choose rational decimal truncations of √2. Their successive tails become arbitrarily small, so the sequence is Cauchy in Q, but it has no rational limit. Its missing limit demonstrates incompleteness rather than a failure of the Cauchy condition.
 
 **Worked proof structure:** For a convergent sequence x_n→L, choose N so that n≥N implies |x_n−L|<ε/2. For m,n≥N, |x_m−x_n|≤|x_m−L|+|x_n−L|<ε. Conversely, do not assume a Cauchy sequence converges until completeness of the space has been established.
 
 **Independent work:** Construct rational truncations of √2 to three, four and five decimal places. Bound the distance between any two sufficiently late truncations, then explain why the real limit is √2 and why no rational limit exists. Distinguish convergence in a space from convergence in a larger containing space.
+
+# Unit 3 — Sequences, series and convergence
+
 
 ## Day 11: Monotone convergence and subsequences
 
@@ -582,14 +582,14 @@ Compare this with a conditionally convergent series whose terms do not decrease 
 **Common misconception:** A small difference between two computed partial sums does not prove that the infinite tail is small. Use a theorem-based remainder estimate or a justified numerical error bound.
 
 
-# Unit 4 — Differentiation, integration and synthesis
-
-
 **Extended comparison — pointwise versus uniform convergence:** Let f_n(x)=x^n on [0,1]. For each fixed x<1, f_n(x) tends to 0, while f_n(1)=1; the pointwise limit is discontinuous at 1. Every f_n is continuous. If convergence were uniform, the uniform limit theorem would force the limit to be continuous, so convergence cannot be uniform. On [0,a] with 0≤a<1, however, sup |x^n|=a^n tends to zero, giving uniform convergence there.
 
 **Quantifier discipline:** Pointwise convergence permits N to depend on both ε and x. Uniform convergence requires a single N for each ε that works for every x in the domain. Write these quantifiers explicitly before attempting a proof. The distinction determines whether limits may be interchanged with continuity, integration or other operations under the relevant hypotheses.
 
 **Independent work:** Prove uniform convergence of f_n(x)=x^n on [0,a] for 0≤a<1 using the supremum norm. Then show why the same argument fails on [0,1]. State the exact supremum and its limit.
+
+# Unit 4 — Differentiation, integration and synthesis
+
 
 ## Day 16: Differentiability and the derivative as a limit
 
