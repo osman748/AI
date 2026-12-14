@@ -38,9 +38,11 @@ export default function CourseResources({ course, onBrowse }) {
   const ids = [...new Set([...disciplineRecords.slice(0, 5), ...stageRecords, ...disciplineRecords.slice(5)])];
   const records = ids.map(id => resourceCatalog.find(item => item.id === id)).filter(Boolean);
   const selected = records.slice(0, 8);
+  const managed = Array.isArray(course?.resources) ? course.resources : [];
   return <section className="panel" style={{marginTop:18}}>
-    <div className="panel-title">Resources for this course <span>{selected.length} curated starting points</span></div>
+    <div className="panel-title">Resources for this course <span>{managed.length + selected.length} resources</span></div>
     <p className="muted">{labels[Math.min(7,Math.max(1,year))]}. These are discipline- and stage-aligned discovery links, not a claim that every item is required for every lesson. Check the exact edition, access conditions and reuse licence before adopting a source.</p>
+    {managed.length > 0 && <><h3>Instructor-published course materials</h3><div className="resource-list">{managed.map(item => <article className="resource-card" key={item.id}><div className="resource-icon">↗</div><div className="resource-info"><div className="resource-meta">{item.kind} · {item.access}</div><h3>{item.title}</h3><p>{item.description}</p>{item.note && <p>{item.note}</p>}<a href={item.url} target="_blank" rel="noopener noreferrer">Open course resource ↗</a></div></article>)}</div></>}
     <div className="resource-list">{selected.map(item => <article className="resource-card" key={item.id}>
       <div className="resource-icon">↗</div><div className="resource-info">
         <div className="resource-meta">{item.type} · {item.access}</div><h3>{item.title}</h3>
