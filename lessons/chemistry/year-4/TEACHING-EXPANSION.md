@@ -372,7 +372,27 @@ Use supplied data, paper calculations and validated simulations by default. No l
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
-## Day 19: Integrated chemical process and equilibrium investigation
+## Day 19: Green chemistry, reaction engineering and process intensification
+
+**Learning outcomes:** Apply green-chemistry principles; distinguish batch and continuous processing; explain selectivity, space-time yield and process intensification trade-offs.
+
+**Core study:** Chemical process design links molecular reaction pathways to reactor, separation, energy and waste systems. Atom economy is a reaction-level metric and does not by itself describe process sustainability. E-factor and process mass intensity account for waste or total material use with defined boundaries. Batch and continuous reactors differ in residence-time distribution, control, heat removal and scale-up. Process intensification can reduce equipment size or energy demand but may increase control and safety complexity.
+
+**Worked example:** A synthesis produces 80 kg product from 100 kg reactants and generates 30 kg process waste excluding water. The simplified E-factor is 30/80=0.375 kg waste per kg product; state what streams are included and excluded.
+
+**Guided practice:** Compare two hypothetical routes by atom economy, E-factor, solvent hazard, energy demand, yield and separation burden.
+
+**Independent work:** Prepare a process flow diagram and material balance for a hypothetical safe reaction; identify heat-removal, mixing, solvent recovery and waste-treatment needs.
+
+**Check:** Does a high atom economy guarantee a sustainable chemical process?
+
+**Self-check answer:** No. It omits yield, solvent, energy, toxicity, separations, water, process waste and lifecycle impacts.
+
+**Study references:** ACS Green Chemistry Institute: https://www.acs.org/green-chemistry-sustainability.html; EPA Green Chemistry: https://www.epa.gov/greenchemistry; OpenStax Chemistry 2e: https://openstax.org/details/books/chemistry-2e.
+
+**Evidence:** Submit a process flow diagram, material balance and comparison table with system boundaries and data gaps.
+
+## Day 20: Integrated chemical process and equilibrium investigation
 
 **Learning outcomes:** Integrate thermodynamics, kinetics, acid-base, solubility and electrochemistry; defend a safe and evidence-based process recommendation.
 
