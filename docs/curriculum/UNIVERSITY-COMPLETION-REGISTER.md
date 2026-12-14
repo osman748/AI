@@ -75,13 +75,13 @@ Use the existing 0–4 quality rubric. Minimum release score: 24/32, with no zer
 | Assessment and grading | Assignments, instructor grading, evidence review and mastery/certificate gating documented. | Verify rubrics, blind/moderated grading where appropriate, feedback history, appeals/corrections, grade calculations and assessment integrity. |
 | Practical labs | Multiple CS simulators and browser-based Python/SQLite workspaces documented. | Verify safe isolation, deterministic tests, error handling, resource limits, accessibility, export/save behaviour and discipline-appropriate practical alternatives. |
 | Library and research | Crossref/Semantic Scholar discovery, research notes and resource catalogues documented. | Turn resource lists into course-linked reading pathways with bibliographic verification, access/licence labels, free alternatives and stable-link checks. |
-| Student records | Learner dashboard exposes course progress, quiz attempts, assignment submissions, reviewed lesson evidence and certificates. | Build a learner-readable transcript/export with clear completion-versus-mastery labels, correction history, retention policy and access-controlled administrative review. Dashboard history is not yet a formal transcript. |
+| Student records | Learner academic-record page and CSV export consolidate enrolments, published lesson completion, demonstrated mastery, quiz attempts, approved assignment grades and certificates. Admin record access is audit logged (PR #145). | Add record correction/appeal workflow, retention policy and registrar-approved academic statement format. This remains a Nova learning record, not an accredited transcript or external credit statement. |
 | Faculty/instructor environment | Instructor authoring/review and grading documented. | Verify course authoring, draft/publish workflow, versioning, feedback, moderation, workload and role boundaries. |
 | Forums and community | Commons/faculty/course forums, conduct acceptance, reporting and admin moderation documented. | Implement and test outstanding appeals, learner post edit/delete, reactions/bookmarks/mute/block, unread tracking, notifications, delegated moderators, attachments and advanced search. Staff and safeguarding processes must be real before public claims. |
-| Student support | Authenticated support request endpoint and forum reporting exist; production readiness currently reports support forwarding not configured. | Provide an in-platform support case history and administrator queue, define academic advising/tutoring/accessibility/safeguarding ownership and response targets, and verify a support destination before enabling email forwarding. |
+| Student support | Persistent private support tickets, learner history/replies, admin triage, status/priority controls, staff assignment and instructor-assigned queue are deployed (PR #146). Internal notes are hidden from learners and assigned instructors. | Staff the queue, publish named service owners and verify response-time performance. Email forwarding is optional and remains unconfigured; in-platform ticket storage and replies work without it. |
 | Certificates and credentials | Platform completion records and mastery gates documented. | Verify certificate integrity and public verification without implying academic credit, professional licence or accreditation. |
 | Privacy and security | Ownership checks, private API-proxied file handling and storage checks documented. | Complete threat model, security tests, data minimisation, retention/deletion, backup/restore, incident response and privacy compliance review. |
-| Email and notifications | Production readiness reports emailConfigured=true and supportForwardingConfigured=false. | Confirm a Nova-owned support destination, test delivery/bounce handling, add learner notification preferences and abuse-safe templates. Do not redirect learner support to an unapproved personal inbox. Never place secrets in source control or chat. |
+| Email and notifications | Production readiness reports emailConfigured=true and supportForwardingConfigured=false. Persistent in-platform support tickets no longer depend on external forwarding. | Confirm a Nova-owned support destination only if external notifications are wanted; test delivery/bounce handling and add learner notification preferences and abuse-safe templates. Never redirect learner support to an unapproved personal inbox or place secrets in source control/chat. |
 | Operations and resilience | Render API/web and Neon database are connected; current API is on Render free plan. | Test backup restoration, monitoring/alerting, dependency remediation, migrations, rollback, storage backups, uptime/sleep behaviour and capacity. Free-tier limitations must be explicit. |
 | Governance and quality | Academic quality, teaching quality, benchmark, resource and forum policies exist. | Assign accountable owners, change control, review calendar, incident/appeal logs, versioned policies and independent subject review. |
 
@@ -105,15 +105,15 @@ The curriculum expansion phase is present across nine disciplines and seven year
 The remaining P2 work is evidence verification and formal subject review, not adding course headings or inflating lesson counts:
 - Execute code and reproducible labs in clean environments; independently recompute mathematical and scientific examples; validate every quiz key, rubric and answer rationale.
 - Verify every assigned source at lesson level: exact title, edition/version, chapter/section, stable URL, access date, access cost, licence/reuse conditions and a genuinely free alternative.
-- Check prerequisite sufficiency and progression across all seven years, including the proposed Computer Science prerequisite map, before introducing enrolment gates.
+- Validate the implemented course-level progression graph and manually map individual lesson dependencies across all seven years, including Java/C bridges and cycle checks. Do not add new enrolment gates until qualified CS educators approve the lesson-level map.
 - Complete accessibility review of equations, diagrams, tables, media, keyboard navigation, captions and screen-reader alternatives.
 - Obtain named qualified subject reviewers for each discipline, plus appropriate laboratory-safety, research-ethics and community/rights-holder approvals where relevant. Record reviewer, date, scope, score, corrections and unresolved issues.
 - Do not label a programme faculty-approved, accredited, professionally qualifying or degree-equivalent until the competent human/institutional authority has formally approved it.
 
 ### P3 — Close university operations gaps
-- Admissions applications, administrator decisions and Year 1 activation are implemented (PR #140); complete eligibility/consent guidance, decision notices, capacity policy and appeals. Build learner transcript/export and corrections, faculty authoring/review, advising/support case management, forum appeals and delegated moderation controls.
+- Admissions applications, administrator decisions and Year 1 activation are implemented (PR #140); complete eligibility/consent guidance, decision notices, capacity policy and appeals. Learner academic record/CSV and private support ticket workflow are implemented (PRs #145–146); complete record correction/retention policy, named support staffing, faculty authoring/review, forum appeals and delegated moderation controls.
 - Finish private file learner acceptance tests and storage backup/restore.
-- Verify email sender and notification flows.
+- Verify sender-domain and learner notification flows. In-platform support ticketing is live; external support forwarding remains unconfigured and is optional.
 - Complete security, privacy, accessibility, safeguarding and incident-response reviews.
 - Add monitoring, dependency updates, deploy rollback and sustainable capacity planning.
 
@@ -158,6 +158,14 @@ A task is closed only when the register links to:
 - [Forum charter and moderation standard](../community/FORUM-CHARTER-AND-MODERATION.md)
 
 
+
+
+### Academic records and student support — implementation update
+- PR #145 adds learner academic record JSON/CSV, course and assessment history, certificates and an administrator-only audit-logged record view. The interface explicitly states that this is not an accredited transcript.
+- PR #146 adds persistent support tickets, public threaded replies, administrator triage, status/priority/assignment, assigned-instructor queues and private internal notes. Legacy support-request audit events are migrated into ticket history where present.
+- Production migration `202612140007_support_ticket_workflow` completed successfully. No legacy support requests existed at migration time; the new ticket tables start empty.
+- External support email forwarding remains unconfigured. The in-platform queue is the primary durable support channel and does not depend on email forwarding.
+- The interface proposes two-working-day acknowledgement and five-working-day update targets; these are service targets, not verified staffing or guaranteed performance.
 
 ### Prerequisite readiness implementation — in progress
 - Added a normalized course prerequisite model, a migration that derives preceding-year links for each published faculty pathway, and explicit Year 7 CS studio links to Year 6 and the shared core.
