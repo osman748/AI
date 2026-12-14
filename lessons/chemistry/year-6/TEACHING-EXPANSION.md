@@ -14,7 +14,7 @@ By the end of this session, learners should be able to explain quantum chemistry
 **Core study:**
 Compare Hartree–Fock, density-functional theory and post-Hartree–Fock methods; state basis-set and correlation limits. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Quantum chemistry models and electronic structure**, define the chemical species, phase, reaction conditions and proposed mechanism before choosing a model. Check atom and charge balance, stoichiometry, thermodynamic and kinetic assumptions, and the effects of solvent, pH, temperature, purity and matrix. Distinguish computed predictions from measured spectra or yields, report calibration and uncertainty, and keep laboratory work within approved risk controls.
 
 **Worked example:**
 Interpret a molecular orbital diagram and explain how basis-set choice changes predicted energies. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -37,9 +37,7 @@ It depends on approximations, basis set, geometry, solvent and thermal correctio
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 02: Geometry optimisation and potential-energy surfaces
+Retain balanced equations and conditions for **Quantum chemistry models and electronic structure**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 02: Geometry optimisation and potential-energy surfaces
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain geometry optimisation and potential-energy surfaces, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -47,7 +45,7 @@ By the end of this session, learners should be able to explain geometry optimisa
 **Core study:**
 Explain minima, transition states, normal modes and the relation between gradients and stationary points. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Geometry optimisation and potential-energy surfaces**, define the chemical species, phase, reaction conditions and proposed mechanism before choosing a model. Check atom and charge balance, stoichiometry, thermodynamic and kinetic assumptions, and the effects of solvent, pH, temperature, purity and matrix. Distinguish computed predictions from measured spectra or yields, report calibration and uncertainty, and keep laboratory work within approved risk controls.
 
 **Worked example:**
 Compare a minimum with a first-order saddle point using Hessian eigenvalues. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -70,9 +68,7 @@ A transition state requires one appropriate imaginary frequency along the reacti
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 03: Molecular dynamics and statistical sampling
+Retain balanced equations and conditions for **Geometry optimisation and potential-energy surfaces**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 03: Molecular dynamics and statistical sampling
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain molecular dynamics and statistical sampling, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -80,7 +76,7 @@ By the end of this session, learners should be able to explain molecular dynamic
 **Core study:**
 Relate force fields, integration, ensembles, thermostats and sampling to molecular trajectories. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Molecular dynamics and statistical sampling**, define the chemical species, phase, reaction conditions and proposed mechanism before choosing a model. Check atom and charge balance, stoichiometry, thermodynamic and kinetic assumptions, and the effects of solvent, pH, temperature, purity and matrix. Distinguish computed predictions from measured spectra or yields, report calibration and uncertainty, and keep laboratory work within approved risk controls.
 
 **Worked example:**
 Estimate a time step from vibrational timescales and explain energy drift in an unstable integration. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -103,9 +99,7 @@ Rare transitions and slow modes may not be sampled; multiple seeds, enhanced sam
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 04: Free-energy methods and molecular binding
+Retain balanced equations and conditions for **Molecular dynamics and statistical sampling**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 04: Free-energy methods and molecular binding
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain free-energy methods and molecular binding, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -113,7 +107,7 @@ By the end of this session, learners should be able to explain free-energy metho
 **Core study:**
 Distinguish potential energy from free energy and interpret entropy, solvent and standard-state corrections. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Free-energy methods and molecular binding**, define the chemical species, phase, reaction conditions and proposed mechanism before choosing a model. Check atom and charge balance, stoichiometry, thermodynamic and kinetic assumptions, and the effects of solvent, pH, temperature, purity and matrix. Distinguish computed predictions from measured spectra or yields, report calibration and uncertainty, and keep laboratory work within approved risk controls.
 
 **Worked example:**
 Explain a thermodynamic cycle for relative binding free energy and identify cancellation assumptions. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -136,9 +130,7 @@ Solvation, entropy, conformational reorganisation and standard-state effects can
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 05: Spectroscopic simulation and vibrational assignment
+Retain balanced equations and conditions for **Free-energy methods and molecular binding**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 05: Spectroscopic simulation and vibrational assignment
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain spectroscopic simulation and vibrational assignment, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -146,7 +138,7 @@ By the end of this session, learners should be able to explain spectroscopic sim
 **Core study:**
 Connect normal modes, selection rules, anharmonicity and computed spectra to experimental IR/Raman data. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Spectroscopic simulation and vibrational assignment**, define the chemical species, phase, reaction conditions and proposed mechanism before choosing a model. Check atom and charge balance, stoichiometry, thermodynamic and kinetic assumptions, and the effects of solvent, pH, temperature, purity and matrix. Distinguish computed predictions from measured spectra or yields, report calibration and uncertainty, and keep laboratory work within approved risk controls.
 
 **Worked example:**
 Assign a set of calculated vibrational modes and explain scaling-factor limitations. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -169,9 +161,7 @@ Harmonic approximations neglect anharmonicity and computed methods/basis sets ha
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 06: NMR prediction and molecular structure validation
+Retain balanced equations and conditions for **Spectroscopic simulation and vibrational assignment**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 06: NMR prediction and molecular structure validation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain nmr prediction and molecular structure validation, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -179,7 +169,7 @@ By the end of this session, learners should be able to explain nmr prediction an
 **Core study:**
 Interpret shielding tensors, chemical-shift referencing, conformational averaging and solvent effects. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **NMR prediction and molecular structure validation**, define the chemical species, phase, reaction conditions and proposed mechanism before choosing a model. Check atom and charge balance, stoichiometry, thermodynamic and kinetic assumptions, and the effects of solvent, pH, temperature, purity and matrix. Distinguish computed predictions from measured spectra or yields, report calibration and uncertainty, and keep laboratory work within approved risk controls.
 
 **Worked example:**
 Compare calculated shifts for two candidate structures and identify discriminating nuclei. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -202,9 +192,7 @@ Observed shifts reflect populations and exchange regimes; a single static geomet
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 07: Photochemistry and excited-state dynamics
+Retain balanced equations and conditions for **NMR prediction and molecular structure validation**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 07: Photochemistry and excited-state dynamics
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain photochemistry and excited-state dynamics, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -212,7 +200,7 @@ By the end of this session, learners should be able to explain photochemistry an
 **Core study:**
 Distinguish ground/excited-state surfaces, absorption, emission, internal conversion and intersystem crossing. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Photochemistry and excited-state dynamics**, define the chemical species, phase, reaction conditions and proposed mechanism before choosing a model. Check atom and charge balance, stoichiometry, thermodynamic and kinetic assumptions, and the effects of solvent, pH, temperature, purity and matrix. Distinguish computed predictions from measured spectra or yields, report calibration and uncertainty, and keep laboratory work within approved risk controls.
 
 **Worked example:**
 Interpret a Jablonski diagram and identify radiative and non-radiative pathways. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -235,9 +223,7 @@ Non-radiative decay, intersystem crossing, solvent and structural relaxation als
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 08: Heterogeneous catalysis and surface science
+Retain balanced equations and conditions for **Photochemistry and excited-state dynamics**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 08: Heterogeneous catalysis and surface science
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain heterogeneous catalysis and surface science, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -245,7 +231,7 @@ By the end of this session, learners should be able to explain heterogeneous cat
 **Core study:**
 Explain adsorption, surface coverage, active sites, rate-limiting steps and catalyst deactivation. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Heterogeneous catalysis and surface science**, define the chemical species, phase, reaction conditions and proposed mechanism before choosing a model. Check atom and charge balance, stoichiometry, thermodynamic and kinetic assumptions, and the effects of solvent, pH, temperature, purity and matrix. Distinguish computed predictions from measured spectra or yields, report calibration and uncertainty, and keep laboratory work within approved risk controls.
 
 **Worked example:**
 Compare Langmuir and Langmuir–Hinshelwood rate forms under stated assumptions. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -268,9 +254,7 @@ External or internal diffusion can control observed rates and distort apparent a
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 09: Homogeneous catalysis and organometallic cycles
+Retain balanced equations and conditions for **Heterogeneous catalysis and surface science**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 09: Homogeneous catalysis and organometallic cycles
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain homogeneous catalysis and organometallic cycles, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -278,7 +262,7 @@ By the end of this session, learners should be able to explain homogeneous catal
 **Core study:**
 Analyse ligand effects, oxidative addition, insertion, elimination and catalyst resting states. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Homogeneous catalysis and organometallic cycles**, define the chemical species, phase, reaction conditions and proposed mechanism before choosing a model. Check atom and charge balance, stoichiometry, thermodynamic and kinetic assumptions, and the effects of solvent, pH, temperature, purity and matrix. Distinguish computed predictions from measured spectra or yields, report calibration and uncertainty, and keep laboratory work within approved risk controls.
 
 **Worked example:**
 Trace a catalytic cycle and identify the step consistent with observed kinetic order. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -301,9 +285,7 @@ Resting-state abundance reflects equilibrium populations; the slow transition st
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 10: Electrocatalysis and interfacial kinetics
+Retain balanced equations and conditions for **Homogeneous catalysis and organometallic cycles**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 10: Electrocatalysis and interfacial kinetics
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain electrocatalysis and interfacial kinetics, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -311,7 +293,7 @@ By the end of this session, learners should be able to explain electrocatalysis 
 **Core study:**
 Relate overpotential, exchange current, mass transport and electrode surface structure to catalytic performance. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Electrocatalysis and interfacial kinetics**, define the chemical species, phase, reaction conditions and proposed mechanism before choosing a model. Check atom and charge balance, stoichiometry, thermodynamic and kinetic assumptions, and the effects of solvent, pH, temperature, purity and matrix. Distinguish computed predictions from measured spectra or yields, report calibration and uncertainty, and keep laboratory work within approved risk controls.
 
 **Worked example:**
 Interpret a Tafel plot and identify the assumptions behind extracting a slope. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -334,9 +316,7 @@ It creates an ohmic drop that distorts the apparent electrode potential and infe
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 11: Enzyme kinetics and catalytic mechanisms
+Retain balanced equations and conditions for **Electrocatalysis and interfacial kinetics**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 11: Enzyme kinetics and catalytic mechanisms
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain enzyme kinetics and catalytic mechanisms, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -344,7 +324,7 @@ By the end of this session, learners should be able to explain enzyme kinetics a
 **Core study:**
 Compare Michaelis–Menten assumptions with allosteric, cooperative and multi-substrate mechanisms. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Enzyme kinetics and catalytic mechanisms**, define the chemical species, phase, reaction conditions and proposed mechanism before choosing a model. Check atom and charge balance, stoichiometry, thermodynamic and kinetic assumptions, and the effects of solvent, pH, temperature, purity and matrix. Distinguish computed predictions from measured spectra or yields, report calibration and uncertainty, and keep laboratory work within approved risk controls.
 
 **Worked example:**
 Estimate Km and Vmax from a supplied dataset and discuss parameter uncertainty. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -367,9 +347,7 @@ Transformations alter error structure and weighting; direct nonlinear fitting be
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 12: Protein structure, folding and stability
+Retain balanced equations and conditions for **Enzyme kinetics and catalytic mechanisms**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 12: Protein structure, folding and stability
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain protein structure, folding and stability, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -377,7 +355,7 @@ By the end of this session, learners should be able to explain protein structure
 **Core study:**
 Relate primary sequence, folding free energy, hydrophobic effect, disulfide bonds and chaperone assistance. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Protein structure, folding and stability**, define the chemical species, phase, reaction conditions and proposed mechanism before choosing a model. Check atom and charge balance, stoichiometry, thermodynamic and kinetic assumptions, and the effects of solvent, pH, temperature, purity and matrix. Distinguish computed predictions from measured spectra or yields, report calibration and uncertainty, and keep laboratory work within approved risk controls.
 
 **Worked example:**
 Interpret a thermal-denaturation curve and distinguish apparent midpoint from full thermodynamic stability. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -400,9 +378,7 @@ Structure prediction estimates a likely conformation; stability depends on free-
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 13: Molecular recognition and binding thermodynamics
+Retain balanced equations and conditions for **Protein structure, folding and stability**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 13: Molecular recognition and binding thermodynamics
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain molecular recognition and binding thermodynamics, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -410,7 +386,7 @@ By the end of this session, learners should be able to explain molecular recogni
 **Core study:**
 Analyse affinity, specificity, induced fit, conformational selection and enthalpy–entropy compensation. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Molecular recognition and binding thermodynamics**, define the chemical species, phase, reaction conditions and proposed mechanism before choosing a model. Check atom and charge balance, stoichiometry, thermodynamic and kinetic assumptions, and the effects of solvent, pH, temperature, purity and matrix. Distinguish computed predictions from measured spectra or yields, report calibration and uncertainty, and keep laboratory work within approved risk controls.
 
 **Worked example:**
 Convert a dissociation constant to standard binding free energy under stated standard-state assumptions. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -433,9 +409,7 @@ Binding does not establish functional modulation, selectivity in cells, exposure
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 14: Biomolecular interactions and biophysical methods
+Retain balanced equations and conditions for **Molecular recognition and binding thermodynamics**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 14: Biomolecular interactions and biophysical methods
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain biomolecular interactions and biophysical methods, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -443,7 +417,7 @@ By the end of this session, learners should be able to explain biomolecular inte
 **Core study:**
 Compare ITC, SPR, fluorescence, calorimetry and structural methods by what each measures. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Biomolecular interactions and biophysical methods**, define the chemical species, phase, reaction conditions and proposed mechanism before choosing a model. Check atom and charge balance, stoichiometry, thermodynamic and kinetic assumptions, and the effects of solvent, pH, temperature, purity and matrix. Distinguish computed predictions from measured spectra or yields, report calibration and uncertainty, and keep laboratory work within approved risk controls.
 
 **Worked example:**
 Interpret an ITC binding isotherm and identify stoichiometry, enthalpy and concentration dependencies. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -466,9 +440,7 @@ Different methods have different assumptions and artefacts; agreement strengthen
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 15: Chemical biology and molecular probes
+Retain balanced equations and conditions for **Biomolecular interactions and biophysical methods**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 15: Chemical biology and molecular probes
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain chemical biology and molecular probes, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -476,7 +448,7 @@ By the end of this session, learners should be able to explain chemical biology 
 **Core study:**
 Design probes with target engagement, selectivity, controls and cellular compatibility. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Chemical biology and molecular probes**, define the chemical species, phase, reaction conditions and proposed mechanism before choosing a model. Check atom and charge balance, stoichiometry, thermodynamic and kinetic assumptions, and the effects of solvent, pH, temperature, purity and matrix. Distinguish computed predictions from measured spectra or yields, report calibration and uncertainty, and keep laboratory work within approved risk controls.
 
 **Worked example:**
 Evaluate a fluorescent probe's signal against binding, localisation and photophysical alternatives. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -499,9 +471,7 @@ Signal may arise from non-specific binding, aggregation, autofluorescence or env
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 16: Metabolomics and analytical workflows
+Retain balanced equations and conditions for **Chemical biology and molecular probes**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 16: Metabolomics and analytical workflows
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain metabolomics and analytical workflows, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -509,7 +479,7 @@ By the end of this session, learners should be able to explain metabolomics and 
 **Core study:**
 Relate extraction, chromatography, mass spectrometry, feature annotation, batch correction and pathway inference. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Metabolomics and analytical workflows**, define the chemical species, phase, reaction conditions and proposed mechanism before choosing a model. Check atom and charge balance, stoichiometry, thermodynamic and kinetic assumptions, and the effects of solvent, pH, temperature, purity and matrix. Distinguish computed predictions from measured spectra or yields, report calibration and uncertainty, and keep laboratory work within approved risk controls.
 
 **Worked example:**
 Interpret a feature table and distinguish accurate mass from confirmed metabolite identity. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -532,9 +502,7 @@ Isomers and adducts can share masses; retention, fragmentation and authentic sta
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 17: Reaction engineering and catalytic process scale-up
+Retain balanced equations and conditions for **Metabolomics and analytical workflows**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 17: Reaction engineering and catalytic process scale-up
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain reaction engineering and catalytic process scale-up, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -542,7 +510,7 @@ By the end of this session, learners should be able to explain reaction engineer
 **Core study:**
 Connect intrinsic kinetics to reactor design, heat/mass transfer, residence time and selectivity. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Reaction engineering and catalytic process scale-up**, define the chemical species, phase, reaction conditions and proposed mechanism before choosing a model. Check atom and charge balance, stoichiometry, thermodynamic and kinetic assumptions, and the effects of solvent, pH, temperature, purity and matrix. Distinguish computed predictions from measured spectra or yields, report calibration and uncertainty, and keep laboratory work within approved risk controls.
 
 **Worked example:**
 Compare batch and continuous stirred-tank performance using a simple rate law. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -565,9 +533,7 @@ Heat and mass transfer, mixing, residence-time distribution and safety can scale
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 18: Green process design and lifecycle metrics
+Retain balanced equations and conditions for **Reaction engineering and catalytic process scale-up**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 18: Green process design and lifecycle metrics
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain green process design and lifecycle metrics, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -575,7 +541,7 @@ By the end of this session, learners should be able to explain green process des
 **Core study:**
 Evaluate solvent, reagent, energy, atom economy, E-factor and process mass intensity across a route. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Green process design and lifecycle metrics**, define the chemical species, phase, reaction conditions and proposed mechanism before choosing a model. Check atom and charge balance, stoichiometry, thermodynamic and kinetic assumptions, and the effects of solvent, pH, temperature, purity and matrix. Distinguish computed predictions from measured spectra or yields, report calibration and uncertainty, and keep laboratory work within approved risk controls.
 
 **Worked example:**
 Compare two synthesis routes using a consistent system boundary and waste accounting. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -598,9 +564,7 @@ Solvent dominates mass use in many processes; recovery efficiency and energy dem
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 19: Chemical data science and model validation
+Retain balanced equations and conditions for **Green process design and lifecycle metrics**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 19: Chemical data science and model validation
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain chemical data science and model validation, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -608,7 +572,7 @@ By the end of this session, learners should be able to explain chemical data sci
 **Core study:**
 Use molecular descriptors, training/test splits, applicability domains and uncertainty to assess predictive models. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Chemical data science and model validation**, define the chemical species, phase, reaction conditions and proposed mechanism before choosing a model. Check atom and charge balance, stoichiometry, thermodynamic and kinetic assumptions, and the effects of solvent, pH, temperature, purity and matrix. Distinguish computed predictions from measured spectra or yields, report calibration and uncertainty, and keep laboratory work within approved risk controls.
 
 **Worked example:**
 Interpret a QSAR prediction and identify whether the query molecule lies within the training domain. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -631,9 +595,7 @@ Near-duplicate scaffolds can leak structural information across splits and infla
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Day 20: Integrated molecular science research project
+Retain balanced equations and conditions for **Chemical data science and model validation**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.## Day 20: Integrated molecular science research project
 
 **Learning outcomes:**
 By the end of this session, learners should be able to explain integrated molecular science research project, derive or select an appropriate method, apply it to a bounded case, and defend the result with evidence and stated limitations.
@@ -641,7 +603,7 @@ By the end of this session, learners should be able to explain integrated molecu
 **Core study:**
 Integrate quantum chemistry, dynamics, spectroscopy, catalysis and biochemical evidence into a bounded mechanistic claim. Define the mathematical or physical object, the domain and the assumptions before applying a result. Separate exact statements from approximations, numerical evidence and interpretive choices. Identify the scale at which the model is intended to operate and which effects are deliberately omitted. Where the method depends on regularity, equilibrium, linearity, stationarity, constitutive behaviour or an asymptotic limit, state that dependency rather than treating it as implicit.
 
-A research-level treatment should connect the governing concept to at least one alternative formulation, limiting case or independent consistency check. Record units, notation, data provenance, version information and the conditions under which a result is expected to hold. If evidence does not distinguish between competing explanations, report the ambiguity and propose a discriminating observation rather than forcing a single interpretation.
+For **Integrated molecular science research project**, define the chemical species, phase, reaction conditions and proposed mechanism before choosing a model. Check atom and charge balance, stoichiometry, thermodynamic and kinetic assumptions, and the effects of solvent, pH, temperature, purity and matrix. Distinguish computed predictions from measured spectra or yields, report calibration and uncertainty, and keep laboratory work within approved risk controls.
 
 **Worked example:**
 Compare computational predictions with experimental or public reference data and rank unresolved uncertainties. Present the intermediate steps, not just the final result. Explain why the selected method is appropriate, identify the most important assumption and check the result using dimensions, a limiting case, conservation condition or independent calculation. If a numerical fit is used, report uncertainty and avoid false precision.
@@ -664,10 +626,7 @@ Stable inputs, software/method versions, basis sets/force fields, convergence cr
 - Additional primary material: lecturer-selected peer-reviewed papers, standards, technical reports or curated datasets must be cited by author/organisation, title, date, DOI/accession or standard identifier.
 
 **Evidence to retain:**
-A dated derivation or analytical record, reproducible code/model where relevant, output with units and uncertainty, source log, independent task and self-check. Preserve raw inputs and do not upload restricted, identifiable or copyrighted materials without permission.
-
-## Integrated specialist capstone
-
+Retain balanced equations and conditions for **Integrated molecular science research project**, the approved protocol or computational settings, raw spectra or measurements, calibration and reference standards, purity and uncertainty records, and the relevant hazard assessment and supervisory approval. Preserve lawful source access and version information; do not upload confidential, identifiable or copyrighted materials without permission.
 **Purpose:** Complete a research-led investigation that integrates at least two of the programme's advanced methods. State a bounded question, explain why the selected methods are appropriate, and distinguish established results from model-dependent inference.
 
 **Required submission:** (1) research question and literature/context review; (2) conceptual model and assumptions; (3) derivation or method specification; (4) data, code or practical evidence with provenance; (5) validation, sensitivity and uncertainty analysis; (6) ethics/safety and responsible-practice statement; (7) limitations and next-step proposal; and (8) oral defence.
