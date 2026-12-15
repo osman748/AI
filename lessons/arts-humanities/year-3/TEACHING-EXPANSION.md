@@ -298,7 +298,7 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 
 **Self-check answer:** No. An institution may be effective at exercising power while its right to rule remains contested.
 
-**Study references:** Stanford Encyclopedia of Philosophy, political philosophy: https://plato.stanford.edu/entries/political-philosophy/; Machiavelli: https://plato.stanford.edu/entries/machiavelli/. Check edition, collection terms, translation notes and item-level reuse permissions before redistribution.
+**Study references:** Stanford Encyclopedia of Philosophy, political philosophy: https://plato.stanford.edu/entries/kant-social-political/; Machiavelli: https://plato.stanford.edu/entries/machiavelli/. Check edition, collection terms, translation notes and item-level reuse permissions before redistribution.
 
 **Evidence:** Submit an annotated source/object, a short analytical response, precise citations and a note identifying one limitation or alternative interpretation.
 
@@ -328,7 +328,7 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 
 **Self-check answer:** No. Context enriches interpretation, while formal analysis examines how the work's features shape experience and meaning.
 
-**Study references:** Stanford Encyclopedia of Philosophy, aesthetics: https://plato.stanford.edu/entries/aesthetics/; Kant's aesthetics: https://plato.stanford.edu/entries/kant-aesthetics/. Check edition, collection terms, translation notes and item-level reuse permissions before redistribution.
+**Study references:** Stanford Encyclopedia of Philosophy, aesthetics: https://plato.stanford.edu/archives/spr2019/entries/aesthetic-concept/; Kant's aesthetics: https://plato.stanford.edu/entries/kant-aesthetics/. Check edition, collection terms, translation notes and item-level reuse permissions before redistribution.
 
 **Evidence:** Submit an annotated source/object, a short analytical response, precise citations and a note identifying one limitation or alternative interpretation.
 
@@ -358,7 +358,7 @@ Humanities work is evidence-led interpretation, not unsupported opinion. Identif
 
 **Self-check answer:** The speaker is a constructed voice within the text; biographical identification requires separate evidence.
 
-**Study references:** Poetry Foundation, glossary and learning resources: https://www.poetryfoundation.org/learn/glossary; Project Gutenberg: https://www.gutenberg.org/. Check edition, collection terms, translation notes and item-level reuse permissions before redistribution.
+**Study references:** Poetry Foundation, glossary and learning resources: https://www.poetryfoundation.org/education/glossary; Project Gutenberg: https://www.gutenberg.org/. Check edition, collection terms, translation notes and item-level reuse permissions before redistribution.
 
 **Evidence:** Submit an annotated source/object, a short analytical response, precise citations and a note identifying one limitation or alternative interpretation.
 
