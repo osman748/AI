@@ -1,0 +1,74 @@
+name: Nova daily uptime monitor
+
+on:
+  schedule:
+    - cron: "13 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nova-daily-uptime-monitor
+  cancel-in-progress: false
+
+jobs:
+  public-health-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check Nova frontend, API readiness, catalogue and API contract
+        env:
+          NOVA_WEB_URL: https://nova-web-qqwc.onrender.com
+          NOVA_API_URL: https://nova-api-nnq6.onrender.com
+        run: |
+          node --input-type=module <<'NODE'
+          const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+          async function getJsonOrText(url, expectJson = false) {
+            let lastError;
+            for (let attempt = 1; attempt <= 3; attempt++) {
+              try {
+                const response = await fetch(url, { signal: AbortSignal.timeout(30000), headers: { "User-Agent": "Nova-Uptime-Monitor/1.0" } });
+                if (!response.ok) throw new Error("HTTP " + response.status);
+                const body = expectJson ? await response.json() : await response.text();
+                console.log("PASS " + url + " — HTTP " + response.status + " (attempt " + attempt + ")");
+                return body;
+              } catch (error) {
+                lastError = error;
+                console.error("Attempt " + attempt + " failed for " + url + ": " + String(error));
+                if (attempt < 3) await delay(5000);
+              }
+            }
+            throw new Error("Health check failed for " + url + ": " + String(lastError));
+          }
+
+          const web = await getJsonOrText(process.env.NOVA_WEB_URL);
+          if (!web.includes('id="root"')) throw new Error("Frontend HTML does not contain the application root.");
+
+          const ready = await getJsonOrText(process.env.NOVA_API_URL + "/api/health/ready", true);
+          if (ready.status !== "ready" || ready.database !== "connected") {
+            throw new Error("API readiness response does not confirm a connected database.");
+          }
+          if (ready.features?.privateStorageConfigured && !ready.features?.privateStorageVerified) {
+            throw new Error("Private object storage is configured but its startup verification is not passing.");
+          }
+
+          const cataloguePayload = await getJsonOrText(process.env.NOVA_API_URL + "/api/courses", true);
+          const courses = Array.isArray(cataloguePayload) ? cataloguePayload : cataloguePayload.courses;
+          if (!Array.isArray(courses) || courses.length < 60) {
+            throw new Error("Public catalogue returned fewer than 60 courses or an unexpected response shape.");
+          }
+          const faculties = new Set(courses.map(course => course.discipline).filter(Boolean));
+          if (faculties.size < 9) throw new Error("Public catalogue returned fewer than nine represented disciplines.");
+
+          const openapi = await getJsonOrText(process.env.NOVA_API_URL + "/api/openapi.json", true);
+          if (!openapi.openapi || !openapi.paths || !openapi.paths["/api/courses"]) {
+            throw new Error("OpenAPI document is missing its version or public course route.");
+          }
+
+          console.log("NOVA DAILY HEALTH CHECK PASSED");
+          console.log("Catalogue: " + courses.length + " published courses across " + faculties.size + " disciplines.");
+          console.log("API database readiness: connected.");
+          console.log("Private storage: " + (ready.features?.privateStorageVerified ? "verified" : "not configured for this service response") + ".");
+          NODE
