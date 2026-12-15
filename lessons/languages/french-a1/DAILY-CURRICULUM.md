@@ -125,7 +125,7 @@
 **Independent practice:** Write a short appointment message with date, time and polite confirmation.  
 **Check:** Which preposition introduces a clock time in *The class begins at 9*?  
 **Self-check answer:** *À*: *Le cours commence à neuf heures.*  
-**Study references:** [Lawless French dates and time](https://www.lawlessfrench.com/vocabulary/); [TV5MONDE](https://apprendre.tv5monde.com/).
+**Study references:** [Lawless French dates](https://www.lawlessfrench.com/grammar/dates/); [Lawless French telling time](https://www.lawlessfrench.com/grammar/telling-time/); [TV5MONDE](https://apprendre.tv5monde.com/).
 
 ## Day 12: Food, quantities and ordering politely
 
