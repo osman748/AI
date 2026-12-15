@@ -380,3 +380,5 @@ These are point-in-time integrity checks. They do not establish that learner-fac
 - Added an operating-budget and scholarship-scoring template. It separates the $0 baseline from funded scenarios and prevents applications or awards from opening before funds, eligibility and controls are confirmed.
 
 - Added a 20-session professional language and AI-era communication blueprint covering business communication, negotiation, translation technology, AI quality evaluation, localisation, confidentiality, copyright and human review. It is visible as a clearly provisional item in the Language Centre; it is not yet a published course or externally reviewed.
+
+- Added a student-facing Scholarships and Student Aid page. It accurately states that no scholarship fund or award is confirmed and no applications are open; it describes proposed access-aid categories without collecting sensitive personal data.
