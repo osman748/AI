@@ -124,3 +124,10 @@ A tenth school is proposed because food systems, crop and soil science, livestoc
 - [Civil Engineering, Construction Technology and Infrastructure](../../curricula/specialisations/ADVANCED-APPLIED-SCIENCE-AND-ENGINEERING-PATHWAYS.md#pathway-4--civil-engineering-construction-technology-and-infrastructure)
 
 These are advanced course blueprints to be placed at the correct prerequisite level within Physics, Engineering and Computer Science. They are not yet production courses, external expert approvals or professional licences. Aviation flight training, aircraft maintenance approval, structural sign-off and regulated construction activities remain subject to the appropriate national regulators and approved providers.
+
+
+## Professional language and AI-era communication pathway
+
+- [Professional Communication, Translation Technology and AI-Era Language Practice](../../curricula/languages/PROFESSIONAL-COMMUNICATION-TRANSLATION-AND-AI-PRACTICE.md)
+- This advanced 20-session blueprint complements proficiency tracks in French, Modern Standard Arabic, Mandarin and future languages. It covers business communication, negotiation, sector terminology, translation technology, AI output evaluation, post-editing, localisation, privacy, copyright and professional ethics.
+- It is not yet imported as a course or externally reviewed. Each language requires qualified educator and practising professional review, including regional variety, register, terminology and local professional boundaries.
