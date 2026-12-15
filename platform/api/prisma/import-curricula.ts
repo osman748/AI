@@ -319,36 +319,41 @@ async function main() {
       const existing = existingByPosition.get(position);
       const canUpdateLesson = !existing || (existing.sourceManaged &&
         existing._count.progress === 0 && existing._count.evidence === 0 && existing._count.mastery === 0);
-      let lesson = existing;
+      let lessonId = existing?.id;
       if (!existing) {
-        lesson = await prisma.lesson.create({
+        const createdLesson = await prisma.lesson.create({
           data: { courseId: course.id, title: section.title, summary, body: section.body, position, published: !spec.createIfMissing, sourceManaged: true }
         });
+        lessonId = createdLesson.id;
       } else if (canUpdateLesson && (existing.title !== section.title || existing.summary !== summary || existing.body !== section.body)) {
-        lesson = await prisma.lesson.update({
+        await prisma.lesson.update({
           where: { id: existing.id },
           data: { title: section.title, summary, body: section.body }
         });
       }
+      if (!lessonId) throw new Error(`Could not resolve imported lesson ID for ${course.slug} position ${position}`);
 
       const title = `${section.title} — knowledge check`;
       const description = "Lesson-specific formative assessment with content-derived answer keys and explanations.";
       const assessmentQuestions = buildAssessmentQuestions(section, sections);
       const currentQuiz = existing?.quiz;
-      let lessonQuiz = currentQuiz;
-      const canUpdateQuiz = !currentQuiz || (currentQuiz.sourceManaged && currentQuiz._count.attempts === 0);
+      let lessonQuizId = currentQuiz?.id;
+      const lessonHasActivity = Boolean(existing &&
+        (existing._count.progress > 0 || existing._count.evidence > 0 || existing._count.mastery > 0));
+      const canUpdateQuiz = !currentQuiz || (!lessonHasActivity && currentQuiz.sourceManaged && currentQuiz._count.attempts === 0);
       if (!currentQuiz) {
-        lessonQuiz = await prisma.quiz.create({
-          data: { courseId: course.id, lessonId: lesson.id, title, description, published: !spec.createIfMissing, passingScore: 80, sourceManaged: true }
+        const createdQuiz = await prisma.quiz.create({
+          data: { courseId: course.id, lessonId, title, description, published: !spec.createIfMissing, passingScore: 80, sourceManaged: true }
         });
+        lessonQuizId = createdQuiz.id;
       } else if (canUpdateQuiz && (currentQuiz.title !== title || currentQuiz.description !== description || currentQuiz.passingScore !== 80)) {
-        lessonQuiz = await prisma.quiz.update({
+        await prisma.quiz.update({
           where: { id: currentQuiz.id },
           data: { title, description, passingScore: 80 }
         });
       }
 
-      if (lessonQuiz && canUpdateQuiz) {
+      if (lessonQuizId && canUpdateQuiz) {
         const currentByPosition = new Map((currentQuiz?.questions || []).map(question => [question.position, question]));
         for (let questionIndex = 0; questionIndex < assessmentQuestions.length; questionIndex++) {
           const question = assessmentQuestions[questionIndex];
@@ -366,7 +371,7 @@ async function main() {
             });
           } else {
             await prisma.quizQuestion.create({
-              data: { quizId: lessonQuiz.id, prompt: question.prompt, options: question.options, correctAnswer: question.answer, explanation: question.explanation, points: 2, position: questionPosition, sourceManaged: true }
+              data: { quizId: lessonQuizId, prompt: question.prompt, options: question.options, correctAnswer: question.answer, explanation: question.explanation, points: 2, position: questionPosition, sourceManaged: true }
             });
           }
         }
