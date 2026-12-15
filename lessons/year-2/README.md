@@ -315,7 +315,7 @@ Submit the source code, outputs, a call-frame trace for the nested example, a re
 - Oracle, *Java Virtual Machine Specification*, Java SE 17, §2.6 (Frames): https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-2.html#jvms-2.6 — free specification text.
 - Oracle, *Java Virtual Machine Specification*, §2.5.2 (Java Virtual Machine Stacks): https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-2.html#jvms-2.5.2 — free specification text.
 - Oracle, *Java Language Specification*, §15.12 (Method Invocation Expressions): https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.12 — free specification text.
-- Dev.java, *Methods*: https://dev.java/learn/classes-objects/methods/ — free learning material; pair it with the JVM specification for runtime semantics.
+- Dev.java, *Methods*: https://dev.java/learn/language/oop/classes-objects/defining-methods — free learning material; pair it with the JVM specification for runtime semantics.
 
 
 ## Day 3: Heap objects and references
