@@ -1,0 +1,63 @@
+name: Nova controlled production curriculum release
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_production_import:
+        description: "Type IMPORT to run the reviewed curriculum importer against production"
+        required: true
+        type: choice
+        options:
+          - NO
+          - IMPORT
+        default: NO
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nova-production-curriculum-release
+  cancel-in-progress: false
+
+jobs:
+  import-and-audit:
+    if: ${{ inputs.confirm_production_import == 'IMPORT' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: platform/api
+    env:
+      DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: platform/api/package-lock.json
+
+      - name: Validate production database secret without printing it
+        run: |
+          node --input-type=module -e '
+            const value = process.env.DATABASE_URL;
+            if (!value) throw new Error("Missing GitHub Actions secret NOVA_PRODUCTION_DATABASE_URL.");
+            const hostname = new URL(value).hostname;
+            if (!hostname.endsWith(".neon.tech")) throw new Error("Refusing production curriculum release: DATABASE_URL is not a Neon endpoint.");
+            console.log("Production database secret is present and has a Neon hostname. Secret value was not printed.");
+          '
+
+      - name: Install API dependencies
+        run: npm install --include=dev
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Import reviewed curriculum
+        run: npm run db:import-curricula
+
+      - name: Audit published curriculum
+        run: npm run db:audit-curricula
