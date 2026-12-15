@@ -1,0 +1,39 @@
+name: Nova resource-link integrity audit
+
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit-resource-links.mjs"
+      - ".github/workflows/nova-resource-link-audit.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nova-resource-link-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check HTTPS resource references in all lesson Markdown
+        env:
+          RESOURCE_LINK_REPORT: /tmp/nova-resource-link-report.json
+        run: node scripts/audit-resource-links.mjs
+      - name: Upload resource-link audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: nova-resource-link-audit
+          path: /tmp/nova-resource-link-report.json
+          if-no-files-found: error
+          retention-days: 30
