@@ -2,12 +2,6 @@ name: Nova encrypted database backup
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "17 2 * * 0"
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/nova-db-backup.yml"
 
 permissions:
   contents: read
