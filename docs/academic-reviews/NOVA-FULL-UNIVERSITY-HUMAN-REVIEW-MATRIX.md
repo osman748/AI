@@ -130,3 +130,17 @@ Even after these gates, Nova must be described accurately as an independent lear
 - The forensics workbench is a specification/pilot direction, not a complete production evidence-management system. Real evidence intake remains disabled.
 - Production backup and restore evidence is recorded separately in the operations register; it does not satisfy academic or professional review.
 - This document prepares the review programme. It does not perform or certify any human review.
+
+
+## 9. Reviewer recruitment sequence — volunteer-first
+
+Use the following sequence consistently for every discipline and professional gate:
+
+1. **Initial invitation / polite follow-up:** Ask whether the recipient would be willing to contribute a voluntary independent review or nominate a qualified volunteer. Do not mention fees or imply that compensation is available in the first approach.
+2. **If the recipient expresses interest:** Send the full-scope brief for the complete discipline pathway (Years 1–7) or complete claimed language-level pathway (e.g. French A1–C2). Ask them to confirm which subfields, levels and components their verified expertise covers. If their expertise is narrower than the full pathway, request referrals or nominations for the remaining areas. Do not send a beginner-only scope as the default when the full pathway exists.
+3. **If they cannot volunteer / explicitly decline voluntary work:** Politely ask whether they would consider undertaking the same defined scope as paid professional work and, if so, request their quotation, deliverables, timeline and terms. This is a request for information only, not acceptance.
+4. **Owner approval:** No fee, contract, deadline, reimbursement or other financial obligation may be accepted until the project owner explicitly approves it.
+5. **No response:** Record as awaiting response and use a reasonable, non-pressuring follow-up interval. Silence is neither refusal nor acceptance; do not jump to a paid offer merely because there is no reply.
+6. **Record status:** Distinguish invitation sent, delivery failure, follow-up sent, response, willing to volunteer, unable to volunteer, paid quote requested, quote received, owner approval, scope confirmed, review underway, written findings received, retest and final decision.
+
+The review pack must be versioned and complete. A reviewer who volunteers may still define exclusions; no reviewer may be represented as validating content outside their verified scope. This sequence does not change the independence, competence, written-evidence or publication requirements above.
