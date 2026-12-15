@@ -1,0 +1,34 @@
+name: Nova production integration checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "platform/api/src/production-integrations.ts"
+      - "platform/api/src/server.ts"
+      - "platform/api/tests/production-integrations.test.ts"
+      - "platform/api/package.json"
+      - "platform/api/package-lock.json"
+      - ".github/workflows/production-integrations.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: platform/api
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm install --include=dev
+      - run: npx prisma generate
+        env:
+          DATABASE_URL: postgresql://nova:local-only@localhost:5432/nova
+          DIRECT_URL: postgresql://nova:local-only@localhost:5432/nova
+      - run: npm run test:integrations
+      - run: npm run build
