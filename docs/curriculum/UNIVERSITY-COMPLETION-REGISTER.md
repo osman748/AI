@@ -365,3 +365,9 @@ These are point-in-time integrity checks. They do not establish that learner-fac
 - Added `docs/governance/NOVA-GHANA-LEGAL-AND-EDUCATION-REGISTRATION-READINESS.md`, distinguishing legal entity formation from GTEC institutional/programme accreditation and setting a sequence for legal counsel, regulator guidance, academic review, governance, facilities and evidence preparation.
 - Registration is intentionally **not submitted**: the user specified that formal registration should follow completion of external reviewer work. The legal document is preparation only and does not authorise fees, filings, entity formation or use of accredited-university claims.
 - Recruitment and funding outreach are not represented as completed. Actual appointments require candidate consent, verified qualifications, safeguarding and written terms. Grant applications require verified open calls, applicant eligibility, a lawful entity and explicit approval.
+
+
+### Recruitment and fundraising preparation
+
+- Added a lecturer/mentor call-for-interest draft and an operational support funding case statement under `docs/governance/`. Both are explicitly marked not yet open / not a grant application; a privacy-reviewed application channel, legal applicant status, verified funder call and approved budget are prerequisites.
+- No lecturer, tutor, mentor, governance officer or regulator has been appointed through this work. No grant, scholarship, donation or funding request has been submitted.
