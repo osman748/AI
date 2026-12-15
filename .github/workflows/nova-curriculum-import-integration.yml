@@ -1,0 +1,58 @@
+name: Nova curriculum importer disposable database integration
+
+on:
+  pull_request:
+    paths:
+      - "platform/api/prisma/**"
+      - "platform/api/tests/curriculum-import.integration.mjs"
+      - "platform/api/package.json"
+      - ".github/workflows/nova-curriculum-import-integration.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  curriculum-import-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: nova_import_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d nova_import_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/nova_import_test?schema=public
+      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/nova_import_test?schema=public
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install API dependencies without creating a lockfile
+        working-directory: platform/api
+        run: npm install --no-package-lock --no-audit --no-fund
+      - name: Generate Prisma client
+        working-directory: platform/api
+        run: npm run db:generate
+      - name: Apply migrations to disposable PostgreSQL
+        working-directory: platform/api
+        run: npm run db:migrate
+      - name: Seed baseline course catalogue
+        working-directory: platform/api
+        run: npm run db:seed
+      - name: Import curriculum once to create the synthetic test fixture target
+        working-directory: platform/api
+        run: npm run db:import-curricula
+      - name: Exercise repeat imports and reconcile learner-owned records
+        working-directory: platform/api
+        run: node tests/curriculum-import.integration.mjs
