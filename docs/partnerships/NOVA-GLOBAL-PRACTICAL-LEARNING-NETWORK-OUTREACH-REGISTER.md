@@ -123,3 +123,38 @@ The SENAI CIMATEC message was written in Portuguese. The other five were written
 - **Thirteen global enquiries sent in total**, in addition to the eleven Ghanaian departmental enquiries recorded separately.
 - No global reply, acceptance or signed host agreement is recorded at this update.
 - Sent status is not proof of delivery or reading; monitor for replies and bounces.
+
+
+## 11. Asia-focused university and research-laboratory enquiries — four additional messages
+
+A third tranche adds direct institutional contacts in India and Singapore.
+
+| Institution / unit | Region | Practical relevance | Official contact used | Sent message ID | Status |
+|---|---|---|---|---|---|
+| Society for Innovation and Entrepreneurship / Centre for Innovation referral route, IIT Madras | India | Maker-space, student prototyping, robotics, electronics and engineering innovation | support@sieiitm.org | 1a27c248c10c9988 | Sent; awaiting response |
+| NUS Nanoscience and Nanotechnology Initiative | Singapore | Nanoscience, materials, semiconductor-related laboratories and educational referrals | nnisec@nus.edu.sg | 1a27c249606d4855 | Sent; awaiting response |
+| Nanyang Technological University — Global Partnerships | Singapore | College of Engineering, teaching laboratories, applied research and local partner referrals | international@ntu.edu.sg | 1a27c24a0620cbab | Sent; awaiting response |
+| Council of Scientific and Industrial Research (CSIR) — Industry Interface | India | Referrals to national research laboratories and institutes for supervised science/engineering practicals | tmd-indus@csir.res.in | 1a27c24a8663cffc | Sent; awaiting response |
+
+These are exploratory enquiries. A referral or response from a central office does not authorise access to a laboratory; each institute and activity must independently approve the learner, supervisor, safety and data arrangements.
+
+## 12. Additional official Asian facility directories
+
+| Institution / directory | Region | Official route |
+|---|---|---|
+| IIT Madras Centre for Innovation | India | https://cfi.iitm.ac.in/ |
+| IIT Madras Society for Innovation and Entrepreneurship | India | https://sie.iitm.ac.in/contact |
+| NUS Nanoscience and Nanotechnology Initiative laboratories | Singapore | https://nusnni.nus.edu.sg/contactus |
+| NUS College of Design and Engineering laboratories | Singapore | https://cde.nus.edu.sg/cee/research/laboratories/ |
+| NTU College of Engineering | Singapore | https://www.ntu.edu.sg/engineering |
+| NTU Global Partnerships | Singapore | https://www.ntu.edu.sg/about-us/global/global-partnerships |
+| CSIR laboratories and institutes directory | India | https://csir.res.in/en/csir-laboratoriesinstitutes-contacts-details |
+| CSIR Industry Interface | India | https://csir.res.in/industry-interface |
+
+## 13. Updated global outreach count
+
+- First tranche: 7 international network enquiries.
+- Second tranche: 6 regional enquiries.
+- Third tranche: 4 Asia-focused institutional enquiries.
+- **Total: 17 global enquiries sent**, in addition to the 11 Ghanaian departmental enquiries.
+- No response, acceptance or signed host agreement is recorded at this update.
