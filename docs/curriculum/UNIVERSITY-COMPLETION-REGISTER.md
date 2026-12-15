@@ -304,3 +304,14 @@ These are point-in-time integrity checks. They do not establish that learner-fac
 - Comprehensive verification passed for the same code head, including the curriculum, language/forensics and supplied synthetic-parser checks.
 - Production encrypted backup workflow was made automatic and merged through PR #154. Its first live production run completed successfully (GitHub Actions run `49465547133`) and uploaded encrypted artifact `nova-20261215T044551Z.dump.gpg` (1,993,669 bytes; SHA-256 `8762c1d8520a6b802a8ffa38362952d513d6824e972ff8b74b4d8569b75227f4`; retention through 14 January 2027). The workflow's production dump, GPG encryption, decryption, archive listing and upload all succeeded.
 - A further change is under review in PR #155 to restore each actual production dump into an ephemeral PostgreSQL 18 service and verify core table counts before artifact upload. Until that drill passes, do not describe production restore recovery as fully proven.
+
+
+### Backup, recovery and service monitoring completion — 15 December 2026
+
+- PR #154 removed the silent backup-disable gate, added workflow-change-triggered runs and serialized weekly production backups.
+- PR #155 added an ephemeral PostgreSQL 18.7 restore of the actual production dump before upload. The production database is read-only during the job; the restore service is destroyed at completion.
+- PR #156 increased encrypted artifact retention to 90 days and records restored counts for curriculum and learner records.
+- Latest production backup run [49466341506](https://github.com/osman748/AI/actions/runs/49466341506) passed. Encrypted artifact nova-20261215T045201Z.dump.gpg, 1,993,665 bytes, expires 15 March 2027. Artifact SHA-256: 1fcbe46f301829defd209e4404d6186c9cec49892b1c2419b5eefee6db63bcce.
+- Actual production dump restored successfully to disposable PostgreSQL 18.7. Restored counts: Course 73, Lesson 1,548, Quiz 1,621, Assignment 73, User 1, Enrollment 1, LessonProgress 4, QuizAttempt 1, Submission 0. The counts matched the live production database read-only query at the time of the check.
+- PR #157 and #158 added a daily public uptime monitor and immediate workflow-change trigger. The first run [49466643059](https://github.com/osman748/AI/actions/runs/49466643059) passed: frontend HTTP 200, API readiness/database connected, catalogue HTTP 200 with 68 published courses across nine disciplines, OpenAPI HTTP 200, and private storage verified.
+- Physics workspace validation correction merged as PR #153 and is deployed on the frontend. Platform CI and comprehensive verification both passed at the corrected head; Playwright now reports 35 passing tests, including the new physics domain-validation regression.
