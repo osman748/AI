@@ -1,13 +1,13 @@
 import { readFile } from "node:fs/promises";
 
 const source = await readFile("platform/api/prisma/extended-course-assessment-packs.ts", "utf8");
-const keys = [...source.matchAll(/^\\s+\\["([^"]+)", \\{$/gm)].map(match => match[1]);
-const blocks = [...source.matchAll(/^\\s+questions: \\[([\\s\\S]*?)^\\s+\\]/gm)].map(match => match[1]);
+const keys = [...source.matchAll(/^\s+\["([^"]+)", \{$/gm)].map(match => match[1]);
+const blocks = [...source.matchAll(/^\s+questions: \[([\s\S]*?)^\s+\]/gm)].map(match => match[1]);
 let failed = keys.length !== 40 || blocks.length !== 40 || new Set(keys).size !== keys.length;
 let total = 0;
 
 for (let i = 0; i < blocks.length; i++) {
-  const entries = blocks[i].split("\\n").map(line => line.trim()).filter(line => line.startsWith("{"));
+  const entries = blocks[i].split("\n").map(line => line.trim()).filter(line => line.startsWith("{"));
   if (entries.length !== 3) {
     console.error("Invalid question count for " + keys[i] + ": expected 3, found " + entries.length);
     failed = true;
