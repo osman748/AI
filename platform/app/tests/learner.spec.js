@@ -899,5 +899,6 @@ test("physics workspace rejects undefined and physically invalid inputs", async 
   await page.locator(".physics-workspace").getByLabel("Depth (m)").fill("-0.5");
   await expect(page.getByRole("alert")).toContainText("Density and depth cannot be negative");
   await page.locator(".physics-workspace").getByLabel("Depth (m)").fill("2");
-  await expect(page.locator(".physics-results")).toContainText("Gauge pressure");
+  await expect(page.locator(".physics-workspace [role='alert']")).toHaveCount(0);
+  await expect(page.locator(".physics-workspace .learning-callout")).toContainText("p(gauge) = ρgh");
 });
