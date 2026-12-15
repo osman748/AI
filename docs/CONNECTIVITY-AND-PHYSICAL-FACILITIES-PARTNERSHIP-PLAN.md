@@ -181,3 +181,11 @@ Never expose a learner's exact location, disability information, health informat
 - A virtual simulation is not a physical laboratory.
 - A practical placement is not professional accreditation or licensure.
 - Nova does not guarantee access, employment, certification or income.
+
+
+## 12. Partnership operating templates
+
+- [Host-facility collaboration agreement template](./partnerships/NOVA-HOST-FACILITY-MOU-TEMPLATE.md) — draft only; legal counsel must review all schedules and liability terms before signature.
+- [Host-facility due-diligence checklist](./partnerships/NOVA-HOST-FACILITY-DUE-DILIGENCE-CHECKLIST.md) — must be completed for the exact activity and facility before any learner is scheduled.
+
+These templates do not create a partnership or authorise access. No agreement may be signed until Nova has the appropriate legal entity/authority and all required approvals.
