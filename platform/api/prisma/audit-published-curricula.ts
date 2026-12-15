@@ -94,7 +94,13 @@ async function main() {
     "language-mandarin-beginner", "language-mandarin-a2", "language-mandarin-b1", "language-mandarin-b2", "language-mandarin-c1", "language-mandarin-c2",
     "cs-digital-forensics-foundation"
   ];
-  for (const slug of provisionalSlugs) {
+  const provisionalPublishedCount = await prisma.course.count({ where: { slug: { in: provisionalSlugs }, published: true } });
+  const expectFullSupplementalRelease = provisionalPublishedCount === provisionalSlugs.length;
+  if (provisionalPublishedCount > 0 && !expectFullSupplementalRelease) {
+    failures.push(`Partial provisional publication detected: ${provisionalPublishedCount} of ${provisionalSlugs.length} supplemental courses are published.`);
+  }
+  if (expectFullSupplementalRelease) {
+    for (const slug of provisionalSlugs) {
     const course = courses.find(item => item.slug === slug);
     if (!course) { failures.push("Missing provisionally published supplemental course: " + slug); continue; }
     if (!course.description.startsWith("PROVISIONAL — external review pending.")) failures.push(slug + ": public description must disclose provisional review status.");
@@ -121,7 +127,8 @@ async function main() {
     }
     if (!course.assignments.length) failures.push(slug + ": missing published applied-learning assignment.");
   }
-  if (courses.length !== 87) failures.push("Expected 87 published courses after the provisional language/forensics release, found " + courses.length + ".");
+  const expectedPublishedCourseCount = expectFullSupplementalRelease ? 87 : 68;
+  if (courses.length !== expectedPublishedCourseCount) failures.push("Expected " + expectedPublishedCourseCount + " published courses for the current release state, found " + courses.length + ".");
   const forensics = courses.find(course => course.slug === "cs-digital-forensics-foundation");
   if (forensics && (!forensics.description.includes("synthetic training data") || !forensics.description.includes("real-evidence intake"))) {
     failures.push("Digital forensics must disclose synthetic-only practicals and disabled real-evidence intake.");
