@@ -803,6 +803,8 @@ test("Language Learning Centre is visible and clearly marks pilot programmes awa
   await expect(page.getByText("Arabic", { exact: true })).toBeVisible();
   await expect(page.getByText("Mandarin", { exact: true })).toBeVisible();
   await expect(page.getByText(/enrolment remains disabled until the review/i)).toBeVisible();
+  await expect(page.getByText("Professional communication and AI-era language practice")).toBeVisible();
+  await expect(page.getByText(/Blueprint prepared · review pending/)).toBeVisible();
 });
 
 test("Arabic lesson text is rendered with bidirectional language semantics and local speaking practice", async ({ page }) => {
