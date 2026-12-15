@@ -71,3 +71,10 @@ Verify every new address from an official institutional page before sending. Do 
 ## Sender identity note
 
 The messages were sent through the connected Gmail account `osmanwarran2016@gmail.com`. Gmail's configured display name on the sent message is **Osman Saada**; the message body is signed “Nova Project Team on behalf of Nova.” A dedicated `Nova Learning` send-as alias was not available through the connected Gmail actions, so the sender display name was not changed. The messages were sent from the authenticated account, not from a separately verified Nova domain address.
+
+
+## Response check
+
+At the latest inbox check on 15 December 2026, no replies from the listed departments and no delivery-status notification/bounce were found. This is not proof that every recipient received or read the message. Continue to record each reply or delivery failure when it appears.
+
+The Theoretical and Applied Biology message was sent to a public academic contact with a request to forward it to the Head of Department/facility liaison. The person's current title and authority to represent the department have not been independently confirmed; do not treat this contact as a nominated liaison.
