@@ -496,7 +496,6 @@ async function main() {
             data: { title: section.title, summary, body: section.body, published: desiredLessonPublished }
           });
         }
-        });
       }
       if (!lessonId) throw new Error(`Could not resolve imported lesson ID for ${course.slug} position ${position}`);
 
