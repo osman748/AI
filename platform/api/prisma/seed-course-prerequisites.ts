@@ -52,10 +52,17 @@ async function main() {
   }
 
   // French follows a staged A1 → A2 → B1 → B2 → C1 → C2 progression.
+  // Include unpublished drafts so prerequisite edges already exist when an educator approves
+  // and publishes the next level; learner-facing queries still hide unpublished prerequisites.
   const frenchLevels = ["a1", "a2", "b1", "b2", "c1", "c2"];
+  const frenchCourses = await prisma.course.findMany({
+    where: { slug: { in: frenchLevels.map(level => "language-french-" + level) } },
+    select: { id: true, slug: true, year: true, discipline: true, title: true }
+  });
+  const frenchBySlug = new Map(frenchCourses.map(course => [course.slug, course]));
   for (let index = 1; index < frenchLevels.length; index++) {
-    const current = bySlug.get("language-french-" + frenchLevels[index]);
-    const previous = bySlug.get("language-french-" + frenchLevels[index - 1]);
+    const current = frenchBySlug.get("language-french-" + frenchLevels[index]);
+    const previous = frenchBySlug.get("language-french-" + frenchLevels[index - 1]);
     createdOrUpdated += Number(await add(
       current,
       previous,
