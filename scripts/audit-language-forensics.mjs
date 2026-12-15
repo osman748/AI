@@ -94,6 +94,26 @@ try {
   failed = true;
   console.error("Synthetic forensic case: FAIL — " + (error?.message || error));
 }
+const tabletopStudentPath = "lessons/computer-science/digital-forensics/labs/CASE-02-03-TABLETOP-EXERCISES.md";
+const tabletopInstructorPath = "lessons/computer-science/digital-forensics/labs/CASE-02-03-INSTRUCTOR-GUIDE.md";
+try {
+  const studentCases = await readFile(path.join(process.cwd(), tabletopStudentPath), "utf8");
+  const instructorCases = await readFile(path.join(process.cwd(), tabletopInstructorPath), "utf8");
+  for (const [label, pattern] of [
+    ["Case 02 transfer discrepancy", /Case 02 — Evidence transfer discrepancy/],
+    ["Case 03 acquisition completeness", /Case 03 — Acquisition completeness/],
+    ["explicit non-attribution boundary", /does not prove.*back door|does not prove that a person accessed or altered the device/i],
+    ["integrity/completeness distinction", /integrity of the acquired image.*not.*acquisition completeness/i]
+  ]) {
+    if (!pattern.test(studentCases + "\\n" + instructorCases)) throw new Error("missing " + label);
+  }
+  if (!/50 minutes/.test(instructorCases) || !/65 minutes/.test(instructorCases)) throw new Error("Case 02 time reconciliation is missing");
+  if (!/not executable acquisition labs/i.test(studentCases)) throw new Error("tabletop exercises must not be represented as executable labs");
+  console.log("Forensic tabletop cases: PASS (transfer, hash and acquisition-completeness boundaries documented).");
+} catch (error) {
+  failed = true;
+  console.error("Forensic tabletop cases: FAIL — " + (error?.message || error));
+}
 const importerPath = "platform/api/prisma/import-curricula.ts";
 try {
   const importer = await readFile(path.join(process.cwd(), importerPath), "utf8");
