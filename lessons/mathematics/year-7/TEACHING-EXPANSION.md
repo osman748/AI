@@ -51,7 +51,7 @@ Submit the mathematical reasoning, not only a conclusion. Include definitions, t
 **Self-check answer:** It names a topic but does not identify the mathematical object, domain, hypotheses, property or quantifiers to be investigated. A research question must be bounded enough that a proof, counterexample, model result or reproducible computation could answer it.
 
 **Study references:**
-- MIT OpenCourseWare 18.821 Project Laboratory in Mathematics: https://ocw.mit.edu/courses/18-821-project-laboratory-in-mathematics-spring-2008/ (consult the exact assigned section; verify publication status, version and item-level reuse terms).
+- MIT OpenCourseWare 18.821 Project Laboratory in Mathematics: https://ocw.mit.edu/courses/18-821-project-laboratory-in-mathematics-spring-2013/ (consult the exact assigned section; verify publication status, version and item-level reuse terms).
 - Society for Industrial and Applied Mathematics, publications and research areas: https://www.siam.org/publications/siam-journals/ (consult the exact assigned section; verify publication status, version and item-level reuse terms).
 
 **Evidence to retain:** A dated research note, proof or model specification, independent verification, source log and revision record.
@@ -149,7 +149,7 @@ Submit the mathematical reasoning, not only a conclusion. Include definitions, t
 **Self-check answer:** Not by itself. A finite computation checks only the tested cases. A universal theorem requires a proof or a separate theorem reducing the infinite problem to those finitely many cases. Computation can discover patterns and counterexamples but does not replace the logical argument.
 
 **Study references:**
-- MIT OpenCourseWare 18.100B Real Analysis: https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/ (consult the exact assigned section; verify publication status, version and item-level reuse terms).
+- MIT OpenCourseWare 18.100B Real Analysis: https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/ (consult the exact assigned section; verify publication status, version and item-level reuse terms).
 - OpenStax Calculus Volume 1, mathematical reasoning and sequences: https://openstax.org/details/books/calculus-volume-1 (consult the exact assigned section; verify publication status, version and item-level reuse terms).
 
 **Evidence to retain:** A dated research note, proof or model specification, independent verification, source log and revision record.
@@ -199,7 +199,7 @@ Submit the mathematical reasoning, not only a conclusion. Include definitions, t
 **Self-check answer:** No. An open interval is not compact, so the theorem's hypothesis has not been verified. The function may fail to attain its supremum or infimum, as f(x)=x on (0,1) demonstrates.
 
 **Study references:**
-- MIT OpenCourseWare 18.100B Real Analysis: https://ocw.mit.edu/courses/18-100b-real-analysis-fall-2020/ (consult the exact assigned section; verify publication status, version and item-level reuse terms).
+- MIT OpenCourseWare 18.100B Real Analysis: https://ocw.mit.edu/courses/18-100b-real-analysis-spring-2025/ (consult the exact assigned section; verify publication status, version and item-level reuse terms).
 - NIST Digital Library of Mathematical Functions, mathematical definitions and theorem references: https://dlmf.nist.gov/ (consult the exact assigned section; verify publication status, version and item-level reuse terms).
 
 **Evidence to retain:** A dated research note, proof or model specification, independent verification, source log and revision record.
@@ -583,7 +583,7 @@ Submit a complete mathematical artefact with definitions, exact claims, intermed
 **Self-check answer:** Computational evidence checks finitely many cases or estimates behaviour under a specified algorithm and precision. A proof establishes the statement for every object covered by its quantifiers, using valid mathematical reasoning or a theorem reducing the claim to a finite verified set.
 
 **Study references:**
-- MIT OpenCourseWare 18.821 Project Laboratory in Mathematics: https://ocw.mit.edu/courses/18-821-project-laboratory-in-mathematics-spring-2008/ (consult the relevant section and verify current version, publication status and item-level reuse terms).
+- MIT OpenCourseWare 18.821 Project Laboratory in Mathematics: https://ocw.mit.edu/courses/18-821-project-laboratory-in-mathematics-spring-2013/ (consult the relevant section and verify current version, publication status and item-level reuse terms).
 - OEIS, The On-Line Encyclopedia of Integer Sequences: https://oeis.org/ (a discovery aid; verify definitions and prove any claimed identity independently) (consult the relevant section and verify current version, publication status and item-level reuse terms).
 
 **Evidence to retain:** A dated proof or research note, peer comments and revisions, source and attribution record, and reproducible computational materials where relevant.
@@ -727,7 +727,7 @@ Submit a complete mathematical artefact with definitions, exact claims, intermed
 **Self-check answer:** The reader must know which theorem is used, its exact hypotheses, why those hypotheses hold in the current setting and how its conclusion yields the stated result. Without those details, the logical dependency cannot be independently checked.
 
 **Study references:**
-- MIT OpenCourseWare 18.821 Project Laboratory in Mathematics: https://ocw.mit.edu/courses/18-821-project-laboratory-in-mathematics-spring-2008/ (consult the relevant section and verify current version, publication status and item-level reuse terms).
+- MIT OpenCourseWare 18.821 Project Laboratory in Mathematics: https://ocw.mit.edu/courses/18-821-project-laboratory-in-mathematics-spring-2013/ (consult the relevant section and verify current version, publication status and item-level reuse terms).
 - Society for Industrial and Applied Mathematics, SIAM Journal on Applied Mathematics: https://www.siam.org/publications/siam-journals/ (consult the relevant section and verify current version, publication status and item-level reuse terms).
 
 **Evidence to retain:** A dated proof or research note, peer comments and revisions, source and attribution record, and reproducible computational materials where relevant.
@@ -871,7 +871,7 @@ Submit a complete mathematical artefact with definitions, exact statements, supp
 **Self-check answer:** Explain the motivation, define terms, use examples and separate intuition from proof, while retaining the exact hypotheses and conclusion. Accessibility changes the explanation, not the truth conditions of the theorem.
 
 **Study references:**
-- MIT OpenCourseWare 18.821 Project Laboratory in Mathematics: https://ocw.mit.edu/courses/18-821-project-laboratory-in-mathematics-spring-2008/ (consult the relevant section and verify current version, publication status and reuse terms).
+- MIT OpenCourseWare 18.821 Project Laboratory in Mathematics: https://ocw.mit.edu/courses/18-821-project-laboratory-in-mathematics-spring-2013/ (consult the relevant section and verify current version, publication status and reuse terms).
 - American Mathematical Society, mathematical communication resources: https://www.ams.org/ (consult the relevant section and verify current version, publication status and reuse terms).
 
 **Evidence to retain:** A dated final proof or research record, independent review comments, revision history, source and licence register, and reproducible project archive where applicable.
@@ -919,7 +919,7 @@ Submit a complete mathematical artefact with definitions, exact statements, supp
 **Self-check answer:** Narrow or revise the conclusion to match what has actually been established, strengthen the proof if possible, or clearly label the unsupported extension as conjecture or future work. Do not preserve an overclaim for rhetorical effect.
 
 **Study references:**
-- MIT OpenCourseWare 18.821 Project Laboratory in Mathematics: https://ocw.mit.edu/courses/18-821-project-laboratory-in-mathematics-spring-2008/ (consult the relevant section and verify current version, publication status and reuse terms).
+- MIT OpenCourseWare 18.821 Project Laboratory in Mathematics: https://ocw.mit.edu/courses/18-821-project-laboratory-in-mathematics-spring-2013/ (consult the relevant section and verify current version, publication status and reuse terms).
 - Society for Industrial and Applied Mathematics, publication resources: https://www.siam.org/publications/ (consult the relevant section and verify current version, publication status and reuse terms).
 
 **Evidence to retain:** A dated final proof or research record, independent review comments, revision history, source and licence register, and reproducible project archive where applicable.
