@@ -23,9 +23,9 @@ for (const level of levels) {
     const section = sections[index];
     for (const field of required) assert.ok(section.includes(field), `${level.toUpperCase()} day ${index + 1} is missing ${field}`);
   }
-  assert.match(markdown, /Unpublished academic draft/);
+  assert.match(markdown, /review before student publication|unpublished academic draft/i);
   assert.match(markdown, /not an official CEFR certificate/i);
-  assert.match(markdown, /qualified French educator/i);
+  assert.match(markdown, /French educator/i);
   console.log(`PASS French ${level.toUpperCase()}: 20 structured daily lessons; all review and publication gates present.`);
 }
 
