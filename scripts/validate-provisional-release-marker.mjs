@@ -32,4 +32,9 @@ assert.ok(workflow.includes("npm run db:publish-provisional-curricula"), "Releas
 assert.ok(workflow.includes("npm run db:audit-curricula"), "Release workflow must audit production after import.");
 assert.ok(workflow.includes("Confirm production database is accepting connections"), "Release workflow must test the database connection before import.");
 assert.ok(!/^\s*push:/m.test(workflow), "Release workflow must not trigger immediately on merge.");
+const manualWorkflow = await readFile(".github/workflows/nova-curriculum-release.yml", "utf8");
+assert.ok(manualWorkflow.includes("marker.notBefore"), "Manual release workflow must enforce the quota-reset date.");
+assert.ok(manualWorkflow.includes("npm run db:preflight-provisional-release"), "Manual release workflow must preflight instructor ownership and learner activity.");
+assert.ok(manualWorkflow.includes("npm run db:audit-provisional-staged"), "Manual release workflow must audit staged content.");
+assert.ok(manualWorkflow.includes("npm run db:publish-provisional-curricula"), "Manual release workflow must use atomic publication.");
 console.log("PASS: explicit one-time provisional release marker, inventory, snapshot, no-upgrade constraints and delayed production workflow.");
