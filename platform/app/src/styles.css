@@ -304,3 +304,15 @@ html[data-nova-theme="contrast"] h1,html[data-nova-theme="contrast"] h2,html[dat
 html[data-nova-theme="contrast"] button{border:2px solid #ff0}
 html[data-nova-motion="reduce"] *,html[data-nova-motion="reduce"] *:before,html[data-nova-motion="reduce"] *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 @media(max-width:600px){.preference-row{align-items:flex-start;flex-direction:column}.preference-row select{width:100%}}
+
+.programme-proposals{margin:28px 0}
+.programme-proposal{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#fff;border:1px solid #e4ece7;border-radius:11px;padding:17px 19px;margin-bottom:10px}
+.programme-proposal h3{font:700 14px Manrope;color:#29483f;margin:7px 0}
+.programme-proposal p{font-size:11px;line-height:1.7;color:#71847c;margin:0;max-width:720px}
+.proposal-status{font-size:9px;color:#866a3d;background:#f8f2e7;border-radius:6px;padding:8px 10px;max-width:220px}
+html[data-nova-theme="dark"] .programme-proposal{background:#1b2928;border-color:#344744}
+html[data-nova-theme="dark"] .programme-proposal h3{color:#e1f0e7}
+html[data-nova-theme="dark"] .programme-proposal p{color:#b2c3bc}
+html[data-nova-theme="contrast"] .programme-proposal{background:#000;border:2px solid #ff0}
+html[data-nova-theme="contrast"] .programme-proposal h3,html[data-nova-theme="contrast"] .programme-proposal p{color:#fff}
+@media(max-width:700px){.programme-proposal{align-items:flex-start;flex-direction:column}.proposal-status{max-width:none}}
