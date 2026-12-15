@@ -1,0 +1,21 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const marker = JSON.parse(await readFile("docs/curriculum/PROVISIONAL-RELEASE-2026-12-15.json", "utf8"));
+assert.equal(marker.releaseId, "nova-provisional-language-release-2026-12-15");
+assert.equal(marker.ownerAuthorized, true);
+assert.equal(marker.releaseStatus, "approved_pending_quota_reset");
+assert.equal(marker.expectedPublishedCourses, 87);
+assert.equal(marker.existingPublishedCourses, 68);
+assert.equal(marker.newSupplementalCourses, 19);
+assert.equal(marker.languageCourses, 18);
+assert.equal(marker.dailyLanguageLessons, 360);
+assert.equal(marker.dailySupplementalLessons, 380);
+assert.equal(marker.prerequisiteEdges, 80);
+assert.equal(marker.productionSnapshot.status, "ready");
+assert.equal(marker.productionSnapshot.branchId, "br-soft-bird-bdveqj81");
+assert.equal(marker.productionSnapshot.parentBranchId, "br-royal-credit-bdpabqd1");
+assert.equal(marker.productionSnapshot.protected, false);
+assert.equal(marker.notBefore, "2027-01-01T00:15:00Z");
+assert.ok(marker.releaseConstraints.some(value => value.includes("real-evidence intake remains disabled")));
+console.log("PASS: explicit one-time provisional release marker, inventory, snapshot and no-upgrade constraints.");
