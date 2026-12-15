@@ -318,3 +318,20 @@ html[data-nova-theme="contrast"] .programme-proposal h3,html[data-nova-theme="co
 @media(max-width:700px){.programme-proposal{align-items:flex-start;flex-direction:column}.proposal-status{max-width:none}}
 
 @media(prefers-reduced-motion:reduce){html:not([data-nova-motion="full"]) * ,html:not([data-nova-motion="full"]) *:before,html:not([data-nova-motion="full"]) *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.practical-outreach{margin:24px 0}
+.practical-outreach h2{font:700 19px Manrope;color:#2b4a41;margin:7px 0 14px}
+.practical-outreach-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.practical-outreach-grid article{background:#fff;border:1px solid #e5ece8;border-radius:11px;padding:17px}
+.practical-outreach-grid article>span{display:inline-block;font-size:9px;color:#80653d;background:#f8f2e7;border-radius:5px;padding:5px 7px}
+.practical-outreach-grid h3{font:700 13px Manrope;color:#29483f;margin:10px 0 5px}
+.practical-outreach-grid p{font-size:10px;color:#70847a;margin:0 0 9px}
+.practical-outreach-grid small{display:block;font-size:10px;line-height:1.7;color:#75877f}
+.practical-outreach-note{font-size:10px;line-height:1.7;color:#7a8983;margin-top:10px}
+html[data-nova-theme="dark"] .practical-outreach h2{color:#e1f0e7}
+html[data-nova-theme="dark"] .practical-outreach-grid article{background:#1b2928;border-color:#344744}
+html[data-nova-theme="dark"] .practical-outreach-grid h3{color:#e1f0e7}
+html[data-nova-theme="dark"] .practical-outreach-grid p,html[data-nova-theme="dark"] .practical-outreach-grid small,html[data-nova-theme="dark"] .practical-outreach-note{color:#b2c3bc}
+html[data-nova-theme="contrast"] .practical-outreach-grid article{background:#000;border:2px solid #ff0}
+html[data-nova-theme="contrast"] .practical-outreach h2,html[data-nova-theme="contrast"] .practical-outreach-grid h3,html[data-nova-theme="contrast"] .practical-outreach-grid p,html[data-nova-theme="contrast"] .practical-outreach-grid small,html[data-nova-theme="contrast"] .practical-outreach-note{color:#fff}
+@media(max-width:700px){.practical-outreach-grid{grid-template-columns:1fr}}
