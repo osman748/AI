@@ -63,3 +63,12 @@ The current changes are a tested-candidate preparation, not an accredited univer
 - Added a student-facing aid page that states no scholarship fund is confirmed and applications are not open.
 
 - The Practical Learning page now names KNUST (eight departmental contacts) and the University of Ghana (three units) as initial outreach recipients, explicitly labelled invited/awaiting response rather than confirmed partners.
+
+
+## Global practical-learning expansion
+
+- Added [global distributed practical-learning network](./GLOBAL-PRACTICAL-LEARNING-NETWORK.md), including multi-region host categories, five delivery modes, local matching, academic equivalency and regulated-activity boundaries.
+- Sent seven global enquiries to Fab Foundation, WorldSkills International, Open University OpenSTEM Labs, CGIAR, IAU Office for Astronomy Outreach, EPICS in IEEE and ASME Engineering Education & Outreach. All are awaiting response; none is a confirmed partner.
+- Added a public student-facing global outreach directory to Practical Learning and tests for its visibility.
+- Added official discovery directories for Fab Labs, WorldSkills members, IEEE/ASME sections, CGIAR centres and IAU outreach offices.
+- The design explicitly does not require international travel to Ghana and does not promise free host access. Any third-party fees require disclosure and separate approval.
