@@ -2,9 +2,11 @@
 
 **Status:** Review preparation only. No external academic, professional, legal, safeguarding or accessibility approval is implied by this document.
 **Applies to:** All nine disciplines, all seven year levels, every published and proposed course, all lesson-level teaching material, assessments, practicals and linked resources.
-**Release rule:** No discipline or course may be described as externally reviewed until a qualified reviewer has examined the exact revision and supplied a written decision. A partial review must be labelled partial and cannot approve the unreviewed levels.
+**Release rule:** The owner has authorized provisional publication while external review proceeds. Courses may be published as **Provisional — external review pending** after applicable internal safety, privacy, rights and technical checks. No course may be described as externally reviewed until a qualified reviewer has examined the exact revision and supplied a written decision. A partial review must be labelled partial and cannot approve unreviewed levels. Provisional publication is not accreditation, professional certification, institutional endorsement or academic sign-off.
 
 ## 1. Scope: complete review, not a sample-only endorsement
+
+**Rolling improvement model:** Nova is proceeding with owner-authorized provisional publication while reviewers are recruited. Review findings will be recorded against exact course/lesson/version IDs and incorporated in the affected discipline or course through versioned changes and retesting. Critical safety, legal, privacy or content-rights defects block the affected material; major core errors block the affected course/pathway until corrected. The real-evidence intake for the digital-forensics workbench remains disabled until the specified safeguards and independent review pass.
 
 The academic review unit is the complete discipline pathway (Years 1–7), broken down into every course, every daily lesson, every assessment and every practical. Reviewers may divide work by level or subdiscipline only where each reviewer’s competence is documented. A reviewer may approve only the material actually examined.
 
