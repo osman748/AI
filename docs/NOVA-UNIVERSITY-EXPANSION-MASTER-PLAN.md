@@ -256,3 +256,10 @@ Nova remains an independent learning platform in development. Do not describe it
 - Added host-facility MOU and due-diligence templates; both require legal review and do not authorise access.
 
 - Updated the Language Centre label to remove premature “NOVA UNIVERSITY” wording and removed catalogue terminology from the learner-facing language-pathway status. Nova's public-facing status remains an independent learning platform pending legal and regulatory approvals.
+
+
+## Global practical learning expansion — 15 December 2026
+
+The connectivity chapter is global, not Ghana-only. Nova's intended model is a federated network of verified local host facilities and remote laboratories so a student in any country can complete suitable practicals near home. See [Global Practical-Learning Network](./GLOBAL-PRACTICAL-LEARNING-NETWORK.md) and the [global outreach register](./partnerships/NOVA-GLOBAL-PRACTICAL-LEARNING-NETWORK-OUTREACH-REGISTER.md).
+
+Seven enquiries have been sent to Fab Foundation, WorldSkills International, Open University OpenSTEM Labs, CGIAR, IAU Office for Astronomy Outreach, EPICS in IEEE and ASME Engineering Education & Outreach. No response or partnership acceptance is recorded yet. The student-facing Practical Learning page now displays these enquiries and official local-directory routes. The architecture distinguishes local in-person hosts, remote real equipment, supervised home kits, simulations and supervised field practice; academic equivalency and local regulatory rules remain mandatory.
