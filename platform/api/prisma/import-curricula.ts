@@ -405,7 +405,7 @@ async function main() {
           discipline: spec.discipline || "Computer Science",
           title: spec.title || spec.slug,
           description: spec.description || "PROVISIONAL — external review pending. Supplemental Nova learning pathway.",
-          published: true,
+          published: !spec.createIfMissing,
           sourceManaged: true
         },
         include: { _count: { select: { enrollments: true } } }
@@ -416,7 +416,7 @@ async function main() {
       const expectedTitle = spec.title || spec.slug;
       const expectedDescription = spec.description || "Supplemental Nova learning pathway.";
       if (course.year !== spec.year || course.discipline !== (spec.discipline || "Computer Science") ||
-          course.title !== expectedTitle || course.description !== expectedDescription || course.published !== true) {
+          course.title !== expectedTitle || course.description !== expectedDescription || course.published !== !spec.createIfMissing) {
         course = await prisma.course.update({
           where: { id: course.id },
           data: {
@@ -484,14 +484,14 @@ async function main() {
       let lessonId = existingHeader?.id;
       if (!existingHeader) {
         const createdLesson = await prisma.lesson.create({
-          data: { courseId: course.id, title: section.title, summary, body: section.body, position, published: true, sourceManaged: true }
+          data: { courseId: course.id, title: section.title, summary, body: section.body, position, published: !spec.createIfMissing, sourceManaged: true }
         });
         lessonId = createdLesson.id;
       } else if (canUpdateLesson && existingManaged &&
-        (existingManaged.title !== section.title || existingManaged.summary !== summary || existingManaged.body !== section.body || existingManaged.published !== true)) {
+        (existingManaged.title !== section.title || existingManaged.summary !== summary || existingManaged.body !== section.body || existingManaged.published !== !spec.createIfMissing)) {
         await prisma.lesson.update({
           where: { id: existingHeader.id },
-          data: { title: section.title, summary, body: section.body, published: true }
+          data: { title: section.title, summary, body: section.body, published: !spec.createIfMissing }
         });
       }
       if (!lessonId) throw new Error(`Could not resolve imported lesson ID for ${course.slug} position ${position}`);
@@ -510,14 +510,14 @@ async function main() {
         currentQuiz && currentQuiz.sourceManaged && currentQuiz._count.attempts === 0);
       if (!currentQuizHeader && canUpdateQuiz) {
         const createdQuiz = await prisma.quiz.create({
-          data: { courseId: course.id, lessonId, title, description, published: true, passingScore: 80, sourceManaged: true }
+          data: { courseId: course.id, lessonId, title, description, published: !spec.createIfMissing, passingScore: 80, sourceManaged: true }
         });
         lessonQuizId = createdQuiz.id;
       } else if (canUpdateQuiz && currentQuiz &&
-        (currentQuiz.title !== title || currentQuiz.description !== description || currentQuiz.passingScore !== 80 || currentQuiz.published !== true)) {
+        (currentQuiz.title !== title || currentQuiz.description !== description || currentQuiz.passingScore !== 80 || currentQuiz.published !== !spec.createIfMissing)) {
         await prisma.quiz.update({
           where: { id: currentQuiz.id },
-          data: { title, description, passingScore: 80, published: true }
+          data: { title, description, passingScore: 80, published: !spec.createIfMissing }
         });
       }
 
@@ -554,14 +554,14 @@ async function main() {
       }
       if (!courseQuiz) {
         courseQuiz = await prisma.quiz.create({
-          data: { courseId: course.id, title: courseQuizTitle, description: courseQuizDescription, published: true, passingScore: 80, sourceManaged: true },
+          data: { courseId: course.id, title: courseQuizTitle, description: courseQuizDescription, published: !spec.createIfMissing, passingScore: 80, sourceManaged: true },
           include: { _count: { select: { attempts: true } } }
         });
       } else if (courseQuiz.sourceManaged && courseQuiz._count.attempts === 0 &&
-        (courseQuiz.title !== courseQuizTitle || courseQuiz.description !== courseQuizDescription || courseQuiz.passingScore !== 80 || courseQuiz.published !== true)) {
+        (courseQuiz.title !== courseQuizTitle || courseQuiz.description !== courseQuizDescription || courseQuiz.passingScore !== 80 || courseQuiz.published !== !spec.createIfMissing)) {
         courseQuiz = await prisma.quiz.update({
           where: { id: courseQuiz.id },
-          data: { title: courseQuizTitle, description: courseQuizDescription, passingScore: 80, published: true },
+          data: { title: courseQuizTitle, description: courseQuizDescription, passingScore: 80, published: !spec.createIfMissing },
           include: { _count: { select: { attempts: true } } }
         });
       }
@@ -624,17 +624,17 @@ async function main() {
             title: `${course.title} — Applied Learning Portfolio`,
             instructions: spec.assignmentInstructions || "Submit a portfolio demonstrating the course learning outcomes, with methods, evidence, reflection and limitations.",
             maxPoints: 100,
-            published: true,
+            published: !spec.createIfMissing,
             sourceManaged: true
           }
         });
       } else if (existingAssignment.sourceManaged && existingAssignment._count.submissions === 0) {
         const title = `${course.title} — Applied Learning Portfolio`;
         const instructions = spec.assignmentInstructions || existingAssignment.instructions;
-        if (existingAssignment.title !== title || existingAssignment.instructions !== instructions || existingAssignment.published !== true) {
+        if (existingAssignment.title !== title || existingAssignment.instructions !== instructions || existingAssignment.published !== !spec.createIfMissing) {
           await prisma.assignment.update({
             where: { id: existingAssignment.id },
-            data: { title, instructions, published: true }
+            data: { title, instructions, published: !spec.createIfMissing }
           });
         }
       }
