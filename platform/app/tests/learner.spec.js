@@ -915,7 +915,7 @@ test("learners can open practical learning, innovation and accessibility pages",
   await page.goto("/");
   await page.locator(".sidebar nav").getByRole("button", { name: "Practical learning" }).click();
   await expect(page.getByRole("heading", { name: "Practical learning and local facilities" })).toBeVisible();
-  await expect(page.getByText(/seven additional enquiries to international networks/i)).toBeVisible();
+  await expect(page.getByText(/thirteen international enquiries/i)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Kwame Nkrumah University of Science and Technology (KNUST)" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "University of Ghana" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Building practical access across countries" })).toBeVisible();
@@ -926,6 +926,12 @@ test("learners can open practical learning, innovation and accessibility pages",
   await expect(page.getByRole("heading", { name: "International Astronomical Union" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "EPICS in IEEE" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "ASME Engineering Education & Outreach" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "UNESCO-UNEVOC" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "EURASHE" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Polytechnics Canada" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "SENAI CIMATEC" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "TAFE Queensland" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Queensborough Community College" })).toBeVisible();
   await page.locator(".sidebar nav").getByRole("button", { name: "Projects & portfolio" }).click();
   await expect(page.getByRole("heading", { name: "Projects, innovation and enterprise" })).toBeVisible();
   await page.locator(".sidebar nav").getByRole("button", { name: "Careers & enterprise" }).click();
