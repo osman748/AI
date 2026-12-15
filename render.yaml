@@ -25,12 +25,13 @@ services:
       done
       course_count="$(node --input-type=module -e 'import { PrismaClient } from "@prisma/client"; const prisma = new PrismaClient(); try { process.stdout.write(String(await prisma.course.count({ where: { published: true } }))); } finally { await prisma.$disconnect(); }')"
       if [ "$course_count" -eq 0 ]; then
-        echo "No published courses found; running the initial Nova seed."
+        echo "No published courses found; running the one-time initial seed and curriculum bootstrap."
         npm run db:seed
+        npm run db:import-curricula
       else
-        echo "Found $course_count published courses; skipping the one-time initial seed."
+        echo "Found $course_count published courses; skipping seed and curriculum import on routine startup."
+        echo "Use the manual Nova curriculum release workflow after the curriculum changes have been reviewed."
       fi
-      npm run db:import-curricula
       npm run db:audit-curricula
       exec node dist/src/server.js
     healthCheckPath: /api/health/ready
