@@ -18,7 +18,12 @@ async function walk(directory) {
 }
 
 function cleanUrl(value) {
-  const cleaned = value.replace(/[.,;:!?\])}]+$/g, "");
+  let cleaned = value.replace(/[.,;:!?]+$/g, "");
+  const count = (source, character) => [...source].filter(item => item === character).length;
+  // Markdown link syntax adds one closing parenthesis after a URL. Preserve
+  // balanced parentheses that are genuinely part of publisher URLs.
+  while (cleaned.endsWith(")") && count(cleaned, ")") > count(cleaned, "(")) cleaned = cleaned.slice(0, -1);
+  while (cleaned.endsWith("]") && count(cleaned, "]") > count(cleaned, "[")) cleaned = cleaned.slice(0, -1);
   try {
     const parsed = new URL(cleaned);
     return parsed.protocol === "https:" ? parsed.href : null;
