@@ -414,7 +414,7 @@ try {
   assert(!resourceAfterDelete.course?.resources?.some(item => item.id === draftResource.resource.id), "Deleted instructor resources must disappear from public course details.");
   const catalogue = await request("/api/courses");
   const prerequisiteEdges = await prisma.coursePrerequisite.findMany({ include: { course: { select: { discipline: true, slug: true } }, prerequisite: { select: { slug: true } } } });
-  const publishedFacultyEdges = prerequisiteEdges.filter(item => !item.course.slug.startsWith("language-"));
+  const publishedFacultyEdges = prerequisiteEdges.filter(item => !item.course.slug.startsWith("language-") && item.course.slug !== "cs-digital-forensics-foundation");
   assert(publishedFacultyEdges.length === 64, "The nine published faculty pathways must retain their 64 verified course-level prerequisite edges; found " + publishedFacultyEdges.length + ".");
   assert(publishedFacultyEdges.filter(item => item.course.discipline !== "Computer Science").length === 48, "All eight non-CS faculties must retain six year-to-year progression links each.");
   const expectedFrenchPairs = [
@@ -453,6 +453,8 @@ try {
   for (const [courseSlug, prerequisiteSlug] of mandarinPairs) {
     assert(mandarinEdges.some(item => item.course.slug === courseSlug && item.prerequisite.slug === prerequisiteSlug), "Missing Mandarin progression edge: " + prerequisiteSlug + " -> " + courseSlug);
   }
+  const forensicPrerequisite = prerequisiteEdges.find(item => item.course.slug === "cs-digital-forensics-foundation");
+  assert(forensicPrerequisite?.prerequisite.slug === "year-5-cloud-computing-distributed-systems", "Digital forensics must build on the canonical Year 5 Computer Science foundation.");
   const provisionalLanguageSlugs = [
     "language-french-a1", "language-french-a2", "language-french-b1", "language-french-b2", "language-french-c1", "language-french-c2",
     "language-arabic-msa", "language-arabic-a2", "language-arabic-b1", "language-arabic-b2", "language-arabic-c1", "language-arabic-c2",
