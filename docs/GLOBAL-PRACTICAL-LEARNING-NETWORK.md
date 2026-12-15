@@ -171,3 +171,8 @@ Seven global network enquiries have been sent. None is yet a confirmed partner. 
 ## 13. Additional regional enquiries
 
 A second tranche of six regional enquiries has been sent to UNESCO-UNEVOC, EURASHE, Polytechnics Canada, SENAI CIMATEC in Brazil, TAFE Queensland in Australia and Queensborough Community College in the United States. The combined global total is now 13 enquiries. Exact recipients and message IDs are recorded in the [global outreach register](./partnerships/NOVA-GLOBAL-PRACTICAL-LEARNING-NETWORK-OUTREACH-REGISTER.md). All are awaiting response; none is a confirmed host.
+
+
+## 14. Asia-specific direct contacts
+
+Four additional enquiries have been sent to IIT Madras (Centre for Innovation referral route), NUS Nanoscience and Nanotechnology Initiative, NTU Global Partnerships and India's CSIR Industry Interface. This raises the global enquiry total to 17. Exact details are in the [outreach register](./partnerships/NOVA-GLOBAL-PRACTICAL-LEARNING-NETWORK-OUTREACH-REGISTER.md). All await responses; none is a confirmed host.
