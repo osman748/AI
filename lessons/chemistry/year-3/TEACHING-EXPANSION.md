@@ -190,7 +190,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Check:** Does a tetrahedral electron-domain arrangement always mean a tetrahedral molecular shape? **Self-check answer:** No. Lone pairs are electron domains but are not atoms in the molecular-shape description.
 
-**Study references:** MIT OpenCourseWare 5.111SC Lecture 12, Shapes of Molecules: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/unit-ii-chemical-bonding-structure/lecture-12; PhET Molecule Shapes: https://phet.colorado.edu/en/simulations/molecule-shapes. Free-to-read resources; check item-level licence.
+**Study references:** MIT OpenCourseWare 5.111SC Lecture 12, Shapes of Molecules: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/resources/lecture-12-the-shapes-of-molecules-vsepr-theory/; PhET Molecule Shapes: https://phet.colorado.edu/en/simulations/molecule-shapes. Free-to-read resources; check item-level licence.
 
 **Evidence:** Geometry table with annotated molecular models.
 
