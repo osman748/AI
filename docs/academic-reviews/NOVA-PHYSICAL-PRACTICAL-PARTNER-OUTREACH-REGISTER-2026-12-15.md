@@ -10,6 +10,7 @@
 |---|---|---|---|---|
 | KNUST Department of Physics | head.physics@knust.edu.gh; cc physics@knust.edu.gh | Supervised physics experiments, measurement, optics, circuits and instrumentation | 1a27bfee0b57602f | Sent; awaiting response |
 | KNUST Department of Chemistry | chemistry@knust.edu.gh | Supervised analytical, physical, organic and inorganic chemistry practicals | 1a27bfeeec78611c | Sent; awaiting response |
+| KNUST Department of Theoretical and Applied Biology | jnhogarh.cos@knust.edu.gh (public academic contact; requested referral to the HOD/facility liaison) | Ecology, biodiversity, microscopy, organismal biology and supervised field/lab methods | 1a27c04036c49466 | Sent; awaiting response |
 | KNUST Department of Biochemistry & Biotechnology | bbt.sci@gmail.com | Supervised biology/biotechnology demonstrations and laboratory methods | 1a27bfef6ee5f45e | Sent; awaiting response |
 | KNUST Faculty of Civil and Geo Engineering | fcge@knust.edu.gh | Surveying, geospatial methods, materials testing, construction measurement and site observation | 1a27bfefc24e8b2a | Sent; awaiting response |
 | KNUST Faculty of Electrical and Computer Engineering | fece@knust.edu.gh | Circuits, electronics, embedded systems, FPGA, instrumentation and control | 1a27bff055274a1b | Sent; awaiting response |
@@ -20,6 +21,8 @@
 | University of Ghana Business School | ugbsmarcoms@ug.edu.gh | Enterprise clinics, business cases, market research, finance and operations demonstrations | 1a27bff2765b779e | Sent; awaiting response |
 
 ## Message links
+
+- [KNUST Theoretical and Applied Biology enquiry](https://mail.google.com/mail/u/0/#all/1a27c04036c49466)
 
 - [KNUST Physics enquiry](https://mail.google.com/mail/u/0/#all/1a27bfee0b57602f)
 - [KNUST Chemistry enquiry](https://mail.google.com/mail/u/0/#all/1a27bfeeec78611c)
