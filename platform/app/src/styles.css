@@ -217,3 +217,66 @@
 .pronunciation-practice{margin:16px 0}.pronunciation-practice>p{line-height:1.65}.pronunciation-controls,.pronunciation-playback{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pronunciation-playback audio{width:min(100%,420px)}.pronunciation-practice .api-footnote{margin-top:10px}
 
 .lesson-markdown bdi[dir="rtl"]{direction:rtl;unicode-bidi:isolate;font-family:"Noto Naskh Arabic","Amiri","Noto Sans Arabic",serif}.lesson-markdown [lang="zh-Hans"]{font-family:"Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei",sans-serif;unicode-bidi:isolate}
+
+/* Programme-led school view and practical/innovation hubs */
+.sidebar nav{overflow-y:auto;min-height:0;padding-right:3px}
+.programme-view,.practical-hub,.innovation-hub{max-width:1120px;margin:0 auto}
+.programme-heading{margin:8px 0 28px}
+.programme-heading h1{font:800 clamp(30px,4vw,42px) Manrope;letter-spacing:-1.6px;color:#183a38;margin:9px 0}
+.programme-heading p{max-width:760px;color:#647a73;font-size:13px;line-height:1.8;margin:0}
+.programme-school-picker{background:#fff;border:1px solid #e4ece7;border-radius:14px;padding:22px;margin-bottom:26px}
+.programme-school-picker>label{display:block;font-size:11px;font-weight:700;color:#5c766d;margin-bottom:8px}
+.programme-school-picker select{width:100%;max-width:420px;padding:11px 12px;border:1px solid #dce7e1;border-radius:8px;background:#fff;color:#29443c}
+.programme-school-summary{border-top:1px solid #edf1ee;margin-top:20px;padding-top:18px}
+.programme-school-summary h2{font:700 22px Manrope;color:#23463f;margin:0 0 8px}
+.programme-school-summary p{font-size:12px;line-height:1.75;color:#71847d;max-width:800px}
+.programme-metrics{display:flex;gap:22px;flex-wrap:wrap;margin-top:15px}
+.programme-metrics span{font-size:10px;color:#7d9088}
+.programme-metrics b{font:700 17px Manrope;color:#2b6253;margin-right:4px}
+.programme-section-title{display:flex;align-items:end;justify-content:space-between;margin:24px 0 16px}
+.programme-section-title h2{font:700 21px Manrope;color:#23463f;margin:5px 0}
+.programme-section-title>span{font-size:10px;color:#80918a}
+.programme-year-list{list-style:none;padding:0;margin:0;position:relative}
+.programme-year-list:before{content:"";position:absolute;left:19px;top:20px;bottom:25px;width:2px;background:#dce9e1}
+.programme-year{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:15px;margin-bottom:16px}
+.programme-year-marker{z-index:1;width:40px;height:40px;border-radius:50%;background:#dcece2;color:#275b4d;display:grid;place-items:center;font:700 14px Manrope;border:4px solid #f5f7f6}
+.programme-year-card{background:#fff;border:1px solid #e4ece7;border-radius:12px;padding:18px 20px}
+.programme-year-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.programme-stage{font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:#467361;font-weight:700}
+.programme-course-count{font-size:10px;color:#87968f}
+.programme-year-card h3{font:700 17px Manrope;color:#25443d;margin:9px 0}
+.programme-year-card>p,.practical-area p,.innovation-stage-list p{font-size:11px;line-height:1.7;color:#74867f;margin:0}
+.programme-topics{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0}
+.programme-topics span{font-size:9px;color:#557568;background:#f0f5f1;padding:5px 8px;border-radius:5px}
+.programme-progress-line{margin:14px 0 12px}
+.programme-progress-line>div{display:flex;justify-content:space-between;margin-bottom:6px;font-size:9px;color:#83938c}
+.programme-progress-line b{color:#3c735f}
+.programme-progress-line>i{height:5px;display:block;background:#edf2ee;border-radius:9px;overflow:hidden}
+.programme-progress-line>i>span{height:100%;display:block;background:#73a88b;border-radius:9px}
+.programme-actions{display:flex;gap:9px;flex-wrap:wrap}
+.programme-actions button{font-size:10px;padding:9px 12px}
+.programme-actions .primary span{margin-left:9px}
+.programme-integrity-note{background:#eef4ef;border-left:3px solid #83a991;border-radius:8px;padding:15px 17px;margin:22px 0}
+.programme-integrity-note b{font-size:11px;color:#345f50}
+.programme-integrity-note p{font-size:10px;line-height:1.75;color:#6e8178;margin:6px 0 0}
+.programme-empty{padding:30px;background:#fff;border:1px solid #e4ece7;border-radius:12px;color:#71847d;font-size:12px}
+.practical-status,.innovation-principle{background:#e7f0ea;border:1px solid #d9e8dd;border-radius:12px;padding:18px 20px;margin-bottom:22px}
+.practical-status>div{display:flex;align-items:center;gap:9px;color:#315d4e;font-size:12px}
+.status-pulse{width:8px;height:8px;border-radius:50%;background:#79a98b;display:inline-block}
+.practical-status p,.innovation-principle p{font-size:11px;line-height:1.75;color:#637c70;margin:9px 0 0}
+.practical-steps,.practical-area-list{margin:26px 0}
+.practical-step-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:14px}
+.practical-step{background:#fff;border:1px solid #e5ece8;border-radius:10px;padding:13px;min-height:100px}
+.practical-step span,.innovation-stage-list article>span{width:24px;height:24px;border-radius:50%;background:#e4f0e7;color:#376b54;display:grid;place-items:center;font-size:10px;font-weight:700;margin-bottom:10px}
+.practical-step b{font-size:10px;line-height:1.5;color:#35574b}
+.practical-area{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;background:#fff;border:1px solid #e5ece8;border-radius:10px;padding:16px 18px;margin-bottom:10px}
+.practical-area h3{font:700 13px Manrope;color:#2d4c43;margin:0 0 7px}
+.practical-host{border-left:1px solid #e9efeb;padding-left:18px}
+.practical-host b{font-size:10px;color:#547264}
+.innovation-stage-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.innovation-stage-list article{display:flex;gap:11px;background:#fff;border:1px solid #e5ece8;border-radius:10px;padding:15px}
+.innovation-stage-list article>span{flex:0 0 24px;margin:0}
+.innovation-stage-list b{font-size:11px;color:#35574b}
+.innovation-stage-list p{margin-top:5px}
+@media(max-width:900px){.practical-step-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.innovation-stage-list{grid-template-columns:repeat(2,minmax(0,1fr))}.practical-area{grid-template-columns:1fr}.practical-host{border-left:0;border-top:1px solid #e9efeb;padding:12px 0 0}}
+@media(max-width:600px){.programme-heading h1{font-size:29px}.programme-school-picker,.programme-year-card{padding:15px}.programme-metrics{gap:10px}.programme-year{grid-template-columns:32px minmax(0,1fr);gap:8px}.programme-year-marker{width:32px;height:32px}.programme-year-list:before{left:15px}.programme-year-top{align-items:flex-start;flex-direction:column}.practical-step-grid,.innovation-stage-list{grid-template-columns:1fr}.programme-actions{display:grid}.programme-actions button{width:100%}}
