@@ -1,8 +1,8 @@
 # Nova encrypted database backup and restore runbook
 
-**Status reviewed:** 14 December 2026
+**Status reviewed:** 15 December 2026
 **Production database:** Neon project `Nova`, branch `production` (Free tier).
-**Current state:** the backup workflow is present, but production scheduling is not confirmed active. Its job is conditional on a repository variable and two secrets. No scheduled production backup run was found in the recent Actions history.
+**Current state:** the workflow is configured to run weekly and also runs when its workflow definition is changed on `main`. The job no longer silently skips when `NOVA_BACKUP_ENABLED` is unset or false; it runs and reports an explicit failure if either required secret is absent. The secret names are present in repository settings, but their values and a live production backup artifact have not yet been verified.
 
 ## Why this is required
 
@@ -16,11 +16,7 @@ Open the repository settings:
 - Actions secret settings: https://github.com/osman748/AI/settings/secrets/actions
 - Backup workflow: https://github.com/osman748/AI/actions/workflows/nova-db-backup.yml
 
-Create this repository variable:
-
-| Name | Value |
-|---|---|
-| `NOVA_BACKUP_ENABLED` | `true` |
+The former `NOVA_BACKUP_ENABLED` variable is no longer required. If it already exists, it is harmless but unused. The workflow runs on its weekly schedule and on a push to `main` that changes the backup workflow definition.
 
 Create these repository secrets:
 
@@ -42,8 +38,8 @@ Enter secret values directly into GitHub settings. Do not paste them into issues
 
 ## Acceptance and recovery drill
 
-1. Set the variable and secrets above.
-2. Run the workflow manually once.
+1. Confirm that the two required repository secrets exist and contain the intended production direct connection string and passphrase.
+2. Run the workflow manually once (or use the automatic run triggered by the backup-workflow merge).
 3. Confirm the run succeeds and the encrypted artifact exists.
 4. Download the artifact and verify that it can be decrypted with the owner-held passphrase.
 5. Restore the dump into a disposable Neon branch or separate temporary PostgreSQL database. Verify core tables, course/lesson counts, enrolments, progress, submissions and account records.
@@ -56,4 +52,4 @@ The repository's CI includes a synthetic encrypted PostgreSQL archive round-trip
 
 ## Current blocker
 
-The GitHub Actions repository variable and secret values cannot be verified from the connected deployment tools. The owner must add them directly in GitHub. Until a manual production run succeeds and a disposable restore is verified, describe production backups as **not yet operationally verified**.
+The GitHub connector cannot read secret values. The repository settings screenshot confirms that both secret names exist, but it cannot establish that the direct connection string and passphrase are correct. The next workflow run will validate the connection and fail visibly if either secret is empty or invalid. Until a production artifact is created and a disposable restore is verified, describe production backups as **not yet operationally verified**.
