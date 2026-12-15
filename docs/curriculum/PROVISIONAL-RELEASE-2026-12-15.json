@@ -1,0 +1,33 @@
+{
+  "releaseId": "nova-provisional-language-release-2026-12-15",
+  "ownerAuthorized": true,
+  "releaseStatus": "approved_pending_quota_reset",
+  "authorizedAt": "2026-12-15T16:30:00Z",
+  "notBefore": "2027-01-01T00:15:00Z",
+  "expectedPublishedCourses": 87,
+  "existingPublishedCourses": 68,
+  "newSupplementalCourses": 19,
+  "languageCourses": 18,
+  "dailyLanguageLessons": 360,
+  "dailySupplementalLessons": 380,
+  "prerequisiteEdges": 80,
+  "productionSnapshot": {
+    "project": "wandering-rice-17424128",
+    "branchId": "br-soft-bird-bdveqj81",
+    "branchName": "pre-provisional-curriculum-release-2026-12-15",
+    "parentBranchId": "br-royal-credit-bdpabqd1",
+    "parentTimestamp": "2026-12-15T15:55:50Z",
+    "status": "ready",
+    "computeUsedSeconds": 0,
+    "dataTransferBytes": 0,
+    "protected": false,
+    "note": "Neon Free plan does not support branch protection; snapshot branch remains a no-compute recovery point."
+  },
+  "releaseConstraints": [
+    "All newly imported language and forensic courses must be visibly marked Provisional — external review pending.",
+    "French internal level descriptors do not confer official CEFR certification.",
+    "Arabic MSA and Standard Mandarin A1-C2 are internal stages and do not claim CEFR or HSK equivalence.",
+    "Digital-forensics practicals use synthetic training data only; real-evidence intake remains disabled.",
+    "Do not upgrade or incur paid plan charges as part of this release."
+  ]
+}
