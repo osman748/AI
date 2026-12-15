@@ -414,7 +414,7 @@ try {
   assert(!resourceAfterDelete.course?.resources?.some(item => item.id === draftResource.resource.id), "Deleted instructor resources must disappear from public course details.");
   const catalogue = await request("/api/courses");
   const prerequisiteEdges = await prisma.coursePrerequisite.findMany({ include: { course: { select: { discipline: true, slug: true } }, prerequisite: { select: { slug: true } } } });
-  const publishedFacultyEdges = prerequisiteEdges.filter(item => !item.course.slug.startsWith("language-french-"));
+  const publishedFacultyEdges = prerequisiteEdges.filter(item => !item.course.slug.startsWith("language-"));
   assert(publishedFacultyEdges.length === 64, "The nine published faculty pathways must retain their 64 verified course-level prerequisite edges; found " + publishedFacultyEdges.length + ".");
   assert(publishedFacultyEdges.filter(item => item.course.discipline !== "Computer Science").length === 48, "All eight non-CS faculties must retain six year-to-year progression links each.");
   const expectedFrenchPairs = [
@@ -428,6 +428,41 @@ try {
   assert(frenchEdges.length === expectedFrenchPairs.length, "French A1-C2 must have five staged prerequisite edges before publication.");
   for (const [courseSlug, prerequisiteSlug] of expectedFrenchPairs) {
     assert(frenchEdges.some(item => item.course.slug === courseSlug && item.prerequisite.slug === prerequisiteSlug), "Missing French progression edge: " + prerequisiteSlug + " -> " + courseSlug);
+  }
+  const arabicPairs = [
+    ["language-arabic-a2", "language-arabic-msa"],
+    ["language-arabic-b1", "language-arabic-a2"],
+    ["language-arabic-b2", "language-arabic-b1"],
+    ["language-arabic-c1", "language-arabic-b2"],
+    ["language-arabic-c2", "language-arabic-c1"]
+  ];
+  const arabicEdges = prerequisiteEdges.filter(item => item.course.slug.startsWith("language-arabic-"));
+  assert(arabicEdges.length === arabicPairs.length, "Arabic MSA A1-C2 must have five progression edges.");
+  for (const [courseSlug, prerequisiteSlug] of arabicPairs) {
+    assert(arabicEdges.some(item => item.course.slug === courseSlug && item.prerequisite.slug === prerequisiteSlug), "Missing Arabic MSA progression edge: " + prerequisiteSlug + " -> " + courseSlug);
+  }
+  const mandarinPairs = [
+    ["language-mandarin-a2", "language-mandarin-beginner"],
+    ["language-mandarin-b1", "language-mandarin-a2"],
+    ["language-mandarin-b2", "language-mandarin-b1"],
+    ["language-mandarin-c1", "language-mandarin-b2"],
+    ["language-mandarin-c2", "language-mandarin-c1"]
+  ];
+  const mandarinEdges = prerequisiteEdges.filter(item => item.course.slug.startsWith("language-mandarin-"));
+  assert(mandarinEdges.length === mandarinPairs.length, "Mandarin A1-C2 must have five progression edges.");
+  for (const [courseSlug, prerequisiteSlug] of mandarinPairs) {
+    assert(mandarinEdges.some(item => item.course.slug === courseSlug && item.prerequisite.slug === prerequisiteSlug), "Missing Mandarin progression edge: " + prerequisiteSlug + " -> " + courseSlug);
+  }
+  const provisionalLanguageSlugs = [
+    "language-french-a1", "language-french-a2", "language-french-b1", "language-french-b2", "language-french-c1", "language-french-c2",
+    "language-arabic-msa", "language-arabic-a2", "language-arabic-b1", "language-arabic-b2", "language-arabic-c1", "language-arabic-c2",
+    "language-mandarin-beginner", "language-mandarin-a2", "language-mandarin-b1", "language-mandarin-b2", "language-mandarin-c1", "language-mandarin-c2",
+    "cs-digital-forensics-foundation"
+  ];
+  for (const slug of provisionalLanguageSlugs) {
+    const provisionalCourse = catalogue.courses?.find(item => item.slug === slug);
+    assert(provisionalCourse, "The provisional catalogue must expose " + slug + ".");
+    assert(provisionalCourse.lessons?.length === 20, slug + " must expose twenty published daily lessons.");
   }
   const year2Readiness = await request("/api/courses/year-2-programming-data-structures/readiness", { token: learnerToken });
   assert(year2Readiness.readiness?.some(item => item.course.slug === "year-1-programming-foundations" && item.blocking === false), "Year 2 must expose its Year 1 preparation as non-blocking learner guidance.");
