@@ -24,6 +24,8 @@ This was a material curriculum-accuracy issue. A reference to a tool or a hypoth
 4. Clarified that Wireshark, Volatility, Autopsy and similar references are learning resources for possible future practicals, not proof of a validated lab.
 5. Added automated audit guards to fail if the previous unsupported hands-on claims reappear or the asset-availability boundary is removed.
 6. Added a separate student acceptance-review record. It distinguishes demonstrated discussion-level reasoning from areas where the instructor supplied the worked technical resolution.
+7. Added Case 02 (evidence-transfer discrepancy) and Case 03 (acquisition completeness) as explicitly labelled paper-based tabletop exercises, with instructor model findings and the corrected time intervals.
+8. Extended the curriculum and CI guard to remove remaining implied availability of disk-image, recovered-file, memory-output, malware-report and cloud-object-access artefacts that are not in the repository.
 
 ## 4. Student acceptance review record
 
@@ -35,7 +37,7 @@ The Case 02 time arithmetic was reconciled: collection to receipt is 50 minutes;
 
 ## 5. Validation evidence
 
-The prior reviewed head passed both curriculum-quality and platform CI. The current-head curriculum-quality run (49443041978) has now completed successfully, including the new lab-readiness guard, all 20 lessons per pathway, synthetic Case 01 execution and parser regression tests. The current-head platform CI run (49443042071) is still in progress; this review pass is not fully technically validated until that run completes successfully.
+The prior reviewed head passed both curriculum-quality and platform CI. The earlier lab-readiness revision passed curriculum-quality and platform CI (runs 49443382394 and 49443382435; platform CI succeeded). Further corrections and the two tabletop case packs were then added. Fresh current-head curriculum-quality and platform CI runs have been triggered; their final results must be checked before this review pass is marked technically validated.
 
 Automated CI verifies structural requirements and regression conditions. It does not establish that external links are live, resources are licensed for redistribution, instruction is pedagogically effective, or a forensic tool workflow is professionally sound.
 
