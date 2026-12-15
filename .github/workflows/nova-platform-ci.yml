@@ -99,6 +99,12 @@ jobs:
       - run: npm run db:generate
       - run: npm run db:migrate
       - run: npm run db:seed
+      - name: Import existing curriculum without supplemental pathways
+        env:
+          NOVA_SKIP_SUPPLEMENTAL_RELEASE: "true"
+        run: npm run db:import-curricula
+      - name: Verify baseline catalogue audit before supplemental release
+        run: npm run db:audit-curricula
       - run: npm run db:preflight-provisional-release
       - run: npm run db:import-curricula
       - run: npm run db:audit-provisional-staged
