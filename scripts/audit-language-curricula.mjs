@@ -45,9 +45,14 @@ for (const track of tracks) {
   const sections = markdown.split(/^## Day \d+:/m).slice(1);
   for (let index = 0; index < sections.length; index++) {
     for (const field of required) assert.ok(sections[index].includes(field), `${track.label} day ${index + 1} is missing ${field}`);
+    const urls = [...new Set(sections[index].match(/https:\/\/[^\\s)]+/g) || [])];
+    assert.ok(urls.length >= 2, `${track.label} day ${index + 1} needs at least two traceable HTTPS study references`);
+    assert.ok(sections[index].trim().length >= 550, `${track.label} day ${index + 1} is too short for a complete classroom session`);
   }
   assert.match(markdown, /provisional.*review pending/i, `${track.label} must disclose provisional status`);
   assert.match(markdown, /study references/i);
+  if (track.label.startsWith("Arabic")) assert.match(markdown, /Modern Standard Arabic|MSA/i);
+  if (track.label.startsWith("Mandarin")) assert.match(markdown, /not a CEFR certificate or HSK equivalence claim/i);
   assert.ok(importer.includes(track.slug), `Importer missing ${track.slug}`);
   const prerequisiteToken = track.slug.startsWith("language-french-") ? `"${track.slug.replace("language-french-", "")}"` : track.slug;
   assert.ok(prerequisites.includes(prerequisiteToken), `Prerequisite seeder missing ${track.slug}`);
