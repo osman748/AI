@@ -115,11 +115,29 @@ jobs:
             }
           '
 
-      - name: Import provisional curriculum
+      - name: Preflight instructor ownership and learner activity
+        if: steps.release-gate.outputs.should_release == 'true'
+        env:
+          DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
+        run: npm run db:preflight-provisional-release
+
+      - name: Stage provisional curriculum
         if: steps.release-gate.outputs.should_release == 'true'
         env:
           DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
         run: npm run db:import-curricula
+
+      - name: Audit staged supplemental curriculum
+        if: steps.release-gate.outputs.should_release == 'true'
+        env:
+          DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
+        run: npm run db:audit-provisional-staged
+
+      - name: Atomically publish provisional curriculum
+        if: steps.release-gate.outputs.should_release == 'true'
+        env:
+          DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
+        run: npm run db:publish-provisional-curricula
 
       - name: Audit published curriculum
         if: steps.release-gate.outputs.should_release == 'true'
