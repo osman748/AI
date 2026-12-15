@@ -304,7 +304,7 @@ The following resources are selected for this lesson's exact topics. Access and 
    Access: free course materials and videos; course platform may require an account for some activities. Use the functions, expressions and debugging material as supplementary instruction.
 
 3. **MIT OpenCourseWare, 6.100L Introduction to Computer Science and Programming Using Python.**  
-   https://ocw.mit.edu/courses/6-100l-introduction-to-computer-science-and-programming-using-python-fall-2022/  
+   https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/  
    Access: free-to-read course materials. MIT OCW course materials commonly use CC BY-NC-SA; verify the notice attached to each item before reuse.
 
 4. **Python Software Foundation, Built-in Functions — `print()` and `type()`.**  
