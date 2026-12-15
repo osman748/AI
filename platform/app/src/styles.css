@@ -280,3 +280,27 @@
 .innovation-stage-list p{margin-top:5px}
 @media(max-width:900px){.practical-step-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.innovation-stage-list{grid-template-columns:repeat(2,minmax(0,1fr))}.practical-area{grid-template-columns:1fr}.practical-host{border-left:0;border-top:1px solid #e9efeb;padding:12px 0 0}}
 @media(max-width:600px){.programme-heading h1{font-size:29px}.programme-school-picker,.programme-year-card{padding:15px}.programme-metrics{gap:10px}.programme-year{grid-template-columns:32px minmax(0,1fr);gap:8px}.programme-year-marker{width:32px;height:32px}.programme-year-list:before{left:15px}.programme-year-top{align-items:flex-start;flex-direction:column}.practical-step-grid,.innovation-stage-list{grid-template-columns:1fr}.programme-actions{display:grid}.programme-actions button{width:100%}}
+
+/* User-selected visual preferences */
+.preferences-card,.accessibility-info{background:#fff;border:1px solid #e5ece8;border-radius:12px;padding:20px;margin:0 0 16px}
+.preference-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid #edf1ee}
+.preference-row:last-child{border-bottom:0}
+.preference-row h2,.accessibility-info h2{font:700 15px Manrope;color:#29483f;margin:0 0 5px}
+.preference-row p,.accessibility-info p,.accessibility-info li{font-size:11px;line-height:1.75;color:#71847c;margin:0}
+.preference-row select{min-width:190px;padding:10px;border:1px solid #dce7e1;border-radius:7px;background:#fff;color:#29443c}
+.accessibility-info ul{padding-left:20px;margin:10px 0 0}
+.accessibility-info li{margin:5px 0}
+html[data-nova-theme="dark"] body{background:#101a1a;color:#e6efeb}
+html[data-nova-theme="dark"] .main-area{background:#101a1a}
+html[data-nova-theme="dark"] .topbar,html[data-nova-theme="dark"] .panel,html[data-nova-theme="dark"] .course-card,html[data-nova-theme="dark"] .resource-card,html[data-nova-theme="dark"] .stat-card,html[data-nova-theme="dark"] .programme-school-picker,html[data-nova-theme="dark"] .programme-year-card,html[data-nova-theme="dark"] .practical-area,html[data-nova-theme="dark"] .practical-step,html[data-nova-theme="dark"] .innovation-stage-list article,html[data-nova-theme="dark"] .preferences-card,html[data-nova-theme="dark"] .accessibility-info{background:#1b2928;border-color:#344744;color:#e6efeb}
+html[data-nova-theme="dark"] .breadcrumb,html[data-nova-theme="dark"] .programme-heading p,html[data-nova-theme="dark"] .programme-year-card>p,html[data-nova-theme="dark"] .practical-area p,html[data-nova-theme="dark"] .accessibility-info p,html[data-nova-theme="dark"] .accessibility-info li,html[data-nova-theme="dark"] .preference-row p{color:#b2c3bc}
+html[data-nova-theme="dark"] .programme-heading h1,html[data-nova-theme="dark"] .programme-school-summary h2,html[data-nova-theme="dark"] .programme-year-card h3,html[data-nova-theme="dark"] .practical-area h3,html[data-nova-theme="dark"] .preference-row h2,html[data-nova-theme="dark"] .accessibility-info h2{color:#e1f0e7}
+html[data-nova-theme="dark"] .programme-school-picker select,html[data-nova-theme="dark"] .preference-row select{background:#12201f;color:#e6efeb;border-color:#526660}
+html[data-nova-theme="dark"] .programme-integrity-note,html[data-nova-theme="dark"] .practical-status,html[data-nova-theme="dark"] .innovation-principle{background:#243a32;border-color:#3f6451}
+html[data-nova-theme="dark"] .programme-integrity-note p,html[data-nova-theme="dark"] .practical-status p,html[data-nova-theme="dark"] .innovation-principle p{color:#c1d4c8}
+html[data-nova-theme="contrast"] body,html[data-nova-theme="contrast"] .main-area{background:#000;color:#fff}
+html[data-nova-theme="contrast"] .topbar,html[data-nova-theme="contrast"] .panel,html[data-nova-theme="contrast"] .course-card,html[data-nova-theme="contrast"] .resource-card,html[data-nova-theme="contrast"] .programme-school-picker,html[data-nova-theme="contrast"] .programme-year-card,html[data-nova-theme="contrast"] .practical-area,html[data-nova-theme="contrast"] .practical-step,html[data-nova-theme="contrast"] .preferences-card,html[data-nova-theme="contrast"] .accessibility-info{background:#000;color:#fff;border:2px solid #ff0}
+html[data-nova-theme="contrast"] h1,html[data-nova-theme="contrast"] h2,html[data-nova-theme="contrast"] h3,html[data-nova-theme="contrast"] p,html[data-nova-theme="contrast"] li,html[data-nova-theme="contrast"] label,html[data-nova-theme="contrast"] span{color:#fff}
+html[data-nova-theme="contrast"] button{border:2px solid #ff0}
+html[data-nova-motion="reduce"] *,html[data-nova-motion="reduce"] *:before,html[data-nova-motion="reduce"] *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+@media(max-width:600px){.preference-row{align-items:flex-start;flex-direction:column}.preference-row select{width:100%}}
