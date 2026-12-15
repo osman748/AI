@@ -353,3 +353,15 @@ These are point-in-time integrity checks. They do not establish that learner-fac
 - The pull request triggered Nova platform CI and CodeQL. At the time of this update, workflows were still running; no pass is claimed until their final conclusions are checked.
 - No merge, production deployment, database import, facility payment, paid service activation, legal commitment or placement promise has been made.
 - Remaining gates include successful full CI/E2E, manual responsive and accessibility testing, qualified curriculum review, official contact verification for additional partners, institutional replies, facility due diligence and written agreements, course-level authoring/import for the new blueprints, and the normal release approval process.
+
+
+## 13. Governance, staff, alumni, funding and registration preparation — 15 December 2026
+
+- Added `docs/governance/NOVA-GOVERNANCE-AND-REGULATORY-STAFF-CHARTER.md`, defining a proposed Governing Board, Academic Board, School Boards, Student/Community Council and operational, academic, legal, privacy, security, safeguarding, accessibility, safety, ethics, finance, registrar, support and partnership roles.
+- Added `docs/governance/NOVA-LECTURER-AND-INSTRUCTOR-ONBOARDING-PACK.md` with qualification verification, role scope, teaching quality, assessment, practical supervision, safeguarding, privacy, platform access and onboarding sequence.
+- Added `docs/governance/NOVA-STAFF-AND-LECTURER-RECRUITMENT-REGISTER.md`. It records the recruitment waves and deliberately contains no invented candidates or appointments. Existing reviewer invitations are not lecturer appointments.
+- Added `docs/governance/NOVA-ALUMNI-AND-MENTORSHIP-ENGAGEMENT-FRAMEWORK.md`. Nova has no graduating cohort yet; it distinguishes future Nova alumni from external university alumni and professional mentors, and requires vetting and safeguarding.
+- Added `docs/governance/NOVA-FUNDING-AND-STUDENT-SCHOLARSHIP-POLICY.md` and `docs/governance/NOVA-OPERATIONAL-FUNDING-AND-SCHOLARSHIP-PROSPECT-REGISTER.md`. These define operational funding priorities, access bursaries, devices, data, disability access, practical travel, equipment and student project support. No grant, donation or scholarship fund is confirmed; no money is requested or disbursed.
+- Added `docs/governance/NOVA-GHANA-LEGAL-AND-EDUCATION-REGISTRATION-READINESS.md`, distinguishing legal entity formation from GTEC institutional/programme accreditation and setting a sequence for legal counsel, regulator guidance, academic review, governance, facilities and evidence preparation.
+- Registration is intentionally **not submitted**: the user specified that formal registration should follow completion of external reviewer work. The legal document is preparation only and does not authorise fees, filings, entity formation or use of accredited-university claims.
+- Recruitment and funding outreach are not represented as completed. Actual appointments require candidate consent, verified qualifications, safeguarding and written terms. Grant applications require verified open calls, applicant eligibility, a lawful entity and explicit approval.
