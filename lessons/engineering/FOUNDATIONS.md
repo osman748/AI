@@ -403,7 +403,7 @@ Submit a block diagram, response plots, tuning rationale, disturbance test and s
 - [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/) — free NASA guidance; verify the current revision and applicability before using it as a project requirement.
 - [NIST Engineering Laboratory](https://www.nist.gov/el) — public engineering measurement and standards research; follow the linked publication's access and reuse terms.
 - [Technical reference](https://ocw.mit.edu/courses/2-004-dynamics-and-control-ii-spring-2008/) — consult the relevant chapter or standard and check its scope, edition and licence.
-- [Technical reference](https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_(Iqbal)) — consult the relevant chapter or standard and check its scope, edition and licence.
+- [Technical reference](https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_(Iqbal)_(Iqbal)) — consult the relevant chapter or standard and check its scope, edition and licence.
 
 ## Day 13: Manufacturing processes, tolerances and quality
 
