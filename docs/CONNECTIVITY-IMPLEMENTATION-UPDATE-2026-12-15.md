@@ -72,3 +72,5 @@ The current changes are a tested-candidate preparation, not an accredited univer
 - Added a public student-facing global outreach directory to Practical Learning and tests for its visibility.
 - Added official discovery directories for Fab Labs, WorldSkills members, IEEE/ASME sections, CGIAR centres and IAU outreach offices.
 - The design explicitly does not require international travel to Ghana and does not promise free host access. Any third-party fees require disclosure and separate approval.
+
+- A second tranche of six regional enquiries was sent to UNESCO-UNEVOC, EURASHE, Polytechnics Canada, SENAI CIMATEC (Brazil), TAFE Queensland (Australia) and Queensborough Community College (United States). Total global enquiries: 13. The Practical Learning page lists all 13 network/institution enquiries and links to their official facility/member directories. All remain awaiting response; no partnership is confirmed.
