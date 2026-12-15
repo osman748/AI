@@ -384,3 +384,5 @@ These are point-in-time integrity checks. They do not establish that learner-fac
 - Added a student-facing Scholarships and Student Aid page. It accurately states that no scholarship fund or award is confirmed and no applications are open; it describes proposed access-aid categories without collecting sensitive personal data.
 
 - Removed premature “NOVA UNIVERSITY” and catalogue wording from the Language Centre interface; the current public-facing language now describes Nova as a cross-faculty learning platform and keeps pilot pathways closed pending qualified educator review.
+
+- The Practical Learning page now displays the two initial Ghana outreach institutions and the 11 departments/units contacted, with explicit pending status and no placement promise.
