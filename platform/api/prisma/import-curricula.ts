@@ -658,13 +658,17 @@ async function main() {
   const supplementalSlugs = supplementalSpecs.map(spec => spec.slug);
   if (supplementalSlugs.length) {
     const releaseCourses = await prisma.course.findMany({
-      where: { slug: { in: supplementalSlugs }, sourceManaged: true },
-      select: { id: true, slug: true }
+      where: { slug: { in: supplementalSlugs } },
+      select: { id: true, slug: true, sourceManaged: true, published: true }
     });
     if (releaseCourses.length !== supplementalSlugs.length) {
-      throw new Error(`Supplemental release blocked: expected ${supplementalSlugs.length} source-managed courses; found ${releaseCourses.length}.`);
+      throw new Error(`Supplemental release blocked: expected ${supplementalSlugs.length} courses; found ${releaseCourses.length}.`);
     }
-    const courseIds = releaseCourses.map(course => course.id);
+    // Preserve any course whose ownership has been explicitly transferred to an instructor.
+    // Such a course is left exactly as-is; the importer publishes only repository-managed packages.
+    const managedReleaseCourses = releaseCourses.filter(course => course.sourceManaged);
+    const instructorOwnedCourses = releaseCourses.filter(course => !course.sourceManaged);
+    const courseIds = managedReleaseCourses.map(course => course.id);
     const [releaseLessons, masteryQuizzes, releaseAssignments] = await Promise.all([
       prisma.lesson.findMany({
         where: { courseId: { in: courseIds }, sourceManaged: true },
@@ -679,7 +683,7 @@ async function main() {
         select: { id: true, courseId: true }
       })
     ]);
-    for (const course of releaseCourses) {
+    for (const course of managedReleaseCourses) {
       const lessonsForCourse = releaseLessons.filter(lesson => lesson.courseId === course.id);
       if (lessonsForCourse.length !== 20) {
         throw new Error(`Supplemental release blocked for ${course.slug}: expected 20 lessons; found ${lessonsForCourse.length}.`);
@@ -695,13 +699,15 @@ async function main() {
         throw new Error(`Supplemental release blocked for ${course.slug}: the applied-learning assignment is missing.`);
       }
     }
-    await prisma.$transaction(async tx => {
-      await tx.course.updateMany({ where: { id: { in: courseIds }, sourceManaged: true }, data: { published: true } });
-      await tx.lesson.updateMany({ where: { courseId: { in: courseIds }, sourceManaged: true }, data: { published: true } });
-      await tx.quiz.updateMany({ where: { courseId: { in: courseIds }, sourceManaged: true }, data: { published: true } });
-      await tx.assignment.updateMany({ where: { courseId: { in: courseIds }, sourceManaged: true }, data: { published: true } });
-    });
-    console.log(`Atomically published ${releaseCourses.length} provisional supplemental courses with all lessons, knowledge checks, mastery quizzes and assignments.`);
+    if (courseIds.length) {
+      await prisma.$transaction(async tx => {
+        await tx.course.updateMany({ where: { id: { in: courseIds }, sourceManaged: true }, data: { published: true } });
+        await tx.lesson.updateMany({ where: { courseId: { in: courseIds }, sourceManaged: true }, data: { published: true } });
+        await tx.quiz.updateMany({ where: { courseId: { in: courseIds }, sourceManaged: true }, data: { published: true } });
+        await tx.assignment.updateMany({ where: { courseId: { in: courseIds }, sourceManaged: true }, data: { published: true } });
+      });
+    }
+    console.log(`Atomically published ${managedReleaseCourses.length} source-managed provisional courses; preserved ${instructorOwnedCourses.length} instructor-owned course records.`);
   }
   console.log(`Curriculum import complete: ${total} detailed instructional sections across the CS pathway and additional disciplines.`);
 }
