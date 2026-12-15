@@ -1413,7 +1413,7 @@ Implement element-wise vector scaling and a simple reduction. For the reduction,
 Submit kernel source, launch configuration, index calculations, tests for edge sizes, CPU/GPU comparison and environment details. If no GPU was available, clearly separate functional simulation from hardware execution evidence.
 
 ### 10. References
-- NVIDIA CUDA C++ Programming Guide: https://docs.nvidia.com/cuda/cuda-c-programming-guide/ — free official documentation.
+- NVIDIA CUDA C++ Programming Guide: https://docs.nvidia.com/cuda/cuda-programming-guide — free official documentation.
 - NVIDIA CUDA Samples: https://github.com/NVIDIA/cuda-samples — source examples; inspect current licence.
 - NVIDIA CUDA Toolkit documentation: https://docs.nvidia.com/cuda/ — free official documentation.
 - Programming Massively Parallel Processors by Kirk and Hwu — standard textbook; typically paid.
@@ -1473,7 +1473,7 @@ Implement a histogram for integer values in a bounded range. First create a corr
 Submit CPU reference and GPU implementation, correctness tests, race analysis, profiler output, timing breakdown and an interpretation of bottlenecks. Separate measured results from hypotheses.
 
 ### 9. References
-- NVIDIA CUDA C++ Programming Guide: https://docs.nvidia.com/cuda/cuda-c-programming-guide/ — free official documentation.
+- NVIDIA CUDA C++ Programming Guide: https://docs.nvidia.com/cuda/cuda-programming-guide — free official documentation.
 - NVIDIA Nsight Compute documentation: https://docs.nvidia.com/nsight-compute/ — free official profiler documentation.
 - NVIDIA Nsight Systems documentation: https://docs.nvidia.com/nsight-systems/ — free official profiler documentation.
 - CUDA Best Practices Guide: https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/ — free official guidance.
