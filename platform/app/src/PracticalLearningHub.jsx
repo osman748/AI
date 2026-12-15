@@ -22,7 +22,7 @@ export default function PracticalLearningHub() {
   </header>
   <section className="practical-status">
    <div><span className="status-pulse"/> <b>Partner network development underway</b></div>
-   <p>On 15 December 2026, Nova sent ten department-specific collaboration enquiries to KNUST and the University of Ghana. These are invitations to discuss access, not confirmed partnerships or available placements. No facility access is currently promised.</p>
+   <p>On 15 December 2026, Nova sent eleven department-specific collaboration enquiries to KNUST and the University of Ghana. These are invitations to discuss access, not confirmed partnerships or available placements. No facility access is currently promised.</p>
   </section>
   <section className="practical-steps">
    <div className="eyebrow">HOW THE MODEL WORKS</div>
