@@ -361,8 +361,10 @@ async function main() {
       let lessonQuizId = currentQuizHeader?.id;
       const lessonHasActivity = Boolean(existingHeader &&
         (existingHeader._count.progress > 0 || existingHeader._count.evidence > 0 || existingHeader._count.mastery > 0));
-      const canUpdateQuiz = !existingHeader || (existingHeader.sourceManaged && !lessonHasActivity &&
-        (!currentQuizHeader || Boolean(currentQuiz && currentQuiz.sourceManaged && currentQuiz._count.attempts === 0)));
+      // Creating a missing assessment does not overwrite instructor-owned lesson content.
+      // Existing instructor-owned quizzes remain untouched.
+      const canUpdateQuiz = !currentQuizHeader || Boolean(existingHeader?.sourceManaged && !lessonHasActivity &&
+        currentQuiz && currentQuiz.sourceManaged && currentQuiz._count.attempts === 0);
       if (!currentQuizHeader && canUpdateQuiz) {
         const createdQuiz = await prisma.quiz.create({
           data: { courseId: course.id, lessonId, title, description, published: !spec.createIfMissing, passingScore: 80, sourceManaged: true }
