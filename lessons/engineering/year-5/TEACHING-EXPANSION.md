@@ -516,7 +516,7 @@ Develop a second example that changes one important assumption in the original p
 
 **Self-check answer:** The same physical impedance has different per-unit values under different bases; consistent voltage and power bases preserve correct network relationships.
 
-**Study references:** NPTEL Power System Analysis: https://nptel.ac.in/courses/108105104; IEEE PES. Verify current editions, standards and item-level reuse licences.
+**Study references:** NPTEL Power System Analysis: https://nptel.ac.in/courses/117105140; IEEE PES. Verify current editions, standards and item-level reuse licences.
 
 - Additional study reference: https://ocw.mit.edu/search/?q=power%20systems — MIT OpenCourseWare — power-system modelling and analysis materials. Check the exact item and access terms before assigning it.
 
