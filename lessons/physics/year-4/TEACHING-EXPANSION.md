@@ -260,7 +260,7 @@ For a circular aperture of diameter D, the Rayleigh angular criterion is θ≈1.
 
 **Self-check answer:** It introduces a quarter-wave phase delay between orthogonal components, producing circular polarisation for ideal equal-amplitude components.
 
-**Study references:** OpenStax University Physics Volume 3, polarisation: https://openstax.org/details/books/university-physics-volume-3; RP Photonics, polarisation: https://www.rp-photonics.com/polarization.html. Record the exact chapter or lecture, edition/version and access date; free-to-read access does not automatically grant redistribution rights.
+**Study references:** OpenStax University Physics Volume 3, polarisation: https://openstax.org/details/books/university-physics-volume-3; RP Photonics, polarisation: https://rp-photonics.com/polarization_of_light.html. Record the exact chapter or lecture, edition/version and access date; free-to-read access does not automatically grant redistribution rights.
 
 **Evidence:** Submit a derivation or calculation with units, one diagram or model, and a short statement of assumptions and limitations.
 
@@ -289,7 +289,7 @@ Unpolarised light of intensity I₀ passes through an ideal polariser at 0°, th
 
 **Self-check answer:** Stimulated emission must exceed absorption; a higher population in the upper laser level supports net amplification.
 
-**Study references:** RP Photonics Encyclopedia, lasers and fibres: https://www.rp-photonics.com/; RP Photonics, optical fibres: https://www.rp-photonics.com/optical_fibers.html. Record the exact chapter or lecture, edition/version and access date; free-to-read access does not automatically grant redistribution rights.
+**Study references:** RP Photonics Encyclopedia, lasers and fibres: https://www.rp-photonics.com/; RP Photonics, optical fibres: https://rp-photonics.com/fibers.html. Record the exact chapter or lecture, edition/version and access date; free-to-read access does not automatically grant redistribution rights.
 
 **Evidence:** Submit a derivation or calculation with units, one diagram or model, and a short statement of assumptions and limitations.
 
