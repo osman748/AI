@@ -135,18 +135,16 @@ try {
     const spec = importer.slice(index, index + 1100);
     if (!/createIfMissing: true/.test(spec)) throw new Error(`${slug} is not provisioned as a new supplemental pathway`);
   }
-  if (!/published: false/.test(importer)) throw new Error("supplemental courses, mastery checks and assignments must remain unpublished pending sign-off");
-  if (!/published: !spec\.createIfMissing/.test(importer)) throw new Error("supplemental lesson and lesson-quiz publication gate is missing");
-  if (!/course = await prisma\.course\.update/.test(importer)) throw new Error("existing supplemental course records are not forcibly unpublished");
-  if (!/existing\.published === !spec\.createIfMissing/.test(importer)) throw new Error("existing lesson publication state is not reconciled with the release gate");
-  for (const model of ["lesson", "quiz", "assignment"]) {
-    if (!importer.includes(`await prisma.${model}.updateMany({`) ||
-        !importer.includes("where: { courseId: course.id }") ||
-        !importer.includes("data: { published: false }")) {
-      throw new Error("all existing supplemental " + model + " records must be forced unpublished on every import");
-    }
+  if (!/sourceManaged: true/.test(importer)) throw new Error("new imported curriculum records must carry repository ownership");
+  if (!/published: false/.test(importer)) throw new Error("new supplemental courses, mastery checks and assignments must be created unpublished");
+  if (!/published: !spec\\.createIfMissing/.test(importer)) throw new Error("new supplemental lessons and lesson quizzes must be created unpublished");
+  if (/updateMany\\(/.test(importer) || /data:\\s*\\{\\s*published:\\s*false\\s*\\}/.test(importer)) {
+    throw new Error("repeat imports must not bulk-reset instructor publication decisions");
   }
-  console.log("Supplemental publication gate: PASS (all existing supplemental courses, lessons, quizzes and assignments are forced unpublished on every import).");
+  if (!/sourceManaged/.test(importer) || !/existing\\.sourceManaged/.test(importer)) {
+    throw new Error("repeat imports must respect explicit source-versus-instructor ownership");
+  }
+  console.log("Supplemental publication gate: PASS (new supplemental records are created unpublished; repeat imports preserve instructor release decisions).");
 } catch (error) {
   failed = true;
   console.error("Supplemental publication gate: FAIL — " + (error?.message || error));
@@ -158,7 +156,7 @@ try {
     ["French A1", 'spec.slug === "language-french-a1" ?', ' : spec.slug === "language-arabic-msa"'],
     ["Arabic MSA", 'spec.slug === "language-arabic-msa" ?', ' : spec.slug === "language-mandarin-beginner"'],
     ["Mandarin beginner", 'spec.slug === "language-mandarin-beginner" ?', ' : ['],
-    ["Digital forensics", ' : [', '\n      ];']
+    ["Digital forensics", ' : [', '\\n      ];']
   ];
   for (const [label, startMarker, endMarker] of branches) {
     const bankStart = importer.indexOf("const questions = spec.slug ===");
@@ -167,19 +165,22 @@ try {
     const endAt = importer.indexOf(endMarker, startAt + startMarker.length);
     if (endAt < 0) throw new Error(label + " course mastery bank is not terminated");
     const bank = importer.slice(startAt, endAt);
-    const prompts = [...bank.matchAll(/\{\s*prompt:\s*"([^"]+)"/g)].map(match => match[1]);
-    const answers = [...bank.matchAll(/answer:\s*"([^"]+)"/g)];
-    const explanations = [...bank.matchAll(/explanation:\s*"([^"]+)"/g)];
-    const distractors = [...bank.matchAll(/wrong:\s*\[/g)];
+    const prompts = [...bank.matchAll(/\\{\\s*prompt:\\s*"([^"]+)"/g)].map(match => match[1]);
+    const answers = [...bank.matchAll(/answer:\\s*"([^"]+)"/g)];
+    const explanations = [...bank.matchAll(/explanation:\\s*"([^"]+)"/g)];
+    const distractors = [...bank.matchAll(/wrong:\\s*\\[/g)];
     if (prompts.length < 6 || answers.length !== prompts.length || explanations.length !== prompts.length || distractors.length !== prompts.length) {
       throw new Error(label + " must have at least six complete course-specific questions with answers, explanations and distractors");
     }
     if (new Set(prompts).size !== prompts.length) throw new Error(label + " contains duplicate mastery prompts");
   }
-  if (!/quizQuestion\.deleteMany\(\{ where: \{ quizId: courseQuiz\.id/.test(importer)) {
-    throw new Error("course mastery question synchronisation must remove stale positions");
+  if (/quizQuestion\\.deleteMany/.test(importer)) {
+    throw new Error("quiz-question rows must not be deleted because historical learner answers reference them");
   }
-  console.log("Course mastery assessments: PASS (six distinct subject-specific questions per supplemental pathway; stale questions reconciled).");
+  if (!/current\\._count\\.answers > 0/.test(importer) || !/courseQuiz\\._count\\.attempts === 0/.test(importer)) {
+    throw new Error("assessment reconciliation must preserve questions and quizzes with learner history");
+  }
+  console.log("Course mastery assessments: PASS (six distinct subject-specific questions per supplemental pathway; learner-linked question history is retained).");
 } catch (error) {
   failed = true;
   console.error("Course mastery assessments: FAIL — " + (error?.message || error));
