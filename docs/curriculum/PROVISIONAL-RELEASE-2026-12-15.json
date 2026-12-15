@@ -2,7 +2,6 @@
   "releaseId": "nova-provisional-language-release-2026-12-15",
   "ownerAuthorized": true,
   "releaseStatus": "approved_pending_quota_reset",
-  "authorizedAt": "2026-12-15T16:30:00Z",
   "notBefore": "2027-01-01T00:15:00Z",
   "expectedPublishedCourses": 87,
   "existingPublishedCourses": 68,
@@ -29,5 +28,6 @@
     "Arabic MSA and Standard Mandarin A1-C2 are internal stages and do not claim CEFR or HSK equivalence.",
     "Digital-forensics practicals use synthetic training data only; real-evidence intake remains disabled.",
     "Do not upgrade or incur paid plan charges as part of this release."
-  ]
+  ],
+  "authorizedDate": "2026-12-15"
 }
