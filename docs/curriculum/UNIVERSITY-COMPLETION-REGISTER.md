@@ -295,3 +295,12 @@ A second read-only production query checked relational integrity across learner 
 - Orphan assignment submissions referencing a missing learner or assignment: **0**.
 
 These are point-in-time integrity checks. They do not establish that learner-facing content, grading decisions or individual student records are academically correct.
+
+
+### Further operational engineering work — 15 December 2026
+
+- Physics workspace input validation was corrected and merged through PR #153 (merge commit `0a2c02659da227d607d05107ea23ac76158da26d`). The seven models now reject blank/non-finite inputs and invalid physical domains, including zero frequency, zero resistance, non-positive mass/gravity and negative depth/drop. The new Playwright regression test passed.
+- Post-correction Platform CI passed: curriculum quality, backend validation/migrations/import/audit, policy tests, smoke tests, synthetic encrypted archive/restore, frontend build and the full 35-test Playwright suite; deployed-service smoke passed.
+- Comprehensive verification passed for the same code head, including the curriculum, language/forensics and supplied synthetic-parser checks.
+- Production encrypted backup workflow was made automatic and merged through PR #154. Its first live production run completed successfully (GitHub Actions run `49465547133`) and uploaded encrypted artifact `nova-20261215T044551Z.dump.gpg` (1,993,669 bytes; SHA-256 `8762c1d8520a6b802a8ffa38362952d513d6824e972ff8b74b4d8569b75227f4`; retention through 14 January 2027). The workflow's production dump, GPG encryption, decryption, archive listing and upload all succeeded.
+- A further change is under review in PR #155 to restore each actual production dump into an ephemeral PostgreSQL 18 service and verify core table counts before artifact upload. Until that drill passes, do not describe production restore recovery as fully proven.
