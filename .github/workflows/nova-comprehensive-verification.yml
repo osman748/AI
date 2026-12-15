@@ -163,6 +163,9 @@ jobs:
       - name: Seed baseline course catalogue
         working-directory: platform/api
         run: npm run db:seed
+      - name: Verify baseline catalogue audit before supplemental release
+        working-directory: platform/api
+        run: npm run db:audit-curricula
       - name: Preflight supplemental course ownership and activity
         working-directory: platform/api
         run: npm run db:preflight-provisional-release
