@@ -19,7 +19,21 @@ concurrency:
 jobs:
   backup:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    services:
+      restore-postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: nova_restore
+          POSTGRES_USER: nova_restore
+          POSTGRES_PASSWORD: nova_restore_ephemeral_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U nova_restore -d nova_restore"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
     steps:
       - name: Install PostgreSQL client and GPG
         run: |
@@ -29,6 +43,7 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.NOVA_BACKUP_DATABASE_URL }}
           BACKUP_PASSPHRASE: ${{ secrets.NOVA_BACKUP_PASSPHRASE }}
+          RESTORE_DATABASE_URL: postgresql://nova_restore:nova_restore_ephemeral_only@localhost:5432/nova_restore
         run: |
           set -euo pipefail
           # Keep plaintext dumps, decrypted verification copies and passphrase files private.
@@ -52,6 +67,16 @@ jobs:
           gpg --batch --yes --pinentry-mode loopback --passphrase-file "${passphrase_file}" --output "${decrypted}" --decrypt "${encrypted}"
           pg_restore --list "${decrypted}" >/tmp/nova-encrypted-restore-list.txt
           test -s /tmp/nova-encrypted-restore-list.txt
+          # Restore the actual production dump into a disposable PostgreSQL 18 service.
+          # The service is destroyed with this GitHub-hosted runner; production is read-only.
+          pg_restore --exit-on-error --single-transaction --no-owner --no-acl --dbname="${RESTORE_DATABASE_URL}" "${decrypted}"
+          psql "${RESTORE_DATABASE_URL}" -v ON_ERROR_STOP=1 -Atc 'DO $ BEGIN
+            IF NOT EXISTS (SELECT 1 FROM "Course") THEN RAISE EXCEPTION ' 'restored Course table is empty' '; END IF;
+            IF NOT EXISTS (SELECT 1 FROM "Lesson") THEN RAISE EXCEPTION ' 'restored Lesson table is empty' '; END IF;
+            IF NOT EXISTS (SELECT 1 FROM "Quiz") THEN RAISE EXCEPTION ' 'restored Quiz table is empty' '; END IF;
+            IF NOT EXISTS (SELECT 1 FROM "Assignment") THEN RAISE EXCEPTION ' 'restored Assignment table is empty' '; END IF;
+          END $;'
+          psql "${RESTORE_DATABASE_URL}" -Atc 'SELECT ''restored core row counts'', (SELECT count(*) FROM "Course"), (SELECT count(*) FROM "Lesson"), (SELECT count(*) FROM "Quiz"), (SELECT count(*) FROM "Assignment");'
           echo "BACKUP_FILE=${encrypted}" >> "$GITHUB_ENV"
           echo "BACKUP_NAME=nova-${stamp}.dump.gpg" >> "$GITHUB_ENV"
       - name: Upload encrypted backup artifact
