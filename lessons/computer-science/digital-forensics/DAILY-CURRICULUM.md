@@ -46,7 +46,7 @@ The current repository supplies one reproducible practical: Case 01, an offline 
 
 **Learning outcomes:** Complete an evidence register; document transfers and handling; distinguish contemporaneous notes from later interpretation.  
 **Core study:** Chain of custody records who collected, received, accessed, transferred, stored or disposed of an evidence item, with date/time, purpose and relevant conditions. Each item needs a unique identifier, description, source, acquisition method and integrity record. Notes should be contemporaneous, factual, legible and attributable. Corrections should preserve the original entry and record the correction rather than silently overwrite it.  
-**Worked application:** Complete a synthetic evidence record for a training disk image, including item ID, source, collector, time zone, hash and storage location.  
+**Worked application:** Complete a synthetic evidence record for a hypothetical storage item, including item ID, source, collector, time zone, hash and storage location. No disk image is supplied.  
 **Guided practice:** Review a deliberately incomplete chain-of-custody form and identify missing links.  
 **Independent practice:** Create a chain-of-custody form for a second simulated evidence item.  
 **Check:** Why is an undocumented transfer a serious weakness?  
@@ -66,9 +66,9 @@ The current repository supplies one reproducible practical: Case 01, an offline 
 
 ## Day 6: Storage media, partitions and file systems
 
-**Learning outcomes:** Explain sectors, partitions, file systems and metadata; examine a supplied disk image read-only.  
+**Learning outcomes:** Explain sectors, partitions, file systems and metadata. A hands-on disk-image examination is deferred because no validated disk image is supplied.  
 **Core study:** Storage media expose logical blocks that are organised into partitions and file systems. File systems maintain structures for directories, allocation, timestamps and metadata. FAT/exFAT, NTFS, ext-family and APFS have different structures and semantics. A displayed timestamp is not self-interpreting: identify which timestamp field is shown, how the operating system records it, and how tools convert it.  
-**Worked application:** Examine an instructor-provided image in Autopsy or a Sleuth Kit workflow; record partition layout and file-system type without modifying the source.  
+**Worked application:** Review a hypothetical Autopsy/Sleuth Kit examination plan and identify the source hash, image format, partition layout, tool version and read-only safeguards that would be required. No disk image is supplied.  
 **Guided practice:** Match file-system artefacts to the question they may help answer; identify tool output that needs corroboration.  
 **Independent practice:** Produce a short acquisition/examination note with image hash, tool version and observations.  
 **Check:** Why must an analyst identify the timestamp type before interpreting it?  
@@ -80,7 +80,7 @@ The current repository supplies one reproducible practical: Case 01, an offline 
 **Learning outcomes:** Explain deletion and allocation at a conceptual level; distinguish file-system recovery from carving; report recovery uncertainty.  
 **Core study:** Deleting a file often removes or changes directory/allocation references rather than instantly overwriting every byte. Recovery depends on file-system behaviour, subsequent writes, encryption, trim operations, storage type and other factors. File carving searches for known content structures when metadata is unavailable; it can produce fragments, false positives and incomplete files. A recovered artefact does not automatically establish that a user intentionally deleted it.  
 **Worked application:** Work through a written hypothetical example of metadata-based recovery versus file carving. Label expected observations and limitations; no disk image is supplied, so do not claim to have performed recovery or use an external image.  
-**Guided practice:** Classify recovered items as complete, partial, metadata-supported or carving-only.  
+**Guided practice:** Classify hypothetical recovery-result descriptions as complete, partial, metadata-supported or carving-only; do not imply that any files have actually been recovered.  
 **Independent practice:** Write a short finding that explains why recovery status does not establish intent.  
 **Check:** Does recovery of deleted content prove deliberate concealment by a user?  
 **Self-check answer:** No. Deletion may be routine, automated, accidental or caused by application/system behaviour; intent requires independent evidence.  
@@ -92,7 +92,7 @@ The current repository supplies one reproducible practical: Case 01, an offline 
 **Core study:** Operating systems generate event logs, authentication records, process information, service records, configuration artefacts and application traces. Their meaning depends on the operating-system version, configuration, retention, clock state and logging policy. Missing logs do not prove that an event did not occur; logs may be disabled, rotated, overwritten or unavailable.  
 **Worked application:** Use the available Case 01 endpoint and identity-provider structured records to identify the fields actually present. Compare them conceptually with Windows/Linux event-log categories; no separate Windows/Linux event-log dataset is supplied.  
 **Guided practice:** Build an event table with source, timestamp, time zone, event identifier, observation and confidence.  
-**Independent practice:** Draft a timeline from synthetic logs and list two alternative explanations.  
+**Independent practice:** Draft a timeline from the Case 01 structured records and list two alternative explanations.  
 **Check:** Does absence of an event in one log source prove the event never happened?  
 **Self-check answer:** No. Logging configuration, retention, collection gaps and tampering can explain missing records; corroborate with other sources.  
 **Study references:** [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final); [Velociraptor documentation](https://docs.velociraptor.app/).
@@ -123,7 +123,7 @@ The current repository supplies one reproducible practical: Case 01, an offline 
 
 **Learning outcomes:** Normalise timestamps transparently; distinguish event time from collection time; identify clock uncertainty.  
 **Core study:** Digital timelines combine sources with different clocks, time zones, precision and semantics. Preserve original timestamp values and record any normalisation. Consider daylight-saving transitions, device clock drift, server time synchronisation, application-specific timestamp formats and ingestion delays. A timeline is a model of available records, not a complete replay of reality.  
-**Worked application:** Correlate synthetic endpoint and server events where one system clock is five minutes fast. Record original times and the offset assumption.  
+**Worked application:** Work through a hypothetical endpoint/server example in which a documented source clock is five minutes fast. Record original times and the offset assumption; this is a conceptual example, not an additional supplied dataset.  
 **Guided practice:** Convert selected timestamps to UTC while preserving source values; mark uncertain intervals.  
 **Independent practice:** Build a timeline with confidence and source columns.  
 **Check:** Why should an analyst preserve original timestamps after converting them to a common time zone?  
@@ -135,19 +135,19 @@ The current repository supplies one reproducible practical: Case 01, an offline 
 **Learning outcomes:** Explain volatile evidence and identify memory-forensics questions. A hands-on memory-image examination is deferred because no validated memory image is supplied.  
 **Core study:** RAM may contain process state, loaded modules, network connections, command context and other transient information. Volatile data can disappear when a system shuts down or changes. Acquisition itself can alter system state, so the method and limitations must be documented. Memory analysis is version- and profile-sensitive; tool output requires validation and contextual interpretation.  
 **Worked application:** Review a hypothetical Volatility 3 examination plan and identify the provenance, image hash, plugin/version and validation details required before interpreting real output; no memory image is supplied.  
-**Guided practice:** Compare process-list and network-connection outputs; identify what each can and cannot show.  
-**Independent practice:** Write a reproducible analysis note from a supplied output file.  
+**Guided practice:** Compare hypothetical process-list and network-connection output descriptions; identify what each can and cannot show. No memory image or tool output is supplied.  
+**Independent practice:** Draft a reproducible analysis-note template for a hypothetical output; do not claim to have analysed a memory image.  
 **Check:** Why can memory acquisition be more time-sensitive than disk imaging?  
 **Self-check answer:** Memory is volatile and its contents can change or disappear when the system state changes or power is removed.  
 **Study references:** [Volatility 3 documentation](https://volatility3.readthedocs.io/); [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final).
 
 ## Day 13: Malware analysis concepts for defenders
 
-**Learning outcomes:** Distinguish static and dynamic analysis; explain safe sandboxing; interpret a benign training report.  
+**Learning outcomes:** Distinguish static and dynamic analysis and explain safe sandboxing. A hands-on sample or sandbox-report analysis is deferred because no validated benign sample or report is supplied.  
 **Core study:** Static analysis examines a sample without executing it; dynamic analysis observes behaviour in a controlled environment. Both have limitations: packing, environment checks, missing dependencies and sandbox differences can affect results. This course uses benign samples, instructor-generated artefacts or pre-approved reports. Students must not download or execute live malware on personal devices or public systems.  
 **Worked application:** Classify clearly labelled hypothetical observations versus analyst interpretations. No sandbox report or sample is supplied; do not download, execute or submit malware.  
-**Guided practice:** Map an observed behaviour to a defensive detection hypothesis and a validation step.  
-**Independent practice:** Write a short malware-analysis summary using only the supplied safe report.  
+**Guided practice:** Map a clearly labelled hypothetical behaviour to a defensive detection hypothesis and a validation step.  
+**Independent practice:** Write a short malware-analysis summary from the hypothetical observations in this lesson, clearly labelling them as hypothetical and not as the result of a supplied report.  
 **Check:** Why is a sandbox report not automatically a complete description of a sample's behaviour?  
 **Self-check answer:** Execution environment, triggers, dependencies and observation window can limit what is seen; results require context and corroboration.  
 **Study references:** [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final); [CyberChef](https://gchq.github.io/CyberChef/).
@@ -168,7 +168,7 @@ The current repository supplies one reproducible practical: Case 01, an offline 
 **Learning outcomes:** Identify relevant cloud audit records; explain shared responsibility; correlate identity events with resource access.  
 **Core study:** Cloud investigations often rely on provider audit logs, identity events, access-control changes, object access, API activity and endpoint evidence. Retention, region, tenant configuration and service plan affect availability. Shared responsibility means the provider and customer control different layers. Do not assume a missing log exists or that a provider can disclose it without a lawful process.  
 **Worked application:** Use the Case 01 synthetic identity-provider records to discuss authentication and account attribution. Compare them conceptually with cloud audit categories; no cloud audit export or tenant dataset is supplied.  
-**Guided practice:** Correlate identity, endpoint and object-access records; identify missing evidence needed to test a hypothesis.  
+**Guided practice:** Correlate the Case 01 identity-provider and endpoint records; identify missing cloud/object-access evidence needed to test a hypothesis. No cloud audit dataset is supplied.  
 **Independent practice:** Write a cloud evidence request plan for a fictional authorised tenant.  
 **Check:** Why must an analyst distinguish an account identifier from the person who operated it?  
 **Self-check answer:** Accounts may be shared, compromised, automated or accessed through delegated services; attribution requires independent corroboration.  
