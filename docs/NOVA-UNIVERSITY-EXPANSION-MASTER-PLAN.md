@@ -181,8 +181,28 @@ Both reviews must identify evidence, severity, required correction and retest ou
 
 ## Current status and honest boundary
 
-This branch currently contains two academic blueprint files:
-- `curricula/languages/PILOT-CURRICULA.md`
-- `curricula/computer-science/DIGITAL-FORENSICS-PATHWAY.md`
+**Reviewed 2026-12-15.** The initial language and Digital Forensics expansion is implemented on the isolated feature branch and remains unpublished. PR #152 is draft and unmerged.
 
-The expansion has **not** been merged to main, imported into production, exposed in the student interface or independently reviewed by external educators. No production database migration or service configuration has been changed by these blueprint commits. The next engineering stage is to inspect the current content importer, data model, course navigation and CI gates, then implement a testable pilot behind the normal release process.
+### Completed on the current feature branch
+- French A1-aligned, Modern Standard Arabic and Standard Mandarin beginner pathways, each with 20 sessions.
+- Computer Science Digital Forensics and Incident Investigation pathway, with a 16-event synthetic structured-log practical and two explicitly tabletop-only scenarios.
+- Importer, unpublished-state safeguards, language-centre navigation, Arabic bidirectional handling and learner-facing E2E coverage.
+- Four internal expansion review passes, student acceptance notes, resource provenance register, external sign-off pack and consolidated verification framework.
+- Reviewer outreach: eleven messages sent (six Ghana-based and five international); responses pending. No external reviewer has accepted or approved the work.
+- Comprehensive verification, curriculum-quality and platform CI passed on commit 4f1e68ebb418d83669aba6b46a1e67f1ae995817. The seven-year lesson quality audit was strengthened to fail the build if any section misses the automated screening threshold.
+- Reviewer register now records the international contacts, evidence basis, tooling recommendations and status.
+
+### Remaining work, in dependency order
+1. **Operational backup readiness:** repository variable and two secret values are not confirmed. The workflow references the required names but has not produced a verified production backup or completed a disposable restore drill. GitHub secret names cannot be provisioned as functional secrets without values. Do not use dummy values.
+2. **Independent review:** complete language educator reviews (French, MSA Arabic, Mandarin), practising forensic examiner review, jurisdiction-aware legal/privacy/safeguarding review, and accessibility testing. Outreach does not count as approval.
+3. **Rights and content completion:** obtain human-reviewed and rights-cleared audio/transcripts; validate source licences and exact resource fit; expand each language pilot into complete lesson packages with all skill strands, worked examples, formative feedback and assessed mastery.
+4. **Forensic practical development:** build and independently validate each specialist lab before describing it as hands-on. Required evidence includes lawful synthetic/authorised datasets, hashes, tool/version manifests, reproducible expected outputs, isolation/reset instructions, safety controls and practitioner sign-off.
+5. **University-wide continuation:** implement and review the research-skills spine, discipline-specific practical-lab inventory, student advising/success and career-literacy services, plus feasibility studies for any additional faculties. These are separate workstreams and are not complete merely because the current platform has course catalogues or pathways.
+6. **Production release:** only after all applicable gates are evidenced, rerun CI on the exact release candidate, complete staging/production smoke tests, confirm backup and rollback readiness, and obtain explicit owner release approval.
+
+### Verified boundaries
+- No changes have been merged to `main`, imported into production or exposed to students.
+- New supplemental pathways remain unpublished.
+- Current forensic practical assets are Case 01 structured-log correlation and Case 02/03 paper-based tabletop exercises; no disk image, memory image, mobile acquisition, malware sample, cloud audit export or PCAP lab is supplied or validated.
+- CI passing demonstrates deterministic checks only; it does not prove every disciplinary statement, resource licence, external link, learner outcome, legal requirement or accessibility criterion.
+- Nova must not claim accreditation, recognised degree-awarding authority, official language certification or forensic professional certification.
