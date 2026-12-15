@@ -915,7 +915,7 @@ test("learners can open practical learning, innovation and accessibility pages",
   await page.goto("/");
   await page.locator(".sidebar nav").getByRole("button", { name: "Practical learning" }).click();
   await expect(page.getByRole("heading", { name: "Practical learning and local facilities" })).toBeVisible();
-  await expect(page.getByText(/thirteen international enquiries/i)).toBeVisible();
+  await expect(page.getByText(/seventeen international enquiries/i)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Kwame Nkrumah University of Science and Technology (KNUST)" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "University of Ghana" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Building practical access across countries" })).toBeVisible();
@@ -932,6 +932,10 @@ test("learners can open practical learning, innovation and accessibility pages",
   await expect(page.getByRole("heading", { name: "SENAI CIMATEC" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "TAFE Queensland" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Queensborough Community College" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "IIT Madras · Centre for Innovation referral" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "NUS Nanoscience Initiative" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Nanyang Technological University" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "CSIR India" })).toBeVisible();
   await page.locator(".sidebar nav").getByRole("button", { name: "Projects & portfolio" }).click();
   await expect(page.getByRole("heading", { name: "Projects, innovation and enterprise" })).toBeVisible();
   await page.locator(".sidebar nav").getByRole("button", { name: "Careers & enterprise" }).click();
