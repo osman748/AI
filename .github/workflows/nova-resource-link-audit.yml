@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - "scripts/audit-resource-links.mjs"
+      - "lessons/**/*.md"
       - ".github/workflows/nova-resource-link-audit.yml"
 
 permissions:
