@@ -70,13 +70,17 @@ jobs:
           # Restore the actual production dump into a disposable PostgreSQL 18 service.
           # The service is destroyed with this GitHub-hosted runner; production is read-only.
           pg_restore --exit-on-error --single-transaction --no-owner --no-acl --dbname="${RESTORE_DATABASE_URL}" "${decrypted}"
-          psql "${RESTORE_DATABASE_URL}" -v ON_ERROR_STOP=1 -Atc 'DO $ BEGIN
-            IF NOT EXISTS (SELECT 1 FROM "Course") THEN RAISE EXCEPTION ' 'restored Course table is empty' '; END IF;
-            IF NOT EXISTS (SELECT 1 FROM "Lesson") THEN RAISE EXCEPTION ' 'restored Lesson table is empty' '; END IF;
-            IF NOT EXISTS (SELECT 1 FROM "Quiz") THEN RAISE EXCEPTION ' 'restored Quiz table is empty' '; END IF;
-            IF NOT EXISTS (SELECT 1 FROM "Assignment") THEN RAISE EXCEPTION ' 'restored Assignment table is empty' '; END IF;
-          END $;'
-          psql "${RESTORE_DATABASE_URL}" -Atc 'SELECT ''restored core row counts'', (SELECT count(*) FROM "Course"), (SELECT count(*) FROM "Lesson"), (SELECT count(*) FROM "Quiz"), (SELECT count(*) FROM "Assignment");'
+          course_count="$(psql "\${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "Course"')"
+          lesson_count="$(psql "\${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "Lesson"')"
+          quiz_count="$(psql "\${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "Quiz"')"
+          assignment_count="$(psql "\${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "Assignment"')"
+          for count in "$course_count" "$lesson_count" "$quiz_count" "$assignment_count"; do
+            if [ "$count" -le 0 ]; then
+              echo "::error::Disposable restore is missing one or more required Nova core tables."
+              exit 1
+            fi
+          done
+          echo "Disposable restore verified: Course=$course_count Lesson=$lesson_count Quiz=$quiz_count Assignment=$assignment_count"
           echo "BACKUP_FILE=${encrypted}" >> "$GITHUB_ENV"
           echo "BACKUP_NAME=nova-${stamp}.dump.gpg" >> "$GITHUB_ENV"
       - name: Upload encrypted backup artifact
