@@ -25,9 +25,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: platform/api/package-lock.json
-      - run: npm ci
+      - run: npm install --include=dev
       - run: npx prisma generate
         env:
           DATABASE_URL: postgresql://nova:local-only@localhost:5432/nova
