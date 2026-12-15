@@ -136,15 +136,16 @@ try {
     if (!/createIfMissing: true/.test(spec)) throw new Error(slug + " is not provisioned as a new supplemental pathway");
   }
   if (!/sourceManaged: true/.test(importer)) throw new Error("new imported curriculum records must carry repository ownership");
-  if (!/published: false/.test(importer)) throw new Error("new supplemental courses, mastery checks and assignments must be created unpublished");
-  if (!/published: !spec\.createIfMissing/.test(importer)) throw new Error("new supplemental lessons and lesson quizzes must be created unpublished");
+  if (!/published: true/.test(importer)) throw new Error("owner-authorized provisional publication must publish supplemental courses and learning components");
+  if (/published: false/.test(importer) || /published: !spec\.createIfMissing/.test(importer)) throw new Error("supplemental course, lesson, quiz and assignment records must not remain hidden after the provisional release");
+  if (!/PROVISIONAL — external review pending/.test(importer) || !/external review pending/.test(importer)) throw new Error("published supplemental content must disclose pending external review");
   if (/updateMany\(/.test(importer) || /data:\s*\{\s*published:\s*false\s*\}/.test(importer)) {
     throw new Error("repeat imports must not bulk-reset instructor publication decisions");
   }
   if (!/sourceManaged/.test(importer) || !/existingHeader\.sourceManaged/.test(importer)) {
     throw new Error("repeat imports must respect explicit source-versus-instructor ownership");
   }
-  console.log("Supplemental publication gate: PASS (new supplemental records are created unpublished; repeat imports preserve instructor release decisions).");
+  console.log("Supplemental publication gate: PASS (owner-authorized provisional records publish with review notices; repeat imports preserve instructor release decisions).");
 } catch (error) {
   failed = true;
   console.error("Supplemental publication gate: FAIL — " + (error?.message || error));
@@ -152,35 +153,27 @@ try {
 const assessmentImporterPath = "platform/api/prisma/import-curricula.ts";
 try {
   const importer = await readFile(path.join(process.cwd(), assessmentImporterPath), "utf8");
-  const branches = [
-    ["French A1", 'spec.slug === "language-french-a1" ?', ' : spec.slug === "language-arabic-msa"'],
-    ["Arabic MSA", 'spec.slug === "language-arabic-msa" ?', ' : spec.slug === "language-mandarin-beginner"'],
-    ["Mandarin beginner", 'spec.slug === "language-mandarin-beginner" ?', ' : ['],
-    ["Digital forensics", ' : [', '\n      ];']
-  ];
-  for (const [label, startMarker, endMarker] of branches) {
-    const bankStart = importer.indexOf("const questions = spec.slug ===");
-    const startAt = importer.indexOf(startMarker, bankStart);
-    if (startAt < 0) throw new Error(label + " course mastery bank is missing");
-    const endAt = importer.indexOf(endMarker, startAt + startMarker.length);
-    if (endAt < 0) throw new Error(label + " course mastery bank is not terminated");
-    const bank = importer.slice(startAt, endAt);
-    const prompts = [...bank.matchAll(/\{\s*prompt:\s*"([^"]+)"/g)].map(match => match[1]);
-    const answers = [...bank.matchAll(/answer:\s*"([^"]+)"/g)];
-    const explanations = [...bank.matchAll(/explanation:\s*"([^"]+)"/g)];
-    const distractors = [...bank.matchAll(/wrong:\s*\[/g)];
-    if (prompts.length < 6 || answers.length !== prompts.length || explanations.length !== prompts.length || distractors.length !== prompts.length) {
-      throw new Error(label + " must have at least six complete course-specific questions with answers, explanations and distractors");
-    }
-    if (new Set(prompts).size !== prompts.length) throw new Error(label + " contains duplicate mastery prompts");
+  const bankStart = importer.indexOf("const questions = languageCourseQuestionBanks[spec.slug] || (");
+  const bankEnd = importer.indexOf("]);", bankStart);
+  if (bankStart < 0 || bankEnd < 0) throw new Error("course mastery question-bank expression is missing or unterminated");
+  const fallbackStart = importer.lastIndexOf(" : [", bankEnd);
+  if (fallbackStart < bankStart) throw new Error("digital-forensics fallback mastery bank is missing");
+  const forensicBank = importer.slice(fallbackStart, bankEnd);
+  const prompts = [...forensicBank.matchAll(/prompt:\s*"([^"]+)"/g)].map(match => match[1]);
+  const answers = [...forensicBank.matchAll(/answer:\s*"([^"]+)"/g)];
+  const explanations = [...forensicBank.matchAll(/explanation:\s*"([^"]+)"/g)];
+  const distractors = [...forensicBank.matchAll(/wrong:\s*\[/g)];
+  if (prompts.length !== 6 || answers.length !== 6 || explanations.length !== 6 || distractors.length !== 6) {
+    throw new Error("Digital-forensics fallback must contain six complete subject-specific questions with answers, explanations and distractors");
   }
+  if (new Set(prompts).size !== prompts.length) throw new Error("Digital-forensics fallback contains duplicate mastery prompts");
   if (/quizQuestion\.deleteMany/.test(importer)) {
     throw new Error("quiz-question rows must not be deleted because historical learner answers reference them");
   }
   if (!/current\._count\.answers > 0/.test(importer) || !/courseQuiz\._count\.attempts === 0/.test(importer)) {
     throw new Error("assessment reconciliation must preserve questions and quizzes with learner history");
   }
-  console.log("Course mastery assessments: PASS (six distinct subject-specific questions per supplemental pathway; learner-linked question history is retained).");
+  console.log("Course mastery assessments: PASS (six forensic fallback questions; all language levels are checked by the language curriculum audit; learner-linked question history is retained).");
 } catch (error) {
   failed = true;
   console.error("Course mastery assessments: FAIL — " + (error?.message || error));
