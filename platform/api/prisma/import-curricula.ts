@@ -415,8 +415,9 @@ async function main() {
     if (spec.createIfMissing && course.sourceManaged && (course._count?.enrollments ?? 0) === 0) {
       const expectedTitle = spec.title || spec.slug;
       const expectedDescription = spec.description || "Supplemental Nova learning pathway.";
+      const desiredCoursePublished = spec.createIfMissing ? course.published : true;
       if (course.year !== spec.year || course.discipline !== (spec.discipline || "Computer Science") ||
-          course.title !== expectedTitle || course.description !== expectedDescription || course.published !== !spec.createIfMissing) {
+          course.title !== expectedTitle || course.description !== expectedDescription || course.published !== desiredCoursePublished) {
         course = await prisma.course.update({
           where: { id: course.id },
           data: {
@@ -424,7 +425,7 @@ async function main() {
             discipline: spec.discipline || "Computer Science",
             title: expectedTitle,
             description: expectedDescription,
-            published: true
+            published: desiredCoursePublished
           },
           include: { _count: { select: { enrollments: true } } }
         });
@@ -487,11 +488,14 @@ async function main() {
           data: { courseId: course.id, title: section.title, summary, body: section.body, position, published: !spec.createIfMissing, sourceManaged: true }
         });
         lessonId = createdLesson.id;
-      } else if (canUpdateLesson && existingManaged &&
-        (existingManaged.title !== section.title || existingManaged.summary !== summary || existingManaged.body !== section.body || existingManaged.published !== !spec.createIfMissing)) {
-        await prisma.lesson.update({
-          where: { id: existingHeader.id },
-          data: { title: section.title, summary, body: section.body, published: !spec.createIfMissing }
+      } else if (canUpdateLesson && existingManaged) {
+        const desiredLessonPublished = spec.createIfMissing ? existingManaged.published : true;
+        if (existingManaged.title !== section.title || existingManaged.summary !== summary || existingManaged.body !== section.body || existingManaged.published !== desiredLessonPublished) {
+          await prisma.lesson.update({
+            where: { id: existingHeader.id },
+            data: { title: section.title, summary, body: section.body, published: desiredLessonPublished }
+          });
+        }
         });
       }
       if (!lessonId) throw new Error(`Could not resolve imported lesson ID for ${course.slug} position ${position}`);
@@ -513,12 +517,14 @@ async function main() {
           data: { courseId: course.id, lessonId, title, description, published: !spec.createIfMissing, passingScore: 80, sourceManaged: true }
         });
         lessonQuizId = createdQuiz.id;
-      } else if (canUpdateQuiz && currentQuiz &&
-        (currentQuiz.title !== title || currentQuiz.description !== description || currentQuiz.passingScore !== 80 || currentQuiz.published !== !spec.createIfMissing)) {
-        await prisma.quiz.update({
-          where: { id: currentQuiz.id },
-          data: { title, description, passingScore: 80, published: !spec.createIfMissing }
-        });
+      } else if (canUpdateQuiz && currentQuiz) {
+        const desiredQuizPublished = spec.createIfMissing ? currentQuiz.published : true;
+        if (currentQuiz.title !== title || currentQuiz.description !== description || currentQuiz.passingScore !== 80 || currentQuiz.published !== desiredQuizPublished) {
+          await prisma.quiz.update({
+            where: { id: currentQuiz.id },
+            data: { title, description, passingScore: 80, published: desiredQuizPublished }
+          });
+        }
       }
 
       if (lessonQuizId && canUpdateQuiz) {
@@ -557,13 +563,15 @@ async function main() {
           data: { courseId: course.id, title: courseQuizTitle, description: courseQuizDescription, published: !spec.createIfMissing, passingScore: 80, sourceManaged: true },
           include: { _count: { select: { attempts: true } } }
         });
-      } else if (courseQuiz.sourceManaged && courseQuiz._count.attempts === 0 &&
-        (courseQuiz.title !== courseQuizTitle || courseQuiz.description !== courseQuizDescription || courseQuiz.passingScore !== 80 || courseQuiz.published !== !spec.createIfMissing)) {
-        courseQuiz = await prisma.quiz.update({
-          where: { id: courseQuiz.id },
-          data: { title: courseQuizTitle, description: courseQuizDescription, passingScore: 80, published: !spec.createIfMissing },
-          include: { _count: { select: { attempts: true } } }
-        });
+      } else if (courseQuiz.sourceManaged && courseQuiz._count.attempts === 0) {
+        const desiredCourseQuizPublished = spec.createIfMissing ? courseQuiz.published : true;
+        if (courseQuiz.title !== courseQuizTitle || courseQuiz.description !== courseQuizDescription || courseQuiz.passingScore !== 80 || courseQuiz.published !== desiredCourseQuizPublished) {
+          courseQuiz = await prisma.quiz.update({
+            where: { id: courseQuiz.id },
+            data: { title: courseQuizTitle, description: courseQuizDescription, passingScore: 80, published: desiredCourseQuizPublished },
+            include: { _count: { select: { attempts: true } } }
+          });
+        }
       }
       const questions = languageCourseQuestionBanks[spec.slug] || (spec.slug === "language-french-a1" ? [
         { prompt: "Which form is generally appropriate when first addressing an unfamiliar adult in a formal setting?", answer: "Use vous unless the context indicates otherwise.", explanation: "Vous is commonly used for respectful singular address and plural address; local conventions still matter.", wrong: ["Always use tu with adults.", "Use il or elle as a form of address.", "Avoid pronouns and omit all greetings."] },
@@ -631,10 +639,11 @@ async function main() {
       } else if (existingAssignment.sourceManaged && existingAssignment._count.submissions === 0) {
         const title = `${course.title} — Applied Learning Portfolio`;
         const instructions = spec.assignmentInstructions || existingAssignment.instructions;
-        if (existingAssignment.title !== title || existingAssignment.instructions !== instructions || existingAssignment.published !== !spec.createIfMissing) {
+        const desiredAssignmentPublished = spec.createIfMissing ? existingAssignment.published : true;
+        if (existingAssignment.title !== title || existingAssignment.instructions !== instructions || existingAssignment.published !== desiredAssignmentPublished) {
           await prisma.assignment.update({
             where: { id: existingAssignment.id },
-            data: { title, instructions, published: !spec.createIfMissing }
+            data: { title, instructions, published: desiredAssignmentPublished }
           });
         }
       }
