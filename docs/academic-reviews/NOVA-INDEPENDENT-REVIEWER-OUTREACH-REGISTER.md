@@ -135,3 +135,12 @@ The initial course-wide mastery check used the same three generic questions for 
 - Additional public institutional contact routes for Mathematics, Physics, Chemistry, Biology, Engineering branches, Arts & Humanities, Social Sciences and Business & Management are documented in [GHANA-ACADEMIC-REVIEWER-CONTACT-LEADS-2026-12-15.md](./GHANA-ACADEMIC-REVIEWER-CONTACT-LEADS-2026-12-15.md). These are leads only; no new acceptance is recorded.
 - Additional outreach to these faculty routes has not yet been sent. Gmail returned HTTP 429 rate limiting when those additional messages were attempted; do not record them as sent. Retry only after the mail service permits it, and update delivery status from actual Gmail records.
 - The exact release boundary remains unchanged: no full-discipline external sign-off has been received, no complete nine-discipline review is complete, and public claims of complete human validation or accreditation remain prohibited.
+
+
+## Recruitment sequence update — 2026-12-15
+
+- Project-owner instruction: use a volunteer-first approach for all future reviewer invitations and follow-ups. Do not raise fees in the initial invitation or ordinary follow-up. If a reviewer expressly says they cannot volunteer or declines voluntary work, then ask whether they would consider paid work and request a quotation. No quotation or paid engagement may be accepted without the owner's explicit approval.
+- When a designated reviewer expresses interest or replies positively, send the complete scope for their discipline/pathway (all seven years and all levels that exist, or the full claimed language progression), not merely the introductory level. Ask them to state the exact areas within their competence and identify exclusions; recruit additional specialists for uncovered areas.
+- No-response is not a refusal and must not trigger a paid proposal. Use a reasonable, courteous follow-up interval and maintain status separately from acceptance.
+- The earlier reply to Dr. Kaiza asked about fees as part of its scope clarification before this volunteer-first instruction was received. Future correspondence will follow the new sequence; if needed, clarify that paid arrangements are only to be discussed if voluntary participation is not possible.
+- A Gmail HTTP 429 rate-limit response interrupted the latest inbox/follow-up attempt. No follow-up messages were sent in that attempt. Do not mark any recipient as followed up until Gmail confirms a sent message. Retry when the mail service is available.
