@@ -379,7 +379,10 @@ async function main() {
     }
     if (spec.createIfMissing) {
       const courseQuizTitle = `${course.title} — Course Mastery Check`;
-      let courseQuiz = await prisma.quiz.findFirst({ where: { courseId: course.id, lessonId: null, title: courseQuizTitle }, include: { _count: { select: { attempts: true } } } });
+      let courseQuiz = await prisma.quiz.findFirst({ where: { courseId: course.id, lessonId: null, sourceManaged: true }, include: { _count: { select: { attempts: true } } } });
+      if (!courseQuiz) {
+        courseQuiz = await prisma.quiz.findFirst({ where: { courseId: course.id, lessonId: null, title: courseQuizTitle }, include: { _count: { select: { attempts: true } } } });
+      }
       if (!courseQuiz) {
         courseQuiz = await prisma.quiz.create({
           data: { courseId: course.id, title: courseQuizTitle, description: "Course-wide formative assessment for the supplemental pathway.", published: false, passingScore: 80, sourceManaged: true },
