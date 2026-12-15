@@ -126,6 +126,7 @@ async function main() {
       }
     }
     if (!course.assignments.length) failures.push(slug + ": missing published applied-learning assignment.");
+    }
   }
   const expectedPublishedCourseCount = expectFullSupplementalRelease ? 87 : 68;
   if (courses.length !== expectedPublishedCourseCount) failures.push("Expected " + expectedPublishedCourseCount + " published courses for the current release state, found " + courses.length + ".");
