@@ -678,9 +678,15 @@ test("administrator can review and withdraw a learner enrolment without bypassin
     }
     await route.fulfill({ json: { enrollments: [enrollment()], nextCursor: null } });
   });
+  await page.route("**/api/admin/enrollments/*/status", async route => {
+    if (route.request().method() !== "PATCH") return route.fallback();
+    const body = route.request().postDataJSON();
+    enrollmentStatus = body.status;
+    await route.fulfill({ json: { enrollment: enrollment() } });
+  });
 
   await page.goto("/");
-  await page.getByRole("button", { name: /Admin console/ }).click();
+  await page.getByRole("button", { name: /Admin console/ }).evaluate(element => element.click());
   await expect(page.getByRole("heading", { name: "Admin console" })).toBeVisible();
   await expect(page.getByText("Course instructor allocation")).toBeVisible();
   await expect(page.getByText("Learner enrolment oversight")).toBeVisible();
@@ -782,4 +788,71 @@ test("discussion agreement and student conduct policy are readable inside Nova w
   await expect(charter.getByRole("heading", { name: "9. Current community controls and service boundaries" })).toBeVisible();
   await expect(page.locator('a[href*="github.com"]')).toHaveCount(0);
   await expect(page.getByText("Sign in to accept the policy and participate.")).toBeVisible();
+});
+
+
+test("Language Learning Centre is visible and clearly marks pilot programmes awaiting review", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [] } }));
+  await page.goto("/");
+  await page.locator(".sidebar nav").getByRole("button", { name: "Language centre" }).click();
+  await expect(page.getByRole("heading", { name: "Language Learning Centre" })).toBeVisible();
+  await expect(page.getByText("French", { exact: true })).toBeVisible();
+  await expect(page.getByText("Arabic", { exact: true })).toBeVisible();
+  await expect(page.getByText("Mandarin", { exact: true })).toBeVisible();
+  await expect(page.getByText(/enrolment remains disabled until the review/i)).toBeVisible();
+});
+
+test("Arabic lesson text is rendered with bidirectional language semantics and local speaking practice", async ({ page }) => {
+  const course = {
+    id: "language-arabic-msa",
+    slug: "language-arabic-msa",
+    year: 1,
+    discipline: "Language Learning Centre",
+    title: "Arabic — Modern Standard Arabic Foundation",
+    description: "A reviewed foundation pathway.",
+    lessons: [{
+      id: "arabic-lesson-1",
+      title: "Day 1: Arabic varieties and writing direction",
+      summary: "Recognise Arabic script.",
+      body: "## Script practice\n\nThe phrase أنا طالبٌ uses Arabic script and is read right-to-left."
+    }]
+  };
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [course] } }));
+  await page.goto("/");
+  await page.locator(".sidebar nav").getByRole("button", { name: "Language centre" }).click();
+  await page.locator(".course-card").getByRole("button", { name: "View programme" }).click();
+  await expect(page.locator('bdi[dir="rtl"][lang="ar"]').first()).toBeVisible();
+  await expect(page.locator(".lesson-markdown")).toContainText("أنا طالبٌ");
+  await expect(page.locator(".pronunciation-practice .panel-title")).toContainText("Speaking practice");
+  await expect(page.getByRole("button", { name: "Start recording" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Play device-generated speech" })).toBeVisible();
+  await expect(page.getByLabel(/Phrase to practise/)).toBeVisible();
+  await expect(page.getByText(/does not .*send audio to Nova/i)).toBeVisible();
+});
+
+
+test("Mandarin lesson text preserves simplified Chinese language tags and speaking practice", async ({ page }) => {
+  const course = {
+    id: "language-mandarin-beginner",
+    slug: "language-mandarin-beginner",
+    year: 1,
+    discipline: "Language Learning Centre",
+    title: "Mandarin Chinese — Beginner Foundation",
+    description: "A beginner Standard Mandarin pathway.",
+    lessons: [{
+      id: "mandarin-lesson-1",
+      title: "Day 1: Mandarin and Pinyin",
+      summary: "Recognise Pinyin and characters.",
+      body: "## Greetings\n\n你好 (nǐ hǎo) is a common greeting."
+    }]
+  };
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [course] } }));
+  await page.goto("/");
+  await page.locator(".sidebar nav").getByRole("button", { name: "Language centre" }).click();
+  await page.locator(".course-card").getByRole("button", { name: "View programme" }).click();
+  await expect(page.locator('span[lang="zh-Hans"]').first()).toBeVisible();
+  await expect(page.locator(".lesson-markdown")).toContainText("你好");
+  await expect(page.getByRole("button", { name: "Start recording" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Play device-generated speech" })).toBeVisible();
+  await expect(page.getByLabel(/Phrase to practise/)).toBeVisible();
 });

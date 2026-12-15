@@ -1,5 +1,14 @@
 import React from 'react';
 
+function renderScriptRuns(value, keyPrefix) {
+  const parts = String(value).split(/([\p{Script=Arabic}\p{M}\u200c\u200d]+|[\p{Script=Han}]+)/gu);
+  return parts.map((part, index) => {
+    if (/[\p{Script=Arabic}]/u.test(part)) return <bdi key={keyPrefix + '-ar-' + index} dir="rtl" lang="ar">{part}</bdi>;
+    if (/[\p{Script=Han}]/u.test(part)) return <span key={keyPrefix + '-zh-' + index} lang="zh-Hans">{part}</span>;
+    return part;
+  });
+}
+
 // Small, dependency-free Markdown renderer for instructor-authored lesson bodies.
 // Supports headings, paragraphs, ordered/unordered lists, fenced code and inline code/bold.
 function inline(text) {
@@ -10,9 +19,9 @@ function inline(text) {
     if (part.startsWith('**') && part.endsWith('**')) return <strong key={index}>{part.slice(2, -2)}</strong>;
     if (part.startsWith('*') && part.endsWith('*')) return <em key={index}>{part.slice(1, -1)}</em>;
     const markdownLink = part.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
-    if (markdownLink) return <a key={index} href={markdownLink[2]} target="_blank" rel="noopener noreferrer">{markdownLink[1]}</a>;
+    if (markdownLink) return <a key={index} href={markdownLink[2]} target="_blank" rel="noopener noreferrer">{renderScriptRuns(markdownLink[1], 'link-' + index)}</a>;
     if (/^https?:\/\//.test(part)) return <a key={index} href={part} target="_blank" rel="noopener noreferrer">{part}</a>;
-    return part;
+    return renderScriptRuns(part, 'text-' + index);
   });
 }
 
@@ -90,5 +99,5 @@ export default function LessonBody({ content = '' }) {
   }
   flushParagraph(); flushList(); flushTable();
   if (inCode) flushCode();
-  return <div className="lesson-markdown">{blocks}</div>;
+  return <div className="lesson-markdown" dir="auto">{blocks}</div>;
 }

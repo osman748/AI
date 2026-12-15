@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const prisma = new PrismaClient();
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "../../..");
-const courses: Array<{ year: number; slug: string; files: string[]; mode: "day"; discipline?: string; prefix?: string }> = [
+const courses: Array<{ year: number; slug: string; files: string[]; mode: "day"; discipline?: string; prefix?: string; title?: string; description?: string; createIfMissing?: boolean; assignmentInstructions?: string }> = [
   { year: 1, slug: "year-1-programming-foundations", files: ["lessons/year-1/README.md"], mode: "day" },
   { year: 2, slug: "year-2-programming-data-structures", files: ["lessons/year-2/README.md"], mode: "day" },
   { year: 3, slug: "year-3-operating-systems-networks", files: ["lessons/year-3/README.md"], mode: "day" },
@@ -38,7 +38,11 @@ const courses: Array<{ year: number; slug: string; files: string[]; mode: "day";
   { year: 2, slug: "biology-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Biology" },
   { year: 2, slug: "arts-humanities-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Arts & Humanities" },
   { year: 2, slug: "social-sciences-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Social Sciences" },
-  { year: 2, slug: "business-management-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Business & Management" }
+  { year: 2, slug: "business-management-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Business & Management" },
+  { year: 1, slug: "language-french-a1", files: ["lessons/languages/french-a1/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "French — Beginner A1-aligned Foundation", description: "A 20-session beginner French programme covering pronunciation, interaction, grammar, listening, reading, writing and intercultural awareness. Internal learning pathway; not an external CEFR certificate.", createIfMissing: true, assignmentInstructions: "Submit a beginner French portfolio containing a reviewed pronunciation recording, a short spoken introduction, a listening-comprehension grid, a reading response and a 60–80 word written message. Include a reflection identifying strengths and next steps. Use only approved audio and do not submit sensitive personal information. Rubric: listening 20, speaking 20, reading 20, writing 20, language in context 10, portfolio/reflection 10." },
+  { year: 1, slug: "language-arabic-msa", files: ["lessons/languages/arabic-msa/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "Arabic — Modern Standard Arabic Foundation", description: "A 20-session MSA foundation programme covering Arabic script, reading, pronunciation, core grammar, listening, interaction and writing. Dialect proficiency is a separate pathway.", createIfMissing: true, assignmentInstructions: "Submit an MSA foundation portfolio containing a letter-form recognition sheet, a short reading recording, a listening grid, a structured dialogue and a 5–7 sentence written profile. Demonstrate right-to-left script handling and explain one difference between MSA and a named spoken dialect. Use fictional or non-sensitive personal details. Rubric: script/reading 25, listening 20, interaction 15, writing 20, language in context 10, portfolio 10." },
+  { year: 1, slug: "language-mandarin-beginner", files: ["lessons/languages/mandarin-beginner/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "Mandarin Chinese — Beginner Foundation", description: "A 20-session Standard Mandarin beginner programme covering Pinyin, tones, basic communication, character recognition, reading and writing. Not an HSK-aligned or certified course.", createIfMissing: true, assignmentInstructions: "Submit a beginner Mandarin portfolio containing a tone-practice recording, a short spoken dialogue, a listening grid, a Pinyin-supported reading response, a character notebook and a short written introduction. Show tone awareness and distinguish Pinyin from character literacy. Rubric: listening/tone 25, speaking 25, reading/characters 20, writing 20, vocabulary/grammar 10." },
+  { year: 6, slug: "cs-digital-forensics-foundation", files: ["lessons/computer-science/digital-forensics/DAILY-CURRICULUM.md"], mode: "day", discipline: "Computer Science", title: "Digital Forensics and Incident Investigation", description: "A 20-session Computer Science specialisation in lawful evidence handling, endpoint, file-system, network, memory, mobile and cloud investigation, incident response, hypothesis testing and forensic reporting. Practical publication requires practitioner and legal/privacy approval.", createIfMissing: true, assignmentInstructions: "Using only the instructor-provided synthetic case dataset, submit an authorisation/scope record, evidence register, chain-of-custody log, hash manifest, tool/version manifest, reproducible examination notes, timeline with time-zone caveats, competing-hypothesis matrix, balanced forensic report and oral defence. Do not examine personal devices/accounts or third-party systems. Rubric: authority and evidence handling 15, technical examination 25, source correlation 15, reproducibility 15, balanced analysis and limitations 15, reporting and defence 15." }
 ];
 const facultyYearSevenExpansions: Record<string, string> = {
   Mathematics: "lessons/mathematics/year-7/TEACHING-EXPANSION.md",
@@ -250,13 +254,52 @@ function buildAssessmentQuestions(section: { title: string; body: string }, allS
 async function main() {
   let total = 0;
   for (const spec of courses) {
-    const course = await prisma.course.findUnique({ where: { slug: spec.slug } });
+    let course = await prisma.course.findUnique({ where: { slug: spec.slug } });
+    if (!course && spec.createIfMissing) {
+      course = await prisma.course.create({
+        data: {
+          slug: spec.slug,
+          year: spec.year,
+          discipline: spec.discipline || "Computer Science",
+          title: spec.title || spec.slug,
+          description: spec.description || "Supplemental Nova learning pathway.",
+          published: false
+        }
+      });
+    }
     if (!course) throw new Error(`Missing seeded course: ${spec.slug}`);
+    if (spec.createIfMissing) {
+      course = await prisma.course.update({
+        where: { id: course.id },
+        data: {
+          year: spec.year,
+          discipline: spec.discipline || "Computer Science",
+          title: spec.title || spec.slug,
+          description: spec.description || "Supplemental Nova learning pathway.",
+          published: false
+        }
+      });
+      // Reassert the release gate across every existing child record, not only
+      // the positions/first assignment reconciled below. This also closes stale
+      // or manually-added supplemental records on repeat imports.
+      await prisma.lesson.updateMany({
+        where: { courseId: course.id },
+        data: { published: false }
+      });
+      await prisma.quiz.updateMany({
+        where: { courseId: course.id },
+        data: { published: false }
+      });
+      await prisma.assignment.updateMany({
+        where: { courseId: course.id },
+        data: { published: false }
+      });
+    }
     let sections = [];
     for (const relative of spec.files) {
       const markdown = await readFile(path.join(repoRoot, relative), "utf8");
       const prefix = spec.prefix || (spec.year === 7 ? `${path.basename(relative, ".md").toUpperCase()} · ` : "");
-      const disciplineMarkdown = spec.discipline
+      const disciplineMarkdown = spec.discipline && !spec.createIfMissing
         ? markdown.split(/^## /m).filter(section => section.startsWith(`${spec.discipline} · Day `)).map(section => `## ${section}`).join("\n")
         : markdown;
       sections.push(...extractSections(disciplineMarkdown, spec.mode, prefix));
@@ -278,12 +321,12 @@ async function main() {
       const position = i + 1;
       const summary = section.body.split("\n").find(x => x.trim() && !x.startsWith("#"))?.slice(0, 500) || section.title;
       const existing = existingByPosition.get(position);
-      const lesson = existing && existing.title === section.title && existing.body === section.body && existing.published
+      const lesson = existing && existing.title === section.title && existing.body === section.body && existing.published === !spec.createIfMissing
         ? existing
         : await prisma.lesson.upsert({
             where: { courseId_position: { courseId: course.id, position } },
-            update: { title: section.title, summary, body: section.body, published: true },
-            create: { courseId: course.id, title: section.title, summary, body: section.body, position, published: true }
+            update: { title: section.title, summary, body: section.body, published: !spec.createIfMissing },
+            create: { courseId: course.id, title: section.title, summary, body: section.body, position, published: !spec.createIfMissing }
           });
       const title = `${section.title} — knowledge check`;
       const description = "Lesson-specific formative assessment with content-derived answer keys and explanations.";
@@ -292,7 +335,7 @@ async function main() {
       const currentQuestions = currentQuiz?.questions || [];
       const quizIsCurrent = Boolean(
         currentQuiz && currentQuiz.title === title && currentQuiz.description === description &&
-        currentQuiz.published && currentQuiz.passingScore === 80 &&
+        currentQuiz.published === !spec.createIfMissing && currentQuiz.passingScore === 80 &&
         currentQuestions.length === assessmentQuestions.length &&
         assessmentQuestions.every((question, index) => {
           const current = currentQuestions[index];
@@ -304,8 +347,8 @@ async function main() {
       if (!quizIsCurrent) {
         const lessonQuiz = await prisma.quiz.upsert({
           where: { lessonId: lesson.id },
-          update: { title, description, published: true, passingScore: 80 },
-          create: { courseId: course.id, lessonId: lesson.id, title, description, published: true, passingScore: 80 }
+          update: { title, description, published: !spec.createIfMissing, passingScore: 80 },
+          create: { courseId: course.id, lessonId: lesson.id, title, description, published: !spec.createIfMissing, passingScore: 80 }
         });
         for (let questionIndex = 0; questionIndex < assessmentQuestions.length; questionIndex++) {
           const question = assessmentQuestions[questionIndex];
@@ -316,6 +359,76 @@ async function main() {
             create: { quizId: lessonQuiz.id, prompt: question.prompt, options: question.options, correctAnswer: question.answer, explanation: question.explanation, points: 2, position }
           });
         }
+        if (spec.createIfMissing) {
+          await prisma.quizQuestion.deleteMany({ where: { quizId: lessonQuiz.id, position: { gt: assessmentQuestions.length } } });
+        }
+      }
+    }
+    if (spec.createIfMissing) {
+      const courseQuizTitle = `${course.title} — Course Mastery Check`;
+      let courseQuiz = await prisma.quiz.findFirst({ where: { courseId: course.id, lessonId: null, title: courseQuizTitle } });
+      if (!courseQuiz) {
+        courseQuiz = await prisma.quiz.create({
+          data: { courseId: course.id, title: courseQuizTitle, description: "Course-wide formative assessment for the supplemental pathway.", published: false, passingScore: 80 }
+        });
+      } else {
+        courseQuiz = await prisma.quiz.update({ where: { id: courseQuiz.id }, data: { published: false, passingScore: 80 } });
+      }
+      const questions = spec.slug === "language-french-a1" ? [
+        { prompt: "Which form is generally appropriate when first addressing an unfamiliar adult in a formal setting?", answer: "Use vous unless the context indicates otherwise.", explanation: "Vous is commonly used for respectful singular address and plural address; local conventions still matter.", wrong: ["Always use tu with adults.", "Use il or elle as a form of address.", "Avoid pronouns and omit all greetings."] },
+        { prompt: "Complete the sentence: Nous ___ français à l'université.", answer: "étudions", explanation: "A regular -er verb takes the -ons ending with nous: nous étudions.", wrong: ["étudiez", "étudient", "étudier"] },
+        { prompt: "Which sentence uses avoir correctly to express age?", answer: "J'ai vingt ans.", explanation: "French uses avoir for age rather than a literal translation of English 'I am twenty'.", wrong: ["Je suis vingt ans.", "Je fais vingt ans always as the neutral standard form.", "Je vingt ans."] },
+        { prompt: "Which phrase is a polite way to order something in a café?", answer: "Je voudrais un café, s'il vous plaît.", explanation: "Je voudrais is a conventional polite request form.", wrong: ["Donne-moi café maintenant.", "Je veux café without an article.", "Tu prends un café pour moi?"] },
+        { prompt: "Which negative sentence follows standard written French word order?", answer: "Je ne comprends pas.", explanation: "In a basic finite clause, ne precedes the conjugated verb and pas follows it.", wrong: ["Je pas comprends ne.", "Je comprends ne pas.", "Ne je comprends pas."] },
+        { prompt: "What should an internal A1-aligned result report?", answer: "Separate listening, speaking, reading and writing evidence with targeted feedback.", explanation: "Skill profiles can differ; an internal learning check is not an official CEFR examination or certificate.", wrong: ["An official CEFR certificate automatically.", "One accent imitation score only.", "A vocabulary total with no communication evidence."] }
+      ] : spec.slug === "language-arabic-msa" ? [
+        { prompt: "What does an MSA foundation course establish about a learner's spoken dialect competence?", answer: "It does not establish competence in every regional spoken dialect.", explanation: "MSA and regional spoken varieties have different uses and features; dialect learning requires its own explicit pathway.", wrong: ["It proves fluency in all Arabic dialects.", "It replaces listening to regional speakers.", "It means dialect differences are only spelling differences."] },
+        { prompt: "In which direction is standard Arabic script ordinarily written?", answer: "Right to left.", explanation: "Arabic script is right-to-left, although embedded Latin text and numerals can introduce bidirectional layout considerations.", wrong: ["Left to right in every context.", "Top to bottom.", "Alternating direction after every letter."] },
+        { prompt: "Why are initial, medial, final and isolated letter forms taught?", answer: "Many Arabic letters change shape depending on their joining position.", explanation: "Letter identity and sound remain related while the written form adapts to connection context.", wrong: ["Each form is a different unrelated letter.", "Arabic letters never join.", "The forms are only decorative calligraphy."] },
+        { prompt: "What is the purpose of short-vowel diacritics in early Arabic reading instruction?", answer: "They make short vowels and some pronunciation distinctions visible to beginning readers.", explanation: "Vocalisation supports decoding before learners gradually encounter less-vocalised text.", wrong: ["They replace all consonant letters.", "They indicate word stress only.", "They convert Arabic into Latin script."] },
+        { prompt: "Which statement best describes MSA usage?", answer: "MSA is used in formal writing, education, news and many cross-regional contexts.", explanation: "Everyday speech often uses regional varieties; MSA should not be presented as the only authentic Arabic.", wrong: ["MSA is the sole variety used in all homes.", "MSA and every dialect are identical.", "MSA is used only for religious recitation."] },
+        { prompt: "What is required before claiming broad Arabic conversational proficiency?", answer: "Assess the named spoken variety and communicative skills separately from MSA literacy.", explanation: "A learner's MSA result cannot be generalised to every regional dialect.", wrong: ["Assume MSA automatically covers every dialect.", "Assess handwriting only.", "Use an unreviewed machine voice as the sole evidence."] }
+      ] : spec.slug === "language-mandarin-beginner" ? [
+        { prompt: "What is Hanyu Pinyin used for?", answer: "Representing Mandarin pronunciation with the Latin alphabet and tone marks.", explanation: "Pinyin supports pronunciation learning but does not replace Chinese character literacy.", wrong: ["Replacing the Chinese writing system permanently.", "Encoding only English translations.", "Marking grammatical gender."] },
+        { prompt: "Which statement about Mandarin tones is correct?", answer: "Tone is lexical and can distinguish word meaning.", explanation: "Tone is part of the spoken form; inaccurate tones can change meaning or reduce intelligibility.", wrong: ["Tone only expresses emotion.", "All syllables use the same pitch contour.", "Tone marks are optional decoration with no meaning."] },
+        { prompt: "How is 你好 commonly pronounced in connected speech?", answer: "The first third tone is realised with a rising tone before the following third tone.", explanation: "Third-tone sandhi changes the surface pronunciation in this sequence while the underlying tone marks remain nǐ hǎo.", wrong: ["Both syllables are always pronounced as high-level first tones.", "The second syllable is deleted.", "The phrase is pronounced only from its English spelling."] },
+        { prompt: "What does learning simplified characters add beyond Pinyin?", answer: "Recognition and production of Chinese written forms.", explanation: "Pinyin represents pronunciation; characters are essential for Chinese reading and writing literacy.", wrong: ["A substitute for listening and speaking.", "An English phonetic alphabet.", "A guarantee of HSK certification."] },
+        { prompt: "What must be considered when teaching a character's stroke order?", answer: "A reliable standard model and consistent guided writing practice.", explanation: "Character production requires accurate forms and sequence; educators must review the teaching model.", wrong: ["Guess strokes from English letter order.", "Ignore character structure.", "Treat stroke order as interchangeable for every character."] },
+        { prompt: "What is required before Nova claims HSK alignment?", answer: "Map outcomes, vocabulary, grammar, tasks and assessments against the current official standard and syllabus.", explanation: "A beginner course cannot claim HSK equivalence without current systematic mapping and review.", wrong: ["Count the number of lessons only.", "Assume Pinyin coverage establishes a level.", "Use an outdated unofficial vocabulary list as proof."] }
+      ] : [
+        { prompt: "Which step must precede forensic acquisition or examination?", answer: "Establish lawful authority, scope and proportionality.", explanation: "Technical access does not itself establish permission; authority and scope must be documented.", wrong: ["Copy every available account without review.", "Begin analysis before recording the evidence source.", "Assume an IP address identifies a person."] },
+        { prompt: "What does a matching SHA-256 digest support?", answer: "That the compared byte sequences match under the selected hash process.", explanation: "A hash comparison supports integrity checking but does not prove authorship, lawful acquisition or truth.", wrong: ["That a named person created the file.", "That the evidence was lawfully acquired.", "That the file contents are factually correct."] },
+        { prompt: "Why preserve original timestamps alongside normalised UTC values?", answer: "To retain source evidence while making time-zone and clock-offset handling transparent.", explanation: "Normalisation must be reproducible and must not erase the original source timestamp.", wrong: ["To prove the account owner performed the event.", "To remove all clock uncertainty.", "To make timestamps interchangeable across every system."] },
+        { prompt: "What does an encrypted network-flow summary establish about file contents?", answer: "It may show connection metadata but does not reveal the encrypted payload contents.", explanation: "A flow record alone cannot prove which file, if any, was transferred.", wrong: ["It proves a specific file was uploaded.", "It identifies the human operator with certainty.", "It proves the destination user read the data."] },
+        { prompt: "What does a missing chain-of-custody acknowledgement establish?", answer: "A documentation gap that requires investigation and corroboration.", explanation: "A missing acknowledgement is not by itself proof of tampering, intrusion or disclosure.", wrong: ["It proves a back door was installed.", "It proves a named person altered the evidence.", "It proves no one handled the evidence."] },
+        { prompt: "What is the strongest reporting practice when evidence supports multiple explanations?", answer: "State observations, competing hypotheses, limitations and unresolved questions.", explanation: "A defensible report must not claim more than the evidence and method support.", wrong: ["Remove contradictory observations.", "State attribution as certain from one log entry.", "Hide tool versions and acquisition methods."] }
+      ];
+      for (let i = 0; i < questions.length; i++) {
+        const q = questions[i];
+        const options = [q.answer, ...q.wrong];
+        await prisma.quizQuestion.upsert({
+          where: { quizId_position: { quizId: courseQuiz.id, position: i + 1 } },
+          update: { prompt: q.prompt, options, correctAnswer: q.answer, explanation: q.explanation, points: 2 },
+          create: { quizId: courseQuiz.id, prompt: q.prompt, options, correctAnswer: q.answer, explanation: q.explanation, points: 2, position: i + 1 }
+        });
+      }
+      await prisma.quizQuestion.deleteMany({ where: { quizId: courseQuiz.id, position: { gt: questions.length } } });
+      const existingAssignment = await prisma.assignment.findFirst({ where: { courseId: course.id } });
+      if (!existingAssignment) {
+        await prisma.assignment.create({
+          data: {
+            courseId: course.id,
+            title: `${course.title} — Applied Learning Portfolio`,
+            instructions: spec.assignmentInstructions || "Submit a portfolio demonstrating the course learning outcomes, with methods, evidence, reflection and limitations.",
+            maxPoints: 100,
+            published: false
+          }
+        });
+      } else {
+        await prisma.assignment.update({
+          where: { id: existingAssignment.id },
+          data: { instructions: spec.assignmentInstructions || existingAssignment.instructions, published: false }
+        });
       }
     }
     total += sections.length;
