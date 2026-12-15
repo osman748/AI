@@ -1,6 +1,6 @@
 # Nova Independent Reviewer Outreach Register
 
-**Status as of 2026-12-15:** Ten outreach emails have been sent to named experts/institutions (five Ghana-based and five international). Sending is not acceptance, appointment, endorsement, or completed review. Availability, current role, exact-scope competence, conflicts, fees and terms must be confirmed directly.
+**Status as of 2026-12-15:** Eleven outreach emails have been sent to named experts/institutions (six Ghana-based and five international). Sending is not acceptance, appointment, endorsement, or completed review. Availability, current role, exact-scope competence, conflicts, fees and terms must be confirmed directly.
 
 ## Priority outreach — Ghana
 
@@ -92,7 +92,7 @@ Five additional messages were sent using public institutional contact addresses:
 - **Privacy/data protection:** Prof. Paolo Balboni, Maastricht University — paolo.balboni@maastrichtuniversity.nl. University profile identifies professor of privacy, cybersecurity and IT contract law. Profile: https://www.maastrichtuniversity.nl/p-balboni
 - **Accessibility:** QualityLogic Accessibility Team — info@qualitylogic.com. Published services describe manual and automated WCAG testing, assistive-technology testing, e-learning and web applications. Services: https://www.qualitylogic.com/digital-accessibility/accessibility-auditing-testing-services/
 
-All ten messages are awaiting responses. No fees, dates or paid engagements have been accepted or promised.
+All eleven messages are awaiting responses. No fees, dates or paid engagements have been accepted or promised.
 
 ## Tooling recommendations and limits
 
@@ -108,3 +108,7 @@ All ten messages are awaiting responses. No fees, dates or paid engagements have
 ## Current release gate
 
 PR #152 remains draft and unmerged. All new supplemental pathways remain unpublished. Automated CI success does not clear external review gates. Production backup/restore readiness is a separate unresolved operational gate.
+
+
+### Additional MSA outreach — sent 2026-12-15
+- **Nadia Harb**, Senior Instructor II, Department of Arabic Language Instruction, The American University in Cairo — nharb@aucegypt.edu. The university's faculty profile describes extensive MSA teaching across reading, writing, listening, speaking and media, and prior coordination of CASA MSA courses. Profile: https://aucegypt.edu/fac/nadia-harb. Sent; awaiting response.
