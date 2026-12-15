@@ -856,3 +856,50 @@ test("Mandarin lesson text preserves simplified Chinese language tags and speaki
   await expect(page.getByRole("button", { name: "Play device-generated speech" })).toBeVisible();
   await expect(page.getByLabel(/Phrase to practise/)).toBeVisible();
 });
+
+
+
+test("physics workspace rejects undefined and physically invalid inputs", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
+    id: "physics-year-1",
+    slug: "physics-year-1",
+    year: 1,
+    discipline: "Physics",
+    title: "Physics Year 1 Programme",
+    description: "Mechanics and waves.",
+    lessons: [
+      { id: "lesson-wave", title: "Wave motion, frequency and wavelength", summary: "Use v = fλ.", body: "## Wave motion\\n\\nRelate speed, frequency and wavelength." },
+      { id: "lesson-circuit", title: "Ohm's law and resistance in circuits", summary: "Use V = IR.", body: "## Circuits\\n\\nRelate voltage, current and resistance." },
+      { id: "lesson-force", title: "Newton's second law and force", summary: "Use ΣF = ma.", body: "## Force\\n\\nRelate resultant force, mass and acceleration." }
+    ]
+  }] } }));
+  await page.goto("/?view=classroom");
+  await expect(page.getByRole("heading", { name: "Model, calculate and check physical predictions" })).toBeVisible();
+  await page.locator(".physics-workspace").getByLabel("Wave speed (m/s)").fill("343");
+  await page.locator(".physics-workspace").getByLabel("Frequency (Hz)").fill("0");
+  await expect(page.getByRole("alert")).toContainText("frequency must be greater than zero");
+  await expect(page.locator(".physics-results")).toHaveCount(0);
+  await page.locator(".physics-workspace").getByLabel("Physics model").selectOption("circuit");
+  await page.locator(".physics-workspace").getByLabel("Resistance (Ω)").fill("0");
+  await expect(page.getByRole("alert")).toContainText("Resistance must be greater than zero");
+  await page.locator(".physics-workspace").getByLabel("Resistance (Ω)").fill("");
+  await expect(page.getByRole("alert")).toContainText("finite numeric values");
+  await page.locator(".physics-workspace").getByLabel("Physics model").selectOption("force");
+  await page.locator(".physics-workspace").getByLabel("Mass (kg)").fill("-2");
+  await expect(page.getByRole("alert")).toContainText("Mass and gravitational acceleration must be greater than zero");
+  await page.locator(".physics-workspace").getByLabel("Mass (kg)").fill("2");
+  await expect(page.locator(".physics-results")).toContainText("Acceleration");
+  await page.locator(".physics-workspace").getByLabel("Physics model").selectOption("projectile");
+  await page.locator(".physics-workspace").getByLabel("Gravity g (m/s²)").fill("0");
+  await expect(page.getByRole("alert")).toContainText("gravity must be greater than zero");
+  await page.locator(".physics-workspace").getByLabel("Physics model").selectOption("energy");
+  await page.locator(".physics-workspace").getByLabel("Vertical drop h (m)").fill("-1");
+  await expect(page.getByRole("alert")).toContainText("vertical drop cannot be negative");
+  await page.locator(".physics-workspace").getByLabel("Physics model").selectOption("fluid");
+  await page.locator(".physics-workspace").getByLabel("Gravity g (m/s²)").fill("9.81");
+  await page.locator(".physics-workspace").getByLabel("Depth (m)").fill("-0.5");
+  await expect(page.getByRole("alert")).toContainText("Density and depth cannot be negative");
+  await page.locator(".physics-workspace").getByLabel("Depth (m)").fill("2");
+  await expect(page.locator(".physics-workspace [role='alert']")).toHaveCount(0);
+  await expect(page.locator(".physics-workspace .learning-callout")).toContainText("p(gauge) = ρgh");
+});
