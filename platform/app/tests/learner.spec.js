@@ -915,9 +915,17 @@ test("learners can open practical learning, innovation and accessibility pages",
   await page.goto("/");
   await page.locator(".sidebar nav").getByRole("button", { name: "Practical learning" }).click();
   await expect(page.getByRole("heading", { name: "Practical learning and local facilities" })).toBeVisible();
-  await expect(page.getByText(/eleven department-specific collaboration enquiries/i)).toBeVisible();
+  await expect(page.getByText(/seven additional enquiries to international networks/i)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Kwame Nkrumah University of Science and Technology (KNUST)" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "University of Ghana" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Building practical access across countries" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Fab Foundation" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "WorldSkills International" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "The Open University · OpenSTEM Labs" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "CGIAR" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "International Astronomical Union" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "EPICS in IEEE" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "ASME Engineering Education & Outreach" })).toBeVisible();
   await page.locator(".sidebar nav").getByRole("button", { name: "Projects & portfolio" }).click();
   await expect(page.getByRole("heading", { name: "Projects, innovation and enterprise" })).toBeVisible();
   await page.locator(".sidebar nav").getByRole("button", { name: "Careers & enterprise" }).click();
