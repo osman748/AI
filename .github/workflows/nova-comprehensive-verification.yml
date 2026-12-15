@@ -1,0 +1,115 @@
+name: Nova comprehensive verification
+
+on:
+  pull_request:
+    paths:
+      - "lessons/**"
+      - "scripts/**"
+      - "platform/app/**"
+      - "docs/academic-reviews/**"
+      - ".github/workflows/nova-comprehensive-verification.yml"
+  push:
+    branches:
+      - nova-language-forensics-expansion
+    paths:
+      - "lessons/**"
+      - "scripts/**"
+      - "platform/app/**"
+      - "docs/academic-reviews/**"
+      - ".github/workflows/nova-comprehensive-verification.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comprehensive-automated-review:
+    name: Automated academic, evidence and application checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Audit seven-year curriculum structure and teaching gaps
+        run: node scripts/audit-curriculum.mjs
+      - name: Audit additional faculty pathways
+        run: node scripts/audit-disciplinary-curricula.mjs
+      - name: Audit Year 1 foundations across faculties
+        run: node scripts/audit-year-1-foundations.mjs
+      - name: Audit Year 2 daily curriculum coverage
+        run: node scripts/audit-year-2-faculties.mjs
+      - name: Audit Year 2 instructional depth, evidence and resources
+        run: node scripts/audit-year-2-interdisciplinary.mjs
+      - name: Audit Years 3–7 lesson depth and resources
+        run: node scripts/audit-years-3-to-7-faculties.mjs
+      - name: Audit assignments, rubrics and mastery assessments
+        run: |
+          node scripts/audit-assignment-packs.mjs
+          node scripts/audit-course-assessment-packs.mjs
+      - name: Audit Year 3–7 expanded courses and safety evidence
+        run: |
+          node scripts/audit-year3-expanded-courses.mjs
+          node scripts/audit-years-5-to-7-safety-evidence.mjs
+      - name: Audit language and digital-forensics materials
+        run: node scripts/audit-language-forensics.mjs
+
+      - name: Compile and run the supplied synthetic forensic parser
+        run: |
+          python -m py_compile lessons/computer-science/digital-forensics/labs/case01_analyze.py
+          python lessons/computer-science/digital-forensics/labs/case01_analyze.py lessons/computer-science/digital-forensics/labs/CASE-01-SYNTHETIC-EVIDENCE.json --out /tmp/nova-case01-review
+          python - <<'PY'
+          import csv, json
+          from pathlib import Path
+          root = Path("/tmp/nova-case01-review")
+          manifest = json.loads((root / "evidence_manifest.json").read_text())
+          with (root / "normalised_timeline.csv").open(newline="") as f:
+              rows = list(csv.DictReader(f))
+          assert manifest["processing_status"] == "complete", manifest
+          assert manifest["source_event_count"] == manifest["processed_event_count"] == 16, manifest
+          assert manifest["skipped_event_count"] == 0 and manifest["warning_count"] == 0, manifest
+          assert len(rows) == 16, len(rows)
+          print("PASS: synthetic Case 01 parser reconciliation baseline (16/16 records).")
+          PY
+
+      - name: Build frontend and run browser end-to-end tests
+        working-directory: platform/app
+        run: |
+          npm install
+          npm run build
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+
+      - name: Publish machine-readable review boundary
+        if: always()
+        run: |
+          mkdir -p review-output
+          cat > review-output/review-status.json <<'JSON'
+          {
+            "review_framework": "Nova Comprehensive Verification",
+            "automated_checks": "See this workflow's job result and logs",
+            "independent_subject_matter_review": "PENDING",
+            "legal_privacy_safeguarding_review": "PENDING",
+            "manual_accessibility_review": "PENDING",
+            "audio_and_resource_rights_review": "PENDING",
+            "production_backup_restore_and_owner_release_approval": "SEPARATE_REQUIRED_GATE",
+            "publication_authorized": false,
+            "limitations": [
+              "Passing automation is not academic accreditation or professional certification.",
+              "AI-assisted checks do not substitute for independent educators or practising examiners.",
+              "Case 01 is a synthetic structured-log exercise, not a validated disk, memory, mobile, cloud or PCAP laboratory.",
+              "Automated accessibility scans do not establish full WCAG conformance."
+            ]
+          }
+          JSON
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nova-comprehensive-review-status
+          path: review-output/review-status.json
+          if-no-files-found: error
+          retention-days: 90
