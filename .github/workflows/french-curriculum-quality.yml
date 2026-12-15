@@ -12,6 +12,7 @@ on:
       - "scripts/validate-provisional-release-marker.mjs"
       - "docs/curriculum/PROVISIONAL-RELEASE-2026-12-15.json"
       - ".github/workflows/nova-provisional-release-after-quota-reset.yml"
+      - ".github/workflows/nova-curriculum-release.yml"
       - ".github/workflows/french-curriculum-quality.yml"
 
 permissions:
