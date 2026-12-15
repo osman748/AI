@@ -15,6 +15,7 @@
     "test:smoke": "npm run db:import-curricula && node tests/smoke.mjs",
     "test:backup-archive": "bash tests/backup-archive-smoke.sh",
     "test:policy": "tsx --test tests/ai-orchestration-policy.test.ts tests/ai-orchestration-gemini.test.ts",
+    "test:integrations": "tsx --test tests/production-integrations.test.ts",
     "db:audit-curricula": "tsx prisma/audit-published-curricula.ts"
   },
   "dependencies": {
