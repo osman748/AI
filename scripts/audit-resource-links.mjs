@@ -37,7 +37,7 @@ async function inspect(url) {
       signal: AbortSignal.timeout(timeoutMs),
       headers: { "User-Agent": "Nova-Resource-Link-Audit/1.0" }
     });
-    if ([403, 405, 501].includes(response.status)) {
+    if ([403, 404, 405, 410, 501].includes(response.status)) {
       method = "GET";
       response = await fetch(url, {
         method,
