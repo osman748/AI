@@ -62,7 +62,7 @@ jobs:
               throw new Error("Release marker inventory does not match the audited release scope.");
             }
             if (marker.productionSnapshot?.status !== "ready" || marker.productionSnapshot?.branchId !== "br-soft-bird-bdveqj81") {
-              throw new Error("The verified pre-release Neon snapshot is not recorded as ready.");
+              throw new Error("The pre-release Neon snapshot branch is not recorded as ready.");
             }
             if (Date.now() < Date.parse(marker.notBefore)) {
               console.log("Neon Free data-transfer reset window has not begun; no database action will run.");
