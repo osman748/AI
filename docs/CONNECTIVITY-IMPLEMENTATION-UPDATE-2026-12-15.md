@@ -37,7 +37,7 @@ Exact Gmail message IDs and recipient addresses are recorded in `docs/academic-r
 - Added `SchoolProgrammeView.jsx` and replaced the catalogue-style faculty course-card grid with a school selector and sequenced year-by-year progression map.
 - The landing page now opens at the student overview instead of dropping learners directly into a course listing.
 - Renamed the navigation destination to “Schools & programmes”.
-- Added “Practical learning” and “Projects & enterprise” focused pages.
+- Added “Practical learning”, “Projects & portfolio”, “Careers & enterprise” and “Mentors & alumni” focused pages.
 - Added “Accessibility” preferences for light, dark and high-contrast appearance, preferred interface language (explicitly marked as a saved preference, not full translation), and reduced-motion preference.
 - Added CSS for the new focused pages, dark/high-contrast themes and reduced-motion preference.
 - Added a practical-facility status statement that clearly says ten enquiries were sent and no placements are yet confirmed.
