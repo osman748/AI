@@ -279,6 +279,21 @@ async function main() {
           published: false
         }
       });
+      // Reassert the release gate across every existing child record, not only
+      // the positions/first assignment reconciled below. This also closes stale
+      // or manually-added supplemental records on repeat imports.
+      await prisma.lesson.updateMany({
+        where: { courseId: course.id },
+        data: { published: false }
+      });
+      await prisma.quiz.updateMany({
+        where: { courseId: course.id },
+        data: { published: false }
+      });
+      await prisma.assignment.updateMany({
+        where: { courseId: course.id },
+        data: { published: false }
+      });
     }
     let sections = [];
     for (const relative of spec.files) {
