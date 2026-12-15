@@ -1,6 +1,7 @@
 # Mandarin Chinese — Beginner Foundation Daily Curriculum
 
-**Programme:** Nova Language Learning Centre · Standard Mandarin (Putonghua)  
+**Programme:** Nova Language Learning Centre · Standard Mandarin (Putonghua)
+**Level:** Internal foundation stage; not a CEFR certificate or HSK equivalence claim.  
 **Script pathway:** Simplified characters initially, with traditional-character literacy offered later as a distinct option.  
 **Proficiency note:** Beginner foundation; not a claim of HSK alignment or certification. A formal HSK mapping requires checking the current primary standard and official examination syllabus.  
 **Status:** Provisional — external review pending. Proficient Mandarin educators must verify Pinyin, tones, grammar, character stroke order, audio and answer keys before Nova claims verified language accuracy or external approval.
