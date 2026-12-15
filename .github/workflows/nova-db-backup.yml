@@ -70,10 +70,10 @@ jobs:
           # Restore the actual production dump into a disposable PostgreSQL 18 service.
           # The service is destroyed with this GitHub-hosted runner; production is read-only.
           pg_restore --exit-on-error --single-transaction --no-owner --no-acl --dbname="${RESTORE_DATABASE_URL}" "${decrypted}"
-          course_count="$(psql "\${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "Course"')"
-          lesson_count="$(psql "\${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "Lesson"')"
-          quiz_count="$(psql "\${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "Quiz"')"
-          assignment_count="$(psql "\${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "Assignment"')"
+          course_count="$(psql "${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "Course"')"
+          lesson_count="$(psql "${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "Lesson"')"
+          quiz_count="$(psql "${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "Quiz"')"
+          assignment_count="$(psql "${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "Assignment"')"
           for count in "$course_count" "$lesson_count" "$quiz_count" "$assignment_count"; do
             if [ "$count" -le 0 ]; then
               echo "::error::Disposable restore is missing one or more required Nova core tables."
