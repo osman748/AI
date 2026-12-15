@@ -64,6 +64,11 @@ export default function SchoolProgrammeView({ courses = [], done = {}, enrolled 
     })}
    </ol> : <div className="programme-empty">Programme information is being retrieved. Please refresh when the learning service is available.</div>}
   </section>
+  <section className="programme-proposals">
+   <div className="programme-section-title"><div><div className="eyebrow">EXPANSION IN DEVELOPMENT</div><h2>Additional academic pathways</h2></div><span>Not yet published</span></div>
+   <article className="programme-proposal"><div><span className="programme-stage">New school proposal</span><h3>Agriculture and Food Systems</h3><p>A seven-year, 140-session curriculum blueprint covering crop science, soil health, livestock, agricultural engineering, food systems, agribusiness, climate resilience and applied research.</p></div><span className="proposal-status">Blueprint prepared · full lessons and review pending</span></article>
+   <article className="programme-proposal"><div><span className="programme-stage">Advanced cross-faculty specialisations</span><h3>Quantum science · Semiconductor and chip design · Aerospace and aerodynamics · Construction and infrastructure</h3><p>Twenty-session specialist course blueprints connect Physics, Engineering and Computer Science. Physical hardware, cleanroom, workshop, wind-tunnel, construction-site and aviation practicals require verified host facilities.</p></div><span className="proposal-status">Blueprints prepared · academic integration and review pending</span></article>
+  </section>
   <aside className="programme-integrity-note">
    <b>Academic status</b>
    <p>Published course availability and automated checks do not, by themselves, establish external academic approval, accreditation, professional recognition or completion of every practical requirement. Nova records independent human review and partner-facility approval separately.</p>
