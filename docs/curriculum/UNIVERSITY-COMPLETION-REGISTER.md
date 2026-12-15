@@ -371,3 +371,8 @@ These are point-in-time integrity checks. They do not establish that learner-fac
 
 - Added a lecturer/mentor call-for-interest draft and an operational support funding case statement under `docs/governance/`. Both are explicitly marked not yet open / not a grant application; a privacy-reviewed application channel, legal applicant status, verified funder call and approved budget are prerequisites.
 - No lecturer, tutor, mentor, governance officer or regulator has been appointed through this work. No grant, scholarship, donation or funding request has been submitted.
+
+
+### Practical partnership operating controls
+
+- Added a host-facility MOU template and activity-specific due-diligence checklist under `docs/partnerships/`. Both are draft tools only; legal review, verified host authority, safety/insurance/privacy/accessibility review and written approval are required before any student placement.
