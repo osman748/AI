@@ -896,6 +896,7 @@ test("physics workspace rejects undefined and physically invalid inputs", async 
   await page.locator(".physics-workspace").getByLabel("Vertical drop h (m)").fill("-1");
   await expect(page.getByRole("alert")).toContainText("vertical drop cannot be negative");
   await page.locator(".physics-workspace").getByLabel("Physics model").selectOption("fluid");
+  await page.locator(".physics-workspace").getByLabel("Gravity g (m/s²)").fill("9.81");
   await page.locator(".physics-workspace").getByLabel("Depth (m)").fill("-0.5");
   await expect(page.getByRole("alert")).toContainText("Density and depth cannot be negative");
   await page.locator(".physics-workspace").getByLabel("Depth (m)").fill("2");
