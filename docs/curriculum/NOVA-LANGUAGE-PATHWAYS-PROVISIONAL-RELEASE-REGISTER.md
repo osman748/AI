@@ -77,3 +77,12 @@ Automated checks establish structural and data-integrity conditions only. They d
 - A completed review applies only to the exact items and revision examined. No partial review, silence, automated test or positive introductory reply is whole-pathway approval.
 - Public wording must remain “Provisional — external review pending” until the relevant review has been completed. Do not claim accreditation, certification or institutional endorsement.
 
+
+
+## Production release timing and Neon Free quota safeguard
+
+The production Neon project is on the `free_v3` plan. The latest project record showed approximately 5.27 GB of data transfer in the current December period, above the documented 5 GB Free allowance. Neon documentation states that exceeding Free plan limits can suspend compute until the next billing cycle or an upgrade. The project was still reporting ready, but a production import now could add transfer and risk interrupting the live API.
+
+No paid upgrade or paid commitment is authorized. The no-cost release workflow is therefore scheduled for **2027-01-01 00:15 UTC**, with daily retries during the first seven days of January. Before any database write it checks the release marker, the pre-release snapshot record, the reset date and a live database connection. It then runs preflight, stages the content unpublished, audits the staged inventory, atomically publishes it and audits the final catalogue. If the database is not accepting connections after the reset, the workflow stops before import and retries on the next scheduled day.
+
+The existing 68-course Nova catalogue remains live. The 19 supplemental courses are **not live yet**; they become visible only after the scheduled production workflow completes successfully. The production snapshot branch is a no-compute recovery point; Neon Free does not support protecting the branch against deletion.
