@@ -103,7 +103,7 @@ try {
     ["Case 02 transfer discrepancy", /Case 02 — Evidence transfer discrepancy/],
     ["Case 03 acquisition completeness", /Case 03 — Acquisition completeness/],
     ["explicit non-attribution boundary", /does not prove.*back door|does not prove that a person accessed or altered the device/i],
-    ["integrity/completeness distinction", /integrity of the acquired image.*not.*acquisition completeness/i]
+    ["integrity/completeness distinction", /do not independently prove acquisition completeness|establish neither that all source data were acquired/i]
   ]) {
     if (!pattern.test(studentCases + "\\n" + instructorCases)) throw new Error("missing " + label);
   }
