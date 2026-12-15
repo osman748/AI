@@ -43,8 +43,14 @@ for (const pathway of pathways) {
     for (const [label, pattern] of [
       ["tone instruction", /tone/i],
       ["character literacy", /character/i],
-      ["no false HSK equivalence", /not an HSK|not.*HSK/i]
+      ["no false HSK equivalence", /not an HSK|not.*HSK/i],
+      ["verified MIT true-beginner Mandarin course", /https:\/\/ocw\.mit\.edu\/courses\/21g-101-chinese-i-regular-fall-2014\//],
+      ["verified Yale elementary Standard Chinese course", /https:\/\/campuspress\.yale\.edu\/chinese\/chns1100\//],
+      ["Yale Chinese listening resource", /https:\/\/cls\.yale\.edu\/designed-for-you-chinese-listening-practice/]
     ]) if (!pattern.test(source)) issues.push(`missing ${label}`);
+    if (/https:\/\/ocw\.mit\.edu\//.test(source) && !/https:\/\/ocw\.mit\.edu\/courses\//.test(source)) {
+      issues.push("generic MIT OpenCourseWare homepage used instead of a course-specific Mandarin resource");
+    }
   }
   if (pathway.name === "French A1" && !/not an external CEFR|not.*CEFR certificate/i.test(source)) issues.push("must avoid external CEFR certification claim");
   if (pathway.name === "Digital forensics") {
