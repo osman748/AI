@@ -18,7 +18,7 @@ The current repository supplies one reproducible practical: Case 01, an offline 
 **Independent practice:** Draft three neutral investigative questions for a fictional incident.  
 **Check:** Does a file timestamp by itself prove which person performed an action?  
 **Self-check answer:** No. Timestamps can be affected by system clocks, copying, applications, time zones and shared accounts; attribution requires corroborating evidence.  
-**Study references:** [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final); [NIST IR 8354](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8354.pdf).
+**Study references:** [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final); [NIST IR 8354](https://www.nist.gov/publications/digital-investigation-techniques-nist-scientific-foundation-review).
 
 ## Day 2: Authority, consent, privacy and proportionality
 
@@ -40,7 +40,7 @@ The current repository supplies one reproducible practical: Case 01, an offline 
 **Independent practice:** Prepare a source-to-question matrix for a fictional incident.  
 **Check:** Why should investigators define the question before selecting tools?  
 **Self-check answer:** The question and scope determine which sources are relevant and proportionate; tool-led collection risks gathering irrelevant data and missing the actual issue.  
-**Study references:** [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final); [NIST IR 8354](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8354.pdf).
+**Study references:** [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final); [NIST IR 8354](https://www.nist.gov/publications/digital-investigation-techniques-nist-scientific-foundation-review).
 
 ## Day 4: Chain of custody and contemporaneous notes
 
@@ -106,7 +106,7 @@ The current repository supplies one reproducible practical: Case 01, an offline 
 **Independent practice:** Write a short privacy-aware finding using neutral language.  
 **Check:** Does a browser history entry prove that the account owner personally viewed the page?  
 **Self-check answer:** No. Shared devices, background activity, synchronisation and other users may create records; identity requires corroboration.  
-**Study references:** [NIST IR 8354](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8354.pdf); [Autopsy](https://www.autopsy.com/).
+**Study references:** [NIST IR 8354](https://www.nist.gov/publications/digital-investigation-techniques-nist-scientific-foundation-review); [Autopsy](https://www.autopsy.com/).
 
 ## Day 10: Network evidence and packet analysis
 
@@ -128,7 +128,7 @@ The current repository supplies one reproducible practical: Case 01, an offline 
 **Independent practice:** Build a timeline with confidence and source columns.  
 **Check:** Why should an analyst preserve original timestamps after converting them to a common time zone?  
 **Self-check answer:** Preserving originals makes transformations auditable and allows another analyst to reproduce or challenge the normalisation.  
-**Study references:** [Plaso/log2timeline](https://plaso.readthedocs.io/); [NIST IR 8354](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8354.pdf).
+**Study references:** [Plaso/log2timeline](https://plaso.readthedocs.io/); [NIST IR 8354](https://www.nist.gov/publications/digital-investigation-techniques-nist-scientific-foundation-review).
 
 ## Day 12: Memory forensics and volatile evidence
 
@@ -161,7 +161,7 @@ The current repository supplies one reproducible practical: Case 01, an offline 
 **Independent practice:** Draft a consent and scope checklist for a fictional voluntary examination.  
 **Check:** Does possession of a phone establish authority to examine all cloud accounts associated with it?  
 **Self-check answer:** No. Device access and cloud-account authority are distinct and require separate legal/consent analysis.  
-**Study references:** [NIST IR 8354](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8354.pdf); [SWGDE documents](https://www.swgde.org/documents/).
+**Study references:** [NIST IR 8354](https://www.nist.gov/publications/digital-investigation-techniques-nist-scientific-foundation-review); [SWGDE documents](https://www.swgde.org/documents/).
 
 ## Day 15: Cloud and identity investigations
 
@@ -172,7 +172,7 @@ The current repository supplies one reproducible practical: Case 01, an offline 
 **Independent practice:** Write a cloud evidence request plan for a fictional authorised tenant.  
 **Check:** Why must an analyst distinguish an account identifier from the person who operated it?  
 **Self-check answer:** Accounts may be shared, compromised, automated or accessed through delegated services; attribution requires independent corroboration.  
-**Study references:** [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final); [NIST IR 8354](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8354.pdf).
+**Study references:** [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final); [NIST IR 8354](https://www.nist.gov/publications/digital-investigation-techniques-nist-scientific-foundation-review).
 
 ## Day 16: Incident response and evidence preservation
 
@@ -194,7 +194,7 @@ The current repository supplies one reproducible practical: Case 01, an offline 
 **Independent practice:** Write a balanced conclusion with confidence and limitations.  
 **Check:** Why should an investigator document evidence that contradicts the leading hypothesis?  
 **Self-check answer:** It prevents confirmation bias, supports fair evaluation and makes the conclusion more defensible and reproducible.  
-**Study references:** [NIST IR 8354](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8354.pdf); [SWGDE documents](https://www.swgde.org/documents/).
+**Study references:** [NIST IR 8354](https://www.nist.gov/publications/digital-investigation-techniques-nist-scientific-foundation-review); [SWGDE documents](https://www.swgde.org/documents/).
 
 ## Day 18: Forensic reporting and reproducibility
 
@@ -205,7 +205,7 @@ The current repository supplies one reproducible practical: Case 01, an offline 
 **Independent practice:** Write a two-page report from the supplied Case 01 structured-log exercise. Do not represent it as a disk-image or PCAP examination.  
 **Check:** What makes a forensic procedure reproducible?  
 **Self-check answer:** Clear documentation of evidence, tools/versions, acquisition, steps, parameters, transformations and outputs allows another analyst to repeat and evaluate the work.  
-**Study references:** [NIST IR 8354](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8354.pdf); [SWGDE documents](https://www.swgde.org/documents/).
+**Study references:** [NIST IR 8354](https://www.nist.gov/publications/digital-investigation-techniques-nist-scientific-foundation-review); [SWGDE documents](https://www.swgde.org/documents/).
 
 ## Day 19: Integrated synthetic case practicum
 
@@ -227,7 +227,7 @@ The current repository supplies one reproducible practical: Case 01, an offline 
 **Independent practice:** Revise the final report and submit a reflection identifying one technical strength, one limitation and one next learning goal.  
 **Check:** What is more defensible: an appropriately qualified conclusion or a confident claim unsupported by the data?  
 **Self-check answer:** An appropriately qualified conclusion is more defensible because it matches the strength and limits of the evidence.  
-**Study references:** [NIST IR 8354](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8354.pdf); [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final).
+**Study references:** [NIST IR 8354](https://www.nist.gov/publications/digital-investigation-techniques-nist-scientific-foundation-review); [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final).
 
 ## Assessment rubric — current synthetic structured-log practical
 
