@@ -8,7 +8,7 @@
 
 The production Neon project currently has six hours of history retention. That is not a durable backup. The repository contains a weekly encrypted PostgreSQL logical-backup workflow that uploads a GPG AES-256 encrypted artifact with 90-day retention. The CI backup/restore test uses a synthetic database and does not prove a production backup exists.
 
-## Owner configuration required
+## Backup credentials (already present in repository settings)
 
 Open the repository settings:
 
@@ -18,7 +18,9 @@ Open the repository settings:
 
 The former `NOVA_BACKUP_ENABLED` variable is no longer required. If it already exists, it is harmless but unused. The workflow runs on its weekly schedule and on a push to `main` that changes the backup workflow definition.
 
-Create these repository secrets:
+The two repository secrets are already present. Their values must remain private and should only be changed if the connection string or passphrase is rotated.
+
+Required repository secrets:
 
 | Name | Required value |
 |---|---|
@@ -77,3 +79,14 @@ Enter secret values directly into GitHub settings. Do not paste them into issues
 - Encrypted artifact: nova-20261215T044914Z.dump.gpg, 1,993,668 bytes; GitHub artifact ZIP digest 40b2544fe847b36714791af8a184fd112a75f857b83af3b52bef420f1ca89fec; artifact ID 16843374267.
 - Retention for this run: until 14 January 2027 (the workflow at that point still used 30 days). Subsequent runs use 90-day retention.
 - The restore service was ephemeral and destroyed at job completion. No production database writes were made.
+
+
+### Current 90-day production backup — 15 December 2026
+
+- Successful workflow run: [GitHub Actions 49466341506](https://github.com/osman748/AI/actions/runs/49466341506).
+- Artifact: nova-20261215T045201Z.dump.gpg; 1,993,665 bytes.
+- Artifact ID: 16844848170; SHA-256 digest of artifact ZIP: 1fcbe46f301829defd209e4404d6186c9cec49892b1c2419b5eefee6db63bcce.
+- Expiration: 15 March 2027 (90-day retention).
+- Production dump, AES-256 GPG encryption/decryption, archive listing, full PostgreSQL 18 restore, core table checks and learner-record count reporting all passed.
+- Restored counts: Course 73, Lesson 1,548, Quiz 1,621, Assignment 73, User 1, Enrollment 1, LessonProgress 4, QuizAttempt 1, Submission 0.
+- Only the encrypted archive is uploaded. The decrypted copy, plaintext dump and passphrase file are removed from the ephemeral runner.
