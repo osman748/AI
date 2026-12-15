@@ -39,37 +39,45 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y postgresql-client gnupg
-      - name: Create and encrypt logical backup
+
+      - name: Create and encrypt logical production backup
         env:
           DATABASE_URL: ${{ secrets.NOVA_BACKUP_DATABASE_URL }}
           BACKUP_PASSPHRASE: ${{ secrets.NOVA_BACKUP_PASSPHRASE }}
-          RESTORE_DATABASE_URL: postgresql://nova_restore:nova_restore_ephemeral_only@localhost:5432/nova_restore
         run: |
           set -euo pipefail
-          # Keep plaintext dumps, decrypted verification copies and passphrase files private.
           umask 077
           if [ -z "${DATABASE_URL}" ] || [ -z "${BACKUP_PASSPHRASE}" ]; then
             echo "::error::Set NOVA_BACKUP_DATABASE_URL and NOVA_BACKUP_PASSPHRASE in repository secrets."
             exit 1
           fi
           stamp="$(date -u +%Y%m%dT%H%M%SZ)"
-          passphrase_file="/tmp/nova-backup-passphrase"
+          passphrase_file="$RUNNER_TEMP/nova-backup-passphrase"
+          dump="$RUNNER_TEMP/nova-${stamp}.dump"
+          decrypted="$RUNNER_TEMP/nova-${stamp}.verified.dump"
+          encrypted="$RUNNER_TEMP/nova-${stamp}.dump.gpg"
           printf '%s' "${BACKUP_PASSPHRASE}" > "${passphrase_file}"
           chmod 600 "${passphrase_file}"
-          dump="/tmp/nova-${stamp}.dump"
-          decrypted="/tmp/nova-${stamp}.verified.dump"
-          encrypted="/tmp/nova-${stamp}.dump.gpg"
-          trap 'rm -f "${dump}" "${decrypted}" "${passphrase_file}" /tmp/nova-restore-list.txt /tmp/nova-encrypted-restore-list.txt' EXIT
+          backup_ready=""
+          trap 'rm -f "${dump}" "${passphrase_file}"; if [ -z "${backup_ready}" ]; then rm -f "${decrypted}" "${encrypted}"; fi' EXIT
           pg_dump --format=custom --no-owner --no-acl "${DATABASE_URL}" --file "${dump}"
-          pg_restore --list "${dump}" >/tmp/nova-restore-list.txt
+          pg_restore --list "${dump}" > "$RUNNER_TEMP/nova-restore-list.txt"
           gpg --batch --yes --pinentry-mode loopback --passphrase-file "${passphrase_file}" --symmetric --cipher-algo AES256 --output "${encrypted}" "${dump}"
-          # pg_restore needs a seekable custom-format archive; avoid piping GPG output into it.
           gpg --batch --yes --pinentry-mode loopback --passphrase-file "${passphrase_file}" --output "${decrypted}" --decrypt "${encrypted}"
-          pg_restore --list "${decrypted}" >/tmp/nova-encrypted-restore-list.txt
-          test -s /tmp/nova-encrypted-restore-list.txt
-          # Restore the actual production dump into a disposable PostgreSQL 18 service.
-          # The service is destroyed with this GitHub-hosted runner; production is read-only.
-          pg_restore --exit-on-error --single-transaction --no-owner --no-acl --dbname="${RESTORE_DATABASE_URL}" "${decrypted}"
+          pg_restore --list "${decrypted}" > "$RUNNER_TEMP/nova-encrypted-restore-list.txt"
+          test -s "$RUNNER_TEMP/nova-encrypted-restore-list.txt"
+          echo "BACKUP_FILE=${encrypted}" >> "$GITHUB_ENV"
+          echo "RESTORE_FILE=${decrypted}" >> "$GITHUB_ENV"
+          echo "BACKUP_NAME=nova-${stamp}.dump.gpg" >> "$GITHUB_ENV"
+          backup_ready=1
+          echo "Encrypted production backup created and archive structure verified."
+
+      - name: Restore production dump into disposable PostgreSQL 18
+        env:
+          RESTORE_DATABASE_URL: postgresql://nova_restore:nova_restore_ephemeral_only@localhost:5432/nova_restore
+        run: |
+          set -euo pipefail
+          pg_restore --exit-on-error --single-transaction --no-owner --no-acl --dbname="${RESTORE_DATABASE_URL}" "${RESTORE_FILE}"
           course_count="$(psql "${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "Course"')"
           lesson_count="$(psql "${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "Lesson"')"
           quiz_count="$(psql "${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "Quiz"')"
@@ -86,12 +94,23 @@ jobs:
           attempt_count="$(psql "${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "QuizAttempt"')"
           submission_count="$(psql "${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "Submission"')"
           echo "Disposable restore verified: Course=$course_count Lesson=$lesson_count Quiz=$quiz_count Assignment=$assignment_count User=$user_count Enrollment=$enrollment_count LessonProgress=$progress_count QuizAttempt=$attempt_count Submission=$submission_count"
-          echo "BACKUP_FILE=${encrypted}" >> "$GITHUB_ENV"
-          echo "BACKUP_NAME=nova-${stamp}.dump.gpg" >> "$GITHUB_ENV"
+
       - name: Upload encrypted backup artifact
+        if: ${{ always() && env.BACKUP_FILE != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: ${{ env.BACKUP_NAME }}
           path: ${{ env.BACKUP_FILE }}
           if-no-files-found: error
           retention-days: 90
+
+      - name: Remove plaintext and temporary encrypted files
+        if: ${{ always() }}
+        env:
+          BACKUP_FILE: ${{ env.BACKUP_FILE }}
+          RESTORE_FILE: ${{ env.RESTORE_FILE }}
+        run: |
+          set -euo pipefail
+          for file in "${BACKUP_FILE:-}" "${RESTORE_FILE:-}"; do
+            if [ -n "$file" ]; then rm -f "$file"; fi
+          done
