@@ -1,13 +1,14 @@
-name: French proficiency curriculum quality
+name: Language proficiency curriculum quality
 
 on:
   pull_request:
     branches: [main]
     paths:
-      - "lessons/languages/french-*/DAILY-CURRICULUM.md"
+      - "lessons/languages/**/DAILY-CURRICULUM.md"
       - "platform/api/prisma/import-curricula.ts"
       - "platform/api/prisma/seed-course-prerequisites.ts"
       - "scripts/audit-french-curricula.mjs"
+      - "scripts/audit-language-curricula.mjs"
       - ".github/workflows/french-curriculum-quality.yml"
 
 permissions:
@@ -22,3 +23,4 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/audit-french-curricula.mjs
+      - run: node scripts/audit-language-curricula.mjs
