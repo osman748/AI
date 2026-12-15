@@ -27,10 +27,15 @@ try {
     include: { quiz: { include: { questions: { orderBy: { position: "asc" } } } } }
   });
   assert.ok(lesson?.quiz, "First imported lesson and its quiz must exist");
+  assert.equal(course.sourceManaged, true, "New supplemental courses must be marked repository-managed");
+  assert.equal(lesson.sourceManaged, true, "New imported lessons must be marked repository-managed");
+  assert.equal(lesson.quiz.sourceManaged, true, "New imported quizzes must be marked repository-managed");
   const question = lesson.quiz.questions[0];
   assert.ok(question, "First imported lesson quiz must contain a question");
+  assert.equal(question.sourceManaged, true, "New imported questions must be marked repository-managed");
   const assignment = await prisma.assignment.findFirst({ where: { courseId: course.id } });
   assert.ok(assignment, "Supplemental course assignment must exist");
+  assert.equal(assignment.sourceManaged, true, "New imported assignments must be marked repository-managed");
 
   await prisma.user.create({
     data: {
@@ -49,22 +54,22 @@ try {
     }
   });
 
-  await prisma.course.update({ where: { id: course.id }, data: { title: "Instructor-edited course title", published: true } });
+  await prisma.course.update({ where: { id: course.id }, data: { title: "Instructor-edited course title", published: true, sourceManaged: false } });
   await prisma.lesson.update({
     where: { id: lesson.id },
-    data: { title: "Instructor-edited lesson title", summary: "Instructor-authored summary", body: "INSTRUCTOR_EDIT_MARKER", published: true }
+    data: { title: "Instructor-edited lesson title", summary: "Instructor-authored summary", body: "INSTRUCTOR_EDIT_MARKER", published: true, sourceManaged: false }
   });
   await prisma.quiz.update({
     where: { id: lesson.quiz.id },
-    data: { title: "Instructor-edited quiz title", description: "Instructor-authored quiz description", published: true }
+    data: { title: "Instructor-edited quiz title", description: "Instructor-authored quiz description", published: true, sourceManaged: false }
   });
   await prisma.quizQuestion.update({
     where: { id: question.id },
-    data: { prompt: "INSTRUCTOR_EDIT_MARKER: instructor-authored assessment prompt" }
+    data: { prompt: "INSTRUCTOR_EDIT_MARKER: instructor-authored assessment prompt", sourceManaged: false }
   });
   await prisma.assignment.update({
     where: { id: assignment.id },
-    data: { instructions: "INSTRUCTOR_EDIT_MARKER: instructor-authored assignment instructions", published: true }
+    data: { instructions: "INSTRUCTOR_EDIT_MARKER: instructor-authored assignment instructions", published: true, sourceManaged: false }
   });
 
   const staleLesson = await prisma.lesson.create({
@@ -74,7 +79,8 @@ try {
       summary: "Synthetic instructor-owned record",
       body: "Must remain present even when the importer reasserts the unpublished release gate.",
       position: 999,
-      published: true
+      published: true,
+      sourceManaged: false
     }
   });
 
@@ -100,21 +106,22 @@ try {
   const afterLesson = await prisma.lesson.findUnique({ where: { id: lesson.id }, include: { quiz: { include: { questions: { orderBy: { position: "asc" } } } } } });
   const afterAssignment = await prisma.assignment.findUnique({ where: { id: assignment.id } });
 
-  assert.equal(afterCourse?.title, "French — Beginner A1-aligned Foundation", "Importer should reapply repository-managed course metadata");
-  assert.equal(afterCourse?.published, false, "Supplemental course release gate must remain closed");
-  assert.notEqual(afterLesson?.title, "Instructor-edited lesson title", "Importer currently overwrites instructor-edited lesson title");
-  assert.notEqual(afterLesson?.body, "INSTRUCTOR_EDIT_MARKER", "Importer currently overwrites instructor-edited lesson body");
-  assert.equal(afterLesson?.body, expectedLessonBody, "The source lesson should be restored from curriculum markdown");
-  assert.equal(afterLesson?.published, false, "Supplemental lesson must remain unpublished");
-  assert.notEqual(afterLesson?.quiz?.title, "Instructor-edited quiz title", "Importer currently overwrites instructor-edited quiz metadata");
-  assert.ok(!afterLesson?.quiz?.questions[0]?.prompt.includes("INSTRUCTOR_EDIT_MARKER"), "Importer currently overwrites instructor-edited assessment prompts");
-  assert.equal(afterLesson?.quiz?.questions[0]?.prompt, expectedQuestionPrompt, "Assessment prompt should be restored from the source curriculum");
-  assert.equal(afterLesson?.quiz?.published, false, "Supplemental quiz must remain unpublished");
-  assert.notEqual(afterAssignment?.instructions, "INSTRUCTOR_EDIT_MARKER: instructor-authored assignment instructions", "Importer currently overwrites supplemental assignment instructions");
-  assert.equal(afterAssignment?.published, false, "Supplemental assignment must remain unpublished");
+  assert.equal(afterCourse?.title, "Instructor-edited course title", "Importer must preserve instructor-owned course metadata");
+  assert.equal(afterCourse?.published, true, "Importer must not silently change an instructor's course release decision");
+  assert.equal(afterCourse?.sourceManaged, false, "Instructor-edited course ownership must remain explicit");
+  assert.equal(afterLesson?.title, "Instructor-edited lesson title", "Importer must preserve instructor-owned lesson titles");
+  assert.equal(afterLesson?.summary, "Instructor-authored summary", "Importer must preserve instructor-owned lesson summaries");
+  assert.equal(afterLesson?.body, "INSTRUCTOR_EDIT_MARKER", "Importer must preserve instructor-owned lesson content");
+  assert.equal(afterLesson?.published, true, "Importer must not silently unpublish instructor-owned lessons");
+  assert.equal(afterLesson?.quiz?.title, "Instructor-edited quiz title", "Importer must preserve instructor-owned quiz metadata");
+  assert.ok(afterLesson?.quiz?.questions[0]?.prompt.includes("INSTRUCTOR_EDIT_MARKER"), "Importer must preserve instructor-owned assessment prompts");
+  assert.equal(afterLesson?.quiz?.published, true, "Importer must not silently unpublish instructor-owned quizzes");
+  assert.equal(afterAssignment?.instructions, "INSTRUCTOR_EDIT_MARKER: instructor-authored assignment instructions", "Importer must preserve instructor-owned assignment instructions");
+  assert.equal(afterAssignment?.published, true, "Importer must not silently unpublish instructor-owned assignments");
+  assert.equal(afterAssignment?.sourceManaged, false, "Instructor-edited assignment ownership must remain explicit");
 
   assert.ok(await prisma.lesson.findUnique({ where: { id: staleLesson.id } }), "Importer must not delete instructor-created lesson rows");
-  assert.equal((await prisma.lesson.findUnique({ where: { id: staleLesson.id } }))?.published, false, "Stale supplemental lesson must be unpublished");
+  assert.equal((await prisma.lesson.findUnique({ where: { id: staleLesson.id } }))?.published, true, "Importer must not change instructor-created lesson publication state");
   assert.deepEqual(await prisma.enrollment.findUnique({ where: { id: enrollment.id } }), enrollment, "Learner enrollment must be preserved");
   assert.deepEqual(await prisma.lessonProgress.findUnique({ where: { id: progress.id } }), progress, "Learner lesson progress must be preserved");
   assert.deepEqual(await prisma.submission.findUnique({ where: { id: submission.id } }), submission, "Learner assignment submission must be preserved");
@@ -137,8 +144,8 @@ try {
   ]);
   assert.deepEqual(countsAfterSecondRepeat, countsAfterFirstRepeat, "Repeated import must not keep creating curriculum rows");
 
-  console.log("PASS: repeat import is row-count idempotent and preserves synthetic learner enrollment, progress, submission, quiz attempt and answer.");
-  console.log("RISK CONFIRMED: repository import overwrites instructor-edited lesson, assessment and assignment content and reasserts the supplemental unpublished gate. This is a characterization test, not a claim that instructor edits are protected.");
+  console.log("PASS: repeat import is row-count idempotent, preserves instructor-owned course/lesson/quiz/question/assignment edits and publication decisions, and preserves learner enrollment, progress, submission, quiz attempt and answer.");
+  console.log("PASS: newly imported content carries explicit repository ownership; instructor-owned and learner-used records are not overwritten or deleted.");
 } finally {
   await prisma.$disconnect();
 }

@@ -526,7 +526,7 @@ app.patch("/api/instructor/courses/:courseId", authenticate, allowRoles("INSTRUC
   if (!parsed.success) return res.status(400).json({ error: "Provide at least one valid course field." });
   if (!(await requireCourseManagement(req, res, req.params.courseId))) return;
   const course = await prisma.$transaction(async tx => {
-    const updated = await tx.course.update({ where: { id: req.params.courseId }, data: parsed.data });
+    const updated = await tx.course.update({ where: { id: req.params.courseId }, data: { ...parsed.data, sourceManaged: false } });
     const slug = "course-" + updated.slug;
     await tx.forumCategory.upsert({
       where: { slug },

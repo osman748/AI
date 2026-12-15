@@ -118,6 +118,7 @@ model Course {
   title       String
   description String
   published   Boolean      @default(false)
+  sourceManaged Boolean @default(false)
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
   lessons     Lesson[]
@@ -156,6 +157,7 @@ model Lesson {
   body        String           @default("")
   position    Int
   published   Boolean          @default(false)
+  sourceManaged Boolean @default(false)
   masteryThreshold Int         @default(80)
   requiresPracticalEvidence Boolean @default(false)
   progress    LessonProgress[]
@@ -203,6 +205,7 @@ model Assignment {
   requiresModeration Boolean @default(false)
   dueAt       DateTime?
   published   Boolean      @default(false)
+  sourceManaged Boolean @default(false)
   submissions Submission[]
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
@@ -320,6 +323,7 @@ model Quiz {
   title       String
   description String         @default("")
   published   Boolean        @default(false)
+  sourceManaged Boolean @default(false)
   maxAttempts Int?
   lessonId    String? @unique
   lesson      Lesson? @relation(fields: [lessonId], references: [id], onDelete: SetNull)
@@ -340,6 +344,7 @@ model QuizQuestion {
   explanation   String       @default("")
   points        Int          @default(1)
   position      Int
+  sourceManaged Boolean @default(false)
   answers       QuizAnswer[]
   @@unique([quizId, position])
 }

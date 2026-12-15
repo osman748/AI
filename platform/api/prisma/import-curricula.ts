@@ -254,7 +254,7 @@ function buildAssessmentQuestions(section: { title: string; body: string }, allS
 async function main() {
   let total = 0;
   for (const spec of courses) {
-    let course = await prisma.course.findUnique({ where: { slug: spec.slug } });
+    let course = await prisma.course.findUnique({ where: { slug: spec.slug }, include: { _count: { select: { enrollments: true } } } });
     if (!course && spec.createIfMissing) {
       course = await prisma.course.create({
         data: {
@@ -263,37 +263,29 @@ async function main() {
           discipline: spec.discipline || "Computer Science",
           title: spec.title || spec.slug,
           description: spec.description || "Supplemental Nova learning pathway.",
-          published: false
-        }
+          published: false,
+          sourceManaged: true
+        },
+        include: { _count: { select: { enrollments: true } } }
       });
     }
     if (!course) throw new Error(`Missing seeded course: ${spec.slug}`);
-    if (spec.createIfMissing) {
-      course = await prisma.course.update({
-        where: { id: course.id },
-        data: {
-          year: spec.year,
-          discipline: spec.discipline || "Computer Science",
-          title: spec.title || spec.slug,
-          description: spec.description || "Supplemental Nova learning pathway.",
-          published: false
-        }
-      });
-      // Reassert the release gate across every existing child record, not only
-      // the positions/first assignment reconciled below. This also closes stale
-      // or manually-added supplemental records on repeat imports.
-      await prisma.lesson.updateMany({
-        where: { courseId: course.id },
-        data: { published: false }
-      });
-      await prisma.quiz.updateMany({
-        where: { courseId: course.id },
-        data: { published: false }
-      });
-      await prisma.assignment.updateMany({
-        where: { courseId: course.id },
-        data: { published: false }
-      });
+    if (spec.createIfMissing && course.sourceManaged && (course._count?.enrollments ?? 0) === 0) {
+      const expectedTitle = spec.title || spec.slug;
+      const expectedDescription = spec.description || "Supplemental Nova learning pathway.";
+      if (course.year !== spec.year || course.discipline !== (spec.discipline || "Computer Science") ||
+          course.title !== expectedTitle || course.description !== expectedDescription) {
+        course = await prisma.course.update({
+          where: { id: course.id },
+          data: {
+            year: spec.year,
+            discipline: spec.discipline || "Computer Science",
+            title: expectedTitle,
+            description: expectedDescription
+          },
+          include: { _count: { select: { enrollments: true } } }
+        });
+      }
     }
     let sections = [];
     for (const relative of spec.files) {
@@ -311,8 +303,12 @@ async function main() {
     const existingLessons = await prisma.lesson.findMany({
       where: { courseId: course.id },
       select: {
-        id: true, title: true, body: true, position: true, published: true,
-        quiz: { select: { id: true, title: true, description: true, published: true, passingScore: true, questions: { orderBy: { position: "asc" }, select: { prompt: true, options: true, correctAnswer: true, explanation: true, points: true, position: true } } } }
+        id: true, title: true, summary: true, body: true, position: true, published: true, sourceManaged: true,
+        _count: { select: { progress: true, evidence: true, mastery: true } },
+        quiz: { select: { id: true, title: true, description: true, published: true, passingScore: true, sourceManaged: true,
+          _count: { select: { attempts: true } },
+          questions: { orderBy: { position: "asc" }, select: { prompt: true, options: true, correctAnswer: true, explanation: true, points: true, position: true, sourceManaged: true, _count: { select: { answers: true } } } }
+        } }
       }
     });
     const existingByPosition = new Map(existingLessons.map(lesson => [lesson.position, lesson]));
@@ -321,58 +317,84 @@ async function main() {
       const position = i + 1;
       const summary = section.body.split("\n").find(x => x.trim() && !x.startsWith("#"))?.slice(0, 500) || section.title;
       const existing = existingByPosition.get(position);
-      const lesson = existing && existing.title === section.title && existing.body === section.body && existing.published === !spec.createIfMissing
-        ? existing
-        : await prisma.lesson.upsert({
-            where: { courseId_position: { courseId: course.id, position } },
-            update: { title: section.title, summary, body: section.body, published: !spec.createIfMissing },
-            create: { courseId: course.id, title: section.title, summary, body: section.body, position, published: !spec.createIfMissing }
-          });
+      const canUpdateLesson = !existing || (existing.sourceManaged &&
+        existing._count.progress === 0 && existing._count.evidence === 0 && existing._count.mastery === 0);
+      let lessonId = existing?.id;
+      if (!existing) {
+        const createdLesson = await prisma.lesson.create({
+          data: { courseId: course.id, title: section.title, summary, body: section.body, position, published: !spec.createIfMissing, sourceManaged: true }
+        });
+        lessonId = createdLesson.id;
+      } else if (canUpdateLesson && (existing.title !== section.title || existing.summary !== summary || existing.body !== section.body)) {
+        await prisma.lesson.update({
+          where: { id: existing.id },
+          data: { title: section.title, summary, body: section.body }
+        });
+      }
+      if (!lessonId) throw new Error(`Could not resolve imported lesson ID for ${course.slug} position ${position}`);
+
       const title = `${section.title} — knowledge check`;
       const description = "Lesson-specific formative assessment with content-derived answer keys and explanations.";
       const assessmentQuestions = buildAssessmentQuestions(section, sections);
       const currentQuiz = existing?.quiz;
-      const currentQuestions = currentQuiz?.questions || [];
-      const quizIsCurrent = Boolean(
-        currentQuiz && currentQuiz.title === title && currentQuiz.description === description &&
-        currentQuiz.published === !spec.createIfMissing && currentQuiz.passingScore === 80 &&
-        currentQuestions.length === assessmentQuestions.length &&
-        assessmentQuestions.every((question, index) => {
-          const current = currentQuestions[index];
-          return current && current.position === index + 1 && current.prompt === question.prompt &&
-            JSON.stringify(current.options) === JSON.stringify(question.options) &&
-            current.correctAnswer === question.answer && current.explanation === question.explanation && current.points === 2;
-        })
-      );
-      if (!quizIsCurrent) {
-        const lessonQuiz = await prisma.quiz.upsert({
-          where: { lessonId: lesson.id },
-          update: { title, description, published: !spec.createIfMissing, passingScore: 80 },
-          create: { courseId: course.id, lessonId: lesson.id, title, description, published: !spec.createIfMissing, passingScore: 80 }
+      let lessonQuizId = currentQuiz?.id;
+      const lessonHasActivity = Boolean(existing &&
+        (existing._count.progress > 0 || existing._count.evidence > 0 || existing._count.mastery > 0));
+      const canUpdateQuiz = !currentQuiz || (!lessonHasActivity && currentQuiz.sourceManaged && currentQuiz._count.attempts === 0);
+      if (!currentQuiz) {
+        const createdQuiz = await prisma.quiz.create({
+          data: { courseId: course.id, lessonId, title, description, published: !spec.createIfMissing, passingScore: 80, sourceManaged: true }
         });
+        lessonQuizId = createdQuiz.id;
+      } else if (canUpdateQuiz && (currentQuiz.title !== title || currentQuiz.description !== description || currentQuiz.passingScore !== 80)) {
+        await prisma.quiz.update({
+          where: { id: currentQuiz.id },
+          data: { title, description, passingScore: 80 }
+        });
+      }
+
+      if (lessonQuizId && canUpdateQuiz) {
+        const currentByPosition = new Map((currentQuiz?.questions || []).map(question => [question.position, question]));
         for (let questionIndex = 0; questionIndex < assessmentQuestions.length; questionIndex++) {
           const question = assessmentQuestions[questionIndex];
-          const position = questionIndex + 1;
-          await prisma.quizQuestion.upsert({
-            where: { quizId_position: { quizId: lessonQuiz.id, position } },
-            update: { prompt: question.prompt, options: question.options, correctAnswer: question.answer, explanation: question.explanation, points: 2 },
-            create: { quizId: lessonQuiz.id, prompt: question.prompt, options: question.options, correctAnswer: question.answer, explanation: question.explanation, points: 2, position }
-          });
-        }
-        if (spec.createIfMissing) {
-          await prisma.quizQuestion.deleteMany({ where: { quizId: lessonQuiz.id, position: { gt: assessmentQuestions.length } } });
+          const questionPosition = questionIndex + 1;
+          const current = currentByPosition.get(questionPosition);
+          if (current && (!current.sourceManaged || current._count.answers > 0)) continue;
+          const same = current && current.prompt === question.prompt &&
+            JSON.stringify(current.options) === JSON.stringify(question.options) &&
+            current.correctAnswer === question.answer && current.explanation === question.explanation && current.points === 2;
+          if (same) continue;
+          if (current) {
+            await prisma.quizQuestion.update({
+              where: { id: current.id },
+              data: { prompt: question.prompt, options: question.options, correctAnswer: question.answer, explanation: question.explanation, points: 2 }
+            });
+          } else {
+            await prisma.quizQuestion.create({
+              data: { quizId: lessonQuizId, prompt: question.prompt, options: question.options, correctAnswer: question.answer, explanation: question.explanation, points: 2, position: questionPosition, sourceManaged: true }
+            });
+          }
         }
       }
     }
     if (spec.createIfMissing) {
       const courseQuizTitle = `${course.title} — Course Mastery Check`;
-      let courseQuiz = await prisma.quiz.findFirst({ where: { courseId: course.id, lessonId: null, title: courseQuizTitle } });
+      let courseQuiz = await prisma.quiz.findFirst({ where: { courseId: course.id, lessonId: null, sourceManaged: true }, include: { _count: { select: { attempts: true } } } });
+      if (!courseQuiz) {
+        courseQuiz = await prisma.quiz.findFirst({ where: { courseId: course.id, lessonId: null, title: courseQuizTitle }, include: { _count: { select: { attempts: true } } } });
+      }
       if (!courseQuiz) {
         courseQuiz = await prisma.quiz.create({
-          data: { courseId: course.id, title: courseQuizTitle, description: "Course-wide formative assessment for the supplemental pathway.", published: false, passingScore: 80 }
+          data: { courseId: course.id, title: courseQuizTitle, description: "Course-wide formative assessment for the supplemental pathway.", published: false, passingScore: 80, sourceManaged: true },
+          include: { _count: { select: { attempts: true } } }
         });
-      } else {
-        courseQuiz = await prisma.quiz.update({ where: { id: courseQuiz.id }, data: { published: false, passingScore: 80 } });
+      } else if (courseQuiz.sourceManaged && courseQuiz._count.attempts === 0 &&
+        (courseQuiz.title !== courseQuizTitle || courseQuiz.description !== "Course-wide formative assessment for the supplemental pathway." || courseQuiz.passingScore !== 80)) {
+        courseQuiz = await prisma.quiz.update({
+          where: { id: courseQuiz.id },
+          data: { title: courseQuizTitle, description: "Course-wide formative assessment for the supplemental pathway.", passingScore: 80 },
+          include: { _count: { select: { attempts: true } } }
+        });
       }
       const questions = spec.slug === "language-french-a1" ? [
         { prompt: "Which form is generally appropriate when first addressing an unfamiliar adult in a formal setting?", answer: "Use vous unless the context indicates otherwise.", explanation: "Vous is commonly used for respectful singular address and plural address; local conventions still matter.", wrong: ["Always use tu with adults.", "Use il or elle as a form of address.", "Avoid pronouns and omit all greetings."] },
@@ -403,17 +425,29 @@ async function main() {
         { prompt: "What does a missing chain-of-custody acknowledgement establish?", answer: "A documentation gap that requires investigation and corroboration.", explanation: "A missing acknowledgement is not by itself proof of tampering, intrusion or disclosure.", wrong: ["It proves a back door was installed.", "It proves a named person altered the evidence.", "It proves no one handled the evidence."] },
         { prompt: "What is the strongest reporting practice when evidence supports multiple explanations?", answer: "State observations, competing hypotheses, limitations and unresolved questions.", explanation: "A defensible report must not claim more than the evidence and method support.", wrong: ["Remove contradictory observations.", "State attribution as certain from one log entry.", "Hide tool versions and acquisition methods."] }
       ];
-      for (let i = 0; i < questions.length; i++) {
-        const q = questions[i];
-        const options = [q.answer, ...q.wrong];
-        await prisma.quizQuestion.upsert({
-          where: { quizId_position: { quizId: courseQuiz.id, position: i + 1 } },
-          update: { prompt: q.prompt, options, correctAnswer: q.answer, explanation: q.explanation, points: 2 },
-          create: { quizId: courseQuiz.id, prompt: q.prompt, options, correctAnswer: q.answer, explanation: q.explanation, points: 2, position: i + 1 }
+      if (courseQuiz.sourceManaged && courseQuiz._count.attempts === 0) {
+        const currentCourseQuestions = await prisma.quizQuestion.findMany({
+          where: { quizId: courseQuiz.id },
+          select: { id: true, position: true, prompt: true, options: true, correctAnswer: true, explanation: true, points: true, sourceManaged: true, _count: { select: { answers: true } } }
         });
+        const currentCourseQuestionsByPosition = new Map(currentCourseQuestions.map(question => [question.position, question]));
+        for (let i = 0; i < questions.length; i++) {
+          const q = questions[i];
+          const options = [q.answer, ...q.wrong];
+          const position = i + 1;
+          const current = currentCourseQuestionsByPosition.get(position);
+          if (current && (!current.sourceManaged || current._count.answers > 0)) continue;
+          const same = current && current.prompt === q.prompt && JSON.stringify(current.options) === JSON.stringify(options) &&
+            current.correctAnswer === q.answer && current.explanation === q.explanation && current.points === 2;
+          if (same) continue;
+          if (current) {
+            await prisma.quizQuestion.update({ where: { id: current.id }, data: { prompt: q.prompt, options, correctAnswer: q.answer, explanation: q.explanation, points: 2 } });
+          } else {
+            await prisma.quizQuestion.create({ data: { quizId: courseQuiz.id, prompt: q.prompt, options, correctAnswer: q.answer, explanation: q.explanation, points: 2, position, sourceManaged: true } });
+          }
+        }
       }
-      await prisma.quizQuestion.deleteMany({ where: { quizId: courseQuiz.id, position: { gt: questions.length } } });
-      const existingAssignment = await prisma.assignment.findFirst({ where: { courseId: course.id } });
+      const existingAssignment = await prisma.assignment.findFirst({ where: { courseId: course.id }, include: { _count: { select: { submissions: true } } } });
       if (!existingAssignment) {
         await prisma.assignment.create({
           data: {
@@ -421,14 +455,19 @@ async function main() {
             title: `${course.title} — Applied Learning Portfolio`,
             instructions: spec.assignmentInstructions || "Submit a portfolio demonstrating the course learning outcomes, with methods, evidence, reflection and limitations.",
             maxPoints: 100,
-            published: false
+            published: false,
+            sourceManaged: true
           }
         });
-      } else {
-        await prisma.assignment.update({
-          where: { id: existingAssignment.id },
-          data: { instructions: spec.assignmentInstructions || existingAssignment.instructions, published: false }
-        });
+      } else if (existingAssignment.sourceManaged && existingAssignment._count.submissions === 0) {
+        const title = `${course.title} — Applied Learning Portfolio`;
+        const instructions = spec.assignmentInstructions || existingAssignment.instructions;
+        if (existingAssignment.title !== title || existingAssignment.instructions !== instructions) {
+          await prisma.assignment.update({
+            where: { id: existingAssignment.id },
+            data: { title, instructions }
+          });
+        }
       }
     }
     total += sections.length;
