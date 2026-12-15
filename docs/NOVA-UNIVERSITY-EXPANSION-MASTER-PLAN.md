@@ -200,6 +200,15 @@ Both reviews must identify evidence, severity, required correction and retest ou
 5. **University-wide continuation:** implement and review the research-skills spine, discipline-specific practical-lab inventory, student advising/success and career-literacy services, plus feasibility studies for any additional faculties. These are separate workstreams and are not complete merely because the current platform has course catalogues or pathways.
 6. **Production release:** only after all applicable gates are evidenced, rerun CI on the exact release candidate, complete staging/production smoke tests, confirm backup and rollback readiness, and obtain explicit owner release approval.
 
+### University-wide capability workstreams added 2026-12-15
+
+- Added `docs/academic-reviews/NOVA-PRACTICAL-LAB-INVENTORY-AND-RELEASE-GATES-2026-12-15.md`. It distinguishes integrated interactive components, reproducible synthetic labs, guided simulations and proposed practicals across all nine faculties. It records the current Computer Science interactive component inventory and makes physical, hazardous, participant-based and specialist forensic activities conditional on validated datasets, supervision, safety and review.
+- Added `docs/academic-reviews/NOVA-STUDENT-SUCCESS-ADVISING-AND-CAREER-FRAMEWORK-2026-12-15.md`. It defines the learner journey, real staff roles, academic advising, support, accessibility, safeguarding, records correction, appeals, career development, privacy and service-level evidence. It explicitly does not claim Nova has staffed those roles or guaranteed response times.
+- Replaced generic shared course-wide mastery questions in the four supplemental pathways with six course-specific questions each (French, MSA Arabic, Standard Mandarin and Digital Forensics). The importer reconciles stale question positions; the static audit checks that each bank has distinct prompts, answers, explanations and distractors.
+- Strengthened the existing 40-pack course-assessment audit to check duplicate prompts/options, keyed answers and explanation quality in addition to question count and structure.
+- Sampled and verified Arabic, French, Mandarin and forensic study resources. Replaced the broken/generic Mandarin links with MIT 21G.101 Chinese I and Yale CHNS 1100/1200; added Yale's Chinese listening resource. Links are for study, not permission to redistribute third-party content.
+- Gmail delivery records were checked: 13 outreach messages have Sent records; one original CIUG address returned DNS NXDOMAIN and was not delivered. Follow-up requests went to the University of Ghana School of Languages and Confucius Institute at UCC. Twelve messages have no returned delivery-failure notice as of this review; no expert acceptance has been received.
+
 ### Verified boundaries
 - No changes have been merged to `main`, imported into production or exposed to students.
 - New supplemental pathways remain unpublished.
