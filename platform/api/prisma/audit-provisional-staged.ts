@@ -32,6 +32,16 @@ const validQuestion = question => {
     options.includes(question.correctAnswer);
 };
 
+const validLessonQuestion = question => {
+  const options = Array.isArray(question.options) ? question.options.map(option => String(option).trim()) : [];
+  return question.prompt.trim().length >= 10 &&
+    question.correctAnswer.trim().length >= 2 &&
+    question.explanation.trim().length >= 1 &&
+    options.length >= 3 &&
+    new Set(options.map(option => option.toLowerCase())).size === options.length &&
+    options.includes(question.correctAnswer);
+};
+
 try {
   const courses = await prisma.course.findMany({
     where: { slug: { in: slugs } },
