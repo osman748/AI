@@ -144,3 +144,30 @@ The initial course-wide mastery check used the same three generic questions for 
 - No-response is not a refusal and must not trigger a paid proposal. Use a reasonable, courteous follow-up interval and maintain status separately from acceptance.
 - The earlier reply to Dr. Kaiza asked about fees as part of its scope clarification before this volunteer-first instruction was received. Future correspondence will follow the new sequence; if needed, clarify that paid arrangements are only to be discussed if voluntary participation is not possible.
 - A Gmail HTTP 429 rate-limit response interrupted the latest inbox/follow-up attempt. No follow-up messages were sent in that attempt. Do not mark any recipient as followed up until Gmail confirms a sent message. Retry when the mail service is available.
+
+
+## Additional international outreach — sent 2026-12-15
+
+The following volunteer-first invitations were submitted through Gmail to public institutional contact addresses. A Sent record confirms submission from the project account only; it does not confirm delivery, reading, willingness, acceptance or completed review. Delivery-status checks and replies remain pending.
+
+| Scope | Recipient / institution | Public source | Sent status |
+|---|---|---|---|
+| Computer Science / Software Engineering | Department of Computer Science, University of New Mexico — csinfo@cs.unm.edu | https://cs.unm.edu/directory/ | Sent; awaiting delivery/reply check |
+| Digital forensics | Lou Chitkushev, Boston University — ltc@bu.edu | https://www.bu.edu/csmet/profile/lou-chitkushev/ | Sent; awaiting delivery/reply check |
+| Digital forensics practitioner | Josh Brunty, Marshall University — josh.brunty@marshall.edu | https://www.marshall.edu/cecs/profile/dr-josh-brunty/ | Sent; awaiting delivery/reply check |
+| Digital forensics / mobile and IoT | Gokila Dorai, Augusta University — GDORAI@augusta.edu | https://www.augusta.edu/faculty/directory/view.php?id=GDORAI | Sent; awaiting delivery/reply check |
+| Digital forensics | Hanno Langweg, Norwegian University of Science and Technology — hanno.langweg@ntnu.no | https://www.ntnu.edu/iik/digital_forensics | Sent; awaiting delivery/reply check |
+| French applied linguistics | Valerie Lambert, NC State University — vawust@ncsu.edu | https://chass.ncsu.edu/group/wlc/wlc-faculty-members/fll-french/ | Sent; awaiting delivery/reply check |
+| Modern Standard Arabic | Mohammad T. Alhawary, University of Michigan — abuamr@umich.edu | https://lsa.umich.edu/middleeast/people/faculty/abuamr.html | Sent; awaiting delivery/reply check |
+| Mandarin language pedagogy | Zhaole Yang, Leiden University — z.yang@hum.leidenuniv.nl | https://www.universiteitleiden.nl/en/staffmembers/zhaole-yang | Sent; awaiting delivery/reply check |
+| Mathematical Sciences | KNUST Department of Mathematics — info@math.knust.edu.gh | https://math.knust.edu.gh/node/38 | Sent; awaiting delivery/reply check |
+| Physics | KNUST Department of Physics — head.physics@knust.edu.gh | https://physics.knust.edu.gh/about/contact-us | Sent; awaiting delivery/reply check |
+| Chemistry | KNUST Department of Chemistry — chemistry@knust.edu.gh | https://chemistry.knust.edu.gh/ | Sent; awaiting delivery/reply check |
+| Biological Sciences | J. N. Hogarh, KNUST — jnhogarh.cos@knust.edu.gh | https://tab.knust.edu.gh/directory/academic/j-n-hogarh | Sent; awaiting delivery/reply check |
+| Biochemistry / Biotechnology | KNUST Department of Biochemistry & Biotechnology — bbt.sci@gmail.com | https://biochemistry.knust.edu.gh/about-us | Sent; awaiting delivery/reply check |
+
+The five forensic/CS requests and the three language requests were tailored to the relevant specialisms. All requests ask whether the recipient would be willing to volunteer and, if not the correct contact, whether they can nominate an appropriate colleague. No fees, commercial terms, deadlines or endorsements were proposed or accepted.
+
+### Additional invitations not sent
+
+Gmail returned HTTP 429 after the thirteenth successful send. The following invitations were therefore not submitted and must not be marked sent until a later Gmail confirmation: KNUST Civil & Geo Engineering, Electrical & Computer Engineering, Mechanical Engineering and Chemical Engineering; University of Ghana School of Arts, School of Social Sciences and Business School; and Ghana privacy-law specialist Dr. Sena Afua Dei-Tutu. These remain sourced leads only.
