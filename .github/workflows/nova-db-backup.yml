@@ -4,13 +4,20 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "17 2 * * 0"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/nova-db-backup.yml"
 
 permissions:
   contents: read
 
+concurrency:
+  group: nova-production-database-backup
+  cancel-in-progress: false
+
 jobs:
   backup:
-    if: ${{ vars.NOVA_BACKUP_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
