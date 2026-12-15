@@ -1,0 +1,176 @@
+name: Nova provisional curriculum release after Neon quota reset
+
+on:
+  schedule:
+    # Neon Free data-transfer allowance resets at the start of the month.
+    # Retry during the first seven days; successful release marks the authorization complete.
+    - cron: "15 0 1-7 1 *"
+  workflow_dispatch:
+    inputs:
+      confirm_production_import:
+        description: "Type IMPORT only after the free-tier quota reset and snapshot check"
+        required: true
+        type: choice
+        options:
+          - NO
+          - IMPORT
+        default: NO
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nova-production-curriculum-release
+  cancel-in-progress: false
+
+jobs:
+  import-and-audit:
+    if: ${{ github.event_name == 'schedule' || inputs.confirm_production_import == 'IMPORT' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: platform/api
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: platform/api/package-lock.json
+
+      - name: Validate one-time owner authorization and reset date
+        id: release-gate
+        working-directory: .
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          CONFIRM_PRODUCTION_IMPORT: ${{ inputs.confirm_production_import }}
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const marker = JSON.parse(fs.readFileSync("docs/curriculum/PROVISIONAL-RELEASE-2026-12-15.json", "utf8"));
+            if (marker.releaseStatus !== "approved_pending_quota_reset") {
+              console.log("Release authorization is already completed or inactive; no database action will run.");
+              fs.appendFileSync(process.env.GITHUB_OUTPUT, "should_release=false\\n");
+              process.exit(0);
+            }
+            if (marker.ownerAuthorized !== true) throw new Error("Missing explicit owner authorization.");
+            if (marker.expectedPublishedCourses !== 87 || marker.newSupplementalCourses !== 19 || marker.languageCourses !== 18 || marker.dailyLanguageLessons !== 360) {
+              throw new Error("Release marker inventory does not match the audited release scope.");
+            }
+            if (marker.productionSnapshot?.status !== "ready" || marker.productionSnapshot?.branchId !== "br-soft-bird-bdveqj81") {
+              throw new Error("The pre-release Neon snapshot branch is not recorded as ready.");
+            }
+            if (Date.now() < Date.parse(marker.notBefore)) {
+              console.log("Neon Free data-transfer reset window has not begun; no database action will run.");
+              fs.appendFileSync(process.env.GITHUB_OUTPUT, "should_release=false\\n");
+              process.exit(0);
+            }
+            if (process.env.EVENT_NAME === "workflow_dispatch" && process.env.CONFIRM_PRODUCTION_IMPORT !== "IMPORT") {
+              throw new Error("Manual production import requires the explicit IMPORT confirmation.");
+            }
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "should_release=true\\n");
+            console.log("Owner authorization, snapshot record, course inventory and reset date validated.");
+          '
+
+      - name: Validate production database secret without printing it
+        if: steps.release-gate.outputs.should_release == 'true'
+        env:
+          DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
+        run: |
+          node --input-type=module -e '
+            const value = process.env.DATABASE_URL;
+            if (!value) throw new Error("Missing GitHub Actions secret NOVA_PRODUCTION_DATABASE_URL.");
+            const hostname = new URL(value).hostname;
+            if (!hostname.endsWith(".neon.tech")) throw new Error("Refusing production curriculum release: DATABASE_URL is not a Neon endpoint.");
+            console.log("Production database secret is present and has a Neon hostname. Secret value was not printed.");
+          '
+
+      - name: Install API dependencies
+        if: steps.release-gate.outputs.should_release == 'true'
+        run: npm install --include=dev
+
+      - name: Generate Prisma client
+        if: steps.release-gate.outputs.should_release == 'true'
+        env:
+          DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
+        run: npx prisma generate
+
+      - name: Confirm production database is accepting connections
+        if: steps.release-gate.outputs.should_release == 'true'
+        env:
+          DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
+        run: |
+          node --input-type=module -e '
+            import { PrismaClient } from "@prisma/client";
+            const prisma = new PrismaClient();
+            try {
+              await prisma.$queryRaw`SELECT 1`;
+              console.log("Production database connection succeeded after the quota-reset gate.");
+            } finally {
+              await prisma.$disconnect();
+            }
+          '
+
+      - name: Preflight instructor ownership and learner activity
+        if: steps.release-gate.outputs.should_release == 'true'
+        env:
+          DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
+        run: npm run db:preflight-provisional-release
+
+      - name: Stage provisional curriculum
+        if: steps.release-gate.outputs.should_release == 'true'
+        env:
+          DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
+        run: npm run db:import-curricula
+
+      - name: Audit staged supplemental curriculum
+        if: steps.release-gate.outputs.should_release == 'true'
+        env:
+          DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
+        run: npm run db:audit-provisional-staged
+
+      - name: Atomically publish provisional curriculum
+        if: steps.release-gate.outputs.should_release == 'true'
+        env:
+          DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
+        run: npm run db:publish-provisional-curricula
+
+      - name: Audit published curriculum
+        if: steps.release-gate.outputs.should_release == 'true'
+        env:
+          DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
+        run: npm run db:audit-curricula
+
+      - name: Mark one-time release complete
+        if: success() && steps.release-gate.outputs.should_release == 'true'
+        uses: actions/github-script@v7
+        env:
+          RELEASE_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        with:
+          script: |
+            const path = "docs/curriculum/PROVISIONAL-RELEASE-2026-12-15.json";
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const { data: file } = await github.rest.repos.getContent({ owner, repo, path, ref: "main" });
+            const marker = JSON.parse(Buffer.from(file.content, "base64").toString("utf8"));
+            if (marker.releaseStatus !== "approved_pending_quota_reset") {
+              core.info("Release marker is no longer pending; no update required.");
+              return;
+            }
+            marker.releaseStatus = "published";
+            marker.publishedAt = new Date().toISOString();
+            marker.workflowRunUrl = process.env.RELEASE_RUN_URL;
+            await github.rest.repos.createOrUpdateFileContents({
+              owner,
+              repo,
+              path,
+              branch: "main",
+              sha: file.sha,
+              message: "Mark Nova provisional curriculum release complete",
+              content: Buffer.from(JSON.stringify(marker, null, 2) + "\n").toString("base64")
+            });
+            core.info("Release marker updated after successful production import and audit.");

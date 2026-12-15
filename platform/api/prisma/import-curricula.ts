@@ -39,15 +39,25 @@ const courses: Array<{ year: number; slug: string; files: string[]; mode: "day";
   { year: 2, slug: "arts-humanities-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Arts & Humanities" },
   { year: 2, slug: "social-sciences-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Social Sciences" },
   { year: 2, slug: "business-management-year-2", files: ["lessons/interdisciplinary/year-2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Business & Management" },
-  { year: 1, slug: "language-french-a1", files: ["lessons/languages/french-a1/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "French — Beginner A1-aligned Foundation", description: "A 20-session beginner French programme covering pronunciation, interaction, grammar, listening, reading, writing and intercultural awareness. Internal learning pathway; not an external CEFR certificate.", createIfMissing: true, assignmentInstructions: "Submit a beginner French portfolio containing a reviewed pronunciation recording, a short spoken introduction, a listening-comprehension grid, a reading response and a 60–80 word written message. Include a reflection identifying strengths and next steps. Use only approved audio and do not submit sensitive personal information. Rubric: listening 20, speaking 20, reading 20, writing 20, language in context 10, portfolio/reflection 10." },
-  { year: 2, slug: "language-french-a2", files: ["lessons/languages/french-a2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "French — Elementary A2 Progression", description: "A 20-session elementary French pathway aligned to selected CEFR A2 communicative outcomes. Develops routine interaction, past and future reference, everyday transactions and short connected writing. Internal learning pathway; not an external CEFR examination or certificate.", createIfMissing: true, assignmentInstructions: "Submit an A2-aligned four-skill portfolio: a reviewed listening task, a recorded spoken task with transcript, a reading analysis, a level-appropriate written text, and a mediation or interaction task. Include source attribution, revision notes and a reflection on strengths and next steps. Use only licensed or teacher-approved audio and fictional/non-sensitive personal details. Rubric: listening 20, speaking 20, reading 20, writing 20, interaction/mediation 10, accuracy and register 10, reflection and portfolio 10. Internal pathway evidence only; not an official CEFR certificate." },
-  { year: 3, slug: "language-french-b1", files: ["lessons/languages/french-b1/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "French — Independent B1 Progression", description: "A 20-session intermediate French pathway aligned to selected CEFR B1 outcomes: independent interaction, connected narration, explanation, opinion and practical problem solving. Internal learning pathway; not an external CEFR examination or certificate.", createIfMissing: true, assignmentInstructions: "Submit a B1-aligned four-skill portfolio: a reviewed listening task, a recorded spoken task with transcript, a reading analysis, a level-appropriate written text, and a mediation or interaction task. Include source attribution, revision notes and a reflection on strengths and next steps. Use only licensed or teacher-approved audio and fictional/non-sensitive personal details. Rubric: listening 20, speaking 20, reading 20, writing 20, interaction/mediation 10, accuracy and register 10, reflection and portfolio 10. Internal pathway evidence only; not an official CEFR certificate." },
-  { year: 4, slug: "language-french-b2", files: ["lessons/languages/french-b2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "French — Upper-Intermediate B2 Progression", description: "A 20-session upper-intermediate French pathway aligned to selected CEFR B2 outcomes: sustained interaction, nuanced argument, synthesis and clear professional/academic communication. Internal learning pathway; not an external CEFR examination or certificate.", createIfMissing: true, assignmentInstructions: "Submit a B2-aligned four-skill portfolio: a reviewed listening task, a recorded spoken task with transcript, a reading analysis, a level-appropriate written text, and a mediation or interaction task. Include source attribution, revision notes and a reflection on strengths and next steps. Use only licensed or teacher-approved audio and fictional/non-sensitive personal details. Rubric: listening 20, speaking 20, reading 20, writing 20, interaction/mediation 10, accuracy and register 10, reflection and portfolio 10. Internal pathway evidence only; not an official CEFR certificate." },
-  { year: 5, slug: "language-french-c1", files: ["lessons/languages/french-c1/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "French — Advanced C1 Progression", description: "A 20-session advanced French pathway aligned to selected CEFR C1 outcomes: flexible academic/professional discourse, critical synthesis, precise register control and complex argument. Internal learning pathway; not an external CEFR examination or certificate.", createIfMissing: true, assignmentInstructions: "Submit a C1-aligned four-skill portfolio: a reviewed listening task, a recorded spoken task with transcript, a reading analysis, a level-appropriate written text, and a mediation or interaction task. Include source attribution, revision notes and a reflection on strengths and next steps. Use only licensed or teacher-approved audio and fictional/non-sensitive personal details. Rubric: listening 20, speaking 20, reading 20, writing 20, interaction/mediation 10, accuracy and register 10, reflection and portfolio 10. Internal pathway evidence only; not an official CEFR certificate." },
-  { year: 6, slug: "language-french-c2", files: ["lessons/languages/french-c2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "French — Proficient C2 Progression", description: "A 20-session proficient French pathway aligned to selected CEFR C2 outcomes: precise comprehension, nuanced expression, genre mastery, critical synthesis and sophisticated mediation. Internal learning pathway; not an external CEFR examination or certificate.", createIfMissing: true, assignmentInstructions: "Submit a C2-aligned four-skill portfolio: a reviewed listening task, a recorded spoken task with transcript, a reading analysis, a level-appropriate written text, and a mediation or interaction task. Include source attribution, revision notes and a reflection on strengths and next steps. Use only licensed or teacher-approved audio and fictional/non-sensitive personal details. Rubric: listening 20, speaking 20, reading 20, writing 20, interaction/mediation 10, accuracy and register 10, reflection and portfolio 10. Internal pathway evidence only; not an official CEFR certificate." },
-  { year: 1, slug: "language-arabic-msa", files: ["lessons/languages/arabic-msa/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "Arabic — Modern Standard Arabic Foundation", description: "A 20-session MSA foundation programme covering Arabic script, reading, pronunciation, core grammar, listening, interaction and writing. Dialect proficiency is a separate pathway.", createIfMissing: true, assignmentInstructions: "Submit an MSA foundation portfolio containing a letter-form recognition sheet, a short reading recording, a listening grid, a structured dialogue and a 5–7 sentence written profile. Demonstrate right-to-left script handling and explain one difference between MSA and a named spoken dialect. Use fictional or non-sensitive personal details. Rubric: script/reading 25, listening 20, interaction 15, writing 20, language in context 10, portfolio 10." },
-  { year: 1, slug: "language-mandarin-beginner", files: ["lessons/languages/mandarin-beginner/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "Mandarin Chinese — Beginner Foundation", description: "A 20-session Standard Mandarin beginner programme covering Pinyin, tones, basic communication, character recognition, reading and writing. Not an HSK-aligned or certified course.", createIfMissing: true, assignmentInstructions: "Submit a beginner Mandarin portfolio containing a tone-practice recording, a short spoken dialogue, a listening grid, a Pinyin-supported reading response, a character notebook and a short written introduction. Show tone awareness and distinguish Pinyin from character literacy. Rubric: listening/tone 25, speaking 25, reading/characters 20, writing 20, vocabulary/grammar 10." },
-  { year: 6, slug: "cs-digital-forensics-foundation", files: ["lessons/computer-science/digital-forensics/DAILY-CURRICULUM.md"], mode: "day", discipline: "Computer Science", title: "Digital Forensics and Incident Investigation", description: "A 20-session Computer Science specialisation in lawful evidence handling, endpoint, file-system, network, memory, mobile and cloud investigation, incident response, hypothesis testing and forensic reporting. Practical publication requires practitioner and legal/privacy approval.", createIfMissing: true, assignmentInstructions: "Using only the instructor-provided synthetic case dataset, submit an authorisation/scope record, evidence register, chain-of-custody log, hash manifest, tool/version manifest, reproducible examination notes, timeline with time-zone caveats, competing-hypothesis matrix, balanced forensic report and oral defence. Do not examine personal devices/accounts or third-party systems. Rubric: authority and evidence handling 15, technical examination 25, source correlation 15, reproducibility 15, balanced analysis and limitations 15, reporting and defence 15." }
+  { year: 1, slug: "language-french-a1", files: ["lessons/languages/french-a1/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "French — Beginner A1-aligned Foundation", description: "PROVISIONAL — external review pending. A 20-session beginner French programme covering pronunciation, interaction, grammar, listening, reading, writing and intercultural awareness. Internal learning pathway; not an external CEFR certificate.", createIfMissing: true, assignmentInstructions: "Submit a beginner French portfolio containing a reviewed pronunciation recording, a short spoken introduction, a listening-comprehension grid, a reading response and a 60–80 word written message. Include a reflection identifying strengths and next steps. Use only approved audio and do not submit sensitive personal information. Rubric: listening 20, speaking 20, reading 20, writing 20, language in context 10, portfolio/reflection 10." },
+  { year: 2, slug: "language-french-a2", files: ["lessons/languages/french-a2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "French — Elementary A2 Progression", description: "PROVISIONAL — external review pending. A 20-session elementary French pathway aligned to selected CEFR A2 communicative outcomes. Develops routine interaction, past and future reference, everyday transactions and short connected writing. Internal learning pathway; not an external CEFR examination or certificate.", createIfMissing: true, assignmentInstructions: "Submit an A2-aligned four-skill portfolio: a reviewed listening task, a recorded spoken task with transcript, a reading analysis, a level-appropriate written text, and a mediation or interaction task. Include source attribution, revision notes and a reflection on strengths and next steps. Use only licensed or teacher-approved audio and fictional/non-sensitive personal details. Rubric: listening 20, speaking 20, reading 20, writing 20, interaction/mediation 10, accuracy and register 10, reflection and portfolio 10. Internal pathway evidence only; not an official CEFR certificate." },
+  { year: 3, slug: "language-french-b1", files: ["lessons/languages/french-b1/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "French — Independent B1 Progression", description: "PROVISIONAL — external review pending. A 20-session intermediate French pathway aligned to selected CEFR B1 outcomes: independent interaction, connected narration, explanation, opinion and practical problem solving. Internal learning pathway; not an external CEFR examination or certificate.", createIfMissing: true, assignmentInstructions: "Submit a B1-aligned four-skill portfolio: a reviewed listening task, a recorded spoken task with transcript, a reading analysis, a level-appropriate written text, and a mediation or interaction task. Include source attribution, revision notes and a reflection on strengths and next steps. Use only licensed or teacher-approved audio and fictional/non-sensitive personal details. Rubric: listening 20, speaking 20, reading 20, writing 20, interaction/mediation 10, accuracy and register 10, reflection and portfolio 10. Internal pathway evidence only; not an official CEFR certificate." },
+  { year: 4, slug: "language-french-b2", files: ["lessons/languages/french-b2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "French — Upper-Intermediate B2 Progression", description: "PROVISIONAL — external review pending. A 20-session upper-intermediate French pathway aligned to selected CEFR B2 outcomes: sustained interaction, nuanced argument, synthesis and clear professional/academic communication. Internal learning pathway; not an external CEFR examination or certificate.", createIfMissing: true, assignmentInstructions: "Submit a B2-aligned four-skill portfolio: a reviewed listening task, a recorded spoken task with transcript, a reading analysis, a level-appropriate written text, and a mediation or interaction task. Include source attribution, revision notes and a reflection on strengths and next steps. Use only licensed or teacher-approved audio and fictional/non-sensitive personal details. Rubric: listening 20, speaking 20, reading 20, writing 20, interaction/mediation 10, accuracy and register 10, reflection and portfolio 10. Internal pathway evidence only; not an official CEFR certificate." },
+  { year: 5, slug: "language-french-c1", files: ["lessons/languages/french-c1/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "French — Advanced C1 Progression", description: "PROVISIONAL — external review pending. A 20-session advanced French pathway aligned to selected CEFR C1 outcomes: flexible academic/professional discourse, critical synthesis, precise register control and complex argument. Internal learning pathway; not an external CEFR examination or certificate.", createIfMissing: true, assignmentInstructions: "Submit a C1-aligned four-skill portfolio: a reviewed listening task, a recorded spoken task with transcript, a reading analysis, a level-appropriate written text, and a mediation or interaction task. Include source attribution, revision notes and a reflection on strengths and next steps. Use only licensed or teacher-approved audio and fictional/non-sensitive personal details. Rubric: listening 20, speaking 20, reading 20, writing 20, interaction/mediation 10, accuracy and register 10, reflection and portfolio 10. Internal pathway evidence only; not an official CEFR certificate." },
+  { year: 6, slug: "language-french-c2", files: ["lessons/languages/french-c2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "French — Proficient C2 Progression", description: "PROVISIONAL — external review pending. A 20-session proficient French pathway aligned to selected CEFR C2 outcomes: precise comprehension, nuanced expression, genre mastery, critical synthesis and sophisticated mediation. Internal learning pathway; not an external CEFR examination or certificate.", createIfMissing: true, assignmentInstructions: "Submit a C2-aligned four-skill portfolio: a reviewed listening task, a recorded spoken task with transcript, a reading analysis, a level-appropriate written text, and a mediation or interaction task. Include source attribution, revision notes and a reflection on strengths and next steps. Use only licensed or teacher-approved audio and fictional/non-sensitive personal details. Rubric: listening 20, speaking 20, reading 20, writing 20, interaction/mediation 10, accuracy and register 10, reflection and portfolio 10. Internal pathway evidence only; not an official CEFR certificate." },
+  { year: 1, slug: "language-arabic-msa", files: ["lessons/languages/arabic-msa/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "Arabic — Modern Standard Arabic A1 Foundation", description: "PROVISIONAL — external review pending. A 20-session MSA A1 foundation covering Arabic script, reading, pronunciation, core grammar, listening, interaction and writing. Dialect proficiency is a separate pathway.", createIfMissing: true, assignmentInstructions: "Submit an MSA foundation portfolio containing a letter-form recognition sheet, a short reading recording, a listening grid, a structured dialogue and a 5–7 sentence written profile. Demonstrate right-to-left script handling and explain one difference between MSA and a named spoken dialect. Use fictional or non-sensitive personal details. Rubric: script/reading 25, listening 20, interaction 15, writing 20, language in context 10, portfolio 10." },
+  { year: 1, slug: "language-mandarin-beginner", files: ["lessons/languages/mandarin-beginner/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "Mandarin Chinese — A1 Foundation", description: "PROVISIONAL — external review pending. A 20-session Standard Mandarin A1 foundation covering Pinyin, tones, basic communication, character recognition, reading and writing. Not an HSK-aligned or certified course.", createIfMissing: true, assignmentInstructions: "Submit a beginner Mandarin portfolio containing a tone-practice recording, a short spoken dialogue, a listening grid, a Pinyin-supported reading response, a character notebook and a short written introduction. Show tone awareness and distinguish Pinyin from character literacy. Rubric: listening/tone 25, speaking 25, reading/characters 20, writing 20, vocabulary/grammar 10." },
+  { year: 2, slug: "language-arabic-a2", files: ["lessons/languages/arabic-a2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "Arabic — MSA Elementary A2", description: "PROVISIONAL — external review pending. Internal MSA A2 pathway covering everyday formal communication, connected reading and writing, basic morphology and paragraph cohesion. Not a dialect course or an official CEFR certificate.", createIfMissing: true, assignmentInstructions: "Submit an MSA four-skill portfolio with a reading analysis, listening notes from an approved source, a spoken explanation and a formal written text. Include grammar annotations, source citations and a reflection distinguishing MSA from any dialect claims. Rubric: reading 20, listening 20, speaking 20, writing 25, grammar/register 10, reflection 5." },
+  { year: 3, slug: "language-arabic-b1", files: ["lessons/languages/arabic-b1/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "Arabic — MSA Intermediate B1", description: "PROVISIONAL — external review pending. Internal MSA B1 pathway covering independent formal communication, derived morphology, complex sentences, argument and source evaluation. Not a dialect course or an official CEFR certificate.", createIfMissing: true, assignmentInstructions: "Submit an MSA four-skill portfolio with a reading analysis, listening notes from an approved source, a spoken explanation and a formal written text. Include grammar annotations, source citations and a reflection distinguishing MSA from any dialect claims. Rubric: reading 20, listening 20, speaking 20, writing 25, grammar/register 10, reflection 5." },
+  { year: 4, slug: "language-arabic-b2", files: ["lessons/languages/arabic-b2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "Arabic — MSA Upper-Intermediate B2", description: "PROVISIONAL — external review pending. Internal MSA B2 pathway covering complex syntax, formal argument, media analysis, translation and academic communication. Not a dialect course or an official CEFR certificate.", createIfMissing: true, assignmentInstructions: "Submit an MSA four-skill portfolio with a reading analysis, listening notes from an approved source, a spoken explanation and a formal written text. Include grammar annotations, source citations and a reflection distinguishing MSA from any dialect claims. Rubric: reading 20, listening 20, speaking 20, writing 25, grammar/register 10, reflection 5." },
+  { year: 5, slug: "language-arabic-c1", files: ["lessons/languages/arabic-c1/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "Arabic — MSA Advanced C1", description: "PROVISIONAL — external review pending. Internal MSA C1 pathway covering advanced syntactic analysis, scholarly register, research synthesis, translation and discourse critique. Not a dialect course or an official CEFR certificate.", createIfMissing: true, assignmentInstructions: "Submit an MSA four-skill portfolio with a reading analysis, listening notes from an approved source, a spoken explanation and a formal written text. Include grammar annotations, source citations and a reflection distinguishing MSA from any dialect claims. Rubric: reading 20, listening 20, speaking 20, writing 25, grammar/register 10, reflection 5." },
+  { year: 6, slug: "language-arabic-c2", files: ["lessons/languages/arabic-c2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "Arabic — MSA Proficient C2", description: "PROVISIONAL — external review pending. Internal MSA C2 pathway covering editorial mastery, genre control, nuanced argument, literary interpretation and expert-level mediation. Not a dialect course or an official CEFR certificate.", createIfMissing: true, assignmentInstructions: "Submit an MSA four-skill portfolio with a reading analysis, listening notes from an approved source, a spoken explanation and a formal written text. Include grammar annotations, source citations and a reflection distinguishing MSA from any dialect claims. Rubric: reading 20, listening 20, speaking 20, writing 25, grammar/register 10, reflection 5." },
+  { year: 2, slug: "language-mandarin-a2", files: ["lessons/languages/mandarin-a2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "Standard Mandarin — Elementary A2", description: "PROVISIONAL — external review pending. Internal Standard Mandarin A2 pathway covering classifiers, time, aspect, modal verbs, comparisons and everyday written interaction. No HSK or CEFR equivalence is claimed.", createIfMissing: true, assignmentInstructions: "Submit a Standard Mandarin four-skill portfolio with a character-based reading response, listening notes from an approved source, a spoken interaction and a coherent written text. Include tone/Pinyin notes, character evidence, source citations and a register reflection. Rubric: reading/characters 20, listening 20, speaking 20, writing 25, tone/grammar 10, reflection 5." },
+  { year: 3, slug: "language-mandarin-b1", files: ["lessons/languages/mandarin-b1/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "Standard Mandarin — Intermediate B1", description: "PROVISIONAL — external review pending. Internal Standard Mandarin B1 pathway covering aspect contrasts, 把 and 被 constructions, complements, conditionals and independent communication. No HSK or CEFR equivalence is claimed.", createIfMissing: true, assignmentInstructions: "Submit a Standard Mandarin four-skill portfolio with a character-based reading response, listening notes from an approved source, a spoken interaction and a coherent written text. Include tone/Pinyin notes, character evidence, source citations and a register reflection. Rubric: reading/characters 20, listening 20, speaking 20, writing 25, tone/grammar 10, reflection 5." },
+  { year: 4, slug: "language-mandarin-b2", files: ["lessons/languages/mandarin-b2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "Standard Mandarin — Upper-Intermediate B2", description: "PROVISIONAL — external review pending. Internal Standard Mandarin B2 pathway covering complex complements, modality, formal writing, argument, media analysis and translation. No HSK or CEFR equivalence is claimed.", createIfMissing: true, assignmentInstructions: "Submit a Standard Mandarin four-skill portfolio with a character-based reading response, listening notes from an approved source, a spoken interaction and a coherent written text. Include tone/Pinyin notes, character evidence, source citations and a register reflection. Rubric: reading/characters 20, listening 20, speaking 20, writing 25, tone/grammar 10, reflection 5." },
+  { year: 5, slug: "language-mandarin-c1", files: ["lessons/languages/mandarin-c1/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "Standard Mandarin — Advanced C1", description: "PROVISIONAL — external review pending. Internal Standard Mandarin C1 pathway covering advanced syntax, academic register, research synthesis, discourse analysis and mediation. No HSK or CEFR equivalence is claimed.", createIfMissing: true, assignmentInstructions: "Submit a Standard Mandarin four-skill portfolio with a character-based reading response, listening notes from an approved source, a spoken interaction and a coherent written text. Include tone/Pinyin notes, character evidence, source citations and a register reflection. Rubric: reading/characters 20, listening 20, speaking 20, writing 25, tone/grammar 10, reflection 5." },
+  { year: 6, slug: "language-mandarin-c2", files: ["lessons/languages/mandarin-c2/DAILY-CURRICULUM.md"], mode: "day", discipline: "Language Learning Centre", title: "Standard Mandarin — Proficient C2", description: "PROVISIONAL — external review pending. Internal Standard Mandarin C2 pathway covering editorial mastery, genre control, nuanced style, research, translation and professional communication. No HSK or CEFR equivalence is claimed.", createIfMissing: true, assignmentInstructions: "Submit a Standard Mandarin four-skill portfolio with a character-based reading response, listening notes from an approved source, a spoken interaction and a coherent written text. Include tone/Pinyin notes, character evidence, source citations and a register reflection. Rubric: reading/characters 20, listening 20, speaking 20, writing 25, tone/grammar 10, reflection 5." },
+  { year: 6, slug: "cs-digital-forensics-foundation", files: ["lessons/computer-science/digital-forensics/DAILY-CURRICULUM.md"], mode: "day", discipline: "Computer Science", title: "Digital Forensics and Incident Investigation", description: "PROVISIONAL — external review pending. A 20-session Computer Science specialisation in lawful evidence handling, endpoint, file-system, network, memory, mobile and cloud investigation, incident response, hypothesis testing and forensic reporting. All practicals are limited to synthetic training data; real-evidence intake and real-world casework remain disabled pending independent practitioner and legal/privacy review.", createIfMissing: true, assignmentInstructions: "Using only the instructor-provided synthetic case dataset, submit an authorisation/scope record, evidence register, chain-of-custody log, hash manifest, tool/version manifest, reproducible examination notes, timeline with time-zone caveats, competing-hypothesis matrix, balanced forensic report and oral defence. Do not examine personal devices/accounts or third-party systems. Rubric: authority and evidence handling 15, technical examination 25, source correlation 15, reproducibility 15, balanced analysis and limitations 15, reporting and defence 15." }
 ];
 const facultyYearSevenExpansions: Record<string, string> = {
   Mathematics: "lessons/mathematics/year-7/TEACHING-EXPANSION.md",
@@ -256,6 +266,133 @@ function buildAssessmentQuestions(section: { title: string; body: string }, allS
   }];
 }
 
+type CourseQuizRow = [string, string, string, string, string, string];
+const makeCourseQuizBank = (rows: CourseQuizRow[]) => rows.map(([prompt, answer, explanation, wrong1, wrong2, wrong3]) => ({
+  prompt, answer, explanation, wrong: [wrong1, wrong2, wrong3]
+}));
+const languageCourseQuestionBanks: Record<string, ReturnType<typeof makeCourseQuizBank>> = {
+  "language-french-a2": makeCourseQuizBank([
+    ["Which sentence correctly uses the passé composé with avoir?", "Hier, j'ai étudié.", "Avoir is the auxiliary for this regular transitive verb in the passé composé.", "Hier, je suis étudié.", "Hier, j'étudiais demain.", "Hier, j'étudier."],
+    ["Which sentence shows agreement with être and a feminine plural subject?", "Elles sont arrivées tôt.", "With être, the past participle normally agrees with the subject.", "Elles ont arrivée tôt.", "Elles sont arrivé tôt.", "Elles étaient arriver tôt."],
+    ["Which tense commonly describes a repeated past habit or background?", "L'imparfait.", "The imparfait commonly presents habits, descriptions and background states in the past.", "Le futur simple.", "Le passé récent.", "Le conditionnel passé."],
+    ["How is the futur proche normally formed?", "Conjugated aller followed by an infinitive.", "The near future uses aller in the present plus the infinitive of the planned action.", "Être plus a past participle.", "Avoir plus an infinitive.", "The infinitive followed by que."],
+    ["Where does a simple direct object pronoun usually appear with a finite verb?", "Before the conjugated verb.", "A simple object pronoun normally precedes the conjugated verb, as in je le vois.", "After the past participle in every tense.", "At the end of the paragraph.", "Before the subject pronoun."],
+    ["What should an internal A2 progress report show?", "Separate evidence for listening, speaking, reading and writing.", "A skill profile gives more useful feedback than one undifferentiated score and is not an official certificate.", "An official CEFR certificate automatically.", "Only a vocabulary count.", "Only an accent imitation score."]
+  ]),
+  "language-french-b1": makeCourseQuizBank([
+    ["Which construction commonly requires the subjunctive?", "Il faut que tu viennes.", "Il faut que introduces a required action and takes the subjunctive.", "Il faut que tu viens.", "Il faut que tu viendras.", "Il faut que tu venir."],
+    ["Which phrase is a conventional polite conditional request?", "Je voudrais vous poser une question.", "Je voudrais is a polite conditional form used for requests.", "Je veux que vous me répondez.", "Je voulais vous répondre demain always.", "Je voudrai que vous venez."],
+    ["Which sentence has the usual order for two object pronouns?", "Je le lui donne.", "In this construction the direct object pronoun le precedes the indirect lui.", "Je lui le donne.", "Je donne le lui.", "Je le donne lui."],
+    ["What is the usual role of qui in a simple relative clause?", "It functions as the subject of the relative clause.", "Qui replaces the antecedent as the subject in forms such as la personne qui parle.", "It always marks a direct object.", "It introduces a question only.", "It replaces every preposition."],
+    ["What is a sound B1 paraphrase practice?", "Restate the source claim while preserving its meaning and attribution.", "Paraphrase must preserve the original claim and identify whose claim it is.", "Add a stronger conclusion than the source.", "Remove the source's uncertainty.", "Copy the whole source without quotation."],
+    ["What should a B1 internal assessment evaluate?", "Independent interaction and connected narration across relevant skills.", "B1 practice should assess communication and evidence across skills, not claim external certification.", "Only memorised verb tables.", "Only native-like accent.", "An official CEFR certificate."]
+  ]),
+  "language-french-b2": makeCourseQuizBank([
+    ["Which pattern correctly expresses a present hypothetical result?", "Si j'avais le temps, je voyagerais.", "A common present hypothetical uses si plus imparfait followed by the conditionnel présent.", "Si j'aurais le temps, je voyagerais.", "Si j'ai le temps, je voyagerais hier.", "Si j'avais le temps, je voyagerai."],
+    ["Which construction commonly follows bien que?", "The subjunctive.", "Bien que introduces concession and is commonly followed by the subjunctive.", "Only the infinitive without a subject.", "The imperative in every context.", "The future perfect only."],
+    ["What is a common passive construction in French?", "Être plus a past participle.", "The passive commonly uses être with a past participle that agrees with the subject.", "Avoir plus an infinitive.", "Faire plus a present participle only.", "The subject followed by de."],
+    ["What is the best approach to register in a professional argument?", "Choose vocabulary and structures appropriate to audience and purpose.", "Register depends on audience, medium, relationship and communicative purpose.", "Use slang in every formal report.", "Avoid all connectors.", "Translate every English idiom literally."],
+    ["What makes a synthesis different from a list of summaries?", "It compares sources and organises them around a reasoned point.", "A synthesis relates sources, identifies agreement or tension and develops a coherent analysis.", "It copies the first paragraph of each source.", "It removes source attribution.", "It presents unrelated quotations only."],
+    ["What is a responsible mediation task?", "Explain a source for a new audience without changing its claims.", "Mediation adapts communication while preserving meaning, attribution and important qualifications.", "Replace the source with personal opinion.", "Delete all technical terms without explanation.", "Strengthen uncertain claims."]
+  ]),
+  "language-french-c1": makeCourseQuizBank([
+    ["Which form commonly follows bien que in careful standard French?", "The subjunctive.", "Bien que normally introduces a concessive clause with the subjunctive.", "The infinitive with no governing structure.", "The imperative only.", "The indicative future in every context."],
+    ["What does ne... que usually express?", "Restriction, meaning only.", "Ne... que is a restrictive construction and is not ordinary full negation.", "A completed past event.", "A question about quantity.", "A passive construction."],
+    ["What is a key purpose of nominalisation in academic prose?", "Packaging an action or process as a noun for concise discourse.", "Nominalisation can condense processes but may obscure agency if overused.", "Replacing every verb with an adjective.", "Removing all logical relations.", "Marking plural agreement only."],
+    ["How should a researcher handle a disputed source claim?", "Attribute it, assess evidence and state the limitation.", "Critical synthesis separates the source's assertion from independently supported findings.", "Repeat it as established fact.", "Remove the citation.", "Present speculation as certainty."],
+    ["What should advanced register editing preserve?", "Meaning, audience fit, precision and coherent discourse.", "Editing should improve clarity without changing the author's intended claim.", "Maximum sentence length regardless of clarity.", "Colloquial language in all genres.", "Literal translation of idioms."],
+    ["What is a defensible C1 synthesis?", "A source-attributed comparison with an explicit argument and limitations.", "Advanced synthesis relates evidence, differences and caveats in a coherent structure.", "A string of unconnected quotations.", "A personal opinion with no sources.", "A vocabulary list."]
+  ]),
+  "language-french-c2": makeCourseQuizBank([
+    ["How should an idiom be translated for a specialist audience?", "By conveying its contextual meaning and register, with a note if needed.", "Idiomatic equivalence depends on context and audience rather than word-for-word substitution.", "By translating each word literally in every case.", "By deleting the idiom without explanation.", "By inventing a new factual claim."],
+    ["What is the strongest advanced editorial choice?", "Preserve nuance while improving clarity and cohesion.", "C2 editing balances precision, style, genre and intended meaning.", "Make every sentence longer.", "Remove all qualifications.", "Replace specialist terms with vague language."],
+    ["What does nuanced argument require?", "Acknowledge counterevidence and calibrate the conclusion.", "A strong argument reflects the strength and limits of available evidence.", "Ignore competing explanations.", "Treat correlation as proof of causation.", "Use certainty as a substitute for evidence."],
+    ["What is a responsible translation commentary?", "Explain alternatives, register choices and unavoidable meaning shifts.", "Commentary makes consequential translation decisions transparent.", "Claim that every phrase has one exact equivalent.", "Hide ambiguity.", "Remove the source attribution."],
+    ["What is expert-level mediation?", "Adapt complex material for an audience while preserving evidence and uncertainty.", "Mediation changes presentation, not the truth conditions of the source.", "Replace evidence with persuasive language.", "Omit all limitations.", "Present a paraphrase as a direct quotation."],
+    ["What should a C2 internal assessment avoid claiming?", "Official certification or equivalence without external authority and validation.", "An internal learning result is not an official CEFR certificate.", "Separate skill feedback.", "Documented moderation.", "Evidence-based feedback."]
+  ]),
+  "language-arabic-a2": makeCourseQuizBank([
+    ["In a basic إضافة construction, what is the role of the second noun?", "It is the مضاف إليه and is genitive.", "The second noun completes the possessive or relational construction and is genitive.", "It is always the verb.", "It must take ال in every case.", "It is an adjective agreeing with the first noun."],
+    ["What does an attributive adjective normally agree with?", "Its noun in definiteness, gender, number and case.", "Arabic attributive adjectives normally follow and agree with their noun in these features.", "Only the speaker's gender.", "Only the verb tense.", "The following preposition only."],
+    ["Which ending commonly marks the nominative dual?", "The nominative dual ending is ـانِ.", "The dual commonly uses ـانِ in nominative contexts and ـيْنِ in accusative or genitive contexts.", "ـونَ for every noun.", "ـاتٌ for every dual.", "ـةً in all cases."],
+    ["Which statement about the MSA imperfect verb is correct?", "Its form changes with person, number and gender.", "Imperfect prefixes and suffixes encode subject features and the verb's syntactic context.", "It never changes for the subject.", "It always means past time.", "It is written only in Latin script."],
+    ["Which markers commonly express future reference with the imperfect?", "سـ and سوف.", "Both markers can signal future reference, with context also contributing meaning.", "لم and لا الناهية only.", "قد and إنّ only.", "The definite article ال."],
+    ["Does an MSA A2 result establish proficiency in all spoken Arabic dialects?", "No; dialect competence must be assessed as a separate named pathway.", "MSA and regional spoken varieties have distinct uses and features.", "Yes; all dialects are identical to MSA.", "Yes; reading ability proves every dialect skill.", "Only if the learner can write the alphabet."]
+  ]),
+  "language-arabic-b1": makeCourseQuizBank([
+    ["What is a masdar?", "A verbal noun naming an action or process.", "The masdar is a noun derived from a verb and has pattern and lexical variation.", "A definite article.", "A case ending only.", "A dialect pronunciation mark."],
+    ["What is a safe way to interpret a derived verb form?", "Check its lexical meaning and usage in context.", "Verb patterns can suggest meaning, but lexicalised meanings and collocations must be verified.", "Assume each form has one fixed English meaning.", "Ignore the root.", "Translate only the first consonant."],
+    ["What does a passive construction generally do?", "Foregrounds the event or affected participant while leaving the agent unexpressed or less central.", "An omitted agent is not proof of concealment or a specific actor.", "Always identifies the agent.", "Turns every noun into a verb.", "Marks a question."],
+    ["What can case marking help a reader identify?", "Syntactic roles such as subject, object and governed noun.", "Nominative, accusative and genitive patterns help interpret relations in a sentence.", "The speaker's nationality.", "The dialect of every writer.", "Only the word's spelling age."],
+    ["Which statement about إنْ conditional constructions is sound?", "They connect a condition with a result and have context-sensitive patterns.", "The conditional relation and verb forms must be interpreted together.", "إنْ always means because.", "It is a plural suffix.", "It replaces all conjunctions."],
+    ["What does an active participle commonly express?", "An agent or performer associated with an action.", "اسم الفاعل commonly denotes an agent or doer, with pattern-specific behaviour.", "Only a past tense.", "A preposition.", "A punctuation mark."]
+  ]),
+  "language-arabic-b2": makeCourseQuizBank([
+    ["Which imperfect mood commonly follows أنْ in a subjunctive construction?", "The منصوب form.", "أنْ commonly governs a subjunctive imperfect in standard grammatical analysis.", "The مجزوم form in every case.", "The imperative only.", "A noun with tanwin."],
+    ["Which particle commonly makes a following imperfect verb jussive in a past-negating clause?", "The particle لم governs a jussive imperfect.", "لم negates a past event and governs the jussive imperfect.", "سوف.", "إنّ.", "لعلّ."],
+    ["What is the role of a discourse connector such as لذلك?", "It signals a consequence or inference.", "Connectors should match the logical relation between the clauses.", "It marks a feminine plural noun.", "It changes a noun into a verb.", "It marks direct quotation only."],
+    ["What does a passive form establish about the omitted agent?", "The agent is not expressed; its identity cannot be assumed from omission alone.", "A passive construction changes focus but does not prove who acted.", "It proves the agent is unknown.", "It proves intentional concealment.", "It identifies the first person in the text."],
+    ["What should a formal analytical argument include?", "A claim, supporting evidence, qualification and a proportionate conclusion.", "An argument must distinguish evidence from assertion and acknowledge limitations.", "Only a rhetorical question.", "A conclusion without premises.", "Unattributed quotations."],
+    ["How should a reader compare two MSA news reports?", "Track attribution, evidence, framing and uncertainty in each report.", "Comparative analysis separates textual features from unsupported assumptions about intent.", "Assume one report is true because it is longer.", "Ignore publication dates.", "Treat headlines as complete evidence."]
+  ]),
+  "language-arabic-c1": makeCourseQuizBank([
+    ["Why should a reader avoid deriving every word's meaning from its root alone?", "Lexicalised meanings and usage may not be predictable from the root and pattern.", "Root-and-pattern analysis is useful but must be checked against lexicographic and contextual evidence.", "Every root has only one meaning.", "Patterns never affect meaning.", "Arabic has no derived vocabulary."],
+    ["How should syntactic ambiguity in a long unvowelled sentence be handled?", "Compare plausible parses using morphology, syntax and discourse context.", "A defensible reading explains why one interpretation fits better and notes remaining uncertainty.", "Choose the first translation offered.", "Assume the last noun is always the subject.", "Ignore clause boundaries."],
+    ["What is the purpose of terminology management in academic MSA?", "To keep specialist terms consistent and document disputed usage.", "A termbase records definitions, sources, context and decisions.", "To replace every technical term with a metaphor.", "To remove citations.", "To force every discipline to use one word."],
+    ["What is critical source attribution?", "Separating a source's claim from independently established evidence.", "Attribution prevents a reported opinion from being presented as verified fact.", "Removing the author's name.", "Treating every source as equally reliable.", "Repeating claims without checking."],
+    ["What should an advanced translation note explain?", "Important alternatives, ambiguity and shifts in register or meaning.", "Translation commentary makes consequential decisions transparent.", "That word order must always be copied literally.", "That ambiguity should be hidden.", "That every term has one exact equivalent."],
+    ["What makes an advanced research synthesis defensible?", "Traceable sources, method, comparison, limitations and clear attribution.", "A synthesis should preserve disagreement and identify evidence gaps.", "A list of opinions without sources.", "A claim of certainty from one quotation.", "An uncited summary."]
+  ]),
+  "language-arabic-c2": makeCourseQuizBank([
+    ["What is the strongest approach to editing complex MSA prose?", "Improve precision and flow while preserving the intended logical relations.", "Editorial changes should resolve ambiguity without changing the author's supported claim.", "Add ornament regardless of clarity.", "Delete every qualification.", "Replace evidence with rhetoric."],
+    ["How should near-synonyms be distinguished in proficient MSA?", "Compare definitions, collocations, register and contextual attestations.", "Nuance is established through reliable lexicographic and corpus evidence.", "Assume all near-synonyms are interchangeable.", "Use only English glosses.", "Choose the longest word."],
+    ["What is an ethical use of rhetorical devices?", "Use them to clarify and persuade without implying unsupported evidence.", "Rhetorical force must remain proportionate to the evidence.", "Use repetition to hide missing evidence.", "Present metaphor as data.", "Remove counterarguments."],
+    ["What should a policy synthesis make explicit?", "Evidence, assumptions, options, risks and unresolved uncertainty.", "Decision-focused writing separates established findings from scenarios and recommendations.", "Only the preferred recommendation.", "Unstated assumptions.", "Certainty where evidence is incomplete."],
+    ["What is a responsible literary translation decision?", "Explain idiom, register, allusion and unavoidable meaning shifts.", "A translator should document important alternatives rather than claim perfect equivalence.", "Translate every word literally.", "Remove culturally specific references.", "Invent historical context."],
+    ["How should MSA proficiency and dialect proficiency be reported?", "Report MSA skills separately from any named dialect and skill assessed.", "A high MSA result does not establish competence in all spoken varieties.", "Treat all dialects as identical.", "Use writing score as proof of listening.", "Claim universal fluency."]
+  ]),
+  "language-mandarin-a2": makeCourseQuizBank([
+    ["What is the function of a measure word such as 本 or 张?", "It classifies or counts a noun in a noun phrase.", "Mandarin classifiers are selected according to the noun and context.", "It marks past tense.", "It replaces every noun.", "It indicates grammatical gender."],
+    ["What can 了 express in a Mandarin sentence?", "A completed event or a changed situation, depending on structure and context.", "了 is aspectual or change-of-state marking, not a simple past-tense suffix.", "Only future time.", "Only plural agreement.", "A question word."],
+    ["What does 过 commonly mark?", "Prior experience of an event.", "过 often expresses experience before the reference time and differs from a single completed event.", "A command.", "A classifier.", "A comparison."],
+    ["Which pattern commonly expresses comparison?", "A 比 B plus an adjective.", "The 比 construction compares two entities; context determines the comparison dimension.", "A 被 B plus a verb.", "A 把 B plus a noun only.", "A 了 B plus a classifier."],
+    ["What does a result complement such as 看懂 express?", "The outcome of the action, here successful understanding.", "Result complements specify what outcome follows the verb.", "The speaker's age.", "A future plan.", "A polite greeting."],
+    ["What is the relationship between Pinyin and characters?", "Pinyin represents pronunciation; characters are essential to Chinese written literacy.", "Pinyin is a romanisation aid and does not replace reading and writing characters.", "Pinyin is the only Chinese writing system.", "Characters are optional for all reading.", "Pinyin marks grammatical gender."]
+  ]),
+  "language-mandarin-b1": makeCourseQuizBank([
+    ["What is a common function of the 把 construction?", "It foregrounds an affected object and commonly presents a result or disposition.", "The object is placed before the verb and the construction usually needs a suitable predicate complement or outcome.", "It marks every past-tense sentence.", "It replaces all prepositions.", "It is a question particle."],
+    ["What is a common function of a 被 construction?", "It presents an affected participant in a passive construction.", "被 can foreground the affected participant and may include or omit the agent.", "It always marks a future event.", "It is a measure word.", "It introduces a comparison."],
+    ["What does 看得懂 express?", "The ability or possibility of understanding what is seen or read.", "得 in a potential complement construction marks an achievable result.", "A completed event only.", "A location.", "A polite request."],
+    ["Where does a Mandarin relative clause commonly appear?", "Before the noun it modifies, often linked with 的.", "The modifying clause precedes the head noun in common Mandarin relative structures.", "After the noun in every case.", "At the end of the paragraph only.", "Before the subject in all sentences."],
+    ["What is a common conditional pattern?", "The pattern 如果…就… links a condition to its result.", "The pattern links a condition with its result; interpretation depends on context.", "因为…但是…", "虽然…所以… in every context.", "不但…还是… only."],
+    ["What is the difference between 了、过 and 着?", "They express different aspectual meanings and are not interchangeable.", "Their interpretation depends on event type, syntax and discourse context.", "All three mean future.", "All three mark plural nouns.", "They are punctuation marks."]
+  ]),
+  "language-mandarin-b2": makeCourseQuizBank([
+    ["What should a writer consider when choosing a modal such as 必须 or 可能?", "The strength of obligation or probability and the evidence available.", "Modal choice communicates stance and should be calibrated to the context.", "Use 必须 for every possibility.", "Treat all modals as identical.", "Remove modality from formal prose."],
+    ["How should a complex complement chain be analysed?", "Identify the verb and the complement's result, direction, degree or potential function.", "Different complement types express different relations and must be interpreted in context.", "Assume every complement marks tense.", "Ignore the predicate.", "Translate each character independently."],
+    ["How should a 成语 be interpreted?", "Through its conventional meaning, collocation, history and register.", "The literal characters may not reveal the idiom's current meaning.", "Translate each character literally in every context.", "Treat it as a classifier.", "Use it in any formal sentence without checking."],
+    ["What is an appropriate formal-writing revision?", "Replace unsuitable colloquial wording while preserving natural meaning and audience fit.", "Register editing balances precision, clarity and genre conventions.", "Insert slang into every paragraph.", "Remove all connectors.", "Translate English idioms literally."],
+    ["What is the role of a discourse marker such as 因此?", "It signals an inferential or consequential relation.", "Connectors should match the actual logical relation between ideas.", "It marks a noun's gender.", "It changes a verb to past tense.", "It is a tone mark."],
+    ["What should a translation commentary record?", "Alternatives, register choices and important meaning shifts.", "Commentary makes non-equivalent or ambiguous choices visible.", "Only the final text with no reasoning.", "A claim of perfect word-for-word equivalence.", "Unverified facts added by the translator."]
+  ]),
+  "language-mandarin-c1": makeCourseQuizBank([
+    ["What does topic–comment analysis help explain?", "How a sentence establishes a discourse topic and adds information about it.", "Topic–comment structure helps interpret focus and information flow beyond simple English word order.", "Only verb tense.", "Only character stroke order.", "The speaker's age."],
+    ["What should advanced modality analysis distinguish?", "Speaker stance, probability, obligation and evidential strength.", "Modal expressions convey nuanced commitment and must be interpreted in context.", "Only noun number.", "Only word order.", "Punctuation alone."],
+    ["What makes an academic synthesis strong?", "It compares methods and claims, attributes sources and identifies limitations.", "Synthesis integrates evidence without collapsing disagreements or overstating conclusions.", "A list of quotations.", "An uncited opinion.", "A vocabulary list."],
+    ["What can corpus frequency establish by itself?", "It can show usage patterns but does not alone determine correctness or meaning.", "Corpus scope, register and sampling limits matter when interpreting frequency.", "It proves a word is correct in every context.", "It identifies speaker intent with certainty.", "It replaces dictionaries and expert judgement."],
+    ["How should media framing be analysed?", "Use specific evidence about labels, agency, quotation and certainty.", "A discourse analysis distinguishes observable textual features from hypotheses about intent.", "Assume intent from one adjective.", "Ignore the source and date.", "Treat a headline as the full article."],
+    ["What is responsible mediation of specialist content?", "Adapt the explanation while preserving the evidence, qualifications and key terms.", "Audience adaptation must not change the source's truth conditions.", "Replace technical findings with personal opinion.", "Remove uncertainty.", "Invent a stronger conclusion."]
+  ]),
+  "language-mandarin-c2": makeCourseQuizBank([
+    ["How should a proficient writer distinguish near-synonyms?", "Compare context, collocation, register and pragmatic force.", "Lexical nuance is established through reliable usage evidence, not one-word glosses.", "Assume all near-synonyms are interchangeable.", "Use only Pinyin.", "Choose the most common character."],
+    ["What is genre mastery?", "Adapting structure, evidence and register to the communicative purpose.", "Academic, policy, public and literary genres have different conventions and expectations.", "Using the same template for every text.", "Removing citations.", "Maximising sentence length."],
+    ["What is a responsible use of rhetorical parallelism?", "Use it to clarify or emphasise a supported point.", "Rhetorical form should strengthen communication without implying unsupported evidence.", "Use it to hide missing premises.", "Replace evidence with rhythm.", "Avoid all logical structure."],
+    ["What should a policy brief under uncertainty include?", "Evidence, assumptions, scenarios, risks and proportionate recommendations.", "A decision brief should make unresolved uncertainty explicit.", "Only one preferred outcome.", "Unstated assumptions.", "Certainty without evidence."],
+    ["What should an advanced translation critique identify?", "Shifts in meaning, register, ambiguity and audience effect.", "Comparing translations requires explicit reasons and attention to context.", "Only spelling differences.", "A claim that literal translation is always best.", "Unattributed additions."],
+    ["What is a key goal of final editorial review?", "Improve precision and coherence while preserving meaning and voice.", "C2 editing balances clarity, style, consistency and intended rhetorical effect.", "Remove all nuance.", "Replace technical terms with vague words.", "Change the author's conclusion."]
+  ])
+};
+
 async function main() {
   let total = 0;
   for (const spec of courses) {
@@ -267,8 +404,8 @@ async function main() {
           year: spec.year,
           discipline: spec.discipline || "Computer Science",
           title: spec.title || spec.slug,
-          description: spec.description || "Supplemental Nova learning pathway.",
-          published: false,
+          description: spec.description || "PROVISIONAL — external review pending. Supplemental Nova learning pathway.",
+          published: !spec.createIfMissing,
           sourceManaged: true
         },
         include: { _count: { select: { enrollments: true } } }
@@ -278,15 +415,17 @@ async function main() {
     if (spec.createIfMissing && course.sourceManaged && (course._count?.enrollments ?? 0) === 0) {
       const expectedTitle = spec.title || spec.slug;
       const expectedDescription = spec.description || "Supplemental Nova learning pathway.";
+      const desiredCoursePublished = spec.createIfMissing ? course.published : true;
       if (course.year !== spec.year || course.discipline !== (spec.discipline || "Computer Science") ||
-          course.title !== expectedTitle || course.description !== expectedDescription) {
+          course.title !== expectedTitle || course.description !== expectedDescription || course.published !== desiredCoursePublished) {
         course = await prisma.course.update({
           where: { id: course.id },
           data: {
             year: spec.year,
             discipline: spec.discipline || "Computer Science",
             title: expectedTitle,
-            description: expectedDescription
+            description: expectedDescription,
+            published: desiredCoursePublished
           },
           include: { _count: { select: { enrollments: true } } }
         });
@@ -320,7 +459,7 @@ async function main() {
       ? await prisma.lesson.findMany({
           where: { id: { in: managedLessonIds } },
           select: {
-            id: true, title: true, summary: true, body: true, position: true, sourceManaged: true,
+            id: true, title: true, summary: true, body: true, position: true, published: true, sourceManaged: true,
             _count: { select: { progress: true, evidence: true, mastery: true } },
             quiz: { select: { id: true, title: true, description: true, published: true, passingScore: true, sourceManaged: true,
               _count: { select: { attempts: true } },
@@ -349,17 +488,19 @@ async function main() {
           data: { courseId: course.id, title: section.title, summary, body: section.body, position, published: !spec.createIfMissing, sourceManaged: true }
         });
         lessonId = createdLesson.id;
-      } else if (canUpdateLesson && existingManaged &&
-        (existingManaged.title !== section.title || existingManaged.summary !== summary || existingManaged.body !== section.body)) {
-        await prisma.lesson.update({
-          where: { id: existingHeader.id },
-          data: { title: section.title, summary, body: section.body }
-        });
+      } else if (canUpdateLesson && existingManaged) {
+        const desiredLessonPublished = spec.createIfMissing ? existingManaged.published : true;
+        if (existingManaged.title !== section.title || existingManaged.summary !== summary || existingManaged.body !== section.body || existingManaged.published !== desiredLessonPublished) {
+          await prisma.lesson.update({
+            where: { id: existingHeader.id },
+            data: { title: section.title, summary, body: section.body, published: desiredLessonPublished }
+          });
+        }
       }
       if (!lessonId) throw new Error(`Could not resolve imported lesson ID for ${course.slug} position ${position}`);
 
       const title = `${section.title} — knowledge check`;
-      const description = "Lesson-specific formative assessment with content-derived answer keys and explanations.";
+      const description = spec.createIfMissing ? "Provisional lesson-specific formative assessment — external review pending; answer keys require subject-specialist review." : "Lesson-specific formative assessment with content-derived answer keys and explanations.";
       const assessmentQuestions = buildAssessmentQuestions(section, sections);
       const currentQuizHeader = existingHeader?.quiz;
       const currentQuiz = existingManaged?.quiz;
@@ -375,12 +516,14 @@ async function main() {
           data: { courseId: course.id, lessonId, title, description, published: !spec.createIfMissing, passingScore: 80, sourceManaged: true }
         });
         lessonQuizId = createdQuiz.id;
-      } else if (canUpdateQuiz && currentQuiz &&
-        (currentQuiz.title !== title || currentQuiz.description !== description || currentQuiz.passingScore !== 80)) {
-        await prisma.quiz.update({
-          where: { id: currentQuiz.id },
-          data: { title, description, passingScore: 80 }
-        });
+      } else if (canUpdateQuiz && currentQuiz) {
+        const desiredQuizPublished = spec.createIfMissing ? currentQuiz.published : true;
+        if (currentQuiz.title !== title || currentQuiz.description !== description || currentQuiz.passingScore !== 80 || currentQuiz.published !== desiredQuizPublished) {
+          await prisma.quiz.update({
+            where: { id: currentQuiz.id },
+            data: { title, description, passingScore: 80, published: desiredQuizPublished }
+          });
+        }
       }
 
       if (lessonQuizId && canUpdateQuiz) {
@@ -409,24 +552,27 @@ async function main() {
     }
     if (spec.createIfMissing) {
       const courseQuizTitle = `${course.title} — Course Mastery Check`;
+      const courseQuizDescription = "Provisional course-wide formative assessment — external review pending; answers require subject-specialist review.";
       let courseQuiz = await prisma.quiz.findFirst({ where: { courseId: course.id, lessonId: null, sourceManaged: true }, include: { _count: { select: { attempts: true } } } });
       if (!courseQuiz) {
         courseQuiz = await prisma.quiz.findFirst({ where: { courseId: course.id, lessonId: null, title: courseQuizTitle }, include: { _count: { select: { attempts: true } } } });
       }
       if (!courseQuiz) {
         courseQuiz = await prisma.quiz.create({
-          data: { courseId: course.id, title: courseQuizTitle, description: "Course-wide formative assessment for the supplemental pathway.", published: false, passingScore: 80, sourceManaged: true },
+          data: { courseId: course.id, title: courseQuizTitle, description: courseQuizDescription, published: !spec.createIfMissing, passingScore: 80, sourceManaged: true },
           include: { _count: { select: { attempts: true } } }
         });
-      } else if (courseQuiz.sourceManaged && courseQuiz._count.attempts === 0 &&
-        (courseQuiz.title !== courseQuizTitle || courseQuiz.description !== "Course-wide formative assessment for the supplemental pathway." || courseQuiz.passingScore !== 80)) {
-        courseQuiz = await prisma.quiz.update({
-          where: { id: courseQuiz.id },
-          data: { title: courseQuizTitle, description: "Course-wide formative assessment for the supplemental pathway.", passingScore: 80 },
-          include: { _count: { select: { attempts: true } } }
-        });
+      } else if (courseQuiz.sourceManaged && courseQuiz._count.attempts === 0) {
+        const desiredCourseQuizPublished = spec.createIfMissing ? courseQuiz.published : true;
+        if (courseQuiz.title !== courseQuizTitle || courseQuiz.description !== courseQuizDescription || courseQuiz.passingScore !== 80 || courseQuiz.published !== desiredCourseQuizPublished) {
+          courseQuiz = await prisma.quiz.update({
+            where: { id: courseQuiz.id },
+            data: { title: courseQuizTitle, description: courseQuizDescription, passingScore: 80, published: desiredCourseQuizPublished },
+            include: { _count: { select: { attempts: true } } }
+          });
+        }
       }
-      const questions = spec.slug === "language-french-a1" ? [
+      const questions = languageCourseQuestionBanks[spec.slug] || (spec.slug === "language-french-a1" ? [
         { prompt: "Which form is generally appropriate when first addressing an unfamiliar adult in a formal setting?", answer: "Use vous unless the context indicates otherwise.", explanation: "Vous is commonly used for respectful singular address and plural address; local conventions still matter.", wrong: ["Always use tu with adults.", "Use il or elle as a form of address.", "Avoid pronouns and omit all greetings."] },
         { prompt: "Complete the sentence: Nous ___ français à l'université.", answer: "étudions", explanation: "A regular -er verb takes the -ons ending with nous: nous étudions.", wrong: ["étudiez", "étudient", "étudier"] },
         { prompt: "Which sentence uses avoir correctly to express age?", answer: "J'ai vingt ans.", explanation: "French uses avoir for age rather than a literal translation of English 'I am twenty'.", wrong: ["Je suis vingt ans.", "Je fais vingt ans always as the neutral standard form.", "Je vingt ans."] },
@@ -454,7 +600,7 @@ async function main() {
         { prompt: "What does an encrypted network-flow summary establish about file contents?", answer: "It may show connection metadata but does not reveal the encrypted payload contents.", explanation: "A flow record alone cannot prove which file, if any, was transferred.", wrong: ["It proves a specific file was uploaded.", "It identifies the human operator with certainty.", "It proves the destination user read the data."] },
         { prompt: "What does a missing chain-of-custody acknowledgement establish?", answer: "A documentation gap that requires investigation and corroboration.", explanation: "A missing acknowledgement is not by itself proof of tampering, intrusion or disclosure.", wrong: ["It proves a back door was installed.", "It proves a named person altered the evidence.", "It proves no one handled the evidence."] },
         { prompt: "What is the strongest reporting practice when evidence supports multiple explanations?", answer: "State observations, competing hypotheses, limitations and unresolved questions.", explanation: "A defensible report must not claim more than the evidence and method support.", wrong: ["Remove contradictory observations.", "State attribution as certain from one log entry.", "Hide tool versions and acquisition methods."] }
-      ];
+      ]);
       if (courseQuiz.sourceManaged && courseQuiz._count.attempts === 0) {
         const currentCourseQuestions = await prisma.quizQuestion.findMany({
           where: { quizId: courseQuiz.id },
@@ -485,23 +631,83 @@ async function main() {
             title: `${course.title} — Applied Learning Portfolio`,
             instructions: spec.assignmentInstructions || "Submit a portfolio demonstrating the course learning outcomes, with methods, evidence, reflection and limitations.",
             maxPoints: 100,
-            published: false,
+            published: !spec.createIfMissing,
             sourceManaged: true
           }
         });
       } else if (existingAssignment.sourceManaged && existingAssignment._count.submissions === 0) {
         const title = `${course.title} — Applied Learning Portfolio`;
         const instructions = spec.assignmentInstructions || existingAssignment.instructions;
-        if (existingAssignment.title !== title || existingAssignment.instructions !== instructions) {
+        const desiredAssignmentPublished = spec.createIfMissing ? existingAssignment.published : true;
+        if (existingAssignment.title !== title || existingAssignment.instructions !== instructions || existingAssignment.published !== desiredAssignmentPublished) {
           await prisma.assignment.update({
             where: { id: existingAssignment.id },
-            data: { title, instructions }
+            data: { title, instructions, published: desiredAssignmentPublished }
           });
         }
       }
     }
     total += sections.length;
     console.log(`Imported ${sections.length} instructional sections for ${course.discipline} / ${course.title}.`);
+  }
+  // Publish supplemental pathways only after every course package is fully staged.
+  // A single transaction makes each course, its 20 lessons, lesson checks,
+  // course mastery quiz and assignment visible together; failed validation
+  // leaves every supplemental record unpublished.
+  const supplementalSpecs = courses.filter(spec => spec.createIfMissing);
+  const supplementalSlugs = supplementalSpecs.map(spec => spec.slug);
+  if (supplementalSlugs.length) {
+    const releaseCourses = await prisma.course.findMany({
+      where: { slug: { in: supplementalSlugs } },
+      select: { id: true, slug: true, sourceManaged: true, published: true }
+    });
+    if (releaseCourses.length !== supplementalSlugs.length) {
+      throw new Error(`Supplemental release blocked: expected ${supplementalSlugs.length} courses; found ${releaseCourses.length}.`);
+    }
+    // Preserve any course whose ownership has been explicitly transferred to an instructor.
+    // Such a course is left exactly as-is; the importer publishes only repository-managed packages.
+    const managedReleaseCourses = releaseCourses.filter(course => course.sourceManaged);
+    const instructorOwnedCourses = releaseCourses.filter(course => !course.sourceManaged);
+    const courseIds = managedReleaseCourses.map(course => course.id);
+    const [releaseLessons, masteryQuizzes, releaseAssignments] = await Promise.all([
+      prisma.lesson.findMany({
+        where: { courseId: { in: courseIds }, sourceManaged: true },
+        select: { id: true, courseId: true, quiz: { select: { id: true, questions: { select: { id: true } } } } }
+      }),
+      prisma.quiz.findMany({
+        where: { courseId: { in: courseIds }, lessonId: null, sourceManaged: true },
+        select: { id: true, courseId: true, questions: { select: { id: true } } }
+      }),
+      prisma.assignment.findMany({
+        where: { courseId: { in: courseIds }, sourceManaged: true },
+        select: { id: true, courseId: true }
+      })
+    ]);
+    for (const course of managedReleaseCourses) {
+      const lessonsForCourse = releaseLessons.filter(lesson => lesson.courseId === course.id);
+      if (lessonsForCourse.length !== 20) {
+        throw new Error(`Supplemental release blocked for ${course.slug}: expected 20 lessons; found ${lessonsForCourse.length}.`);
+      }
+      if (lessonsForCourse.some(lesson => !lesson.quiz || lesson.quiz.questions.length < 1)) {
+        throw new Error(`Supplemental release blocked for ${course.slug}: every lesson must have a populated knowledge check.`);
+      }
+      const masteryQuiz = masteryQuizzes.find(quiz => quiz.courseId === course.id);
+      if (!masteryQuiz || masteryQuiz.questions.length !== 6) {
+        throw new Error(`Supplemental release blocked for ${course.slug}: the six-question course mastery check is incomplete.`);
+      }
+      if (!releaseAssignments.some(assignment => assignment.courseId === course.id)) {
+        throw new Error(`Supplemental release blocked for ${course.slug}: the applied-learning assignment is missing.`);
+      }
+    }
+    if (courseIds.length) {
+      await prisma.$transaction(async tx => {
+        await tx.course.updateMany({ where: { id: { in: courseIds }, sourceManaged: true }, data: { published: true } });
+        await tx.lesson.updateMany({ where: { courseId: { in: courseIds }, sourceManaged: true }, data: { published: true } });
+        await tx.quiz.updateMany({ where: { courseId: { in: courseIds }, sourceManaged: true }, data: { published: true } });
+        await tx.assignment.updateMany({ where: { courseId: { in: courseIds }, sourceManaged: true }, data: { published: true } });
+      });
+    }
+    console.log(`Atomically published ${managedReleaseCourses.length} source-managed provisional courses; preserved ${instructorOwnedCourses.length} instructor-owned course records.`);
   }
   console.log(`Curriculum import complete: ${total} detailed instructional sections across the CS pathway and additional disciplines.`);
 }

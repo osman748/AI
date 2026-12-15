@@ -8,6 +8,7 @@ async function main() {
     where: { published: true },
     select: {
       slug: true,
+      description: true,
       year: true,
       discipline: true,
       lessons: {
@@ -17,7 +18,7 @@ async function main() {
           quiz: { select: { published: true, questions: { select: { options: true, correctAnswer: true, prompt: true, explanation: true } } } }
         }
       },
-      quizzes: { where: { published: true }, select: { lessonId: true } },
+      quizzes: { where: { published: true }, select: { lessonId: true, _count: { select: { questions: true } }, questions: { select: { prompt: true, options: true, correctAnswer: true, explanation: true } } } },
       assignments: { where: { published: true }, select: { id: true } }
     },
     orderBy: [{ year: "asc" }, { discipline: "asc" }]
@@ -26,7 +27,7 @@ async function main() {
   const failures: string[] = [];
   for (let year = 1; year <= 7; year++) {
     for (const discipline of expectedDisciplines) {
-      const course = courses.find(item => item.year === year && item.discipline === discipline && (year !== 7 || discipline !== "Computer Science" || item.slug === "year-7-common-research-capstone"));
+      const course = courses.find(item => item.year === year && item.discipline === discipline && item.slug !== "cs-digital-forensics-foundation" && (year !== 7 || discipline !== "Computer Science" || item.slug === "year-7-common-research-capstone"));
       if (!course) {
         failures.push(`Missing published course: ${discipline}, Year ${year}`);
         continue;
@@ -86,6 +87,44 @@ async function main() {
     }
     if (!course.quizzes.some(quiz => quiz.lessonId === null)) failures.push(course.slug + ": missing course-level mastery quiz");
     if (!course.assignments.length) failures.push(course.slug + ": missing specialist capstone assignment");
+  }
+  const provisionalSlugs = [
+    "language-french-a1", "language-french-a2", "language-french-b1", "language-french-b2", "language-french-c1", "language-french-c2",
+    "language-arabic-msa", "language-arabic-a2", "language-arabic-b1", "language-arabic-b2", "language-arabic-c1", "language-arabic-c2",
+    "language-mandarin-beginner", "language-mandarin-a2", "language-mandarin-b1", "language-mandarin-b2", "language-mandarin-c1", "language-mandarin-c2",
+    "cs-digital-forensics-foundation"
+  ];
+  for (const slug of provisionalSlugs) {
+    const course = courses.find(item => item.slug === slug);
+    if (!course) { failures.push("Missing provisionally published supplemental course: " + slug); continue; }
+    if (!course.description.startsWith("PROVISIONAL — external review pending.")) failures.push(slug + ": public description must disclose provisional review status.");
+    if (course.lessons.length !== 20) failures.push(slug + ": expected exactly 20 published daily lessons, found " + course.lessons.length);
+    for (const lesson of course.lessons) {
+      const questions = lesson.quiz?.questions || [];
+      if (!lesson.quiz?.published || !questions.length) failures.push(slug + " / " + lesson.title + ": missing published lesson-specific assessment.");
+      for (const question of questions) {
+        const options = Array.isArray(question.options) ? question.options.map(option => String(option).trim()) : [];
+        if (options.length < 3 || new Set(options.map(option => option.toLowerCase())).size !== options.length || !options.includes(question.correctAnswer)) {
+          failures.push(slug + " / " + lesson.title + ": lesson assessment options are invalid.");
+          break;
+        }
+      }
+    }
+    const courseQuiz = course.quizzes.find(quiz => quiz.lessonId === null);
+    if (!courseQuiz || courseQuiz._count.questions < 6) failures.push(slug + ": course mastery quiz must contain at least six published questions.");
+    for (const question of courseQuiz?.questions || []) {
+      const options = Array.isArray(question.options) ? question.options.map(option => String(option).trim()) : [];
+      if (question.prompt.trim().length < 15 || question.correctAnswer.trim().length < 8 || question.explanation.trim().length < 20 || options.length !== 4 || new Set(options.map(option => option.toLowerCase())).size !== 4 || !options.includes(question.correctAnswer)) {
+        failures.push(slug + ": course mastery quiz contains an incomplete or invalid question.");
+        break;
+      }
+    }
+    if (!course.assignments.length) failures.push(slug + ": missing published applied-learning assignment.");
+  }
+  if (courses.length !== 87) failures.push("Expected 87 published courses after the provisional language/forensics release, found " + courses.length + ".");
+  const forensics = courses.find(course => course.slug === "cs-digital-forensics-foundation");
+  if (forensics && (!forensics.description.includes("synthetic training data") || !forensics.description.includes("real-evidence intake"))) {
+    failures.push("Digital forensics must disclose synthetic-only practicals and disabled real-evidence intake.");
   }
   console.log(`Curriculum audit: ${courses.length} published courses checked.`);
   if (failures.length) {

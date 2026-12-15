@@ -50,6 +50,18 @@ jobs:
             console.log("Production database secret is present and has a Neon hostname. Secret value was not printed.");
           '
 
+      - name: Validate release marker and reset date
+        working-directory: .
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const marker = JSON.parse(fs.readFileSync("docs/curriculum/PROVISIONAL-RELEASE-2026-12-15.json", "utf8"));
+            if (marker.releaseStatus !== "approved_pending_quota_reset") throw new Error("Release marker is not pending.");
+            if (Date.now() < Date.parse(marker.notBefore)) throw new Error("Neon Free data-transfer reset date has not arrived; refusing production import.");
+            if (marker.ownerAuthorized !== true || marker.productionSnapshot?.status !== "ready" || marker.productionSnapshot?.branchId !== "br-soft-bird-bdveqj81") throw new Error("Owner authorization or pre-release snapshot branch is missing.");
+            if (marker.expectedPublishedCourses !== 87 || marker.newSupplementalCourses !== 19 || marker.languageCourses !== 18 || marker.dailyLanguageLessons !== 360) throw new Error("Release marker inventory does not match the audited scope.");
+          '
+
       - name: Install API dependencies
         run: npm install --include=dev
 
@@ -58,10 +70,25 @@ jobs:
           DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
         run: npx prisma generate
 
-      - name: Import reviewed curriculum
+      - name: Preflight instructor ownership and learner activity
+        env:
+          DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
+        run: npm run db:preflight-provisional-release
+
+      - name: Stage provisional curriculum
         env:
           DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
         run: npm run db:import-curricula
+
+      - name: Audit staged supplemental curriculum
+        env:
+          DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
+        run: npm run db:audit-provisional-staged
+
+      - name: Atomically publish provisional curriculum
+        env:
+          DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
+        run: npm run db:publish-provisional-curricula
 
       - name: Audit published curriculum
         env:

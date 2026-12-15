@@ -5,7 +5,7 @@
 **Structure:** 20 guided classroom sessions; suggested 60–120 minutes per session plus independent practice.  
 **Skills:** listening, speaking, reading, writing, interaction, mediation and intercultural awareness.  
 **Assessment:** formative checks across all four skills; a portfolio and moderated performance task.  
-**Status:** Unpublished academic draft. This is an internal learning pathway, not an official CEFR certificate or examination. A proficient French educator must review every grammar explanation, lexical example, pronunciation model, audio item, translation, assessment key and CEFR descriptor mapping before publication.
+**Status:** Provisional — external review pending. This is an internal learning pathway, not an official CEFR certificate or examination. A proficient French educator must review every grammar explanation, lexical example, pronunciation model, audio item, translation, assessment key and CEFR descriptor mapping before Nova claims validated CEFR alignment or external academic approval.
 
 ## Day 1: Academic register and conceptual precision
 

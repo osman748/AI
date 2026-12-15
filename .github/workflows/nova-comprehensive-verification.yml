@@ -57,7 +57,11 @@ jobs:
           node scripts/audit-year3-expanded-courses.mjs
           node scripts/audit-years-5-to-7-safety-evidence.mjs
       - name: Audit language and digital-forensics materials
-        run: node scripts/audit-language-forensics.mjs
+        run: |
+          node scripts/audit-french-curricula.mjs
+          node scripts/audit-language-curricula.mjs
+          node scripts/audit-language-forensics.mjs
+          node scripts/validate-provisional-release-marker.mjs
 
       - name: Compile and run the supplied synthetic forensic parser
         run: |
@@ -97,13 +101,19 @@ jobs:
             "legal_privacy_safeguarding_review": "PENDING",
             "manual_accessibility_review": "PENDING",
             "audio_and_resource_rights_review": "PENDING",
-            "production_backup_restore_and_owner_release_approval": "SEPARATE_REQUIRED_GATE",
-            "publication_authorized": false,
+            "production_snapshot": "READY_NO_COMPUTE; RESTORE_NOT_YET_TESTED",
+            "owner_release_authorization": "GRANTED_FOR_PROVISIONAL_RELEASE_AFTER_QUOTA_RESET",
+            "publication_authorized": true,
+            "publication_scope": "PROVISIONAL_ONLY",
+            "external_human_review": "PENDING",
+            "accreditation_or_official_certification": false,
             "limitations": [
               "Passing automation is not academic accreditation or professional certification.",
               "AI-assisted checks do not substitute for independent educators or practising examiners.",
               "Case 01 is a synthetic structured-log exercise, not a validated disk, memory, mobile, cloud or PCAP laboratory.",
-              "Automated accessibility scans do not establish full WCAG conformance."
+              "Automated accessibility scans do not establish full WCAG conformance.",
+              "Arabic MSA and Standard Mandarin internal A1-C2 stages are not CEFR or HSK equivalence claims.",
+              "The production import waits until the Neon Free data-transfer allowance resets; no upgrade is authorized."
             ]
           }
           JSON
@@ -153,9 +163,21 @@ jobs:
       - name: Seed baseline course catalogue
         working-directory: platform/api
         run: npm run db:seed
-      - name: Import curriculum once to create the synthetic test fixture target
+      - name: Preflight supplemental course ownership and activity
+        working-directory: platform/api
+        run: npm run db:preflight-provisional-release
+      - name: Stage provisional curriculum
         working-directory: platform/api
         run: npm run db:import-curricula
+      - name: Audit staged supplemental curriculum
+        working-directory: platform/api
+        run: npm run db:audit-provisional-staged
+      - name: Atomically publish supplemental curriculum
+        working-directory: platform/api
+        run: npm run db:publish-provisional-curricula
+      - name: Audit published curriculum
+        working-directory: platform/api
+        run: npm run db:audit-curricula
       - name: Exercise repeat imports and reconcile learner-owned records
         working-directory: platform/api
         run: node tests/curriculum-import.integration.mjs

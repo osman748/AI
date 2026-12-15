@@ -99,7 +99,10 @@ jobs:
       - run: npm run db:generate
       - run: npm run db:migrate
       - run: npm run db:seed
+      - run: npm run db:preflight-provisional-release
       - run: npm run db:import-curricula
+      - run: npm run db:audit-provisional-staged
+      - run: npm run db:publish-provisional-curricula
       - run: npm run db:audit-curricula
       - run: npm run build
       - run: npm run test:policy
