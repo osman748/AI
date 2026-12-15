@@ -914,8 +914,10 @@ test("learners can open practical learning, innovation and accessibility pages",
   await page.locator(".sidebar nav").getByRole("button", { name: "Practical learning" }).click();
   await expect(page.getByRole("heading", { name: "Practical learning and local facilities" })).toBeVisible();
   await expect(page.getByText(/ten department-specific collaboration enquiries/i)).toBeVisible();
-  await page.locator(".sidebar nav").getByRole("button", { name: "Projects & enterprise" }).click();
+  await page.locator(".sidebar nav").getByRole("button", { name: "Projects & portfolio" }).click();
   await expect(page.getByRole("heading", { name: "Projects, innovation and enterprise" })).toBeVisible();
+  await page.locator(".sidebar nav").getByRole("button", { name: "Careers & enterprise" }).click();
+  await expect(page.getByRole("heading", { name: "Careers, enterprise and professional pathways" })).toBeVisible();
   await page.locator(".sidebar nav").getByRole("button", { name: "Accessibility" }).click();
   await expect(page.getByRole("heading", { name: "Accessibility and preferences" })).toBeVisible();
   await page.getByLabel("Appearance theme").selectOption("dark");
