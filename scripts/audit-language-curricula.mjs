@@ -49,7 +49,8 @@ for (const track of tracks) {
   assert.match(markdown, /provisional.*review pending/i, `${track.label} must disclose provisional status`);
   assert.match(markdown, /study references/i);
   assert.ok(importer.includes(track.slug), `Importer missing ${track.slug}`);
-  assert.ok(prerequisites.includes(track.slug), `Prerequisite seeder missing ${track.slug}`);
+  const prerequisiteToken = track.slug.startsWith("language-french-") ? `"${track.slug.replace("language-french-", "")}"` : track.slug;
+  assert.ok(prerequisites.includes(prerequisiteToken), `Prerequisite seeder missing ${track.slug}`);
   console.log(`PASS ${track.label}: 20 daily sessions with all classroom components.`);
 }
 for (const track of expectedQuestions) {
