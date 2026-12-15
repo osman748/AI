@@ -96,3 +96,7 @@ if (countMismatch) {
   console.error("Curriculum section count/uniqueness check failed.");
   process.exitCode = 1;
 }
+if (incomplete.length) {
+  console.error("Curriculum quality gate failed: " + incomplete.length + " lesson sections did not meet the automated screening criteria above.");
+  process.exitCode = 1;
+}
