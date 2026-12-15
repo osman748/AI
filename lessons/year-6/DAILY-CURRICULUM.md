@@ -1802,7 +1802,7 @@ Build an MLP with documented dimensions, activation, loss and optimizer. Include
 Submit MLP source, analytic derivations, gradient-check table, framework comparison, deterministic run instructions and a short failure analysis.
 
 #### 7. References
-- PyTorch gradcheck: https://docs.pytorch.org/docs/stable/generated/torch.autograd.gradcheck.gradcheck.html — free API reference.
+- PyTorch gradcheck: https://docs.pytorch.org/docs/2.15/generated/torch.autograd.gradcheck.gradcheck.html — free API reference.
 - NumPy numerical routines: https://numpy.org/doc/stable/reference/routines.math.html — free documentation.
 - CS231n neural networks: https://cs231n.github.io/neural-networks-1/ — free educational notes.
 - Goodfellow et al., *Deep Learning*: https://www.deeplearningbook.org/ — free online textbook.
