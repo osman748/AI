@@ -9,6 +9,9 @@ on:
       - "platform/api/prisma/seed-course-prerequisites.ts"
       - "scripts/audit-french-curricula.mjs"
       - "scripts/audit-language-curricula.mjs"
+      - "scripts/validate-provisional-release-marker.mjs"
+      - "docs/curriculum/PROVISIONAL-RELEASE-2026-12-15.json"
+      - ".github/workflows/nova-provisional-release-after-quota-reset.yml"
       - ".github/workflows/french-curriculum-quality.yml"
 
 permissions:
@@ -24,3 +27,4 @@ jobs:
           node-version: 22
       - run: node scripts/audit-french-curricula.mjs
       - run: node scripts/audit-language-curricula.mjs
+      - run: node scripts/validate-provisional-release-marker.mjs
