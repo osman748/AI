@@ -215,3 +215,36 @@ Both reviews must identify evidence, severity, required correction and retest ou
 - Current forensic practical assets are Case 01 structured-log correlation and Case 02/03 paper-based tabletop exercises; no disk image, memory image, mobile acquisition, malware sample, cloud audit export or PCAP lab is supplied or validated.
 - CI passing demonstrates deterministic checks only; it does not prove every disciplinary statement, resource licence, external link, learner outcome, legal requirement or accessibility criterion.
 - Nova must not claim accreditation, recognised degree-awarding authority, official language certification or forensic professional certification.
+
+
+## Superseding implementation update — 15 December 2026, 23:30 UTC
+
+This section supersedes any earlier status in this document that describes PR #152 as draft/unmerged. The current completion register is the authoritative task-by-task record.
+
+### Verified production baseline
+- PR #152 was merged to `main` as `14738a17ec923cceeb497510ca16ea47f311292c`; subsequent production checks and backup/restore evidence are recorded in the completion register.
+- The existing platform has nine current discipline groupings. Course/lesson presence and passing automated checks do not prove full external academic approval, accreditation or professional recognition.
+
+### New connectivity and institution-development work
+- PR #188, `Build Nova's programme-led experience and physical-facility connectivity framework`, is open as a draft on branch `nova-connectivity-institutional-learning`. It is not merged or deployed.
+- The former catalogue-style school/course grid has been replaced on the branch by a focused school selector and year-by-year progression map. New focused destinations cover practical learning, projects/portfolio, careers/enterprise, mentors/alumni and accessibility preferences.
+- Eleven practical-learning collaboration enquiries have been sent to KNUST and University of Ghana departments. Exact recipient addresses and Gmail message IDs are in `docs/academic-reviews/NOVA-PHYSICAL-PRACTICAL-PARTNER-OUTREACH-REGISTER-2026-12-15.md`. No reply or partnership acceptance is recorded at this update. No facility access, no-fee placement or host capacity is promised.
+- A distributed local-host model and global placement-matching architecture are documented in `docs/CONNECTIVITY-AND-PHYSICAL-FACILITIES-PARTNERSHIP-PLAN.md`.
+- A proposed tenth school, Agriculture & Food Systems, has a seven-year/140-session blueprint. It is not yet imported or externally reviewed.
+- Quantum mechanics, semiconductor/chip design, aerospace/aerodynamics and construction/infrastructure have 20-session specialist blueprints. These are not published courses, professional licences or evidence of physical laboratory access.
+- Programme-based learning, student innovation, accessibility, multilingual delivery and focused-page requirements are documented in the new framework files.
+
+### Governance, recruitment, funding and registration preparation
+- Governance/role charters, lecturer onboarding, staff recruitment register, alumni/mentor framework, scholarship policy, funding prospect register, draft call for lecturers/mentors, draft funding case statement and Ghana registration-readiness plan are documented under `docs/governance/`.
+- No lecturer, mentor, governance officer, safeguarding officer, regulator or alumni volunteer is appointed. Nova has no graduating alumni cohort yet.
+- No grant or scholarship fund is confirmed, no funding application has been submitted and no money has been requested or disbursed.
+- No legal entity filing or GTEC application has been submitted. The user's sequence remains: complete external academic review first, then proceed with legal/regulatory registration readiness and filing after qualified counsel confirms the path.
+
+### Validation and release boundary
+- PR #188's first UI test run identified outdated catalogue-specific assertions; tests were rewritten for the new programme-led journey. The most recent corrected frontend run is queued/in progress; final CI/E2E/CodeQL success is not yet confirmed at this update.
+- The branch must pass full build, Playwright E2E, backend policy/smoke, curriculum quality and CodeQL before merge consideration.
+- Manual mobile, keyboard, screen-reader, contrast, RTL, reduced-motion and disabled-user testing remains necessary. The preference controls are not accessibility certification.
+- No production deployment, database migration, paid service activation, facility payment, legal commitment or registration filing has been made by PR #188.
+
+### Non-negotiable institutional status
+Nova remains an independent learning platform in development. Do not describe it as an accredited university or degree-awarding institution. External academic review, legal advice, verified staff, written host-facility agreements, financial capacity and regulatory approvals remain separate release gates.
