@@ -35,7 +35,7 @@ The Case 02 time arithmetic was reconciled: collection to receipt is 50 minutes;
 
 ## 5. Validation evidence
 
-The prior reviewed head passed both curriculum-quality and platform CI. A new CI run was triggered after the lab-readiness corrections and audit guard were committed. The current-head results must be checked before this review pass can be called technically validated.
+The prior reviewed head passed both curriculum-quality and platform CI. The current-head curriculum-quality run (49443041978) has now completed successfully, including the new lab-readiness guard, all 20 lessons per pathway, synthetic Case 01 execution and parser regression tests. The current-head platform CI run (49443042071) is still in progress; this review pass is not fully technically validated until that run completes successfully.
 
 Automated CI verifies structural requirements and regression conditions. It does not establish that external links are live, resources are licensed for redistribution, instruction is pedagogically effective, or a forensic tool workflow is professionally sound.
 
