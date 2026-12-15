@@ -217,7 +217,7 @@ The following volunteer-first requests were submitted to publicly listed associa
 |---|---|---|---|
 | French language education | American Association of Teachers of French — aatf@frenchteachers.org | https://actfl.org/about-actfl/resources/member-organization-map | Sent; referral/reply pending |
 | Arabic language education (MSA) | American Association of Teachers of Arabic — info@aataweb.org | https://aataweb.org/contact | Sent; referral/reply pending |
-| International multilingual language-teacher network | Terry Lamb, President, FIPLV — T.Lamb1@westminster.ac.uk | https://fiplv.com/about-us/ | Attempted but NOT sent: Gmail returned HTTP 429; retry later |
+| International multilingual language-teacher network | Terry Lamb, President, FIPLV — T.Lamb1@westminster.ac.uk | https://fiplv.com/about-us/ | Sent on retry after an initial Gmail HTTP 429; referral/reply pending |
 | Mathematics education | ICMI President's office — icmi.president@mathunion.org | https://www.mathunion.org/icmi | Sent; referral/reply pending |
 | Physics education | Manjula Sharma, Chair, IUPAP Commission C14 — Manjula.sharma@sydney.edu.au | https://iupap.org/who-we-are/internal-organization/commissions/c14-physics-education/c14-members/ | Sent; referral/reply pending |
 | Digital forensics practice and training | IACIS Training — training@iacis.com | https://www.iacis.com/courses/ | Sent; referral/reply pending |
