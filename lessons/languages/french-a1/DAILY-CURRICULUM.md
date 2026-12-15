@@ -59,7 +59,7 @@
 **Independent practice:** Write a fictional international student profile with two countries/languages.  
 **Check:** In *Je parle français*, why is *français* lower-case?  
 **Self-check answer:** Language names are generally written in lower-case in French.  
-**Study references:** [Lawless French countries](https://www.lawlessfrench.com/vocabulary/countries/); [TV5MONDE](https://apprendre.tv5monde.com/).
+**Study references:** [Lawless French countries](https://lawlessfrench.com/vocabulary/countries-and-continents); [TV5MONDE](https://apprendre.tv5monde.com/).
 
 ## Day 6: Articles, noun gender and plural forms
 
@@ -114,7 +114,7 @@
 **Independent practice:** Write a short dialogue containing five negative statements.  
 **Check:** Where does *pas* normally appear in a simple present-tense negative sentence?  
 **Self-check answer:** After the conjugated verb: *Je ne comprends pas.*  
-**Study references:** [Lawless French negation](https://www.lawlessfrench.com/grammar/negation/); [Le Point du FLE](https://www.lepointdufle.net/).
+**Study references:** [Lawless French negation](https://lawlessfrench.com/grammar/negative-adverbs); [Le Point du FLE](https://www.lepointdufle.net/).
 
 ## Day 11: Time, dates and appointments
 
@@ -125,7 +125,7 @@
 **Independent practice:** Write a short appointment message with date, time and polite confirmation.  
 **Check:** Which preposition introduces a clock time in *The class begins at 9*?  
 **Self-check answer:** *À*: *Le cours commence à neuf heures.*  
-**Study references:** [Lawless French dates and time](https://www.lawlessfrench.com/vocabulary/time/); [TV5MONDE](https://apprendre.tv5monde.com/).
+**Study references:** [Lawless French dates and time](https://www.lawlessfrench.com/vocabulary/); [TV5MONDE](https://apprendre.tv5monde.com/).
 
 ## Day 12: Food, quantities and ordering politely
 
@@ -136,7 +136,7 @@
 **Independent practice:** Write a menu dialogue and identify each quantity expression.  
 **Check:** Which phrase makes a request politely?  
 **Self-check answer:** *Je voudrais… s'il vous plaît* is a common polite request.  
-**Study references:** [Lawless French partitive articles](https://www.lawlessfrench.com/grammar/partitive-articles/); [TV5MONDE](https://apprendre.tv5monde.com/).
+**Study references:** [Lawless French partitive articles](https://lawlessfrench.com/grammar/partitive-article); [TV5MONDE](https://apprendre.tv5monde.com/).
 
 ## Day 13: Places in town and directions with aller
 
@@ -191,7 +191,7 @@
 **Independent practice:** Write a seven-sentence plan for the coming week and record it.  
 **Check:** What follows the conjugated form of *aller* in the near future?  
 **Self-check answer:** The infinitive of the main verb, for example *je vais lire*.  
-**Study references:** [Lawless French near future](https://www.lawlessfrench.com/grammar/futur-proche/); [TV5MONDE](https://apprendre.tv5monde.com/).
+**Study references:** [Lawless French near future](https://www.lawlessfrench.com/grammar/aller-near-future); [TV5MONDE](https://apprendre.tv5monde.com/).
 
 ## Day 18: Listening for gist and specific information
 
