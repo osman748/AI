@@ -275,6 +275,9 @@ A task is closed only when the register links to:
 
 ### Production database operational check — 15 December 2026
 
+- Post-merge GitHub Platform CI completed successfully: backend build, Prisma validation/migrations, curriculum import/audit, API policy/smoke tests, synthetic encrypted archive/isolated restore, frontend build and Playwright E2E all passed. The frontend E2E run reported 34 passed tests; backend and frontend `npm audit` each reported zero known vulnerabilities at that run.
+- The deployed-service smoke job passed its checks for API readiness (database connection and verified private storage), OpenAPI resource contract, public course catalogue/details and unauthenticated rejection of instructor-only resource operations.
+- Read-only Neon recursive prerequisite-graph validation found 64 edges, zero dangling references, zero self-edges and zero cycle paths. This validates the current course-level graph only; it does not validate all lesson-level dependencies.
 - Read-only Neon inspection of the confirmed production project/branch found no queries running longer than five minutes and no held locks at the time of inspection.
 - Autovacuum statistics showed recent automatic vacuum activity on the larger curriculum tables; no manual vacuum or destructive maintenance was run.
 - The production branch is currently not protected. An attempt to enable Neon branch protection was rejected because the current plan does not include that feature. Do not imply production branch deletion/reset protection is enabled.
