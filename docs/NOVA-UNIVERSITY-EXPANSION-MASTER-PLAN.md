@@ -254,3 +254,5 @@ Nova remains an independent learning platform in development. Do not describe it
 - Added the professional language and AI-era communication blueprint and a provisional notice in the Language Centre.
 - Added Student Aid page with proposed access-support categories; it clearly states that no award fund is confirmed and no applications are open.
 - Added host-facility MOU and due-diligence templates; both require legal review and do not authorise access.
+
+- Updated the Language Centre label to remove premature “NOVA UNIVERSITY” wording and removed catalogue terminology from the learner-facing language-pathway status. Nova's public-facing status remains an independent learning platform pending legal and regulatory approvals.
