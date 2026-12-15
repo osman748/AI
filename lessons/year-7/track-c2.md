@@ -266,8 +266,8 @@ Design a three-task system with sensor acquisition, control calculation and tele
 Submit timing traces, synchronization design, queue overflow tests, race analysis and a response-time estimate with explicit assumptions. Label measured values separately from theoretical bounds.
 
 ### 8. References
-- Zephyr synchronization primitives: https://docs.zephyrproject.org/latest/kernel/services/synchronization/index.html — free documentation.
-- Zephyr timing: https://docs.zephyrproject.org/latest/kernel/services/timing/index.html — free documentation.
+- Zephyr synchronization primitives: https://docs.zephyrproject.org/latest/kernel/services/synchronization/semaphores.html — free documentation.
+- Zephyr timing: https://docs.zephyrproject.org/latest/kernel/services/timing/timers.html — free documentation.
 - Buttazzo, *Hard Real-Time Computing Systems* — textbook; paid access may apply.
 - NIST, real-time and embedded systems resources: https://www.nist.gov/ — free publications vary by topic.
 - FreeRTOS kernel book: https://freertos.org/Documentation/RTOS_book.html — free conceptual reference.
@@ -390,8 +390,8 @@ Submit node graph, topic/message inspection, source, QoS explanation, simulation
 
 ### 8. References
 - ROS 2 documentation: https://docs.ros.org/en/rolling/ — free documentation; choose a supported stable distribution for implementation.
-- ROS 2 beginner tutorials: https://docs.ros.org/en/rolling/Tutorials/Beginner-CLI-Tools.html — free tutorials.
-- ROS 2 QoS settings: https://docs.ros.org/en/rolling/Concepts/Intermediate/About-Quality-of-Service-Settings.html — free documentation.
+- ROS 2 beginner tutorials: https://docs.ros.org/en/humble/Tutorials/Beginner-CLI-Tools.html — free tutorials.
+- ROS 2 QoS settings: https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html — free documentation.
 - ROS 2 design: https://design.ros2.org/ — free architecture documents.
 - Open Robotics: https://www.openrobotics.org/ — project and community resources.
 
@@ -448,9 +448,9 @@ Build a simulated pipeline with two sensors that publish values at different rat
 Submit a recorded bag, message schema, frequency/timestamp analysis, plots and a report of stale/out-of-order handling. Identify the simulated nature of the experiment.
 
 ### 8. References
-- ROS 2 bag tutorials: https://docs.ros.org/en/rolling/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data.html — free documentation.
+- ROS 2 bag tutorials: https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html — free documentation.
 - ROS 2 message filters: https://docs.ros.org/en/rolling/p/message_filters/ — free API documentation.
-- ROS 2 tf2: https://docs.ros.org/en/rolling/Concepts/Intermediate/About-Tf2.html — free coordinate-frame documentation.
+- ROS 2 tf2: https://docs.ros.org/en/humble/Concepts/Intermediate/About-Tf2.html — free coordinate-frame documentation.
 - Kalman, *A New Approach to Linear Filtering and Prediction Problems*: https://doi.org/10.1115/1.3662552 — foundational paper; access may vary.
 - Open Robotics tutorials: https://docs.ros.org/ — free documentation.
 
