@@ -18,11 +18,11 @@ export default function PracticalLearningHub() {
   <header className="programme-heading">
    <div className="eyebrow">NOVA CONNECTIVITY · PHYSICAL FACILITIES</div>
    <h1>Practical learning and local facilities</h1>
-   <p>Nova's online classrooms prepare students for practice. Where a learning outcome requires equipment, field access, a workshop, laboratory, archive or supervised environment, Nova intends to connect learners to suitable host institutions near them.</p>
+   <p>Nova's online classrooms prepare students for practice. Students should be matched to verified facilities near where they live, in their own country or region, rather than being expected to travel to Ghana or another central campus.</p>
   </header>
   <section className="practical-status">
    <div><span className="status-pulse"/> <b>Partner network development underway</b></div>
-   <p>On 15 December 2026, Nova sent eleven department-specific collaboration enquiries to KNUST and the University of Ghana. These are invitations to discuss access, not confirmed partnerships or available placements. No facility access is currently promised.</p>
+   <p>Nova has begun local outreach in Ghana and sent seven additional enquiries to international networks that can help identify facilities in multiple countries. All are invitations to discuss referrals, not confirmed partnerships or available placements. No facility access is currently promised.</p>
   </section>
   <section className="practical-outreach">
    <div className="eyebrow">INITIAL GHANA OUTREACH</div>
@@ -33,7 +33,22 @@ export default function PracticalLearningHub() {
    </div>
    <p className="practical-outreach-note">These are enquiry recipients, not confirmed partners. No placement, free access, capacity or timetable is available until an authorised institution agrees in writing.</p>
   </section>
+  <section className="practical-outreach">
+   <div className="eyebrow">GLOBAL NETWORK OUTREACH · 15 DECEMBER 2026</div>
+   <h2>Building practical access across countries</h2>
+   <p className="practical-outreach-note">Seven international enquiries have been sent. These organisations are being asked to refer Nova to local facilities and regional coordinators. None is currently a confirmed Nova partner.</p>
+   <div className="practical-outreach-grid">
+    <article><span>Enquiry sent · awaiting response</span><h3>Fab Foundation</h3><p>International Fab Lab community</p><small>Local prototyping, electronics, digital fabrication and makerspaces. <a href="https://www.fablabs.io/labs" target="_blank" rel="noreferrer">Find Fab Labs</a></small></article>
+    <article><span>Enquiry sent · awaiting response</span><h3>WorldSkills International</h3><p>National and regional vocational education network</p><small>Technical colleges, vocational training and industry-linked skills centres. <a href="https://worldskills.org/members" target="_blank" rel="noreferrer">Member countries and regions</a></small></article>
+    <article><span>Enquiry sent · awaiting response</span><h3>The Open University · OpenSTEM Labs</h3><p>United Kingdom · remote laboratory network</p><small>Remote experimental learning using online laboratories and equipment. <a href="https://stem.open.ac.uk/study/openstem-labs" target="_blank" rel="noreferrer">Explore OpenSTEM Labs</a></small></article>
+    <article><span>Enquiry sent · awaiting response</span><h3>CGIAR</h3><p>Global agricultural research partnership</p><small>Research centres, agricultural field sites and regional partners. <a href="https://cgiar.org/research/research-centers" target="_blank" rel="noreferrer">Explore research centres</a></small></article>
+    <article><span>Enquiry sent · awaiting response</span><h3>International Astronomical Union</h3><p>International astronomy outreach network</p><small>Local astronomy outreach, observatories and national offices. <a href="https://iau.org/public/oao" target="_blank" rel="noreferrer">Office for Astronomy Outreach</a></small></article>
+    <article><span>Enquiry sent · awaiting response</span><h3>EPICS in IEEE</h3><p>International engineering community projects</p><small>Local IEEE Sections, student branches and community engineering projects. <a href="https://epics.ieee.org/partnerships" target="_blank" rel="noreferrer">Partnership information</a></small></article>
+    <article><span>Enquiry sent · awaiting response</span><h3>ASME Engineering Education & Outreach</h3><p>International mechanical engineering community</p><small>Mechanical engineering student sections, local workshops and practical learning. <a href="https://sections.asme.org/student-sections" target="_blank" rel="noreferrer">Student sections</a></small></article>
+   </div>
+  </section>
   <section className="practical-steps">
+   <div className="eyebrow">A STUDENT'S LOCAL PRACTICAL ROUTE</div>
    <div className="eyebrow">HOW THE MODEL WORKS</div>
    <div className="practical-step-grid">
     {['Prepare online','Find a verified local host','Complete safety and eligibility checks','Attend supervised practicals','Submit evidence and receive feedback'].map((step,i)=><div className="practical-step" key={step}><span>{i+1}</span><b>{step}</b></div>)}
