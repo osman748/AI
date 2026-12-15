@@ -386,3 +386,12 @@ These are point-in-time integrity checks. They do not establish that learner-fac
 - Removed premature “NOVA UNIVERSITY” and catalogue wording from the Language Centre interface; the current public-facing language now describes Nova as a cross-faculty learning platform and keeps pilot pathways closed pending qualified educator review.
 
 - The Practical Learning page now displays the two initial Ghana outreach institutions and the 11 departments/units contacted, with explicit pending status and no placement promise.
+
+
+### Global practical-learning network — 15 December 2026
+
+- Expanded the practical-facility model from Ghana-first outreach to a global federated local-host network. Learners are intended to be matched to approved facilities near their own location, not required to travel to Ghana.
+- Sent 17 global enquiries to international networks and regional institutions across North America, Europe, Latin America, Africa/global TVET, India and Singapore, and Australia. The exact recipient list and Gmail message IDs are in `docs/partnerships/NOVA-GLOBAL-PRACTICAL-LEARNING-NETWORK-OUTREACH-REGISTER.md`.
+- Added global facility discovery directories and a student-facing directory on the Practical Learning page.
+- Defined five practical delivery modes: local in-person host, remote real equipment, supervised home kit, validated simulation, and supervised field/community practice. The academic board must specify which mode satisfies each learning outcome.
+- No global response, acceptance or signed partnership is recorded yet. No free access, capacity, accreditation or placement is promised. No paid facility or service is authorised.
