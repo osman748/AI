@@ -59,6 +59,20 @@ For legal sign-off, engage a Ghana-qualified lawyer with demonstrable data-prote
 
 Seek a practitioner who can test with actual assistive technologies and disabled users, not only run automated scanners. Suitable referral routes include university disability-support/accessibility units and recognised disability organisations in Ghana. Confirm the named tester's experience with screen readers, keyboard-only navigation, mobile access and Arabic RTL content before appointment.
 
+## Contact preparation record
+
+Draft outreach emails have been prepared in the project owner's connected Gmail account but have **not been sent**. They are addressed to the public institutional contacts below and require owner review before sending.
+
+- French: Dr. Elias Kaiza, Head of Department, University of Ghana Department of French — ekkaiza@ug.edu.gh.
+- Arabic: Dr. Mohammed Yunus Hani, Department of Arabic, University of Media, Arts and Communication — myhani@unimac.edu.gh. Public staff-directory listing; confirm current role and MSA review fit.
+- Mandarin: Confucius Institute at University of Ghana — info@ciug.edu.gh; public contact page also lists +233 (0)30 250 0000.
+- Digital forensics: Prof. Winfred Yaokumah, University of Ghana — wyaokumah@ug.edu.gh; copied to KNUST CSIRT — csirt@knust.edu.gh for a practitioner referral. His academic digital-forensics teaching profile is a lead, not verification of current forensic casework practice.
+- Privacy: Data Protection Commission, Ghana — info@dpc.gov.gh, requesting guidance/referral only, not legal approval.
+
+For accessibility referrals, a potential organisation to approach is AccessAid Ghana: https://accessaid.org/overview. Verify its current contact channel and the named reviewer's hands-on digital accessibility competence before engagement.
+
+These drafts are outreach preparation, not contact, acceptance, appointment, endorsement or approval. No email has been sent.
+
 ## Outreach controls
 
 - Ask whether the review can be voluntary, paid, or conducted as a university collaboration; do not presume free professional labour.
