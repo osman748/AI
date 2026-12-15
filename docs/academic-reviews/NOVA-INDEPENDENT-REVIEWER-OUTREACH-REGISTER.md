@@ -1,6 +1,6 @@
 # Nova Independent Reviewer Outreach Register
 
-**Status as of 2026-12-15:** Prospective institutional contacts identified from public pages. No person has been contacted, has accepted, or has approved Nova. Public profile information is a lead only; availability, current role, qualifications for the exact review scope, conflicts and fees must be confirmed directly.
+**Status as of 2026-12-15:** Ten outreach emails have been sent to named experts/institutions (five Ghana-based and five international). Sending is not acceptance, appointment, endorsement, or completed review. Availability, current role, exact-scope competence, conflicts, fees and terms must be confirmed directly.
 
 ## Priority outreach — Ghana
 
@@ -59,9 +59,9 @@ For legal sign-off, engage a Ghana-qualified lawyer with demonstrable data-prote
 
 Seek a practitioner who can test with actual assistive technologies and disabled users, not only run automated scanners. Suitable referral routes include university disability-support/accessibility units and recognised disability organisations in Ghana. Confirm the named tester's experience with screen readers, keyboard-only navigation, mobile access and Arabic RTL content before appointment.
 
-## Contact preparation record
+## Initial Ghana outreach — sent
 
-Draft outreach emails have been prepared in the project owner's connected Gmail account but have **not been sent**. They are addressed to the public institutional contacts below and require owner review before sending.
+These five outreach messages have been sent; responses are pending.
 
 - French: Dr. Elias Kaiza, Head of Department, University of Ghana Department of French — ekkaiza@ug.edu.gh.
 - Arabic: Dr. Mohammed Yunus Hani, Department of Arabic, University of Media, Arts and Communication — myhani@unimac.edu.gh. Public staff-directory listing; confirm current role and MSA review fit.
@@ -71,7 +71,7 @@ Draft outreach emails have been prepared in the project owner's connected Gmail 
 
 For accessibility referrals, a potential organisation to approach is AccessAid Ghana: https://accessaid.org/overview. Verify its current contact channel and the named reviewer's hands-on digital accessibility competence before engagement.
 
-These drafts are outreach preparation, not contact, acceptance, appointment, endorsement or approval. No email has been sent.
+These messages are requests for availability or referrals, not confirmation of acceptance, appointment, endorsement or approval.
 
 ## Outreach controls
 
@@ -80,3 +80,31 @@ These drafts are outreach preparation, not contact, acceptance, appointment, end
 - Do not send private student data, credentials, production secrets or real forensic evidence.
 - Record contact date, response, reviewer consent, verified qualifications, fee/terms, conflict declaration and exact revision reviewed.
 - No prospective reviewer is an endorser until they explicitly agree and complete the review.
+
+
+## International outreach — sent 2026-12-15
+
+Five additional messages were sent using public institutional contact addresses:
+
+- **French:** Dr. Odette Gabaudan, Technological University Dublin — odette.gabaudan@tudublin.ie. Official profile/research sources identify French language teaching, applied e-learning and DELF examiner experience. Profile: https://researchprofiles.tudublin.ie/en/persons/odette-gabaudan-2/
+- **Standard Mandarin:** Dr. Hui Sau Yan, University of Hong Kong Faculty of Education — huisy10@hku.hk. Current faculty profile identifies Chinese language pedagogy, curriculum development, assessment and second/foreign-language learning. Profile: https://web.edu.hku.hk/faculty-academics/huisy10
+- **Digital forensics:** Andrew Carr, Utica University — ajcarr@utica.edu. University profile describes 15 years of digital-forensics and incident-response experience across public, private and academic sectors. Profile: https://utica.edu/people/andrew-carr-0
+- **Privacy/data protection:** Prof. Paolo Balboni, Maastricht University — paolo.balboni@maastrichtuniversity.nl. University profile identifies professor of privacy, cybersecurity and IT contract law. Profile: https://www.maastrichtuniversity.nl/p-balboni
+- **Accessibility:** QualityLogic Accessibility Team — info@qualitylogic.com. Published services describe manual and automated WCAG testing, assistive-technology testing, e-learning and web applications. Services: https://www.qualitylogic.com/digital-accessibility/accessibility-auditing-testing-services/
+
+All ten messages are awaiting responses. No fees, dates or paid engagements have been accepted or promised.
+
+## Tooling recommendations and limits
+
+- GitHub Actions remains Nova's CI orchestrator. The latest comprehensive workflow, curriculum-quality workflow and platform CI all passed on the current PR head.
+- Playwright provides browser end-to-end tests; axe-core can supplement automated accessibility checks, but cannot replace manual screen-reader, keyboard, mobile and disabled-user testing.
+- OSCQR is a course-design self-assessment rubric, not accreditation.
+- CEFR Companion Volume descriptors can support language outcome mapping; they do not certify Nova courses.
+- NIST Computer Forensics Tool Testing (CFTT) publications are a reference for tool-validation methodology; Nova's parser is not NIST-tested.
+- AI course critique tools are formative aids only; independent academic, forensic, legal and accessibility conclusions require qualified human review.
+- Moodle-specific tools such as QualiScope, val_Py and TeacherMCP are not drop-in checkers for Nova's custom application. Evaluate them only if Nova actually adopts Moodle; otherwise implement rubric checks and evidence schemas in Nova's own QA pipeline.
+- Open edX course-development guidance and beta-testing practices can inform peer review, but an LMS choice does not validate Nova's academic quality.
+
+## Current release gate
+
+PR #152 remains draft and unmerged. All new supplemental pathways remain unpublished. Automated CI success does not clear external review gates. Production backup/restore readiness is a separate unresolved operational gate.
