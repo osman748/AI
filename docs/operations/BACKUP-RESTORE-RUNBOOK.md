@@ -2,11 +2,11 @@
 
 **Status reviewed:** 15 December 2026
 **Production database:** Neon project `Nova`, branch `production` (Free tier).
-**Current state:** the workflow is configured to run weekly and also runs when its workflow definition is changed on `main`. The job no longer silently skips when `NOVA_BACKUP_ENABLED` is unset or false; it runs and reports an explicit failure if either required secret is absent. The secret names are present in repository settings, but their values and a live production backup artifact have not yet been verified.
+**Current state:** the workflow is configured to run weekly and also runs when its workflow definition is changed on `main`. The job no longer silently skips when `NOVA_BACKUP_ENABLED` is unset or false; it runs and reports an explicit failure if either required secret is absent. Both required secret names are present, and the first two live production backup runs have succeeded, including an isolated PostgreSQL 18 restore of the production dump.
 
 ## Why this is required
 
-The production Neon project currently has six hours of history retention. That is not a durable backup. The repository contains a weekly encrypted PostgreSQL logical-backup workflow that uploads a GPG AES-256 encrypted artifact with 30-day retention. The CI backup/restore test uses a synthetic database and does not prove a production backup exists.
+The production Neon project currently has six hours of history retention. That is not a durable backup. The repository contains a weekly encrypted PostgreSQL logical-backup workflow that uploads a GPG AES-256 encrypted artifact with 90-day retention. The CI backup/restore test uses a synthetic database and does not prove a production backup exists.
 
 ## Owner configuration required
 
@@ -32,8 +32,8 @@ Enter secret values directly into GitHub settings. Do not paste them into issues
 - Schedule: weekly Sunday at 02:17 UTC.
 - Manual run: open the workflow link above and choose **Run workflow**.
 - Backup format: PostgreSQL custom-format dump encrypted with GPG symmetric AES-256.
-- Verification before upload: the workflow decrypts its own encrypted output and runs `pg_restore --list` against the decrypted copy.
-- Artifact retention: 30 days. Download and store an additional encrypted copy in a separate owner-controlled location if longer retention is required. Do not assume GitHub artifacts are indefinite storage.
+- Verification before upload: the workflow decrypts its own encrypted output, runs pg_restore --list, restores the production dump into an ephemeral PostgreSQL 18 service, and verifies core academic tables plus learner-record counts.
+- Artifact retention: 90 days. Download and store an additional encrypted copy in a separate owner-controlled location if longer retention is required. Do not assume GitHub artifacts are indefinite storage.
 - The workflow uses GitHub Actions minutes and artifact storage. Keep the weekly schedule unless a different frequency is explicitly approved and remains within the free quota.
 
 ## Acceptance and recovery drill
@@ -42,17 +42,16 @@ Enter secret values directly into GitHub settings. Do not paste them into issues
 2. Run the workflow manually once (or use the automatic run triggered by the backup-workflow merge).
 3. Confirm the run succeeds and the encrypted artifact exists.
 4. Download the artifact and verify that it can be decrypted with the owner-held passphrase.
-5. The workflow automatically restores each production dump into an ephemeral PostgreSQL 18 service and verifies core curriculum tables. For an owner-controlled recovery drill, additionally download the encrypted artifact, decrypt it using the owner-held passphrase and restore it into a separate disposable Neon branch or temporary PostgreSQL database. Verify learner records, enrolments, progress, submissions and account records.
+5. The workflow automatically restores each production dump into an ephemeral PostgreSQL 18 service and verifies Course, Lesson, Quiz, Assignment, User, Enrollment, LessonProgress, QuizAttempt and Submission row counts. The owner-controlled recovery drill can additionally verify download and decryption outside the GitHub runner.
 6. Record the backup timestamp, artifact name, restore target, verification result and responsible owner in a private operations log.
 7. Never test restore by overwriting the production branch. Do not delete the current production branch or change its retention as part of this drill.
 
-## What is already tested
+## Verification status
 
-The repository's CI includes a synthetic encrypted PostgreSQL archive round-trip. It validates the backup format and restore mechanics against disposable test data. It is not a production backup, does not contain live learner data and does not replace the manual production restore drill.
-
-## Current blocker
-
-The GitHub connector cannot read secret values. The repository settings screenshot confirms that both secret names exist, but it cannot establish that the direct connection string and passphrase are correct. The next workflow run will validate the connection and fail visibly if either secret is empty or invalid. Until a production artifact is created and a disposable restore is verified, describe production backups as **not yet operationally verified**.
+- The synthetic CI archive test remains in place as a separate regression test.
+- The actual production database has now been dumped, encrypted, decrypted, and restored into an ephemeral PostgreSQL 18 instance in a GitHub-hosted runner. The restore completed successfully and the encrypted artifact uploaded.
+- The production database is never used as a restore target.
+- The encrypted artifact is stored in GitHub Actions for the configured retention period. This is a real backup, but it is not indefinite archival storage.
 
 
 ### Production backup run evidence — 15 December 2026
@@ -64,3 +63,17 @@ The GitHub connector cannot read secret values. The repository settings screensh
 - Artifact retention: until 14 January 2027.
 - Production dump, encryption, decryption and custom-archive listing verification passed; encrypted artifact upload passed.
 - This first run verified the archive but did not yet restore the production dump into a disposable database. The follow-on workflow revision adds that automated restore drill.
+
+
+### Production restore drill — 15 December 2026
+
+- Successful run: [GitHub Actions 49465984940](https://github.com/osman748/AI/actions/runs/49465984940).
+- Production dump and GPG AES-256 encryption/decryption: passed.
+- pg_restore --list on decrypted custom archive: passed.
+- Full restore to disposable PostgreSQL 18.7 service: passed.
+- Core restored row counts: Course 73, Lesson 1,548, Quiz 1,621, Assignment 73.
+- Learner record counts restored: User 1, Enrollment 1, LessonProgress 4, QuizAttempt 1, Submission 0.
+- The live production database read-only count query returned the same values for all nine tables at the time of verification.
+- Encrypted artifact: nova-20261215T044914Z.dump.gpg, 1,993,668 bytes; GitHub artifact ZIP digest 40b2544fe847b36714791af8a184fd112a75f857b83af3b52bef420f1ca89fec; artifact ID 16843374267.
+- Retention for this run: until 14 January 2027 (the workflow at that point still used 30 days). Subsequent runs use 90-day retention.
+- The restore service was ephemeral and destroyed at job completion. No production database writes were made.
