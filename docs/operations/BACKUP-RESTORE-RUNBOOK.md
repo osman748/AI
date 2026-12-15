@@ -52,6 +52,7 @@ Enter secret values directly into GitHub settings. Do not paste them into issues
 
 - The synthetic CI archive test remains in place as a separate regression test.
 - The actual production database has now been dumped, encrypted, decrypted, and restored into an ephemeral PostgreSQL 18 instance in a GitHub-hosted runner. The restore completed successfully and the encrypted artifact uploaded.
+- Backup creation, disposable restore and artifact upload are separate steps. If restore verification fails after encryption, the workflow still uploads the encrypted backup artifact and marks the run failed; it does not silently discard a potentially recoverable backup. Temporary plaintext files are removed in an unconditional cleanup step.
 - The production database is never used as a restore target.
 - The encrypted artifact is stored in GitHub Actions for the configured retention period. This is a real backup, but it is not indefinite archival storage.
 
