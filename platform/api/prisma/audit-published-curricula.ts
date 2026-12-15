@@ -18,7 +18,7 @@ async function main() {
           quiz: { select: { published: true, questions: { select: { options: true, correctAnswer: true, prompt: true, explanation: true } } } }
         }
       },
-      quizzes: { where: { published: true }, select: { lessonId: true, _count: { select: { questions: true } } } },
+      quizzes: { where: { published: true }, select: { lessonId: true, _count: { select: { questions: true } }, questions: { select: { prompt: true, options: true, correctAnswer: true, explanation: true } } } },
       assignments: { where: { published: true }, select: { id: true } }
     },
     orderBy: [{ year: "asc" }, { discipline: "asc" }]
@@ -112,6 +112,13 @@ async function main() {
     }
     const courseQuiz = course.quizzes.find(quiz => quiz.lessonId === null);
     if (!courseQuiz || courseQuiz._count.questions < 6) failures.push(slug + ": course mastery quiz must contain at least six published questions.");
+    for (const question of courseQuiz?.questions || []) {
+      const options = Array.isArray(question.options) ? question.options.map(option => String(option).trim()) : [];
+      if (question.prompt.trim().length < 15 || question.correctAnswer.trim().length < 8 || question.explanation.trim().length < 20 || options.length !== 4 || new Set(options.map(option => option.toLowerCase())).size !== 4 || !options.includes(question.correctAnswer)) {
+        failures.push(slug + ": course mastery quiz contains an incomplete or invalid question.");
+        break;
+      }
+    }
     if (!course.assignments.length) failures.push(slug + ": missing published applied-learning assignment.");
   }
   if (courses.length !== 87) failures.push("Expected 87 published courses after the provisional language/forensics release, found " + courses.length + ".");
