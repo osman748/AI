@@ -6,10 +6,19 @@ const prisma = new PrismaClient();
 async function main() {
   const courses = await prisma.course.findMany({
     where: { published: true },
-    include: {
-      lessons: { where: { published: true }, include: { quiz: { include: { questions: true } } } },
-      quizzes: { where: { published: true } },
-      assignments: { where: { published: true } }
+    select: {
+      slug: true,
+      year: true,
+      discipline: true,
+      lessons: {
+        where: { published: true },
+        select: {
+          title: true,
+          quiz: { select: { published: true, questions: { select: { options: true, correctAnswer: true, prompt: true, explanation: true } } } }
+        }
+      },
+      quizzes: { where: { published: true }, select: { lessonId: true } },
+      assignments: { where: { published: true }, select: { id: true } }
     },
     orderBy: [{ year: "asc" }, { discipline: "asc" }]
   });

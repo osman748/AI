@@ -37,6 +37,24 @@ try {
   assert.ok(assignment, "Supplemental course assignment must exist");
   assert.equal(assignment.sourceManaged, true, "New imported assignments must be marked repository-managed");
 
+  // A missing assessment may be created for an instructor-owned lesson without
+  // taking ownership of or replacing the instructor's lesson content.
+  const foundationsCourse = await prisma.course.findUnique({ where: { slug: "year-1-programming-foundations" } });
+  assert.ok(foundationsCourse, "Year 1 programming foundations course must exist");
+  const foundationsLesson = await prisma.lesson.findFirst({
+    where: { courseId: foundationsCourse.id, position: 1 },
+    include: { quiz: true }
+  });
+  assert.ok(foundationsLesson, "Synthetic instructor-owned foundation lesson must exist");
+  if (foundationsLesson.quiz) {
+    assert.equal(await prisma.quizAttempt.count({ where: { quizId: foundationsLesson.quiz.id } }), 0, "Fixture lesson quiz must have no learner attempts before deletion");
+    await prisma.quiz.delete({ where: { id: foundationsLesson.quiz.id } });
+  }
+  await prisma.lesson.update({
+    where: { id: foundationsLesson.id },
+    data: { title: "Instructor-owned foundation lesson", summary: "Instructor-owned summary", body: "INSTRUCTOR_OWNED_FOUNDATION_MARKER", sourceManaged: false, published: true }
+  });
+
   await prisma.user.create({
     data: {
       name: "Synthetic Instructor",
@@ -101,6 +119,17 @@ try {
   const expectedLessonBody = lesson.body;
   const expectedQuestionPrompt = question.prompt;
   runImporter("repeat run against populated synthetic database");
+
+  const repairedFoundationLesson = await prisma.lesson.findUnique({
+    where: { id: foundationsLesson.id },
+    include: { quiz: { include: { questions: true } } }
+  });
+  assert.equal(repairedFoundationLesson?.title, "Instructor-owned foundation lesson", "Importer must not replace instructor-owned lesson title while creating a missing quiz");
+  assert.equal(repairedFoundationLesson?.body, "INSTRUCTOR_OWNED_FOUNDATION_MARKER", "Importer must not replace instructor-owned lesson body while creating a missing quiz");
+  assert.equal(repairedFoundationLesson?.sourceManaged, false, "Creating a missing quiz must not transfer lesson ownership");
+  assert.equal(repairedFoundationLesson?.published, true, "Creating a missing quiz must not change instructor publication state");
+  assert.equal(repairedFoundationLesson?.quiz?.sourceManaged, true, "A missing importer-generated assessment must be marked repository-managed");
+  assert.ok((repairedFoundationLesson?.quiz?.questions.length || 0) > 0, "A missing assessment must be populated with questions");
 
   const afterCourse = await prisma.course.findUnique({ where: { id: course.id } });
   const afterLesson = await prisma.lesson.findUnique({ where: { id: lesson.id }, include: { quiz: { include: { questions: { orderBy: { position: "asc" } } } } } });

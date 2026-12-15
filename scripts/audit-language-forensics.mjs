@@ -141,7 +141,7 @@ try {
   if (/updateMany\(/.test(importer) || /data:\s*\{\s*published:\s*false\s*\}/.test(importer)) {
     throw new Error("repeat imports must not bulk-reset instructor publication decisions");
   }
-  if (!/sourceManaged/.test(importer) || !/existing\.sourceManaged/.test(importer)) {
+  if (!/sourceManaged/.test(importer) || !/existingHeader\.sourceManaged/.test(importer)) {
     throw new Error("repeat imports must respect explicit source-versus-instructor ownership");
   }
   console.log("Supplemental publication gate: PASS (new supplemental records are created unpublished; repeat imports preserve instructor release decisions).");
