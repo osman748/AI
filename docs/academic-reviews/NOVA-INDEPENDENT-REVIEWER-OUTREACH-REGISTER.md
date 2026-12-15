@@ -171,3 +171,39 @@ The five forensic/CS requests and the three language requests were tailored to t
 ### Additional invitations not sent
 
 Gmail returned HTTP 429 after the thirteenth successful send. The following invitations were therefore not submitted and must not be marked sent until a later Gmail confirmation: KNUST Civil & Geo Engineering, Electrical & Computer Engineering, Mechanical Engineering and Chemical Engineering; University of Ghana School of Arts, School of Social Sciences and Business School; and Ghana privacy-law specialist Dr. Sena Afua Dei-Tutu. These remain sourced leads only.
+
+
+## Additional international and specialist outreach — 2026-12-15 (later batch)
+
+The following additional volunteer-first invitations were accepted by Gmail for submission. “Sent” means a Sent message record exists; delivery, reading, availability, willingness and review acceptance are not confirmed.
+
+| Scope | Recipient / institution | Public source | Status |
+|---|---|---|---|
+| Mathematics | Noga Alon, Princeton University — nalon@math.princeton.edu | https://pacm.princeton.edu/directory/all-faculty | Sent; awaiting delivery/reply check |
+| Mathematical Physics | Michael Aizenman, Princeton University — aizenman@princeton.edu | https://pacm.princeton.edu/directory/all-faculty | Sent; awaiting delivery/reply check |
+| Physics | Patrick R. LeClair, University of Alabama — pleclair@ua.edu | https://physics.ua.edu/department-directory/ | Sent; awaiting delivery/reply check |
+| Chemistry | Barry C. Thompson, USC Dornsife — barry.thompson@usc.edu | https://dornsife.usc.edu/chemistry/faculty/barry-c-thompson | Sent; awaiting delivery/reply check |
+| Biological Sciences | Tanya Miura, University of Idaho — tmiura@uidaho.edu | https://uidaho.edu/sci/biology/medsci-cda | Sent; awaiting delivery/reply check |
+| Electrical & Computer Engineering | Chaouki Abdallah, University of New Mexico — chaouki@unm.edu | https://ece.unm.edu/faculty-staff/emeritus-profile/chaouki--abdallah.html | Sent; profile identifies emeritus status, so request includes referral to current faculty |
+| Arts & Humanities / Social Sciences | Professor Siobhan Talbott, Keele University — s.talbott@keele.ac.uk | https://www.keele.ac.uk/humanities-social-sciences/contactus/ | Sent; awaiting delivery/reply check |
+| Accounting | Hemang Desai, SMU Cox School of Business — hdesai@smu.edu | https://smu.edu/cox/academics/accounting-department/contact-us | Sent; awaiting delivery/reply check |
+| Accounting & Finance | Prasanna Gai, University of Auckland — p.gai@auckland.ac.nz | https://auckland.ac.nz/en/business/about-business-school/accounting-finance/contact.html | Sent; awaiting delivery/reply check |
+| Political Science / Sociology | Vesla Weaver, Johns Hopkins University — vesla@jhu.edu | https://politicalscience.jhu.edu/people/ | Sent; awaiting delivery/reply check |
+| Copyright / OER rights | UCL Copyright Support Office — copyright@ucl.ac.uk | https://blogs.ucl.ac.uk/open-access/2024/11/07/open-educational-resources-and-copyright-what-do-you-need-to-consider/ | Sent; office referral/review pending |
+| Copyright / OER rights | Michigan State University Copyright Librarian office — copyright@msu.edu | https://libguides.lib.msu.edu/oer/copyright | Sent; office referral/review pending |
+| Accessibility | Audit House, Netherlands — info@audithouse.nl | https://www.audithouse.nl/en/ | Sent; accredited WCAG assessment organisation; volunteer response pending |
+| Safeguarding | University of Edinburgh Child Protection Research Centre — childprotection@ed.ac.uk | https://research.ed.ac.uk/portal/en/organisations/child-protection-research-centre(9b1ffb00-0d4f-4aae-9158-8421a6dc291c).html | Sent; referral/review pending |
+| Application security | Ohio State University IT Technical Assessment — pentests@osu.edu | https://it.osu.edu/security/services/it-technical-assessment | Sent; referral/review pending |
+| Ghana privacy law | Dr. Sena Afua Dei-Tutu, University of Ghana School of Law — sdei-tutu@ug.edu.gh | https://law.ug.edu.gh/profile/Sena_Dei-Tutu | Sent; awaiting reply |
+| Ghana privacy law | Professor Christine Dowuona-Hammond, University of Ghana School of Law — cdowuona-hammond@ug.edu.gh | https://law.ug.edu.gh/profile/Dowuona_Hammond | Sent; awaiting reply |
+| Civil & Geospatial Engineering | KNUST Faculty of Civil and Geomatic Engineering — fcge@knust.edu.gh | https://fcge.knust.edu.gh/ | Sent; awaiting delivery/reply check |
+
+### Gmail rate-limit interruptions
+
+The following sourced invitations were not submitted after Gmail returned HTTP 429: KNUST Electrical & Computer Engineering (fece@knust.edu.gh), Mechanical Engineering (mecheng@knust.edu.gh), Chemical Engineering (chemeng@knust.edu.gh), University of Ghana School of Arts (sarts@ug.edu.gh), School of Social Sciences (sssdean@ug.edu.gh) and University of Ghana Business School (ugbsmarcoms@ug.edu.gh). They remain unsent leads. No attempt is marked as sent unless Gmail returned a message record.
+
+### Replies and institutional acknowledgements
+
+- **Nadia Harb, American University in Cairo:** replied that she is very busy with other projects. This is recorded as unavailable at present, not as a request for paid work or a confirmed refusal of all voluntary participation. A thank-you reply was sent asking only for a possible colleague referral. No fee or paid engagement was proposed.
+- **Ghana Data Protection Commission:** acknowledged receipt of the earlier privacy-review referral request and said it had been forwarded for appropriate review and attention. This is an acknowledgement/routing status only; it is not a legal opinion, reviewer nomination, compliance certification or acceptance of review.
+
