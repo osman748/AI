@@ -4,7 +4,11 @@ import { readFile } from "node:fs/promises";
 const marker = JSON.parse(await readFile("docs/curriculum/PROVISIONAL-RELEASE-2026-12-15.json", "utf8"));
 assert.equal(marker.releaseId, "nova-provisional-language-release-2026-12-15");
 assert.equal(marker.ownerAuthorized, true);
-assert.equal(marker.releaseStatus, "approved_pending_quota_reset");
+assert.ok(["approved_pending_quota_reset", "published"].includes(marker.releaseStatus));
+if (marker.releaseStatus === "published") {
+  assert.ok(marker.publishedAt, "Completed release must record publication time.");
+  assert.ok(marker.workflowRunUrl, "Completed release must record the successful workflow run.");
+}
 assert.equal(marker.expectedPublishedCourses, 87);
 assert.equal(marker.existingPublishedCourses, 68);
 assert.equal(marker.newSupplementalCourses, 19);
