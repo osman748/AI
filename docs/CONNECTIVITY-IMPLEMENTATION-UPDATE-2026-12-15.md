@@ -14,13 +14,13 @@
 - Explicitly distinguishes online theory, virtual simulations, physical experiments and regulated supervised practice.
 
 ### Actual partner outreach
-Ten separate collaboration enquiries were sent through the connected Gmail account on 15 December 2026:
+Eleven separate collaboration enquiries were sent through the connected Gmail account on 15 December 2026:
 - Seven KNUST departments/faculties: Physics, Chemistry, Biochemistry & Biotechnology, Civil and Geo Engineering, Electrical and Computer Engineering, Mechanical Engineering, Chemical Engineering.
 - Three University of Ghana units: School of Arts, School of Social Sciences, University of Ghana Business School.
 
 The enquiries ask about a small, supervised pilot, eligible activities, departmental liaisons, prerequisites, capacity, safety, accessibility, insurance/liability, approvals and whether outreach-supported/no-fee/low-cost access might be possible. They do not assume facilities are free or commit Nova to any cost, dates, liability, cohort size or exclusive arrangement.
 
-Exact Gmail message IDs and recipient addresses are recorded in `docs/academic-reviews/NOVA-PHYSICAL-PRACTICAL-PARTNER-OUTREACH-REGISTER-2026-12-15.md`. All ten are recorded as **sent; awaiting response** at the time of this update. None is an active partnership.
+Exact Gmail message IDs and recipient addresses are recorded in `docs/academic-reviews/NOVA-PHYSICAL-PRACTICAL-PARTNER-OUTREACH-REGISTER-2026-12-15.md`. All eleven are recorded as **sent; awaiting response** at the time of this update. None is an active partnership.
 
 ### Programme-led learning and student innovation
 - Added `docs/NOVA-PROGRAMME-BASED-LEARNING-AND-STUDENT-INNOVATION-FRAMEWORK.md`.
