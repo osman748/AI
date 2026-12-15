@@ -58,7 +58,12 @@ for (const pathway of pathways) {
       ["unprovided sandbox report", /Review a synthetic sandbox report/i],
       ["unprovided mobile backup", /Examine a training backup with fictional contacts/i],
       ["unprovided cloud audit export", /Analyse synthetic cloud audit events showing/i],
-      ["unprovided disk/PCAP capstone", /Given a synthetic endpoint image, PCAP and cloud audit export/i]
+      ["unprovided disk/PCAP capstone", /Given a synthetic endpoint image, PCAP and cloud audit export/i],
+      ["unprovided disk-image examination", /examine a supplied disk image read-only|Examine an instructor-provided image in Autopsy/i],
+      ["unprovided recovered-file results", /Classify recovered items as complete, partial/i],
+      ["unprovided memory-analysis outputs", /Compare process-list and network-connection outputs|from a supplied output file/i],
+      ["unprovided malware report", /interpret a benign training report|using only the supplied safe report/i],
+      ["unprovided cloud object-access records", /Correlate identity, endpoint and object-access records/i]
     ];
     for (const [label, pattern] of unsupportedLabClaims) if (pattern.test(source)) issues.push("curriculum overstates availability of " + label);
     for (const [label, pattern] of [
