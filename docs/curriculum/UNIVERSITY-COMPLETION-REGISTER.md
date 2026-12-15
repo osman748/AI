@@ -264,8 +264,8 @@ A task is closed only when the register links to:
 - PR #152 is closed and merged into `main` as `14738a17ec923cceeb497510ca16ea47f311292c`.
 - Post-merge GitHub Actions: `Nova platform CI` and `Nova curriculum quality` both completed successfully for the merge commit.
 - Render frontend deployment for the merge commit is live.
-- Render API build completed successfully. Production startup logs show migrations/import/audit completed, 68 published courses checked, the seven-year/nine-discipline curriculum audit passed, private object-storage write/head/read/delete verification passed, discussion spaces initialized, and the API listening on port 10000. Render emitted “Your service is live” for the API at 04:30:06 UTC.
+- Render API deployment is live. Production startup logs show migrations/import/audit completed, 68 published courses checked, the seven-year/nine-discipline curriculum audit passed, private object-storage write/head/read/delete verification passed, discussion spaces initialized, and the API listening on port 10000. Render marked the API deploy `live` at 04:30:05 UTC.
 - The production import reports 1,478 detailed instructional sections and synchronizes 64 course-prerequisite edges. This is structural import evidence, not a substitute for lesson-level dependency or academic verification.
-- Render's deployment detail endpoint continued to report `update_in_progress` after the live-startup log was emitted. Treat API runtime as live based on the startup event, but retain a dashboard/deploy-state reconciliation check; do not rely on the stale deployment status alone.
+- Render's subsequent deploy listing confirmed the API deployment status as `live`; the earlier `update_in_progress` response was stale.
 - Production encrypted backup remains unverified until the repository variable `NOVA_BACKUP_ENABLED=true` is confirmed, the scheduled/manual workflow creates an encrypted production artifact, and that artifact is restored to a disposable target.
 - The merged language and digital-forensics supplemental courses remain gated unpublished pending external educator/practitioner and related release approvals.
