@@ -13,6 +13,7 @@ This directory contains the governance, staffing, lecturer recruitment, alumni e
 - [Funding and student scholarship policy](./NOVA-FUNDING-AND-STUDENT-SCHOLARSHIP-POLICY.md)
 - [Operational funding and scholarship prospect register](./NOVA-OPERATIONAL-FUNDING-AND-SCHOLARSHIP-PROSPECT-REGISTER.md)
 - [Operational support funding case statement](./NOVA-OPERATIONAL-SUPPORT-FUNDING-CASE-STATEMENT.md)
+- [Operating budget and scholarship scoring template](./NOVA-OPERATING-BUDGET-AND-SCHOLARSHIP-SCORING-TEMPLATE.md)
 
 ## Legal and registration readiness
 - [Ghana legal and education registration readiness](./NOVA-GHANA-LEGAL-AND-EDUCATION-REGISTRATION-READINESS.md)
