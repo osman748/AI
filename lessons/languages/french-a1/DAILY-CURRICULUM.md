@@ -4,7 +4,7 @@
 **Level:** Beginner, A1-aligned learning outcomes (not an external CEFR certificate)  
 **Suggested pace:** 20 guided sessions; 60–90 minutes each, plus independent retrieval practice.  
 **Skills:** listening, speaking, reading, writing, interaction and intercultural awareness.  
-**Teacher review:** All pronunciation models, audio, translations and assessment keys require proficient French educator review before student publication.
+**Publication status:** Provisional — external review pending. A proficient French educator must review pronunciation models, audio, translations, assessment keys and CEFR mapping before Nova claims verified language accuracy or external approval.
 
 ## Day 1: French sound system, alphabet and spelling conventions
 
