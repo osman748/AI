@@ -32,7 +32,7 @@ jobs:
           RESOURCE_LINK_REPORT: /tmp/nova-resource-link-report.json
         run: node scripts/audit-resource-links.mjs
       - name: Upload resource-link audit report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: nova-resource-link-audit
           path: /tmp/nova-resource-link-report.json

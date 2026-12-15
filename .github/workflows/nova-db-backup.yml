@@ -97,7 +97,7 @@ jobs:
 
       - name: Upload encrypted backup artifact
         if: ${{ always() && env.BACKUP_FILE != '' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.BACKUP_NAME }}
           path: ${{ env.BACKUP_FILE }}
