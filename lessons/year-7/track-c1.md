@@ -64,7 +64,7 @@ Submit scope/rules-of-engagement document, lab network diagram, VM configuration
 - NIST SP 800-61, Computer Security Incident Handling Guide: https://csrc.nist.gov/pubs/sp/800/61/r2/final — free government guidance.
 - OWASP Web Security Testing Guide: https://owasp.org/www-project-web-security-testing-guide/ — free project guidance.
 - MITRE ATT&CK: https://attack.mitre.org/ — knowledge base for defensive analysis; not authorisation to test.
-- VirtualBox documentation: https://www.virtualbox.org/wiki/Documentation — free official documentation.
+- VirtualBox documentation: https://www.virtualbox.org/manual/ — free official documentation.
 
 ## Day 2: Executable formats, file metadata and static triage
 

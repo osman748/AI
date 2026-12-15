@@ -388,7 +388,7 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Self-check answer:** No. It requires critical examination of power, provenance and relevance, and may adapt or combine methods with accountable local participation.
 
-**Study references:** UNESCO Recommendation on Science and Scientific Researchers: https://www.unesco.org/en/natural-sciences/science-recommendation; African Journals Online: https://www.ajol.info/. Verify exact entry, edition, source context and item-level reuse licence.
+**Study references:** UNESCO Recommendation on Science and Scientific Researchers: https://unesco.org/en/recommendation-science; African Journals Online: https://www.ajol.info/. Verify exact entry, edition, source context and item-level reuse licence.
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
 
