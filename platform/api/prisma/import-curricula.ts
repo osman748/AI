@@ -650,6 +650,59 @@ async function main() {
     total += sections.length;
     console.log(`Imported ${sections.length} instructional sections for ${course.discipline} / ${course.title}.`);
   }
+  // Publish supplemental pathways only after every course package is fully staged.
+  // A single transaction makes each course, its 20 lessons, lesson checks,
+  // course mastery quiz and assignment visible together; failed validation
+  // leaves every supplemental record unpublished.
+  const supplementalSpecs = courses.filter(spec => spec.createIfMissing);
+  const supplementalSlugs = supplementalSpecs.map(spec => spec.slug);
+  if (supplementalSlugs.length) {
+    const releaseCourses = await prisma.course.findMany({
+      where: { slug: { in: supplementalSlugs }, sourceManaged: true },
+      select: { id: true, slug: true }
+    });
+    if (releaseCourses.length !== supplementalSlugs.length) {
+      throw new Error(`Supplemental release blocked: expected ${supplementalSlugs.length} source-managed courses; found ${releaseCourses.length}.`);
+    }
+    const courseIds = releaseCourses.map(course => course.id);
+    const [releaseLessons, masteryQuizzes, releaseAssignments] = await Promise.all([
+      prisma.lesson.findMany({
+        where: { courseId: { in: courseIds }, sourceManaged: true },
+        select: { id: true, courseId: true, quiz: { select: { id: true, questions: { select: { id: true } } } } }
+      }),
+      prisma.quiz.findMany({
+        where: { courseId: { in: courseIds }, lessonId: null, sourceManaged: true },
+        select: { id: true, courseId: true, questions: { select: { id: true } } }
+      }),
+      prisma.assignment.findMany({
+        where: { courseId: { in: courseIds }, sourceManaged: true },
+        select: { id: true, courseId: true }
+      })
+    ]);
+    for (const course of releaseCourses) {
+      const lessonsForCourse = releaseLessons.filter(lesson => lesson.courseId === course.id);
+      if (lessonsForCourse.length !== 20) {
+        throw new Error(`Supplemental release blocked for ${course.slug}: expected 20 lessons; found ${lessonsForCourse.length}.`);
+      }
+      if (lessonsForCourse.some(lesson => !lesson.quiz || lesson.quiz.questions.length < 1)) {
+        throw new Error(`Supplemental release blocked for ${course.slug}: every lesson must have a populated knowledge check.`);
+      }
+      const masteryQuiz = masteryQuizzes.find(quiz => quiz.courseId === course.id);
+      if (!masteryQuiz || masteryQuiz.questions.length !== 6) {
+        throw new Error(`Supplemental release blocked for ${course.slug}: the six-question course mastery check is incomplete.`);
+      }
+      if (!releaseAssignments.some(assignment => assignment.courseId === course.id)) {
+        throw new Error(`Supplemental release blocked for ${course.slug}: the applied-learning assignment is missing.`);
+      }
+    }
+    await prisma.$transaction(async tx => {
+      await tx.course.updateMany({ where: { id: { in: courseIds }, sourceManaged: true }, data: { published: true } });
+      await tx.lesson.updateMany({ where: { courseId: { in: courseIds }, sourceManaged: true }, data: { published: true } });
+      await tx.quiz.updateMany({ where: { courseId: { in: courseIds }, sourceManaged: true }, data: { published: true } });
+      await tx.assignment.updateMany({ where: { courseId: { in: courseIds }, sourceManaged: true }, data: { published: true } });
+    });
+    console.log(`Atomically published ${releaseCourses.length} provisional supplemental courses with all lessons, knowledge checks, mastery quizzes and assignments.`);
+  }
   console.log(`Curriculum import complete: ${total} detailed instructional sections across the CS pathway and additional disciplines.`);
 }
 
