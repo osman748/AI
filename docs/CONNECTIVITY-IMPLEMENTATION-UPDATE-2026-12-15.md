@@ -61,3 +61,5 @@ The current changes are a tested-candidate preparation, not an accredited univer
 ### Partnership and student aid templates
 - Added a draft host-facility MOU and a facility due-diligence checklist; neither is a signed agreement.
 - Added a student-facing aid page that states no scholarship fund is confirmed and applications are not open.
+
+- The Practical Learning page now names KNUST (eight departmental contacts) and the University of Ghana (three units) as initial outreach recipients, explicitly labelled invited/awaiting response rather than confirmed partners.
