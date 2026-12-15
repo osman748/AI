@@ -243,7 +243,7 @@ A task is closed only when the register links to:
 - Comprehensive verification passed: https://github.com/osman748/AI/actions/runs/49453951459
 - Curriculum quality passed: https://github.com/osman748/AI/actions/runs/49453951469
 - Platform CI passed, including Prisma validation, migration/import/audit, backend build/policy/smoke, synthetic encrypted backup/restore, frontend build/E2E and deployed-service smoke: https://github.com/osman748/AI/actions/runs/49453951479
-- These results are for the code-bearing PR head before the final documentation-only master-plan/register updates. The latest branch remains draft and unmerged.
+- These PR-head results are historical pre-merge evidence. PR #152 was subsequently merged to `main` on 15 December 2026 as squash commit `14738a17ec923cceeb497510ca16ea47f311292c`.
 
 ### Remaining release gates
 - Qualified educator review for French, MSA Arabic and Standard Mandarin.
@@ -257,3 +257,15 @@ A task is closed only when the register links to:
 - Final exact-head CI, staging/deployment checks and explicit owner release approval.
 
 **Decision:** Internal engineering and editorial progress is recorded; no new pathway is approved for public release, no external reviewer has signed off, and no claim of accreditation or degree-awarding authority is permitted.
+
+
+### Post-merge deployment verification — 15 December 2026
+
+- PR #152 is closed and merged into `main` as `14738a17ec923cceeb497510ca16ea47f311292c`.
+- Post-merge GitHub Actions: `Nova platform CI` and `Nova curriculum quality` both completed successfully for the merge commit.
+- Render frontend deployment for the merge commit is live.
+- Render API build completed successfully. Production startup logs show migrations/import/audit completed, 68 published courses checked, the seven-year/nine-discipline curriculum audit passed, private object-storage write/head/read/delete verification passed, discussion spaces initialized, and the API listening on port 10000. Render emitted “Your service is live” for the API at 04:30:06 UTC.
+- The production import reports 1,478 detailed instructional sections and synchronizes 64 course-prerequisite edges. This is structural import evidence, not a substitute for lesson-level dependency or academic verification.
+- Render's deployment detail endpoint continued to report `update_in_progress` after the live-startup log was emitted. Treat API runtime as live based on the startup event, but retain a dashboard/deploy-state reconciliation check; do not rely on the stale deployment status alone.
+- Production encrypted backup remains unverified until the repository variable `NOVA_BACKUP_ENABLED=true` is confirmed, the scheduled/manual workflow creates an encrypted production artifact, and that artifact is restored to a disposable target.
+- The merged language and digital-forensics supplemental courses remain gated unpublished pending external educator/practitioner and related release approvals.
