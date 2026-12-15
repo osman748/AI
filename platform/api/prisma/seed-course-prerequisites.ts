@@ -72,6 +72,37 @@ async function main() {
     ));
   }
 
+  // Arabic MSA and Standard Mandarin each progress through six internal levels.
+  // These edges are recommended, non-blocking guidance; placement and remediation remain available.
+  const languageSequences = [
+    {
+      label: "Modern Standard Arabic",
+      slugs: ["language-arabic-msa", "language-arabic-a2", "language-arabic-b1", "language-arabic-b2", "language-arabic-c1", "language-arabic-c2"]
+    },
+    {
+      label: "Standard Mandarin",
+      slugs: ["language-mandarin-beginner", "language-mandarin-a2", "language-mandarin-b1", "language-mandarin-b2", "language-mandarin-c1", "language-mandarin-c2"]
+    }
+  ];
+  for (const sequence of languageSequences) {
+    const sequenceCourses = await prisma.course.findMany({
+      where: { slug: { in: sequence.slugs } },
+      select: { id: true, slug: true, year: true, discipline: true, title: true }
+    });
+    const sequenceBySlug = new Map(sequenceCourses.map(course => [course.slug, course]));
+    for (let index = 1; index < sequence.slugs.length; index++) {
+      const current = sequenceBySlug.get(sequence.slugs[index]);
+      const previous = sequenceBySlug.get(sequence.slugs[index - 1]);
+      createdOrUpdated += Number(await add(
+        current,
+        previous,
+        `This ${sequence.label} stage builds on the grammar, vocabulary, literacy, listening, speaking and writing outcomes of the preceding internal level.`,
+        "Complete the preceding stage or use a no-cost educator-moderated placement and remediation route. MSA does not certify a spoken dialect; Mandarin internal levels do not claim HSK or CEFR equivalence.",
+        false
+      ));
+    }
+  }
+
   // Each Year 7 specialist studio builds on Year 6 and the shared 20-lesson core.
   const year6 = bySlug.get("year-6-advanced-systems-ai-security");
   const core = bySlug.get("year-7-common-research-capstone");
@@ -94,7 +125,7 @@ async function main() {
 
   const total = await prisma.coursePrerequisite.count();
   console.log("Course prerequisite graph synchronized: " + createdOrUpdated + " edges upserted; " + total + " total edges.");
-  if (total < 64) throw new Error("Expected at least 64 course prerequisite edges for the published nine-faculty inventory; found " + total + ".");
+  if (total < 79) throw new Error("Expected at least 79 prerequisite edges across the nine faculties, French A1-C2, Arabic MSA A1-C2 and Mandarin A1-C2; found " + total + ".");
 }
 
 main().catch(error => {
