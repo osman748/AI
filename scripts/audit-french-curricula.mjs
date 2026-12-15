@@ -16,11 +16,11 @@ const required = [
 for (const level of levels) {
   const path = `lessons/languages/french-${level}/DAILY-CURRICULUM.md`;
   const markdown = await readFile(path, "utf8");
-  const sections = markdown.split(/^## Day \d+:/m).slice(1);
-  assert.equal(sections.length, 20, `${level.toUpperCase()} must contain exactly 20 daily lessons`);
+  const dayNumbers = [...markdown.matchAll(/^## Day (\\d+):/gm)].map(match => Number(match[1]));
+  assert.deepEqual(dayNumbers, Array.from({ length: 20 }, (_, index) => index + 1), `${level.toUpperCase()} must contain 20 consecutive daily lessons`);
+  const sections = markdown.split(/^## Day \\d+:/m).slice(1);
   for (let index = 0; index < sections.length; index++) {
     const section = sections[index];
-    assert.match(section, new RegExp(`^ ${index + 1}:`), `${level.toUpperCase()} day sequence must be consecutive`);
     for (const field of required) assert.ok(section.includes(field), `${level.toUpperCase()} day ${index + 1} is missing ${field}`);
   }
   assert.match(markdown, /Unpublished academic draft/);
