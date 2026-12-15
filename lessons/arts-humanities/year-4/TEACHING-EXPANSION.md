@@ -178,7 +178,7 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Self-check answer:** Description establishes observable features before the writer makes claims about meaning, reducing the risk of projecting unsupported assumptions.
 
-**Study references:** Tate Art Terms: https://www.tate.org.uk/art/art-terms; Stanford Encyclopedia of Philosophy, aesthetics: https://plato.stanford.edu/entries/aesthetics/. Verify exact entry, edition, source context and item-level reuse licence.
+**Study references:** Tate Art Terms: https://www.tate.org.uk/art/art-terms; Stanford Encyclopedia of Philosophy, aesthetics: https://plato.stanford.edu/archives/spr2019/entries/aesthetic-concept/. Verify exact entry, edition, source context and item-level reuse licence.
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
 
@@ -418,7 +418,7 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Self-check answer:** Faithfulness may require preserving pragmatic function, tone and cultural context rather than matching each word mechanically.
 
-**Study references:** UNESCO language resources: https://www.unesco.org/en/languages; WIPO traditional knowledge resources: https://www.wipo.int/tk/en/. Verify exact entry, edition, source context and item-level reuse licence.
+**Study references:** UNESCO language resources: https://www.unesco.org/en/languages-education; WIPO traditional knowledge resources: https://www.wipo.int/tk/en/. Verify exact entry, edition, source context and item-level reuse licence.
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
 
