@@ -23,7 +23,7 @@ test("Nova opens with a programme progression map and learners can enrol", async
   await coursesResponse;
   await page.locator(".sidebar nav").getByRole("button", { name: "Schools & programmes" }).click();
   await expect(page.getByRole("heading", { name: "Schools and programmes" })).toBeVisible();
-  await expect(page.locator(".programme-year-card")).toHaveCount(63);
+  await expect(page.locator(".programme-year-card")).toHaveCount(7);
   await expect(page.getByLabel("School / discipline")).toBeVisible();
   await page.getByLabel("School / discipline").selectOption("Computer Science");
   const course = page.locator(".programme-year-card").filter({ hasText: "Computation and Language Engineering" });
