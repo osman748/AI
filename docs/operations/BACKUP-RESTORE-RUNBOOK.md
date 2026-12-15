@@ -42,7 +42,7 @@ Enter secret values directly into GitHub settings. Do not paste them into issues
 2. Run the workflow manually once (or use the automatic run triggered by the backup-workflow merge).
 3. Confirm the run succeeds and the encrypted artifact exists.
 4. Download the artifact and verify that it can be decrypted with the owner-held passphrase.
-5. Restore the dump into a disposable Neon branch or separate temporary PostgreSQL database. Verify core tables, course/lesson counts, enrolments, progress, submissions and account records.
+5. The workflow automatically restores each production dump into an ephemeral PostgreSQL 18 service and verifies core curriculum tables. For an owner-controlled recovery drill, additionally download the encrypted artifact, decrypt it using the owner-held passphrase and restore it into a separate disposable Neon branch or temporary PostgreSQL database. Verify learner records, enrolments, progress, submissions and account records.
 6. Record the backup timestamp, artifact name, restore target, verification result and responsible owner in a private operations log.
 7. Never test restore by overwriting the production branch. Do not delete the current production branch or change its retention as part of this drill.
 
@@ -53,3 +53,14 @@ The repository's CI includes a synthetic encrypted PostgreSQL archive round-trip
 ## Current blocker
 
 The GitHub connector cannot read secret values. The repository settings screenshot confirms that both secret names exist, but it cannot establish that the direct connection string and passphrase are correct. The next workflow run will validate the connection and fail visibly if either secret is empty or invalid. Until a production artifact is created and a disposable restore is verified, describe production backups as **not yet operationally verified**.
+
+
+### Production backup run evidence — 15 December 2026
+
+- First automatic production run: GitHub Actions run [49465547133](https://github.com/osman748/AI/actions/runs/49465547133).
+- Artifact: `nova-20261215T044551Z.dump.gpg`.
+- Artifact size: 1,993,669 bytes.
+- Artifact SHA-256 digest reported by GitHub: `8762c1d8520a6b802a8ffa38362952d513d6824e972ff8b74b4d8569b75227f4`.
+- Artifact retention: until 14 January 2027.
+- Production dump, encryption, decryption and custom-archive listing verification passed; encrypted artifact upload passed.
+- This first run verified the archive but did not yet restore the production dump into a disposable database. The follow-on workflow revision adds that automated restore drill.
