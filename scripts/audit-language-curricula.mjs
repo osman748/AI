@@ -45,7 +45,7 @@ for (const track of tracks) {
   const sections = markdown.split(/^## Day \d+:/m).slice(1);
   for (let index = 0; index < sections.length; index++) {
     for (const field of required) assert.ok(sections[index].includes(field), `${track.label} day ${index + 1} is missing ${field}`);
-    const urls = [...new Set(sections[index].match(/https:\/\/[^\\s)]+/g) || [])];
+    const urls = [...new Set(sections[index].match(/https:\/\/[^\s)]+/g) || [])];
     assert.ok(urls.length >= 2, `${track.label} day ${index + 1} needs at least two traceable HTTPS study references`);
     assert.ok(sections[index].trim().length >= 550, `${track.label} day ${index + 1} is too short for a complete classroom session`);
   }
