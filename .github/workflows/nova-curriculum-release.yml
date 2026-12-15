@@ -27,8 +27,6 @@ jobs:
     defaults:
       run:
         working-directory: platform/api
-    env:
-      DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -41,6 +39,8 @@ jobs:
           cache-dependency-path: platform/api/package-lock.json
 
       - name: Validate production database secret without printing it
+        env:
+          DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
         run: |
           node --input-type=module -e '
             const value = process.env.DATABASE_URL;
@@ -54,10 +54,16 @@ jobs:
         run: npm install --include=dev
 
       - name: Generate Prisma client
+        env:
+          DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
         run: npx prisma generate
 
       - name: Import reviewed curriculum
+        env:
+          DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
         run: npm run db:import-curricula
 
       - name: Audit published curriculum
+        env:
+          DATABASE_URL: ${{ secrets.NOVA_PRODUCTION_DATABASE_URL }}
         run: npm run db:audit-curricula
