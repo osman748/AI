@@ -167,7 +167,7 @@ Create a clean project repository with a concise README, source tree, dependency
 ### Extended seminar: requirements engineering and threat analysis
 Write requirements using an identifier, actor, condition, observable behaviour, priority and verification method. Avoid unverifiable words such as “fast”, “secure” or “user-friendly” unless quantified or tied to a recognised test. Distinguish functional requirements from quality attributes and hard constraints. For threat modelling, identify assets, actors, trust boundaries, entry points, abuse cases and mitigations; prioritise by likelihood, impact and exposure rather than listing every imaginable threat. **Worked example:** a grade-submission endpoint needs object-level authorisation, input validation, auditability and recovery; hiding the endpoint in the interface is not a control. **Exercise:** trace three high-priority requirements to tests and three threats to mitigations plus verification evidence. Record residual risk and the person authorised to accept it.
 
-**Recommended reading:** [NIST SSDF 1.1, practice groups PO and PW](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf); [NIST AI RMF 1.0, §§5.1 Govern and 5.2 Map](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf). NIST SSDF 1.2 and SI RMF 2.0 are drafts as of this review; do not treat draft text as final requirements.
+**Recommended reading:** [NIST SSDF 1.1, practice groups PO and PW](https://csrc.nist.gov/projects/ssdf); [NIST AI RMF 1.0, §§5.1 Govern and 5.2 Map](https://www.nist.gov/itl/ai-risk-management-framework). NIST SSDF 1.2 and SI RMF 2.0 are drafts as of this review; do not treat draft text as final requirements.
 
 **Extended classroom studio — link requirements to a threat model**
 
@@ -217,7 +217,7 @@ Choose two plausible architectures for the same workload and compare them agains
 ### Extended seminar: measurement validity and experimental design
 Define the construct, operational measure, sampling unit, baseline, independent variables, controlled variables and analysis before collecting data. Choose metrics that match the question: precision/recall for imbalanced classification, tail latency for user-facing response time, recovery time for resilience, and task completion plus error rate for usability. Prevent data leakage and survivorship bias. Use repeated measurements where appropriate and report sample size, exclusions and missing observations. **Worked exercise:** design a benchmark that controls warm-up, concurrency, data volume and software version; specify how p50/p95 and variability will be calculated. **Exercise:** identify at least three confounders and explain how each will be controlled, measured or acknowledged. If a metric is only a proxy, state the gap between proxy and real-world outcome.
 
-**Recommended reading:** [OpenStax Introductory Statistics 2e, Chapters 7–10 — sampling distributions, confidence intervals and hypothesis tests](https://openstax.org/books/introductory-statistics-2e/pages/7-introduction); [NIST AI RMF 1.0, §5.3 Measure](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf).
+**Recommended reading:** [OpenStax Introductory Statistics 2e, Chapters 7–10 — sampling distributions, confidence intervals and hypothesis tests](https://openstax.org/books/introductory-statistics-2e/pages/7-introduction); [NIST AI RMF 1.0, §5.3 Measure](https://www.nist.gov/itl/ai-risk-management-framework).
 
 **Extended classroom studio — pre-register the evaluation**
 
@@ -242,7 +242,7 @@ Map every research question to a metric, baseline, dataset, measurement instrume
 ### Extended seminar: vertical-slice prototype and test oracle
 Build one narrow end-to-end path that exercises the riskiest assumption before expanding features. Define a test oracle for each check: exact expected output, invariant, tolerance range or human evaluation rubric. Include negative paths, timeouts, invalid inputs and dependency failure. Separate mocked tests from tests against real components and label them accurately. **Worked example:** a prototype that stores a record should test successful creation, duplicate handling, malformed input, unauthorised access and persistence after restart. **Exercise:** create a small test pyramid with unit, integration and end-to-end checks; state what each layer cannot prove. Record build instructions, known defects and decisions deferred. A screenshot or successful demonstration is supplementary evidence, not a substitute for repeatable tests.
 
-**Recommended reading:** [NIST SSDF 1.1, practices PW.4–PW.8 — secure design, coding, review and testing](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf); [Pro Git, Chapter 3 — branching and integration workflows](https://git-scm.com/book/en/v2).
+**Recommended reading:** [NIST SSDF 1.1, practices PW.4–PW.8 — secure design, coding, review and testing](https://csrc.nist.gov/projects/ssdf); [Pro Git, Chapter 3 — branching and integration workflows](https://git-scm.com/book/en/v2).
 
 **Extended classroom studio — build the smallest testable vertical slice**
 
@@ -267,7 +267,7 @@ Select one end-to-end user or system path that tests the riskiest assumption. Wr
 ### Extended seminar: invariants, boundary analysis and proof obligations
 Translate requirements into properties that remain true across valid states. Examples include conservation of records during migration, monotonic timestamps, sorted output, access isolation between users, or conservation constraints in a numerical model. Use equivalence classes and boundary-value analysis to select tests; add property-based generation when the input space is large. For concurrent systems, reason about race conditions, ordering and atomicity; for algorithms, state preconditions and postconditions. **Worked exercise:** specify a sorting function’s precondition, postcondition and multiset-preservation property, then generate random and adversarial inputs. **Exercise:** select one critical claim and decide whether evidence should be a proof, static analysis, property test, exhaustive check on a bounded domain or empirical test. Explain the residual uncertainty.
 
-**Recommended reading:** [Hypothesis Quickstart — property-based testing](https://hypothesis.readthedocs.io/en/latest/quickstart.html); [NIST SSDF 1.1, PW.8 — test executable code](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf). Hypothesis is a free Python testing library; installation is optional and can be replaced by language-appropriate property-testing tools.
+**Recommended reading:** [Hypothesis Quickstart — property-based testing](https://hypothesis.readthedocs.io/en/latest/quickstart.html); [NIST SSDF 1.1, PW.8 — test executable code](https://csrc.nist.gov/projects/ssdf). Hypothesis is a free Python testing library; installation is optional and can be replaced by language-appropriate property-testing tools.
 
 **Extended classroom studio — test properties, not only examples**
 
@@ -317,7 +317,7 @@ Use a fixed workload and baseline. Record machine and software versions, input s
 ### Extended seminar: security verification and privacy threat review
 Map each threat to a security property, control and test. Check authentication, object- and function-level authorisation, input handling, secrets management, dependency exposure, logging, backup access and data deletion. Review privacy separately: collect only necessary data, limit purpose and retention, restrict access and avoid sensitive data in telemetry. Use a local sandbox, synthetic identities and explicitly authorised test targets only. **Worked example:** test whether account A can read or modify account B’s synthetic submission by changing an identifier; verify denial at the API and confirm no data leakage in error messages or logs. **Exercise:** produce a finding with severity rationale, reproducible steps, impact, remediation and retest evidence. Distinguish a confirmed vulnerability from a theoretical concern.
 
-**Recommended reading:** [OWASP Web Security Testing Guide v4.2 — Authentication and Authorization Testing](https://wstg.owasp.org/v4.2/); [NIST SSDF 1.1, PW.8 and RV practices](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf). WSTG 5.0 is in development; v4.2 is the stable, version-pinned guide for this exercise. Test only explicitly authorised local labs.
+**Recommended reading:** [OWASP Web Security Testing Guide v4.2 — Authentication and Authorization Testing](https://wstg.owasp.org/v4.2/); [NIST SSDF 1.1, PW.8 and RV practices](https://csrc.nist.gov/projects/ssdf). WSTG 5.0 is in development; v4.2 is the stable, version-pinned guide for this exercise. Test only explicitly authorised local labs.
 
 **Extended classroom studio — verify the security boundary safely**
 
@@ -367,7 +367,7 @@ Perform a keyboard-only journey through the principal task. Check logical focus 
 ### Extended seminar: uncertainty, effect size and validity
 Separate statistical uncertainty, measurement error, model uncertainty and limitations in external validity. Report effect sizes and distributions alongside significance tests where applicable; do not treat a p-value as the probability that a hypothesis is true. For qualitative work, explain sampling, coding decisions, researcher position and evidence supporting themes. Maintain a decision log for exclusions and deviations from the planned method. **Worked example:** a small apparent improvement whose confidence interval includes no effect should be described as inconclusive, not as proof of superiority. **Exercise:** write three versions of a conclusion—strong, appropriately qualified and unsupported—and justify which is warranted by the evidence. Identify what additional sample, instrument or replication would most reduce uncertainty.
 
-**Recommended reading:** [OpenStax Introductory Statistics 2e, Chapters 8–10](https://openstax.org/books/introductory-statistics-2e/pages/8-introduction); [NIST AI RMF 1.0, §§5.3 Measure and 5.4 Manage](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf). NIST released the SI RMF 2.0 initial public draft on 9 December 2026; it is a draft open for comment until 8 February 2027, not a final replacement.
+**Recommended reading:** [OpenStax Introductory Statistics 2e, Chapters 8–10](https://openstax.org/books/introductory-statistics-2e/pages/8-introduction); [NIST AI RMF 1.0, §§5.3 Measure and 5.4 Manage](https://www.nist.gov/itl/ai-risk-management-framework). NIST released the SI RMF 2.0 initial public draft on 9 December 2026; it is a draft open for comment until 8 February 2027, not a final replacement.
 
 **Extended classroom studio — separate result, interpretation and recommendation**
 
@@ -417,7 +417,7 @@ Draft a report section using a claim-evidence-reasoning structure. Cite a standa
 ### Extended seminar: operational readiness and responsible handover
 A release decision should be based on evidence, not deadline pressure. Review dependency licences, supported versions, configuration, secrets, least privilege, logging, monitoring, backups, restoration, migration compatibility, accessibility and incident ownership. Use a staged deployment or local demonstration when production release is not justified. Define rollback conditions and a recovery route; a database migration may require a forward fix rather than code rollback. **Worked exercise:** rehearse a restore from a backup in an isolated environment and verify record counts or checksums. **Exercise:** prepare a handover package containing architecture, setup, tests, known issues, data handling, maintenance responsibilities and shutdown procedure. Explicitly state whether the artefact is a prototype, research instrument or production-ready service.
 
-**Recommended reading:** [Google SRE, 1st-edition Chapters 8 and 27 — release engineering and reliable product launches](https://sre.google/sre-book/table-of-contents/); [NIST SSDF 1.1, PS.2–PS.3 — release integrity and preservation](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf).
+**Recommended reading:** [Google SRE, 1st-edition Chapters 8 and 27 — release engineering and reliable product launches](https://sre.google/sre-book/table-of-contents/); [NIST SSDF 1.1, PS.2–PS.3 — release integrity and preservation](https://csrc.nist.gov/projects/ssdf).
 
 **Extended classroom studio — prepare a controlled release or handover**
 
@@ -491,7 +491,7 @@ Freeze a candidate version and create an artifact manifest listing source, tests
 
 ---
 
-**Recommended reading:** [ACM Code of Ethics and Professional Conduct](https://acm.org/code-of-ethics); [ACM/IEEE-CS Software Engineering Code, Version 5.2](https://www.acm.org/code-of-ethics/software-engineering-code); [NIST AI RMF 1.0](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf). For current changes, consult the NIST SI RMF 2.0 draft page and clearly label it as draft.
+**Recommended reading:** [ACM Code of Ethics and Professional Conduct](https://acm.org/code-of-ethics); [ACM/IEEE-CS Software Engineering Code, Version 5.2](https://www.acm.org/code-of-ethics/software-engineering-code); [NIST AI RMF 1.0](https://www.nist.gov/itl/ai-risk-management-framework). For current changes, consult the NIST SI RMF 2.0 draft page and clearly label it as draft.
 
 **Extended classroom studio — final defense and examiner rubric**
 

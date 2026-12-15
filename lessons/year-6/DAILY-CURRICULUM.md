@@ -1802,7 +1802,7 @@ Build an MLP with documented dimensions, activation, loss and optimizer. Include
 Submit MLP source, analytic derivations, gradient-check table, framework comparison, deterministic run instructions and a short failure analysis.
 
 #### 7. References
-- PyTorch gradcheck: https://pytorch.org/docs/stable/generated/torch.autograd.gradcheck.html — free API reference.
+- PyTorch gradcheck: https://docs.pytorch.org/docs/2.15/generated/torch.autograd.gradcheck.gradcheck.html — free API reference.
 - NumPy numerical routines: https://numpy.org/doc/stable/reference/routines.math.html — free documentation.
 - CS231n neural networks: https://cs231n.github.io/neural-networks-1/ — free educational notes.
 - Goodfellow et al., *Deep Learning*: https://www.deeplearningbook.org/ — free online textbook.
@@ -3090,7 +3090,7 @@ Submit findings register, fix, regression test, rescans, SBOM and release decisi
 - NIST SP 800-40, Enterprise Patch Management: https://csrc.nist.gov/pubs/sp/800/40/r4/final — free publication.
 - NIST SSDF: https://csrc.nist.gov/Projects/ssdf — free guidance.
 - CISA Known Exploited Vulnerabilities catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog — free official resource.
-- OWASP Vulnerability Management Guide: https://owasp.org/www-community/Vulnerability_Management — free guidance.
+- OWASP Vulnerability Management Guide: https://owasp.org/projects/vulnerability-management-guide — free guidance.
 
 ---
 
@@ -3244,7 +3244,7 @@ Submit manifests, RBAC matrix, `auth can-i` results and negative tests.
 - Kubernetes RBAC: https://kubernetes.io/docs/reference/access-authn-authz/rbac/ — free docs.
 - Service accounts: https://kubernetes.io/docs/concepts/security/service-accounts/ — free docs.
 - Kubernetes authentication: https://kubernetes.io/docs/reference/access-authn-authz/authentication/ — free docs.
-- NSA/CISA Kubernetes Hardening Guidance: https://www.cisa.gov/resources-tools/resources/kubernetes-hardening-guidance — free official guidance.
+- NSA/CISA Kubernetes Hardening Guidance: https://www.cisa.gov/news-events/alerts/2022/03/15/updated-kubernetes-hardening-guide — free official guidance.
 
 ---
 
@@ -3295,7 +3295,7 @@ Submit pod manifest, network policies, connectivity tests, CNI record and harden
 #### 7. References
 - Kubernetes Pod Security Standards: https://kubernetes.io/docs/concepts/security/pod-security-standards/ — free docs.
 - Kubernetes NetworkPolicy: https://kubernetes.io/docs/concepts/services-networking/network-policies/ — free docs.
-- NSA/CISA Kubernetes Hardening Guidance: https://www.cisa.gov/resources-tools/resources/kubernetes-hardening-guidance — free guidance.
+- NSA/CISA Kubernetes Hardening Guidance: https://www.cisa.gov/news-events/alerts/2022/03/15/updated-kubernetes-hardening-guide — free guidance.
 - CIS Kubernetes Benchmark: https://www.cisecurity.org/benchmark/kubernetes — benchmark access and terms vary.
 
 ---

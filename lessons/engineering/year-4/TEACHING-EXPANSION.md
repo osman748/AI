@@ -83,7 +83,7 @@ For an undamped mass–spring system, the natural angular frequency is ωn=√(k
 
 **Self-check answer:** No. Other modes, forcing harmonics, fatigue, looseness and transient excitation may still cause unacceptable response.
 
-**Study references:** MIT OCW 2.003SC Engineering Dynamics; NPTEL Mechanical Vibrations: https://nptel.ac.in/courses/112/107/112107212. Verify the assigned chapter or module, edition, local standards and reuse licence.
+**Study references:** MIT OCW 2.003SC Engineering Dynamics; NPTEL Mechanical Vibrations: https://nptel.ac.in/courses/112107212. Verify the assigned chapter or module, edition, local standards and reuse licence.
 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
@@ -167,7 +167,7 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 
 **Self-check answer:** Their values depend on the process path between states; internal energy and enthalpy are state properties.
 
-**Study references:** OpenStax University Physics Volume 2, thermodynamics: https://openstax.org/details/books/university-physics-volume-2; NPTEL Thermodynamics: https://nptel.ac.in/courses/112/105/112105266. Verify the assigned chapter or module, edition, local standards and reuse licence.
+**Study references:** OpenStax University Physics Volume 2, thermodynamics: https://openstax.org/details/books/university-physics-volume-2; NPTEL Thermodynamics: https://nptel.ac.in/courses/112105266. Verify the assigned chapter or module, edition, local standards and reuse licence.
 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
@@ -193,7 +193,7 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 
 **Self-check answer:** No. The second law imposes a limit based on heat-source and sink temperatures; friction reduction cannot remove all thermodynamic irreversibility.
 
-**Study references:** OpenStax University Physics Volume 2: https://openstax.org/details/books/university-physics-volume-2; NPTEL Thermodynamics: https://nptel.ac.in/courses/112/105/112105266. Verify the assigned chapter or module, edition, local standards and reuse licence.
+**Study references:** OpenStax University Physics Volume 2: https://openstax.org/details/books/university-physics-volume-2; NPTEL Thermodynamics: https://nptel.ac.in/courses/112105266. Verify the assigned chapter or module, edition, local standards and reuse licence.
 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
@@ -245,7 +245,7 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 
 **Self-check answer:** For a static fluid of uniform density, vertical force balance determines pressure change with depth; container geometry does not alter that relation.
 
-**Study references:** OpenStax University Physics Volume 1, fluid mechanics: https://openstax.org/details/books/university-physics-volume-1; NPTEL Fluid Mechanics: https://nptel.ac.in/courses/112/105/112105171. Verify the assigned chapter or module, edition, local standards and reuse licence.
+**Study references:** OpenStax University Physics Volume 1, fluid mechanics: https://openstax.org/details/books/university-physics-volume-1; NPTEL Fluid Mechanics: https://nptel.ac.in/courses/112105171. Verify the assigned chapter or module, edition, local standards and reuse licence.
 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
@@ -271,7 +271,7 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 
 **Self-check answer:** It omits viscous friction and local losses unless they are added; real flows dissipate mechanical energy.
 
-**Study references:** NPTEL Fluid Mechanics: https://nptel.ac.in/courses/112/105/112105171; OpenStax University Physics Volume 1: https://openstax.org/details/books/university-physics-volume-1. Verify the assigned chapter or module, edition, local standards and reuse licence.
+**Study references:** NPTEL Fluid Mechanics: https://nptel.ac.in/courses/112105171; OpenStax University Physics Volume 1: https://openstax.org/details/books/university-physics-volume-1. Verify the assigned chapter or module, edition, local standards and reuse licence.
 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
@@ -323,7 +323,7 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 
 **Self-check answer:** Switch resistance, diode or transistor drops, switching losses, ripple, parasitics and control limits reduce ideal performance.
 
-**Study references:** MIT OCW 6.002; NPTEL Power Electronics: https://nptel.ac.in/courses/108/105/108105066. Verify the assigned chapter or module, edition, local standards and reuse licence.
+**Study references:** MIT OCW 6.002; NPTEL Power Electronics: https://nptel.ac.in/courses/108105066. Verify the assigned chapter or module, edition, local standards and reuse licence.
 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
@@ -401,7 +401,7 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 
 **Self-check answer:** Higher loop gain can pass or amplify sensor noise over parts of the frequency range and reduce robustness if phase margin is inadequate.
 
-**Study references:** NPTEL Control Systems: https://nptel.ac.in/courses/108/106/108106098; NI instrumentation resources. Verify the assigned chapter or module, edition, local standards and reuse licence.
+**Study references:** NPTEL Control Systems: https://nptel.ac.in/courses/108106098; NI instrumentation resources. Verify the assigned chapter or module, edition, local standards and reuse licence.
 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 
@@ -531,7 +531,7 @@ For an ideal external gear pair, speed ratio is inversely proportional to tooth 
 
 **Self-check answer:** Traceable requirements, valid models, explicit assumptions, verified interfaces, risk controls, measurable acceptance tests and qualified review make it defensible.
 
-**Study references:** NIST Engineering Statistics Handbook: https://www.itl.nist.gov/div898/handbook/; MIT OCW engineering dynamics: https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/ and circuits: https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/; NPTEL thermodynamics: https://nptel.ac.in/courses/112/105/112105266 and fluid mechanics: https://nptel.ac.in/courses/112/105/112105171. Verify the assigned chapter or module, edition, local standards and reuse licence.
+**Study references:** NIST Engineering Statistics Handbook: https://www.itl.nist.gov/div898/handbook/; MIT OCW engineering dynamics: https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/ and circuits: https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/; NPTEL thermodynamics: https://nptel.ac.in/courses/112105266 and fluid mechanics: https://nptel.ac.in/courses/112105171. Verify the assigned chapter or module, edition, local standards and reuse licence.
 
 **Evidence:** Submit a calculation, labelled diagram or model, and a short statement of assumptions, safety boundary and limitations.
 

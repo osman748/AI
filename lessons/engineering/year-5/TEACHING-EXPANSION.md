@@ -28,7 +28,7 @@ Use simulation, supplied data and paper design by default. Do not connect mains 
 
 **Self-check answer:** It describes the input-output relation of the system's zero-state response; initial-condition response is handled separately.
 
-**Study references:** MIT OCW 2.14 Analysis and Design of Feedback Control Systems: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108/106/108106098. Verify current editions, standards and item-level reuse licences.
+**Study references:** MIT OCW 2.14 Analysis and Design of Feedback Control Systems: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108106098. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 **Extended lecture and derivation:**
@@ -62,7 +62,7 @@ Develop a second example that changes one important assumption in the original p
 
 **Self-check answer:** No. It may amplify noise, reduce robustness, excite unmodelled dynamics or exceed actuator limits.
 
-**Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108/106/108106098. Verify current editions, standards and item-level reuse licences.
+**Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108106098. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 **Extended lecture and derivation:**
@@ -96,7 +96,7 @@ Develop a second example that changes one important assumption in the original p
 
 **Self-check answer:** Parameter uncertainty, delays and unmodelled dynamics can move poles or destabilise the real plant despite nominal stability.
 
-**Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108/106/108106098. Verify current editions, standards and item-level reuse licences.
+**Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108106098. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 **Extended lecture and derivation:**
@@ -202,7 +202,7 @@ Develop a second example that changes one important assumption in the original p
 
 **Self-check answer:** They are distinct properties: controllability concerns influence through inputs, observability concerns inference from outputs.
 
-**Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108/106/108106098. Verify current editions, standards and item-level reuse licences.
+**Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108106098. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 **Extended lecture and derivation:**
@@ -272,7 +272,7 @@ Develop a second example that changes one important assumption in the original p
 
 **Self-check answer:** No. Linearisation is local; global behaviour may include other equilibria, saturation, limit cycles or large-amplitude instability.
 
-**Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108/106/108106098. Verify current editions, standards and item-level reuse licences.
+**Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108106098. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 **Extended lecture and derivation:**
@@ -340,7 +340,7 @@ Develop a second example that changes one important assumption in the original p
 
 **Self-check answer:** Compatibility, downtime, safety validation and operational dependencies require testing and change control; compensating controls may be needed.
 
-**Study references:** NIST SP 800-82 OT Security: https://csrc.nist.gov/pubs/sp/800/82/r3/final; CISA ICS: https://www.cisa.gov/topics/industrial-control-systems. Verify current editions, standards and item-level reuse licences.
+**Study references:** NIST SP 800-82 OT Security: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf; CISA ICS: https://www.cisa.gov/topics/industrial-control-systems. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 **Extended lecture and derivation:**
@@ -374,7 +374,7 @@ Develop a second example that changes one important assumption in the original p
 
 **Self-check answer:** The core requires magnetising flux; hysteresis and eddy-current losses also draw real power at no load.
 
-**Study references:** OpenStax University Physics Volume 2: https://openstax.org/details/books/university-physics-volume-2; NPTEL Electrical Machines: https://nptel.ac.in/courses/108/105/108105017. Verify current editions, standards and item-level reuse licences.
+**Study references:** OpenStax University Physics Volume 2: https://openstax.org/details/books/university-physics-volume-2; NPTEL Electrical Machines: https://nptel.ac.in/courses/108105017. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 **Extended lecture and derivation:**
@@ -408,9 +408,9 @@ Develop a second example that changes one important assumption in the original p
 
 **Self-check answer:** A non-zero slip is required to induce rotor currents and produce electromagnetic torque.
 
-**Study references:** NPTEL Electrical Machines: https://nptel.ac.in/courses/108/105/108105017. Verify current editions, standards and item-level reuse licences.
+**Study references:** NPTEL Electrical Machines: https://nptel.ac.in/courses/108105017. Verify current editions, standards and item-level reuse licences.
 
-- Additional study reference: https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electrical_Machines — Engineering LibreTexts — electrical-machine teaching chapters; verify chapter authorship and edition. Check the exact item and access terms before assigning it.
+- Additional study reference: https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_(Kirtley) — Engineering LibreTexts — electrical-machine teaching chapters; verify chapter authorship and edition. Check the exact item and access terms before assigning it.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 **Extended lecture and derivation:**
@@ -446,7 +446,7 @@ Develop a second example that changes one important assumption in the original p
 
 **Study references:** NPTEL Electrical Machines; IEEE PES resources: https://www.ieee-pes.org/. Verify current editions, standards and item-level reuse licences.
 
-- Additional study reference: https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electrical_Machines — Engineering LibreTexts — synchronous-machine concepts and worked examples. Check the exact item and access terms before assigning it.
+- Additional study reference: https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_(Kirtley) — Engineering LibreTexts — synchronous-machine concepts and worked examples. Check the exact item and access terms before assigning it.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 **Extended lecture and derivation:**
@@ -480,7 +480,7 @@ Develop a second example that changes one important assumption in the original p
 
 **Self-check answer:** It can reduce current ripple but raises switching losses, thermal stress, EMI and control requirements.
 
-**Study references:** NPTEL Power Electronics: https://nptel.ac.in/courses/108/105/108105066; IEEE PES. Verify current editions, standards and item-level reuse licences.
+**Study references:** NPTEL Power Electronics: https://nptel.ac.in/courses/108105066; IEEE PES. Verify current editions, standards and item-level reuse licences.
 
 - Additional study reference: https://ocw.mit.edu/search/?q=power%20electronics — MIT OpenCourseWare — power-electronics and motor-drive resources. Check the exact item and access terms before assigning it.
 
@@ -516,7 +516,7 @@ Develop a second example that changes one important assumption in the original p
 
 **Self-check answer:** The same physical impedance has different per-unit values under different bases; consistent voltage and power bases preserve correct network relationships.
 
-**Study references:** NPTEL Power System Analysis: https://nptel.ac.in/courses/108/105/108105104; IEEE PES. Verify current editions, standards and item-level reuse licences.
+**Study references:** NPTEL Power System Analysis: https://nptel.ac.in/courses/117105140; IEEE PES. Verify current editions, standards and item-level reuse licences.
 
 - Additional study reference: https://ocw.mit.edu/search/?q=power%20systems — MIT OpenCourseWare — power-system modelling and analysis materials. Check the exact item and access terms before assigning it.
 
@@ -622,7 +622,7 @@ Develop a second example that changes one important assumption in the original p
 
 **Self-check answer:** No. Architecture, diagnostic coverage, common-cause failures, proof testing, systematic faults and lifecycle controls also matter.
 
-**Study references:** IEC functional safety overview: https://www.iec.ch/functional-safety; HSE functional safety guidance: https://www.hse.gov.uk/eci/functional.htm; NIST SP 800-82: https://csrc.nist.gov/pubs/sp/800/82/r3/final. Record the exact standard edition/version and clause, or the exact chapter, dataset, DOI or accession and access date used; verify permitted reuse.
+**Study references:** IEC functional safety overview: https://www.iec.ch/functional-safety; HSE functional safety guidance: https://www.hse.gov.uk/eci/functional.htm; NIST SP 800-82: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf. Record the exact standard edition/version and clause, or the exact chapter, dataset, DOI or accession and access date used; verify permitted reuse.
 
 **Evidence:** Submit a hazard log, safety-function concept and a statement of what requires independent professional assessment.
 **Extended lecture and derivation:**
@@ -690,7 +690,7 @@ Develop a second example that changes one important assumption in the original p
 
 **Self-check answer:** Traceable requirements, valid models, independently checked protection, explicit failure modes, measurable acceptance criteria and qualified engineering review.
 
-**Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108/106/108106098 and Electrical Machines: https://nptel.ac.in/courses/108/105/108105017; NIST SP 800-82: https://csrc.nist.gov/pubs/sp/800/82/r3/final; IEEE PES: https://www.ieee-pes.org/. Verify current editions, standards and item-level reuse licences.
+**Study references:** MIT OCW 2.14: https://ocw.mit.edu/courses/2-14-analysis-and-design-of-feedback-control-systems-spring-2014/; NPTEL Control Systems: https://nptel.ac.in/courses/108106098 and Electrical Machines: https://nptel.ac.in/courses/108105017; NIST SP 800-82: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf; IEEE PES: https://www.ieee-pes.org/. Verify current editions, standards and item-level reuse licences.
 
 **Evidence:** Submit a model, calculation or design memo with assumptions, operating limits and safety boundaries.
 

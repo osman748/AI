@@ -618,7 +618,7 @@ Submit annotated conceptual diagrams, a control-design table and an ethics/risk 
 ### References
 - [OpenStax Biology 2e](https://openstax.org/details/books/biology-2e) — free online textbook; verify the edition and reuse licence before redistribution.
 - [NCBI Bookshelf](https://www.ncbi.nlm.nih.gov/books/) — public biomedical and life-science books; cite the exact chapter and publication details.
-- [Additional reference](https://www.genome.gov/about-genomics/fact-sheets/Genome-Editing) — verify the specific record, date, method and access/reuse conditions.
+- [Additional reference](https://www.genome.gov/about-genomics/policy-issues/what-is-Genome-Editing) — verify the specific record, date, method and access/reuse conditions.
 
 ## Day 20: Bioinformatics: sequence data, databases and reproducible analysis
 

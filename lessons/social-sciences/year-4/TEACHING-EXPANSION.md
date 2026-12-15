@@ -476,7 +476,7 @@ Every study must define its target population, unit of analysis, time period, es
 
 **Self-check answer:** Members may free-ride, face coordination costs or unequal risks, lack resources or disagree about strategy and leadership.
 
-**Study references:** OpenStax Introduction to Sociology 3e: https://openstax.org/books/introduction-sociology-3e/pages/21-introduction; International IDEA: https://www.idea.int/. Verify dataset definitions, methods, editions, access terms and item-level reuse licences.
+**Study references:** OpenStax Introduction to Sociology 3e: https://openstax.org/books/introduction-sociology-3e/pages/21-introduction-to-social-movements-and-social-change; International IDEA: https://www.idea.int/. Verify dataset definitions, methods, editions, access terms and item-level reuse licences.
 
 **Evidence:** Submit an analysis, source memo or research artefact with assumptions, uncertainty and ethical limitations.
 

@@ -41,7 +41,7 @@ Submit a matter-classification table, measurement log with units, safety/risk as
 ### References
 - [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e) — free online textbook; check the edition and Creative Commons licence terms before redistribution.
 - [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/) — public thermochemical and spectral data; cite the specific dataset and its conditions.
-- [Additional reference](https://www.acs.org/education/policies/safety.html) — use as a starting point and check the linked resource's scope, edition, access conditions and reuse terms.
+- [Additional reference](https://acs.org/safety.html) — use as a starting point and check the linked resource's scope, edition, access conditions and reuse terms.
 
 ## Day 2: Atomic structure, isotopes and electron configuration
 
@@ -521,7 +521,7 @@ Submit a datasheet comparison, energy calculation, corrosion diagram and a safet
 ### References
 - [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e) — free online textbook; check the edition and Creative Commons licence terms before redistribution.
 - [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/) — public thermochemical and spectral data; cite the specific dataset and its conditions.
-- [Additional reference](https://www.energy.gov/energysaver/batteries) — use as a starting point and check the linked resource's scope, edition, access conditions and reuse terms.
+- [Additional reference](https://www.energy.gov/oe/energy-storage) — use as a starting point and check the linked resource's scope, edition, access conditions and reuse terms.
 - [Additional reference](https://www.nist.gov/el) — use as a starting point and check the linked resource's scope, edition, access conditions and reuse terms.
 
 ## Day 17: Organic chemistry: functional groups, structure and isomerism

@@ -239,7 +239,7 @@ The Arrhenius relation k=A exp(−Ea/RT) gives ln k=ln A−Ea/(RT). A plot of ln
 
 **Self-check answer:** It changes the pathway and activation barriers, not the initial and final thermodynamic states.
 
-**Study references:** OpenStax Chemistry 2e, kinetics; NPTEL Chemical Kinetics: https://nptel.ac.in/courses/104/105/104105128. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
+**Study references:** OpenStax Chemistry 2e, kinetics; NPTEL Chemical Kinetics: https://nptel.ac.in/courses/104101128. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
@@ -272,7 +272,7 @@ A proposed mechanism must reproduce the observed rate law, conserve atoms and ch
 
 **Self-check answer:** No. Different mechanisms can produce similar rate laws; additional evidence such as isotope effects, intermediates or product distributions is needed.
 
-**Study references:** OpenStax Chemistry 2e, kinetics: https://openstax.org/details/books/chemistry-2e; NPTEL Chemical Kinetics: https://nptel.ac.in/courses/104/105/104105128. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
+**Study references:** OpenStax Chemistry 2e, kinetics: https://openstax.org/details/books/chemistry-2e; NPTEL Chemical Kinetics: https://nptel.ac.in/courses/104101128. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 
@@ -587,7 +587,7 @@ Photochemical rates depend on absorbed photon flux, quantum yield, concentration
 
 **Self-check answer:** It integrates equilibrium, rate, energy, separation, analytical evidence, hazards, waste, uncertainty and operating constraints, and states where specialist review is required.
 
-**Study references:** OpenStax Chemistry 2e; NPTEL Chemical Kinetics: https://nptel.ac.in/courses/104/105/104105128; Eurachem: https://www.eurachem.org/; NIST WebBook. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
+**Study references:** OpenStax Chemistry 2e; NPTEL Chemical Kinetics: https://nptel.ac.in/courses/104101128; Eurachem: https://www.eurachem.org/; NIST WebBook. Verify chapter coverage, current edition, local laboratory standards and item-level reuse licence.
 
 **Evidence:** Submit a calculation or data interpretation with units, stated assumptions and one uncertainty or safety limitation.
 

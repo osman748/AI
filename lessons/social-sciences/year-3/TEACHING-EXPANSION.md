@@ -328,7 +328,7 @@ Social-science claims must identify the population, unit of analysis, time perio
 
 **Self-check answer:** Members may free-ride, face coordination costs or unequal risks, lack resources, disagree about strategy or distrust leadership.
 
-**Study references:** OpenStax Introduction to Sociology 3e, social movements: https://openstax.org/books/introduction-sociology-3e/pages/21-introduction; International IDEA, democracy resources: https://www.idea.int/.
+**Study references:** OpenStax Introduction to Sociology 3e, social movements: https://openstax.org/books/introduction-sociology-3e/pages/21-introduction-to-social-movements-and-social-change; International IDEA, democracy resources: https://www.idea.int/.
 
 **Evidence:** Submit a movement map, a short theory comparison and a note on evidence gaps and participant safety.
 

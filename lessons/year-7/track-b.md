@@ -324,7 +324,7 @@ Submit the data provenance, metadata table, design formula rationale, analysis s
 - Bioconductor documentation: https://www.bioconductor.org/help/ — free official resources.
 - DESeq2 vignette: https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html — free package documentation.
 - Love, Huber and Anders, *Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2*: https://doi.org/10.1186/s13059-014-0550-8 — open-access research article.
-- RNA-Seq course materials, Harvard Chan Bioinformatics Core: https://hbctraining.github.io/ — free training material; check each module's current status.
+- RNA-Seq course materials, Harvard Chan Bioinformatics Core: https://hbctraining.github.io/main/ — free training material; check each module's current status.
 
 ## Day 5: Variant analysis pipeline lab — reproducibility and quality review
 
@@ -395,7 +395,7 @@ Submit a reproducible pipeline or documented analysis of supplied synthetic outp
 - BWA source and documentation: https://github.com/lh3/bwa — open-source project; verify version and licence.
 - VCF specification: https://samtools.github.io/hts-specs/VCFv4.3.pdf — free technical specification.
 - GATK documentation: https://gatk.broadinstitute.org/hc/en-us — free technical documentation.
-- GA4GH standards: https://www.ga4gh.org/product/ — open standards and specifications; review individual terms.
+- GA4GH standards: https://ga4gh.org/our-products — open standards and specifications; review individual terms.
 
 ## Day 6: Biopython and structural bioinformatics data
 
