@@ -343,7 +343,7 @@ These are point-in-time integrity checks. They do not establish that learner-fac
 ### Focused interface and accessibility preferences
 
 - Added `docs/NOVA-ACCESSIBILITY-MULTILINGUAL-AND-FOCUSED-INTERFACE-STANDARD.md`.
-- Added focused student destinations for Schools & Programmes, Practical Learning, Projects & Enterprise and Accessibility.
+- Added focused student destinations for Schools & Programmes, Practical Learning, Projects & Portfolio, Careers & Enterprise, Mentors & Alumni and Accessibility.
 - Added initial light/dark/high-contrast appearance preferences, saved interface-language preference and reduced-motion preference. Interface-language selection is not full translation; accessibility controls are not a WCAG certification.
 - Sign-language curriculum and signing assets remain dependent on Deaf-led local partnerships and human review. Ghanaian Sign Language, BSL and ASL must not be treated as interchangeable.
 
