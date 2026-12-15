@@ -37,7 +37,7 @@ The Case 02 time arithmetic was reconciled: collection to receipt is 50 minutes;
 
 ## 5. Validation evidence
 
-The prior reviewed head passed both curriculum-quality and platform CI. The earlier lab-readiness revision passed curriculum-quality and platform CI (runs 49443382394 and 49443382435; platform CI succeeded). Further corrections and the two tabletop case packs were then added. Fresh current-head curriculum-quality and platform CI runs have been triggered; their final results must be checked before this review pass is marked technically validated.
+The prior reviewed head passed both curriculum-quality and platform CI. The final lab-readiness revision passed current-head curriculum-quality run 49443625868 and platform CI run 49443625942. The curriculum audit passed all seven Computer Science years, the eight additional faculty pathways, the three language curricula and the Digital Forensics curriculum; Case 01 execution, parser regression, Case 02/03 tabletop checks and the specialist-lab availability guard passed. Platform CI passed backend validation/build/policy/smoke, isolated synthetic backup/restore verification, frontend build/E2E and deployed-service smoke. These are automated engineering results, not external subject-matter approval or a production backup/restore drill.
 
 Automated CI verifies structural requirements and regression conditions. It does not establish that external links are live, resources are licensed for redistribution, instruction is pedagogically effective, or a forensic tool workflow is professionally sound.
 
