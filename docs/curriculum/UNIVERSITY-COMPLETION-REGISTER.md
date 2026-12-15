@@ -271,3 +271,11 @@ A task is closed only when the register links to:
 - Render's subsequent deploy listing confirmed the API deployment status as `live`; the earlier `update_in_progress` response was stale.
 - Production encrypted backup remains unverified until the repository variable `NOVA_BACKUP_ENABLED=true` is confirmed, the scheduled/manual workflow creates an encrypted production artifact, and that artifact is restored to a disposable target.
 - The merged language and digital-forensics supplemental courses remain gated unpublished pending external educator/practitioner and related release approvals.
+
+
+### Production database operational check — 15 December 2026
+
+- Read-only Neon inspection of the confirmed production project/branch found no queries running longer than five minutes and no held locks at the time of inspection.
+- Autovacuum statistics showed recent automatic vacuum activity on the larger curriculum tables; no manual vacuum or destructive maintenance was run.
+- The production branch is currently not protected. An attempt to enable Neon branch protection was rejected because the current plan does not include that feature. Do not imply production branch deletion/reset protection is enabled.
+- The production project's point-in-time history retention is 21,600 seconds (six hours). This is not a durable backup. The separate encrypted GitHub Actions production backup and disposable restore drill remain outstanding.
