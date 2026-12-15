@@ -376,3 +376,5 @@ These are point-in-time integrity checks. They do not establish that learner-fac
 ### Practical partnership operating controls
 
 - Added a host-facility MOU template and activity-specific due-diligence checklist under `docs/partnerships/`. Both are draft tools only; legal review, verified host authority, safety/insurance/privacy/accessibility review and written approval are required before any student placement.
+
+- Added an operating-budget and scholarship-scoring template. It separates the $0 baseline from funded scenarios and prevents applications or awards from opening before funds, eligibility and controls are confirmed.
