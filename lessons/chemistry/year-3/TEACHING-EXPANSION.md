@@ -190,7 +190,7 @@ For every chemical system, identify species, phases, conditions, units, balanced
 
 **Check:** Does a tetrahedral electron-domain arrangement always mean a tetrahedral molecular shape? **Self-check answer:** No. Lone pairs are electron domains but are not atoms in the molecular-shape description.
 
-**Study references:** MIT OpenCourseWare 5.111SC Lecture 12, Shapes of Molecules: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/pages/unit-ii-chemical-bonding-structure/lecture-12; PhET Molecule Shapes: https://phet.colorado.edu/en/simulations/molecule-shapes. Free-to-read resources; check item-level licence.
+**Study references:** MIT OpenCourseWare 5.111SC Lecture 12, Shapes of Molecules: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/unit-ii-chemical-bonding-structure/lecture-12; PhET Molecule Shapes: https://phet.colorado.edu/en/simulations/molecule-shapes. Free-to-read resources; check item-level licence.
 
 **Evidence:** Geometry table with annotated molecular models.
 
@@ -332,7 +332,7 @@ Use a balanced equation as a mole-ratio model, not as a mass-ratio shortcut. For
 
 **Check:** Is the reagent with the smaller mass always limiting? **Self-check answer:** No. Compare available moles with the stoichiometric ratio.
 
-**Study references:** OpenStax Chemistry 2e, Reaction Stoichiometry: https://openstax.org/books/chemistry-2e/pages/4-4-reaction-stoichiometry; MIT OpenCourseWare 5.111SC: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/. Free-to-read; verify item-level licence.
+**Study references:** OpenStax Chemistry 2e, Reaction Stoichiometry: https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry; MIT OpenCourseWare 5.111SC: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/. Free-to-read; verify item-level licence.
 
 **Evidence:** Limiting-reagent table and yield calculation.
 
