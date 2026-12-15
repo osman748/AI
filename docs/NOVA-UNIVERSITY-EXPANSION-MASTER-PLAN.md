@@ -248,3 +248,9 @@ This section supersedes any earlier status in this document that describes PR #1
 
 ### Non-negotiable institutional status
 Nova remains an independent learning platform in development. Do not describe it as an accredited university or degree-awarding institution. External academic review, legal advice, verified staff, written host-facility agreements, financial capacity and regulatory approvals remain separate release gates.
+
+
+### Additional student-facing pathway update — 15 December 2026
+- Added the professional language and AI-era communication blueprint and a provisional notice in the Language Centre.
+- Added Student Aid page with proposed access-support categories; it clearly states that no award fund is confirmed and no applications are open.
+- Added host-facility MOU and due-diligence templates; both require legal review and do not authorise access.
