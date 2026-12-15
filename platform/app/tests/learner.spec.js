@@ -31,6 +31,7 @@ test("Nova opens with a programme progression map and learners can enrol", async
   await course.getByRole("button", { name: "View classroom" }).click();
   await expect(page.getByRole("heading", { name: "Computation and Language Engineering" })).toBeVisible();
   await page.locator(".sidebar nav").getByRole("button", { name: "Schools & programmes" }).click();
+  await page.getByLabel("School / discipline").selectOption("Computer Science");
   const selectedCourse = page.locator(".programme-year-card").filter({ hasText: "Computation and Language Engineering" });
   await selectedCourse.getByRole("button", { name: "Enrol in this stage" }).click();
   await page.locator(".sidebar nav").getByRole("button", { name: "My learning" }).click();
