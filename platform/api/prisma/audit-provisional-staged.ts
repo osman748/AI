@@ -96,7 +96,7 @@ try {
     for (const lesson of course.lessons) {
       if (!lesson.sourceManaged) failures.push(course.slug + " / " + lesson.title + ": lesson is not source-managed");
       if (!lesson.quiz || !lesson.quiz.sourceManaged || lesson.quiz.questions.length < 1) failures.push(course.slug + " / " + lesson.title + ": missing source-managed lesson quiz");
-      if (lesson.quiz?.questions.some(question => !validQuestion(question))) failures.push(course.slug + " / " + lesson.title + ": lesson quiz has an invalid question or answer key");
+      if (lesson.quiz?.questions.some(question => !validLessonQuestion(question))) failures.push(course.slug + " / " + lesson.title + ": lesson quiz has an invalid question or answer key");
       if (!lesson.published && (lesson._count.progress || lesson._count.evidence || lesson._count.mastery || lesson.quiz?._count.attempts)) {
         failures.push(course.slug + " / " + lesson.title + ": unpublished staged lesson unexpectedly has learner activity");
       }
