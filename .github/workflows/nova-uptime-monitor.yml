@@ -75,4 +75,8 @@ jobs:
           console.log("Catalogue: " + courses.length + " published courses across " + faculties.size + " disciplines.");
           console.log("API database readiness: connected.");
           console.log("Private storage: " + (ready.features?.privateStorageVerified ? "verified" : "not configured for this service response") + ".");
+          console.log("Account email delivery: " + (ready.features?.emailConfigured ? "configured" : "NOT CONFIGURED") + ".");
+          console.log("Support forwarding: " + (ready.features?.supportForwardingConfigured ? "configured" : "NOT CONFIGURED") + ".");
+          if (!ready.features?.emailConfigured) console.warn("Account verification and password-reset email delivery need operational setup.");
+          if (!ready.features?.supportForwardingConfigured) console.warn("Support requests may not be forwarded to a staffed support mailbox.");
           NODE
