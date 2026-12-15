@@ -163,6 +163,11 @@ jobs:
       - name: Seed baseline course catalogue
         working-directory: platform/api
         run: npm run db:seed
+      - name: Import existing curriculum without supplemental pathways
+        working-directory: platform/api
+        env:
+          NOVA_SKIP_SUPPLEMENTAL_RELEASE: "true"
+        run: npm run db:import-curricula
       - name: Verify baseline catalogue audit before supplemental release
         working-directory: platform/api
         run: npm run db:audit-curricula
