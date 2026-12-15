@@ -136,16 +136,17 @@ try {
     if (!/createIfMissing: true/.test(spec)) throw new Error(slug + " is not provisioned as a new supplemental pathway");
   }
   if (!/sourceManaged: true/.test(importer)) throw new Error("new imported curriculum records must carry repository ownership");
-  if (!/published: true/.test(importer)) throw new Error("owner-authorized provisional publication must publish supplemental courses and learning components");
-  if (/published: false/.test(importer) || /published: !spec\.createIfMissing/.test(importer)) throw new Error("supplemental course, lesson, quiz and assignment records must not remain hidden after the provisional release");
-  if (!/PROVISIONAL — external review pending/.test(importer) || !/external review pending/.test(importer)) throw new Error("published supplemental content must disclose pending external review");
+  if (!/published: true/.test(importer)) throw new Error("existing core curriculum publication must remain enabled");
+  const stagedPublicationFields = importer.match(/published: !spec\.createIfMissing/g) || [];
+  if (stagedPublicationFields.length < 8) throw new Error("supplemental courses, lessons, quizzes and assignments must remain staged unpublished until atomic final publication");
+  if (!/PROVISIONAL — external review pending/.test(importer) || !/external review pending/.test(importer)) throw new Error("staged supplemental content must disclose pending external review");
   if (/updateMany\(/.test(importer) || /data:\s*\{\s*published:\s*false\s*\}/.test(importer)) {
     throw new Error("repeat imports must not bulk-reset instructor publication decisions");
   }
   if (!/sourceManaged/.test(importer) || !/existingHeader\.sourceManaged/.test(importer)) {
     throw new Error("repeat imports must respect explicit source-versus-instructor ownership");
   }
-  console.log("Supplemental publication gate: PASS (owner-authorized provisional records publish with review notices; repeat imports preserve instructor release decisions).");
+  console.log("Supplemental publication gate: PASS (new records remain unpublished until staged audit and atomic finalization; provisional notices and instructor-ownership guards remain active).");
 } catch (error) {
   failed = true;
   console.error("Supplemental publication gate: FAIL — " + (error?.message || error));
