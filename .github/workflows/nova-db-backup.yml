@@ -80,7 +80,12 @@ jobs:
               exit 1
             fi
           done
-          echo "Disposable restore verified: Course=$course_count Lesson=$lesson_count Quiz=$quiz_count Assignment=$assignment_count"
+          user_count="$(psql "${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "User"')"
+          enrollment_count="$(psql "${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "Enrollment"')"
+          progress_count="$(psql "${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "LessonProgress"')"
+          attempt_count="$(psql "${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "QuizAttempt"')"
+          submission_count="$(psql "${RESTORE_DATABASE_URL}" -Atc 'SELECT count(*) FROM "Submission"')"
+          echo "Disposable restore verified: Course=$course_count Lesson=$lesson_count Quiz=$quiz_count Assignment=$assignment_count User=$user_count Enrollment=$enrollment_count LessonProgress=$progress_count QuizAttempt=$attempt_count Submission=$submission_count"
           echo "BACKUP_FILE=${encrypted}" >> "$GITHUB_ENV"
           echo "BACKUP_NAME=nova-${stamp}.dump.gpg" >> "$GITHUB_ENV"
       - name: Upload encrypted backup artifact
@@ -89,4 +94,4 @@ jobs:
           name: ${{ env.BACKUP_NAME }}
           path: ${{ env.BACKUP_FILE }}
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
