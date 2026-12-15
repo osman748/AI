@@ -889,4 +889,15 @@ test("physics workspace rejects undefined and physically invalid inputs", async 
   await expect(page.getByRole("alert")).toContainText("Mass and gravitational acceleration must be greater than zero");
   await page.getByLabel("Mass (kg)").fill("2");
   await expect(page.locator(".physics-results")).toContainText("Acceleration");
+  await page.getByLabel("Physics model").selectOption("projectile");
+  await page.getByLabel("Gravity g (m/s²)").fill("0");
+  await expect(page.getByRole("alert")).toContainText("gravity must be greater than zero");
+  await page.getByLabel("Physics model").selectOption("energy");
+  await page.getByLabel("Vertical drop h (m)").fill("-1");
+  await expect(page.getByRole("alert")).toContainText("vertical drop cannot be negative");
+  await page.getByLabel("Physics model").selectOption("fluid");
+  await page.getByLabel("Depth (m)").fill("-0.5");
+  await expect(page.getByRole("alert")).toContainText("Density and depth cannot be negative");
+  await page.getByLabel("Depth (m)").fill("2");
+  await expect(page.locator(".physics-results")).toContainText("Gauge pressure");
 });
