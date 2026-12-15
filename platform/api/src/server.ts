@@ -13,6 +13,7 @@ import { z } from "zod";
 import { Prisma, UserRole, CitationAssessment } from "@prisma/client";
 import { prisma } from "./db.js";
 import { authenticate, allowRoles } from "./middleware.js";
+import { captureSentryException, createDistributedRateLimiter } from "./production-integrations.js";
 import type { AuthRequest } from "./types.js";
 
 const storageBucket = process.env.NOVA_STORAGE_BUCKET || "nova-se";
@@ -73,7 +74,7 @@ if (process.env.TRUST_PROXY === "1") app.set("trust proxy", 1);
 app.use(helmet());
 app.use(cors({ origin: (origin, cb) => !origin || allowedOrigins.includes(origin) ? cb(null, true) : cb(new Error("Origin not allowed")) }));
 app.use(express.json({ limit: "1mb" }));
-app.use("/api/auth", rateLimit({ windowMs: 15 * 60 * 1000, limit: Number(process.env.AUTH_RATE_LIMIT_MAX || 12), standardHeaders: true, legacyHeaders: false }));
+app.use("/api/auth", createDistributedRateLimiter({ prefix: "nova:auth", windowMs: 15 * 60 * 1000, limit: Number(process.env.AUTH_RATE_LIMIT_MAX || 12), url: process.env.UPSTASH_REDIS_REST_URL, token: process.env.UPSTASH_REDIS_REST_TOKEN, fallback: rateLimit({ windowMs: 15 * 60 * 1000, limit: Number(process.env.AUTH_RATE_LIMIT_MAX || 12), standardHeaders: true, legacyHeaders: false }) }));
 
 const asyncRoute = (fn: (req: AuthRequest, res: express.Response) => Promise<unknown>): express.RequestHandler =>
   (req, res, next) => { void Promise.resolve(fn(req as AuthRequest, res)).catch(next); };
@@ -185,12 +186,13 @@ app.get("/api/openapi.json", (_req, res) => res.sendFile(resolve(apiRoot, "opena
 app.get("/api/health", (_req, res) => res.json({ status: "ok", service: "nova-api" }));
 app.get("/api/health/ready", asyncRoute(async (_req, res) => {
   await prisma.$queryRaw`SELECT 1`;
-  return res.json({ status: "ready", database: "connected", features: { privateStorageConfigured: Boolean(process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY && process.env.AWS_ENDPOINT_URL_S3 && process.env.NOVA_STORAGE_BUCKET), privateStorageVerified, emailConfigured: emailConfigured(), supportForwardingConfigured: Boolean(emailConfigured() && process.env.NOVA_SUPPORT_EMAIL) } });
+  return res.json({ status: "ready", database: "connected", features: { privateStorageConfigured: Boolean(process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY && process.env.AWS_ENDPOINT_URL_S3 && process.env.NOVA_STORAGE_BUCKET), privateStorageVerified, emailConfigured: emailConfigured(), supportForwardingConfigured: Boolean(emailConfigured() && process.env.NOVA_SUPPORT_EMAIL), distributedRateLimitingConfigured: Boolean(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN), errorMonitoringConfigured: Boolean(process.env.SENTRY_DSN) } });
 }));
 
-const researchLimiter = rateLimit({ windowMs: 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false });
-const supportLimiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 5, standardHeaders: true, legacyHeaders: false });
-const supportMessageLimiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false });
+const distributedLimiter = (prefix: string, windowMs: number, limit: number) => createDistributedRateLimiter({ prefix, windowMs, limit, url: process.env.UPSTASH_REDIS_REST_URL, token: process.env.UPSTASH_REDIS_REST_TOKEN, fallback: rateLimit({ windowMs, limit, standardHeaders: true, legacyHeaders: false }) });
+const researchLimiter = distributedLimiter("nova:research", 60 * 1000, 20);
+const supportLimiter = distributedLimiter("nova:support", 60 * 60 * 1000, 5);
+const supportMessageLimiter = distributedLimiter("nova:support-message", 60 * 60 * 1000, 20);
 app.get("/api/research/search", researchLimiter, asyncRoute(async (req, res) => {
   const parsed = z.object({ q: z.string().trim().min(2).max(300), source: z.enum(["both", "crossref", "semantic"]).default("both") }).safeParse(req.query);
   if (!parsed.success) return res.status(400).json({ error: "Provide a search query between 2 and 300 characters." });
@@ -2169,8 +2171,9 @@ app.get("/api/admin/audit-events", authenticate, allowRoles("ADMIN"), asyncRoute
   return res.json({ events, nextCursor: events.length === parsed.data.limit ? events[events.length - 1]?.id : null });
 }));
 
-app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+app.use((err: unknown, req: express.Request, res: express.Response, _next: express.NextFunction) => {
   console.error(err);
+  void captureSentryException(err, req, { dsn: process.env.SENTRY_DSN, environment: process.env.SENTRY_ENVIRONMENT, release: process.env.SENTRY_RELEASE }).then(sent => { if (!sent && process.env.SENTRY_DSN) console.error("Sentry error event could not be delivered."); }).catch(() => undefined);
   if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") return res.status(409).json({ error: "A record with that unique value already exists." });
   return res.status(500).json({ error: "Unexpected server error." });
 });
