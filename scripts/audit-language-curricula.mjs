@@ -56,6 +56,7 @@ for (const track of tracks) {
 for (const track of expectedQuestions) {
   assert.ok(importer.includes(`"${track.slug}": makeCourseQuizBank(`), `Missing level-specific mastery question bank for ${track.slug}`);
 }
-assert.ok(importer.includes('published: true'), "Controlled importer must publish provisional course and assessment records.");
+assert.ok(importer.includes('published: true'), "Existing core course publication must remain enabled.");
+assert.ok(importer.includes('published: !spec.createIfMissing'), "Supplemental course and assessment records must remain staged unpublished until atomic final publication.");
 assert.ok(importer.includes("external review pending"), "Published assessment descriptions must disclose pending external review.");
 console.log("PASS: 18 language levels, 360 daily sessions, importer registration, level-specific mastery banks and progression prerequisites.");
