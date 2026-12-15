@@ -123,6 +123,19 @@ async function main() {
     ));
   }
 
+  const forensicCourse = await prisma.course.findFirst({
+    where: { slug: "cs-digital-forensics-foundation" },
+    select: { id: true, slug: true, year: true, discipline: true, title: true }
+  });
+  const year5ComputerScience = byDisciplineYear.get("Computer Science:5");
+  createdOrUpdated += Number(await add(
+    forensicCourse,
+    year5ComputerScience,
+    "This synthetic-data digital-forensics foundation builds on the canonical Year 5 Computer Science sequence.",
+    "Complete the canonical Year 5 Computer Science foundation. All exercises in this course use synthetic training data; real-evidence intake remains disabled.",
+    false
+  ));
+
   const total = await prisma.coursePrerequisite.count();
   console.log("Course prerequisite graph synchronized: " + createdOrUpdated + " edges upserted; " + total + " total edges.");
   if (total < 80) throw new Error("Expected at least 80 prerequisite edges across the nine faculties, the forensic foundation and the French, Arabic MSA and Mandarin pathways; found " + total + ".");
