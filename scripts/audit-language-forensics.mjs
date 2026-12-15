@@ -130,10 +130,10 @@ try {
   const importer = await readFile(path.join(process.cwd(), importerPath), "utf8");
   const specs = ["language-french-a1", "language-arabic-msa", "language-mandarin-beginner", "cs-digital-forensics-foundation"];
   for (const slug of specs) {
-    const index = importer.indexOf(\`slug: "\${slug}"\`);
-    if (index < 0) throw new Error(\`missing importer specification for \${slug}\`);
+    const index = importer.indexOf('slug: "' + slug + '"');
+    if (index < 0) throw new Error("missing importer specification for " + slug);
     const spec = importer.slice(index, index + 1100);
-    if (!/createIfMissing: true/.test(spec)) throw new Error(\`\${slug} is not provisioned as a new supplemental pathway\`);
+    if (!/createIfMissing: true/.test(spec)) throw new Error(slug + " is not provisioned as a new supplemental pathway");
   }
   if (!/sourceManaged: true/.test(importer)) throw new Error("new imported curriculum records must carry repository ownership");
   if (!/published: false/.test(importer)) throw new Error("new supplemental courses, mastery checks and assignments must be created unpublished");
