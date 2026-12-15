@@ -145,24 +145,25 @@ try {
     ["French A1", 'spec.slug === "language-french-a1" ?', ' : spec.slug === "language-arabic-msa"'],
     ["Arabic MSA", 'spec.slug === "language-arabic-msa" ?', ' : spec.slug === "language-mandarin-beginner"'],
     ["Mandarin beginner", 'spec.slug === "language-mandarin-beginner" ?', ' : ['],
-    ["Digital forensics", ' : [', '\\n      ];']
+    ["Digital forensics", ' : [', '\n      ];']
   ];
   for (const [label, startMarker, endMarker] of branches) {
-    const start = importer.indexOf(startMarker, importer.indexOf("const questions = spec.slug ==="));
-    if (start < 0) throw new Error(label + " course mastery bank is missing");
-    const end = importer.indexOf(endMarker, start + startMarker.length);
-    if (end < 0) throw new Error(label + " course mastery bank is not terminated");
-    const block = importer.slice(start, end);
-    const prompts = [...block.matchAll(/\\{\\s*prompt:\\s*"([^"]+)"/g)].map(match => match[1]);
-    const answers = [...block.matchAll(/answer:\\s*"([^"]+)"/g)].map(match => match[1]);
-    const explanations = [...block.matchAll(/explanation:\\s*"([^"]+)"/g)].map(match => match[1]);
-    const distractors = [...block.matchAll(/wrong:\\s*\\[([^\\]]+)\\]/g)];
+    const bankStart = importer.indexOf("const questions = spec.slug ===");
+    const startAt = importer.indexOf(startMarker, bankStart);
+    if (startAt < 0) throw new Error(label + " course mastery bank is missing");
+    const endAt = importer.indexOf(endMarker, startAt + startMarker.length);
+    if (endAt < 0) throw new Error(label + " course mastery bank is not terminated");
+    const bank = importer.slice(startAt, endAt);
+    const prompts = [...bank.matchAll(/\{\s*prompt:\s*"([^"]+)"/g)].map(match => match[1]);
+    const answers = [...bank.matchAll(/answer:\s*"([^"]+)"/g)];
+    const explanations = [...bank.matchAll(/explanation:\s*"([^"]+)"/g)];
+    const distractors = [...bank.matchAll(/wrong:\s*\[/g)];
     if (prompts.length < 6 || answers.length !== prompts.length || explanations.length !== prompts.length || distractors.length !== prompts.length) {
       throw new Error(label + " must have at least six complete course-specific questions with answers, explanations and distractors");
     }
     if (new Set(prompts).size !== prompts.length) throw new Error(label + " contains duplicate mastery prompts");
   }
-  if (!/quizQuestion\\.deleteMany\\(\\{ where: \\{ quizId: courseQuiz\\.id/.test(importer)) {
+  if (!/quizQuestion\.deleteMany\(\{ where: \{ quizId: courseQuiz\.id/.test(importer)) {
     throw new Error("course mastery question synchronisation must remove stale positions");
   }
   console.log("Course mastery assessments: PASS (six distinct subject-specific questions per supplemental pathway; stale questions reconciled).");
