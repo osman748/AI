@@ -66,3 +66,8 @@ Verify every new address from an official institutional page before sending. Do 
 - Use a written agreement reviewed by an appropriate legal adviser before learner access.
 - No payment or cost-bearing commitment without the founder's explicit approval.
 - Do not advertise a placement to students until the host, activity, capacity, prerequisites, dates, costs and safeguards are confirmed.
+
+
+## Sender identity note
+
+The messages were sent through the connected Gmail account `osmanwarran2016@gmail.com`. Gmail's configured display name on the sent message is **Osman Saada**; the message body is signed “Nova Project Team on behalf of Nova.” A dedicated `Nova Learning` send-as alias was not available through the connected Gmail actions, so the sender display name was not changed. The messages were sent from the authenticated account, not from a separately verified Nova domain address.
