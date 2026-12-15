@@ -22,13 +22,13 @@ async function main() {
     where: { published: true },
     select: { id: true, slug: true, year: true, discipline: true, title: true }
   });
-  const byDisciplineYear = new Map(courses.map(course => [course.discipline + ":" + course.year, course]));
+  const byDisciplineYear = new Map(courses.filter(course => course.discipline !== "Language Learning Centre" && course.slug !== "cs-digital-forensics-foundation").map(course => [course.discipline + ":" + course.year, course]));
   const bySlug = new Map(courses.map(course => [course.slug, course]));
   let createdOrUpdated = 0;
 
   // Eight non-CS faculties: the previous year is a recommended, non-blocking foundation.
   for (const course of courses) {
-    if (course.discipline === "Computer Science" || course.year <= 1) continue;
+    if (course.discipline === "Computer Science" || course.discipline === "Language Learning Centre" || course.year <= 1) continue;
     const prerequisite = byDisciplineYear.get(course.discipline + ":" + (course.year - 1));
     if (!prerequisite) continue;
     createdOrUpdated += Number(await add(
@@ -125,7 +125,7 @@ async function main() {
 
   const total = await prisma.coursePrerequisite.count();
   console.log("Course prerequisite graph synchronized: " + createdOrUpdated + " edges upserted; " + total + " total edges.");
-  if (total < 79) throw new Error("Expected at least 79 prerequisite edges across the nine faculties, French A1-C2, Arabic MSA A1-C2 and Mandarin A1-C2; found " + total + ".");
+  if (total < 80) throw new Error("Expected at least 80 prerequisite edges across the nine faculties, the forensic foundation and the French, Arabic MSA and Mandarin pathways; found " + total + ".");
 }
 
 main().catch(error => {
