@@ -282,3 +282,16 @@ A task is closed only when the register links to:
 - Autovacuum statistics showed recent automatic vacuum activity on the larger curriculum tables; no manual vacuum or destructive maintenance was run.
 - The production branch is currently not protected. An attempt to enable Neon branch protection was rejected because the current plan does not include that feature. Do not imply production branch deletion/reset protection is enabled.
 - The production project's point-in-time history retention is 21,600 seconds (six hours). This is not a durable backup. The separate encrypted GitHub Actions production backup and disposable restore drill remain outstanding.
+
+
+### Additional production relational-integrity check — 15 December 2026
+
+A second read-only production query checked relational integrity across learner activity records:
+
+- Published lessons without a published lesson-linked quiz: **0**.
+- Orphan enrolments referencing a missing learner or course: **0**.
+- Orphan quiz attempts referencing a missing learner or quiz: **0**.
+- Orphan lesson-mastery records referencing a missing learner or lesson: **0**.
+- Orphan assignment submissions referencing a missing learner or assignment: **0**.
+
+These are point-in-time integrity checks. They do not establish that learner-facing content, grading decisions or individual student records are academically correct.
