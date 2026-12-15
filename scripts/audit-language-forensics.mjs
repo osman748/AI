@@ -137,10 +137,17 @@ try {
   }
   if (!/sourceManaged: true/.test(importer)) throw new Error("new imported curriculum records must carry repository ownership");
   if (!/published: true/.test(importer)) throw new Error("existing core curriculum publication must remain enabled");
-  const stagedPublicationFields = importer.match(/published: !spec\.createIfMissing/g) || [];
-  if (stagedPublicationFields.length < 8) throw new Error("supplemental courses, lessons, quizzes and assignments must remain staged unpublished until atomic final publication");
-  if (!/PROVISIONAL — external review pending/.test(importer) || !/external review pending/.test(importer)) throw new Error("staged supplemental content must disclose pending external review");
-  if (/updateMany\(/.test(importer) || /data:\s*\{\s*published:\s*false\s*\}/.test(importer)) {
+  const stagedPublicationFields = importer.match(/published: !spec\\.createIfMissing/g) || [];
+  if (stagedPublicationFields.length < 8) throw new Error("supplemental course packages must be staged unpublished before release");
+  if (!/PROVISIONAL — external review pending/.test(importer) || !/external review pending/.test(importer)) throw new Error("supplemental content must disclose pending external review");
+  if (!/prisma\\.\\$transaction\\(async tx/.test(importer) ||
+      !/tx\\.course\\.updateMany/.test(importer) ||
+      !/tx\\.lesson\\.updateMany/.test(importer) ||
+      !/tx\\.quiz\\.updateMany/.test(importer) ||
+      !/tx\\.assignment\\.updateMany/.test(importer)) {
+    throw new Error("supplemental courses, lessons, quizzes and assignments must be atomically published together after completeness validation");
+  }
+  if (/data:\\s*\\{\\s*published:\\s*false\\s*\\}/.test(importer)) {
     throw new Error("repeat imports must not bulk-reset instructor publication decisions");
   }
   if (!/sourceManaged/.test(importer) || !/existingHeader\.sourceManaged/.test(importer)) {
