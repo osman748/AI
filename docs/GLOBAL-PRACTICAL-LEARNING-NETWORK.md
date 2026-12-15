@@ -166,3 +166,8 @@ A global system must support:
 ## 12. Truthful status
 
 Seven global network enquiries have been sent. None is yet a confirmed partner. The directory links are discovery routes, not placements. Nova has no global facility coverage guarantee at this stage. The goal is a federated, regionally distributed system; the work to establish it is ongoing.
+
+
+## 13. Additional regional enquiries
+
+A second tranche of six regional enquiries has been sent to UNESCO-UNEVOC, EURASHE, Polytechnics Canada, SENAI CIMATEC in Brazil, TAFE Queensland in Australia and Queensborough Community College in the United States. The combined global total is now 13 enquiries. Exact recipients and message IDs are recorded in the [global outreach register](./partnerships/NOVA-GLOBAL-PRACTICAL-LEARNING-NETWORK-OUTREACH-REGISTER.md). All are awaiting response; none is a confirmed host.
