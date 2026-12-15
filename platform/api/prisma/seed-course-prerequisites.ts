@@ -52,8 +52,8 @@ async function main() {
   }
 
   // French follows a staged A1 → A2 → B1 → B2 → C1 → C2 progression.
-  // Include unpublished drafts so prerequisite edges already exist when an educator approves
-  // and publishes the next level; learner-facing queries still hide unpublished prerequisites.
+  // The complete pathway is provisionally published under the owner release decision;
+  // external validation remains pending and the prerequisite graph stays learner-visible.
   const frenchLevels = ["a1", "a2", "b1", "b2", "c1", "c2"];
   const frenchCourses = await prisma.course.findMany({
     where: { slug: { in: frenchLevels.map(level => "language-french-" + level) } },
