@@ -108,7 +108,7 @@ jobs:
             import { PrismaClient } from "@prisma/client";
             const prisma = new PrismaClient();
             try {
-              await prisma.$queryRaw\`SELECT 1\`;
+              await prisma.$queryRaw`SELECT 1`;
               console.log("Production database connection succeeded after the quota-reset gate.");
             } finally {
               await prisma.$disconnect();
