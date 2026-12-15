@@ -316,3 +316,5 @@ html[data-nova-theme="dark"] .programme-proposal p{color:#b2c3bc}
 html[data-nova-theme="contrast"] .programme-proposal{background:#000;border:2px solid #ff0}
 html[data-nova-theme="contrast"] .programme-proposal h3,html[data-nova-theme="contrast"] .programme-proposal p{color:#fff}
 @media(max-width:700px){.programme-proposal{align-items:flex-start;flex-direction:column}.proposal-status{max-width:none}}
+
+@media(prefers-reduced-motion:reduce){html:not([data-nova-motion="full"]) * ,html:not([data-nova-motion="full"]) *:before,html:not([data-nova-motion="full"]) *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
