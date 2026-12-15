@@ -189,3 +189,12 @@ Never expose a learner's exact location, disability information, health informat
 - [Host-facility due-diligence checklist](./partnerships/NOVA-HOST-FACILITY-DUE-DILIGENCE-CHECKLIST.md) — must be completed for the exact activity and facility before any learner is scheduled.
 
 These templates do not create a partnership or authorise access. No agreement may be signed until Nova has the appropriate legal entity/authority and all required approvals.
+
+
+## 13. Global distributed practical-learning network
+
+The earlier Ghana-first pilot is not the final geography. Nova's operating model is now explicitly global and federated: each learner should be matched to a verified host near their own country/region, not expected to travel to Ghana. The global network strategy, regional coverage plan, five practical delivery modes, local host-matching workflow, quality assurance, cost rules and next steps are detailed in [Nova Global Practical-Learning Network](./GLOBAL-PRACTICAL-LEARNING-NETWORK.md).
+
+Seven international enquiries were sent on 15 December 2026 to the Fab Foundation, WorldSkills International, The Open University OpenSTEM Labs, CGIAR, the International Astronomical Union Office for Astronomy Outreach, EPICS in IEEE and ASME Engineering Education & Outreach. See [global outreach register](./partnerships/NOVA-GLOBAL-PRACTICAL-LEARNING-NETWORK-OUTREACH-REGISTER.md) for recipients, sent-message IDs and official discovery directories. These are enquiries, not confirmed partnerships.
+
+The system must distinguish local in-person hosts, remote access to real equipment, supervised home kits, simulations and supervised field/community practice. The academic board must define which mode can satisfy each learning outcome. Simulations cannot be represented as physical competency where actual equipment/manual performance is required.
