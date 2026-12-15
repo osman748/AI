@@ -1,7 +1,7 @@
 # Nova university completion register
 
 **Initial baseline:** 13 December 2026  
-**Latest structural audit:** 14 December 2026  
+**Latest structural audit:** 15 December 2026  
 **Branch:** `work/university-completion-audit`  
 **Purpose:** execution register for turning the existing Nova learning platform and curriculum repository into a coherent, teachable, assessable, supportable multidisciplinary university-style institution. This is not an accreditation claim.
 
@@ -219,3 +219,41 @@ A task is closed only when the register links to:
 - The existing Render API build filter now watches `lessons/**`, so curriculum-only commits trigger the API import path. The web service watches its frontend source separately.
 
 **Release boundary:** These checks establish repository structure, importer visibility and production database consistency. They do not establish external academic accreditation, degree equivalence, qualified lecturer approval or permission to conduct hazardous practical work.
+
+
+## 11. Verified continuation update — 15 December 2026
+
+### Language and digital-forensics pilot
+- PR #152 adds 20-session French A1-aligned, Modern Standard Arabic, Standard Mandarin and Computer Science Digital Forensics pathways. All four are supplemental and remain unpublished.
+- The importer explicitly forces these four courses, their lessons, lesson quizzes, course mastery quizzes and assignments to unpublished state on reruns.
+- The course-wide mastery checks now have six subject-specific questions each. The static audit checks distinct prompts, answer keys, explanations and distractor arrays; the course-assessment audit also checks prompt/option uniqueness, answer-key presence and rationale length in the existing 40 course packs.
+- The Mandarin curriculum's generic/broken resource references were replaced with verified MIT 21G.101 Chinese I, Yale CHNS 1100/1200 and Yale Chinese Listening Practice. This is a sampled resource check, not full lesson-by-lesson licensing approval.
+- Digital Forensics Case 01 remains a 16-event synthetic structured-log correlation exercise. Cases 02–03 remain paper tabletop exercises. No specialist disk, memory, mobile, malware, cloud or PCAP practical is represented as supplied.
+
+### University-wide practical and student-support capability
+- Added [practical lab inventory and release gates](../academic-reviews/NOVA-PRACTICAL-LAB-INVENTORY-AND-RELEASE-GATES-2026-12-15.md). It records current interactive Computer Science components and distinguishes them from proposed or simulation-only activities across the other faculties. The inventory is not proof of validated lab delivery.
+- Added [student success, advising and career framework](../academic-reviews/NOVA-STUDENT-SUCCESS-ADVISING-AND-CAREER-FRAMEWORK-2026-12-15.md). It specifies the learner journey, advising, remediation, privacy, records correction, support, appeals, safeguarding and career services. Real staffing, service capacity and legal/safeguarding approvals remain outstanding.
+
+### Independent reviewer recruitment and email verification
+- Thirteen outreach messages have Gmail Sent records. One original address, `info@ciug.edu.gh`, returned SMTP 5.1.2 / DNS NXDOMAIN and was not delivered.
+- Follow-up referral messages were sent to the University of Ghana School of Languages (`languages@ug.edu.gh`) and Confucius Institute at UCC (`confuciusinstitute@ucc.edu.gh`). Twelve messages have no returned delivery-failure notice as of this review. No responses or reviewer acceptances have been received.
+- See [independent reviewer outreach register](../academic-reviews/NOVA-INDEPENDENT-REVIEWER-OUTREACH-REGISTER.md) for contacts, evidence, scope and status.
+
+### Current automated evidence
+- Comprehensive verification passed: https://github.com/osman748/AI/actions/runs/49453951459
+- Curriculum quality passed: https://github.com/osman748/AI/actions/runs/49453951469
+- Platform CI passed, including Prisma validation, migration/import/audit, backend build/policy/smoke, synthetic encrypted backup/restore, frontend build/E2E and deployed-service smoke: https://github.com/osman748/AI/actions/runs/49453951479
+- These results are for the code-bearing PR head before the final documentation-only master-plan/register updates. The latest branch remains draft and unmerged.
+
+### Remaining release gates
+- Qualified educator review for French, MSA Arabic and Standard Mandarin.
+- Practising forensic examiner review and future specialist lab validation.
+- Jurisdiction-aware privacy, legal and safeguarding review.
+- Manual accessibility review, including screen readers, keyboard, mobile and Arabic bidirectional text.
+- Rights-cleared and human-reviewed audio/transcripts.
+- Qualified human review of the existing nine-faculty curriculum, lesson-level assessment keys, resource fit/licences and physical/practical safety.
+- Real named student-support/advising/safeguarding staff and measured service capacity.
+- Production encrypted backup configuration and a successful disposable restore drill; CI synthetic backup/restore is not production backup evidence.
+- Final exact-head CI, staging/deployment checks and explicit owner release approval.
+
+**Decision:** Internal engineering and editorial progress is recorded; no new pathway is approved for public release, no external reviewer has signed off, and no claim of accreditation or degree-awarding authority is permitted.
