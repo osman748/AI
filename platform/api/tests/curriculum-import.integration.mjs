@@ -32,7 +32,7 @@ try {
   const assignment = await prisma.assignment.findFirst({ where: { courseId: course.id } });
   assert.ok(assignment, "Supplemental course assignment must exist");
 
-  const instructor = await prisma.user.create({
+  await prisma.user.create({
     data: {
       name: "Synthetic Instructor",
       email: "curriculum-import-instructor@example.invalid",
@@ -104,11 +104,11 @@ try {
   assert.equal(afterCourse?.published, false, "Supplemental course release gate must remain closed");
   assert.notEqual(afterLesson?.title, "Instructor-edited lesson title", "Importer currently overwrites instructor-edited lesson title");
   assert.notEqual(afterLesson?.body, "INSTRUCTOR_EDIT_MARKER", "Importer currently overwrites instructor-edited lesson body");
-  assert.notEqual(afterLesson?.body, expectedLessonBody, "The source lesson should be restored from curriculum markdown");
+  assert.equal(afterLesson?.body, expectedLessonBody, "The source lesson should be restored from curriculum markdown");
   assert.equal(afterLesson?.published, false, "Supplemental lesson must remain unpublished");
   assert.notEqual(afterLesson?.quiz?.title, "Instructor-edited quiz title", "Importer currently overwrites instructor-edited quiz metadata");
   assert.ok(!afterLesson?.quiz?.questions[0]?.prompt.includes("INSTRUCTOR_EDIT_MARKER"), "Importer currently overwrites instructor-edited assessment prompts");
-  assert.notEqual(afterLesson?.quiz?.questions[0]?.prompt, expectedQuestionPrompt, "Assessment prompt should be restored from the source curriculum");
+  assert.equal(afterLesson?.quiz?.questions[0]?.prompt, expectedQuestionPrompt, "Assessment prompt should be restored from the source curriculum");
   assert.equal(afterLesson?.quiz?.published, false, "Supplemental quiz must remain unpublished");
   assert.notEqual(afterAssignment?.instructions, "INSTRUCTOR_EDIT_MARKER: instructor-authored assignment instructions", "Importer currently overwrites supplemental assignment instructions");
   assert.equal(afterAssignment?.published, false, "Supplemental assignment must remain unpublished");
