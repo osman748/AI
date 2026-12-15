@@ -138,7 +138,10 @@ async function main() {
 
   const total = await prisma.coursePrerequisite.count();
   console.log("Course prerequisite graph synchronized: " + createdOrUpdated + " edges upserted; " + total + " total edges.");
-  if (total < 80) throw new Error("Expected at least 80 prerequisite edges across the nine faculties, the forensic foundation and the French, Arabic MSA and Mandarin pathways; found " + total + ".");
+  const minimumExpectedEdges = process.env.NOVA_SKIP_SUPPLEMENTAL_RELEASE === "true" ? 64 : 80;
+  if (total < minimumExpectedEdges) {
+    throw new Error("Expected at least " + minimumExpectedEdges + " prerequisite edges for the current release state; found " + total + ".");
+  }
 }
 
 main().catch(error => {
