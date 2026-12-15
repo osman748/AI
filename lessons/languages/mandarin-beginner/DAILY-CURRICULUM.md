@@ -36,7 +36,7 @@
 **Independent practice:** Record a four-line greeting exchange with Pinyin and characters.  
 **Check:** What is one difference between 你好 and 您好?  
 **Self-check answer:** 您好 is a more respectful/formal form of address; 你好 is a general greeting.  
-**Study references:** [Yale Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/); [MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/).
+**Study references:** [Yale Chinese Language Program — elementary Standard Chinese](https://campuspress.yale.edu/chinese/chns1100/); [Yale Chinese Listening Practice](https://cls.yale.edu/designed-for-you-chinese-listening-practice).
 
 ## Day 4: Names, pronouns and 是
 
