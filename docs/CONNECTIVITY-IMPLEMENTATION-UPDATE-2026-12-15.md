@@ -29,7 +29,7 @@ Exact Gmail message IDs and recipient addresses are recorded in `docs/academic-r
 - Requires programme outputs that demonstrate capability without promising employment, income or business success.
 
 ### Accessibility and multilingual inclusion
-- Added `docs/NOVA-ACCESSIBILITY-MULTILINGUAL-AND-FOCUSED-INTERFACE-STANDARD.md`.
+- Added `docs/NOVA-ACCESSIBILITY-MULTILINGUAL-AND-FOCUSED-INTERFACE-STANDARD.md` and a 20-session professional language/AI-era communication pathway blueprint.
 - Defines focused student destinations, light/dark/high-contrast modes, preferred interface language, RTL support, low-bandwidth/offline learning, captions/transcripts, screen-reader/keyboard support, Deaf-led sign-language design and independent accessibility testing.
 - Makes clear that Ghanaian Sign Language, BSL, ASL and other sign languages are distinct and require Deaf-led local expertise.
 
@@ -56,3 +56,8 @@ Exact Gmail message IDs and recipient addresses are recorded in `docs/academic-r
 ## Release boundary
 
 The current changes are a tested-candidate preparation, not an accredited university launch. External academic review, institutional partner acceptance, safety/accessibility due diligence, staffing, legal review and applicable registration remain separate requirements.
+
+
+### Partnership and student aid templates
+- Added a draft host-facility MOU and a facility due-diligence checklist; neither is a signed agreement.
+- Added a student-facing aid page that states no scholarship fund is confirmed and applications are not open.
