@@ -125,3 +125,85 @@ The originally cited MIT OCW root and Yale Center for Language Study root were t
 ## Assessment enhancement — 2026-12-15
 
 The initial course-wide mastery check used the same three generic questions for all language pathways. This was insufficiently discriminating. The importer now defines six course-specific questions for French, MSA Arabic, Standard Mandarin and Digital Forensics, with answers, explanations and distractors, and reconciles stale question positions. A static audit has been added to verify the existence and completeness of each bank. CI is being rerun against the current PR head; these checks do not replace expert assessment review.
+
+
+## Full-scope review expansion — 2026-12-15
+
+- A reply was sent to Dr. Elias K. Kaiza in the existing University of Ghana Department of French thread. It introduces Edmund Bonsu as Nova project lead and asks the Department to consider review of the complete French CEFR A1–C2 pathway, not only the beginner manual originally discussed.
+- The reply requests reviewer nomination for every level within verified competence, explicit identification of exclusions, written findings/corrections by level, review process, timeline and fee/package information. No fee, deadline or engagement was accepted. The message is sent; reviewer acceptance and approval remain pending.
+- A complete scope matrix has been prepared in [NOVA-FULL-UNIVERSITY-HUMAN-REVIEW-MATRIX.md](./NOVA-FULL-UNIVERSITY-HUMAN-REVIEW-MATRIX.md). It requires full Years 1–7 review across all nine disciplines and separate professional gates for privacy/legal, safeguarding, accessibility, security, operations and content rights.
+- Additional public institutional contact routes for Mathematics, Physics, Chemistry, Biology, Engineering branches, Arts & Humanities, Social Sciences and Business & Management are documented in [GHANA-ACADEMIC-REVIEWER-CONTACT-LEADS-2026-12-15.md](./GHANA-ACADEMIC-REVIEWER-CONTACT-LEADS-2026-12-15.md). These are leads only; no new acceptance is recorded.
+- Additional outreach to these faculty routes has not yet been sent. Gmail returned HTTP 429 rate limiting when those additional messages were attempted; do not record them as sent. Retry only after the mail service permits it, and update delivery status from actual Gmail records.
+- The exact release boundary remains unchanged: no full-discipline external sign-off has been received, no complete nine-discipline review is complete, and public claims of complete human validation or accreditation remain prohibited.
+
+
+## Recruitment sequence update — 2026-12-15
+
+- Project-owner instruction: use a volunteer-first approach for all future reviewer invitations and follow-ups. Do not raise fees in the initial invitation or ordinary follow-up. If a reviewer expressly says they cannot volunteer or declines voluntary work, then ask whether they would consider paid work and request a quotation. No quotation or paid engagement may be accepted without the owner's explicit approval.
+- When a designated reviewer expresses interest or replies positively, send the complete scope for their discipline/pathway (all seven years and all levels that exist, or the full claimed language progression), not merely the introductory level. Ask them to state the exact areas within their competence and identify exclusions; recruit additional specialists for uncovered areas.
+- No-response is not a refusal and must not trigger a paid proposal. Use a reasonable, courteous follow-up interval and maintain status separately from acceptance.
+- The earlier reply to Dr. Kaiza asked about fees as part of its scope clarification before this volunteer-first instruction was received. Future correspondence will follow the new sequence; if needed, clarify that paid arrangements are only to be discussed if voluntary participation is not possible.
+- A Gmail HTTP 429 rate-limit response interrupted the latest inbox/follow-up attempt. No follow-up messages were sent in that attempt. Do not mark any recipient as followed up until Gmail confirms a sent message. Retry when the mail service is available.
+
+
+## Additional international outreach — sent 2026-12-15
+
+The following volunteer-first invitations were submitted through Gmail to public institutional contact addresses. A Sent record confirms submission from the project account only; it does not confirm delivery, reading, willingness, acceptance or completed review. Delivery-status checks and replies remain pending.
+
+| Scope | Recipient / institution | Public source | Sent status |
+|---|---|---|---|
+| Computer Science / Software Engineering | Department of Computer Science, University of New Mexico — csinfo@cs.unm.edu | https://cs.unm.edu/directory/ | Sent; awaiting delivery/reply check |
+| Digital forensics | Lou Chitkushev, Boston University — ltc@bu.edu | https://www.bu.edu/csmet/profile/lou-chitkushev/ | Sent; awaiting delivery/reply check |
+| Digital forensics practitioner | Josh Brunty, Marshall University — josh.brunty@marshall.edu | https://www.marshall.edu/cecs/profile/dr-josh-brunty/ | Sent; awaiting delivery/reply check |
+| Digital forensics / mobile and IoT | Gokila Dorai, Augusta University — GDORAI@augusta.edu | https://www.augusta.edu/faculty/directory/view.php?id=GDORAI | Sent; awaiting delivery/reply check |
+| Digital forensics | Hanno Langweg, Norwegian University of Science and Technology — hanno.langweg@ntnu.no | https://www.ntnu.edu/iik/digital_forensics | Sent; awaiting delivery/reply check |
+| French applied linguistics | Valerie Lambert, NC State University — vawust@ncsu.edu | https://chass.ncsu.edu/group/wlc/wlc-faculty-members/fll-french/ | Sent; awaiting delivery/reply check |
+| Modern Standard Arabic | Mohammad T. Alhawary, University of Michigan — abuamr@umich.edu | https://lsa.umich.edu/middleeast/people/faculty/abuamr.html | Sent; awaiting delivery/reply check |
+| Mandarin language pedagogy | Zhaole Yang, Leiden University — z.yang@hum.leidenuniv.nl | https://www.universiteitleiden.nl/en/staffmembers/zhaole-yang | Sent; awaiting delivery/reply check |
+| Mathematical Sciences | KNUST Department of Mathematics — info@math.knust.edu.gh | https://math.knust.edu.gh/node/38 | Sent; awaiting delivery/reply check |
+| Physics | KNUST Department of Physics — head.physics@knust.edu.gh | https://physics.knust.edu.gh/about/contact-us | Sent; awaiting delivery/reply check |
+| Chemistry | KNUST Department of Chemistry — chemistry@knust.edu.gh | https://chemistry.knust.edu.gh/ | Sent; awaiting delivery/reply check |
+| Biological Sciences | J. N. Hogarh, KNUST — jnhogarh.cos@knust.edu.gh | https://tab.knust.edu.gh/directory/academic/j-n-hogarh | Sent; awaiting delivery/reply check |
+| Biochemistry / Biotechnology | KNUST Department of Biochemistry & Biotechnology — bbt.sci@gmail.com | https://biochemistry.knust.edu.gh/about-us | Sent; awaiting delivery/reply check |
+
+The five forensic/CS requests and the three language requests were tailored to the relevant specialisms. All requests ask whether the recipient would be willing to volunteer and, if not the correct contact, whether they can nominate an appropriate colleague. No fees, commercial terms, deadlines or endorsements were proposed or accepted.
+
+### Additional invitations not sent
+
+Gmail returned HTTP 429 after the thirteenth successful send. The following invitations were therefore not submitted and must not be marked sent until a later Gmail confirmation: KNUST Civil & Geo Engineering, Electrical & Computer Engineering, Mechanical Engineering and Chemical Engineering; University of Ghana School of Arts, School of Social Sciences and Business School; and Ghana privacy-law specialist Dr. Sena Afua Dei-Tutu. These remain sourced leads only.
+
+
+## Additional international and specialist outreach — 2026-12-15 (later batch)
+
+The following additional volunteer-first invitations were accepted by Gmail for submission. “Sent” means a Sent message record exists; delivery, reading, availability, willingness and review acceptance are not confirmed.
+
+| Scope | Recipient / institution | Public source | Status |
+|---|---|---|---|
+| Mathematics | Noga Alon, Princeton University — nalon@math.princeton.edu | https://pacm.princeton.edu/directory/all-faculty | Sent; awaiting delivery/reply check |
+| Mathematical Physics | Michael Aizenman, Princeton University — aizenman@princeton.edu | https://pacm.princeton.edu/directory/all-faculty | Sent; awaiting delivery/reply check |
+| Physics | Patrick R. LeClair, University of Alabama — pleclair@ua.edu | https://physics.ua.edu/department-directory/ | Sent; awaiting delivery/reply check |
+| Chemistry | Barry C. Thompson, USC Dornsife — barry.thompson@usc.edu | https://dornsife.usc.edu/chemistry/faculty/barry-c-thompson | Sent; awaiting delivery/reply check |
+| Biological Sciences | Tanya Miura, University of Idaho — tmiura@uidaho.edu | https://uidaho.edu/sci/biology/medsci-cda | Sent; awaiting delivery/reply check |
+| Electrical & Computer Engineering | Chaouki Abdallah, University of New Mexico — chaouki@unm.edu | https://ece.unm.edu/faculty-staff/emeritus-profile/chaouki--abdallah.html | Sent; profile identifies emeritus status, so request includes referral to current faculty |
+| Arts & Humanities / Social Sciences | Professor Siobhan Talbott, Keele University — s.talbott@keele.ac.uk | https://www.keele.ac.uk/humanities-social-sciences/contactus/ | Sent; awaiting delivery/reply check |
+| Accounting | Hemang Desai, SMU Cox School of Business — hdesai@smu.edu | https://smu.edu/cox/academics/accounting-department/contact-us | Sent; awaiting delivery/reply check |
+| Accounting & Finance | Prasanna Gai, University of Auckland — p.gai@auckland.ac.nz | https://auckland.ac.nz/en/business/about-business-school/accounting-finance/contact.html | Sent; awaiting delivery/reply check |
+| Political Science / Sociology | Vesla Weaver, Johns Hopkins University — vesla@jhu.edu | https://politicalscience.jhu.edu/people/ | Sent; awaiting delivery/reply check |
+| Copyright / OER rights | UCL Copyright Support Office — copyright@ucl.ac.uk | https://blogs.ucl.ac.uk/open-access/2024/11/07/open-educational-resources-and-copyright-what-do-you-need-to-consider/ | Sent; office referral/review pending |
+| Copyright / OER rights | Michigan State University Copyright Librarian office — copyright@msu.edu | https://libguides.lib.msu.edu/oer/copyright | Sent; office referral/review pending |
+| Accessibility | Audit House, Netherlands — info@audithouse.nl | https://www.audithouse.nl/en/ | Sent; accredited WCAG assessment organisation; volunteer response pending |
+| Safeguarding | University of Edinburgh Child Protection Research Centre — childprotection@ed.ac.uk | https://research.ed.ac.uk/portal/en/organisations/child-protection-research-centre(9b1ffb00-0d4f-4aae-9158-8421a6dc291c).html | Sent; referral/review pending |
+| Application security | Ohio State University IT Technical Assessment — pentests@osu.edu | https://it.osu.edu/security/services/it-technical-assessment | Sent; referral/review pending |
+| Ghana privacy law | Dr. Sena Afua Dei-Tutu, University of Ghana School of Law — sdei-tutu@ug.edu.gh | https://law.ug.edu.gh/profile/Sena_Dei-Tutu | Sent; awaiting reply |
+| Ghana privacy law | Professor Christine Dowuona-Hammond, University of Ghana School of Law — cdowuona-hammond@ug.edu.gh | https://law.ug.edu.gh/profile/Dowuona_Hammond | Sent; awaiting reply |
+| Civil & Geospatial Engineering | KNUST Faculty of Civil and Geomatic Engineering — fcge@knust.edu.gh | https://fcge.knust.edu.gh/ | Sent; awaiting delivery/reply check |
+
+### Gmail rate-limit interruptions
+
+The following sourced invitations were not submitted after Gmail returned HTTP 429: KNUST Electrical & Computer Engineering (fece@knust.edu.gh), Mechanical Engineering (mecheng@knust.edu.gh), Chemical Engineering (chemeng@knust.edu.gh), University of Ghana School of Arts (sarts@ug.edu.gh), School of Social Sciences (sssdean@ug.edu.gh) and University of Ghana Business School (ugbsmarcoms@ug.edu.gh). They remain unsent leads. No attempt is marked as sent unless Gmail returned a message record.
+
+### Replies and institutional acknowledgements
+
+- **Nadia Harb, American University in Cairo:** replied that she is very busy with other projects. This is recorded as unavailable at present, not as a request for paid work or a confirmed refusal of all voluntary participation. A thank-you reply was sent asking only for a possible colleague referral. No fee or paid engagement was proposed.
+- **Ghana Data Protection Commission:** acknowledged receipt of the earlier privacy-review referral request and said it had been forwarded for appropriate review and attention. This is an acknowledgement/routing status only; it is not a legal opinion, reviewer nomination, compliance certification or acceptance of review.
+
