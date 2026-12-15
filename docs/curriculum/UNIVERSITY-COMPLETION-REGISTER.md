@@ -322,8 +322,8 @@ These are point-in-time integrity checks. They do not establish that learner-fac
 ### Physical facility connectivity
 
 - Added `docs/CONNECTIVITY-AND-PHYSICAL-FACILITIES-PARTNERSHIP-PLAN.md` with the distributed local-host model, global learner matching, safety and due-diligence requirements, partnership lifecycle, cost controls and Ghana pilot priorities.
-- Sent ten department-specific practical-learning collaboration enquiries to KNUST (Physics, Chemistry, Biochemistry & Biotechnology, Civil and Geo Engineering, Electrical and Computer Engineering, Mechanical Engineering, Chemical Engineering) and University of Ghana (School of Arts, School of Social Sciences, University of Ghana Business School).
-- The exact recipients and Gmail message IDs are in `docs/academic-reviews/NOVA-PHYSICAL-PRACTICAL-PARTNER-OUTREACH-REGISTER-2026-12-15.md`. All ten are recorded as sent and awaiting response. No partnership, free access, placement capacity or host approval is confirmed.
+- Sent eleven department-specific practical-learning collaboration enquiries to KNUST (Physics, Chemistry, Biochemistry & Biotechnology, Civil and Geo Engineering, Electrical and Computer Engineering, Mechanical Engineering, Chemical Engineering) and University of Ghana (School of Arts, School of Social Sciences, University of Ghana Business School).
+- The exact recipients and Gmail message IDs are in `docs/academic-reviews/NOVA-PHYSICAL-PRACTICAL-PARTNER-OUTREACH-REGISTER-2026-12-15.md`. All eleven are recorded as sent and awaiting response. No partnership, free access, placement capacity or host approval is confirmed.
 - Kumasi Technical University, UCC, UDS, CSIR institutes, aviation organisations and specialist science facilities remain follow-up leads; their current official contact routes must be verified before outreach.
 
 ### Programme-based learning and student innovation
