@@ -19,6 +19,8 @@ It checks, with bounded retries:
 
 The monitor uses public, unauthenticated endpoints only. It does not access learner records, attempt login, change data or expose secrets. A failed run should be treated as an alert for investigation, not proof of data loss.
 
+The first live readiness report confirmed that account email delivery is configured and private storage is verified. It also reported that support forwarding is not configured because no NOVA_SUPPORT_EMAIL destination is set. Support tickets remain in the in-platform support queue; external mailbox forwarding and email notification to a support owner are not yet enabled.
+
 ## First-response procedure
 
 1. Open the failed workflow run and identify the exact failed endpoint and HTTP/error result.
