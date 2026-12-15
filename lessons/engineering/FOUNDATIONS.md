@@ -173,7 +173,7 @@ Submit a system boundary, energy-flow diagram, unit-consistent calculation, effi
 - [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/) — free NASA guidance; verify the current revision and applicability before using it as a project requirement.
 - [NIST Engineering Laboratory](https://www.nist.gov/el) — public engineering measurement and standards research; follow the linked publication's access and reuse terms.
 - [Technical reference](https://openstax.org/details/books/university-physics-volume-1) — consult the relevant chapter or standard and check its scope, edition and licence.
-- [Technical reference](https://www.energy.gov/eere/amo/advanced-manufacturing-office) — consult the relevant chapter or standard and check its scope, edition and licence.
+- [Technical reference](https://www.energy.gov/cmei/ammto/advanced-materials-and-manufacturing-technologies-office) — consult the relevant chapter or standard and check its scope, edition and licence.
 
 ## Day 6: Materials science: structure, properties and selection
 
@@ -304,7 +304,7 @@ Submit pressure calculations, a labelled system sketch, flow assumptions and a l
 - [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/) — free NASA guidance; verify the current revision and applicability before using it as a project requirement.
 - [NIST Engineering Laboratory](https://www.nist.gov/el) — public engineering measurement and standards research; follow the linked publication's access and reuse terms.
 - [Technical reference](https://openstax.org/details/books/university-physics-volume-1) — consult the relevant chapter or standard and check its scope, edition and licence.
-- [Technical reference](https://eng.libretexts.org/Bookshelves/Civil_Engineering/Fluid_Mechanics) — consult the relevant chapter or standard and check its scope, edition and licence.
+- [Technical reference](https://eng.libretexts.org/Bookshelves/Civil_Engineering/Book%3A_Fluid_Mechanics_(Bar-Meir)) — consult the relevant chapter or standard and check its scope, edition and licence.
 
 ## Day 10: Electrical circuits and safe measurement
 
@@ -403,7 +403,7 @@ Submit a block diagram, response plots, tuning rationale, disturbance test and s
 - [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/) — free NASA guidance; verify the current revision and applicability before using it as a project requirement.
 - [NIST Engineering Laboratory](https://www.nist.gov/el) — public engineering measurement and standards research; follow the linked publication's access and reuse terms.
 - [Technical reference](https://ocw.mit.edu/courses/2-004-dynamics-and-control-ii-spring-2008/) — consult the relevant chapter or standard and check its scope, edition and licence.
-- [Technical reference](https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems) — consult the relevant chapter or standard and check its scope, edition and licence.
+- [Technical reference](https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_(Iqbal)) — consult the relevant chapter or standard and check its scope, edition and licence.
 
 ## Day 13: Manufacturing processes, tolerances and quality
 
@@ -660,7 +660,7 @@ Submit the cash-flow model, assumptions, sensitivity chart or table and a decisi
 ### References
 - [NASA Systems Engineering Handbook](https://www.nasa.gov/reference/systems-engineering-handbook/) — free NASA guidance; verify the current revision and applicability before using it as a project requirement.
 - [NIST Engineering Laboratory](https://www.nist.gov/el) — public engineering measurement and standards research; follow the linked publication's access and reuse terms.
-- [Technical reference](https://www.energy.gov/eere/amo/advanced-manufacturing-office) — consult the relevant chapter or standard and check its scope, edition and licence.
+- [Technical reference](https://www.energy.gov/cmei/ammto/advanced-materials-and-manufacturing-technologies-office) — consult the relevant chapter or standard and check its scope, edition and licence.
 
 ## Day 21: Engineering project planning and configuration control
 
