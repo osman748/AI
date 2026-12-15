@@ -315,3 +315,41 @@ These are point-in-time integrity checks. They do not establish that learner-fac
 - Actual production dump restored successfully to disposable PostgreSQL 18.7. Restored counts: Course 73, Lesson 1,548, Quiz 1,621, Assignment 73, User 1, Enrollment 1, LessonProgress 4, QuizAttempt 1, Submission 0. The counts matched the live production database read-only query at the time of the check.
 - PR #157 and #158 added a daily public uptime monitor and immediate workflow-change trigger. The first run [49466643059](https://github.com/osman748/AI/actions/runs/49466643059) passed: frontend HTTP 200, API readiness/database connected, catalogue HTTP 200 with 68 published courses across nine disciplines, OpenAPI HTTP 200, and private storage verified.
 - Physics workspace validation correction merged as PR #153 and is deployed on the frontend. Platform CI and comprehensive verification both passed at the corrected head; Playwright now reports 35 passing tests, including the new physics domain-validation regression.
+
+
+## 12. Connectivity and additional programme expansion — 15 December 2026
+
+### Physical facility connectivity
+
+- Added `docs/CONNECTIVITY-AND-PHYSICAL-FACILITIES-PARTNERSHIP-PLAN.md` with the distributed local-host model, global learner matching, safety and due-diligence requirements, partnership lifecycle, cost controls and Ghana pilot priorities.
+- Sent ten department-specific practical-learning collaboration enquiries to KNUST (Physics, Chemistry, Biochemistry & Biotechnology, Civil and Geo Engineering, Electrical and Computer Engineering, Mechanical Engineering, Chemical Engineering) and University of Ghana (School of Arts, School of Social Sciences, University of Ghana Business School).
+- The exact recipients and Gmail message IDs are in `docs/academic-reviews/NOVA-PHYSICAL-PRACTICAL-PARTNER-OUTREACH-REGISTER-2026-12-15.md`. All ten are recorded as sent and awaiting response. No partnership, free access, placement capacity or host approval is confirmed.
+- Kumasi Technical University, UCC, UDS, CSIR institutes, aviation organisations and specialist science facilities remain follow-up leads; their current official contact routes must be verified before outreach.
+
+### Programme-based learning and student innovation
+
+- Added `docs/NOVA-PROGRAMME-BASED-LEARNING-AND-STUDENT-INNOVATION-FRAMEWORK.md`. It defines a programme as a sequenced academic journey with outcomes, prerequisites, classroom teaching, assessment, practical work, portfolio and capstone, not a list of unrelated courses.
+- Added a cross-disciplinary innovation and enterprise spine, with student outputs and realistic livelihood routes. It explicitly avoids guarantees of employment, income, clients or business success.
+- The student-facing programme page now uses a school selector and year-by-year progression map instead of the former catalogue-style grid. Course and lesson details remain in the classroom.
+
+### Agriculture and advanced applied specialisations
+
+- Added `curricula/agriculture/AGRICULTURE-AND-FOOD-SYSTEMS-SEVEN-YEAR-PROGRAMME.md`: a seven-year, 140-session blueprint covering crop science, soil health, livestock, agricultural engineering, food science, post-harvest, agribusiness, climate resilience, research and five specialist studios.
+- Agriculture & Food Systems is a **proposed tenth school**. It is not yet imported into the production database, not a published programme and not externally reviewed.
+- Added `curricula/specialisations/ADVANCED-APPLIED-SCIENCE-AND-ENGINEERING-PATHWAYS.md` with 20-session blueprints for quantum mechanics/materials/devices; semiconductor physics, digital IC design and VLSI; advanced mechanical systems/aerospace/aerodynamics; and civil engineering/construction/infrastructure.
+- The existing programme map already includes advanced quantum systems within Physics and advanced engineering subjects. These new specialist blueprints deepen and connect those topics; they are not yet published course packages or professional qualifications.
+- The programme page identifies these as blueprints in development and does not imply course completion or external approval.
+
+### Focused interface and accessibility preferences
+
+- Added `docs/NOVA-ACCESSIBILITY-MULTILINGUAL-AND-FOCUSED-INTERFACE-STANDARD.md`.
+- Added focused student destinations for Schools & Programmes, Practical Learning, Projects & Enterprise and Accessibility.
+- Added initial light/dark/high-contrast appearance preferences, saved interface-language preference and reduced-motion preference. Interface-language selection is not full translation; accessibility controls are not a WCAG certification.
+- Sign-language curriculum and signing assets remain dependent on Deaf-led local partnerships and human review. Ghanaian Sign Language, BSL and ASL must not be treated as interchangeable.
+
+### Branch and release status
+
+- Implementation is isolated on branch `nova-connectivity-institutional-learning` in draft PR #188.
+- The pull request triggered Nova platform CI and CodeQL. At the time of this update, workflows were still running; no pass is claimed until their final conclusions are checked.
+- No merge, production deployment, database import, facility payment, paid service activation, legal commitment or placement promise has been made.
+- Remaining gates include successful full CI/E2E, manual responsive and accessibility testing, qualified curriculum review, official contact verification for additional partners, institutional replies, facility due diligence and written agreements, course-level authoring/import for the new blueprints, and the normal release approval process.
