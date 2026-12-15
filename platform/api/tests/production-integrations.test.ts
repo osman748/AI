@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { RequestHandler } from "express";
-import { captureSentryException, createDistributedRateLimiter } from "../src/production-integrations.js";
+import { captureSentryException, createDistributedRateLimiter, createUpstashJsonCache } from "../src/production-integrations.js";
 
 function responseRecorder() {
   const headers = new Map<string, string>();
@@ -13,7 +13,9 @@ function responseRecorder() {
     get body() { return body; },
     setHeader(name: string, value: string) { headers.set(name, value); return this; },
     status(code: number) { statusCode = code; return this; },
-    json(value: unknown) { body = value; return this; }
+    json(value: unknown) { body = value; return this; },
+    type(_value: string) { return this; },
+    send(value: unknown) { body = value; return this; }
   };
   return response;
 }
@@ -122,4 +124,62 @@ test("Sentry reporter sends a privacy-minimized envelope and redacts common secr
 test("Sentry reporter is a no-op when no DSN is configured", async () => {
   const ok = await captureSentryException(new Error("test"), request, {});
   assert.equal(ok, false);
+});
+
+
+test("Upstash cache serves a shared public catalogue hit without querying the database", async () => {
+  let nextCalled = false;
+  const cached = JSON.stringify({ courses: [{ slug: "cs-year-1" }] });
+  const middleware = createUpstashJsonCache({
+    prefix: "nova:catalogue:list",
+    ttlSeconds: 60,
+    url: "https://example.upstash.io",
+    token: "test-token",
+    fetcher: async () => new Response(JSON.stringify({ result: cached }), { status: 200 })
+  });
+  const res = responseRecorder();
+  await middleware({ ...request, method: "GET", path: "/api/courses", headers: {} } as never, res as never, (() => { nextCalled = true; }) as never);
+  assert.equal(nextCalled, false);
+  assert.equal(res.body, cached);
+  assert.equal(res.headers.get("X-Nova-Cache"), "HIT");
+});
+
+test("Upstash cache stores successful public JSON responses after a cache miss", async () => {
+  const commands: unknown[][] = [];
+  let nextCalled = false;
+  const middleware = createUpstashJsonCache({
+    prefix: "nova:catalogue:detail",
+    ttlSeconds: 60,
+    url: "https://example.upstash.io",
+    token: "test-token",
+    fetcher: async (_url, init) => {
+      const command = JSON.parse(String(init?.body)) as unknown[];
+      commands.push(command);
+      return new Response(JSON.stringify({ result: command[0] === "GET" ? null : "OK" }), { status: 200 });
+    }
+  });
+  const res = responseRecorder();
+  await middleware({ ...request, method: "GET", path: "/api/courses/cs-year-1", headers: {} } as never, res as never, (() => { nextCalled = true; }) as never);
+  assert.equal(nextCalled, true);
+  res.json({ course: { slug: "cs-year-1" } });
+  assert.equal(res.headers.get("X-Nova-Cache"), "MISS");
+  assert.equal(commands.length, 2);
+  assert.equal(commands[0][0], "GET");
+  assert.equal(commands[1][0], "SET");
+  assert.equal(commands[1][4], "60");
+});
+
+test("Upstash public cache is bypassed for requests carrying authorization", async () => {
+  let fetchCalled = false;
+  let nextCalled = false;
+  const middleware = createUpstashJsonCache({
+    prefix: "nova:catalogue:list",
+    ttlSeconds: 60,
+    url: "https://example.upstash.io",
+    token: "test-token",
+    fetcher: async () => { fetchCalled = true; return new Response("", { status: 200 }); }
+  });
+  await middleware({ ...request, method: "GET", path: "/api/courses", headers: { authorization: "Bearer private" } } as never, responseRecorder() as never, (() => { nextCalled = true; }) as never);
+  assert.equal(fetchCalled, false);
+  assert.equal(nextCalled, true);
 });

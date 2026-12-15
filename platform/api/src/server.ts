@@ -13,7 +13,7 @@ import { z } from "zod";
 import { Prisma, UserRole, CitationAssessment } from "@prisma/client";
 import { prisma } from "./db.js";
 import { authenticate, allowRoles } from "./middleware.js";
-import { captureSentryException, createDistributedRateLimiter } from "./production-integrations.js";
+import { captureSentryException, createDistributedRateLimiter, createUpstashJsonCache } from "./production-integrations.js";
 import type { AuthRequest } from "./types.js";
 
 const storageBucket = process.env.NOVA_STORAGE_BUCKET || "nova-se";
@@ -186,7 +186,7 @@ app.get("/api/openapi.json", (_req, res) => res.sendFile(resolve(apiRoot, "opena
 app.get("/api/health", (_req, res) => res.json({ status: "ok", service: "nova-api" }));
 app.get("/api/health/ready", asyncRoute(async (_req, res) => {
   await prisma.$queryRaw`SELECT 1`;
-  return res.json({ status: "ready", database: "connected", features: { privateStorageConfigured: Boolean(process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY && process.env.AWS_ENDPOINT_URL_S3 && process.env.NOVA_STORAGE_BUCKET), privateStorageVerified, emailConfigured: emailConfigured(), supportForwardingConfigured: Boolean(emailConfigured() && process.env.NOVA_SUPPORT_EMAIL), distributedRateLimitingConfigured: Boolean(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN), errorMonitoringConfigured: Boolean(process.env.SENTRY_DSN) } });
+  return res.json({ status: "ready", database: "connected", features: { privateStorageConfigured: Boolean(process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY && process.env.AWS_ENDPOINT_URL_S3 && process.env.NOVA_STORAGE_BUCKET), privateStorageVerified, emailConfigured: emailConfigured(), supportForwardingConfigured: Boolean(emailConfigured() && process.env.NOVA_SUPPORT_EMAIL), distributedRateLimitingConfigured: Boolean(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN), errorMonitoringConfigured: Boolean(process.env.SENTRY_DSN), sharedCatalogueCacheConfigured: Boolean(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) } });
 }));
 
 const distributedLimiter = (prefix: string, windowMs: number, limit: number) => createDistributedRateLimiter({ prefix, windowMs, limit, url: process.env.UPSTASH_REDIS_REST_URL, token: process.env.UPSTASH_REDIS_REST_TOKEN, fallback: rateLimit({ windowMs, limit, standardHeaders: true, legacyHeaders: false }) });
@@ -357,7 +357,10 @@ app.get("/api/auth/me", authenticate, asyncRoute(async (req, res) => {
   return res.json({ user: safeUser(user) });
 }));
 
-app.get("/api/courses", asyncRoute(async (_req, res) => {
+const publicCourseListCache = createUpstashJsonCache({ prefix: "nova:catalogue:list", ttlSeconds: 60, url: process.env.UPSTASH_REDIS_REST_URL, token: process.env.UPSTASH_REDIS_REST_TOKEN });
+const publicCourseDetailCache = createUpstashJsonCache({ prefix: "nova:catalogue:detail", ttlSeconds: 60, url: process.env.UPSTASH_REDIS_REST_URL, token: process.env.UPSTASH_REDIS_REST_TOKEN });
+
+app.get("/api/courses", publicCourseListCache, asyncRoute(async (_req, res) => {
   const courses = await prisma.course.findMany({
     where: { published: true },
     orderBy: { year: "asc" },
@@ -369,7 +372,7 @@ app.get("/api/courses", asyncRoute(async (_req, res) => {
   return res.json({ courses });
 }));
 
-app.get("/api/courses/:courseId", asyncRoute(async (req, res) => {
+app.get("/api/courses/:courseId", publicCourseDetailCache, asyncRoute(async (req, res) => {
   const course = await prisma.course.findFirst({ where: { OR: [{ id: req.params.courseId }, { slug: req.params.courseId }], published: true }, include: { lessons: { where: { published: true }, orderBy: { position: "asc" }, select: { id: true, title: true, summary: true, body: true, position: true } }, assignments: { where: { published: true }, select: { id: true, title: true, instructions: true, maxPoints: true, dueAt: true } }, resources: { where: { published: true }, orderBy: { createdAt: "desc" }, select: { id: true, title: true, description: true, url: true, kind: true, access: true, note: true, createdAt: true } } } });
   if (!course) return res.status(404).json({ error: "Course not found." });
   return res.json({ course });

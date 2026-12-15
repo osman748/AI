@@ -156,3 +156,60 @@ export async function captureSentryException(
     return false;
   }
 }
+
+export interface UpstashJsonCacheOptions {
+  prefix: string;
+  ttlSeconds: number;
+  url?: string;
+  token?: string;
+  fetcher?: Fetcher;
+}
+
+export function createUpstashJsonCache(options: UpstashJsonCacheOptions): RequestHandler {
+  const url = options.url?.replace(/\/$/, "");
+  const fetcher = options.fetcher ?? fetch;
+  return async (req: Request, res: Response, next: NextFunction) => {
+    if (req.method !== "GET" || !url || !options.token || req.headers.authorization) return next();
+    const digest = createHash("sha256").update(req.path).digest("hex").slice(0, 40);
+    const key = options.prefix + ":" + digest;
+    try {
+      const cachedResponse = await fetcher(url, {
+        method: "POST",
+        headers: { Authorization: "Bearer " + options.token, "Content-Type": "application/json" },
+        body: JSON.stringify(["GET", key]),
+        signal: AbortSignal.timeout(1000)
+      });
+      if (cachedResponse.ok) {
+        const payload = await cachedResponse.json() as { result?: unknown; error?: string };
+        if (!payload.error && typeof payload.result === "string") {
+          res.setHeader("X-Nova-Cache", "HIT");
+          res.setHeader("Cache-Control", "public, max-age=15, stale-while-revalidate=30");
+          res.status(200).type("application/json").send(payload.result);
+          return;
+        }
+      }
+    } catch {
+      // A cache miss or Redis outage must not make public learning content unavailable.
+    }
+    const originalJson = res.json.bind(res);
+    res.json = ((body: unknown) => {
+      if (res.statusCode >= 200 && res.statusCode < 300) {
+        try {
+          const serialized = JSON.stringify(body);
+          void fetcher(url, {
+            method: "POST",
+            headers: { Authorization: "Bearer " + options.token, "Content-Type": "application/json" },
+            body: JSON.stringify(["SET", key, serialized, "EX", String(options.ttlSeconds)]),
+            signal: AbortSignal.timeout(1000)
+          }).catch(() => undefined);
+        } catch {
+          // Serialization/cache failures are deliberately non-fatal.
+        }
+      }
+      res.setHeader("X-Nova-Cache", "MISS");
+      res.setHeader("Cache-Control", "public, max-age=15, stale-while-revalidate=30");
+      return originalJson(body);
+    }) as Response["json"];
+    next();
+  };
+}
