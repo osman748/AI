@@ -922,6 +922,9 @@ test("learners can open practical learning, innovation and accessibility pages",
   await expect(page.getByRole("heading", { name: "Careers, enterprise and professional pathways" })).toBeVisible();
   await page.locator(".sidebar nav").getByRole("button", { name: "Mentors & alumni" }).click();
   await expect(page.getByRole("heading", { name: "Mentors and alumni network" })).toBeVisible();
+  await page.locator(".sidebar nav").getByRole("button", { name: "Student aid" }).click();
+  await expect(page.getByRole("heading", { name: "Scholarships and student access support" })).toBeVisible();
+  await expect(page.getByText("No scholarship applications are currently open")).toBeVisible();
   await page.locator(".sidebar nav").getByRole("button", { name: "Accessibility" }).click();
   await expect(page.getByRole("heading", { name: "Accessibility and preferences" })).toBeVisible();
   await page.getByLabel("Appearance theme").selectOption("dark");
