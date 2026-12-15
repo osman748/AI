@@ -21,7 +21,10 @@ assert.ok(marker.releaseConstraints.some(value => value.includes("real-evidence 
 const workflow = await readFile(".github/workflows/nova-provisional-release-after-quota-reset.yml", "utf8");
 assert.ok(workflow.includes('cron: "15 0 1-7 1 *"'), "Release must wait for the January free-tier reset window.");
 assert.ok(workflow.includes("marker.notBefore"), "Release workflow must enforce the not-before timestamp.");
+assert.ok(workflow.includes("npm run db:preflight-provisional-release"), "Release workflow must preflight existing ownership and learner activity.");
 assert.ok(workflow.includes("npm run db:import-curricula"), "Release workflow must import the staged curricula.");
+assert.ok(workflow.includes("npm run db:audit-provisional-staged"), "Release workflow must audit all staged records before publication.");
+assert.ok(workflow.includes("npm run db:publish-provisional-curricula"), "Release workflow must atomically publish the staged inventory.");
 assert.ok(workflow.includes("npm run db:audit-curricula"), "Release workflow must audit production after import.");
 assert.ok(workflow.includes("Confirm production database is accepting connections"), "Release workflow must test the database connection before import.");
 assert.ok(!/^\s*push:/m.test(workflow), "Release workflow must not trigger immediately on merge.");
