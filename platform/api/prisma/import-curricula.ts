@@ -300,34 +300,54 @@ async function main() {
       console.warn(`No importable instructional sections found for year ${spec.year}; existing records left intact.`);
       continue;
     }
-    const existingLessons = await prisma.lesson.findMany({
+    // Fetch lightweight ownership/activity headers for every lesson. Only retrieve
+    // full lesson bodies and assessment content for repository-managed rows.
+    const existingLessonHeaders = await prisma.lesson.findMany({
       where: { courseId: course.id },
       select: {
-        id: true, title: true, summary: true, body: true, position: true, published: true, sourceManaged: true,
+        id: true, position: true, sourceManaged: true,
         _count: { select: { progress: true, evidence: true, mastery: true } },
-        quiz: { select: { id: true, title: true, description: true, published: true, passingScore: true, sourceManaged: true,
-          _count: { select: { attempts: true } },
-          questions: { orderBy: { position: "asc" }, select: { prompt: true, options: true, correctAnswer: true, explanation: true, points: true, position: true, sourceManaged: true, _count: { select: { answers: true } } } }
-        } }
+        quiz: { select: { id: true, sourceManaged: true, _count: { select: { attempts: true } } } }
       }
     });
-    const existingByPosition = new Map(existingLessons.map(lesson => [lesson.position, lesson]));
+    const managedLessonIds = existingLessonHeaders.filter(lesson => lesson.sourceManaged).map(lesson => lesson.id);
+    const managedLessons = managedLessonIds.length
+      ? await prisma.lesson.findMany({
+          where: { id: { in: managedLessonIds } },
+          select: {
+            id: true, title: true, summary: true, body: true, position: true, sourceManaged: true,
+            _count: { select: { progress: true, evidence: true, mastery: true } },
+            quiz: { select: { id: true, title: true, description: true, published: true, passingScore: true, sourceManaged: true,
+              _count: { select: { attempts: true } },
+              questions: { orderBy: { position: "asc" }, select: { prompt: true, options: true, correctAnswer: true, explanation: true, points: true, position: true, sourceManaged: true, _count: { select: { answers: true } } } }
+            } }
+          }
+        })
+      : [];
+    const managedLessonsById = new Map(managedLessons.map(lesson => [lesson.id, lesson]));
+    const existingByPosition = new Map(existingLessonHeaders.map(header => [
+      header.position,
+      { header, managed: managedLessonsById.get(header.id) }
+    ]));
     for (let i = 0; i < sections.length; i++) {
       const section = sections[i];
       const position = i + 1;
       const summary = section.body.split("\n").find(x => x.trim() && !x.startsWith("#"))?.slice(0, 500) || section.title;
-      const existing = existingByPosition.get(position);
-      const canUpdateLesson = !existing || (existing.sourceManaged &&
-        existing._count.progress === 0 && existing._count.evidence === 0 && existing._count.mastery === 0);
-      let lessonId = existing?.id;
-      if (!existing) {
+      const existingRecord = existingByPosition.get(position);
+      const existingHeader = existingRecord?.header;
+      const existingManaged = existingRecord?.managed;
+      const canUpdateLesson = !existingHeader || (existingHeader.sourceManaged && existingManaged &&
+        existingHeader._count.progress === 0 && existingHeader._count.evidence === 0 && existingHeader._count.mastery === 0);
+      let lessonId = existingHeader?.id;
+      if (!existingHeader) {
         const createdLesson = await prisma.lesson.create({
           data: { courseId: course.id, title: section.title, summary, body: section.body, position, published: !spec.createIfMissing, sourceManaged: true }
         });
         lessonId = createdLesson.id;
-      } else if (canUpdateLesson && (existing.title !== section.title || existing.summary !== summary || existing.body !== section.body)) {
+      } else if (canUpdateLesson && existingManaged &&
+        (existingManaged.title !== section.title || existingManaged.summary !== summary || existingManaged.body !== section.body)) {
         await prisma.lesson.update({
-          where: { id: existing.id },
+          where: { id: existingHeader.id },
           data: { title: section.title, summary, body: section.body }
         });
       }
@@ -336,17 +356,20 @@ async function main() {
       const title = `${section.title} — knowledge check`;
       const description = "Lesson-specific formative assessment with content-derived answer keys and explanations.";
       const assessmentQuestions = buildAssessmentQuestions(section, sections);
-      const currentQuiz = existing?.quiz;
-      let lessonQuizId = currentQuiz?.id;
-      const lessonHasActivity = Boolean(existing &&
-        (existing._count.progress > 0 || existing._count.evidence > 0 || existing._count.mastery > 0));
-      const canUpdateQuiz = !currentQuiz || (!lessonHasActivity && currentQuiz.sourceManaged && currentQuiz._count.attempts === 0);
-      if (!currentQuiz) {
+      const currentQuizHeader = existingHeader?.quiz;
+      const currentQuiz = existingManaged?.quiz;
+      let lessonQuizId = currentQuizHeader?.id;
+      const lessonHasActivity = Boolean(existingHeader &&
+        (existingHeader._count.progress > 0 || existingHeader._count.evidence > 0 || existingHeader._count.mastery > 0));
+      const canUpdateQuiz = !existingHeader || (existingHeader.sourceManaged && !lessonHasActivity &&
+        (!currentQuizHeader || Boolean(currentQuiz && currentQuiz.sourceManaged && currentQuiz._count.attempts === 0)));
+      if (!currentQuizHeader && canUpdateQuiz) {
         const createdQuiz = await prisma.quiz.create({
           data: { courseId: course.id, lessonId, title, description, published: !spec.createIfMissing, passingScore: 80, sourceManaged: true }
         });
         lessonQuizId = createdQuiz.id;
-      } else if (canUpdateQuiz && (currentQuiz.title !== title || currentQuiz.description !== description || currentQuiz.passingScore !== 80)) {
+      } else if (canUpdateQuiz && currentQuiz &&
+        (currentQuiz.title !== title || currentQuiz.description !== description || currentQuiz.passingScore !== 80)) {
         await prisma.quiz.update({
           where: { id: currentQuiz.id },
           data: { title, description, passingScore: 80 }
