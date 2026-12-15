@@ -139,7 +139,11 @@ try {
   if (!/published: !spec\.createIfMissing/.test(importer)) throw new Error("supplemental lesson and lesson-quiz publication gate is missing");
   if (!/course = await prisma\.course\.update/.test(importer)) throw new Error("existing supplemental course records are not forcibly unpublished");
   if (!/existing\.published === !spec\.createIfMissing/.test(importer)) throw new Error("existing lesson publication state is not reconciled with the release gate");
-  console.log("Supplemental publication gate: PASS (four new pathways and their learning assets remain unpublished).");
+  for (const model of ["lesson", "quiz", "assignment"]) {
+    const pattern = new RegExp("prisma\\\\." + model + "\\\\.updateMany\\\\(\\\\{\\\\s*where: \\\\{\\\\s*courseId: course\\\\.id\\\\s*\\\\},\\\\s*data: \\\\{\\\\s*published: false\\\\s*\\\\}\\\\s*\\\\}\\\\)");
+    if (!pattern.test(importer)) throw new Error("all existing supplemental " + model + " records must be forced unpublished on every import");
+  }
+  console.log("Supplemental publication gate: PASS (all existing supplemental courses, lessons, quizzes and assignments are forced unpublished on every import).");
 } catch (error) {
   failed = true;
   console.error("Supplemental publication gate: FAIL — " + (error?.message || error));
