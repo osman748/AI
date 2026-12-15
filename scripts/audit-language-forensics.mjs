@@ -48,6 +48,19 @@ for (const pathway of pathways) {
   }
   if (pathway.name === "French A1" && !/not an external CEFR|not.*CEFR certificate/i.test(source)) issues.push("must avoid external CEFR certification claim");
   if (pathway.name === "Digital forensics") {
+    if (!/Practical asset availability and assessment boundary/i.test(source)) issues.push("missing explicit practical-asset availability boundary");
+    const unsupportedLabClaims = [
+      ["unprovided deleted-file image lab", /Use a curated training image containing known deleted test files/i],
+      ["unprovided Windows/Linux event-log pack", /Analyse synthetic Windows and Linux event records/i],
+      ["unprovided full browser-profile image", /Examine a synthetic browser profile containing fictional visits and downloads/i],
+      ["unprovided PCAP lab", /Inspect a training PCAP|Use Wireshark on a supplied PCAP/i],
+      ["unprovided memory image", /Use a pre-acquired instructor memory image/i],
+      ["unprovided sandbox report", /Review a synthetic sandbox report/i],
+      ["unprovided mobile backup", /Examine a training backup with fictional contacts/i],
+      ["unprovided cloud audit export", /Analyse synthetic cloud audit events showing/i],
+      ["unprovided disk/PCAP capstone", /Given a synthetic endpoint image, PCAP and cloud audit export/i]
+    ];
+    for (const [label, pattern] of unsupportedLabClaims) if (pattern.test(source)) issues.push("curriculum overstates availability of " + label);
     for (const [label, pattern] of [
       ["authorisation boundary", /authori[sz]ation/i],
       ["chain of custody", /chain of custody/i],
