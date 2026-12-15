@@ -74,3 +74,5 @@ The current changes are a tested-candidate preparation, not an accredited univer
 - The design explicitly does not require international travel to Ghana and does not promise free host access. Any third-party fees require disclosure and separate approval.
 
 - A second tranche of six regional enquiries was sent to UNESCO-UNEVOC, EURASHE, Polytechnics Canada, SENAI CIMATEC (Brazil), TAFE Queensland (Australia) and Queensborough Community College (United States). Total global enquiries: 13. The Practical Learning page lists all 13 network/institution enquiries and links to their official facility/member directories. All remain awaiting response; no partnership is confirmed.
+
+- A third tranche added four Asia-focused enquiries: IIT Madras Centre for Innovation referral route, NUS Nanoscience Initiative, NTU Global Partnerships and CSIR India Industry Interface. Total global enquiries now 17; all await responses and none is a confirmed host.
