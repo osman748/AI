@@ -106,7 +106,7 @@ Submit a sourced timeline, provenance notes and a short discussion of missing vo
 - [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) — scholarly philosophy reference; cite the individual entry and its revision date.
 - [OpenLearn: History and the Arts](https://openlearn.open.ac.uk/) — free learning resources; check the licence and course details.
 - [Additional reference](https://www.loc.gov/programs/teachers/) — verify the specific collection, record, edition and reuse conditions.
-- [Additional reference](https://bl.libguides.com/using-the-library) — verify the specific collection, record, edition and reuse conditions.
+- [Additional reference](https://www.bl.uk/hubs/research) — verify the specific collection, record, edition and reuse conditions.
 
 ## Day 4: Historiography, causation and competing historical interpretations
 
@@ -301,7 +301,7 @@ Submit a linguistic analysis with examples, definitions and a note on sampling a
 - [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) — scholarly philosophy reference; cite the individual entry and its revision date.
 - [OpenLearn: History and the Arts](https://openlearn.open.ac.uk/) — free learning resources; check the licence and course details.
 - [Additional reference](https://www.linguisticsociety.org/resource/what-linguistics) — verify the specific collection, record, edition and reuse conditions.
-- [Additional reference](https://bl.libguides.com/using-the-library) — verify the specific collection, record, edition and reuse conditions.
+- [Additional reference](https://www.bl.uk/hubs/research) — verify the specific collection, record, edition and reuse conditions.
 
 ## Day 10: Translation, interpretation and cross-cultural communication
 
@@ -334,7 +334,7 @@ Submit a side-by-side comparison, commentary and source details for both transla
 - [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) — scholarly philosophy reference; cite the individual entry and its revision date.
 - [OpenLearn: History and the Arts](https://openlearn.open.ac.uk/) — free learning resources; check the licence and course details.
 - [Additional reference](https://www.unesco.org/en/culture) — verify the specific collection, record, edition and reuse conditions.
-- [Additional reference](https://bl.libguides.com/using-the-library) — verify the specific collection, record, edition and reuse conditions.
+- [Additional reference](https://www.bl.uk/hubs/research) — verify the specific collection, record, edition and reuse conditions.
 
 ## Day 11: Anthropology and cultural interpretation
 
@@ -530,7 +530,7 @@ Submit a sourced map, timeline and comparative argument with explicit scale and 
 ### References
 - [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) — scholarly philosophy reference; cite the individual entry and its revision date.
 - [OpenLearn: History and the Arts](https://openlearn.open.ac.uk/) — free learning resources; check the licence and course details.
-- [Additional reference](https://bl.libguides.com/using-the-library) — verify the specific collection, record, edition and reuse conditions.
+- [Additional reference](https://www.bl.uk/hubs/research) — verify the specific collection, record, edition and reuse conditions.
 - [Additional reference](https://www.loc.gov/programs/teachers/) — verify the specific collection, record, edition and reuse conditions.
 
 ## Day 17: Oral history, memory and archival ethics
