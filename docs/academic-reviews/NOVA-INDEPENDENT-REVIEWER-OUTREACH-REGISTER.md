@@ -207,3 +207,24 @@ The following sourced invitations were not submitted after Gmail returned HTTP 4
 - **Nadia Harb, American University in Cairo:** replied that she is very busy with other projects. This is recorded as unavailable at present, not as a request for paid work or a confirmed refusal of all voluntary participation. A thank-you reply was sent asking only for a possible colleague referral. No fee or paid engagement was proposed.
 - **Ghana Data Protection Commission:** acknowledged receipt of the earlier privacy-review referral request and said it had been forwarded for appropriate review and attention. This is an acknowledgement/routing status only; it is not a legal opinion, reviewer nomination, compliance certification or acceptance of review.
 
+
+
+## Global specialist association and OER outreach — 2026-12-15
+
+The following volunteer-first requests were submitted to publicly listed association or institutional contact addresses. A Gmail Sent record confirms submission only; it does not confirm delivery, reading, availability, acceptance, nomination or completed review. No fees or paid engagement were raised.
+
+| Review scope | Public contact / organisation | Official source establishing remit/contact | Submission status |
+|---|---|---|---|
+| French language education | American Association of Teachers of French — aatf@frenchteachers.org | https://actfl.org/about-actfl/resources/member-organization-map | Sent; referral/reply pending |
+| Arabic language education (MSA) | American Association of Teachers of Arabic — info@aataweb.org | https://aataweb.org/contact | Sent; referral/reply pending |
+| International multilingual language-teacher network | Terry Lamb, President, FIPLV — T.Lamb1@westminster.ac.uk | https://fiplv.com/about-us/ | Attempted but NOT sent: Gmail returned HTTP 429; retry later |
+| Mathematics education | ICMI President's office — icmi.president@mathunion.org | https://www.mathunion.org/icmi | Sent; referral/reply pending |
+| Physics education | Manjula Sharma, Chair, IUPAP Commission C14 — Manjula.sharma@sydney.edu.au | https://iupap.org/who-we-are/internal-organization/commissions/c14-physics-education/c14-members/ | Sent; referral/reply pending |
+| Digital forensics practice and training | IACIS Training — training@iacis.com | https://www.iacis.com/courses/ | Sent; referral/reply pending |
+| Computer Science education and curriculum | ACM SIGCSE Board — board@sigcse.org | https://www.sigcse.org/ | Sent; referral/reply pending |
+| OER, academic resource quality and faculty referrals | University of Edinburgh Open.Ed — open.education@ed.ac.uk | https://open.ed.ac.uk/contact-us/ | Sent; referral/reply pending |
+
+The seven successful submissions cover specialist language associations, mathematics and physics education commissions, digital-forensics training practitioners, computing educators, and an institutional OER service. The requests ask either for a volunteer review within the recipient's demonstrated competence or referrals to suitable educators/practitioners. The requested academic scope is the full relevant pathway: all seven year levels for disciplines, or all claimed proficiency stages for languages, with lessons, assessments, practicals, progression and resources. Reviewers may divide work by competence and must state their exact scope and exclusions.
+
+The University of Edinburgh OER request additionally seeks referrals for Engineering, Chemistry, Biological Sciences, Arts and Humanities, Social Sciences, and Business and Management, and advice on licensing/accessibility. Existing Ghanaian and international faculty invitations for these areas remain separately recorded above. No organisation has endorsed Nova or accepted responsibility for a review as of this entry.
+
