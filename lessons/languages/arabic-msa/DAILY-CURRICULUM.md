@@ -1,6 +1,7 @@
 # Modern Standard Arabic — Foundation Daily Curriculum
 
-**Programme:** Nova Language Learning Centre · Arabic  
+**Programme:** Nova Language Learning Centre · Arabic
+**Level:** Internal foundation stage; not a CEFR certificate or formal language qualification.  
 **Scope:** Modern Standard Arabic (MSA), foundational literacy and formal communication. This course is not a dialect course and does not represent every Arabic-speaking community.  
 **Script:** Right-to-left; Arabic letters connect and change shape by position. Diacritics are shown during early decoding and gradually reduced.  
 **Status:** Provisional — external review pending. A proficient MSA educator must review every Arabic form, vocalisation, transliteration, audio sample and assessment key before Nova claims verified language accuracy or external approval.
