@@ -87,6 +87,7 @@ Responsibilities:
 | Health, Safety and Environment Lead | Practical risk assessments, host due diligence, incident reporting and safety standards | Can stop an unsafe activity |
 | Research Ethics Lead / Committee Secretary | Ethics review coordination, consent, data stewardship and research integrity | Research involving people/animals requires competent independent review |
 | Partnerships and Placement Lead | Host institution verification, MOUs, placement scheduling, supervision and evaluation | Cannot promise placement until written agreement |
+| Careers and Enterprise Lead | Career literacy, employer engagement, portfolio development, entrepreneurship and livelihood pathways | Must not guarantee jobs, income, clients or regulated practice |
 | Student Support and Advising Lead | Academic advising, referrals, appeals support and student wellbeing navigation | Confidentiality and referral protocols |
 | Library / Open Education Lead | Resource provenance, licensing, accessibility and collection quality | No unauthorised redistribution |
 | Alumni and Mentorship Coordinator | Mentor recruitment, vetting, matching and alumni engagement | Safeguarding and conflict controls |
