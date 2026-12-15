@@ -418,7 +418,7 @@ Distinguish normative argument from historical description, evidence from interp
 
 **Self-check answer:** Faithfulness may require preserving pragmatic function, tone and cultural context rather than matching each word mechanically.
 
-**Study references:** UNESCO language resources: https://www.unesco.org/en/languages-education; WIPO traditional knowledge resources: https://www.wipo.int/tk/en/. Verify exact entry, edition, source context and item-level reuse licence.
+**Study references:** UNESCO language resources: https://www.unesco.org/en/languages-education-education; WIPO traditional knowledge resources: https://www.wipo.int/tk/en/. Verify exact entry, edition, source context and item-level reuse licence.
 
 **Evidence:** Submit a source-based argument, annotated artefact or research design with explicit interpretive limits and ethical safeguards.
 
