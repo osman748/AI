@@ -454,7 +454,7 @@ try {
     assert(mandarinEdges.some(item => item.course.slug === courseSlug && item.prerequisite.slug === prerequisiteSlug), "Missing Mandarin progression edge: " + prerequisiteSlug + " -> " + courseSlug);
   }
   const forensicPrerequisite = prerequisiteEdges.find(item => item.course.slug === "cs-digital-forensics-foundation");
-  assert(forensicPrerequisite?.prerequisite.slug === "year-5-cloud-computing-distributed-systems", "Digital forensics must build on the canonical Year 5 Computer Science foundation.");
+  assert(forensicPrerequisite?.prerequisite.slug === "year-5-application-cloud-engineering", "Digital forensics must build on the canonical Year 5 Computer Science foundation.");
   const provisionalLanguageSlugs = [
     "language-french-a1", "language-french-a2", "language-french-b1", "language-french-b2", "language-french-c1", "language-french-c2",
     "language-arabic-msa", "language-arabic-a2", "language-arabic-b1", "language-arabic-b2", "language-arabic-c1", "language-arabic-c2",
