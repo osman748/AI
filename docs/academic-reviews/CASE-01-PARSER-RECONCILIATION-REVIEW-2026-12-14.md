@@ -61,8 +61,13 @@ A regression test then altered a temporary copy of the dataset to include one mi
 - the duplicate ID is identified and both timestamped rows are retained;
 - the original supplied dataset bytes remain unchanged.
 
-The successful curriculum audit run for the reviewed head is recorded at:
-https://github.com/osman748/AI/actions/runs/49424293014
+The latest successful curriculum audit for the reviewed PR head is recorded at:
+https://github.com/osman748/AI/actions/runs/49424510598
+
+The associated platform CI run also completed successfully, including curriculum audit, backend validation/build/policy/smoke checks, isolated synthetic backup/restore verification, frontend build and end-to-end tests, and deployed-service smoke checks:
+https://github.com/osman748/AI/actions/runs/49424510950
+
+These are automated engineering checks. The isolated synthetic backup/restore job is not a production backup or production restore drill.
 
 ## 5. Remaining limitations and required human verification
 
