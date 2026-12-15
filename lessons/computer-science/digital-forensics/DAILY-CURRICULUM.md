@@ -5,6 +5,10 @@
 **Lab safety:** Use only synthetic evidence, instructor-provided training images or data for which written authorisation exists. No unauthorised device/account access, covert surveillance, credential theft or public malware execution.  
 **Release requirement:** A qualified digital-forensics practitioner and jurisdiction-aware legal/privacy reviewer must approve the lab pack before students use it.
 
+## Practical asset availability and assessment boundary
+
+The current repository supplies one reproducible practical: Case 01, an offline synthetic structured-log correlation exercise containing 16 events across endpoint, identity-provider, network-flow-summary and browser-history records. Its parser, dataset, workbook and instructor guide are the only presently supplied forensic lab artefacts in this pathway. The other specialist topics below are currently taught through conceptual instruction, scenario analysis and written planning only. They are **not hands-on labs** until the corresponding instructor-controlled synthetic artefact, pinned tool/version instructions, expected outputs, reset procedure, accessibility check and practising-examiner validation are added. In particular, no disk image, deleted-file image, Windows/Linux event-log pack, browser-profile image, PCAP, memory image, malware sample/sandbox report, mobile backup or cloud-audit dataset is currently supplied by this pathway. Do not ask students to source these materials independently or use personal/third-party devices, accounts or networks. The 16-event Case 01 dataset must not be described as a substitute for those specialist artefacts.
+
 ## Day 1: Scope, terminology and scientific method
 
 **Learning outcomes:** Define digital forensics; distinguish evidence, observation, inference and hypothesis; formulate a bounded investigative question.  
@@ -75,7 +79,7 @@
 
 **Learning outcomes:** Explain deletion and allocation at a conceptual level; distinguish file-system recovery from carving; report recovery uncertainty.  
 **Core study:** Deleting a file often removes or changes directory/allocation references rather than instantly overwriting every byte. Recovery depends on file-system behaviour, subsequent writes, encryption, trim operations, storage type and other factors. File carving searches for known content structures when metadata is unavailable; it can produce fragments, false positives and incomplete files. A recovered artefact does not automatically establish that a user intentionally deleted it.  
-**Worked application:** Use a curated training image containing known deleted test files; compare metadata-based recovery with a carving result and document uncertainty.  
+**Worked application:** Work through a written hypothetical example of metadata-based recovery versus file carving. Label expected observations and limitations; no disk image is supplied, so do not claim to have performed recovery or use an external image.  
 **Guided practice:** Classify recovered items as complete, partial, metadata-supported or carving-only.  
 **Independent practice:** Write a short finding that explains why recovery status does not establish intent.  
 **Check:** Does recovery of deleted content prove deliberate concealment by a user?  
@@ -86,7 +90,7 @@
 
 **Learning outcomes:** Identify common operating-system artefact categories; distinguish event records from conclusions; correlate independent records.  
 **Core study:** Operating systems generate event logs, authentication records, process information, service records, configuration artefacts and application traces. Their meaning depends on the operating-system version, configuration, retention, clock state and logging policy. Missing logs do not prove that an event did not occur; logs may be disabled, rotated, overwritten or unavailable.  
-**Worked application:** Analyse synthetic Windows and Linux event records to identify a login event, process start and service change. Record the exact event fields rather than paraphrasing beyond what they support.  
+**Worked application:** Use the available Case 01 endpoint and identity-provider structured records to identify the fields actually present. Compare them conceptually with Windows/Linux event-log categories; no separate Windows/Linux event-log dataset is supplied.  
 **Guided practice:** Build an event table with source, timestamp, time zone, event identifier, observation and confidence.  
 **Independent practice:** Draft a timeline from synthetic logs and list two alternative explanations.  
 **Check:** Does absence of an event in one log source prove the event never happened?  
@@ -97,7 +101,7 @@
 
 **Learning outcomes:** Identify browser artefact categories; explain shared-device and account ambiguity; protect private data.  
 **Core study:** Browser histories, caches, downloads, cookies and application databases may help reconstruct activity, but their meaning is contextual. A browser profile may be shared, synchronised or used by automated processes. A URL in history does not prove a person read or understood the page. Cookies and tokens can be highly sensitive; do not expose or reuse authentication secrets in training reports.  
-**Worked application:** Examine a synthetic browser profile containing fictional visits and downloads. Separate what the artefacts show from claims about a human actor.  
+**Worked application:** Examine the three synthetic browser-history records in Case 01 and compare them with endpoint records. Do not describe this as a full browser-profile examination; no browser-profile image is supplied.  
 **Guided practice:** Build an artefact table with provenance, timestamp field and interpretation limit.  
 **Independent practice:** Write a short privacy-aware finding using neutral language.  
 **Check:** Does a browser history entry prove that the account owner personally viewed the page?  
@@ -107,10 +111,10 @@
 ## Day 10: Network evidence and packet analysis
 
 **Learning outcomes:** Identify packet capture, protocol and flow-log evidence; interpret basic network metadata; state capture limitations.  
-**Core study:** Network forensics may use packet captures, DNS/DHCP records, firewall logs, proxy records, flow telemetry and server logs. A packet capture shows traffic visible at the capture point and time; it may be incomplete, encrypted or affected by network address translation. An IP address does not uniquely identify a human user. Use Wireshark on a supplied PCAP and explain the capture location and scope.  
-**Worked application:** Inspect a training PCAP to identify DNS lookup and a TCP connection; record endpoints and protocol sequence without inferring user identity.  
-**Guided practice:** Filter a small capture by protocol and explain the filter; compare packet evidence with synthetic server logs.  
-**Independent practice:** Produce a one-page network observation note with capture limitations.  
+**Core study:** Network forensics may use packet captures, DNS/DHCP records, firewall logs, proxy records, flow telemetry and server logs. A packet capture shows traffic visible at the capture point and time; it may be incomplete, encrypted or affected by network address translation. An IP address does not uniquely identify a human user. Wireshark is relevant, but this pathway does not currently supply a PCAP or validated Wireshark lab.  
+**Worked application:** Interpret the three synthetic network-flow summary records in Case 01. State that flow metadata is not packet payload and cannot reveal encrypted traffic contents.  
+**Guided practice:** Build a hypothetical packet-filter plan on paper; do not claim to have executed it against a supplied capture.  
+**Independent practice:** Produce a one-page network observation note using Case 01 flow metadata and clearly identify the absence of packet-level evidence.  
 **Check:** Why does an IP address alone not identify a person?  
 **Self-check answer:** Addresses can be shared, translated, reassigned, proxied or used by devices and services; identity needs corroboration.  
 **Study references:** [Wireshark documentation](https://www.wireshark.org/docs/); [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final).
@@ -128,9 +132,9 @@
 
 ## Day 12: Memory forensics and volatile evidence
 
-**Learning outcomes:** Explain volatile evidence; identify memory-forensics questions; examine a supplied memory image using a documented workflow.  
+**Learning outcomes:** Explain volatile evidence and identify memory-forensics questions. A hands-on memory-image examination is deferred because no validated memory image is supplied.  
 **Core study:** RAM may contain process state, loaded modules, network connections, command context and other transient information. Volatile data can disappear when a system shuts down or changes. Acquisition itself can alter system state, so the method and limitations must be documented. Memory analysis is version- and profile-sensitive; tool output requires validation and contextual interpretation.  
-**Worked application:** Use a pre-acquired instructor memory image with Volatility 3; record plugin, version, image hash and output interpretation.  
+**Worked application:** Review a hypothetical Volatility 3 examination plan and identify the provenance, image hash, plugin/version and validation details required before interpreting real output; no memory image is supplied.  
 **Guided practice:** Compare process-list and network-connection outputs; identify what each can and cannot show.  
 **Independent practice:** Write a reproducible analysis note from a supplied output file.  
 **Check:** Why can memory acquisition be more time-sensitive than disk imaging?  
@@ -141,7 +145,7 @@
 
 **Learning outcomes:** Distinguish static and dynamic analysis; explain safe sandboxing; interpret a benign training report.  
 **Core study:** Static analysis examines a sample without executing it; dynamic analysis observes behaviour in a controlled environment. Both have limitations: packing, environment checks, missing dependencies and sandbox differences can affect results. This course uses benign samples, instructor-generated artefacts or pre-approved reports. Students must not download or execute live malware on personal devices or public systems.  
-**Worked application:** Review a synthetic sandbox report and identify observed file, process and network behaviours; separate observation from classification.  
+**Worked application:** Classify clearly labelled hypothetical observations versus analyst interpretations. No sandbox report or sample is supplied; do not download, execute or submit malware.  
 **Guided practice:** Map an observed behaviour to a defensive detection hypothesis and a validation step.  
 **Independent practice:** Write a short malware-analysis summary using only the supplied safe report.  
 **Check:** Why is a sandbox report not automatically a complete description of a sample's behaviour?  
@@ -152,7 +156,7 @@
 
 **Learning outcomes:** Identify mobile evidence categories; explain device/account/cloud distinctions; apply consent and privacy limits.  
 **Core study:** Mobile evidence may include local databases, application artefacts, backups, system logs and device metadata. Encryption, secure hardware, app sandboxing and operating-system versions affect access. A device backup may not include all cloud-synchronised content. The presence of a message or account on a device does not by itself establish who authored it. Use only synthetic mobile backups and documented authority.  
-**Worked application:** Examine a training backup with fictional contacts and application records; document what is included and what is absent.  
+**Worked application:** Map hypothetical device-local, application and cloud-synchronised evidence categories, and state what a backup may omit. No mobile backup is supplied.  
 **Guided practice:** Build a source map distinguishing device, application provider and cloud-account records.  
 **Independent practice:** Draft a consent and scope checklist for a fictional voluntary examination.  
 **Check:** Does possession of a phone establish authority to examine all cloud accounts associated with it?  
@@ -163,7 +167,7 @@
 
 **Learning outcomes:** Identify relevant cloud audit records; explain shared responsibility; correlate identity events with resource access.  
 **Core study:** Cloud investigations often rely on provider audit logs, identity events, access-control changes, object access, API activity and endpoint evidence. Retention, region, tenant configuration and service plan affect availability. Shared responsibility means the provider and customer control different layers. Do not assume a missing log exists or that a provider can disclose it without a lawful process.  
-**Worked application:** Analyse synthetic cloud audit events showing a role change and object read; distinguish account authentication from proof of a human operator.  
+**Worked application:** Use the Case 01 synthetic identity-provider records to discuss authentication and account attribution. Compare them conceptually with cloud audit categories; no cloud audit export or tenant dataset is supplied.  
 **Guided practice:** Correlate identity, endpoint and object-access records; identify missing evidence needed to test a hypothesis.  
 **Independent practice:** Write a cloud evidence request plan for a fictional authorised tenant.  
 **Check:** Why must an analyst distinguish an account identifier from the person who operated it?  
@@ -196,9 +200,9 @@
 
 **Learning outcomes:** Produce a structured report; document tools and methods; distinguish facts, interpretations and limitations.  
 **Core study:** A report should state authority and scope, evidence identifiers, acquisition methods, hashes, tool names/versions, procedures, observations, analysis, findings, limitations and appendices. Another qualified analyst should be able to understand and, where possible, reproduce the work. Avoid overstating certainty or using jargon without explanation.  
-**Worked application:** Convert a supplied analysis notebook into a concise report, retaining source references and the exact commands/workflow.  
+**Worked application:** Convert the supplied Case 01 parser manifest and timeline output into a concise report, retaining dataset provenance, parser/runtime versions, exact commands, source timestamps, normalisation assumptions, hashes and limitations.  
 **Guided practice:** Peer-review a fictional report for unsupported claims, missing methods and unclear timestamps.  
-**Independent practice:** Write a two-page report from a synthetic disk or network exercise.  
+**Independent practice:** Write a two-page report from the supplied Case 01 structured-log exercise. Do not represent it as a disk-image or PCAP examination.  
 **Check:** What makes a forensic procedure reproducible?  
 **Self-check answer:** Clear documentation of evidence, tools/versions, acquisition, steps, parameters, transformations and outputs allows another analyst to repeat and evaluate the work.  
 **Study references:** [NIST IR 8354](https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8354.pdf); [SWGDE documents](https://www.swgde.org/documents/).
@@ -207,12 +211,12 @@
 
 **Learning outcomes:** Combine endpoint, network and identity artefacts; maintain an evidence register; prepare a balanced timeline.  
 **Core study:** Integrated investigations require disciplined correlation across sources. The case dataset is synthetic and contains known gaps and decoys. Students must not treat every artefact as equally reliable. Maintain source provenance, record transformations and state uncertainty. The goal is a defensible answer to the defined question, not a dramatic narrative.  
-**Worked application:** Given a synthetic endpoint image, PCAP and cloud audit export, construct a timeline and test two competing hypotheses.  
+**Worked application:** Use the supplied 16-event Case 01 dataset (endpoint, identity-provider, network-flow-summary and browser-history records) to construct a timeline and test at least two competing hypotheses. Explicitly identify that no disk image, PCAP or cloud audit export is included.  
 **Guided practice:** Complete an evidence register, hash manifest, source-to-question matrix and preliminary findings table.  
 **Independent practice:** Submit the report, working notes, timeline and a list of unresolved questions.  
 **Check:** What should a learner do when the dataset does not support a confident conclusion?  
 **Self-check answer:** State that the evidence is insufficient, explain the limitations and identify what additional authorised evidence could resolve the uncertainty.  
-**Study references:** [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final); [Wireshark](https://www.wireshark.org/); [Autopsy](https://www.autopsy.com/).
+**Study references:** [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final); [Wireshark documentation](https://www.wireshark.org/docs/). These are references for future specialist practicals, not evidence that those labs are supplied.
 
 ## Day 20: Capstone defence and professional reflection
 
