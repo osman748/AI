@@ -14,7 +14,7 @@
 **Independent practice:** Create a Pinyin notebook with syllable, tone mark, audio reference and a sample word.  
 **Check:** Is Pinyin the Chinese writing system itself?  
 **Self-check answer:** No. Pinyin is a romanisation system for representing pronunciation; Chinese literacy also requires learning characters.  
-**Study references:** [Chinese Language and Culture — MIT OpenCourseWare](https://ocw.mit.edu/); [Yale University Chinese language resources](https://cls.yale.edu/).
+**Study references:** [Chinese Language and Culture — MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/); [Yale University Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/).
 
 ## Day 2: Four tones and neutral tone
 
@@ -25,7 +25,7 @@
 **Independent practice:** Practise a reviewed set for five minutes daily and note which contrasts remain unclear.  
 **Check:** Why is tone accuracy important in Mandarin?  
 **Self-check answer:** Tone is lexical; changing it can change the word or make it difficult to understand.  
-**Study references:** [Yale Chinese language resources](https://cls.yale.edu/); [Chinese Language and Culture — MIT OpenCourseWare](https://ocw.mit.edu/).
+**Study references:** [Yale Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/); [Chinese Language and Culture — MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/).
 
 ## Day 3: Greetings and politeness
 
@@ -36,7 +36,7 @@
 **Independent practice:** Record a four-line greeting exchange with Pinyin and characters.  
 **Check:** What is one difference between 你好 and 您好?  
 **Self-check answer:** 您好 is a more respectful/formal form of address; 你好 is a general greeting.  
-**Study references:** [Yale Chinese language resources](https://cls.yale.edu/); [MIT OpenCourseWare](https://ocw.mit.edu/).
+**Study references:** [Yale Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/); [MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/).
 
 ## Day 4: Names, pronouns and 是
 
@@ -47,7 +47,7 @@
 **Independent practice:** Write a three-sentence fictional self-introduction in characters and Pinyin.  
 **Check:** Are 他 and 她 pronounced differently in standard Mandarin?  
 **Self-check answer:** No. Both are pronounced tā; the written characters distinguish masculine and feminine reference in common modern usage.  
-**Study references:** [Yale Chinese language resources](https://cls.yale.edu/); [MIT OpenCourseWare](https://ocw.mit.edu/).
+**Study references:** [Yale Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/); [MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/).
 
 ## Day 5: Numbers, age and phone-number practice
 
@@ -58,7 +58,7 @@
 **Independent practice:** Create a number card set with character, Pinyin and audio.  
 **Check:** Why should learners use fictional contact details in classroom activities?  
 **Self-check answer:** Personal phone numbers and identifiers are private data; fictional examples prevent unnecessary disclosure.  
-**Study references:** [Yale Chinese language resources](https://cls.yale.edu/); [MIT OpenCourseWare](https://ocw.mit.edu/).
+**Study references:** [Yale Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/); [MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/).
 
 ## Day 6: Yes/no questions with 吗
 
@@ -69,7 +69,7 @@
 **Independent practice:** Write and record six question–answer pairs.  
 **Check:** Where does 吗 normally appear in a basic yes/no question?  
 **Self-check answer:** At the end of the sentence, as in 你会说中文吗？  
-**Study references:** [Yale Chinese language resources](https://cls.yale.edu/); [MIT OpenCourseWare](https://ocw.mit.edu/).
+**Study references:** [Yale Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/); [MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/).
 
 ## Day 7: Question words 谁、什么、哪、几
 
@@ -80,7 +80,7 @@
 **Independent practice:** Prepare an eight-question information-gap activity using fictional profiles.  
 **Check:** Does Mandarin normally move a question word to the beginning in every sentence as English sometimes does?  
 **Self-check answer:** No. The question word commonly remains in the grammatical position of the information being requested.  
-**Study references:** [Yale Chinese language resources](https://cls.yale.edu/); [MIT OpenCourseWare](https://ocw.mit.edu/).
+**Study references:** [Yale Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/); [MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/).
 
 ## Day 8: Countries, languages and nationality expressions
 
@@ -91,7 +91,7 @@
 **Independent practice:** Write a five-sentence fictional international student profile.  
 **Check:** Does nationality automatically establish which languages a person speaks?  
 **Self-check answer:** No. Nationality, residence and language ability are different facts.  
-**Study references:** [Yale Chinese language resources](https://cls.yale.edu/); [MIT OpenCourseWare](https://ocw.mit.edu/).
+**Study references:** [Yale Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/); [MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/).
 
 ## Day 9: Family vocabulary and 的 possession
 
@@ -102,7 +102,7 @@
 **Independent practice:** Write six sentences about an invented family.  
 **Check:** What function does 的 perform in 我的书?  
 **Self-check answer:** It marks the possessive/associative relationship: “my book.”  
-**Study references:** [Yale Chinese language resources](https://cls.yale.edu/); [MIT OpenCourseWare](https://ocw.mit.edu/).
+**Study references:** [Yale Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/); [MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/).
 
 ## Day 10: Dates, weekdays and time
 
@@ -113,7 +113,7 @@
 **Independent practice:** Write a weekly study schedule in characters with Pinyin support.  
 **Check:** In a common Mandarin date expression, what is the order of year, month and day?  
 **Self-check answer:** Year, then month, then day.  
-**Study references:** [Yale Chinese language resources](https://cls.yale.edu/); [MIT OpenCourseWare](https://ocw.mit.edu/).
+**Study references:** [Yale Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/); [MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/).
 
 ## Day 11: Measure words and common classifiers
 
@@ -124,7 +124,7 @@
 **Independent practice:** Build a 15-item noun–classifier vocabulary list.  
 **Check:** Is 个 the correct classifier for every Mandarin noun?  
 **Self-check answer:** No. It is common, but many nouns use conventional specific measure words.  
-**Study references:** [Yale Chinese language resources](https://cls.yale.edu/); [MIT OpenCourseWare](https://ocw.mit.edu/).
+**Study references:** [Yale Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/); [MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/).
 
 ## Day 12: Basic verbs and sentence order
 
@@ -135,7 +135,7 @@
 **Independent practice:** Write eight sentences about a fictional daily routine.  
 **Check:** Do Mandarin verbs normally change form to agree with 我 and 他们?  
 **Self-check answer:** No. Mandarin verbs generally do not conjugate for person; context and other grammatical markers convey time/aspect.  
-**Study references:** [Yale Chinese language resources](https://cls.yale.edu/); [MIT OpenCourseWare](https://ocw.mit.edu/).
+**Study references:** [Yale Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/); [MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/).
 
 ## Day 13: Negation with 不 and 没(有)
 
@@ -146,7 +146,7 @@
 **Independent practice:** Write six contrasting affirmative and negative sentences.  
 **Check:** Which form commonly negates possession: 不 or 没有?  
 **Self-check answer:** 没有, as in 我没有电脑.  
-**Study references:** [Yale Chinese language resources](https://cls.yale.edu/); [MIT OpenCourseWare](https://ocw.mit.edu/).
+**Study references:** [Yale Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/); [MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/).
 
 ## Day 14: Food, drinks and ordering
 
@@ -157,7 +157,7 @@
 **Independent practice:** Create a bilingual mini-menu with five items and a short dialogue.  
 **Check:** Why should a course present food culture as diverse rather than uniform?  
 **Self-check answer:** Chinese-speaking communities are diverse across regions, histories and diasporas; one menu cannot represent all food practices.  
-**Study references:** [Yale Chinese language resources](https://cls.yale.edu/); [MIT OpenCourseWare](https://ocw.mit.edu/).
+**Study references:** [Yale Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/); [MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/).
 
 ## Day 15: Places and location with 在
 
@@ -168,7 +168,7 @@
 **Independent practice:** Write eight location sentences about a fictional campus map.  
 **Check:** Which word commonly marks a location in 书在桌子上?  
 **Self-check answer:** 在 introduces the location relationship in this sentence.  
-**Study references:** [Yale Chinese language resources](https://cls.yale.edu/); [MIT OpenCourseWare](https://ocw.mit.edu/).
+**Study references:** [Yale Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/); [MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/).
 
 ## Day 16: Daily routines and sequence
 
@@ -179,7 +179,7 @@
 **Independent practice:** Write a six-sentence routine using at least three time expressions.  
 **Check:** What does 先…然后… communicate?  
 **Self-check answer:** It marks sequence: first one action, then another.  
-**Study references:** [Yale Chinese language resources](https://cls.yale.edu/); [MIT OpenCourseWare](https://ocw.mit.edu/).
+**Study references:** [Yale Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/); [MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/).
 
 ## Day 17: Character principles, strokes and radicals
 
@@ -190,7 +190,7 @@
 **Independent practice:** Create a character notebook with stroke order, meaning, Pinyin and a word example.  
 **Check:** Do radicals always reveal the exact meaning of a character?  
 **Self-check answer:** No. Components can provide clues, but their role is not always transparent or sufficient to determine meaning.  
-**Study references:** [Yale Chinese language resources](https://cls.yale.edu/); [MIT OpenCourseWare](https://ocw.mit.edu/).
+**Study references:** [Yale Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/); [MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/).
 
 ## Day 18: Reading short Pinyin-supported messages
 
@@ -201,7 +201,7 @@
 **Independent practice:** Read a short reviewed dialogue twice, once with Pinyin and once with selected Pinyin hidden.  
 **Check:** Why should Pinyin support be reduced gradually rather than removed abruptly?  
 **Self-check answer:** It scaffolds pronunciation and recognition; gradual reduction builds independent character reading without overwhelming the beginner.  
-**Study references:** [Yale Chinese language resources](https://cls.yale.edu/); [MIT OpenCourseWare](https://ocw.mit.edu/).
+**Study references:** [Yale Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/); [MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/).
 
 ## Day 19: Guided writing with characters and Pinyin support
 
@@ -212,7 +212,7 @@
 **Independent practice:** Submit a short text of 5–7 sentences with characters and Pinyin support for new vocabulary.  
 **Check:** Why should Pinyin not replace characters throughout the whole beginner programme?  
 **Self-check answer:** Pinyin supports pronunciation but does not develop independent Chinese character literacy.  
-**Study references:** [Yale Chinese language resources](https://cls.yale.edu/); [MIT OpenCourseWare](https://ocw.mit.edu/).
+**Study references:** [Yale Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/); [MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/).
 
 ## Day 20: Integrated foundation assessment and portfolio review
 
@@ -223,7 +223,7 @@
 **Independent practice:** Submit a portfolio with recording, dialogue, reading grid, character notebook and short written profile.  
 **Check:** What must happen before Nova can claim a course is mapped to an external HSK level?  
 **Self-check answer:** The outcomes, vocabulary, grammar, task types and assessment must be systematically mapped against the current authoritative standard and official examination syllabus, then reviewed; this course has not yet received that mapping.  
-**Study references:** [Yale Chinese language resources](https://cls.yale.edu/); [MIT OpenCourseWare](https://ocw.mit.edu/).
+**Study references:** [Yale Chinese language resources](https://campuspress.yale.edu/chinese/chns1100/); [MIT OpenCourseWare](https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/).
 
 ## Assessment rubric and progression
 
