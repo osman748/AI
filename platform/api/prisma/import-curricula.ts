@@ -395,7 +395,10 @@ const languageCourseQuestionBanks: Record<string, ReturnType<typeof makeCourseQu
 
 async function main() {
   let total = 0;
-  for (const spec of courses) {
+  const importSpecs = process.env.NOVA_SKIP_SUPPLEMENTAL_RELEASE === "true"
+    ? courses.filter(spec => !spec.createIfMissing)
+    : courses;
+  for (const spec of importSpecs) {
     let course = await prisma.course.findUnique({ where: { slug: spec.slug }, include: { _count: { select: { enrollments: true } } } });
     if (!course && spec.createIfMissing) {
       course = await prisma.course.create({
@@ -654,7 +657,7 @@ async function main() {
   // A single transaction makes each course, its 20 lessons, lesson checks,
   // course mastery quiz and assignment visible together; failed validation
   // leaves every supplemental record unpublished.
-  const supplementalSpecs = courses.filter(spec => spec.createIfMissing);
+  const supplementalSpecs = importSpecs.filter(spec => spec.createIfMissing);
   const supplementalSlugs = supplementalSpecs.map(spec => spec.slug);
   if (supplementalSlugs.length) {
     const releaseCourses = await prisma.course.findMany({
