@@ -88,3 +88,38 @@ Clinical, nursing, medical, dental, pharmacy, veterinary, aviation maintenance/p
 - A message being sent is not proof of delivery, receipt or reading.
 - Follow up only through official contact routes and record each reply, referral, refusal or bounce.
 - Do not describe any organisation as a Nova partner until written approval and a signed, properly reviewed agreement are in place.
+
+
+## 8. Second regional outreach tranche — six additional enquiries
+
+A further six official enquiries were sent on 15 December 2026 to add more direct regional coverage.
+
+| Organisation / department | Region | Practical relevance | Official contact used | Sent message ID | Status |
+|---|---|---|---|---|---|
+| UNESCO-UNEVOC Network Secretariat | Global, with regional and national TVET centres | Referral to local technical/vocational centres and national focal points | unevoc.network@unesco.org | 1a27c23354f056be | Sent; awaiting response |
+| EURASHE Secretariat | Europe and associated regions | Referrals to universities of applied sciences, polytechnics and university colleges | eurashe@eurashe.eu | 1a27c233d95ffccd | Sent; awaiting response |
+| Polytechnics Canada | Canada | Referrals to publicly supported polytechnics and applied-research institutions | info@polytechnicscanada.ca | 1a27c2344d465d6e | Sent; awaiting response |
+| SENAI CIMATEC | Brazil / Latin America | Engineering, advanced manufacturing, applied research, electronics and related labs | falecomsenaicimatec@fieb.org.br | 1a27c234e0bcf151 | Sent; awaiting response |
+| TAFE Queensland | Australia / Oceania | Trade training, engineering, manufacturing, laboratory and construction facilities | tafe.queensland@tafe.qld.edu.au | 1a27c23537c90a00 | Sent; awaiting response |
+| Queensborough Community College — Engineering Technology Department | United States / North America | Electronics, semiconductor, engineering technology and teaching laboratories | MGayle@qcc.cuny.edu | 1a27c235cf9b7f15 | Sent; awaiting response |
+
+The SENAI CIMATEC message was written in Portuguese. The other five were written in English. The enquiries ask for local/regional referrals and exploratory discussion only; they do not imply that the institution will accept Nova learners or that access is free.
+
+## 9. Additional official directories and discovery routes
+
+| Network / institution | Region | Official discovery route |
+|---|---|---|
+| UNESCO-UNEVOC Network directory | Global TVET network | https://connect.unevoc.unesco.org/home/Explore+the+UNEVOC+Network/lang=en |
+| EURASHE member directory | Europe | https://eurashe.eu/members-directory |
+| Polytechnics Canada members | Canada | https://polytechnicscanada.ca/polytechnic-education/our-members/ |
+| SENAI CIMATEC International Cooperation | Brazil | https://www.universidadesenaicimatec.edu.br/en/international-cooperation/ |
+| TAFE Queensland engineering and trade facilities | Australia | https://tafeqld.edu.au/engineering and https://tafeqld.edu.au/study-with-us/our-facilities/trade-facilities |
+| Queensborough Community College Engineering Technology | United States | https://www.qcc.cuny.edu/engtech/ and https://www.qcc.cuny.edu/engtech/ET_Data/Facilities.html |
+
+## 10. Updated global outreach count
+
+- Seven international network enquiries in the first tranche.
+- Six additional regional enquiries in the second tranche.
+- **Thirteen global enquiries sent in total**, in addition to the eleven Ghanaian departmental enquiries recorded separately.
+- No global reply, acceptance or signed host agreement is recorded at this update.
+- Sent status is not proof of delivery or reading; monitor for replies and bounces.
