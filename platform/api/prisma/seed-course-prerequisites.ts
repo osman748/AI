@@ -51,6 +51,20 @@ async function main() {
     createdOrUpdated += Number(await add(course, prerequisite, rationale, csRemediation, false));
   }
 
+  // French follows a staged A1 → A2 → B1 → B2 → C1 → C2 progression.
+  const frenchLevels = ["a1", "a2", "b1", "b2", "c1", "c2"];
+  for (let index = 1; index < frenchLevels.length; index++) {
+    const current = bySlug.get("language-french-" + frenchLevels[index]);
+    const previous = bySlug.get("language-french-" + frenchLevels[index - 1]);
+    createdOrUpdated += Number(await add(
+      current,
+      previous,
+      "This CEFR-aligned internal French pathway builds on the communicative skills, grammar, vocabulary, listening, reading, speaking and writing outcomes of the preceding level.",
+      "Complete the preceding French level or an educator-moderated placement assessment. Provide a no-cost diagnostic and remediation route; do not treat this internal pathway as an official CEFR certificate.",
+      true
+    ));
+  }
+
   // Each Year 7 specialist studio builds on Year 6 and the shared 20-lesson core.
   const year6 = bySlug.get("year-6-advanced-systems-ai-security");
   const core = bySlug.get("year-7-common-research-capstone");
