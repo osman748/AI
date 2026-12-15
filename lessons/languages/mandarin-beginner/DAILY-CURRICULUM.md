@@ -3,7 +3,7 @@
 **Programme:** Nova Language Learning Centre · Standard Mandarin (Putonghua)  
 **Script pathway:** Simplified characters initially, with traditional-character literacy offered later as a distinct option.  
 **Proficiency note:** Beginner foundation; not a claim of HSK alignment or certification. A formal HSK mapping requires checking the current primary standard and official examination syllabus.  
-**Review requirement:** Proficient Mandarin educators must verify Pinyin, tones, grammar, character stroke order, audio and answer keys before publication.
+**Status:** Provisional — external review pending. Proficient Mandarin educators must verify Pinyin, tones, grammar, character stroke order, audio and answer keys before Nova claims verified language accuracy or external approval.
 
 ## Day 1: Mandarin, Pinyin and the sound system
 
