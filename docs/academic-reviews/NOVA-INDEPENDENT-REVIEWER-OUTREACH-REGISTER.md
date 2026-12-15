@@ -1,6 +1,6 @@
 # Nova Independent Reviewer Outreach Register
 
-**Status as of 2026-12-15:** Eleven outreach emails have been sent to named experts/institutions (six Ghana-based and five international). Sending is not acceptance, appointment, endorsement, or completed review. Availability, current role, exact-scope competence, conflicts, fees and terms must be confirmed directly.
+**Status as of 2026-12-15:** Thirteen outreach messages have been sent (eight Ghana-based institutional/person contacts and five international). Gmail verification found one explicit DNS bounce for the University of Ghana Confucius Institute address; twelve other messages have Sent records and no delivery-failure notice was found as of this check. Sending is not acceptance, appointment, endorsement, or completed review. Availability, current role, exact-scope competence, conflicts, fees and terms must be confirmed directly.
 
 ## Priority outreach — Ghana
 
@@ -24,7 +24,7 @@
 **Confucius Institute at the University of Ghana**
 - Faculty: https://ci-ug.com/en/faculty.html
 - Contact: https://ci-ug.com/en/contact.html
-- Public contact details shown on the contact page: info@ciug.edu.gh; +233 (0)30 250 0000.
+- The previously used address info@ciug.edu.gh returned an explicit DNS NXDOMAIN bounce on 2026-12-15 and must not be reused. The Institute's public website is https://ci-ug.com/en/contact.html; route any further request through its verified contact form or the University of Ghana School of Languages rather than guessing an email address.
 - The faculty page identifies Chinese-language teaching staff, including a senior teacher described as holding an MA in Chinese Language Education and beginner-programme/curriculum-development experience. Ask the Institute to nominate a qualified Standard Mandarin reviewer and confirm current staff/credentials.
 
 **Confucius Institute, University of Cape Coast**
@@ -61,11 +61,11 @@ Seek a practitioner who can test with actual assistive technologies and disabled
 
 ## Initial Ghana outreach — sent
 
-These five outreach messages have been sent; responses are pending.
+Five initial Ghana-based outreach messages were sent; the Mandarin message to info@ciug.edu.gh bounced. A corrected referral route has since been contacted.
 
 - French: Dr. Elias Kaiza, Head of Department, University of Ghana Department of French — ekkaiza@ug.edu.gh.
 - Arabic: Dr. Mohammed Yunus Hani, Department of Arabic, University of Media, Arts and Communication — myhani@unimac.edu.gh. Public staff-directory listing; confirm current role and MSA review fit.
-- Mandarin: Confucius Institute at University of Ghana — info@ciug.edu.gh; public contact page also lists +233 (0)30 250 0000.
+- Mandarin: the original message to info@ciug.edu.gh failed with DNS NXDOMAIN. Follow-up referral requests were sent to the University of Ghana School of Languages — languages@ug.edu.gh — and the Confucius Institute at the University of Cape Coast — confuciusinstitute@ucc.edu.gh. Both appear in Sent; no delivery-failure notice was found at the time of verification.
 - Digital forensics: Prof. Winfred Yaokumah, University of Ghana — wyaokumah@ug.edu.gh; copied to KNUST CSIRT — csirt@knust.edu.gh for a practitioner referral. His academic digital-forensics teaching profile is a lead, not verification of current forensic casework practice.
 - Privacy: Data Protection Commission, Ghana — info@dpc.gov.gh, requesting guidance/referral only, not legal approval.
 
@@ -92,11 +92,11 @@ Five additional messages were sent using public institutional contact addresses:
 - **Privacy/data protection:** Prof. Paolo Balboni, Maastricht University — paolo.balboni@maastrichtuniversity.nl. University profile identifies professor of privacy, cybersecurity and IT contract law. Profile: https://www.maastrichtuniversity.nl/p-balboni
 - **Accessibility:** QualityLogic Accessibility Team — info@qualitylogic.com. Published services describe manual and automated WCAG testing, assistive-technology testing, e-learning and web applications. Services: https://www.qualitylogic.com/digital-accessibility/accessibility-auditing-testing-services/
 
-All eleven messages are awaiting responses. No fees, dates or paid engagements have been accepted or promised.
+Thirteen messages have Sent records. One bounced (info@ciug.edu.gh); twelve have no delivery-failure notice in Gmail as of 2026-12-15. Replies and acceptance remain pending. No fees, dates or paid engagements have been accepted or promised.
 
 ## Tooling recommendations and limits
 
-- GitHub Actions remains Nova's CI orchestrator. The latest comprehensive workflow, curriculum-quality workflow and platform CI all passed on the current PR head.
+- GitHub Actions remains Nova's CI orchestrator. The latest successful comprehensive workflow, curriculum-quality workflow and platform CI passed on the reviewed head before the assessment-bank enhancement. The new assessment-bank audit and content changes are being revalidated; consult current PR checks rather than relying on an earlier green run.
 - Playwright provides browser end-to-end tests; axe-core can supplement automated accessibility checks, but cannot replace manual screen-reader, keyboard, mobile and disabled-user testing.
 - OSCQR is a course-design self-assessment rubric, not accreditation.
 - CEFR Companion Volume descriptors can support language outcome mapping; they do not certify Nova courses.
@@ -112,3 +112,16 @@ PR #152 remains draft and unmerged. All new supplemental pathways remain unpubli
 
 ### Additional MSA outreach — sent 2026-12-15
 - **Nadia Harb**, Senior Instructor II, Department of Arabic Language Instruction, The American University in Cairo — nharb@aucegypt.edu. The university's faculty profile describes extensive MSA teaching across reading, writing, listening, speaking and media, and prior coordination of CASA MSA courses. Profile: https://aucegypt.edu/fac/nadia-harb. Sent; awaiting response.
+
+
+## Email verification correction — 2026-12-15
+
+Gmail Sent and delivery-status records were checked directly. The message to `info@ciug.edu.gh` failed with SMTP status 5.1.2 / DNS NXDOMAIN and was not delivered. Follow-up referral messages were sent to the University of Ghana School of Languages (`languages@ug.edu.gh`) and the Confucius Institute at UCC (`confuciusinstitute@ucc.edu.gh`). Their Sent records are present and no bounce was found at the time of this check. This verifies message submission and absence of a returned failure notice, not human receipt/read/acceptance.
+
+## Resource verification correction — Mandarin
+
+The originally cited MIT OCW root and Yale Center for Language Study root were too generic, and the MIT URL variant tested during review returned 404. The Mandarin curriculum has been updated to link to the verified, directly relevant MIT course `https://ocw.mit.edu/courses/21g-101-chinese-i-regular-fall-2014/` and Yale's beginner Standard Chinese course `https://campuspress.yale.edu/chinese/chns1100/`. Both pages describe true-beginner Mandarin instruction; MIT explicitly covers Pinyin, pronunciation, character literacy and practical conversation. Links are provided for study only; no third-party content is copied or redistributed by Nova without separate licence verification.
+
+## Assessment enhancement — 2026-12-15
+
+The initial course-wide mastery check used the same three generic questions for all language pathways. This was insufficiently discriminating. The importer now defines six course-specific questions for French, MSA Arabic, Standard Mandarin and Digital Forensics, with answers, explanations and distractors, and reconciles stale question positions. A static audit has been added to verify the existence and completeness of each bank. CI is being rerun against the current PR head; these checks do not replace expert assessment review.
