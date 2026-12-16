@@ -26,7 +26,7 @@ test("Bible Studies draft has seven complete 20-session teaching files and remai
     const blueprintLines = blueprint.split("\n");
     const yearStarts = [];
     for (let line = 0; line < blueprintLines.length; line++) {
-      if (new RegExp(`^## Year ${year}\\b`).test(blueprintLines[line])) yearStarts.push(line);
+      if (/^## Year \d+\b/.test(blueprintLines[line])) yearStarts.push(line);
     }
     assert.equal(yearStarts.length, 7);
     const start = yearStarts[year - 1];
