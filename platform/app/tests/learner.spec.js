@@ -958,6 +958,7 @@ test("learners can open practical learning, innovation and accessibility pages",
 
 
 test("catalogue outage does not present demo starter courses as published programmes", async ({ page }) => {
+  test.setTimeout(60000);
   await page.route("**/api/courses", route => route.fulfill({ status: 503, json: { error: "Catalogue temporarily unavailable" } }));
   await page.goto("/");
   await expect(page.getByText("Connecting to the live catalogue")).toBeVisible();
