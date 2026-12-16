@@ -22,6 +22,18 @@ test("Bible Studies draft has seven complete 20-session teaching files and remai
   for (let year = 1; year <= 7; year++) {
     const file = path.join(repoRoot, "lessons", "bible-studies", `year-${year}`, "DAILY-CURRICULUM.md");
     const content = await readFile(file, "utf8");
+    const blueprint = await readFile(path.join(repoRoot, "curricula", "bible-studies", "BIBLE-STUDIES-SEVEN-YEAR-PROGRAMME.md"), "utf8");
+    const blueprintLines = blueprint.split("\\n");
+    const yearStarts = [];
+    for (let line = 0; line < blueprintLines.length; line++) {
+      if (new RegExp(`^## Year ${year}\\b`).test(blueprintLines[line])) yearStarts.push(line);
+    }
+    assert.equal(yearStarts.length, 7);
+    const start = yearStarts[year - 1];
+    const end = year === 7 ? blueprintLines.length : yearStarts[year];
+    const expectedRows = blueprintLines.slice(start, end).map(line => line.match(/^\\|\\s*(\\d+)\\s*\\|\\s*(.*?)\\s*\\|\\s*(.*?)\\s*\\|$/)).filter(Boolean);
+    assert.equal(expectedRows.length, 20);
+
     assert.match(content, /PROVISIONAL.*review pending/i);
     assert.match(content, /No learner is graded on religious identity/i);
     assert.match(content, new RegExp(yearTitles[year - 1].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
