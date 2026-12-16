@@ -34,7 +34,8 @@ test("Bible Studies draft has seven complete 20-session teaching files and remai
     const expectedRows = blueprintLines.slice(start, end).map(line => line.match(/^\|\s*(\d+)\s*\|\s*(.*?)\s*\|\s*(.*?)\s*\|$/)).filter(Boolean);
     assert.equal(expectedRows.length, 20);
 
-    assert.match(content, /PROVISIONAL.*review pending/i);
+    assert.match(content, /\*\*Status:\*\* PROVISIONAL.*internal review only/i);
+    assert.match(content, /requires biblical-studies\/theology review before publication/i);
     assert.match(content, /No learner is graded on religious identity/i);
     assert.match(content, new RegExp(yearTitles[year - 1].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
     const headings = content.match(/^## Day \d+:/gm) || [];
