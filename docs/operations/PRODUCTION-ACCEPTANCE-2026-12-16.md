@@ -39,8 +39,8 @@ The resource count establishes structural registration only. It does not by itse
 - Production API readiness endpoint returned `status: ready` and `database: connected`.
 - Readiness reported private object storage configured and verified, email configured, support forwarding configured, distributed rate limiting configured, error monitoring configured, and shared catalogue cache configured.
 - The public API returned the 68-course published catalogue.
-- The frontend was still displaying its seven-course local fallback in the external page extraction. The frontend environment was updated to point to the production API and a new deployment completed, but the external extraction did not establish that the browser successfully hydrated the 68-course catalogue.
-- PR #193 adds a safe unavailable/loading state so local demo fallback courses cannot be misrepresented as the production inventory. It is pending CI and must not be merged until checks pass.
+- The frontend environment points to the production API, and the deployed page extraction now shows **68 Available courses**, confirming the live catalogue hydrates in the public frontend.
+- PR #193 added a safe unavailable/loading state so local demo fallback courses cannot be misrepresented as the production inventory. Its frontend, backend, curriculum-quality and deployed-smoke CI jobs passed; it was merged, and the frontend deployment completed successfully.
 
 ## Assignments and private file handling
 
