@@ -9,7 +9,13 @@ Nova should be resilient across providers without creating a fragile multi-maste
 
 A second database is not automatically a backup. It becomes useful only when data is copied, validated, access-controlled, versioned and successfully restored in a drill.
 
-## 2. Workload separation
+## 2. Current integration verification
+
+- Neon PostgreSQL is confirmed as the live production database.
+- The inspected `platform/api/package.json` and `render.yaml` do not show an Upstash Redis/QStash SDK dependency or runtime environment wiring. Therefore, although Upstash has been discussed as part of the intended stack, an active Upstash integration is **not verified in the current repository configuration**. Do not count it as a live database, queue or cache until the code and deployment configuration demonstrate its use.
+- The API includes an S3 SDK dependency and a `FileAsset` model, but the exact live object-storage provider/configuration must be verified separately before treating it as a working independent storage copy.
+
+## 3. Workload separation
 
 | Workload | Preferred role | Source of truth? | Required protection |
 |---|---|---:|---|
@@ -21,7 +27,7 @@ A second database is not automatically a backup. It becomes useful only when dat
 | Secondary catalogue/search read model | Candidate: Cloudflare D1 or Turso | No | Rebuildable from PostgreSQL/Git; never used to authorize or grade learners |
 | Independent PostgreSQL recovery copy | Candidate: Supabase Free for development/restore testing only | No, unless a tested DR design is approved | Periodic encrypted export/import; verify retention and inactivity pause behaviour |
 
-## 3. Provider options checked on 16 December 2026
+## 4. Provider options checked on 16 December 2026
 
 ### Cloudflare D1
 Official pricing page: https://developers.cloudflare.com/d1/platform/pricing/
@@ -43,7 +49,7 @@ Official pricing page: https://upstash.com/pricing/redis
 
 The current Redis Free listing states 250 MB, 500,000 commands/month and 10 GB bandwidth. Keep Redis for cache, rate limiting and transient coordination only. Do not store the only copy of course content, user progress, grades, certificate state or evidence in Redis. Do not allow pay-as-you-go overages.
 
-## 4. Recommended staged architecture
+## 5. Recommended staged architecture
 
 **Stage A — preserve the current system**
 - Keep Neon PostgreSQL as the sole write authority for learner and institutional records.
@@ -75,14 +81,14 @@ The current Redis Free listing states 250 MB, 500,000 commands/month and 10 GB b
 - Use idempotent outbox delivery and dead-letter handling for asynchronous jobs.
 - Never log secrets, full connection strings, password hashes, session tokens or private learner content.
 
-## 5. Data classification and replication policy
+## 6. Data classification and replication policy
 
 - **Class A — critical/private:** credentials, sessions, personal data, grades, submissions, support conversations, admissions, safeguarding records. Keep in the authoritative protected store; encrypted backup only; no broad replication.
 - **Class B — operational:** enrolment status, course progress, moderation/audit records. Replicate only where required for recovery, with access controls and retention limits.
 - **Class C — public/rebuildable:** course titles, public descriptions, published lesson metadata, public references and programme maps. Suitable for a secondary read model.
 - **Class D — transient:** cache keys, rate-limit counters, short-lived locks. Redis only; safe to expire/rebuild.
 
-## 6. Implementation acceptance criteria
+## 7. Implementation acceptance criteria
 
 Do not call the system multi-provider resilient until all are true:
 1. Provider account and project are confirmed connected.
@@ -96,7 +102,7 @@ Do not call the system multi-provider resilient until all are true:
 9. Failure behaviour is documented and tested.
 10. Privacy and retention review is complete.
 
-## 7. Explicit non-goals and prohibitions
+## 8. Explicit non-goals and prohibitions
 
 - No multi-master writes or split-brain database arrangement.
 - No Redis-as-database substitution for durable records.
@@ -111,7 +117,7 @@ Do not call the system multi-provider resilient until all are true:
 - The backup workflow's weekly Sunday 02:17 UTC schedule is now added to this PR branch. It is not active on the default branch until the PR is merged; manual workflow dispatch remains available meanwhile.
 - An attempt to enable Neon protected-branch status on the production branch was rejected by the current Free plan. No upgrade was attempted. Protect the production branch only if the plan later supports it without violating the $0 rule.
 
-## 9. Next technical dependencies
+## 10. Next technical dependencies
 
 - Supabase connector connection is required before a Supabase project can be managed from this workspace.
 - Cloudflare D1 has no connected provider tool in this workspace; account setup and credentials would be required before implementation.
