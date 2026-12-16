@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("Nova opens as a multi-faculty university catalogue and learners can enrol", async ({ page }) => {
+test("Nova opens with a programme progression map and learners can enrol", async ({ page }) => {
   const disciplines = ["Arts & Humanities","Biology","Business & Management","Chemistry","Computer Science","Engineering","Mathematics","Physics","Social Sciences"];
   const courses = disciplines.flatMap(discipline => Array.from({ length: 7 }, (_, index) => {
     const year = index + 1;
@@ -13,28 +13,33 @@ test("Nova opens as a multi-faculty university catalogue and learners can enrol"
         id: slug + "-lesson-" + (lessonIndex + 1),
         title: "Day " + (lessonIndex + 1) + ": " + discipline + " topic " + (lessonIndex + 1),
         summary: "Guided daily study.",
-        body: "## Lesson content\\n\\nA worked lesson body for the catalogue test."
+        body: "## Lesson content\\n\\nA worked lesson body for the programme test."
       }))
     };
   }));
   await page.route("**/api/courses", route => route.fulfill({ json: { courses } }));
-  const catalogueResponse = page.waitForResponse(response => response.url().endsWith("/api/courses") && response.ok());
+  const coursesResponse = page.waitForResponse(response => response.url().endsWith("/api/courses") && response.ok());
   await page.goto("/");
-  await catalogueResponse;
-  await expect(page.getByRole("heading", { name: "Faculties and programmes" })).toBeVisible();
-  await expect(page.locator(".faculty-section")).toHaveCount(9);
-  await expect(page.locator(".course-card")).toHaveCount(63);
-  await expect(page.getByText("Computer Science", { exact: true }).first()).toBeVisible();
-  const course = page.locator(".course-card").filter({ hasText: "Computation and Language Engineering" });
+  await coursesResponse;
+  await page.locator(".sidebar nav").getByRole("button", { name: "Schools & programmes" }).click();
+  await expect(page.getByRole("heading", { name: "Schools and programmes" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Proposed academic pathways" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bible Studies" })).toBeVisible();
+  await expect(page.getByText(/complete lesson packs, qualified review and approval pending/i)).toBeVisible();
+  await expect(page.locator(".programme-year-card")).toHaveCount(7);
+  await expect(page.getByLabel("School / discipline")).toBeVisible();
+  await page.getByLabel("School / discipline").selectOption("Computer Science");
+  const course = page.locator(".programme-year-card").filter({ hasText: "Computation and Language Engineering" });
   await expect(course).toBeVisible();
-  await course.getByRole("button", { name: "View programme" }).click();
+  await course.getByRole("button", { name: "View classroom" }).click();
   await expect(page.getByRole("heading", { name: "Computation and Language Engineering" })).toBeVisible();
-  await page.locator(".sidebar nav").getByRole("button", { name: "Programme pathways" }).click();
-  await course.getByRole("button", { name: "Enrol +" }).click();
+  await page.locator(".sidebar nav").getByRole("button", { name: "Schools & programmes" }).click();
+  await page.getByLabel("School / discipline").selectOption("Computer Science");
+  const selectedCourse = page.locator(".programme-year-card").filter({ hasText: "Computation and Language Engineering" });
+  await selectedCourse.getByRole("button", { name: "Enrol in this stage" }).click();
   await page.locator(".sidebar nav").getByRole("button", { name: "My learning" }).click();
   await expect(page.locator(".course-card").filter({ hasText: "Computation and Language Engineering" })).toBeVisible();
 });
-
 
 test("learner can use interactive digital-logic and calculus workspaces", async ({ page }) => {
   await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
@@ -591,14 +596,14 @@ test("Year 7 learners can navigate the common core and specialist track views", 
     id: `common-${i + 1}`,
     title: `CS-COMMON-RESEARCH-CAPSTONE · Day ${i + 1} — Research core topic ${i + 1}`,
     summary: "Shared research and capstone preparation.",
-    body: "## Research core\n\nDevelop a reproducible research plan."
+    body: "## Research core\\n\\nDevelop a reproducible research plan."
   }));
   const tracks = ["TRACK-A", "TRACK-B", "TRACK-C1", "TRACK-C2", "TRACK-C3"].flatMap(track =>
     Array.from({ length: 10 }, (_, i) => ({
       id: `${track}-${i + 1}`,
       title: `${track} · Day ${i + 1}: Specialist topic ${i + 1}`,
       summary: "Specialist pathway lesson.",
-      body: "## Specialist study\n\nApply the pathway methods."
+      body: "## Specialist study\\n\\nApply the pathway methods."
     }))
   );
   await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
@@ -611,9 +616,10 @@ test("Year 7 learners can navigate the common core and specialist track views", 
     lessons: [...common, ...tracks]
   }] } }));
   await page.goto("/");
-  const programme = page.locator(".course-card").filter({ hasText: "Specialisation and Research" });
+  await page.locator(".sidebar nav").getByRole("button", { name: "Schools & programmes" }).click();
+  const programme = page.locator(".programme-year-card").filter({ hasText: "Specialisation and Research" });
   await expect(programme).toBeVisible();
-  await programme.getByRole("button", { name: "View programme" }).click();
+  await programme.getByRole("button", { name: "View classroom" }).click();
   await expect(page.getByRole("heading", { name: "Explore the shared core and specialist tracks" })).toBeVisible();
   await expect(page.locator(".lesson-list").getByRole("button", { name: /Research core topic 1/ }).first()).toBeVisible();
   await expect(page.locator(".lesson-list")).toContainText("20 in view");
@@ -623,8 +629,7 @@ test("Year 7 learners can navigate the common core and specialist track views", 
   await expect(page.locator(".lesson-list").getByRole("button", { name: /Research core topic 1/ })).toHaveCount(0);
 });
 
-
-test("catalogue loads programme metadata first and retrieves full lessons on demand", async ({ page }) => {
+test("programme progression loads metadata first and retrieves full lessons on demand", async ({ page }) => {
   await page.route("**/api/courses", route => route.fulfill({ json: { courses: [{
     id: "mathematics-foundations",
     slug: "mathematics-foundations",
@@ -640,16 +645,17 @@ test("catalogue loads programme metadata first and retrieves full lessons on dem
     year: 1,
     discipline: "Mathematics",
     title: "Mathematical Sciences Foundations",
-    lessons: [{ id: "math-lesson-1", title: "Sets and statements", summary: "Use set notation and logical statements.", body: "## Full lesson\n\nFull mathematical lesson content was loaded lazily after the programme was opened.", position: 1 }]
+    lessons: [{ id: "math-lesson-1", title: "Sets and statements", summary: "Use set notation and logical statements.", body: "## Full lesson\\n\\nFull mathematical lesson content was loaded lazily after the programme was opened.", position: 1 }]
   } } }));
   await page.goto("/");
-  const programme = page.locator(".course-card").filter({ hasText: "Mathematical Sciences Foundations" });
+  await page.locator(".sidebar nav").getByRole("button", { name: "Schools & programmes" }).click();
+  await page.getByLabel("School / discipline").selectOption("Mathematics");
+  const programme = page.locator(".programme-year-card").filter({ hasText: "Mathematical Sciences Foundations" });
   await expect(programme).toBeVisible();
-  await programme.getByRole("button", { name: "View programme" }).click();
+  await programme.getByRole("button", { name: "View classroom" }).click();
   await expect(page.getByRole("heading", { name: "Sets and statements" })).toBeVisible();
   await expect(page.getByText("Full mathematical lesson content was loaded lazily after the programme was opened.")).toBeVisible();
 });
-
 
 test("administrator can review and withdraw a learner enrolment without bypassing completion rules", async ({ page }) => {
   let enrollmentStatus = "ACTIVE";
@@ -800,6 +806,8 @@ test("Language Learning Centre is visible and clearly marks pilot programmes awa
   await expect(page.getByText("Arabic", { exact: true })).toBeVisible();
   await expect(page.getByText("Mandarin", { exact: true })).toBeVisible();
   await expect(page.getByText(/enrolment remains disabled until the review/i)).toBeVisible();
+  await expect(page.getByText("Professional communication and AI-era language practice")).toBeVisible();
+  await expect(page.getByText(/Blueprint prepared · review pending/)).toBeVisible();
 });
 
 test("Arabic lesson text is rendered with bidirectional language semantics and local speaking practice", async ({ page }) => {
@@ -902,4 +910,48 @@ test("physics workspace rejects undefined and physically invalid inputs", async 
   await page.locator(".physics-workspace").getByLabel("Depth (m)").fill("2");
   await expect(page.locator(".physics-workspace [role='alert']")).toHaveCount(0);
   await expect(page.locator(".physics-workspace .learning-callout")).toContainText("p(gauge) = ρgh");
+});
+
+
+test("learners can open practical learning, innovation and accessibility pages", async ({ page }) => {
+  await page.route("**/api/courses", route => route.fulfill({ json: { courses: [] } }));
+  await page.goto("/");
+  await page.locator(".sidebar nav").getByRole("button", { name: "Practical learning" }).click();
+  await expect(page.getByRole("heading", { name: "Practical learning and local facilities" })).toBeVisible();
+  await expect(page.getByText(/seventeen international enquiries/i)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Kwame Nkrumah University of Science and Technology (KNUST)" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "University of Ghana" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Building practical access across countries" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Fab Foundation" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "WorldSkills International" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "The Open University · OpenSTEM Labs" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "CGIAR" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "International Astronomical Union" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "EPICS in IEEE" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "ASME Engineering Education & Outreach" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "UNESCO-UNEVOC" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "EURASHE" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Polytechnics Canada" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "SENAI CIMATEC" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "TAFE Queensland" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Queensborough Community College" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "IIT Madras · Centre for Innovation referral" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "NUS Nanoscience Initiative" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Nanyang Technological University" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "CSIR India" })).toBeVisible();
+  await page.locator(".sidebar nav").getByRole("button", { name: "Projects & portfolio" }).click();
+  await expect(page.getByRole("heading", { name: "Projects, innovation and enterprise" })).toBeVisible();
+  await page.locator(".sidebar nav").getByRole("button", { name: "Careers & enterprise" }).click();
+  await expect(page.getByRole("heading", { name: "Careers, enterprise and professional pathways" })).toBeVisible();
+  await page.locator(".sidebar nav").getByRole("button", { name: "Mentors & alumni" }).click();
+  await expect(page.getByRole("heading", { name: "Mentors and alumni network" })).toBeVisible();
+  await page.locator(".sidebar nav").getByRole("button", { name: "Student aid" }).click();
+  await expect(page.getByRole("heading", { name: "Scholarships and student access support" })).toBeVisible();
+  await expect(page.getByText("No scholarship applications are currently open")).toBeVisible();
+  await page.locator(".sidebar nav").getByRole("button", { name: "Accessibility" }).click();
+  await expect(page.getByRole("heading", { name: "Accessibility and preferences" })).toBeVisible();
+  await page.getByLabel("Appearance theme").selectOption("dark");
+  await expect(page.locator("html")).toHaveAttribute("data-nova-theme", "dark");
+  await page.getByLabel("Preferred interface language").selectOption("fr");
+  await expect(page.locator("html")).toHaveAttribute("data-nova-theme", "dark");
 });

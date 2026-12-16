@@ -315,3 +315,83 @@ These are point-in-time integrity checks. They do not establish that learner-fac
 - Actual production dump restored successfully to disposable PostgreSQL 18.7. Restored counts: Course 73, Lesson 1,548, Quiz 1,621, Assignment 73, User 1, Enrollment 1, LessonProgress 4, QuizAttempt 1, Submission 0. The counts matched the live production database read-only query at the time of the check.
 - PR #157 and #158 added a daily public uptime monitor and immediate workflow-change trigger. The first run [49466643059](https://github.com/osman748/AI/actions/runs/49466643059) passed: frontend HTTP 200, API readiness/database connected, catalogue HTTP 200 with 68 published courses across nine disciplines, OpenAPI HTTP 200, and private storage verified.
 - Physics workspace validation correction merged as PR #153 and is deployed on the frontend. Platform CI and comprehensive verification both passed at the corrected head; Playwright now reports 35 passing tests, including the new physics domain-validation regression.
+
+
+## 12. Connectivity and additional programme expansion — 15 December 2026
+
+### Physical facility connectivity
+
+- Added `docs/CONNECTIVITY-AND-PHYSICAL-FACILITIES-PARTNERSHIP-PLAN.md` with the distributed local-host model, global learner matching, safety and due-diligence requirements, partnership lifecycle, cost controls and Ghana pilot priorities.
+- Sent eleven department-specific practical-learning collaboration enquiries to KNUST (Physics, Chemistry, Biochemistry & Biotechnology, Civil and Geo Engineering, Electrical and Computer Engineering, Mechanical Engineering, Chemical Engineering) and University of Ghana (School of Arts, School of Social Sciences, University of Ghana Business School).
+- The exact recipients and Gmail message IDs are in `docs/academic-reviews/NOVA-PHYSICAL-PRACTICAL-PARTNER-OUTREACH-REGISTER-2026-12-15.md`. All eleven are recorded as sent and awaiting response. No partnership, free access, placement capacity or host approval is confirmed.
+- Kumasi Technical University, UCC, UDS, CSIR institutes, aviation organisations and specialist science facilities remain follow-up leads; their current official contact routes must be verified before outreach.
+
+### Programme-based learning and student innovation
+
+- Added `docs/NOVA-PROGRAMME-BASED-LEARNING-AND-STUDENT-INNOVATION-FRAMEWORK.md`. It defines a programme as a sequenced academic journey with outcomes, prerequisites, classroom teaching, assessment, practical work, portfolio and capstone, not a list of unrelated courses.
+- Added a cross-disciplinary innovation and enterprise spine, with student outputs and realistic livelihood routes. It explicitly avoids guarantees of employment, income, clients or business success.
+- The student-facing programme page now uses a school selector and year-by-year progression map instead of the former catalogue-style grid. Course and lesson details remain in the classroom.
+
+### Agriculture and advanced applied specialisations
+
+- Added `curricula/agriculture/AGRICULTURE-AND-FOOD-SYSTEMS-SEVEN-YEAR-PROGRAMME.md`: a seven-year, 140-session blueprint covering crop science, soil health, livestock, agricultural engineering, food science, post-harvest, agribusiness, climate resilience, research and five specialist studios.
+- Agriculture & Food Systems is a **proposed tenth school**. It is not yet imported into the production database, not a published programme and not externally reviewed.
+- Added `curricula/specialisations/ADVANCED-APPLIED-SCIENCE-AND-ENGINEERING-PATHWAYS.md` with 20-session blueprints for quantum mechanics/materials/devices; semiconductor physics, digital IC design and VLSI; advanced mechanical systems/aerospace/aerodynamics; and civil engineering/construction/infrastructure.
+- The existing programme map already includes advanced quantum systems within Physics and advanced engineering subjects. These new specialist blueprints deepen and connect those topics; they are not yet published course packages or professional qualifications.
+- The programme page identifies these as blueprints in development and does not imply course completion or external approval.
+
+### Focused interface and accessibility preferences
+
+- Added `docs/NOVA-ACCESSIBILITY-MULTILINGUAL-AND-FOCUSED-INTERFACE-STANDARD.md`.
+- Added focused student destinations for Schools & Programmes, Practical Learning, Projects & Portfolio, Careers & Enterprise, Mentors & Alumni and Accessibility.
+- Added initial light/dark/high-contrast appearance preferences, saved interface-language preference and reduced-motion preference. Interface-language selection is not full translation; accessibility controls are not a WCAG certification.
+- Sign-language curriculum and signing assets remain dependent on Deaf-led local partnerships and human review. Ghanaian Sign Language, BSL and ASL must not be treated as interchangeable.
+
+### Branch and release status
+
+- Implementation is isolated on branch `nova-connectivity-institutional-learning` in draft PR #188.
+- The pull request triggered Nova platform CI and CodeQL. At the time of this update, workflows were still running; no pass is claimed until their final conclusions are checked.
+- No merge, production deployment, database import, facility payment, paid service activation, legal commitment or placement promise has been made.
+- Remaining gates include successful full CI/E2E, manual responsive and accessibility testing, qualified curriculum review, official contact verification for additional partners, institutional replies, facility due diligence and written agreements, course-level authoring/import for the new blueprints, and the normal release approval process.
+
+
+## 13. Governance, staff, alumni, funding and registration preparation — 15 December 2026
+
+- Added `docs/governance/NOVA-GOVERNANCE-AND-REGULATORY-STAFF-CHARTER.md`, defining a proposed Governing Board, Academic Board, School Boards, Student/Community Council and operational, academic, legal, privacy, security, safeguarding, accessibility, safety, ethics, finance, registrar, support and partnership roles.
+- Added `docs/governance/NOVA-LECTURER-AND-INSTRUCTOR-ONBOARDING-PACK.md` with qualification verification, role scope, teaching quality, assessment, practical supervision, safeguarding, privacy, platform access and onboarding sequence.
+- Added `docs/governance/NOVA-STAFF-AND-LECTURER-RECRUITMENT-REGISTER.md`. It records the recruitment waves and deliberately contains no invented candidates or appointments. Existing reviewer invitations are not lecturer appointments.
+- Added `docs/governance/NOVA-ALUMNI-AND-MENTORSHIP-ENGAGEMENT-FRAMEWORK.md`. Nova has no graduating cohort yet; it distinguishes future Nova alumni from external university alumni and professional mentors, and requires vetting and safeguarding.
+- Added `docs/governance/NOVA-FUNDING-AND-STUDENT-SCHOLARSHIP-POLICY.md` and `docs/governance/NOVA-OPERATIONAL-FUNDING-AND-SCHOLARSHIP-PROSPECT-REGISTER.md`. These define operational funding priorities, access bursaries, devices, data, disability access, practical travel, equipment and student project support. No grant, donation or scholarship fund is confirmed; no money is requested or disbursed.
+- Added `docs/governance/NOVA-GHANA-LEGAL-AND-EDUCATION-REGISTRATION-READINESS.md`, distinguishing legal entity formation from GTEC institutional/programme accreditation and setting a sequence for legal counsel, regulator guidance, academic review, governance, facilities and evidence preparation.
+- Registration is intentionally **not submitted**: the user specified that formal registration should follow completion of external reviewer work. The legal document is preparation only and does not authorise fees, filings, entity formation or use of accredited-university claims.
+- Recruitment and funding outreach are not represented as completed. Actual appointments require candidate consent, verified qualifications, safeguarding and written terms. Grant applications require verified open calls, applicant eligibility, a lawful entity and explicit approval.
+
+
+### Recruitment and fundraising preparation
+
+- Added a lecturer/mentor call-for-interest draft and an operational support funding case statement under `docs/governance/`. Both are explicitly marked not yet open / not a grant application; a privacy-reviewed application channel, legal applicant status, verified funder call and approved budget are prerequisites.
+- No lecturer, tutor, mentor, governance officer or regulator has been appointed through this work. No grant, scholarship, donation or funding request has been submitted.
+
+
+### Practical partnership operating controls
+
+- Added a host-facility MOU template and activity-specific due-diligence checklist under `docs/partnerships/`. Both are draft tools only; legal review, verified host authority, safety/insurance/privacy/accessibility review and written approval are required before any student placement.
+
+- Added an operating-budget and scholarship-scoring template. It separates the $0 baseline from funded scenarios and prevents applications or awards from opening before funds, eligibility and controls are confirmed.
+
+- Added a 20-session professional language and AI-era communication blueprint covering business communication, negotiation, translation technology, AI quality evaluation, localisation, confidentiality, copyright and human review. It is visible as a clearly provisional item in the Language Centre; it is not yet a published course or externally reviewed.
+
+- Added a student-facing Scholarships and Student Aid page. It accurately states that no scholarship fund or award is confirmed and no applications are open; it describes proposed access-aid categories without collecting sensitive personal data.
+
+- Removed premature “NOVA UNIVERSITY” and catalogue wording from the Language Centre interface; the current public-facing language now describes Nova as a cross-faculty learning platform and keeps pilot pathways closed pending qualified educator review.
+
+- The Practical Learning page now displays the two initial Ghana outreach institutions and the 11 departments/units contacted, with explicit pending status and no placement promise.
+
+
+### Global practical-learning network — 15 December 2026
+
+- Expanded the practical-facility model from Ghana-first outreach to a global federated local-host network. Learners are intended to be matched to approved facilities near their own location, not required to travel to Ghana.
+- Sent 17 global enquiries to international networks and regional institutions across North America, Europe, Latin America, Africa/global TVET, India and Singapore, and Australia. The exact recipient list and Gmail message IDs are in `docs/partnerships/NOVA-GLOBAL-PRACTICAL-LEARNING-NETWORK-OUTREACH-REGISTER.md`.
+- Added global facility discovery directories and a student-facing directory on the Practical Learning page.
+- Defined five practical delivery modes: local in-person host, remote real equipment, supervised home kit, validated simulation, and supervised field/community practice. The academic board must specify which mode satisfies each learning outcome.
+- No global response, acceptance or signed partnership is recorded yet. No free access, capacity, accreditation or placement is promised. No paid facility or service is authorised.

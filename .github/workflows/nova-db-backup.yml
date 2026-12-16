@@ -2,6 +2,8 @@ name: Nova encrypted database backup
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * 0'
 
 permissions:
   contents: read

@@ -1,7 +1,7 @@
 # Nova University Expansion Master Plan
 
-**Date:** 2026-12-14  
-**Branch:** `nova-language-forensics-expansion`  
+**Date:** 2026-12-16  
+**Branch:** `nova-connectivity-institutional-learning`  
 **Purpose:** Extend Nova's existing multidisciplinary learning environment without weakening the current nine-faculty, seven-year curriculum or misrepresenting institutional status.
 
 ## Institutional guardrails
@@ -137,6 +137,33 @@ Do not add a faculty solely to increase the count. Each proposal needs:
 
 Medicine and other regulated professional education must not be represented as a substitute for accredited clinical education or licensure.
 
+## Workstream H — Bible Studies
+
+The provisional seven-year / 140-session programme map is in `curricula/bible-studies/BIBLE-STUDIES-SEVEN-YEAR-PROGRAMME.md`.
+
+### Academic position
+- Study the Bible as a collection of ancient texts with literary, historical, linguistic, religious and theological dimensions.
+- Distinguish textual observation, historical reconstruction, theological interpretation and personal faith.
+- Represent Jewish and Christian canons and traditions accurately; do not treat Jewish texts only as background to Christianity.
+- Compare interpretive methods and denominational positions fairly. Do not grade learners on belief or religious identity.
+- Include biblical languages, manuscript transmission, textual criticism, hermeneutics, reception history, African/Ghanaian contexts, ethics and supervised research.
+- Label confessional resources and distinguish them from academic consensus or primary evidence.
+
+### Release gate
+The 140-session map is a blueprint, not a completed teaching pack. Each session still needs full instruction, measurable outcomes, worked examples, guided/independent practice, unique lesson checks, source references, copyright/access labels, instructor notes and rubrics. Qualified biblical-studies reviewers must verify textual, historical, linguistic and theological content before publication. The programme is not an accredited seminary qualification or clergy credential.
+
+## Workstream I — Multi-provider data resilience
+
+The current system uses Neon PostgreSQL as its transactional authority, with Redis/cache and external file storage roles kept separate. The architecture decision is documented in `docs/architecture/NOVA-MULTI-PROVIDER-DATA-RESILIENCE-PLAN.md`.
+
+- Keep one authoritative write database; do not create multi-master writes.
+- Keep cache/queue state non-authoritative.
+- Add a secondary provider only for a clearly bounded purpose: isolated restore/testing or rebuildable public read models.
+- Protect private learner records through minimisation, encryption, access control and retention policy.
+- Require a tested backup, restore, reconciliation and provider-outage procedure before claiming resilience.
+- Enforce the $0 monthly ceiling; no paid tier, pay-as-you-go or automatic upgrade.
+- Supabase connection and Cloudflare/Turso account configuration are prerequisites before those integrations can be provisioned. No additional provider is currently live.
+
 ## Implementation sequence
 
 | Stage | Deliverable | Acceptance evidence |
@@ -215,3 +242,55 @@ Both reviews must identify evidence, severity, required correction and retest ou
 - Current forensic practical assets are Case 01 structured-log correlation and Case 02/03 paper-based tabletop exercises; no disk image, memory image, mobile acquisition, malware sample, cloud audit export or PCAP lab is supplied or validated.
 - CI passing demonstrates deterministic checks only; it does not prove every disciplinary statement, resource licence, external link, learner outcome, legal requirement or accessibility criterion.
 - Nova must not claim accreditation, recognised degree-awarding authority, official language certification or forensic professional certification.
+
+
+## Superseding implementation update — 15 December 2026, 23:30 UTC
+
+This section supersedes any earlier status in this document that describes PR #152 as draft/unmerged. The current completion register is the authoritative task-by-task record.
+
+### Verified production baseline
+- PR #152 was merged to `main` as `14738a17ec923cceeb497510ca16ea47f311292c`; subsequent production checks and backup/restore evidence are recorded in the completion register.
+- The existing platform has nine current discipline groupings. Course/lesson presence and passing automated checks do not prove full external academic approval, accreditation or professional recognition.
+
+### New connectivity and institution-development work
+- PR #188, `Build Nova's programme-led experience and physical-facility connectivity framework`, is open as a draft on branch `nova-connectivity-institutional-learning`. It is not merged or deployed.
+- The former catalogue-style school/course grid has been replaced on the branch by a focused school selector and year-by-year progression map. New focused destinations cover practical learning, projects/portfolio, careers/enterprise, mentors/alumni and accessibility preferences.
+- Eleven practical-learning collaboration enquiries have been sent to KNUST and University of Ghana departments. Exact recipient addresses and Gmail message IDs are in `docs/academic-reviews/NOVA-PHYSICAL-PRACTICAL-PARTNER-OUTREACH-REGISTER-2026-12-15.md`. No reply or partnership acceptance is recorded at this update. No facility access, no-fee placement or host capacity is promised.
+- A distributed local-host model and global placement-matching architecture are documented in `docs/CONNECTIVITY-AND-PHYSICAL-FACILITIES-PARTNERSHIP-PLAN.md`.
+- A proposed tenth school, Agriculture & Food Systems, has a seven-year/140-session blueprint. It is not yet imported or externally reviewed.
+- Quantum mechanics, semiconductor/chip design, aerospace/aerodynamics and construction/infrastructure have 20-session specialist blueprints. These are not published courses, professional licences or evidence of physical laboratory access.
+- Programme-based learning, student innovation, accessibility, multilingual delivery and focused-page requirements are documented in the new framework files.
+
+### Governance, recruitment, funding and registration preparation
+- Governance/role charters, lecturer onboarding, staff recruitment register, alumni/mentor framework, scholarship policy, funding prospect register, draft call for lecturers/mentors, draft funding case statement and Ghana registration-readiness plan are documented under `docs/governance/`.
+- No lecturer, mentor, governance officer, safeguarding officer, regulator or alumni volunteer is appointed. Nova has no graduating alumni cohort yet.
+- No grant or scholarship fund is confirmed, no funding application has been submitted and no money has been requested or disbursed.
+- No legal entity filing or GTEC application has been submitted. The user's sequence remains: complete external academic review first, then proceed with legal/regulatory registration readiness and filing after qualified counsel confirms the path.
+
+### Validation and release boundary
+- PR #188's first UI test run identified outdated catalogue-specific assertions; tests were rewritten for the new programme-led journey. The most recent corrected frontend run is queued/in progress; final CI/E2E/CodeQL success is not yet confirmed at this update.
+- The branch must pass full build, Playwright E2E, backend policy/smoke, curriculum quality and CodeQL before merge consideration.
+- Manual mobile, keyboard, screen-reader, contrast, RTL, reduced-motion and disabled-user testing remains necessary. The preference controls are not accessibility certification.
+- No production deployment, database migration, paid service activation, facility payment, legal commitment or registration filing has been made by PR #188.
+
+### Non-negotiable institutional status
+Nova remains an independent learning platform in development. Do not describe it as an accredited university or degree-awarding institution. External academic review, legal advice, verified staff, written host-facility agreements, financial capacity and regulatory approvals remain separate release gates.
+
+
+### Additional student-facing pathway update — 15 December 2026
+- Added the professional language and AI-era communication blueprint and a provisional notice in the Language Centre.
+- Added Student Aid page with proposed access-support categories; it clearly states that no award fund is confirmed and no applications are open.
+- Added host-facility MOU and due-diligence templates; both require legal review and do not authorise access.
+
+- Updated the Language Centre label to remove premature “NOVA UNIVERSITY” wording and removed catalogue terminology from the learner-facing language-pathway status. Nova's public-facing status remains an independent learning platform pending legal and regulatory approvals.
+
+
+## Global practical learning expansion — 15 December 2026
+
+The connectivity chapter is global, not Ghana-only. Nova's intended model is a federated network of verified local host facilities and remote laboratories so a student in any country can complete suitable practicals near home. See [Global Practical-Learning Network](./GLOBAL-PRACTICAL-LEARNING-NETWORK.md) and the [global outreach register](./partnerships/NOVA-GLOBAL-PRACTICAL-LEARNING-NETWORK-OUTREACH-REGISTER.md).
+
+Seven enquiries have been sent to Fab Foundation, WorldSkills International, Open University OpenSTEM Labs, CGIAR, IAU Office for Astronomy Outreach, EPICS in IEEE and ASME Engineering Education & Outreach. No response or partnership acceptance is recorded yet. The student-facing Practical Learning page now displays these enquiries and official local-directory routes. The architecture distinguishes local in-person hosts, remote real equipment, supervised home kits, simulations and supervised field practice; academic equivalency and local regulatory rules remain mandatory.
+
+- A second tranche of six regional enquiries was sent to UNESCO-UNEVOC, EURASHE, Polytechnics Canada, SENAI CIMATEC (Brazil), TAFE Queensland (Australia) and Queensborough Community College (United States). Total global enquiries: 13. The Practical Learning page lists all 13 network/institution enquiries and links to their official facility/member directories. All remain awaiting response; no partnership is confirmed.
+
+- A third tranche added four Asia-focused enquiries: IIT Madras Centre for Innovation referral route, NUS Nanoscience Initiative, NTU Global Partnerships and CSIR India Industry Interface. Total global enquiries now 17; all await responses and none is a confirmed host.

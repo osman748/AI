@@ -4,6 +4,12 @@ Nova offers seven-year learning pathways across Computer Science and eight addit
 
 **Curriculum status note:** Year 1 foundations, Year 2 intermediate courses, Year 3 and Year 4 faculty expansions, and all eight additional Year 5 faculty courses now have dedicated instructional content linked to the importer. Year 6 now has dedicated 20-day specialist teaching drafts for all eight additional faculties, connected to the importer and subject to faculty verification. Year 7 now has dedicated 20-day research/dissertation and capstone programmes for all eight additional faculties, connected to the importer and subject to supervisor approval. The Computer Science pathway retains its separate specialist tracks and research/capstone core. The Year 5 materials remain instructional drafts pending qualified faculty verification, resource-access checks and institutional approval. Computer Science follows its separate seven-year pathway and is subject to its own detailed curriculum audit.
 
+## Additional school proposal — Bible Studies
+
+- [Seven-year Bible Studies programme blueprint](../../curricula/bible-studies/BIBLE-STUDIES-SEVEN-YEAR-PROGRAMME.md)
+- Status: provisional 140-session programme map; not imported into production, not externally reviewed and not an accredited seminary or degree qualification. Full session teaching packs, lesson-linked assessments, resource/licence verification and qualified human review are required before publication.
+- Academic method: distinguish textual observation, historical reconstruction, theological interpretation and personal faith; represent Jewish and Christian traditions accurately; do not grade learners on belief or religious identity.
+
 ## Curriculum quality and resources
 - [Academic quality review standard](./ACADEMIC-QUALITY-REVIEW.md)
 - [Open academic resource catalogue](./OPEN-RESOURCE-CATALOGUE.md)
@@ -106,3 +112,28 @@ The following faculty foundations and intermediate courses establish the progres
 Computer Science retains its separate seven-year progression, including its Year 7 specialisation and research tracks.
 
 **Important:** This programme map is a curriculum design record, not an accreditation statement. Subject-matter review and local regulatory checks remain necessary, especially for clinical, laboratory, engineering safety, finance, law and other regulated practice.
+
+## New faculty proposal — Agriculture and Food Systems
+
+A tenth school is proposed because food systems, crop and soil science, livestock, agricultural engineering, post-harvest systems and agribusiness require a coherent academic progression rather than being scattered as occasional examples inside Biology or Business courses.
+
+- [Agriculture and Food Systems — seven-year, 140-session programme blueprint](../../curricula/agriculture/AGRICULTURE-AND-FOOD-SYSTEMS-SEVEN-YEAR-PROGRAMME.md)
+- The blueprint defines six specialisation routes: Crop Science/Agronomy/Soil Health; Animal Production; Agricultural Engineering/Irrigation/Mechanisation; Food Science/Post-Harvest/Value Addition; Agribusiness/Economics/Supply Chains; Agroecology/Climate Resilience.
+- It includes fieldwork, farm records, laboratory analysis, GIS, food safety, research methods, extension, enterprise and a final-year supervised capstone.
+- This proposal is not yet imported into the API or production database, not externally reviewed and not an accredited qualification. It must pass the same course-level teaching, assessment, resource, safety, accessibility and independent human-review gates as the existing faculties.
+
+## Advanced cross-faculty specialisations
+
+- [Quantum Mechanics, Quantum Materials and Devices](../../curricula/specialisations/ADVANCED-APPLIED-SCIENCE-AND-ENGINEERING-PATHWAYS.md#pathway-1--quantum-mechanics-quantum-materials-and-devices)
+- [Semiconductor Physics, Digital IC Design and VLSI](../../curricula/specialisations/ADVANCED-APPLIED-SCIENCE-AND-ENGINEERING-PATHWAYS.md#pathway-2--semiconductor-physics-digital-ic-design-and-vlsi)
+- [Advanced Mechanical Systems, Aerospace and Aerodynamics](../../curricula/specialisations/ADVANCED-APPLIED-SCIENCE-AND-ENGINEERING-PATHWAYS.md#pathway-3--advanced-mechanical-systems-aerospace-and-aerodynamics)
+- [Civil Engineering, Construction Technology and Infrastructure](../../curricula/specialisations/ADVANCED-APPLIED-SCIENCE-AND-ENGINEERING-PATHWAYS.md#pathway-4--civil-engineering-construction-technology-and-infrastructure)
+
+These are advanced course blueprints to be placed at the correct prerequisite level within Physics, Engineering and Computer Science. They are not yet production courses, external expert approvals or professional licences. Aviation flight training, aircraft maintenance approval, structural sign-off and regulated construction activities remain subject to the appropriate national regulators and approved providers.
+
+
+## Professional language and AI-era communication pathway
+
+- [Professional Communication, Translation Technology and AI-Era Language Practice](../../curricula/languages/PROFESSIONAL-COMMUNICATION-TRANSLATION-AND-AI-PRACTICE.md)
+- This advanced 20-session blueprint complements proficiency tracks in French, Modern Standard Arabic, Mandarin and future languages. It covers business communication, negotiation, sector terminology, translation technology, AI output evaluation, post-editing, localisation, privacy, copyright and professional ethics.
+- It is not yet imported as a course or externally reviewed. Each language requires qualified educator and practising professional review, including regional variety, register, terminology and local professional boundaries.

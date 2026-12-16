@@ -10,7 +10,8 @@ const disciplineIds = {
   'Biology': ['r-openstax','r-ncbi','r-uniprot','r-ensembl','r-gbif','r-ourworld','r-jmol','r-phET','r-crossref'],
   'Arts & Humanities': ['r-openlearn','r-jstor','r-internetarchive','r-collins','r-lerobert','r-cnrtl','r-larousse','r-wordreference','r-tv5','r-rfi','r-perseus','r-gutenberg','r-europeana','r-met','r-smithsonian','r-audacity','r-musescore','r-krita','r-inkscape','r-blender'],
   'Social Sciences': ['r-openstax','r-jstor','r-r','r-jasp','r-jamovi','r-pspp','r-worldbank','r-gss','r-ourworld','r-qgis','r-doaj','r-zotero'],
-  'Business & Management': ['r-openstax','r-worldbank','r-gss','r-bog','r-r','r-jasp','r-jamovi','r-pspp','r-libreoffice','r-zotero']
+  'Business & Management': ['r-openstax','r-worldbank','r-gss','r-bog','r-r','r-jasp','r-jamovi','r-pspp','r-libreoffice','r-zotero'],
+  'Bible Studies': ['r-bibleodyssey','r-stepbible','r-netbible','r-worldenglishbible','r-codexsinaiticus','r-deadseascrolls','r-sbl','r-bibleproject','r-yale-religion']
 };
 const stageIds = {
   1: ['r-openstax','r-openlearn','r-oercommons'],

@@ -37,13 +37,14 @@ Perform this only against a disposable, isolated development database with a ded
 
 Do not restore over the production database as part of this acceptance procedure.
 
-## Current status — 2026-12-11
+## Current status — 2026-12-16
 
-- The scheduled backup run on 2026-12-06 failed during encrypted-archive verification. GPG reported a broken pipe while output was piped directly into `pg_restore --list`; no artifact was uploaded.
-- PR #34 contains the correction: decrypt into a protected, seekable temporary archive, then run `pg_restore --list` against that file. It also applies `umask 077` and an exit trap to remove plaintext and temporary verification files.
-- GitHub Actions run #707 passed the synthetic archive round trip: PostgreSQL 16 custom dump, GPG encryption/decryption, archive listing, restore into a disposable second database, and a query confirming restored Course rows. This verifies the archive/restore mechanics in CI, not a real production backup.
-- Both Neon projects named Nova currently report PostgreSQL 18. The deployed API's database target is not established from non-secret metadata, so do not infer which project a backup credential should point to.
-- No production backup has been run, no production backup secret was read, and the existing `NOVA_BACKUP_ENABLED` gate was not changed. No recoverable production artifact has been demonstrated.
+- The earlier 2026-12-06 failure was corrected by decrypting to a protected, seekable temporary archive before `pg_restore --list` verification.
+- GitHub Actions run #707 passed the synthetic archive round trip, including restore into a disposable database. This verifies the archive mechanics, not production recovery.
+- Production backup run [49466341506](https://github.com/osman748/AI/actions/runs/49466341506) completed successfully on 2026-12-15. It created encrypted artifact `nova-20261215T045201Z.dump.gpg`, verified decryption and archive structure, restored into disposable PostgreSQL 18 and checked core and learner-record table counts. Artifact retention is 90 days, through 2027-03-15.
+- The production restore drill [49465984940](https://github.com/osman748/AI/actions/runs/49465984940) also completed successfully. No production restore was attempted; the restore target was ephemeral.
+- The existing `NOVA_BACKUP_ENABLED` variable is unused by the current workflow. The required backup URL and passphrase are repository secrets and must remain private.
+- The current workflow on the default branch is manually triggerable. This PR adds a weekly Sunday 02:17 UTC schedule; that schedule will become active only if the change is merged into the default branch. Until then, do not claim weekly automated backups are active.
 
 This remains a tested backup implementation, not an operationally proven production recovery control.
 ## Next steps
