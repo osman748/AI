@@ -2,8 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { courseResourcePacks } from "../prisma/course-resource-packs.js";
 
-test("course resource register covers every published discipline pathway pack", () => {
-  assert.equal(courseResourcePacks.length, 68);
+test("course resource register covers published courses and provisional Bible Studies packs", () => {
+  assert.equal(courseResourcePacks.length, 75);
+  assert.equal(courseResourcePacks.filter(pack => pack.coursePublished).length, 68);
+  assert.equal(courseResourcePacks.filter(pack => !pack.coursePublished).length, 7);
   const slugs = courseResourcePacks.map(pack => pack.courseSlug);
   assert.equal(new Set(slugs).size, slugs.length, "course slugs must be unique");
   for (const pack of courseResourcePacks) {
