@@ -1,11 +1,11 @@
-# Nova email delivery status — 14 December 2026
+# Nova email delivery status — 16 December 2026
 
 ## Current production configuration
 
 Nova's production API is configured to use the Google Apps Script Gmail bridge as its primary email transport. The Render service has the bridge URL and shared-secret environment-variable names configured, and the production readiness endpoint currently reports:
 
 - `emailConfigured: true`
-- `supportForwardingConfigured: false`
+- `supportForwardingConfigured: true`
 
 The API prefers the Google Apps Script bridge when its URL, shared secret and frontend origin are present. Resend is an optional fallback provider, not the active transport in the current configuration.
 
@@ -21,9 +21,16 @@ The bridge sends from the Google account that owns the Apps Script deployment an
 
 ## Support-ticket forwarding
 
-The in-platform support ticket and administrator queue remain available. Email forwarding is not enabled because `NOVA_SUPPORT_EMAIL` is not currently configured. Do not route student reports to a personal mailbox without the operator explicitly designating that inbox as Nova's monitored support destination.
+The in-platform support ticket and administrator queue remain available. `NOVA_SUPPORT_EMAIL` is now configured in the Render `nova-api` environment, and the live readiness endpoint reports `supportForwardingConfigured: true`. The exact destination is kept in the private Render environment and is not reproduced in this document.
 
-When the owner chooses the support destination, add `NOVA_SUPPORT_EMAIL` to the Render `nova-api` environment, preserve all existing variables, redeploy, and confirm that readiness reports `supportForwardingConfigured: true`. Then submit a non-sensitive test ticket and verify delivery to the intended inbox.
+The configuration flag confirms that Nova can attempt forwarding; it does not prove that Gmail accepted a specific message or that the message reached the destination inbox. Submit a non-sensitive test ticket through Help and verify the message in the designated support inbox, including Spam. Keep the in-platform support queue as the system of record if email delivery fails.
+
+## Production verification — 16 December 2026
+
+- The live API readiness endpoint returned HTTP 200 with `status: ready` and `database: connected` on the follow-up check after a free-instance cold start.
+- Readiness reported private storage configured and verified, email configured, support forwarding configured, distributed rate limiting configured, error monitoring configured, and shared catalogue cache configured.
+- The Google Apps Script Gmail bridge remains the active primary transport; the bridge's `GmailApp.sendEmail` implementation uses the display name **Nova Learning**.
+- A fresh Nova support-ticket test message was not confirmed in the connected mailbox during this audit. Therefore, delivery to the destination inbox remains unverified. Do not represent email forwarding as end-to-end tested until the Help-ticket test is received.
 
 ## Operational references
 
