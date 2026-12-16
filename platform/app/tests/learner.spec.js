@@ -23,6 +23,7 @@ test("Nova opens with a programme progression map and learners can enrol", async
   await coursesResponse;
   await page.locator(".sidebar nav").getByRole("button", { name: "Schools & programmes" }).click();
   await expect(page.getByRole("heading", { name: "Schools and programmes" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Proposed academic pathways" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Bible Studies" })).toBeVisible();
   await expect(page.getByText(/complete lesson packs, qualified review and approval pending/i)).toBeVisible();
   await expect(page.locator(".programme-year-card")).toHaveCount(7);
