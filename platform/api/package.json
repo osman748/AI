@@ -11,7 +11,7 @@
     "db:migrate": "prisma migrate deploy",
     "db:dev": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
-    "db:import-curricula": "tsx prisma/import-curricula.ts && tsx prisma/seed-course-prerequisites.ts",
+    "db:import-curricula": "tsx prisma/import-curricula.ts && tsx prisma/seed-course-prerequisites.ts && tsx prisma/seed-course-resources.ts",
     "test:smoke": "npm run db:preflight-provisional-release && npm run db:import-curricula && npm run db:audit-provisional-staged && npm run db:publish-provisional-curricula && npm run db:audit-curricula && node tests/smoke.mjs && npm run test:course-resources",
     "test:backup-archive": "bash tests/backup-archive-smoke.sh",
     "test:policy": "tsx --test tests/ai-orchestration-policy.test.ts tests/ai-orchestration-gemini.test.ts",
