@@ -32,3 +32,11 @@ test("duplicate identifiers are excluded from comparison rather than silently se
 test("rejects an empty identifier field name", () => {
   assert.throws(() => reconcileRecords([], [], "  "), /non-empty/);
 });
+
+test("distinguishes non-finite numeric values from null during reconciliation", () => {
+  const result = reconcileRecords(
+    [{ id: "nan", value: Number.NaN }, { id: "positive-infinity", value: Number.POSITIVE_INFINITY }, { id: "negative-infinity", value: Number.NEGATIVE_INFINITY }],
+    [{ id: "nan", value: null }, { id: "positive-infinity", value: null }, { id: "negative-infinity", value: null }]
+  );
+  assert.deepEqual(result.fieldDifferences.map(({ id }) => id), ["nan", "negative-infinity", "positive-infinity"]);
+});
