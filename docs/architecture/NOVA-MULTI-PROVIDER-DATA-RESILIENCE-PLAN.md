@@ -110,7 +110,7 @@ Do not call the system multi-provider resilient until all are true:
 - No paid tier, usage billing, auto-upgrade or payment authorisation.
 - No claim that a second provider is a backup until a restore drill succeeds.
 
-## 8. Backup and branch-protection evidence — 16 December 2026
+## 9. Backup and branch-protection evidence — 16 December 2026
 
 - Production encrypted backup run [49466341506](https://github.com/osman748/AI/actions/runs/49466341506) succeeded on 15 December 2026. The archive was encrypted with GPG AES-256, decrypted for verification, restored into disposable PostgreSQL 18, and checked for core and learner-record table counts. The artifact is retained through 15 March 2027.
 - A separate production restore drill [49465984940](https://github.com/osman748/AI/actions/runs/49465984940) also succeeded against an ephemeral database. This is evidence of a real backup and isolated restore, not indefinite archival or a continuously available failover database.
