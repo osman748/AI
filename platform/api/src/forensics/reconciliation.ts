@@ -25,6 +25,11 @@ function canonical(value: unknown): string {
   if (isRecord(value)) {
     return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${canonical(value[key])}`).join(",")}}`;
   }
+  // JSON.stringify maps NaN and infinities to "null", which would hide a
+  // parser/source discrepancy. Preserve their distinct numeric identities.
+  if (typeof value === "number" && !Number.isFinite(value)) {
+    return `number:${String(value)}`;
+  }
   return JSON.stringify(value) ?? "undefined";
 }
 
