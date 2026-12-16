@@ -1,7 +1,7 @@
 # Nova University Expansion Master Plan
 
-**Date:** 2026-12-14  
-**Branch:** `nova-language-forensics-expansion`  
+**Date:** 2026-12-16  
+**Branch:** `nova-connectivity-institutional-learning`  
 **Purpose:** Extend Nova's existing multidisciplinary learning environment without weakening the current nine-faculty, seven-year curriculum or misrepresenting institutional status.
 
 ## Institutional guardrails
@@ -136,6 +136,33 @@ Do not add a faculty solely to increase the count. Each proposal needs:
 - Delivery and maintenance feasibility.
 
 Medicine and other regulated professional education must not be represented as a substitute for accredited clinical education or licensure.
+
+## Workstream H — Bible Studies
+
+The provisional seven-year / 140-session programme map is in `curricula/bible-studies/BIBLE-STUDIES-SEVEN-YEAR-PROGRAMME.md`.
+
+### Academic position
+- Study the Bible as a collection of ancient texts with literary, historical, linguistic, religious and theological dimensions.
+- Distinguish textual observation, historical reconstruction, theological interpretation and personal faith.
+- Represent Jewish and Christian canons and traditions accurately; do not treat Jewish texts only as background to Christianity.
+- Compare interpretive methods and denominational positions fairly. Do not grade learners on belief or religious identity.
+- Include biblical languages, manuscript transmission, textual criticism, hermeneutics, reception history, African/Ghanaian contexts, ethics and supervised research.
+- Label confessional resources and distinguish them from academic consensus or primary evidence.
+
+### Release gate
+The 140-session map is a blueprint, not a completed teaching pack. Each session still needs full instruction, measurable outcomes, worked examples, guided/independent practice, unique lesson checks, source references, copyright/access labels, instructor notes and rubrics. Qualified biblical-studies reviewers must verify textual, historical, linguistic and theological content before publication. The programme is not an accredited seminary qualification or clergy credential.
+
+## Workstream I — Multi-provider data resilience
+
+The current system uses Neon PostgreSQL as its transactional authority, with Redis/cache and external file storage roles kept separate. The architecture decision is documented in `docs/architecture/NOVA-MULTI-PROVIDER-DATA-RESILIENCE-PLAN.md`.
+
+- Keep one authoritative write database; do not create multi-master writes.
+- Keep cache/queue state non-authoritative.
+- Add a secondary provider only for a clearly bounded purpose: isolated restore/testing or rebuildable public read models.
+- Protect private learner records through minimisation, encryption, access control and retention policy.
+- Require a tested backup, restore, reconciliation and provider-outage procedure before claiming resilience.
+- Enforce the $0 monthly ceiling; no paid tier, pay-as-you-go or automatic upgrade.
+- Supabase connection and Cloudflare/Turso account configuration are prerequisites before those integrations can be provisioned. No additional provider is currently live.
 
 ## Implementation sequence
 
