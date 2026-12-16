@@ -919,6 +919,8 @@ test("learners can open practical learning, innovation and accessibility pages",
   await expect(page.getByRole("heading", { name: "Kwame Nkrumah University of Science and Technology (KNUST)" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "University of Ghana" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Building practical access across countries" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bible Studies" })).toBeVisible();
+  await expect(page.getByText(/complete lesson packs, qualified review and approval pending/i)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Fab Foundation" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "WorldSkills International" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "The Open University · OpenSTEM Labs" })).toBeVisible();
