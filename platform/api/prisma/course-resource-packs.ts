@@ -31,7 +31,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "arts-humanities-year-2",
@@ -63,7 +64,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "arts-humanities-year-3",
@@ -95,7 +97,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "arts-humanities-year-4",
@@ -127,7 +130,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "arts-humanities-year-5",
@@ -159,7 +163,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "arts-humanities-year-6",
@@ -191,7 +196,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "arts-humanities-year-7",
@@ -223,7 +229,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "biology-foundations",
@@ -255,7 +262,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "biology-year-2",
@@ -287,7 +295,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "biology-year-3",
@@ -319,7 +328,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "biology-year-4",
@@ -351,7 +361,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "biology-year-5",
@@ -383,7 +394,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "biology-year-6",
@@ -415,7 +427,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "biology-year-7",
@@ -447,7 +460,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "business-management-foundations",
@@ -479,7 +493,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "business-management-year-2",
@@ -511,7 +526,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "business-management-year-3",
@@ -543,7 +559,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "business-management-year-4",
@@ -575,7 +592,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "business-management-year-5",
@@ -607,7 +625,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "business-management-year-6",
@@ -639,7 +658,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "business-management-year-7",
@@ -671,7 +691,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "chemistry-foundations",
@@ -703,7 +724,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "chemistry-year-2",
@@ -735,7 +757,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "chemistry-year-3",
@@ -767,7 +790,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "chemistry-year-4",
@@ -799,7 +823,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "chemistry-year-5",
@@ -831,7 +856,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "chemistry-year-6",
@@ -863,7 +889,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "chemistry-year-7",
@@ -895,7 +922,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "year-1-programming-foundations",
@@ -927,7 +955,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "year-2-programming-data-structures",
@@ -959,7 +988,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "year-3-operating-systems-networks",
@@ -991,7 +1021,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "year-4-computation-language-engineering",
@@ -1023,7 +1054,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "year-5-application-cloud-engineering",
@@ -1055,7 +1087,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "year-6-advanced-systems-ai-security",
@@ -1087,7 +1120,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "year-7-common-research-capstone",
@@ -1119,7 +1153,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "year-7-track-a-enterprise-databases",
@@ -1151,7 +1186,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "year-7-track-b-bioinformatics",
@@ -1183,7 +1219,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "year-7-track-c1-cybersecurity",
@@ -1215,7 +1252,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "year-7-track-c2-embedded-systems",
@@ -1247,7 +1285,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "year-7-track-c3-graphics-gpu",
@@ -1279,7 +1318,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "engineering-foundations",
@@ -1311,7 +1351,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "engineering-year-2",
@@ -1343,7 +1384,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "engineering-year-3",
@@ -1375,7 +1417,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "engineering-year-4",
@@ -1407,7 +1450,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "engineering-year-5",
@@ -1439,7 +1483,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "engineering-year-6",
@@ -1471,7 +1516,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "engineering-year-7",
@@ -1503,7 +1549,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "mathematics-foundations",
@@ -1535,7 +1582,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "mathematics-year-2",
@@ -1567,7 +1615,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "mathematics-year-3",
@@ -1599,7 +1648,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "mathematics-year-4",
@@ -1631,7 +1681,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "mathematics-year-5",
@@ -1663,7 +1714,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "mathematics-year-6",
@@ -1695,7 +1747,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "mathematics-year-7",
@@ -1727,7 +1780,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "physics-foundations",
@@ -1759,7 +1813,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "physics-year-2",
@@ -1791,7 +1846,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "physics-year-3",
@@ -1823,7 +1879,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "physics-year-4",
@@ -1855,7 +1912,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "physics-year-5",
@@ -1887,7 +1945,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "physics-year-6",
@@ -1919,7 +1978,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "physics-year-7",
@@ -1951,7 +2011,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "social-sciences-foundations",
@@ -1983,7 +2044,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "social-sciences-year-2",
@@ -2015,7 +2077,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "social-sciences-year-3",
@@ -2047,7 +2110,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "social-sciences-year-4",
@@ -2079,7 +2143,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "social-sciences-year-5",
@@ -2111,7 +2176,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "social-sciences-year-6",
@@ -2143,7 +2209,8 @@ export const courseResourcePacks = [
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
       }
-    ]
+    ],
+    "coursePublished": true
   },
   {
     "courseSlug": "social-sciences-year-7",
@@ -2174,6 +2241,238 @@ export const courseResourcePacks = [
         "kind": "Research data",
         "access": "Free access",
         "note": "External link curated as a starting reference. Verify current access, provider licence, accessibility, regional availability and exact chapter relevance before assigning. Nova links to provider material and does not redistribute it."
+      }
+    ],
+    "coursePublished": true
+  },
+  {
+    "courseSlug": "bible-studies-year-1",
+    "courseTitle": "Bible Studies Year 1",
+    "discipline": "Bible Studies",
+    "year": 1,
+    "coursePublished": false,
+    "resources": [
+      {
+        "title": "Bible Odyssey",
+        "description": "Scholarly articles for biblical literacy, canon, genre and historical context.",
+        "url": "https://www.bibleodyssey.org/",
+        "kind": "Scholarly reference",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
+      },
+      {
+        "title": "STEP Bible",
+        "description": "Text comparison and original-language study tools; check edition and licence.",
+        "url": "https://www.stepbible.org/",
+        "kind": "Text and language tool",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
+      },
+      {
+        "title": "Society of Biblical Literature",
+        "description": "Academic society and scholarly resources for biblical studies.",
+        "url": "https://www.sbl-site.org/",
+        "kind": "Academic society",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
+      }
+    ]
+  },
+  {
+    "courseSlug": "bible-studies-year-2",
+    "courseTitle": "Bible Studies Year 2",
+    "discipline": "Bible Studies",
+    "year": 2,
+    "coursePublished": false,
+    "resources": [
+      {
+        "title": "Bible Odyssey — Hebrew Bible study",
+        "description": "Scholarly resources on Hebrew Bible texts, historical settings and interpretation.",
+        "url": "https://www.bibleodyssey.org/",
+        "kind": "Scholarly reference",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
+      },
+      {
+        "title": "STEP Bible",
+        "description": "Hebrew text and language tools to support supervised reading.",
+        "url": "https://www.stepbible.org/",
+        "kind": "Text and language tool",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
+      },
+      {
+        "title": "Dead Sea Scrolls — Israel Antiquities Authority",
+        "description": "Digitised manuscript materials and contextual information for ancient textual witnesses.",
+        "url": "https://www.deadseascrolls.org.il/",
+        "kind": "Manuscript collection",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
+      }
+    ]
+  },
+  {
+    "courseSlug": "bible-studies-year-3",
+    "courseTitle": "Bible Studies Year 3",
+    "discipline": "Bible Studies",
+    "year": 3,
+    "coursePublished": false,
+    "resources": [
+      {
+        "title": "Bible Odyssey — New Testament study",
+        "description": "Scholarly articles on New Testament literature, context and early Christian movements.",
+        "url": "https://www.bibleodyssey.org/",
+        "kind": "Scholarly reference",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
+      },
+      {
+        "title": "STEP Bible",
+        "description": "Greek and Hebrew text tools and translation comparison.",
+        "url": "https://www.stepbible.org/",
+        "kind": "Text and language tool",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
+      },
+      {
+        "title": "Society of Biblical Literature",
+        "description": "Academic society and scholarly context for New Testament studies.",
+        "url": "https://www.sbl-site.org/",
+        "kind": "Academic society",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
+      }
+    ]
+  },
+  {
+    "courseSlug": "bible-studies-year-4",
+    "courseTitle": "Bible Studies Year 4",
+    "discipline": "Bible Studies",
+    "year": 4,
+    "coursePublished": false,
+    "resources": [
+      {
+        "title": "STEP Bible",
+        "description": "Original-language text, interlinear and lexicon tools for supervised Hebrew and Greek study.",
+        "url": "https://www.stepbible.org/",
+        "kind": "Text and language tool",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
+      },
+      {
+        "title": "Tyndale House — Tools for Researchers",
+        "description": "Research tools and guidance for biblical languages and textual research.",
+        "url": "https://tyndalehouse.com/resources/tools-for-researchers",
+        "kind": "Research reference",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
+      },
+      {
+        "title": "Codex Sinaiticus",
+        "description": "Digitised manuscript resource for examining a major Greek biblical manuscript.",
+        "url": "https://www.codexsinaiticus.org/en/",
+        "kind": "Manuscript collection",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
+      }
+    ]
+  },
+  {
+    "courseSlug": "bible-studies-year-5",
+    "courseTitle": "Bible Studies Year 5",
+    "discipline": "Bible Studies",
+    "year": 5,
+    "coursePublished": false,
+    "resources": [
+      {
+        "title": "Bible Odyssey",
+        "description": "Scholarly introductions to biblical interpretation, historical context and contested questions.",
+        "url": "https://www.bibleodyssey.org/",
+        "kind": "Scholarly reference",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
+      },
+      {
+        "title": "Society of Biblical Literature",
+        "description": "Academic resources for critical biblical interpretation and theological traditions.",
+        "url": "https://www.sbl-site.org/",
+        "kind": "Academic society",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
+      },
+      {
+        "title": "STEP Bible",
+        "description": "Text comparison and language tools to support method-led exegesis.",
+        "url": "https://www.stepbible.org/",
+        "kind": "Text and language tool",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
+      }
+    ]
+  },
+  {
+    "courseSlug": "bible-studies-year-6",
+    "courseTitle": "Bible Studies Year 6",
+    "discipline": "Bible Studies",
+    "year": 6,
+    "coursePublished": false,
+    "resources": [
+      {
+        "title": "Bible Odyssey",
+        "description": "Research-informed resources on biblical reception, history and communities.",
+        "url": "https://www.bibleodyssey.org/",
+        "kind": "Scholarly reference",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
+      },
+      {
+        "title": "Society of Biblical Literature",
+        "description": "Academic resources for historical and critical biblical scholarship.",
+        "url": "https://www.sbl-site.org/",
+        "kind": "Academic society",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
+      },
+      {
+        "title": "Tyndale House — Tools for Researchers",
+        "description": "Research tools and guidance for ancient texts and biblical languages.",
+        "url": "https://tyndalehouse.com/resources/tools-for-researchers",
+        "kind": "Research reference",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
+      }
+    ]
+  },
+  {
+    "courseSlug": "bible-studies-year-7",
+    "courseTitle": "Bible Studies Year 7",
+    "discipline": "Bible Studies",
+    "year": 7,
+    "coursePublished": false,
+    "resources": [
+      {
+        "title": "Society of Biblical Literature",
+        "description": "Scholarly society and professional resources for advanced biblical research.",
+        "url": "https://www.sbl-site.org/",
+        "kind": "Academic society",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
+      },
+      {
+        "title": "Bible Odyssey",
+        "description": "Public scholarship and bibliographies for research orientation; follow cited specialist literature.",
+        "url": "https://www.bibleodyssey.org/",
+        "kind": "Scholarly reference",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
+      },
+      {
+        "title": "Tyndale House — Tools for Researchers",
+        "description": "Specialist resources for biblical language and textual research.",
+        "url": "https://tyndalehouse.com/resources/tools-for-researchers",
+        "kind": "Research reference",
+        "access": "Free access",
+        "note": "PROVISIONAL resource for a draft Bible Studies course. Verify scholarly suitability, edition, licence, accessibility and regional availability with a qualified biblical-studies reviewer before publication. Nova links to provider material and does not redistribute it."
       }
     ]
   }
