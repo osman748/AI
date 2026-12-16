@@ -88,13 +88,12 @@ The scheduled release workflow is already configured for the permitted January w
 
 ## Outstanding acceptance criteria
 
-1. Confirm the production frontend loads and displays all 68 published courses from the live API, not its local demo fallback.
-2. Complete a real learner-account assignment upload, submit, and instructor-download acceptance test on production.
-3. Submit a non-sensitive Help ticket and confirm the resulting notification reaches the configured support inbox.
-4. Complete a fresh full resource-link audit and continue subject-matter review of resource suitability and licensing.
-5. Recheck Neon data-transfer allowance after its January reset before running the authorized supplemental release.
-6. Incorporate external academic reviewers' corrections in their designated disciplines, rerun the relevant quality checks, and update the provisional disclosures/release records as appropriate.
+1. Complete a real learner-account assignment upload, submit, and instructor-download acceptance test on production.
+2. Submit a non-sensitive Help ticket and confirm the resulting notification reaches the configured support inbox.
+3. Complete a fresh full resource-link audit and continue subject-matter review of resource suitability and licensing.
+4. Recheck Neon data-transfer allowance after its January reset before running the authorized supplemental release.
+5. Incorporate external academic reviewers' corrections in their designated disciplines, rerun the relevant quality checks, and update the provisional disclosures/release records as appropriate.
 
 ## Release decision
 
-Nova's API, current production catalogue, structured resource registration, automated assignment/file tests, and backup restore controls have substantial verification evidence. This audit does **not** certify an unconditional public launch: live frontend catalogue hydration, production learner upload acceptance, live support-notification delivery, specialist academic review, and the authorized supplemental release remain outstanding.
+Nova's API, current production catalogue, structured resource registration, automated assignment/file tests, and backup restore controls have substantial verification evidence. This audit does **not** certify an unconditional public launch: production learner upload acceptance, live support-notification delivery, specialist academic review, and the authorized supplemental release remain outstanding.
