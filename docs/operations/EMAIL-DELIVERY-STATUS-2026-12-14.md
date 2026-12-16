@@ -30,7 +30,9 @@ The configuration flag confirms that Nova can attempt forwarding; it does not pr
 - The live API readiness endpoint returned HTTP 200 with `status: ready` and `database: connected` on the follow-up check after a free-instance cold start.
 - Readiness reported private storage configured and verified, email configured, support forwarding configured, distributed rate limiting configured, error monitoring configured, and shared catalogue cache configured.
 - The Google Apps Script Gmail bridge remains the active primary transport; the bridge's `GmailApp.sendEmail` implementation uses the display name **Nova Learning**.
-- A fresh Nova support-ticket test message was not confirmed in the connected mailbox during this audit. Therefore, delivery to the destination inbox remains unverified. Do not represent email forwarding as end-to-end tested until the Help-ticket test is received.
+- The connected Gmail inbox contains a Nova Learning Platform message with subject `Reset your Nova password`, received 13 December 2026 at 20:06 UTC. This verifies that at least one live transactional password-reset message reached the intended mailbox through the configured mail path.
+- The production support-ticket inbox search did not find a Nova support notification during this audit. Therefore, actual support-ticket delivery to the destination inbox remains unverified.
+- The disposable integration suite does verify that `POST /api/support` persists the ticket, calls the configured mail bridge, and forwards the expected support recipient, subject and ticket content. This verifies application-to-bridge behaviour, not live Gmail inbox delivery.
 
 ## Operational references
 
