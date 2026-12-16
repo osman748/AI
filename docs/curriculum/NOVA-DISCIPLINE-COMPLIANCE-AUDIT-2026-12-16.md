@@ -15,6 +15,7 @@ Read-only queries against the production branch on 16 December 2026 returned:
 - Every published discipline has at least one course in Years 1–7.
 - Every published course has one published course-level mastery quiz and one published assignment.
 - The 1,468 published lessons currently have a published lesson-linked quiz according to the database audit query.
+- A read-only content-shape scan found no published lesson body shorter than 1,200 characters; average body length by discipline ranged from approximately 3,420 to 4,628 characters. This is a useful structural signal, not proof of depth or correctness. A simple keyword scan returned five candidate occurrences of “placeholder”; manual inspection showed these were genuine instructional discussions (for example, placeholder text as an accessibility anti-pattern), not generic filler. Keyword scans must therefore be manually triaged.
 - The query found **zero CourseResource records** linked to published courses. This is a material resource-curation/integration gap: lesson text may contain links, but the structured course-resource feature is not populated in the current production database.
 - Computer Science Year 6 currently has 100 lessons in one course. Computer Science Year 7 comprises one 20-lesson common research/capstone course and five 10-lesson specialist courses (70 lessons total).
 - The live production database currently contains only one PostgreSQL database, `neondb`, on the production branch.
@@ -88,7 +89,7 @@ Every discipline, programme, course and lesson must be audited against the follo
 
 ## 5. Material gaps found
 
-1. **Structured resource records are absent in production:** the CourseResource table has zero records for all published courses. Populate and verify resources course by course; do not assume inline references satisfy the resource-management feature.
+1. **Instructor-managed course resource records are absent in production:** the CourseResource table has zero records for all published courses. The static curated library provides useful discovery links, but every course still needs a reviewed, level-appropriate core reading, supplementary source, lecture/video, software or simulator, dataset/practical resource, cost/access note and licence/provenance record.
 2. **University comparison is not yet demonstrably course-by-course:** the repository contains benchmark and gap registers, but the required row-by-row comparison matrix for every Nova course/session remains a deliverable.
 3. **Structural coverage is ahead of content verification:** the database's 20-lesson structure and lesson-linked quizzes do not establish a full teaching pack for every lesson.
 4. **Practical delivery remains partly architectural:** global enquiries are not confirmed partnerships. A verified locality-based host registry, placement workflow, supervisor verification, safety and evidence capture remain to be implemented.
