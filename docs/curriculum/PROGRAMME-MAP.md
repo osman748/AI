@@ -4,6 +4,12 @@ Nova offers seven-year learning pathways across Computer Science and eight addit
 
 **Curriculum status note:** Year 1 foundations, Year 2 intermediate courses, Year 3 and Year 4 faculty expansions, and all eight additional Year 5 faculty courses now have dedicated instructional content linked to the importer. Year 6 now has dedicated 20-day specialist teaching drafts for all eight additional faculties, connected to the importer and subject to faculty verification. Year 7 now has dedicated 20-day research/dissertation and capstone programmes for all eight additional faculties, connected to the importer and subject to supervisor approval. The Computer Science pathway retains its separate specialist tracks and research/capstone core. The Year 5 materials remain instructional drafts pending qualified faculty verification, resource-access checks and institutional approval. Computer Science follows its separate seven-year pathway and is subject to its own detailed curriculum audit.
 
+## Additional school proposal — Bible Studies
+
+- [Seven-year Bible Studies programme blueprint](../../curricula/bible-studies/BIBLE-STUDIES-SEVEN-YEAR-PROGRAMME.md)
+- Status: provisional 140-session programme map; not imported into production, not externally reviewed and not an accredited seminary or degree qualification. Full session teaching packs, lesson-linked assessments, resource/licence verification and qualified human review are required before publication.
+- Academic method: distinguish textual observation, historical reconstruction, theological interpretation and personal faith; represent Jewish and Christian traditions accurately; do not grade learners on belief or religious identity.
+
 ## Curriculum quality and resources
 - [Academic quality review standard](./ACADEMIC-QUALITY-REVIEW.md)
 - [Open academic resource catalogue](./OPEN-RESOURCE-CATALOGUE.md)
