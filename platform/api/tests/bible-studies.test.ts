@@ -23,7 +23,7 @@ test("Bible Studies draft has seven complete 20-session teaching files and remai
     const file = path.join(repoRoot, "lessons", "bible-studies", `year-${year}`, "DAILY-CURRICULUM.md");
     const content = await readFile(file, "utf8");
     const blueprint = await readFile(path.join(repoRoot, "curricula", "bible-studies", "BIBLE-STUDIES-SEVEN-YEAR-PROGRAMME.md"), "utf8");
-    const blueprintLines = blueprint.split("\\n");
+    const blueprintLines = blueprint.split("\n");
     const yearStarts = [];
     for (let line = 0; line < blueprintLines.length; line++) {
       if (new RegExp(`^## Year ${year}\\b`).test(blueprintLines[line])) yearStarts.push(line);
@@ -31,7 +31,7 @@ test("Bible Studies draft has seven complete 20-session teaching files and remai
     assert.equal(yearStarts.length, 7);
     const start = yearStarts[year - 1];
     const end = year === 7 ? blueprintLines.length : yearStarts[year];
-    const expectedRows = blueprintLines.slice(start, end).map(line => line.match(/^\\|\\s*(\\d+)\\s*\\|\\s*(.*?)\\s*\\|\\s*(.*?)\\s*\\|$/)).filter(Boolean);
+    const expectedRows = blueprintLines.slice(start, end).map(line => line.match(/^\|\s*(\d+)\s*\|\s*(.*?)\s*\|\s*(.*?)\s*\|$/)).filter(Boolean);
     assert.equal(expectedRows.length, 20);
 
     assert.match(content, /PROVISIONAL.*review pending/i);
@@ -40,6 +40,13 @@ test("Bible Studies draft has seven complete 20-session teaching files and remai
     const headings = content.match(/^## Day \d+:/gm) || [];
     assert.equal(headings.length, 20, `Year ${year} must have 20 day sessions`);
     const sections = content.split(/^## Day \d+:.*$/m).slice(1);
+    for (const row of expectedRows) {
+      const day = Number(row[1]);
+      const focus = row[2].trim();
+      const evidence = row[3].trim();
+      assert.ok(content.includes(`## Day ${day}: ${focus}`), `Year ${year}, day ${day} must retain its blueprint focus`);
+      assert.ok(sections[day - 1].includes(evidence), `Year ${year}, day ${day} must retain its prescribed evidence`);
+    }
     for (const [index, section] of sections.entries()) {
       for (const heading of ["Learning outcomes", "Conceptual instruction", "Worked example", "Guided practice", "Independent practice", "Knowledge check", "Mastery evidence", "References", "Review note"]) {
         assert.ok(section.includes(heading), `Year ${year}, day ${index + 1} is missing ${heading}`);
