@@ -10,7 +10,8 @@ const schoolDescriptions = {
  'Biological Sciences': 'Study living systems from molecular and cellular foundations through organisms, ecology, biotechnology, data and research.',
  'Arts & Humanities': 'Develop close reading, historical and cultural interpretation, language, argument, creative practice and evidence-based research.',
  'Social Sciences': 'Study people, institutions and societies through theory, research design, qualitative and quantitative methods, policy and evaluation.',
- 'Business & Management': 'Build capability in accounting, economics, finance, marketing, operations, strategy, governance, analytics and enterprise.'
+ 'Business & Management': 'Build capability in accounting, economics, finance, marketing, operations, strategy, governance, analytics and enterprise.',
+ 'Bible Studies': 'Study biblical texts, languages, historical settings, literary forms, textual transmission, interpretation, theology and global reception with academic rigour and respect for differing beliefs.'
 };
 const yearOrder = value => Number(String(value || '').match(/\d+/)?.[0] || 99);
 
@@ -67,6 +68,7 @@ export default function SchoolProgrammeView({ courses = [], done = {}, enrolled 
   <section className="programme-proposals">
    <div className="programme-section-title"><div><div className="eyebrow">EXPANSION IN DEVELOPMENT</div><h2>Additional academic pathways</h2></div><span>Not yet published</span></div>
    <article className="programme-proposal"><div><span className="programme-stage">New school proposal</span><h3>Agriculture and Food Systems</h3><p>A seven-year, 140-session curriculum blueprint covering crop science, soil health, livestock, agricultural engineering, food systems, agribusiness, climate resilience and applied research.</p></div><span className="proposal-status">Blueprint prepared · full lessons and review pending</span></article>
+   <article className="programme-proposal"><div><span className="programme-stage">New school proposal</span><h3>Bible Studies</h3><p>A seven-year, 140-session academic programme covering biblical literacy, the Hebrew Bible / Old Testament, New Testament, biblical languages and textual criticism, hermeneutics and theology, global reception and church history, public ethics and a supervised research capstone. The programme distinguishes textual evidence, historical claims, theological interpretation and matters of faith.</p></div><span className="proposal-status">Blueprint prepared · complete lesson packs, qualified review and approval pending</span></article>
    <article className="programme-proposal"><div><span className="programme-stage">Advanced cross-faculty specialisations</span><h3>Quantum science · Semiconductor and chip design · Aerospace and aerodynamics · Construction and infrastructure</h3><p>Twenty-session specialist course blueprints connect Physics, Engineering and Computer Science. Physical hardware, cleanroom, workshop, wind-tunnel, construction-site and aviation practicals require verified host facilities.</p></div><span className="proposal-status">Blueprints prepared · academic integration and review pending</span></article>
   </section>
   <aside className="programme-integrity-note">
