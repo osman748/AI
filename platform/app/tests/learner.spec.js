@@ -961,7 +961,7 @@ test("catalogue outage does not present demo starter courses as published progra
   await page.route("**/api/courses", route => route.fulfill({ status: 503, json: { error: "Catalogue temporarily unavailable" } }));
   await page.goto("/");
   await expect(page.getByText("Connecting to the live catalogue")).toBeVisible();
-  await expect(page.getByText("Catalogue connection unavailable")).toBeVisible({ timeout: 650000 });
+  await expect(page.getByText("Catalogue connection unavailable")).toBeVisible({ timeout: 45000 });
   await expect(page.locator(".stat-grid").getByText("Unavailable")).toBeVisible();
   await page.locator(".sidebar nav").getByRole("button", { name: "Schools & programmes" }).click();
   await expect(page.getByText(/seven local starter courses are demo fallbacks only/i)).toBeVisible();
