@@ -65,7 +65,7 @@ export default function SchoolProgrammeView({ courses = [], done = {}, enrolled 
     })}
    </ol> : <div className="programme-empty">Programme information is being retrieved. Please refresh when the learning service is available.</div>}
   </section>
-  <section className="programme-proposals">
+  <section className="programme-proposals" aria-label="Proposed academic pathways">
    <div className="programme-section-title"><div><div className="eyebrow">EXPANSION IN DEVELOPMENT</div><h2>Additional academic pathways</h2></div><span>Not yet published</span></div>
    <article className="programme-proposal"><div><span className="programme-stage">New school proposal</span><h3>Agriculture and Food Systems</h3><p>A seven-year, 140-session curriculum blueprint covering crop science, soil health, livestock, agricultural engineering, food systems, agribusiness, climate resilience and applied research.</p></div><span className="proposal-status">Blueprint prepared · full lessons and review pending</span></article>
    <article className="programme-proposal"><div><span className="programme-stage">New school proposal</span><h3>Bible Studies</h3><p>A seven-year, 140-session academic programme covering biblical literacy, the Hebrew Bible / Old Testament, New Testament, biblical languages and textual criticism, hermeneutics and theology, global reception and church history, public ethics and a supervised research capstone. The programme distinguishes textual evidence, historical claims, theological interpretation and matters of faith.</p></div><span className="proposal-status">Blueprint prepared · complete lesson packs, qualified review and approval pending</span></article>
