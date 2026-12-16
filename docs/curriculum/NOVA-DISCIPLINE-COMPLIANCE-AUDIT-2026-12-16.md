@@ -105,3 +105,28 @@ Every discipline, programme, course and lesson must be audited against the follo
 - Use a controlled import/release branch and a Neon staging branch before production.
 - Preserve the existing production database; no schema or data mutation was performed as part of this audit.
 - Re-run structural audits after each correction and obtain human expertise verification before high-stakes or regulated content is treated as reviewed.
+
+
+## 7. Production reconciliation — 16 December 2026
+
+This addendum supersedes the earlier production snapshot and PR status above where they differ. The earlier snapshot correctly recorded the state at the time it was taken; it is retained for audit history.
+
+A fresh read-only query against Neon production after the resource remediation returned:
+
+- **68 published courses** across the same nine live disciplines.
+- **1,468 published lessons** and 80 draft lessons (1,548 total).
+- **204 published CourseResource records**, linked to all 68 published courses: exactly three baseline resources per published course.
+- The course-detail API returns the published resource records. The learner classroom already renders the `CourseResources` component.
+- The resource records are now version-controlled in `platform/api/prisma/course-resource-packs.ts`, with an idempotent Prisma seeder and an integrity test. PR #189 was merged to main as `13b4d97cdeb6df2301b152f77d37f8c720b87d7d`; comprehensive verification, platform CI (including backend smoke, resource integrity, backup archive/isolated restore and deployed smoke), production integration checks and CodeQL passed.
+
+These 204 entries are **baseline curated starting references**, not a claim that every resource has been individually checked against every lesson, that all material is openly licensed for redistribution, or that an instructor has assigned exact chapters. Each provider's access terms, licence, regional availability, accessibility and lesson-level relevance must still be checked before formal assignment. Nova links to provider material and does not redistribute copyrighted content.
+
+The programme expansion PR #188 was merged to main as `067f6b9d06f915c60e7dda834c903af4975d48fd`; its post-merge platform CI, comprehensive verification, deployed smoke and CodeQL checks passed. This did not make the proposed Bible Studies or Agriculture blueprints production courses. Neither discipline has yet been imported into the production course database.
+
+## 8. Human expert review status and incorporation controls — 16 December 2026
+
+No written human subject-matter findings, corrections or approvals have been received in the review record available for this audit. Twelve reviewer outreach messages had no recorded bounce, but no replies or accepted review engagements are recorded. Automated audits and assistant-led revisions are not human expert approval.
+
+The review intake and change-control register is maintained in `docs/reviews/NOVA-HUMAN-EXPERT-REVIEW-INTAKE-AND-CHANGELOG.md`. Each finding must identify its discipline, course slug, lesson or assessment, exact issue, evidence/source, severity, proposed correction and reviewer credentials/scope. Accepted corrections are applied to that discipline's curriculum source, assessments, practical instructions and resource pack; then the importer, audits and tests are rerun before a controlled release. Rejected or deferred recommendations require a recorded rationale. No review status may be marked approved merely because a reviewer was contacted.
+
+Outstanding independent review includes all nine published faculties; French, Modern Standard Arabic and Mandarin; digital forensics and evidence handling; Bible Studies; Agriculture and Food Systems; legal/privacy and safeguarding; accessibility; and laboratory/practical safety. A human reviewer must not be represented as having approved a discipline without a documented response and evidence of the review scope.
