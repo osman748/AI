@@ -12,7 +12,7 @@
     "db:dev": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
     "db:import-curricula": "tsx prisma/import-curricula.ts && tsx prisma/seed-course-prerequisites.ts",
-    "test:smoke": "npm run db:preflight-provisional-release && npm run db:import-curricula && npm run db:audit-provisional-staged && npm run db:publish-provisional-curricula && npm run db:audit-curricula && node tests/smoke.mjs",
+    "test:smoke": "npm run db:preflight-provisional-release && npm run db:import-curricula && npm run db:audit-provisional-staged && npm run db:publish-provisional-curricula && npm run db:audit-curricula && node tests/smoke.mjs && npm run test:course-resources",
     "test:backup-archive": "bash tests/backup-archive-smoke.sh",
     "test:policy": "tsx --test tests/ai-orchestration-policy.test.ts tests/ai-orchestration-gemini.test.ts",
     "test:integrations": "tsx --test tests/production-integrations.test.ts",
@@ -20,7 +20,8 @@
     "db:audit-provisional-staged": "tsx prisma/audit-provisional-staged.ts",
     "db:publish-provisional-curricula": "tsx prisma/publish-provisional-curricula.ts",
     "db:audit-curricula": "tsx prisma/audit-published-curricula.ts",
-    "db:seed-course-resources": "tsx prisma/seed-course-resources.ts"
+    "db:seed-course-resources": "tsx prisma/seed-course-resources.ts",
+    "test:course-resources": "tsx --test tests/course-resources.test.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.850.0",
