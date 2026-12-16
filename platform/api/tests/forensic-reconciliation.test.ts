@@ -1,0 +1,34 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { reconcileRecords } from "../src/forensics/reconciliation.js";
+
+test("reports missing, extra, duplicate, malformed and changed records separately", () => {
+  const result = reconcileRecords(
+    [{ id: "a", value: 1 }, { id: "b", value: 2 }, { id: "c", value: 3 }, { id: "dup" }, { id: "dup" }, null],
+    [{ id: "a", value: 1 }, { id: "b", value: 99 }, { id: "x", value: 8 }, { id: "dup" }, { id: "dup" }, { value: 4 }]
+  );
+  assert.deepEqual(result.missingFromParser, ["c"]);
+  assert.deepEqual(result.extraInParser, ["x"]);
+  assert.deepEqual(result.sourceDuplicateIds, ["dup"]);
+  assert.deepEqual(result.parsedDuplicateIds, ["dup"]);
+  assert.deepEqual(result.sourceMalformedIndexes, [5]);
+  assert.deepEqual(result.parsedMalformedIndexes, [5]);
+  assert.equal(result.fieldDifferences.length, 1);
+  assert.equal(result.fieldDifferences[0]?.id, "b");
+});
+
+test("object key ordering does not create a false field difference", () => {
+  const result = reconcileRecords([{ id: "a", nested: { x: 1, y: 2 } }], [{ nested: { y: 2, x: 1 }, id: "a" }]);
+  assert.deepEqual(result.fieldDifferences, []);
+});
+
+test("duplicate identifiers are excluded from comparison rather than silently selecting a winner", () => {
+  const result = reconcileRecords([{ id: "a", value: 1 }, { id: "a", value: 2 }], [{ id: "a", value: 2 }]);
+  assert.deepEqual(result.sourceDuplicateIds, ["a"]);
+  assert.deepEqual(result.missingFromParser, []);
+  assert.deepEqual(result.fieldDifferences, []);
+});
+
+test("rejects an empty identifier field name", () => {
+  assert.throws(() => reconcileRecords([], [], "  "), /non-empty/);
+});
