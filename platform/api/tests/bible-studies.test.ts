@@ -73,7 +73,17 @@ test("Bible Studies is excluded from the automated provisional publication allow
 test("Bible Studies courses, lessons, assessments and resources stage in the database as unpublished", async () => {
   const courses = await prisma.course.findMany({
     where: { slug: { startsWith: "bible-studies-year-" } },
-    select: { id: true, slug: true, published: true, lessons: { select: { published: true, quiz: { select: { published: true, questions: { select: { id: true } } } } } }
+    select: {
+      id: true,
+      slug: true,
+      published: true,
+      lessons: {
+        select: {
+          published: true,
+          quiz: { select: { published: true, questions: { select: { id: true } } } }
+        }
+      }
+    }
   });
   assert.equal(courses.length, 7, "seven Bible Studies draft courses should be imported");
   assert.ok(courses.every(course => course.published === false), "Bible Studies courses must remain unpublished");
