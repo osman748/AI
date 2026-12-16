@@ -2,12 +2,12 @@
 
 ## Purpose and safety
 
-The encrypted logical-backup workflow is a recovery control, not proof that Nova can be restored. It is gated by the repository variable `NOVA_BACKUP_ENABLED` and requires the repository secrets `NOVA_BACKUP_DATABASE_URL` and `NOVA_BACKUP_PASSPHRASE`.
+The encrypted logical-backup workflow is a recovery control, not proof by itself that Nova can be restored. The default-branch workflow has a weekly Sunday 02:17 UTC schedule and a manual trigger. It requires the repository secrets `NOVA_BACKUP_DATABASE_URL` and `NOVA_BACKUP_PASSPHRASE`. The repository variable `NOVA_BACKUP_ENABLED` currently exists but is not referenced by the workflow; changing that variable does not enable or disable scheduled execution.
 
 - Keep the workflow disabled until the database URL is a dedicated, least-privilege backup credential and the passphrase is stored safely outside the repository.
 - Never print, commit, paste into an issue, or place either secret in a workflow artifact.
 - Do not point backup or restore experiments at a production database unless an explicitly approved, controlled maintenance procedure is in place.
-- A successful backup artifact is encrypted and has a 30-day retention setting. Confirm the repository's actual Actions storage allowance before increasing retention or backup frequency.
+- A successful backup artifact is encrypted. The 15 December 2026 production artifact was retained for 90 days, through 15 March 2027. Confirm the repository's actual Actions storage allowance before increasing retention or backup frequency.
 - The scheduled GitHub Actions workflow is periodic. It is not a continuous backup service or a substitute for provider-level recovery.
 
 ## Backup validation
@@ -44,13 +44,13 @@ Do not restore over the production database as part of this acceptance procedure
 - Production backup run [49466341506](https://github.com/osman748/AI/actions/runs/49466341506) completed successfully on 2026-12-15. It created encrypted artifact `nova-20261215T045201Z.dump.gpg`, verified decryption and archive structure, restored into disposable PostgreSQL 18 and checked core and learner-record table counts. Artifact retention is 90 days, through 2027-03-15.
 - The production restore drill [49465984940](https://github.com/osman748/AI/actions/runs/49465984940) also completed successfully. No production restore was attempted; the restore target was ephemeral.
 - The existing `NOVA_BACKUP_ENABLED` variable is unused by the current workflow. The required backup URL and passphrase are repository secrets and must remain private.
-- The current workflow on the default branch is manually triggerable. This PR adds a weekly Sunday 02:17 UTC schedule; that schedule will become active only if the change is merged into the default branch. Until then, do not claim weekly automated backups are active.
+- PR #34 was merged on 13 December 2026. The weekly Sunday 02:17 UTC schedule is present on the default branch and is active; the workflow can also be triggered manually.
+- `NOVA_BACKUP_ENABLED` is not referenced by the workflow and is not an operational gate. Do not rely on toggling that variable to stop or start backups; workflow scheduling and the availability of the two required repository secrets control execution.
 
 This remains a tested backup implementation, not an operationally proven production recovery control.
 ## Next steps
 
-1. Review PR #34 and authorize its merge only with awareness that Render auto-deploys from `main`; the backup workflow gate and repository secrets remain unchanged by this PR.
-2. Establish the actual backup target and PostgreSQL major version through approved, non-secret deployment metadata. Use a direct, non-pooled connection for `pg_dump` and `pg_restore`.
-3. Before any manual backup, verify that the target is dedicated and non-production (or follow a separately approved production maintenance procedure), and confirm the GitHub Actions and database allowances remain within the $0 limit.
-4. After a successful encrypted artifact is produced, perform the full restore acceptance procedure above against an isolated disposable database. Record the result without credentials or learner data.
-5. Do not claim production recoverability until the artifact and isolated restore have both succeeded.
+1. Confirm that the scheduled Sunday run completes and that the encrypted artifact is retained.
+2. Repeat the isolated restore acceptance procedure periodically, using a disposable database and no production overwrite.
+3. Review the backup credential's scope and rotation schedule without exposing its value; keep the passphrase stored separately from GitHub.
+4. Continue monitoring GitHub Actions artifact/storage allowances and the Neon free-tier data-transfer allowance. Do not authorize paid infrastructure or exceed the $0 operating limit.
