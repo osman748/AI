@@ -117,8 +117,8 @@ function App(){
    }catch{
     attempt++;
     if(!active)return;
-    if(attempt>=60){setCatalogueConnection('unavailable');return;}
-    timer=setTimeout(load,10000);
+    if(attempt>=6){setCatalogueConnection('unavailable');return;}
+    timer=setTimeout(load,Math.min(15000,1000*(2**(attempt-1))));
    }
   };
   load();
