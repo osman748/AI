@@ -1,7 +1,11 @@
-import test from "node:test";
+import { after, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { PrismaClient } from "@prisma/client";
+
+const prisma = new PrismaClient();
+after(async () => { await prisma.$disconnect(); });
 
 const repoRoot = path.resolve(process.cwd(), "../..");
 const yearTitles = [
@@ -44,4 +48,28 @@ test("Bible Studies is excluded from the automated provisional publication allow
     assert.ok(specLine?.includes("publishOnImport: false"), `${slug} must remain a draft until specialist approval`);
   }
   assert.doesNotMatch(release, /bible-studies-year-/);
+});
+
+
+test("Bible Studies courses, lessons, assessments and resources stage in the database as unpublished", async () => {
+  const courses = await prisma.course.findMany({
+    where: { slug: { startsWith: "bible-studies-year-" } },
+    select: { id: true, slug: true, published: true, lessons: { select: { published: true, quiz: { select: { published: true, questions: { select: { id: true } } } } } }
+  });
+  assert.equal(courses.length, 7, "seven Bible Studies draft courses should be imported");
+  assert.ok(courses.every(course => course.published === false), "Bible Studies courses must remain unpublished");
+  assert.ok(courses.every(course => course.lessons.length === 20), "each year must have 20 lessons");
+  assert.ok(courses.every(course => course.lessons.every(lesson => lesson.published === false && lesson.quiz?.published === false && lesson.quiz.questions.length >= 1)), "every lesson and knowledge check must remain unpublished and populated");
+  const ids = courses.map(course => course.id);
+  const [mastery, assignments, resources] = await Promise.all([
+    prisma.quiz.findMany({ where: { courseId: { in: ids }, lessonId: null }, include: { questions: true } }),
+    prisma.assignment.findMany({ where: { courseId: { in: ids } } }),
+    prisma.courseResource.findMany({ where: { courseId: { in: ids } } })
+  ]);
+  assert.equal(mastery.length, 7);
+  assert.ok(mastery.every(quiz => quiz.published === false && quiz.questions.length === 6));
+  assert.equal(assignments.length, 7);
+  assert.ok(assignments.every(assignment => assignment.published === false));
+  assert.equal(resources.length, 21);
+  assert.ok(resources.every(resource => resource.published === false));
 });
