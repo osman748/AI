@@ -35,5 +35,11 @@ test("Bible Studies draft has seven complete 20-session teaching files and remai
 
 test("Bible Studies is excluded from the automated provisional publication allow-list", async () => {
   const release = await readFile(path.join(process.cwd(), "prisma", "publish-provisional-curricula.ts"), "utf8");
+  const importer = await readFile(path.join(process.cwd(), "prisma", "import-curricula.ts"), "utf8");
+  for (let year = 1; year <= 7; year++) {
+    const slug = `bible-studies-year-${year}`;
+    assert.match(importer, new RegExp(slug));
+    assert.match(importer, new RegExp(`"${slug}": makeCourseQuizBank`));
+  }
   assert.doesNotMatch(release, /bible-studies-year-/);
 });
