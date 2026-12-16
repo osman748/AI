@@ -40,6 +40,8 @@ test("Bible Studies is excluded from the automated provisional publication allow
     const slug = `bible-studies-year-${year}`;
     assert.match(importer, new RegExp(slug));
     assert.match(importer, new RegExp(`"${slug}": makeCourseQuizBank`));
+    const specLine = importer.split("\\n").find(line => line.includes(`slug: "${slug}""));
+    assert.ok(specLine?.includes("publishOnImport: false"), `${slug} must remain a draft until specialist approval`);
   }
   assert.doesNotMatch(release, /bible-studies-year-/);
 });
