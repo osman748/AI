@@ -112,6 +112,7 @@ jobs:
       - run: npm run db:audit-curricula
       - run: npm run build
       - run: npm run test:policy
+      - run: npm run test:forensics
       - run: npm run test:smoke
       - name: Verify encrypted backup archive listing and isolated restore
         run: npm run test:backup-archive
