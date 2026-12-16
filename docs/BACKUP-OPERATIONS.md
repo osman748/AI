@@ -4,7 +4,7 @@
 
 The encrypted logical-backup workflow is a recovery control, not proof by itself that Nova can be restored. The default-branch workflow has a weekly Sunday 02:17 UTC schedule and a manual trigger. It requires the repository secrets `NOVA_BACKUP_DATABASE_URL` and `NOVA_BACKUP_PASSPHRASE`. The repository variable `NOVA_BACKUP_ENABLED` currently exists but is not referenced by the workflow; changing that variable does not enable or disable scheduled execution.
 
-- Keep the workflow disabled until the database URL is a dedicated, least-privilege backup credential and the passphrase is stored safely outside the repository.
+- Keep the configured backup database credential dedicated and least-privileged, and store the passphrase safely outside the repository.
 - Never print, commit, paste into an issue, or place either secret in a workflow artifact.
 - Do not point backup or restore experiments at a production database unless an explicitly approved, controlled maintenance procedure is in place.
 - A successful backup artifact is encrypted. The 15 December 2026 production artifact was retained for 90 days, through 15 March 2027. Confirm the repository's actual Actions storage allowance before increasing retention or backup frequency.
