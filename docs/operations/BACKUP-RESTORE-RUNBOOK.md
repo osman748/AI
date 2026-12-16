@@ -2,7 +2,7 @@
 
 **Status reviewed:** 15 December 2026
 **Production database:** Neon project `Nova`, branch `production` (Free tier).
-**Current state:** the workflow is configured to run weekly and also runs when its workflow definition is changed on `main`. The job no longer silently skips when `NOVA_BACKUP_ENABLED` is unset or false; it runs and reports an explicit failure if either required secret is absent. Both required secret names are present, and the first two live production backup runs have succeeded, including an isolated PostgreSQL 18 restore of the production dump.
+**Current state:** production backup and isolated PostgreSQL 18 restore have been verified in GitHub Actions. The default-branch workflow currently supports manual dispatch; the weekly Sunday 02:17 UTC schedule is added on PR #188 and will not become active until that PR is merged. The job reports an explicit failure if either required secret is absent. The successful 15 December production backup and restore runs are recorded below.
 
 ## Why this is required
 
@@ -31,8 +31,8 @@ Enter secret values directly into GitHub settings. Do not paste them into issues
 
 ## Schedule and artifact handling
 
-- Schedule: weekly Sunday at 02:17 UTC.
-- Manual run: open the workflow link above and choose **Run workflow**.
+- Intended schedule after PR #188 is merged: weekly Sunday at 02:17 UTC.
+- Until that merge, run manually: open the workflow link above and choose **Run workflow**.
 - Backup format: PostgreSQL custom-format dump encrypted with GPG symmetric AES-256.
 - Verification before upload: the workflow decrypts its own encrypted output, runs pg_restore --list, restores the production dump into an ephemeral PostgreSQL 18 service, and verifies core academic tables plus learner-record counts.
 - Artifact retention: 90 days. Download and store an additional encrypted copy in a separate owner-controlled location if longer retention is required. Do not assume GitHub artifacts are indefinite storage.
