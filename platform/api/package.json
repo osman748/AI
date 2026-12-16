@@ -19,7 +19,8 @@
     "db:preflight-provisional-release": "tsx prisma/preflight-provisional-release.ts",
     "db:audit-provisional-staged": "tsx prisma/audit-provisional-staged.ts",
     "db:publish-provisional-curricula": "tsx prisma/publish-provisional-curricula.ts",
-    "db:audit-curricula": "tsx prisma/audit-published-curricula.ts"
+    "db:audit-curricula": "tsx prisma/audit-published-curricula.ts",
+    "db:seed-course-resources": "tsx prisma/seed-course-resources.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.850.0",
