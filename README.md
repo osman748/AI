@@ -1,3 +1,15 @@
+> **Free to use • Actively in development • Contributions welcome**
+>
+> **Explore Nova:** [Open the learning platform](https://nova-web-qqwc.onrender.com) · [Visit Nova Learning](https://novase1.wordpress.com/)
+>
+> Nova is a free, independent open-learning project being built in public. It is **not finished**: courses and platform features are still being improved, and some material needs qualified academic review and source verification. It is not an accredited university and does not award accredited degrees.
+>
+> **Help make Nova better:** students can try the platform and report bugs; educators and subject specialists can review lessons and assessments; developers can contribute code; researchers, translators and volunteers can help improve resources and accessibility. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [open issues](https://github.com/osman748/AI/issues).
+>
+> There is no charge to use Nova during this development phase. The project is community-supported and welcomes constructive feedback and contributions. Availability and features may change while development continues.
+>
+> ---
+>
 # Nova — Open Learning, Research & Discovery Across Disciplines
 
 Nova is an independent, teacher-led learning platform and open knowledge commons. The live catalogue currently contains 68 published year-level courses across nine disciplines and seven academic years, with 1,398 published daily lessons, 1,466 published quizzes, 68 published assignments and 64 course-prerequisite edges. Computer Science is the first programme benchmark and priority for detailed academic review. The eight other faculties also have seven year-level courses in production; their presence and lesson counts do not by themselves establish academic equivalence, independent review or accreditation. All nine pathways still require subject-matter review, lesson-level source verification and assessment moderation. French A1–C2 and digital-forensics foundations are being developed as additional unpublished pathways and are not included in the 68-course live catalogue.
