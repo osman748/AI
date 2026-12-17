@@ -40,3 +40,19 @@ test("distinguishes non-finite numeric values from null during reconciliation", 
   );
   assert.deepEqual(result.fieldDifferences.map(({ id }) => id), ["nan", "negative-infinity", "positive-infinity"]);
 });
+
+test("compares Date values by instant instead of treating all Date objects as empty objects", () => {
+  const result = reconcileRecords(
+    [
+      { id: "same-instant", capturedAt: new Date("2026-12-17T08:00:00.000Z") },
+      { id: "different-instant", capturedAt: new Date("2026-12-17T08:00:00.000Z") },
+      { id: "invalid-date", capturedAt: new Date(Number.NaN) }
+    ],
+    [
+      { id: "same-instant", capturedAt: new Date("2026-12-17T08:00:00.000Z") },
+      { id: "different-instant", capturedAt: new Date("2026-12-17T09:00:00.000Z") },
+      { id: "invalid-date", capturedAt: null }
+    ]
+  );
+  assert.deepEqual(result.fieldDifferences.map(({ id }) => id), ["different-instant", "invalid-date"]);
+});
