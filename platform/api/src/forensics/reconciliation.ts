@@ -21,6 +21,12 @@ function isRecord(value: unknown): value is ReconciliationRecord {
 }
 
 function canonical(value: unknown): string {
+  // Date instances have no enumerable own keys; treating them as ordinary
+  // objects would make every Date compare equal. Preserve the represented
+  // instant, and keep invalid Date values distinct from valid timestamps.
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime()) ? "date:invalid" : `date:${value.toISOString()}`;
+  }
   if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
   if (isRecord(value)) {
     return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${canonical(value[key])}`).join(",")}}`;
