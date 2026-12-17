@@ -20,6 +20,12 @@ on:
       - "scripts/**"
       - ".github/workflows/nova-platform-ci.yml"
   workflow_dispatch:
+    inputs:
+      run_deployed_smoke:
+        description: "Opt in to live production HTTP checks (may consume provider quota)"
+        required: false
+        type: boolean
+        default: false
 
 jobs:
   curriculum-quality:
@@ -117,6 +123,7 @@ jobs:
         run: npm run test:backup-archive
 
   deployed-smoke:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_deployed_smoke == true
     runs-on: ubuntu-latest
     needs: [frontend, backend]
     steps:
