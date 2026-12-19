@@ -1,13 +1,9 @@
 name: Nova daily uptime monitor
 
+# Live service probes are manual-only to avoid routine production traffic and
+# unexpected provider quota consumption under Nova's strict zero-spend policy.
 on:
-  schedule:
-    - cron: "13 3 * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/nova-uptime-monitor.yml"
 
 permissions:
   contents: read
