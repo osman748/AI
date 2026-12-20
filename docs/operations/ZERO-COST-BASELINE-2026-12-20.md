@@ -37,9 +37,10 @@ No database query, branch restore, migration, connection-string read, routing ch
 
 ## GitHub Actions
 
-- Latest scheduled uptime monitor: run [50468584654](https://github.com/osman748/AI/actions/runs/50468584654), completed with failure.
-- Its public-health-check job failed while checking the frontend/API/catalogue/API contract. This is not proof of database corruption.
-- Do not respond to monitor failure with repeated live retries. Use local/synthetic CI for routine validation and one deliberate manual probe only when operationally necessary.
+- Latest scheduled uptime monitor known from the prior baseline: run [50468584654](https://github.com/osman748/AI/actions/runs/50468584654), completed with failure. Its public-health-check job failed while checking the frontend/API/catalogue/API contract; this is not proof of database corruption.
+- A newer scheduled encrypted-backup run, [50601087805](https://github.com/osman748/AI/actions/runs/50601087805), also failed. The job log summary shows the step **Create and encrypt logical production backup** failed; disposable restore and artifact upload were skipped, and temporary-file cleanup completed. The available job metadata does not expose the underlying step error, so the cause is undetermined. Do not claim that this run produced a usable backup.
+- The backup workflow on `main` still has a weekly schedule and a push trigger in addition to manual dispatch. PR #168's manual-only proposal is not present in the current open-PR list, so it must not be treated as merged or active.
+- Do not respond to monitor or backup failures with repeated live retries. Use local/synthetic CI for routine validation and do not initiate production backup attempts without explicit authorization and a verified no-cost quota path.
 - The production-smoke workflow should remain opt-in/manual, consistent with the existing operational policy.
 
 ## Open work and gates
@@ -48,6 +49,7 @@ No database query, branch restore, migration, connection-string read, routing ch
 - Issue [#176](https://github.com/osman748/AI/issues/176) governs the synthetic-first forensic workbench. Real evidence intake remains prohibited until access, integrity, retention, privacy and independent-review gates pass.
 - Issue [#198](https://github.com/osman748/AI/issues/198) invites community contributions.
 - Open PR [#200](https://github.com/osman748/AI/pull/200) documents safe production health-check limits.
+- This baseline is maintained in draft PR [#201](https://github.com/osman748/AI/pull/201).
 
 ## Rules for the next run
 
@@ -61,4 +63,4 @@ No database query, branch restore, migration, connection-string read, routing ch
 
 ## Verification limits
 
-This snapshot records provider metadata and repository configuration only. It does not reveal secrets, prove which Neon project is referenced by the deployed `DATABASE_URL`, prove remaining provider quota, or establish production recovery readiness.
+This snapshot records provider metadata and repository configuration only. It does not reveal secrets, prove which Neon project is referenced by the deployed `DATABASE_URL`, prove remaining provider quota, or establish production recovery readiness. The failed backup run's underlying step error was not available in the returned job metadata.
