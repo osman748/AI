@@ -1,0 +1,64 @@
+# Nova zero-cost operating baseline — 20 December 2026
+
+This is a dated operational snapshot, not a guarantee of future quota availability. Recheck provider dashboards before any operation that could consume production resources.
+
+## Repository
+
+- Repository: `osman748/AI` (public; preserve its name and visibility).
+- Default branch at review: `main`.
+- Main commit reviewed: `0f0702507edb620b0bfcfeffb7ff93c454959f28`.
+- README reviewed: it describes Nova as free to access during development, unfinished, not accredited, and dependent on qualified review and community contributions.
+
+## Render
+
+- Nova API: `nova-api`, existing Free web service, Frankfurt, one instance, tracking `main`.
+- Nova web: existing static site.
+- No new service, worker, deployment, environment change, or secret operation was performed.
+- The API start command runs migrations, then only performs initial seed/import when the published-course count is zero; routine starts skip the importer when published courses exist.
+- Free web services may sleep. Do not use this service as guaranteed always-on compute.
+
+## Neon
+
+### Active candidate project
+
+- Project: `wandering-rice-17424128` (Nova).
+- Default `production` branch: ready.
+- Observed branch transfer: **5,503,616,228 bytes** (about 5.50 GB), above the previously recorded 5 GB free monthly transfer allowance.
+- Observed logical size: about 49 MB.
+- Other branches observed: a restored backup-verification branch and a pre-release snapshot branch. These are not substitutes for a verified production connection.
+
+### Second Nova project
+
+- Project: `green-poetry-03567433`.
+- Its `production` branch is **archived** as of the latest inspection.
+- It is not an available live fallback. Do not infer readiness from its low historical transfer.
+
+No database query, branch restore, migration, connection-string read, routing change, or billing action was performed during this review.
+
+## GitHub Actions
+
+- Latest scheduled uptime monitor: run [50468584654](https://github.com/osman748/AI/actions/runs/50468584654), completed with failure.
+- Its public-health-check job failed while checking the frontend/API/catalogue/API contract. This is not proof of database corruption.
+- Do not respond to monitor failure with repeated live retries. Use local/synthetic CI for routine validation and one deliberate manual probe only when operationally necessary.
+- The production-smoke workflow should remain opt-in/manual, consistent with the existing operational policy.
+
+## Open work and gates
+
+- Issue [#178](https://github.com/osman748/AI/issues/178) tracks infrastructure, identity, academic and product readiness gaps.
+- Issue [#176](https://github.com/osman748/AI/issues/176) governs the synthetic-first forensic workbench. Real evidence intake remains prohibited until access, integrity, retention, privacy and independent-review gates pass.
+- Issue [#198](https://github.com/osman748/AI/issues/198) invites community contributions.
+- Open PR [#200](https://github.com/osman748/AI/pull/200) documents safe production health-check limits.
+
+## Rules for the next run
+
+1. Do not enable billing, buy quota, start trials, create paid resources, or invoke metered model APIs.
+2. Do not redirect the API to the archived Neon project.
+3. Avoid unnecessary production API/database traffic while the observed transfer exceeds the recorded free allowance.
+4. Do not run production backups/restores or migrations without explicit owner approval.
+5. Continue code, tests, curriculum quality controls and documentation using synthetic/local data and eligible GitHub CI.
+6. Keep external model adapters disabled unless actual no-cost access and no-overage conditions are verified.
+7. Report fresh evidence with dates; do not repeat stale usage numbers as current.
+
+## Verification limits
+
+This snapshot records provider metadata and repository configuration only. It does not reveal secrets, prove which Neon project is referenced by the deployed `DATABASE_URL`, prove remaining provider quota, or establish production recovery readiness.
