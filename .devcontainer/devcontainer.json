@@ -1,0 +1,34 @@
+{
+  "name": "Nova development (free-tier safe)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "remoteUser": "node",
+  "updateRemoteUserUID": true,
+  "forwardPorts": [
+    5173,
+    4000
+  ],
+  "portsAttributes": {
+    "4000": {
+      "label": "Nova API (when configured)",
+      "onAutoForward": "notify"
+    },
+    "5173": {
+      "label": "Nova learner web app",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "Prisma.prisma"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "files.trimTrailingWhitespace": true
+      }
+    }
+  },
+  "postCreateCommand": "npm install --prefix platform/app && npm install --prefix platform/api"
+}
