@@ -64,3 +64,27 @@ No database query, branch restore, migration, connection-string read, routing ch
 ## Verification limits
 
 This snapshot records provider metadata and repository configuration only. It does not reveal secrets, prove which Neon project is referenced by the deployed `DATABASE_URL`, prove remaining provider quota, or establish production recovery readiness. The failed backup run's underlying step error was not available in the returned job metadata.
+
+## Review addendum — 21 December 2026
+
+This addendum records fresh metadata checks; it does not replace the dated 20 December snapshot above.
+
+### Repository and CI
+
+- Default branch remains `main`; latest commit observed remains `0f0702507edb620b0bfcfeffb7ff93c454959f28`.
+- Three standalone issues are open: [#176](https://github.com/osman748/AI/issues/176), [#178](https://github.com/osman748/AI/issues/178), and [#198](https://github.com/osman748/AI/issues/198).
+- Twelve pull requests are open at this inspection, including four Dependabot updates (#185, #28, #56, #32) and the draft operational/curriculum work (#196, #197, #199, #200, #201).
+- The only workflow run returned for the latest main commit was CodeQL run [#50090284373](https://github.com/osman748/AI/actions/runs/50090284373), which completed successfully. This does not establish that the full platform or curriculum CI ran on that commit.
+- PR #197 remains open and draft, but its recorded base SHA is `40b190ef1c2bb7e25639b1dcaf4b22a84ec6269f`, behind the observed main commit. It needs a fresh base comparison and validation before it can be considered current.
+- PRs #199 and #201 are open drafts based on the observed main commit. No PR was merged in this review.
+
+### Render and Neon
+
+- Render still lists Nova API as a Free Frankfurt web service, not suspended, tracking `main`; Nova web remains a static site, not suspended. No Nova background worker or cron service was listed.
+- The API's configured startup command still runs Prisma migrations and conditionally seeds/imports when no published courses exist. This configuration was observed, not changed.
+- Neon organization `Nava` reports the Free plan.
+- Project `wandering-rice-17424128` has a ready default `production` branch. Its recorded branch transfer remains **5,503,616,228 bytes** (about 5.50 GB), above the previously identified 5 GB free monthly transfer allowance; logical size is about 49 MB.
+- Project `green-poetry-03567433` has an archived default `production` branch. It is not a usable fallback.
+- Neon consumption-history endpoints are restricted to higher plans; no paid upgrade or alternate metered query was attempted. The transfer counter is not an invoice, and account-wide billable usage/remaining quota cannot be certified from this metadata.
+
+No production requests, database queries, deployments, migrations, seeds, configuration changes, secret access, billing actions or resource provisioning were performed for this addendum.
