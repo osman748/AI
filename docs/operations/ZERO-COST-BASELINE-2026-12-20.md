@@ -98,7 +98,7 @@ This addendum records fresh read-only connector observations. It supersedes neit
 
 - Repository metadata confirms `osman748/AI` is public, unarchived, and still uses `main` as its default branch. The repository name is unchanged.
 - Three standalone issues are open: [#176](https://github.com/osman748/AI/issues/176), [#178](https://github.com/osman748/AI/issues/178), and [#198](https://github.com/osman748/AI/issues/198).
-- The connected GitHub listing returned seven open pull requests authored by this account: #17, #196, #197, #199, #200, and #201 (the list response included six distinct PRs; it is not a complete repository-wide PR inventory). Do not infer the repository-wide open-PR count from this account-scoped result.
+- The connected GitHub listing returned six open pull requests authored by this account: #17, #196, #197, #199, #200, and #201. This is not a complete repository-wide PR inventory; do not infer the repository-wide open-PR count from this account-scoped result.
 - The latest main commit SHA and a complete latest-main workflow inventory were not exposed by the repository/branch metadata calls in this review. No claim is made that full platform CI is green on the current main head.
 - PR #201 remains open, draft, and reported mergeable. Its head is `1af37e4f63307b99d2155e240982d991de2407b1`; base is `main` at `0f0702507edb620b0bfcfeffb7ff93c454959f28`. This is a metadata comparison, not a substitute for fresh CI.
 
