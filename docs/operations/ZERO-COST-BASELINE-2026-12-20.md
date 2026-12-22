@@ -88,3 +88,36 @@ This addendum records fresh metadata checks; it does not replace the dated 20 De
 - Neon consumption-history endpoints are restricted to higher plans; no paid upgrade or alternate metered query was attempted. The transfer counter is not an invoice, and account-wide billable usage/remaining quota cannot be certified from this metadata.
 
 No production requests, database queries, deployments, migrations, seeds, configuration changes, secret access, billing actions or resource provisioning were performed for this addendum.
+
+
+## Review addendum — 22 December 2026
+
+This addendum records fresh read-only connector observations. It supersedes neither earlier dated measurements nor provider invoices.
+
+### Repository and open work
+
+- Repository metadata confirms `osman748/AI` is public, unarchived, and still uses `main` as its default branch. The repository name is unchanged.
+- Three standalone issues are open: [#176](https://github.com/osman748/AI/issues/176), [#178](https://github.com/osman748/AI/issues/178), and [#198](https://github.com/osman748/AI/issues/198).
+- The connected GitHub listing returned seven open pull requests authored by this account: #17, #196, #197, #199, #200, and #201 (the list response included six distinct PRs; it is not a complete repository-wide PR inventory). Do not infer the repository-wide open-PR count from this account-scoped result.
+- The latest main commit SHA and a complete latest-main workflow inventory were not exposed by the repository/branch metadata calls in this review. No claim is made that full platform CI is green on the current main head.
+- PR #201 remains open, draft, and reported mergeable. Its head is `1af37e4f63307b99d2155e240982d991de2407b1`; base is `main` at `0f0702507edb620b0bfcfeffb7ff93c454959f28`. This is a metadata comparison, not a substitute for fresh CI.
+
+### Render
+
+- Workspace inventory lists `nova-api` as a web service and `nova-web` as a static site. No Nova background worker or cron service appears in the compact inventory.
+- Both services report `not_suspended`. The API is on Render Free in Frankfurt, one instance, tracking `main`, with automatic deploys on commits. The web service is a static site tracking `main`.
+- API readiness is configured at `/api/health/ready`, but no live request was made; current end-to-end readiness is therefore unverified.
+- The observed API start command runs `prisma migrate deploy`, then conditionally seeds/imports only when the published-course count is zero, runs the curriculum audit, and starts the server. This is a production-safety observation; no service setting was changed.
+
+### Neon
+
+- Organization `Nava` reports the Free plan.
+- Project `wandering-rice-17424128` has a ready default production branch `br-royal-credit-bdpabqd1`, logical size 49,111,040 bytes, and recorded transfer 5,503,616,228 bytes. The project metadata says its quota resets on 1 January 2027. This transfer counter remains above the previously recorded 5 GB free monthly allowance; it is not an invoice.
+- The same project has a ready restored verification branch and a ready pre-release snapshot branch. Neither is asserted to be the deployed API's connection target.
+- Project `green-poetry-03567433` has an archived default production branch `br-frosty-darkness-bes4pr2c`; it is not a live fallback.
+- Both project records report zero CPU seconds in the current project summary despite historical branch compute counters. These counters must not be interpreted as a bill or proof of zero total cost.
+- The deployed API's Neon project association and account-wide remaining/billable quota remain unverified. No database query, compute wake-up, branch operation, paid consumption endpoint, or connection-string access was attempted.
+
+### Safety record
+
+No production HTTP request, database query/write, migration, seed, backup, restore, deployment, service configuration change, secret access, billing change, paid resource creation, or external model call was performed. Gemini remains disabled because applicable no-training and zero-overage conditions have not been verified. Continue synthetic/local testing only while the Neon transfer risk remains unresolved.
