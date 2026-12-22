@@ -121,3 +121,43 @@ This addendum records fresh read-only connector observations. It supersedes neit
 ### Safety record
 
 No production HTTP request, database query/write, migration, seed, backup, restore, deployment, service configuration change, secret access, billing change, paid resource creation, or external model call was performed. Gemini remains disabled because applicable no-training and zero-overage conditions have not been verified. Continue synthetic/local testing only while the Neon transfer risk remains unresolved.
+
+
+## Review addendum — 22 December 2026 (08:50 UTC)
+
+This update corrects the 22 December inventory above using repository-wide GitHub API results and fresh Render/Neon metadata. Provider counters are observations, not invoices or a guarantee of remaining free quota.
+
+### Repository and CI
+
+- Repository remains public, unarchived, named `osman748/AI`, with `main` as default. Latest main commit observed: `0f0702507edb620b0bfcfeffb7ff93c454959f28` (Add contributor onboarding guide).
+- README was reread. It currently describes 68 published year-level courses, 1,398 published daily lessons, 1,466 quizzes, 68 assignments and 64 prerequisite edges across nine disciplines. It explicitly says these counts do not establish independent review or accreditation; French and digital-forensics foundations remain unpublished.
+- Three standalone issues remain open: [#176](https://github.com/osman748/AI/issues/176), [#178](https://github.com/osman748/AI/issues/178), [#198](https://github.com/osman748/AI/issues/198).
+- Repository-wide open PR listing returned 15: #204, #203, #202, #201, #200, #199, #197, #196, #185, #56, #32, #28, #26, #25 and #17. #201, #200, #199, #197, #196 and #17 are drafts; dependency updates are non-draft. None was merged in this run.
+- PR #201 remains open/draft/mergeable. Its head is `4d98db2ea0cda330d1e0becc00c09b7eb9b39fdf`; its base is the current `main` SHA above.
+- Recent checks: CodeQL PR run [51009748330](https://github.com/osman748/AI/actions/runs/51009748330) passed; scheduled CodeQL [50838600791](https://github.com/osman748/AI/actions/runs/50838600791) passed; resource-link integrity audit [50811402002](https://github.com/osman748/AI/actions/runs/50811402002) passed. Uptime monitor [50779933855](https://github.com/osman748/AI/actions/runs/50779933855) failed in its single public-health-check step. Its job metadata does not reveal which endpoint assertion failed. No repeat live probes were made.
+- The connected integration cannot read GitHub branch-protection settings: the protection endpoint returned HTTP 403 (resource not accessible by integration). Therefore branch protection is **unverified in this run**; do not infer that it is disabled or enabled from this failed read.
+
+### Render
+
+- Fresh service reads confirm `nova-api` is an existing Free Frankfurt web service (one instance), tracks `main`, auto-deploys on commits, and is not suspended. Its readiness path is `/api/health/ready`.
+- Its configured start command applies Prisma migrations, checks published-course count, and only seeds/imports when that count is zero; routine starts skip the importer when published courses exist, then run the curriculum audit and start the server.
+- `nova-web` remains an existing static site tracking `main`, not suspended.
+- No deployment, HTTP health probe, service-setting change, environment change or secret access was performed. Render Free may sleep and is not always-on compute.
+
+### Neon
+
+- Project `wandering-rice-17424128` has ready default production branch `br-royal-credit-bdpabqd1`, logical size 49,111,040 bytes, and recorded branch transfer 5,503,616,228 bytes. Project metadata lists quota reset at 1 January 2027. This is still above the previously recorded 5 GB free transfer allowance; account-wide billable usage and remaining quota are not established by this metadata.
+- The same project also has ready branches `nova-backup-restore-verification-2026-12-16` and `pre-provisional-curriculum-release-2026-12-15`. They are snapshots/verification branches, not verified application connection targets.
+- Project `green-poetry-03567433` production branch `br-frosty-darkness-bes4pr2c` remains archived. It is not a fallback.
+- No database query, compute wake-up, branch restore, migration, write, routing change, paid consumption-history call or connection-string access was performed.
+
+### Next safe actions
+
+1. Keep routine verification synthetic/local; avoid scheduled live health checks while the database transfer constraint is unresolved.
+2. Investigate the uptime workflow's endpoint assertion from non-sensitive job diagnostics before changing its behavior.
+3. Verify the API's database association through a credential-safe configuration-presence check only; do not reveal values or initiate a database connection.
+4. Review dependency PRs individually against their CI and changelogs; do not merge automatically.
+5. Keep production backup/restore blocked until the failure cause and a genuinely zero-cost quota path are established, and obtain explicit approval before a production drill.
+6. Continue forensic timestamp/provenance work with synthetic records and maintain academic review gates.
+
+No production requests, database operations, migrations, seeds, backups/restores, deployments, secret access, billing changes, paid-resource provisioning or external model calls were performed in this update.
