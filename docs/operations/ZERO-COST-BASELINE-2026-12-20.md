@@ -161,3 +161,37 @@ This update corrects the 22 December inventory above using repository-wide GitHu
 6. Continue forensic timestamp/provenance work with synthetic records and maintain academic review gates.
 
 No production requests, database operations, migrations, seeds, backups/restores, deployments, secret access, billing changes, paid-resource provisioning or external model calls were performed in this update.
+
+
+## Review addendum — 23 December 2026
+
+Fresh read-only checks for this run. This addendum records metadata only; it is not a bill, quota guarantee, or live application health check.
+
+### Repository and CI
+
+- Repository metadata confirms the public, unarchived repository remains `osman748/AI`, with `main` as the default branch.
+- Repository-wide GitHub issue search returned three open standalone issues: #176 (synthetic-first forensic workbench), #178 (production-readiness and academic-review gates), and #198 (community contributions).
+- Repository-wide open-PR search returned 15 pull requests: #204, #203, #202, #201, #200, #199, #197, #196, #185, #56, #32, #28, #26, #25 and #17. Six are the current operational/feature PRs (#196, #197, #199, #200, #201, #17); the remainder are dependency updates. All remain open in the returned search results.
+- PR #201 remains open, draft and reported mergeable. Its base is `main` at `0f0702507edb620b0bfcfeffb7ff93c454959f28`; its current head before this addendum was `f1ea3c47766f405b3ccf985f18e1663d6fdb6f01`.
+- The only workflow run returned for that observed main SHA was CodeQL run [#50090284373](https://github.com/osman748/AI/actions/runs/50090284373). Its JavaScript/TypeScript analysis job completed successfully. No full platform/curriculum CI run was returned for that SHA, and the combined commit-status endpoint returned no status entries. Do not interpret this as full CI green.
+
+### Render
+
+- The workspace service inventory contains Nova API (`srv-dc5qv6k9v7es73blg7gg`, web service) and Nova web (`srv-dc5qv6k9v7es73blg7g0`, static site), plus an unrelated Tiltalk service.
+- Detailed reads report both Nova services as not suspended. The API is the existing Free Frankfurt web service, one instance, tracking `main`, auto-deploy on commits. The website remains a static site tracking `main`.
+- The API start command still runs `prisma migrate deploy`, checks the published-course count, conditionally seeds/imports only when the count is zero, runs the curriculum audit, and starts the server. This is observed service configuration; it was not changed.
+- No HTTP request was made, so current end-to-end readiness remains unverified. No Nova worker or cron service appeared in the inventory.
+
+### Neon
+
+- Project `wandering-rice-17424128` (Nova, Free organization) has ready default production branch `br-royal-credit-bdpabqd1`. Branch metadata reports logical size 49,111,040 bytes and transfer 5,503,616,228 bytes (about 5.50 GB), above the previously identified 5 GB free monthly transfer allowance.
+- It also has ready branches `br-still-silence-bdkuophb` (restored verification snapshot) and `br-soft-bird-bdveqj81` (pre-release snapshot). Neither is asserted to be the deployed API's connection target.
+- Project `green-poetry-03567433` production branch `br-frosty-darkness-bes4pr2c` remains archived. It is not a live fallback.
+- The project metadata lists quota reset at 1 January 2027. The transfer counter is not an invoice; current billable usage and remaining account-wide quota cannot be certified from the available metadata.
+- No Neon consumption-history call, compute wake-up, database query, branch operation, connection-string access or billing action was performed.
+
+### Safety and blockers
+
+No production HTTP request, database query/write, migration, seed, backup/restore, deployment, service-setting change, secret access, billing change, paid resource provisioning or external model call was performed. Gemini remains disabled because applicable no-training and zero-overage terms/settings have not been verified. Continue synthetic/local validation and avoid unnecessary production traffic while the transfer risk remains unresolved.
+
+The issue #178 checklist is the current owner-facing register for Redis/Sentry/support configuration, email verification/MFA, academic review and the authorized backup/restore gate. These require credentials, specialist review, owner decisions or production authorization and were not changed here.
