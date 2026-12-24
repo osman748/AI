@@ -195,3 +195,40 @@ Fresh read-only checks for this run. This addendum records metadata only; it is 
 No production HTTP request, database query/write, migration, seed, backup/restore, deployment, service-setting change, secret access, billing change, paid resource provisioning or external model call was performed. Gemini remains disabled because applicable no-training and zero-overage terms/settings have not been verified. Continue synthetic/local validation and avoid unnecessary production traffic while the transfer risk remains unresolved.
 
 The issue #178 checklist is the current owner-facing register for Redis/Sentry/support configuration, email verification/MFA, academic review and the authorized backup/restore gate. These require credentials, specialist review, owner decisions or production authorization and were not changed here.
+
+
+## Review addendum — 24 December 2026
+
+Fresh read-only checks were completed on 24 December 2026. This addendum records observed provider metadata and GitHub state; it is not a billing statement or production health certification.
+
+### Repository and CI
+
+- Repository metadata confirms `osman748/AI` remains public, unarchived, and named `AI`; default branch is `main`.
+- Main head observed: `0f0702507edb620b0bfcfeffb7ff93c454959f28` (commit dated 17 December 2026: “Add contributor onboarding guide”).
+- The main branch API reports branch protection disabled and no required status checks. This is a direct branch metadata observation; no protection settings were changed.
+- Three standalone issues remain open: [#176](https://github.com/osman748/AI/issues/176), [#178](https://github.com/osman748/AI/issues/178), and [#198](https://github.com/osman748/AI/issues/198).
+- Repository-wide open pull requests: 15 — #204, #203, #202, #201, #200, #199, #197, #196, #185, #56, #32, #28, #26, #25, and #17. Draft feature/operations PRs include #201, #200, #199, #197, #196 and #17. Dependency PRs remain separate review items.
+- Main commit combined status returned no status entries. The latest main push-event workflow inventory returned CodeQL run [#50090284373](https://github.com/osman748/AI/actions/runs/50090284373), which passed. This is not evidence that full platform or curriculum CI ran on this main head.
+- The most recent scheduled uptime monitor returned in the Actions inventory is [#51302349622](https://github.com/osman748/AI/actions/runs/51302349622), completed with failure on 23 December 2026. Its single public-health-check job failed. The workflow on main still contains a daily schedule and a main-branch push trigger; PR #199 proposes removing those triggers but remains open and unmerged. No live request or retry was made in this review.
+- PR #201 remains open, draft, and reported mergeable. Its observed head is `fc7f0ce0c4d8dcd93bd6158ac331a8d96e5edcc5`, based on `main` at the SHA above. No merge was attempted.
+
+### Render
+
+- Workspace `My Workspace` contains `nova-api` and `nova-web`; a separate Tiltalk service is unrelated to Nova.
+- `nova-api` is an existing Free Frankfurt web service, one instance, not suspended, tracking `main`, with automatic deploys on commits. The configured readiness path is `/api/health/ready`.
+- `nova-web` is an existing static site, not suspended, tracking `main`.
+- No Nova background worker or cron service was listed.
+- The API start command runs `prisma migrate deploy`, checks published-course count, conditionally seeds/imports if zero, audits curricula, and starts the server. This configuration was observed only; it was not changed.
+- No live HTTP health check was made. Service metadata does not prove current end-to-end responsiveness.
+
+### Neon
+
+- Organization `Nava` reports the Free plan.
+- Project `wandering-rice-17424128` has ready default production branch `br-royal-credit-bdpabqd1`; logical size is 49,111,040 bytes and recorded branch transfer is 5,503,616,228 bytes. This remains above the previously identified 5 GB free monthly transfer allowance. The project metadata lists a quota reset at 1 January 2027.
+- The primary project also lists ready branches `br-still-silence-bdkuophb` (restored verification snapshot) and `br-soft-bird-bdveqj81` (pre-release snapshot).
+- Project `green-poetry-03567433` has default production branch `br-frosty-darkness-bes4pr2c` in archived state. It is not a live fallback.
+- Transfer counters are not invoices. Exact account-wide billable usage and remaining quota are not available from this Free-plan metadata. The deployed API's specific Neon project/branch association remains unverified; no connection strings or secret values were accessed.
+
+### Safety
+
+No production HTTP requests, database queries or writes, migrations, seeds, backups, restores, deployments, service configuration changes, secret access, billing actions, paid resources, or external model calls were performed for this review. Gemini remains disabled because applicable provider no-training and zero-overage conditions have not been verified. Continue synthetic/local validation while the transfer risk remains unresolved.
