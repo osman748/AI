@@ -89,7 +89,6 @@ This addendum records fresh metadata checks; it does not replace the dated 20 De
 
 No production requests, database queries, deployments, migrations, seeds, configuration changes, secret access, billing actions or resource provisioning were performed for this addendum.
 
-
 ## Review addendum — 22 December 2026
 
 This addendum records fresh read-only connector observations. It supersedes neither earlier dated measurements nor provider invoices.
@@ -122,7 +121,6 @@ This addendum records fresh read-only connector observations. It supersedes neit
 
 No production HTTP request, database query/write, migration, seed, backup, restore, deployment, service configuration change, secret access, billing change, paid resource creation, or external model call was performed. Gemini remains disabled because applicable no-training and zero-overage conditions have not been verified. Continue synthetic/local testing only while the Neon transfer risk remains unresolved.
 
-
 ## Review addendum — 22 December 2026 (08:50 UTC)
 
 This update corrects the 22 December inventory above using repository-wide GitHub API results and fresh Render/Neon metadata. Provider counters are observations, not invoices or a guarantee of remaining free quota.
@@ -146,7 +144,7 @@ This update corrects the 22 December inventory above using repository-wide GitHu
 
 ### Neon
 
-- Project `wandering-rice-17424128` has ready default production branch `br-royal-credit-bdpabqd1`, logical size 49,111,040 bytes, and recorded branch transfer 5,503,616,228 bytes. Project metadata lists quota reset at 1 January 2027. This is still above the previously recorded 5 GB free transfer allowance; account-wide billable usage and remaining quota are not established by this metadata.
+- Project `wandering-rice-17424128` has ready default production branch `br-royal-credit-bdpabqd1`, logical size 49,111,040 bytes, and recorded transfer 5,503,616,228 bytes. Project metadata lists quota reset at 1 January 2027. This is still above the previously recorded 5 GB free monthly transfer allowance; account-wide billable usage and remaining quota are not established by this metadata.
 - The same project also has ready branches `nova-backup-restore-verification-2026-12-16` and `pre-provisional-curriculum-release-2026-12-15`. They are snapshots/verification branches, not verified application connection targets.
 - Project `green-poetry-03567433` production branch `br-frosty-darkness-bes4pr2c` remains archived. It is not a fallback.
 - No database query, compute wake-up, branch restore, migration, write, routing change, paid consumption-history call or connection-string access was performed.
@@ -161,7 +159,6 @@ This update corrects the 22 December inventory above using repository-wide GitHu
 6. Continue forensic timestamp/provenance work with synthetic records and maintain academic review gates.
 
 No production requests, database operations, migrations, seeds, backups/restores, deployments, secret access, billing changes, paid-resource provisioning or external model calls were performed in this update.
-
 
 ## Review addendum — 23 December 2026
 
@@ -195,7 +192,6 @@ Fresh read-only checks for this run. This addendum records metadata only; it is 
 No production HTTP request, database query/write, migration, seed, backup/restore, deployment, service-setting change, secret access, billing change, paid resource provisioning or external model call was performed. Gemini remains disabled because applicable no-training and zero-overage terms/settings have not been verified. Continue synthetic/local validation and avoid unnecessary production traffic while the transfer risk remains unresolved.
 
 The issue #178 checklist is the current owner-facing register for Redis/Sentry/support configuration, email verification/MFA, academic review and the authorized backup/restore gate. These require credentials, specialist review, owner decisions or production authorization and were not changed here.
-
 
 ## Review addendum — 24 December 2026
 
@@ -232,3 +228,43 @@ Fresh read-only checks were completed on 24 December 2026. This addendum records
 ### Safety
 
 No production HTTP requests, database queries or writes, migrations, seeds, backups, restores, deployments, service configuration changes, secret access, billing actions, paid resources, or external model calls were performed for this review. Gemini remains disabled because applicable provider no-training and zero-overage conditions have not been verified. Continue synthetic/local validation while the transfer risk remains unresolved.
+
+## Review addendum — 25 December 2026
+
+Fresh read-only checks were completed on 25 December 2026. This is a metadata snapshot, not an invoice, quota guarantee, or end-to-end production health certification.
+
+### Repository and open work
+
+- Repository metadata confirms `osman748/AI` remains public, unarchived, and named `AI`; default branch is `main`.
+- The latest commit search returned `0f0702507edb620b0bfcfeffb7ff93c454959f28` (17 December 2026, “Add contributor onboarding guide”) as the newest observed repository commit. No newer main commit was returned.
+- Repository-wide standalone issue search returned three open issues: [#176](https://github.com/osman748/AI/issues/176), [#178](https://github.com/osman748/AI/issues/178), and [#198](https://github.com/osman748/AI/issues/198). Issue #178 confirms outstanding Redis and Sentry configuration, support forwarding, email-verification decision, MFA design, qualified academic reviews across nine disciplines, and an owner-authorized production backup/restore gate. No credentials or owner authorization were supplied or used.
+- The connected GitHub PR listing returned six open PRs authored by the connected account: #17, #196, #197, #199, #200, and #201. This is account-scoped, not a complete repository-wide open-PR inventory; no total repository-wide count is asserted.
+- PR #201 is open, draft, not merged, and currently reported mergeable. Its base is `main` at `0f0702507edb620b0bfcfeffb7ff93c454959f28`; its observed head before this addendum is `953e4a6d6c7be02b9af7d2e88d51e739c1e4ca3f`.
+- Main combined commit status returned no status entries. The only push-event workflow run returned for the observed main SHA was CodeQL [#50090284373](https://github.com/osman748/AI/actions/runs/50090284373), completed successfully. This is not full platform or curriculum CI evidence.
+- PR #201's observed head had CodeQL run [#51547849185](https://github.com/osman748/AI/actions/runs/51547849185), completed successfully. No full platform/curriculum workflow run was returned for that head.
+
+### Render
+
+- Workspace inventory contains `nova-api` (existing web service) and `nova-web` (existing static site), plus unrelated Tiltalk. No Nova background worker or cron service appears.
+- Detailed service metadata reports Nova API and web as `not_suspended`. API remains Render Free, Frankfurt, one instance, tracks `main`, automatic deploy on commits. Web remains a static site tracking `main`.
+- The API start command runs `prisma migrate deploy`, checks the published-course count, runs initial seed and curriculum import only if the count is zero, then audits curricula and starts the server. This is observed configuration, not changed.
+- No production HTTP request was made; current end-to-end readiness remains unverified. No deployment, service configuration change, or secret access occurred.
+
+### Neon
+
+- Organization `Nava` reports the Free plan. Both project metadata records show the consumption period 1–31 December 2026 and quota reset at 1 January 2027.
+- Project `wandering-rice-17424128` reports current project transfer of **5,503,620,717 bytes** (about 5.50 GB), compute time 43,905 seconds, and active time 172,336 seconds. Its default endpoint settings show autoscaling 0.25–2 CU and zero-second suspend timeout. Prior branch inspection identified its default production branch as ready, logical size about 49 MB. Transfer remains above the previously identified 5 GB free monthly allowance.
+- Project `green-poetry-03567433` reports transfer of **5,825 bytes**, compute time 1,005 seconds, and active time 2,996 seconds. Earlier branch inspection found its default production branch archived; the project-level summary alone does not establish a usable fallback.
+- Transfer and compute counters are provider usage metrics, not invoices. Account-wide remaining quota and exact billable usage are not certified by this metadata. No consumption-history premium endpoint, database query, compute wake-up, branch operation, connection-string read, or billing action was attempted.
+- The API's exact Neon project/branch association remains unverified. No secret values were accessed.
+
+### Safety and validation
+
+- No paid API, paid trial, paid resource, billing activation, card verification, or new metered service was used.
+- No production database read/write, migration, seed, backup/restore, deployment, or service configuration change was performed.
+- No production secrets were accessed.
+- No external model inference was used; Gemini remains disabled pending explicit verification of provider no-training/product-improvement terms and $0/no-overage conditions.
+- No new production HTTP probes were made.
+- The only code-hosting change in this run is this documentation addendum on the existing dedicated branch. Application tests are not applicable to documentation; the updated file was fetched and content-verified. New workflow validation is not yet available.
+
+Continue using synthetic/local tests, avoid unnecessary production traffic while transfer usage exceeds the recorded free allowance, and keep owner-authorized backup, credentials, external academic review, Redis/Sentry provisioning, MFA and support configuration as explicit blockers.
