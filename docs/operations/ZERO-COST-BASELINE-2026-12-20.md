@@ -268,3 +268,45 @@ Fresh read-only checks were completed on 25 December 2026. This is a metadata sn
 - The only code-hosting change in this run is this documentation addendum on the existing dedicated branch. Application tests are not applicable to documentation; the updated file was fetched and content-verified. New workflow validation is not yet available.
 
 Continue using synthetic/local tests, avoid unnecessary production traffic while transfer usage exceeds the recorded free allowance, and keep owner-authorized backup, credentials, external academic review, Redis/Sentry provisioning, MFA and support configuration as explicit blockers.
+
+
+## Review addendum — 25 December 2026 (fresh connector and public-documentation check)
+
+This addendum corrects interpretation of historical Neon transfer figures. It is a metadata-only review, not a live connectivity test, invoice, remaining-quota statement, or production recovery certification.
+
+### GitHub
+
+- Repository metadata confirms `osman748/AI` is public, unarchived, and still defaults to `main`. README was fetched and reviewed.
+- README describes Nova as free during development, unfinished, not accredited, and needing qualified academic review. It documents 68 published year-level courses across nine disciplines, 1,398 lessons, 1,466 quizzes, 68 assignments and 64 prerequisite edges. These are README figures, not a fresh production audit.
+- Open standalone issues returned: #176 (synthetic-first forensic workbench), #178 (production-readiness and academic gates), and #198 (community contributions).
+- PR #201 remains open, draft, unmerged and currently reports mergeable. Base is `main` at `0f0702507edb620b0bfcfeffb7ff93c454959f28`; head at inspection was `85c3f37b65cbf81dd56fefa16d554a2f91d24791`.
+- For that main commit, the only push-event workflow returned was CodeQL [#50090284373](https://github.com/osman748/AI/actions/runs/50090284373), successful. For PR #201's observed head, the only pull-request workflow returned was CodeQL [#51756473356](https://github.com/osman748/AI/actions/runs/51756473356), successful. These results do not establish a full application, curriculum, or end-to-end test matrix.
+- No PR was merged. No branch-protection change was made.
+
+### Render
+
+- Workspace service inventory lists `nova-api` (web service), `nova-web` (static site), and unrelated `Tiltalk`. No Nova background worker or cron service was listed.
+- Detailed metadata: `nova-api` is the existing Free Frankfurt web service, one instance, tracking `main`, auto-deploy on commits, reported not suspended; readiness path is `/api/health/ready`. Its start command runs Prisma migrations, conditionally seeds/imports only if published-course count is zero, audits curricula, then starts the API.
+- `nova-web` is the existing static site, tracking `main`, reported not suspended.
+- No HTTP probe, deployment, service edit, environment-variable read, or secret operation was performed. Render Free web compute may sleep and is not guaranteed always-on.
+
+### Neon — corrected interpretation
+
+- Organization metadata reports the Free plan. Primary project: `wandering-rice-17424128`; secondary project: `green-poetry-03567433`.
+- A fresh direct read of primary production branch `br-royal-credit-bdpabqd1` reports branch state `ready`, logical size 49,111,040 bytes, and this branch record's `data_transfer_bytes` field as 0. The project summary reports active time 172,336 seconds, CPU used 0 seconds, and quota reset at 2027-01-01. These fields do not provide a reliable current monthly network-transfer total or prove remaining quota.
+- A fresh read of the primary branch's compute endpoint reports `current_state: idle`, with `suspended_at: 2026-12-17T06:50:16Z`, and a zero-second suspend timeout. This is consistent with Neon Free's normal scale-to-zero behavior; it does **not**, by itself, prove quota suspension or database connectivity.
+- The secondary project's default production branch `br-frosty-darkness-bes4pr2c` is directly confirmed `archived` (logical size 32,505,856 bytes). It is not a usable fallback.
+- Earlier dated records contained a transfer figure above the nominal Free allowance. Do not present that historical counter as a fresh current-period measurement. Neon documents 5 GB public network transfer per project per month on Free and states that exhausting a Free project's transfer or compute allowance suspends compute. Free compute also scales to zero after inactivity. Sources: [Free plan quotas](https://neon.com/faqs/free-plan-limits-and-quotas), [Neon plans](https://neon.com/docs/introduction/plans), [inactive project suspension](https://neon.com/faqs/does-neon-pause-inactive-projects).
+- The connected Neon Free-plan API does not expose paid-plan consumption history. Exact current monthly transfer consumption and whether the primary project is quota-suspended remain unverified. Do not wake compute, query production, restore snapshots, change routing, or upgrade to obtain this information.
+
+### Zero-cost boundary and blockers
+
+- GitHub Actions public-repository standard runners remain the preferred CI path; use no larger/self-hosted paid runners or metered external services. Official billing guidance: https://docs.github.com/en/actions/concepts/billing-and-usage
+- No paid trial, upgrade, billing activation, paid resource, external model API, production request, database query/write, migration, backup/restore, deployment, or secret access/change occurred.
+- The deployed API's exact Neon project/branch association is still unverified without reading secret values or making a database connection.
+- Production backup remains blocked: the prior production logical-backup workflow failed, and its synthetic CI restore test is not a production recovery artifact. Do not retry a production backup/restore without owner authorization and a verified no-cost quota path.
+- Learner-facing authenticated file upload/download acceptance, support-email delivery, email-verification rollout, MFA, Redis/Sentry configuration, and independent academic reviews across all nine disciplines remain outstanding. Do not provision integrations until their genuinely free, no-overage terms are verified.
+
+### Next safe task
+
+Inspect the backup workflow source and non-sensitive failed job-step diagnostics only; add a synthetic failure-path test if a code-level defect can be isolated without touching production. Continue synthetic timestamp/provenance tests for issue #176. Keep all real forensic evidence intake disabled until the documented independent security, privacy and practitioner-review gates pass.
