@@ -310,3 +310,35 @@ This addendum corrects interpretation of historical Neon transfer figures. It is
 ### Next safe task
 
 Inspect the backup workflow source and non-sensitive failed job-step diagnostics only; add a synthetic failure-path test if a code-level defect can be isolated without touching production. Continue synthetic timestamp/provenance tests for issue #176. Keep all real forensic evidence intake disabled until the documented independent security, privacy and practitioner-review gates pass.
+
+
+## Review addendum — 26 December 2026 (fresh project-level quota verification)
+
+This addendum uses the Neon project-details endpoint, which is available on the Free plan. It supersedes any earlier statement that current transfer could not be read from Free-plan metadata. It remains a provider usage counter, not an invoice.
+
+### Neon Free allowance and current-period usage
+
+- Neon’s official Free-plan FAQ, last updated 7 December 2026, specifies **5 GB of public network transfer per project per month**, shared by Postgres, Object Storage and Neon Functions. It is a per-project limit, not an account-wide pool.
+- The same official documentation states that when a Free project exhausts its network-transfer allowance, its compute is suspended until the next monthly period or an upgrade; connections drop and new connections cannot open. Neon states that Free-plan overages are not billed and data is not deleted.
+- Fresh `describe_project` metadata for `wandering-rice-17424128` reports the current period as **1 December 2026 through 1 January 2027** and `data_transfer_bytes = 5,503,620,717` (about 5.50 GB). This exceeds the published 5 GB allowance. Treat this project as at quota/suspension risk; do not assume production database connectivity from the branch state alone.
+- The same endpoint reports `compute_time_seconds = 43,905`, `active_time_seconds = 172,336`, and `cpu_used_sec = 0`. These are separate provider metrics and do not override the transfer-limit result.
+- Fresh metadata for `green-poetry-03567433` reports 5,825 bytes transfer for the same period, but its default production branch was separately confirmed archived. It is not a live fallback.
+- The primary project's branch-list response reports zero in the branch-level `data_transfer_bytes` fields, while the project-details response reports 5,503,620,717 bytes. Use the project-level value for the project quota assessment; do not infer project-wide transfer from the branch-list projection.
+- The actual current compute suspension/connectivity state was not independently tested. No database connection, compute wake-up, query, backup, restore, branch operation, upgrade or billing action was performed.
+
+Official sources:
+- [Neon Free plan limits and quotas](https://neon.com/faqs/free-plan-limits-and-quotas) (last updated 7 December 2026).
+- [Neon network transfer documentation](https://neon.com/docs/introduction/network-transfer) (last updated 7 December 2026).
+
+### Repository, CI and Render review — 26 December 2026
+
+- Repository remains public, unarchived, and named `osman748/AI`; default branch is `main`. Latest observed main commit remains `0f0702507edb620b0bfcfeffb7ff93c454959f28` (17 December 2026).
+- Repository-wide search returned three open standalone issues: #176, #178 and #198; and 15 open PRs: #201, #204, #203, #202, #185, #28, #56, #32, #200, #199, #197, #196, #26, #25 and #17.
+- Main's only returned push-event workflow is CodeQL [run #50090284373](https://github.com/osman748/AI/actions/runs/50090284373), successful. The combined commit-status endpoint returned no status entries; no full main-branch platform/curriculum CI pass is established.
+- PR #201 remains open, draft and unmerged. Its current head before this addendum was `b11c2c053adc123db6d4b381fda9b38c9d77919d`; its only returned pull-request workflow was CodeQL [run #51757094562](https://github.com/osman748/AI/actions/runs/51757094562), successful. This is security analysis, not the full application test matrix.
+- Render metadata reports `nova-api` as the existing Free Frankfurt web service, one instance, tracking `main`, not suspended; `nova-web` is the existing static site, not suspended. The API startup command still runs Prisma migrations and conditionally seeds/imports when no published courses exist. No service configuration was changed.
+- No Nova background worker or cron service appears in the Render inventory. No HTTP probe was made, so live API readiness is unverified.
+
+### Zero-cost response
+
+Do not upgrade Neon, enable billing, provision a replacement database, or route production to the archived secondary project. Keep the API/database untouched and avoid production requests while the primary project is over its Free transfer allowance. Continue synthetic/local development and tests. A production recovery/export, migration or database switch requires explicit owner authorization and a verified no-cost path; none was attempted in this review.
