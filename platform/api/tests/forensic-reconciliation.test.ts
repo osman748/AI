@@ -56,3 +56,30 @@ test("compares Date values by instant instead of treating all Date objects as em
   );
   assert.deepEqual(result.fieldDifferences.map(({ id }) => id), ["different-instant", "invalid-date"]);
 });
+
+
+test("reconciliation is deterministic and does not mutate source or parser records", () => {
+  const source = [
+    { id: "z", value: { nested: [3, 2, 1] } },
+    { id: "a", value: "source-a" },
+    { id: "m", value: "source-m" }
+  ];
+  const parsed = [
+    { id: "m", value: "parsed-m" },
+    { id: "a", value: "parsed-a" },
+    { id: "extra-z", value: true },
+    { id: "extra-b", value: true }
+  ];
+  const sourceBefore = structuredClone(source);
+  const parsedBefore = structuredClone(parsed);
+
+  const first = reconcileRecords(source, parsed);
+  const second = reconcileRecords(source, parsed);
+
+  assert.deepEqual(first, second);
+  assert.deepEqual(first.missingFromParser, ["z"]);
+  assert.deepEqual(first.extraInParser, ["extra-b", "extra-z"]);
+  assert.deepEqual(first.fieldDifferences.map(({ id }) => id), ["a", "m"]);
+  assert.deepEqual(source, sourceBefore);
+  assert.deepEqual(parsed, parsedBefore);
+});
