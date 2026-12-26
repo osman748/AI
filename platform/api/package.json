@@ -22,7 +22,8 @@
     "db:audit-curricula": "tsx prisma/audit-published-curricula.ts",
     "db:seed-course-resources": "tsx prisma/seed-course-resources.ts",
     "test:course-resources": "tsx --test tests/course-resources.test.ts",
-    "test:bible-studies": "tsx --test tests/bible-studies.test.ts"
+    "test:bible-studies": "tsx --test tests/bible-studies.test.ts",
+    "test:forensics": "tsx --test tests/forensic-reconciliation.test.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.850.0",
