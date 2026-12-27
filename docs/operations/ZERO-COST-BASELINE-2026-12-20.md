@@ -342,3 +342,40 @@ Official sources:
 ### Zero-cost response
 
 Do not upgrade Neon, enable billing, provision a replacement database, or route production to the archived secondary project. Keep the API/database untouched and avoid production requests while the primary project is over its Free transfer allowance. Continue synthetic/local development and tests. A production recovery/export, migration or database switch requires explicit owner authorization and a verified no-cost path; none was attempted in this review.
+
+
+## Review addendum — 27 December 2026 (backup failure cause established)
+
+This review used read-only GitHub, Render and Neon metadata plus existing workflow logs. No production endpoint was contacted and no backup was retried.
+
+### Repository and CI
+
+- Repository `osman748/AI` remains public, unarchived, and named unchanged; default branch is `main` at `0f0702507edb620b0bfcfeffb7ff93c454959f28` (17 December 2026, “Add contributor onboarding guide”).
+- Three standalone issues remain open: [#176](https://github.com/osman748/AI/issues/176), [#178](https://github.com/osman748/AI/issues/178), and [#198](https://github.com/osman748/AI/issues/198).
+- Repository-wide search returned 15 open PRs: #196, #201, #204, #203, #202, #185, #28, #56, #32, #200, #199, #197, #26, #25 and #17. PR #201 remains open, draft and unmerged; its head before this addendum was `5f256045cde4dcff4d89de74dcdcc3a0957b0480`.
+- Main's only returned push workflow is CodeQL [#50090284373](https://github.com/osman748/AI/actions/runs/50090284373), successful. The combined commit-status endpoint returned no status entries. This is not a full platform/curriculum CI pass.
+
+### Backup failure — root cause now visible
+
+- Existing weekly backup run [#50601087805](https://github.com/osman748/AI/actions/runs/50601087805) failed in “Create and encrypt logical production backup”; disposable restore and artifact upload were skipped.
+- Read-only job logs show `pg_dump` was rejected by Neon with: “Your account or project has exceeded the quota. Upgrade your plan to increase limits.” No passphrase, database URL, or secret value is reproduced here.
+- The logged database endpoint's Neon proxy region/host suffix maps to the primary Nova project's `c-8.us-east-2.aws.neon.tech` proxy host. This provides evidence that the backup workflow targets primary project `wandering-rice-17424128`; it does not independently prove the exact branch mapping or current connectivity.
+- This establishes a quota rejection as the cause of that backup attempt's failure, not a dump-format, encryption, disposable-restore, or artifact-upload defect. No usable backup was produced by that run. Do not retry until after the reset and an explicitly verified no-cost path; no retry was made.
+
+### Neon project state and official limits
+
+- Organization `Nava` reports Free. Primary project `wandering-rice-17424128` reports current period 1 December 2026–1 January 2027 and project-level transfer of **5,503,620,717 bytes**, above the official 5 GB/project/month Free allowance. The production branch metadata says `ready`, which does not override a project-level quota restriction or prove connections succeed.
+- Secondary project `green-poetry-03567433` reports 5,825 bytes transfer, but its only production branch is archived; it is not a fallback.
+- Neon documents that Free projects exhausting transfer have compute suspended until the next period; Free overages are not billed. Sources: [Free plan limits](https://neon.com/faqs/free-plan-limits-and-quotas) and [network transfer](https://neon.com/docs/introduction/network-transfer), searched 27 December 2026.
+
+### Render
+
+- Current workspace inventory lists `nova-api` (Free Frankfurt web service, one instance, tracks `main`, not suspended) and `nova-web` (static site, not suspended), plus unrelated Tiltalk. No Nova worker or cron service appears.
+- API startup configuration still runs Prisma migrations and conditional initial seeding/import; it was inspected, not changed. No production HTTP request was made, so live readiness is unverified.
+- Render's current Free-tier documentation says Free web services spin down after 15 minutes of inactivity and restart on a subsequent request; static sites do not use the free web-service instance-hour pool. Source: [Render Free](https://render.com/docs/free), searched 27 December 2026.
+
+### Safe response and blockers
+
+- Do not upgrade Neon, change billing, route to the archived project, wake compute, retry production backup, run migrations/seeds, deploy, or change service settings.
+- Continue synthetic/local validation. Reassess only after the documented 1 January 2027 quota reset, without assuming a successful backup until a separately authorized and quota-safe recovery procedure is completed.
+- No production data/schema change, secret access, paid service, external model call, deployment, or merge occurred in this review.
