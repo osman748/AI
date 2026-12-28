@@ -379,3 +379,38 @@ This review used read-only GitHub, Render and Neon metadata plus existing workfl
 - Do not upgrade Neon, change billing, route to the archived project, wake compute, retry production backup, run migrations/seeds, deploy, or change service settings.
 - Continue synthetic/local validation. Reassess only after the documented 1 January 2027 quota reset, without assuming a successful backup until a separately authorized and quota-safe recovery procedure is completed.
 - No production data/schema change, secret access, paid service, external model call, deployment, or merge occurred in this review.
+
+
+## Review addendum — 28 December 2026
+
+This is a fresh metadata-only review plus public provider-documentation search. It does not establish live application availability, a production recovery artifact, an invoice, or remaining account quota.
+
+### GitHub repository, issues, PRs and CI
+
+- Repository metadata confirms `osman748/AI` remains public and unarchived, with `main` as the default branch. Latest commit search still returns `0f0702507edb620b0bfcfeffb7ff93c454959f28` as the newest repository commit; no newer main commit was returned.
+- Repository-wide open-issue search returns three standalone issues: [#176](https://github.com/osman748/AI/issues/176), [#178](https://github.com/osman748/AI/issues/178), and [#198](https://github.com/osman748/AI/issues/198).
+- Repository-wide open-PR search returns 15 PRs: #201, #196, #204, #203, #202, #185, #28, #56, #32, #200, #199, #197, #26, #25 and #17. PR #201 remains open, draft, unmerged and reported mergeable; its base is `main` at `0f0702507edb620b0bfcfeffb7ff93c454959f28`.
+- The only push-event workflow returned for main is CodeQL [#50090284373](https://github.com/osman748/AI/actions/runs/50090284373), completed successfully. The combined status endpoint returned no status entries. This is not evidence of a full platform/curriculum test matrix.
+- PR #201's observed head before this addendum was `a0934ef1d516ec8c2d4f29ebfdd1b34aa31e6a9a`; its returned pull-request workflow was CodeQL [#52082847593](https://github.com/osman748/AI/actions/runs/52082847593), completed successfully. This is security-analysis evidence only, not a full application test pass.
+
+### Render
+
+- Current workspace inventory lists `nova-api` (web service) and `nova-web` (static site), plus unrelated Tiltalk. No Nova background worker or cron service appears.
+- Detailed metadata reports both Nova services `not_suspended`. API remains on the Free plan in Frankfurt, one instance, tracks `main`, and auto-deploys on commits. Web remains a static site tracking `main`.
+- API start configuration still invokes Prisma migrations and conditionally runs initial seed/import only if the published-course count is zero, then audits curricula and starts the server. No service configuration was changed.
+- No production HTTP probe was made; current API readiness and learner-facing end-to-end availability remain unverified. Render's public Free-tier documentation says Free web services spin down after 15 minutes without inbound traffic. Source: [Render Free documentation](https://render.com/docs/free), searched 28 December 2026.
+
+### Neon
+
+- Fresh project metadata for primary Nova project `wandering-rice-17424128` reports period 1 December 2026–1 January 2027, project-level `data_transfer_bytes = 5,503,620,717`, compute time 43,905 seconds, active time 172,336 seconds, and quota reset at 1 January 2027.
+- Its default production branch `br-royal-credit-bdpabqd1` is reported `ready`, logical size 49,111,040 bytes. Two other branches remain ready: restored verification branch `br-still-silence-bdkuophb` and pre-release snapshot `br-soft-bird-bdveqj81`. Neither is established as a safe production failover.
+- Secondary project `green-poetry-03567433` reports 5,825 bytes transfer, but its default production branch `br-frosty-darkness-bes4pr2c` remains `archived`; it is not a live fallback.
+- Neon public documentation searched 28 December confirms the Free allowance is 5 GB public network transfer per project per month and that exhausting Free transfer suspends compute until reset (or upgrade). Sources: [Neon Free plan limits](https://neon.com/faqs/free-plan-limits-and-quotas) and [network transfer](https://neon.com/docs/introduction/network-transfer).
+- The primary project's project-level transfer counter remains above the nominal allowance. It is a usage counter, not an invoice. Branch-list transfer fields report zero and must not be substituted for the project-level metric. Do not infer connectivity solely from branch state `ready`; no connection, compute wake-up, SQL, backup, restore, or routing change was attempted.
+
+### Safety and next work
+
+- No paid API, trial, resource, billing activation, card verification, secret access, production request, database query/write, migration, seed, backup/restore, deployment, or service configuration change occurred.
+- Gemini remains disabled; no external model inference was used.
+- Continue synthetic/local validation and avoid unnecessary production traffic while the primary project's transfer is over its documented Free allowance. Reassess after the 1 January 2027 reset, without assuming the database or backup is healthy until separately verified through an authorized zero-cost path.
+- Outstanding blockers include reliable production database connectivity/recovery, full application and curriculum CI evidence, authenticated learner upload/download acceptance, support-email delivery, identity hardening, and qualified academic review across all nine disciplines.
