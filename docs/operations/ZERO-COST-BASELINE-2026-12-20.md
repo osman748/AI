@@ -414,3 +414,50 @@ This is a fresh metadata-only review plus public provider-documentation search. 
 - Gemini remains disabled; no external model inference was used.
 - Continue synthetic/local validation and avoid unnecessary production traffic while the primary project's transfer is over its documented Free allowance. Reassess after the 1 January 2027 reset, without assuming the database or backup is healthy until separately verified through an authorized zero-cost path.
 - Outstanding blockers include reliable production database connectivity/recovery, full application and curriculum CI evidence, authenticated learner upload/download acceptance, support-email delivery, identity hardening, and qualified academic review across all nine disciplines.
+
+
+## Review addendum — 28 December 2026 (Render startup failure diagnosis)
+
+This run repeated the required repository, README, issue/PR, CI, Render and Neon review and searched current official provider documentation. Only metadata and service logs were read; no production HTTP request or database connection was made.
+
+### Repository and CI
+
+- Repository remains public, named `osman748/AI`, with `main` as default. The newest commit returned by repository commit search remains `0f0702507edb620b0bfcfeffb7ff93c454959f28` (17 December 2026).
+- README still describes Nova as free during development, unfinished, not accredited, and requiring qualified subject-matter review. It documents 9 disciplines, 68 published courses, 1,398 lessons, 1,466 quizzes, 68 assignments and 64 prerequisite edges; these are documentation figures, not a new production database audit.
+- Standalone open issues returned: #176 (synthetic-first forensic workbench), #178 (production-readiness and academic-review gates), and #198 (community contributions).
+- The repository-wide pull-request search did not return a reliable PR-only inventory in this connector response; no new complete PR count is claimed. Existing operational PRs #196, #197, #199, #200 and #201 remain the known review targets from prior repository evidence. No PR was merged.
+- The only push-event workflow returned for current `main` was CodeQL run [#50090284373](https://github.com/osman748/AI/actions/runs/50090284373), completed successfully. This is not a full application/curriculum CI pass.
+
+### Render — root cause evidence
+
+- Workspace inventory confirms `nova-api` is the existing Free Frankfurt web service (one instance, tracking `main`) and `nova-web` is the existing static site. Both report not suspended. No Nova worker or cron service was listed.
+- Read-only Render event history shows repeated `server_failed` events for `nova-api` from 22–27 December 2026. Events report `nonZeroExit: 1`, not eviction.
+- Application logs for 27 December show the API startup command repeatedly invoking Prisma migration deployment and receiving Prisma error **P1001: cannot reach database server**. The command then logs “Migration lock is busy” and retries. That message is misleading for P1001: the observed failure is database reachability, not evidence of a migration-lock conflict.
+- The log output identifies the Prisma datasource as PostgreSQL `neondb` in the primary Nova Neon proxy region. No credential, connection string, password or secret value was accessed or recorded.
+- The configured startup script in `render.yaml` retries every failed `prisma migrate deploy` result under the same “migration lock is busy” message. This conflates connection failures with migration-lock contention and can spend startup time retrying while the database is unreachable.
+- No startup-command change was made. Altering production migration/startup behavior requires careful code review and isolated tests; no production deployment is authorized.
+
+### Neon — current metadata and limits
+
+- Primary project `wandering-rice-17424128` remains in the connected Free organization; its default production branch `br-royal-credit-bdpabqd1` reports `ready`, logical size 49,111,040 bytes, and branch-projection transfer zero. Branch-level zero is not the project-wide monthly usage counter.
+- The project summary still reports quota reset at 1 January 2027 and last activity 17 December 2026. It does not expose a reliable current monthly transfer figure in the Free-plan project listing. Prior project-level metadata on 26–27 December recorded 5,503,620,717 bytes for 1–31 December, above the published 5 GB allowance; that historical measurement remains the strongest available quota evidence, not a fresh invoice or current connectivity test.
+- Secondary project `green-poetry-03567433` has an archived default production branch `br-frosty-darkness-bes4pr2c`; it is not a fallback.
+- Do not call paid-plan consumption-history endpoints, wake compute, query production, restore branches, change routing, retry backups, or upgrade.
+
+### Current official zero-cost constraints checked 28 December 2026
+
+- Neon Free: 100 CU-hours/project/month, 1 GB Postgres storage/project, and 5 GB public network transfer/project/month. Exhausting Free public transfer suspends compute until the period resets; Free overages are not billed. Sources: [Neon plans](https://neon.com/docs/introduction/plans), [Free-plan quotas](https://neon.com/faqs/free-plan-limits-and-quotas).
+- Render Free web services sleep after 15 minutes without inbound traffic and take about a minute to wake. Source: [Render Free](https://render.com/docs/free).
+- Standard GitHub-hosted runners remain free for public repositories. Source: [GitHub Actions billing and usage](https://docs.github.com/en/actions/concepts/billing-and-usage).
+
+### Next safe engineering task
+
+1. Add a synthetic shell-level regression test for the Render startup wrapper so database-unreachable errors (Prisma P1001) are not reported as migration-lock contention. Keep the test isolated from production credentials and databases.
+2. Review whether retry policy should distinguish transient lock contention from connectivity/configuration failures; do not change the production start command until the behavior is tested and reviewed.
+3. After the Neon quota reset, verify service recovery only through a controlled, owner-authorized, no-cost path. Do not assume the reset alone restores API readiness.
+4. Keep deployed smoke checks opt-in/manual while Neon availability is unresolved. Continue local/synthetic CI and the issue #176 forensic test work.
+5. Continue learner file acceptance and academic review work without using production database traffic.
+
+### Safety record
+
+No production request, SQL query, migration, seed, backup, restore, branch operation, compute wake-up, service restart, deployment, configuration change, secret access/change, billing action, paid resource, metered model call, or PR merge occurred. The durable record contains no credential or connection-string values.
