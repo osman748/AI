@@ -509,3 +509,33 @@ GitHub's standard hosted runners remain free for public repositories under its p
 ### Safety record
 
 No production HTTP request, database query/write, migration, seed, backup, restore, branch change, compute wake-up, service restart, deployment, configuration change, secret access/change, billing operation, paid resource, metered model call, or PR merge occurred. No credentials or connection-string values are recorded here.
+
+
+## Review addendum — 29 December 2026 (reconcile production-readiness claim with Render logs)
+
+A second, read-only pass on 29 December compared the current open issue wording with provider evidence. This is a documentation/evidence reconciliation only.
+
+### Evidence that must not be conflated
+
+- Issue #178 currently says the production API remains live and connected to Neon. Render service metadata still reports nova-api as not suspended, but that status alone does not establish successful database connectivity.
+- Render application logs from 28 December show repeated Prisma P1001: Can't reach database server errors against the primary project's c-8.us-east-2.aws.neon.tech proxy, interleaved with the start command's inaccurate Migration lock is busy; retrying message. Render event history records repeated server_failed events with nonZeroExit: 1 and evicted: false through 28 December.
+- The host suffix matches the primary Nova project's provider proxy host. This is a host-level association, not a read of the connection string or proof of the exact Neon branch.
+- The Neon project-level transfer counter remains 5,503,620,717 bytes for 1 December 2026–1 January 2027. The primary production branch is metadata-state ready, but its branch-level transfer projection is zero; the project-level monthly counter is the relevant transfer measurement.
+- These observations establish failed connection attempts and process exits on the dates shown. They do not establish the API's state at this exact review time, nor prove every current request fails. No production request or database connection was made to resolve that uncertainty.
+
+### CI and review state
+
+- PR #201 head 977402ffca3c21295ad94ba3151ead8a22e58cd3 has a completed successful CodeQL run [#52479481017](https://github.com/osman748/AI/actions/runs/52479481017). No combined commit-status entries were returned. This is CodeQL evidence only, not a full application or curriculum test pass.
+- The observed main head remains 0f0702507edb620b0bfcfeffb7ff93c454959f28; its returned push-event workflow evidence is CodeQL [#50090284373](https://github.com/osman748/AI/actions/runs/50090284373), successful. No full main application/curriculum CI matrix was established.
+- PR #201 remains open, draft, unmerged and mergeable.
+
+### Required follow-up
+
+1. Reconcile issue #178's live-and-connected statement against the dated Render failure evidence; do not label current health without a fresh, owner-authorized and quota-safe check.
+2. Add isolated shell tests for the startup retry wrapper so Prisma P1001 connectivity failures are distinguished from genuine migration-lock contention.
+3. Do not change the Render service start command, restart the service, wake Neon compute, or run migrations as part of this documentation review.
+4. Reassess database connectivity only after the Neon quota period resets, using an explicitly approved no-cost path.
+
+### Safety
+
+No production HTTP request, database connection/query/write, migration, seed, backup, restore, branch operation, compute wake-up, service restart, deployment, service configuration change, secret access/change, billing action, paid resource, model call, or PR merge occurred.
