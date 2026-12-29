@@ -461,3 +461,51 @@ This run repeated the required repository, README, issue/PR, CI, Render and Neon
 ### Safety record
 
 No production request, SQL query, migration, seed, backup, restore, branch operation, compute wake-up, service restart, deployment, configuration change, secret access/change, billing action, paid resource, metered model call, or PR merge occurred. The durable record contains no credential or connection-string values.
+
+
+## Review addendum — 29 December 2026 (fresh quota and startup evidence)
+
+This review used the connected GitHub, Render and Neon integrations and a fresh public-documentation search. No production HTTP request or database connection was made.
+
+### Repository and learner-facing baseline
+
+- Repository metadata confirms `osman748/AI` remains public, unarchived, and named unchanged; `main` remains the default branch.
+- README continues to describe Nova as free during development, unfinished, not accredited, and requiring qualified academic review. It documents 9 disciplines, 68 published courses, 1,398 lessons, 1,466 quizzes, 68 assignments and 64 prerequisite edges. These are README figures, not a fresh production database audit.
+- README states that private file metadata and authenticated API-proxied upload/download/delete are implemented, with a 20 MB per-file limit and a private-storage write/head/read/delete startup self-test. A manual authenticated learner upload/download acceptance test remains outstanding.
+- Standalone open issues remain #176 (synthetic-first forensic workbench), #178 (production readiness and academic review), and #198 (community contributions).
+- Open PR search confirms PR #201 remains open, draft, unmerged and mergeable. The PR has 19 commits and five changed files at this review. Other dependency and operational PRs remain open; no PR was merged.
+- The only push-event workflow returned for the observed main SHA remains CodeQL [#50090284373](https://github.com/osman748/AI/actions/runs/50090284373), successful. This is not a full application/curriculum CI pass.
+
+### Render — current service configuration and failure evidence
+
+- Workspace inventory lists `nova-api` as an existing Free Frankfurt web service, one instance, tracking `main`, not suspended; `nova-web` is the existing static site, also not suspended. An unrelated Tiltalk service is present. No Nova worker or cron service was listed.
+- Render event history for the API contains repeated `server_failed` events from 24–28 December with `nonZeroExit: 1` and `evicted: false`. This indicates process exits, not memory eviction.
+- Filtered application logs on 28 December explicitly show Prisma `P1001: Can't reach database server` followed by the start-command message “Migration lock is busy; retrying”. This confirms the message is inaccurate for the observed P1001 failures: connection failure is not evidence of migration-lock contention.
+- The configured start command retries every failed `prisma migrate deploy` result with the same lock-contention message. This can waste startup time when the database is unreachable. Do not change this production command or redeploy without isolated shell-level tests and explicit review.
+- No production request was made in this review. Render Free web services can sleep after 15 minutes without inbound traffic and are not guaranteed always-on capacity. Source: [Render Free documentation](https://render.com/docs/free), searched 29 December 2026.
+
+### Neon — fresh project-level quota measurement
+
+- Connected Neon organization `Nava` reports the Free plan.
+- Primary Nova project `wandering-rice-17424128` reports the current consumption period as 1 December 2026 through 1 January 2027 and project-level `data_transfer_bytes = 5,503,620,717` bytes (about 5.50 GB), above the published 5 GB/project/month Free public-transfer allowance.
+- The production branch `br-royal-credit-bdpabqd1` reports state `ready` and logical size 49,111,040 bytes. Its branch-level transfer field is zero; do not substitute that branch projection for the project-level monthly usage counter.
+- The project metadata reports last compute activity on 17 December 2026 and quota reset at 1 January 2027. Branch `ready` does not establish that compute is accepting connections or that the quota restriction has cleared.
+- The secondary Nova project `green-poetry-03567433` remains unsuitable as a fallback; its default production branch is archived.
+- Do not invoke paid-plan-only consumption-history endpoints, wake compute, query production, restore or switch branches, change routing, or retry production backups.
+
+### Current public free-tier checks
+
+A fresh search on 29 December 2026 returned current official Neon documentation stating that Free includes 100 CU-hours/project/month, 1 GB Postgres storage/project and 5 GB public network transfer/project/month; exhausting the transfer allowance suspends compute until the quota resets. Free overages are not billed. Sources: [Neon plans](https://neon.com/docs/introduction/plans) and [Free-plan limits](https://neon.com/faqs/free-plan-limits-and-quotas).
+GitHub's standard hosted runners remain free for public repositories under its public-repository Actions policy: [GitHub Actions billing and usage](https://docs.github.com/en/actions/concepts/billing-and-usage).
+
+### Next safe engineering task
+
+1. Add a shell-level synthetic test for the Render startup wrapper that distinguishes Prisma P1001 connectivity errors from actual migration-lock contention and verifies that error output is truthful.
+2. Keep any production start-command behavior unchanged until the isolated test passes and the retry policy has been reviewed.
+3. Reassess Neon only after the 1 January 2027 quota reset. Do not assume reset alone proves database connectivity or creates a production backup.
+4. Keep live smoke checks opt-in/manual while database availability is unresolved.
+5. Continue synthetic forensic tests, authenticated file-flow test design, and academic review tracking without unnecessary production traffic.
+
+### Safety record
+
+No production HTTP request, database query/write, migration, seed, backup, restore, branch change, compute wake-up, service restart, deployment, configuration change, secret access/change, billing operation, paid resource, metered model call, or PR merge occurred. No credentials or connection-string values are recorded here.
