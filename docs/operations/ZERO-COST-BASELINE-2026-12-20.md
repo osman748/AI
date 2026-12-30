@@ -539,3 +539,33 @@ A second, read-only pass on 29 December compared the current open issue wording 
 ### Safety
 
 No production HTTP request, database connection/query/write, migration, seed, backup, restore, branch operation, compute wake-up, service restart, deployment, service configuration change, secret access/change, billing action, paid resource, model call, or PR merge occurred.
+
+
+## Review addendum — 30 December 2026 (primary Neon branch state changed)
+
+A fresh read-only Neon metadata review on 30 December returned a materially different state from the earlier 29 December review:
+
+- Primary project `wandering-rice-17424128` still exists; its quota reset metadata is 1 January 2027.
+- Its default/primary production branch `br-royal-credit-bdpabqd1` now reports `current_state: archived`, with state-change metadata dated 29 December 2026. Do not treat the prior `ready` branch snapshot as current.
+- The branch's read/write compute endpoint `ep-wandering-cell-bdafwtxh` reports `current_state: idle`, with suspension metadata dated 17 December 2026. The compute listing is metadata-only; no wake-up or SQL query was issued.
+- A second branch, `br-soft-bird-bdveqj81` (pre-provisional-curriculum-release-2026-12-15), also reports archived.
+- The verification branch `br-still-silence-bdkuophb` reports ready and `restore_status: restored`, but it is a non-primary verification branch whose recorded parent is the production branch. It is not an authorized or validated production replacement. Do not switch routing or restore/promote it.
+- Current project metadata does not provide a fresh monthly network-transfer measurement. The previously recorded 5,503,620,717-byte December project counter remains historical evidence, not a fresh 30 December usage reading.
+
+### Reconciliation and safety implications
+
+- The open production-readiness issue #178 says the production API remains live and connected to Neon. This statement conflicts with the current primary-branch archived state and the Render API's repeated `server_failed` / `nonZeroExit: 1` events on 27–29 December. Treat the issue statement as stale until an owner-authorized, no-cost verification can establish otherwise.
+- Render metadata still reports the API service as not suspended, but that is not proof of successful API startup or database connectivity. The configured startup command still retries every Prisma migration failure as if it were a migration lock, although previous logs recorded Prisma P1001 connectivity failures.
+- Do not wake compute, unarchive/restore/promote branches, change the API database URL, run migrations/seeds, issue production queries, create a replacement database, or retry production backups. These steps could consume unavailable quota, change production state, or risk data loss.
+- The only ready branch observed is a verification branch, not an approved production failover. A no-cost production recovery path has not been established.
+
+### Next safe actions
+
+1. Add synthetic shell tests distinguishing Prisma P1001 connectivity errors from actual migration-lock contention; do not alter the production start command in this step.
+2. Reconcile issue #178's live-and-connected claim with this dated provider evidence after owner review.
+3. After the 1 January quota reset, first obtain non-waking project/branch metadata. Do not assume reset automatically unarchives a branch or proves connectivity.
+4. Require explicit owner approval and a verified free-quota/recovery plan before any branch restore, routing change, production query, migration, seed, or production backup.
+
+### Evidence boundaries
+
+This review used GitHub repository/README/issue metadata, Render service/event metadata, Neon project/branch/compute metadata, and current public provider documentation. No secret values were requested or exposed. No production HTTP request, database connection/query/write, branch mutation, compute wake-up, service restart, deployment, migration, backup, restore, billing change, paid resource, metered model call, or PR merge occurred.
