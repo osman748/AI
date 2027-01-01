@@ -113,3 +113,47 @@ Issue #178’s existing body says the production API remains live and connected 
 5. Keep Gemini and all other external model inference disabled pending explicit privacy and $0/no-overage verification.
 
 This addendum was prepared from read-only GitHub, Render and Neon metadata and public provider documentation. No production operation, secret access, billing change, deployment, merge or paid action was performed.
+
+
+---
+
+## 1 January 2027 — post-reset read-only recheck
+
+The January project period has begun. A fresh Neon project and branch metadata read at approximately 08:06 UTC materially supersedes the 31 December archived-state conclusion.
+
+### Current Neon state
+
+For primary project `wandering-rice-17424128`:
+
+- The primary `production` branch (`br-royal-credit-bdpabqd1`) now reports **ready**, with its state changed at **2027-01-01 01:00:19 UTC**.
+- The backup/restore verification branch (`br-still-silence-bdkuophb`) remains archived.
+- The pre-provisional branch (`br-soft-bird-bdveqj81`) remains archived.
+- The project reports the current consumption period as **2027-01-01 00:00 UTC through 2027-02-01 00:00 UTC**.
+- Project metadata currently reports **6,501,952 bytes** of network transfer, **320 compute seconds**, and **1,268 active seconds** in the new period.
+- The project quota-reset metadata now points to **2027-02-01 00:00 UTC**.
+
+The secondary project `green-poetry-03567433` remains on the Free plan; its only listed production branch `br-frosty-darkness-bes4pr2c` remains archived.
+
+These are provider metadata observations, not a database query or a guarantee of sustained capacity. The current primary production branch is no longer archived. Do not restore or promote either archived branch.
+
+### Render and public readiness check
+
+The existing Render inventory still lists the original `nova-api` Free Frankfurt web service and `nova-web` static site; neither is marked suspended. Render event history records a `server_available` event for the API at **2027-01-01 01:01:18 UTC**, following prior non-zero process exits.
+
+A fresh read-only GET of the public API readiness endpoint at approximately **2027-01-01 08:06 UTC** returned **HTTP 503**. Therefore, the service process availability event must not be treated as application readiness or proof that Prisma can reach the database. The production API is not currently confirmed ready.
+
+No database connection, SQL, migration, seed, branch restore, compute start/restart, backup, deployment, service configuration change, secret access, or billing action was performed.
+
+### GitHub and CI
+
+- Repository remains public `osman748/AI`, default branch `main`; observed main HEAD remains `0f0702507edb620b0bfcfeffb7ff93c454959f28`.
+- The README continues to identify Nova as free, in development and not accredited; it documents 68 published courses, 1,398 lessons, 1,466 quizzes, and 68 assignments. These are repository-documented catalogue figures, not a fresh database audit.
+- Open standalone issues remain #176 (synthetic-first forensic workbench), #178 (production readiness and academic review), and #198 (community contributions).
+- PR #205 remains open and draft. Its CodeQL pull-request workflow completed successfully on 1 January (run #52929418843). This is security-analysis evidence only, not a full application, curriculum or deployed-readiness pass.
+- Main's latest returned push-event workflow remains the successful CodeQL run #50090284373; no newer main-head application test pass was established in this review.
+
+### Corrected operational conclusion
+
+The 31 December statement that no listed ready branch existed in either Nova project is now historical, not current. The primary production branch reports ready again after the period boundary, but the public readiness endpoint returned 503. The outstanding production blocker is therefore **application readiness/connectivity**, not a currently archived primary branch.
+
+Continue with isolated startup-diagnostic tests and non-destructive investigation. Do not route to the archived verification branch, run production migrations or seed operations, or perform recovery/backup actions without an explicitly authorized and verified zero-cost plan.
